@@ -1,0 +1,469 @@
+{
+  "id": "g9-w05",
+  "year": "g9",
+  "week": 5,
+  "title": "Force and mass",
+  "unit": "Newtonian dynamics",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "dyn.newton2",
+    "dyn.newton1"
+  ],
+  "prerequisites": [
+    "dyn.balanced",
+    "kin.accel",
+    "dyn.mass-weight"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can state Newton's first law and use it to explain motion at constant velocity."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $F = ma$ to calculate force, mass or acceleration."
+    },
+    {
+      "id": "o3",
+      "text": "I can find the resultant force before using $F = ma$."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain inertia: why more mass resists changes in motion."
+    }
+  ],
+  "hook": {
+    "question": "A spacecraft far from any star switches its engines off. Does it slow down, stop, or keep going? Write your answer and your reason.",
+    "reveal": "It keeps going in a straight line at constant speed, unless a force acts on it. On Earth, things slow down because friction and air resistance act, not because motion naturally runs out."
+  },
+  "coreIdea": "**Newton's first law:** an object stays at rest, or keeps moving at constant velocity, unless a resultant force acts on it. Forces are not needed to keep things moving; they are needed to *change* motion.\\n\\n**Newton's second law:** the resultant force equals mass times acceleration, $F_{\\text{net}} = ma$. One newton is the force that gives a 1 kg mass an acceleration of 1 m/s². Mass measures **inertia**: the more mass, the harder it is to change the object's velocity.",
+  "explanation": [
+    "Identify every force on the object and choose a positive direction.",
+    "Add the forces with their signs to find the resultant force $F_{\\text{net}}$.",
+    "If $F_{\\text{net}} = 0$, the velocity does not change: the object is at rest or moving steadily in a straight line (first law).",
+    "If $F_{\\text{net}} \\ne 0$, the object accelerates in the direction of the resultant: $a = F_{\\text{net}}/m$ (second law).",
+    "For the same resultant force, doubling the mass halves the acceleration. For the same mass, doubling the force doubles the acceleration."
+  ],
+  "keyEquations": [
+    {
+      "tex": "F_{\\text{net}} = ma",
+      "meaning": "Resultant force in N, mass in kg, acceleration in m/s²."
+    },
+    {
+      "tex": "a = \\dfrac{F_{\\text{net}}}{m}",
+      "meaning": "The same law, rearranged."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A moving object needs a force to keep it moving.",
+      "whyWrong": "At constant velocity the resultant force is zero. A car's engine force is only needed to balance friction and air resistance; in space, a probe coasts for years with its engines off."
+    },
+    {
+      "id": "m2",
+      "claim": "Heavier objects always accelerate less.",
+      "whyWrong": "Acceleration depends on the resultant force as well as the mass. A truck with a big engine can out-accelerate a small car. In free fall, a heavier object has a proportionally bigger weight, so its acceleration is the same."
+    },
+    {
+      "id": "m3",
+      "claim": "If an object isn't moving, no forces act on it.",
+      "whyWrong": "Forces can be balanced. A book on a table has its weight pulling down and the table pushing up: two forces, resultant zero."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Accelerating a car",
+      "situation": "A 1200 kg car has a resultant forward force of 3000 N. What is its acceleration?",
+      "steps": [
+        "$a = F_{\\text{net}}/m = 3000/1200$.",
+        "$= 2.5$ m/s²."
+      ],
+      "answer": "2.5 m/s²"
+    },
+    {
+      "title": "Hitting a tennis ball",
+      "situation": "A racket gives a 0.15 kg ball an acceleration of 40 m/s² (on average). What force does it exert?",
+      "steps": [
+        "$F = ma = 0.15 \\times 40$.",
+        "$= 6$ N."
+      ],
+      "answer": "6 N"
+    },
+    {
+      "title": "Cyclist against drag",
+      "situation": "A cyclist and bike have a total mass of 80 kg. The pedals give a forward force of 200 N, and drag is 120 N. What is the acceleration?",
+      "steps": [
+        "Resultant: $200 - 120 = 80$ N forward.",
+        "$a = 80/80 = 1$ m/s²."
+      ],
+      "answer": "1 m/s²",
+      "commonSlip": "Using 200 N and forgetting the drag."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w05-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.newton2",
+      "outcome": "o1",
+      "prompt": "A hockey puck slides across smooth ice at a constant velocity. Which is true?",
+      "options": [
+        {
+          "text": "The resultant force on it is zero",
+          "correct": true,
+          "feedback": "Yes: constant velocity means no resultant force (first law)."
+        },
+        {
+          "text": "A forward force must keep it moving",
+          "feedback": "No forward force is needed to keep it moving: only to change its motion.",
+          "misconception": "A moving object needs a force to keep it moving."
+        },
+        {
+          "text": "No forces act on it at all",
+          "feedback": "Its weight and the ice pushing up still act; they balance."
+        },
+        {
+          "text": "Friction is bigger than the forward force",
+          "feedback": "Then it would be slowing down."
+        }
+      ],
+      "hints": [
+        "What does Newton's first law say about constant velocity?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Constant velocity means the resultant force is zero."
+    },
+    {
+      "id": "g9-w05-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "The resultant force on a 4 kg trolley is 10 N. What is its acceleration?",
+      "answer": {
+        "value": 2.5,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "10/4",
+      "hints": [
+        "Which equation links force, mass and acceleration?",
+        "$a = F_{\\text{net}}/m$.",
+        "$10/4$.",
+        "2.5 m/s²."
+      ],
+      "solution": "a = 10/4 = 2.5 m/s²."
+    },
+    {
+      "id": "g9-w05-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "What resultant force gives a 1500 kg car an acceleration of 2 m/s²?",
+      "answer": {
+        "value": 3000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1500*2",
+      "hints": [
+        "Use $F = ma$.",
+        "$1500 \\times 2$.",
+        "3000 N.",
+        "F = 1500 × 2 = 3000 N."
+      ],
+      "solution": "F = 1500 × 2 = 3000 N."
+    },
+    {
+      "id": "g9-w05-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o3",
+      "prompt": "A 60 kg skier slides downhill. The forward part of her weight along the slope is 180 N; friction and air resistance together are 60 N. What is her acceleration?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(180-60)/60",
+      "hints": [
+        "Find the resultant force first.",
+        "Forward 180 N, backward 60 N: resultant 120 N.",
+        "$a = 120/60$.",
+        "2 m/s²."
+      ],
+      "solution": "Resultant = 180 − 60 = 120 N, so a = 120/60 = 2 m/s²."
+    },
+    {
+      "id": "g9-w05-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "A resultant force of 24 N gives an object an acceleration of 0.8 m/s². What is its mass?",
+      "answer": {
+        "value": 30,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "24/0.8",
+      "hints": [
+        "Rearrange $F = ma$ for $m$.",
+        "$m = F/a$.",
+        "$24/0.8$.",
+        "30 kg."
+      ],
+      "solution": "m = 24/0.8 = 30 kg."
+    },
+    {
+      "id": "g9-w05-p6",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "The resultant force on a trolley is fixed. Which graph shows how its acceleration depends on its mass?",
+      "axes": "acceleration (up) against mass (across)",
+      "shapes": [
+        "falling-curve",
+        "falling-line",
+        "flat",
+        "rising-line"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. $a = F/m$: doubling the mass halves the acceleration, an inverse proportion that never reaches zero.",
+      "shapeFeedback": {
+        "falling-line": "A straight falling line would reach zero acceleration at some finite mass. But $a = F/m$ never reaches zero.",
+        "flat": "Mass does change the acceleration.",
+        "rising-line": "More mass gives less acceleration, not more."
+      },
+      "hints": [
+        "If you double the mass, what happens to the acceleration?",
+        "Halving each time you double gives an inverse curve."
+      ],
+      "solution": "Inverse proportion: a falling curve."
+    },
+    {
+      "id": "g9-w05-p7",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o3",
+      "prompt": "Which line of this working is wrong? \"A 2 kg box is pushed with 10 N, and friction on it is 4 N.\"",
+      "lines": [
+        "The forces along the floor are 10 N forward and 4 N backward.",
+        "Newton's second law gives $a = F/m$.",
+        "$a = 10/2 = 5$ m/s².",
+        "So the box speeds up by 5 m/s every second."
+      ],
+      "wrong": 2,
+      "feedback": "The second law uses the resultant force: $a = (10 - 4)/2 = 3$ m/s². Using only the push ignores friction.",
+      "hints": [
+        "Which force goes into $F = ma$?",
+        "Is 10 N the resultant force?"
+      ],
+      "solution": "Line 3 should use the resultant 6 N: a = 3 m/s²."
+    },
+    {
+      "id": "g9-w05-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o4",
+      "prompt": "Explain, using Newton's first law, why passengers lurch forward when a bus brakes suddenly.",
+      "model": "Before braking, the passengers move forward at the bus's speed. When the bus brakes, the brakes act on the bus, not on the passengers. By Newton's first law (inertia), their bodies keep moving forward at the same velocity until a force acts on them, so they move forward relative to the slowing bus. A seat belt, or friction from the seat and floor, then supplies the backward force that slows them.",
+      "rubric": [
+        "Passengers are moving at the bus's speed before braking.",
+        "The braking force acts on the bus, not directly on the passengers.",
+        "By the first law (inertia) they keep moving until a force acts.",
+        "Seat belts or friction provide the force that slows them."
+      ],
+      "hints": [
+        "What velocity do the passengers have before braking?",
+        "Which object do the brakes push on?",
+        "What does the first law say an object does with no resultant force?",
+        "Something must push back on the passengers to slow them."
+      ],
+      "solution": "Inertia: their bodies keep moving forward until a force slows them."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w05-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "A resultant force of 45 N acts on a 9 kg mass. What is its acceleration?",
+      "answer": {
+        "value": 5,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "45/9",
+      "hints": [
+        "$a = F/m$.",
+        "$45/9$.",
+        "5 m/s².",
+        "a = 45/9 = 5 m/s²."
+      ],
+      "solution": "a = 45/9 = 5 m/s²."
+    },
+    {
+      "id": "g9-w05-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o3",
+      "prompt": "A 0.5 kg model rocket has a thrust of 12 N upwards and a weight of 4.9 N. What is its upward acceleration?",
+      "answer": {
+        "value": 14.2,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(12-4.9)/0.5",
+      "hints": [
+        "Find the resultant first.",
+        "Up 12 N, down 4.9 N.",
+        "Resultant 7.1 N; divide by 0.5 kg.",
+        "14.2 m/s²."
+      ],
+      "solution": "a = (12 − 4.9)/0.5 = 14.2 m/s²."
+    },
+    {
+      "id": "g9-w05-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o1",
+      "prompt": "A car travels at a steady 25 m/s along a straight road. The engine's driving force is 800 N. What is the total resistive force?",
+      "options": [
+        {
+          "text": "800 N",
+          "correct": true,
+          "feedback": "Yes: constant velocity means the forces balance."
+        },
+        {
+          "text": "Less than 800 N",
+          "feedback": "Then there would be a resultant forward force and the car would speed up.",
+          "misconception": "A moving object needs a force to keep it moving."
+        },
+        {
+          "text": "More than 800 N",
+          "feedback": "Then the car would slow down."
+        },
+        {
+          "text": "Zero",
+          "feedback": "Air resistance and friction act on any moving car."
+        }
+      ],
+      "hints": [
+        "Is the car accelerating?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Steady velocity: the resistive force balances the driving force, 800 N."
+    },
+    {
+      "id": "g9-w05-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "A force gives a 2 kg mass an acceleration of 6 m/s². The same force acts on a 3 kg mass. What is its acceleration?",
+      "answer": {
+        "value": 4,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "2*6/3",
+      "hints": [
+        "First find the force.",
+        "$F = 2 \\times 6 = 12$ N.",
+        "Then $a = 12/3$.",
+        "4 m/s²."
+      ],
+      "solution": "F = 12 N, so a = 12/3 = 4 m/s²."
+    }
+  ],
+  "prediction": {
+    "control": "mass",
+    "setup": "Push and friction stay fixed. You will increase the mass of the cart.",
+    "explain": "The resultant force is unchanged, so a bigger mass gives a smaller acceleration: $a = F_{\\text{net}}/m$. Doubling the mass halves the acceleration."
+  },
+  "investigation": {
+    "question": "For a constant pulling force, how does a trolley's acceleration depend on its mass?",
+    "independent": "Total mass of the trolley (kg)",
+    "dependent": "Acceleration (m/s²), from $a = 2s/t^2$ over a fixed distance from rest",
+    "controlled": [
+      "Same pulling force (a hanging weight over a pulley, or an elastic band stretched to the same length)",
+      "Same distance and track",
+      "Released from rest"
+    ],
+    "method": [
+      "Mark a 1 m run on a smooth table or floor.",
+      "Pull the trolley with a constant force from rest and time the 1 m run. Repeat 3 times.",
+      "Calculate $a = 2s/t^2$ with $s = 1$ m.",
+      "Add masses to the trolley and repeat for at least 5 masses."
+    ],
+    "safety": "Keep hanging masses low over a soft landing. Stop the trolley before it reaches the table edge.",
+    "columns": [
+      {
+        "name": "Mass",
+        "unit": "kg"
+      },
+      {
+        "name": "Acceleration",
+        "unit": "m/s^2"
+      }
+    ],
+    "analysis": "Fit a power law. For a constant force, $a \\propto 1/m$, so the exponent should be close to $-1$. The constant $A$ in the fit estimates the resultant force in newtons.",
+    "sensorLab": "stopwatch"
+  },
+  "vocabulary": [
+    [
+      "Resultant force",
+      "The single force with the same effect as all the forces on an object combined."
+    ],
+    [
+      "Newton (N)",
+      "The force that gives 1 kg an acceleration of 1 m/s²."
+    ],
+    [
+      "Inertia",
+      "An object's tendency to keep its velocity; mass is the measure of inertia."
+    ],
+    [
+      "Newton's first law",
+      "An object stays at rest or moves at constant velocity unless a resultant force acts."
+    ],
+    [
+      "Newton's second law",
+      "Resultant force = mass × acceleration."
+    ],
+    [
+      "Equilibrium",
+      "The state when the resultant force on an object is zero."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a car on a motorway needs its engine running to keep a steady 30 m/s.",
+    "a": "Asha: \"The engine force balances air resistance and friction. With a resultant force of zero, the car's velocity stays constant.\"",
+    "b": "Ben: \"The engine force keeps the car moving. Without a forward force, motion stops.\"",
+    "better": "a",
+    "why": "Asha is right. With the engine off, the car slows because air resistance and friction are then unbalanced, not because motion needs a force. In space, with no resistance, a craft coasts without an engine.",
+    "misconception": "A moving object needs a force to keep it moving."
+  },
+  "puzzle": {
+    "question": "Astronauts on the International Space Station can't use bathroom scales. How could they measure their mass using only a device that pushes with a known force and a stopwatch?",
+    "approach": "Push the astronaut with a known force $F$ from rest, measure how far they move in a measured time to get $a = 2s/t^2$, then $m = F/a$. The real device on the station uses a spring instead: the astronaut bounces on it, and the period of oscillation, $T = 2\\pi\\sqrt{m/k}$, gives the mass. Both methods measure inertia, not weight."
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "id": "g9-w34",
+  "year": "g9",
+  "week": 34,
+  "title": "Error propagation basic",
+  "unit": "Scientific practice",
+  "sim": "pendulum",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "meth.errors"
+  ],
+  "prerequisites": [
+    "meth.measure"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can tell random errors from systematic errors."
+    },
+    {
+      "id": "o2",
+      "text": "I can estimate uncertainty from repeated readings (half the range) and from an instrument's resolution."
+    },
+    {
+      "id": "o3",
+      "text": "I can calculate percentage uncertainty and combine uncertainties for sums and products."
+    },
+    {
+      "id": "o4",
+      "text": "I can give a result to a sensible number of significant figures."
+    }
+  ],
+  "hook": {
+    "question": "Three students time the same pendulum swing: 1.42 s, 1.47 s and 1.38 s. What is 'the' period, and how sure can you be?",
+    "reveal": "The mean is 1.42 s, with an uncertainty of about ±0.05 s (half the range). A measurement is only complete with its uncertainty: 1.42 ± 0.05 s."
+  },
+  "coreIdea": "No measurement is perfect. **Random errors** make readings scatter unpredictably above and below the true value (for example, variation in your reaction time); repeating and averaging reduces their effect. **Systematic errors** push every reading the same way (a ruler with a worn end, a scale that doesn't read zero); repeating doesn't help, but checking and calibrating does.\\n\\nWe estimate the **uncertainty** from half the range of repeated readings, or from the instrument's resolution. **Percentage uncertainty** = (uncertainty ÷ value) × 100. When adding or subtracting quantities, add their absolute uncertainties; when multiplying or dividing, add their percentage uncertainties; when raising to a power, multiply the percentage uncertainty by the power.",
+  "explanation": [
+    "Take repeats. Mean = sum ÷ number of readings (leave out clear anomalies).",
+    "Uncertainty ≈ half the range: $\\tfrac12(\\text{max} - \\text{min})$.",
+    "Percentage uncertainty = (uncertainty ÷ value) × 100%.",
+    "Sums and differences: add absolute uncertainties. Products and quotients: add percentage uncertainties. Powers: multiply by the power.",
+    "Round the final answer so its last digit matches the size of the uncertainty: 2.50 ± 0.09, not 2.5038 ± 0.0875."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\%\\ \\text{uncertainty} = \\dfrac{\\Delta x}{x} \\times 100\\%",
+      "meaning": "Percentage uncertainty."
+    },
+    {
+      "tex": "\\Delta(A \\pm B) = \\Delta A + \\Delta B",
+      "meaning": "Sums and differences."
+    },
+    {
+      "tex": "\\%\\Delta\\!\\left(\\tfrac{A}{B}\\right) = \\%\\Delta A + \\%\\Delta B",
+      "meaning": "Products and quotients."
+    },
+    {
+      "tex": "\\%\\Delta(A^n) = n \\times \\%\\Delta A",
+      "meaning": "Powers."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Repeating a measurement gets rid of all errors.",
+      "whyWrong": "Repeats reduce random error only. A systematic error, such as a wrongly zeroed balance, shifts every reading by the same amount, so the average is still wrong."
+    },
+    {
+      "id": "m2",
+      "claim": "An 'error' means someone made a mistake.",
+      "whyWrong": "In science, error and uncertainty mean the unavoidable limits of measurement. Even perfect technique gives a spread of readings."
+    },
+    {
+      "id": "m3",
+      "claim": "More decimal places means a more accurate answer.",
+      "whyWrong": "Digits beyond what the uncertainty supports are meaningless. A calculator's 3.14159265 m/s from measurements good to 2 significant figures should be written 3.1 m/s."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Mean and uncertainty",
+      "situation": "Pendulum timings: 1.42 s, 1.47 s and 1.38 s. Find the mean and uncertainty.",
+      "steps": [
+        "Mean: (1.42 + 1.47 + 1.38)/3 = 1.423 s.",
+        "Range: 1.47 − 1.38 = 0.09 s, so uncertainty ≈ ±0.045 s ≈ ±0.05 s.",
+        "Result: 1.42 ± 0.05 s."
+      ],
+      "answer": "1.42 ± 0.05 s"
+    },
+    {
+      "title": "Percentage uncertainty",
+      "situation": "A pendulum's length is 0.80 ± 0.01 m. What is the percentage uncertainty?",
+      "steps": [
+        "Percentage uncertainty = (uncertainty ÷ value) × 100.",
+        "(0.01/0.80) × 100 = 1.25%."
+      ],
+      "answer": "1.25%"
+    },
+    {
+      "title": "Combining uncertainties",
+      "situation": "A block has mass 200 ± 2 g and volume 80 ± 2 cm³. Find its density with its uncertainty.",
+      "steps": [
+        "$\\rho = 200/80 = 2.5$ g/cm³.",
+        "Percentage uncertainties: 1% (mass) + 2.5% (volume) = 3.5%.",
+        "3.5% of 2.5 is about 0.09, so $\\rho = 2.50 \\pm 0.09$ g/cm³."
+      ],
+      "answer": "2.50 ± 0.09 g/cm³",
+      "commonSlip": "Adding the absolute uncertainties (2 g + 2 cm³), which have different units."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w34-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o1",
+      "prompt": "The end of a ruler is worn, so every length you measure reads 2 mm too long. What kind of error is this?",
+      "options": [
+        {
+          "text": "Systematic",
+          "correct": true,
+          "feedback": "Yes: it shifts every reading the same way."
+        },
+        {
+          "text": "Random",
+          "feedback": "Random errors scatter both ways.",
+          "misconception": "Repeating a measurement gets rid of all errors."
+        },
+        {
+          "text": "A resolution limit",
+          "feedback": "That's about the size of the smallest division."
+        },
+        {
+          "text": "Human error",
+          "feedback": "It's built into the instrument."
+        }
+      ],
+      "hints": [
+        "Does it make readings scatter, or shift them all one way?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Systematic."
+    },
+    {
+      "id": "g9-w34-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Repeated readings of a length are 5.2, 5.6, 5.4 and 5.0 cm. What is the uncertainty, taken as half the range?",
+      "answer": {
+        "value": 0.3,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "(5.6-5.0)/2",
+      "hints": [
+        "Range = largest − smallest.",
+        "5.6 − 5.0 = 0.6 cm.",
+        "Half of that.",
+        "0.3 cm."
+      ],
+      "solution": "±0.3 cm."
+    },
+    {
+      "id": "g9-w34-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A length is measured as 25.0 ± 0.5 cm. What is the percentage uncertainty?",
+      "answer": {
+        "value": 2,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "0.5/25.0*100",
+      "hints": [
+        "(uncertainty ÷ value) × 100.",
+        "0.5/25.0 × 100.",
+        "2%.",
+        "2%."
+      ],
+      "solution": "2%."
+    },
+    {
+      "id": "g9-w34-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "Two lengths, 12.0 ± 0.1 cm and 8.0 ± 0.1 cm, are added. What is the uncertainty in the total?",
+      "answer": {
+        "value": 0.2,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "0.1+0.1",
+      "hints": [
+        "For a sum, add the absolute uncertainties.",
+        "0.1 + 0.1.",
+        "0.2 cm.",
+        "20.0 ± 0.2 cm."
+      ],
+      "solution": "20.0 ± 0.2 cm."
+    },
+    {
+      "id": "g9-w34-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A speed is found from distance ÷ time. The distance has a 2% uncertainty and the time a 3% uncertainty. What is the percentage uncertainty in the speed?",
+      "answer": {
+        "value": 5,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "2+3",
+      "hints": [
+        "For a quotient, add the percentage uncertainties.",
+        "2% + 3%.",
+        "5%.",
+        "5%."
+      ],
+      "solution": "5%."
+    },
+    {
+      "id": "g9-w34-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A square has sides of 4.0 ± 0.1 cm. What is the percentage uncertainty in its area?",
+      "answer": {
+        "value": 5,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "2*0.1/4.0*100",
+      "hints": [
+        "Percentage uncertainty of the side: 0.1/4.0 = 2.5%.",
+        "Area = side², a power of 2.",
+        "Multiply by 2.",
+        "5%."
+      ],
+      "solution": "5% (area = 16.0 ± 0.8 cm²)."
+    },
+    {
+      "id": "g9-w34-p7",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o4",
+      "prompt": "A calculator gives a speed of 3.14159265 m/s from a distance of 2.0 m and a time of 0.64 s. How should you write the answer?",
+      "options": [
+        {
+          "text": "3.1 m/s",
+          "correct": true,
+          "feedback": "Yes: the data have 2 significant figures."
+        },
+        {
+          "text": "3.14159265 m/s",
+          "feedback": "Those extra digits aren't supported by the data.",
+          "misconception": "More decimal places means a more accurate answer."
+        },
+        {
+          "text": "3 m/s",
+          "feedback": "That throws away a significant figure you do have."
+        },
+        {
+          "text": "3.1416 m/s",
+          "feedback": "Still too many digits."
+        }
+      ],
+      "hints": [
+        "How many significant figures do the measurements have?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "3.1 m/s."
+    },
+    {
+      "id": "g9-w34-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o1",
+      "prompt": "Explain the difference between random and systematic errors, and say how you would reduce each kind.",
+      "model": "Random errors make readings scatter unpredictably above and below the true value, for example because your reaction time varies when starting and stopping a stopwatch. They are reduced by taking repeat readings and averaging, and by measuring larger quantities (timing 10 swings instead of 1). Systematic errors shift every reading in the same direction, for example a balance that doesn't read zero, or always starting the stopwatch late. Repeats don't reduce them; instead you check zero readings, calibrate instruments, or change the method.",
+      "rubric": [
+        "Random errors scatter readings both ways unpredictably.",
+        "Reduce random errors by repeating, averaging and measuring larger amounts.",
+        "Systematic errors shift all readings one way.",
+        "Reduce systematic errors by checking zeros, calibrating or improving the method."
+      ],
+      "hints": [
+        "What does each kind of error do to a set of readings?",
+        "Give an example of each.",
+        "Which kind does averaging help with?",
+        "What helps with the other kind?"
+      ],
+      "solution": "Random: repeat and average. Systematic: calibrate and fix the method."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w34-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Repeated timings are 2.30, 2.36 and 2.33 s. What is the mean?",
+      "answer": {
+        "value": 2.33,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "(2.30+2.36+2.33)/3",
+      "hints": [
+        "Add them up.",
+        "6.99 s.",
+        "Divide by 3.",
+        "2.33 s."
+      ],
+      "solution": "2.33 s."
+    },
+    {
+      "id": "g9-w34-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A mass is measured as 50 ± 1 g. What is the percentage uncertainty?",
+      "answer": {
+        "value": 2,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "1/50*100",
+      "hints": [
+        "Percentage uncertainty = (uncertainty ÷ value) × 100.",
+        "1/50 × 100.",
+        "2%.",
+        "2%."
+      ],
+      "solution": "2%."
+    },
+    {
+      "id": "g9-w34-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o1",
+      "prompt": "Which of these reduces the effect of random error?",
+      "options": [
+        {
+          "text": "Taking repeat readings and averaging",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Checking the zero of the scale",
+          "feedback": "That deals with systematic error."
+        },
+        {
+          "text": "Using a different unit",
+          "feedback": "No."
+        },
+        {
+          "text": "Rounding to fewer significant figures",
+          "feedback": "That hides the scatter but doesn't reduce it."
+        }
+      ],
+      "hints": [
+        "Random errors scatter both ways. What evens out scatter?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Repeat and average."
+    },
+    {
+      "id": "g9-w34-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A resistance is found from R = V/I. V has a 4% uncertainty and I has a 1% uncertainty. What is the percentage uncertainty in R?",
+      "answer": {
+        "value": 5,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "4+1",
+      "hints": [
+        "A quotient: add percentage uncertainties.",
+        "4% + 1%.",
+        "5%.",
+        "5%."
+      ],
+      "solution": "5%."
+    }
+  ],
+  "prediction": {
+    "control": "length",
+    "setup": "Gravity stays fixed. You will change the length of the pendulum.",
+    "explain": "Longer pendulums have longer periods. That also helps your measurements: a reaction-time error of about 0.1 s is a smaller fraction of a long swing than of a short one, so the percentage uncertainty is smaller."
+  },
+  "investigation": {
+    "question": "How does the uncertainty in a pendulum's period depend on how many swings you time?",
+    "independent": "Number of swings timed",
+    "dependent": "Uncertainty in the period (s): half the range of five repeats, divided by the number of swings",
+    "controlled": [
+      "Same pendulum and length",
+      "Same person timing",
+      "Small swings, released the same way"
+    ],
+    "method": [
+      "Set up a pendulum about 0.5 m long.",
+      "Time 1 swing, five times. Then time 2 swings five times, then 5, 10 and 20.",
+      "For each, find half the range of the five timings, then divide by the number of swings to get the uncertainty in one period.",
+      "Record the number of swings and the uncertainty in the period."
+    ],
+    "safety": "Keep swings small and the area clear.",
+    "columns": [
+      {
+        "name": "Number of swings",
+        "unit": ""
+      },
+      {
+        "name": "Uncertainty in period",
+        "unit": "s"
+      }
+    ],
+    "analysis": "Fit a power law. If your reaction-time error stays about the same whatever you time, the uncertainty in each period should fall as $1/n$: an exponent close to $-1$. This is why scientists time many swings.",
+    "sensorLab": "pendulum"
+  },
+  "vocabulary": [
+    [
+      "Uncertainty",
+      "The range within which the true value probably lies, written as ± a value."
+    ],
+    [
+      "Random error",
+      "Unpredictable scatter of readings either side of the true value."
+    ],
+    [
+      "Systematic error",
+      "An error that shifts every reading in the same direction."
+    ],
+    [
+      "Zero error",
+      "A non-zero reading when the true value is zero."
+    ],
+    [
+      "Percentage uncertainty",
+      "Uncertainty as a percentage of the measured value."
+    ],
+    [
+      "Significant figures",
+      "The meaningful digits in a number, set by the precision of the measurement."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why timing 10 swings of a pendulum is better than timing just one.",
+    "a": "Asha: \"My reaction-time error (around 0.1 s) happens at the start and the stop whatever I time. Spreading it over 10 swings makes the uncertainty in each period about ten times smaller.\"",
+    "b": "Ben: \"Timing 10 swings removes reaction time completely.\"",
+    "better": "a",
+    "why": "Asha is right. The reaction-time error is still there, but it becomes a much smaller fraction of a longer measured time.",
+    "misconception": "Repeating a measurement gets rid of all errors."
+  },
+  "puzzle": {
+    "question": "Around 240 BC, Eratosthenes estimated Earth's circumference as 360/7.2 times the distance between two cities (about 800 km), using the Sun's angle of 7.2°. If his angle was uncertain by ±0.2° and his distance by ±50 km, what range of answers is possible? The true value is about 40 000 km.",
+    "approach": "His estimate: $800 \\times 360/7.2 = 40\\,000$ km. Percentage uncertainties: angle $0.2/7.2 \\approx 2.8\\%$, distance $50/800 \\approx 6.3\\%$, so about 9% in total, roughly ±3600 km. His answer could be anywhere from about 36 000 to 44 000 km, and the true value lies inside that range. A brilliant measurement with a stick and a shadow."
+  }
+}

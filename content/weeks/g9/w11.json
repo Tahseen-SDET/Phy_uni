@@ -1,0 +1,472 @@
+{
+  "id": "g9-w11",
+  "year": "g9",
+  "week": 11,
+  "title": "Potential energy",
+  "unit": "Work energy and power",
+  "sim": "energy",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "en.potential",
+    "en.elastic"
+  ],
+  "prerequisites": [
+    "en.work",
+    "dyn.mass-weight"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate changes in gravitational potential energy, $\\Delta E_p = mg\\Delta h$."
+    },
+    {
+      "id": "o2",
+      "text": "I can use Hooke's law $F = kx$ and calculate elastic energy $E_e = \\tfrac12 kx^2$."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain why only the change in height matters for gravitational potential energy."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how energy is stored and released by springs, bows and reservoirs."
+    }
+  ],
+  "hook": {
+    "question": "You lift a book from the floor to a shelf: once by a direct route, and once by a long, winding route. Does the route change the energy stored? Decide before reading on.",
+    "reveal": "No. Gravitational potential energy depends only on the change in height, $mg\\Delta h$, not on the path. Gravity is a 'conservative' force: whatever route you take, the same energy is stored."
+  },
+  "coreIdea": "**Gravitational potential energy (GPE)** is the energy stored when an object is raised against gravity. Near Earth's surface, the change is $\\Delta E_p = mg\\Delta h$. Only changes matter, so you can choose any convenient zero level, such as the floor or the ground.\\n\\n**Elastic potential energy** is stored when a spring or elastic object is stretched or squashed. Within the limit of proportionality, **Hooke's law** says the force is proportional to the extension, $F = kx$, where $k$ is the spring constant. The energy stored is the area under the force–extension graph: $E_e = \\tfrac12 kx^2$.",
+  "explanation": [
+    "Lifting at a steady speed, you do work equal to weight × height: $W = mg\\Delta h$. That work is stored as GPE.",
+    "Choose a zero level. Only differences in GPE are physically meaningful, so the choice never changes an answer.",
+    "For a spring, measure the extension $x$ from its natural length. Hooke's law: $F = kx$.",
+    "The energy stored is the area under the force–extension graph: a triangle with area $\\tfrac12 \\times x \\times kx = \\tfrac12 kx^2$.",
+    "Beyond the limit of proportionality the graph curves and the spring may be permanently stretched; the simple formulas no longer apply."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\Delta E_p = mg\\Delta h",
+      "meaning": "Change in gravitational potential energy."
+    },
+    {
+      "tex": "F = kx",
+      "meaning": "Hooke's law."
+    },
+    {
+      "tex": "E_e = \\tfrac12 kx^2",
+      "meaning": "Elastic potential energy."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Gravitational potential energy depends on the route taken.",
+      "whyWrong": "Only the change in height matters: $mg\\Delta h$. A ramp needs less force than stairs but over a longer distance, so the work is the same."
+    },
+    {
+      "id": "m2",
+      "claim": "Stretching a spring twice as far stores twice the energy.",
+      "whyWrong": "$E_e = \\tfrac12 kx^2$: twice the extension stores four times the energy, because the force doubles as well as the distance."
+    },
+    {
+      "id": "m3",
+      "claim": "An object on the ground always has zero potential energy.",
+      "whyWrong": "Zero is a choice. A ball on a table has GPE relative to the floor; the floor itself has GPE relative to the basement. Only changes matter."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Lifting a suitcase",
+      "situation": "You lift a 12 kg suitcase 1.5 m onto a rack. How much GPE does it gain? Take g = 9.8 m/s².",
+      "steps": [
+        "$\\Delta E_p = mg\\Delta h = 12 \\times 9.8 \\times 1.5$.",
+        "$\\approx 176$ J."
+      ],
+      "answer": "About 176 J"
+    },
+    {
+      "title": "Stretching a spring",
+      "situation": "A spring with $k = 200$ N/m is stretched by 0.15 m. Find the force and the energy stored.",
+      "steps": [
+        "$F = kx = 200 \\times 0.15 = 30$ N.",
+        "$E_e = \\tfrac12 kx^2 = \\tfrac12 \\times 200 \\times 0.0225 = 2.25$ J."
+      ],
+      "answer": "30 N; 2.25 J",
+      "commonSlip": "Using $E = Fx = 4.5$ J, which is twice too big; the force grows from zero."
+    },
+    {
+      "title": "A catapult",
+      "situation": "A catapult with $k = 400$ N/m is pulled back 0.2 m and launches a 0.05 kg stone. Ignoring losses, how fast does the stone leave?",
+      "steps": [
+        "$E_e = \\tfrac12 \\times 400 \\times 0.04 = 8$ J.",
+        "$\\tfrac12 \\times 0.05 \\times v^2 = 8$, so $v^2 = 320$.",
+        "v ≈ 17.9 m/s."
+      ],
+      "answer": "About 18 m/s"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w11-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o1",
+      "prompt": "You lift a 2 kg book 1.5 m onto a shelf. How much GPE does it gain? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 29.4,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "2*9.8*1.5",
+      "hints": [
+        "$\\Delta E_p = mg\\Delta h$.",
+        "$2 \\times 9.8 \\times 1.5$.",
+        "29.4 J.",
+        "29.4 J."
+      ],
+      "solution": "29.4 J."
+    },
+    {
+      "id": "g9-w11-p2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o1",
+      "prompt": "A 65 kg hiker climbs 400 m vertically. How much GPE does she gain? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 254800,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "65*9.8*400",
+      "hints": [
+        "$\\Delta E_p = mg\\Delta h$.",
+        "$65 \\times 9.8 \\times 400$.",
+        "254 800 J, about 255 kJ.",
+        "≈ 255 kJ."
+      ],
+      "solution": "≈ 255 kJ."
+    },
+    {
+      "id": "g9-w11-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o3",
+      "prompt": "A boy climbs to the next floor (3 m up) once by the stairs and once by a long ramp. How does his gain in GPE compare?",
+      "options": [
+        {
+          "text": "It is the same both ways",
+          "correct": true,
+          "feedback": "Yes: only the change in height matters."
+        },
+        {
+          "text": "It is bigger on the ramp, because it is longer",
+          "feedback": "The ramp needs less force over a longer distance.",
+          "misconception": "Gravitational potential energy depends on the route taken."
+        },
+        {
+          "text": "It is bigger on the stairs, because they are steeper",
+          "feedback": "Steepness doesn't matter, only height."
+        },
+        {
+          "text": "It depends on how fast he climbs",
+          "feedback": "Speed changes power, not GPE."
+        }
+      ],
+      "hints": [
+        "What does $mg\\Delta h$ depend on?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The same: Δh is 3 m either way."
+    },
+    {
+      "id": "g9-w11-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A spring with $k = 50$ N/m is stretched by 0.08 m. What force is needed?",
+      "answer": {
+        "value": 4,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "50*0.08",
+      "hints": [
+        "$F = kx$.",
+        "$50 \\times 0.08$.",
+        "4 N.",
+        "F = 4 N."
+      ],
+      "solution": "F = 4 N."
+    },
+    {
+      "id": "g9-w11-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A spring with $k = 300$ N/m is compressed by 0.1 m. How much energy does it store?",
+      "answer": {
+        "value": 1.5,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*300*0.1^2",
+      "hints": [
+        "$E_e = \\tfrac12 kx^2$.",
+        "$\\tfrac12 \\times 300 \\times 0.01$.",
+        "1.5 J.",
+        "Ee = 1.5 J."
+      ],
+      "solution": "Ee = 1.5 J."
+    },
+    {
+      "id": "g9-w11-p6",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "Which graph shows force against extension for a spring obeying Hooke's law?",
+      "axes": "force (up) against extension (across)",
+      "shapes": [
+        "through-origin",
+        "rising-curve-up",
+        "flat",
+        "step"
+      ],
+      "answer": "through-origin",
+      "feedback": "Correct: force is proportional to extension, a straight line through the origin with gradient k.",
+      "shapeFeedback": {
+        "rising-curve-up": "That curve means each extra centimetre needs more extra force: not proportional.",
+        "flat": "The force does change with extension.",
+        "step": "Springs stretch smoothly."
+      },
+      "hints": [
+        "Hooke's law: $F = kx$. What does a proportional graph look like?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A straight line through the origin."
+    },
+    {
+      "id": "g9-w11-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.potential",
+      "outcome": "o4",
+      "prompt": "A toy launcher has a spring with $k = 600$ N/m compressed by 0.05 m. It fires a 0.02 kg ball straight up. Ignoring losses, how high does the ball rise? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 3.83,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*600*0.05^2/(0.02*9.8)",
+      "hints": [
+        "Elastic energy becomes GPE at the top.",
+        "$E_e = \\tfrac12 \\times 600 \\times 0.0025 = 0.75$ J.",
+        "$mgh = 0.75$, so $h = 0.75/(0.02 \\times 9.8)$.",
+        "About 3.8 m."
+      ],
+      "solution": "h = 0.75/0.196 ≈ 3.8 m."
+    },
+    {
+      "id": "g9-w11-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o4",
+      "prompt": "Explain how a pumped-storage hydroelectric plant stores energy and gives it back.",
+      "model": "When there is spare electricity, pumps lift water from a low reservoir to a high one, increasing its gravitational potential energy ($mg\\Delta h$). When demand is high, the water flows back down through turbines: its GPE becomes kinetic energy and then electrical energy from the generators. Some energy is lost to friction and heating each way, so less comes out than went in, but the energy can be stored for hours and released within minutes.",
+      "rubric": [
+        "Spare electricity pumps water up to a higher reservoir.",
+        "This increases the water's GPE.",
+        "Water flowing down turns turbines and generators.",
+        "Some energy is dissipated, so less comes back out."
+      ],
+      "hints": [
+        "What does the plant do with spare electricity?",
+        "What energy store increases?",
+        "What happens when electricity is needed?",
+        "Is the process 100% efficient?"
+      ],
+      "solution": "Water is pumped up (storing GPE) and released through turbines later."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w11-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o1",
+      "prompt": "A 0.5 kg ball is raised 4 m. How much GPE does it gain? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 19.6,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*9.8*4",
+      "hints": [
+        "$mg\\Delta h$.",
+        "$0.5 \\times 9.8 \\times 4$.",
+        "19.6 J.",
+        "19.6 J."
+      ],
+      "solution": "19.6 J."
+    },
+    {
+      "id": "g9-w11-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A spring with $k = 80$ N/m is stretched by 0.25 m. How much energy does it store?",
+      "answer": {
+        "value": 2.5,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*80*0.25^2",
+      "hints": [
+        "$\\tfrac12 kx^2$.",
+        "$\\tfrac12 \\times 80 \\times 0.0625$.",
+        "2.5 J.",
+        "Ee = 2.5 J."
+      ],
+      "solution": "Ee = 2.5 J."
+    },
+    {
+      "id": "g9-w11-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A spring's extension is doubled (still within the limit of proportionality). What happens to the energy stored?",
+      "options": [
+        {
+          "text": "It becomes four times as big",
+          "correct": true,
+          "feedback": "Yes: $E_e \\propto x^2$."
+        },
+        {
+          "text": "It doubles",
+          "feedback": "The force doubles too, so the area under the graph quadruples.",
+          "misconception": "Stretching a spring twice as far stores twice the energy."
+        },
+        {
+          "text": "It stays the same",
+          "feedback": "More stretch stores more energy."
+        },
+        {
+          "text": "It halves",
+          "feedback": "It increases."
+        }
+      ],
+      "hints": [
+        "$E_e = \\tfrac12 kx^2$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Four times as big."
+    },
+    {
+      "id": "g9-w11-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o1",
+      "prompt": "A 1200 kg lift goes from 6 m above the ground to 30 m above the ground. How much GPE does it gain? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 282240,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "1200*9.8*(30-6)",
+      "hints": [
+        "Only the change in height matters: 24 m.",
+        "$1200 \\times 9.8 \\times 24$.",
+        "282 240 J.",
+        "≈ 282 kJ."
+      ],
+      "solution": "≈ 282 kJ."
+    }
+  ],
+  "prediction": {
+    "control": "height",
+    "setup": "Energy loss stays fixed. You will change the starting height.",
+    "explain": "The gravitational potential energy at the start is $mgh$. Change the height and you change the energy available, so the kinetic energy and speed at the bottom change in the same direction."
+  },
+  "investigation": {
+    "question": "How does the extension of a spring depend on the load hanging from it?",
+    "independent": "Load (N): weight of the hanging masses",
+    "dependent": "Extension (m) from the spring's natural length",
+    "controlled": [
+      "Same spring",
+      "Read the ruler at eye level",
+      "Don't exceed the spring's limit"
+    ],
+    "method": [
+      "Hang a spring from a clamp beside a ruler and note the position of its bottom.",
+      "Add masses one at a time (for example 50 g, about 0.49 N each) and record the new position.",
+      "Extension = new position − starting position.",
+      "Remove the masses at the end and check the spring returns to its original length."
+    ],
+    "safety": "Put a soft pad beneath the masses and keep feet clear. Wear eye protection with springs under tension.",
+    "columns": [
+      {
+        "name": "Load",
+        "unit": "N"
+      },
+      {
+        "name": "Extension",
+        "unit": "m"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. The gradient is $1/k$, so $k = 1/\\text{gradient}$. Then work out the energy stored at your largest load: $\\tfrac12 kx^2$."
+  },
+  "vocabulary": [
+    [
+      "Gravitational potential energy",
+      "Energy stored by raising an object against gravity: $mg\\Delta h$."
+    ],
+    [
+      "Elastic potential energy",
+      "Energy stored in a stretched or squashed elastic object: $\\tfrac12 kx^2$."
+    ],
+    [
+      "Spring constant (k)",
+      "The force per metre of extension, in N/m: a measure of stiffness."
+    ],
+    [
+      "Hooke's law",
+      "Force is proportional to extension, $F = kx$, up to the limit of proportionality."
+    ],
+    [
+      "Limit of proportionality",
+      "The point beyond which extension is no longer proportional to force."
+    ],
+    [
+      "Zero level",
+      "The height chosen as zero GPE; only changes in GPE matter."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students compare stretching a spring by 2 cm and by 4 cm.",
+    "a": "Asha: \"Stretching it 4 cm stores twice the energy, because it's twice as far.\"",
+    "b": "Ben: \"It stores four times the energy. At 4 cm the force is also twice as big, so the area under the force–extension graph is four times larger.\"",
+    "better": "b",
+    "why": "Ben is right: $E_e = \\tfrac12 kx^2$, so doubling $x$ quadruples the energy.",
+    "misconception": "Stretching a spring twice as far stores twice the energy."
+  },
+  "puzzle": {
+    "question": "A compound bow uses pulleys so that the pull feels lighter near full draw. For the same maximum pulling force, does it store more or less energy than a simple bow? Use the force–draw graph to decide.",
+    "approach": "Energy stored is the area under the force–draw graph. A simple bow's force rises in a straight line, so its area is a triangle, $\\tfrac12 F_{\\max} d$. A compound bow's force climbs quickly to a high plateau and then drops near full draw, so its graph encloses more area for the same maximum force. It stores more energy, and the archer can hold it at full draw with less effort."
+  }
+}

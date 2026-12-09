@@ -1,0 +1,470 @@
+{
+  "id": "g9-w07",
+  "year": "g9",
+  "week": 7,
+  "title": "Friction models",
+  "unit": "Newtonian dynamics",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "dyn.friction"
+  ],
+  "prerequisites": [
+    "dyn.fbd"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can describe static and sliding (kinetic) friction and when each one acts."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $F = \\mu R$ to calculate a friction force."
+    },
+    {
+      "id": "o3",
+      "text": "I can include friction in $F = ma$ problems."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain when friction is useful and how it can be reduced."
+    }
+  ],
+  "hook": {
+    "question": "Push gently on a heavy box: it doesn't move. Push harder: still nothing. Then it suddenly slides, and keeps sliding with less push than it took to start. What is friction doing at each stage?",
+    "reveal": "Static friction matches your push exactly, up to a maximum. Once the box slides, sliding friction takes over, and it is usually a bit smaller than that maximum, which is why the box seems to break free."
+  },
+  "coreIdea": "Friction acts along the surfaces in contact and opposes sliding (or the tendency to slide) between them. **Static friction** holds surfaces together without slipping; it adjusts to match the applied force, up to a maximum of $\\mu_s R$. **Kinetic (sliding) friction** acts once surfaces slide; it is roughly $\\mu_k R$ and hardly depends on speed or contact area.\\n\\nThe coefficient of friction $\\mu$ depends on the two materials: about 0.7 for rubber on dry road, 0.1 for rubber on ice, 0.05 for steel on oiled steel. $R$ is the normal force pressing the surfaces together.",
+  "explanation": [
+    "Find the normal force $R$. On a flat surface with no other vertical forces, $R = mg$.",
+    "If the object is sliding, the friction force is $F = \\mu_k R$, pointing against the direction of sliding.",
+    "If it is not sliding, static friction is exactly as large as needed to stop sliding, up to $\\mu_s R$. Below that limit, friction equals the applied force.",
+    "Include friction in the free-body diagram, find the resultant force, then use $F_{\\text{net}} = ma$.",
+    "Friction is essential for walking, driving and braking; it is reduced with lubricants, smooth surfaces, wheels and bearings."
+  ],
+  "keyEquations": [
+    {
+      "tex": "F_k = \\mu_k R",
+      "meaning": "Sliding friction."
+    },
+    {
+      "tex": "F_s \\le \\mu_s R",
+      "meaning": "Static friction, up to its maximum."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Friction always acts against the direction an object moves.",
+      "whyWrong": "Friction opposes sliding between surfaces. When you walk, your foot pushes back on the ground, so friction on your foot points forward, in your direction of motion."
+    },
+    {
+      "id": "m2",
+      "claim": "Wider tyres have more friction because they have more area in contact.",
+      "whyWrong": "In the simple model, friction does not depend on contact area: spreading the same weight over more area lowers the pressure by the same factor. Wide tyres help for other reasons, such as heat and wear."
+    },
+    {
+      "id": "m3",
+      "claim": "Friction only happens when things are moving.",
+      "whyWrong": "Static friction acts on things at rest. It is what keeps a parked car from sliding down a hill."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A crate on a floor",
+      "situation": "A 40 kg crate slides across a floor with $\\mu_k = 0.3$. What is the friction force? Take g = 9.8 m/s².",
+      "steps": [
+        "$R = mg = 40 \\times 9.8 = 392$ N.",
+        "$F = \\mu_k R = 0.3 \\times 392 \\approx 118$ N."
+      ],
+      "answer": "About 118 N"
+    },
+    {
+      "title": "Pushing the crate",
+      "situation": "You push the same crate with 150 N. What is its acceleration?",
+      "steps": [
+        "Resultant: $150 - 117.6 = 32.4$ N.",
+        "$a = 32.4/40 \\approx 0.81$ m/s²."
+      ],
+      "answer": "About 0.81 m/s²",
+      "commonSlip": "Using 150 N without subtracting friction."
+    },
+    {
+      "title": "Not enough push",
+      "situation": "The crate has $\\mu_s = 0.5$. You push with 180 N. Does it move, and what is the friction force?",
+      "steps": [
+        "Maximum static friction: $0.5 \\times 392 = 196$ N.",
+        "180 N is less than 196 N, so the crate stays still.",
+        "Static friction matches the push: 180 N."
+      ],
+      "answer": "It stays still; friction is 180 N",
+      "commonSlip": "Writing friction as 196 N. Static friction only reaches its maximum when sliding is about to start."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w07-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.friction",
+      "outcome": "o1",
+      "prompt": "A box sits on the floor. You push it with 30 N, but it doesn't move. What is the friction force on it?",
+      "options": [
+        {
+          "text": "30 N, opposite to your push",
+          "correct": true,
+          "feedback": "Yes: static friction balances your push exactly."
+        },
+        {
+          "text": "Zero, because it isn't moving",
+          "feedback": "Something must cancel your push.",
+          "misconception": "Friction only happens when things are moving."
+        },
+        {
+          "text": "More than 30 N",
+          "feedback": "Then the box would accelerate towards you."
+        },
+        {
+          "text": "The maximum possible static friction",
+          "feedback": "Static friction only reaches its maximum just before sliding starts."
+        }
+      ],
+      "hints": [
+        "The box is not accelerating. What does that tell you about the resultant force?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Static friction equals the push: 30 N."
+    },
+    {
+      "id": "g9-w07-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.friction",
+      "outcome": "o2",
+      "prompt": "The normal force on a sliding block is 200 N and $\\mu_k = 0.4$. What is the friction force?",
+      "answer": {
+        "value": 80,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.4*200",
+      "hints": [
+        "$F = \\mu_k R$.",
+        "$0.4 \\times 200$.",
+        "80 N.",
+        "F = 0.4 × 200 = 80 N."
+      ],
+      "solution": "F = 0.4 × 200 = 80 N."
+    },
+    {
+      "id": "g9-w07-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.friction",
+      "outcome": "o2",
+      "prompt": "A 25 kg crate slides on a floor with $\\mu_k = 0.2$. What is the friction force? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 49,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.2*25*9.8",
+      "hints": [
+        "Find the normal force first.",
+        "$R = 25 \\times 9.8 = 245$ N.",
+        "$F = 0.2 \\times 245$.",
+        "49 N."
+      ],
+      "solution": "R = 245 N; F = 0.2 × 245 = 49 N."
+    },
+    {
+      "id": "g9-w07-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.friction",
+      "outcome": "o3",
+      "prompt": "The same 25 kg crate (friction 49 N) is pulled horizontally with 90 N. What is its acceleration?",
+      "answer": {
+        "value": 1.64,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(90-49)/25",
+      "hints": [
+        "Resultant force first.",
+        "$90 - 49 = 41$ N.",
+        "$a = 41/25$.",
+        "1.64 m/s²."
+      ],
+      "solution": "a = (90 − 49)/25 = 1.64 m/s²."
+    },
+    {
+      "id": "g9-w07-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.friction",
+      "outcome": "o1",
+      "prompt": "When you walk forwards, which way does the friction force from the ground on your foot point?",
+      "options": [
+        {
+          "text": "Forwards",
+          "correct": true,
+          "feedback": "Yes: your foot pushes back on the ground, so the ground pushes your foot forward."
+        },
+        {
+          "text": "Backwards",
+          "feedback": "That would push you backwards.",
+          "misconception": "Friction always acts against the direction an object moves."
+        },
+        {
+          "text": "Upwards",
+          "feedback": "That's the normal force."
+        },
+        {
+          "text": "There is no friction when walking",
+          "feedback": "Try walking on ice: friction is what makes walking possible."
+        }
+      ],
+      "hints": [
+        "Which way does your foot push on the ground?",
+        "Use Newton's third law."
+      ],
+      "solution": "Forwards: friction is what pushes you along."
+    },
+    {
+      "id": "g9-w07-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.friction",
+      "outcome": "o3",
+      "prompt": "A car skids with locked wheels on a road where $\\mu_k = 0.7$. What is the size of its deceleration? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 6.86,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "0.7*9.8",
+      "hints": [
+        "Friction is the only horizontal force.",
+        "$F = \\mu_k mg$, and $a = F/m$.",
+        "The mass cancels: $a = \\mu_k g$.",
+        "$0.7 \\times 9.8 = 6.86$ m/s²."
+      ],
+      "solution": "a = μg = 0.7 × 9.8 = 6.86 m/s²; the mass cancels."
+    },
+    {
+      "id": "g9-w07-p7",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "dyn.friction",
+      "outcome": "o4",
+      "prompt": "Estimate the braking force needed to stop a 1000 kg car from 30 m/s in a distance of 50 m.",
+      "answer": {
+        "value": 9000,
+        "unit": "N",
+        "factor": 3
+      },
+      "hints": [
+        "Find the deceleration first.",
+        "Use $v^2 = u^2 + 2as$ with $v = 0$.",
+        "$a = 900/100 = 9$ m/s².",
+        "$F = ma = 1000 \\times 9$."
+      ],
+      "solution": "$a = u^2/2s = 9$ m/s², so $F = ma \\approx 9000$ N."
+    },
+    {
+      "id": "g9-w07-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.friction",
+      "outcome": "o4",
+      "prompt": "Explain why roads are gritted in icy weather, using the idea of friction.",
+      "model": "Cars need friction between the tyres and the road to speed up, brake and turn. Ice has a very low coefficient of friction (about 0.1), so the maximum friction force is small and tyres slip. Grit makes the surface rougher, raising the coefficient of friction, so the tyres can grip: braking distances get shorter and cars can turn without skidding.",
+      "rubric": [
+        "Cars need tyre–road friction to brake, accelerate and steer.",
+        "Ice has a very low coefficient of friction.",
+        "Grit raises the coefficient of friction (and so the maximum friction force).",
+        "Result: shorter stopping distances and less skidding."
+      ],
+      "hints": [
+        "What force lets a car brake or turn?",
+        "What does ice do to the coefficient of friction?",
+        "How does grit change the surface?",
+        "So the maximum friction force rises."
+      ],
+      "solution": "Grit raises μ, so tyres can grip."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w07-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.friction",
+      "outcome": "o2",
+      "prompt": "The normal force on a block is 500 N and $\\mu_k = 0.25$. What is the sliding friction force?",
+      "answer": {
+        "value": 125,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.25*500",
+      "hints": [
+        "$F = \\mu_k R$.",
+        "$0.25 \\times 500$.",
+        "125 N.",
+        "F = 0.25 × 500 = 125 N."
+      ],
+      "solution": "F = 0.25 × 500 = 125 N."
+    },
+    {
+      "id": "g9-w07-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.friction",
+      "outcome": "o3",
+      "prompt": "A 10 kg sledge is pulled with 60 N, and friction on it is 20 N. What is its acceleration?",
+      "answer": {
+        "value": 4,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(60-20)/10",
+      "hints": [
+        "Resultant first.",
+        "60 − 20 = 40 N.",
+        "a = 40/10 = 4 m/s².",
+        "a = 40/10 = 4 m/s²."
+      ],
+      "solution": "a = 40/10 = 4 m/s²."
+    },
+    {
+      "id": "g9-w07-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.friction",
+      "outcome": "o4",
+      "prompt": "Which change reduces the friction between two sliding surfaces?",
+      "options": [
+        {
+          "text": "Putting oil between them",
+          "correct": true,
+          "feedback": "Yes: a lubricant keeps the surfaces apart."
+        },
+        {
+          "text": "Pressing them together harder",
+          "feedback": "That increases the normal force, so friction rises."
+        },
+        {
+          "text": "Making them rougher",
+          "feedback": "Rougher surfaces usually have more friction."
+        },
+        {
+          "text": "Adding weight on top",
+          "feedback": "More weight means a bigger normal force."
+        }
+      ],
+      "hints": [
+        "Friction depends on μ and on the normal force.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Lubrication lowers μ."
+    },
+    {
+      "id": "g9-w07-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.friction",
+      "outcome": "o3",
+      "prompt": "A 50 kg box on a floor with $\\mu_k = 0.4$ is pushed at a constant velocity. What is the pushing force? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 196,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.4*50*9.8",
+      "hints": [
+        "Constant velocity means the forces balance.",
+        "So the push equals the friction force.",
+        "$F = 0.4 \\times 50 \\times 9.8$.",
+        "196 N."
+      ],
+      "solution": "Push = friction = 0.4 × 490 = 196 N."
+    }
+  ],
+  "prediction": {
+    "control": "friction",
+    "setup": "The push stays at 7 N. You will increase the friction from 3 N.",
+    "explain": "The resultant force $7 - F_{\\text{friction}}$ shrinks, so the acceleration falls. If friction rises to match the push, the resultant is zero and the cart stops accelerating."
+  },
+  "investigation": {
+    "question": "How does the friction on a sliding block depend on how hard it presses on the surface?",
+    "independent": "Normal force on the block (N): its weight plus any added masses",
+    "dependent": "Pulling force needed to keep it sliding steadily (N)",
+    "controlled": [
+      "Same block and surface",
+      "Pull horizontally",
+      "Pull at a slow, steady speed"
+    ],
+    "method": [
+      "Attach a spring balance or luggage scale to a wooden block on a table.",
+      "Pull it along slowly at a steady speed and read the force.",
+      "Add masses on top of the block and repeat for at least 5 loads.",
+      "Normal force = total mass × 9.8."
+    ],
+    "safety": "Keep the masses secured on the block so they can't slide off onto feet.",
+    "columns": [
+      {
+        "name": "Normal force",
+        "unit": "N"
+      },
+      {
+        "name": "Friction force",
+        "unit": "N"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. Its gradient is the coefficient of kinetic friction, $\\mu_k$. Does the data fit $F = \\mu_k R$?"
+  },
+  "vocabulary": [
+    [
+      "Static friction",
+      "Friction between surfaces that are not sliding; it adjusts up to a maximum."
+    ],
+    [
+      "Kinetic friction",
+      "Friction between surfaces that are sliding past each other."
+    ],
+    [
+      "Coefficient of friction (μ)",
+      "A number that measures how grippy two surfaces are together: friction ÷ normal force."
+    ],
+    [
+      "Normal force",
+      "The push of a surface at right angles to it."
+    ],
+    [
+      "Lubrication",
+      "Reducing friction by keeping surfaces apart with a fluid such as oil."
+    ],
+    [
+      "Drag",
+      "The resistive force from a fluid (air or water) on a moving object; it grows with speed."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why it takes more force to start a heavy sofa sliding than to keep it sliding.",
+    "a": "Asha: \"Static friction can rise to a maximum that is usually bigger than sliding friction. You must beat that maximum to start it moving, then sliding friction is smaller.\"",
+    "b": "Ben: \"Once the sofa is moving, its momentum carries it, so you don't need to push any more.\"",
+    "better": "a",
+    "why": "Asha is right. You do need to keep pushing (Ben is wrong): sliding friction still acts. It is just a bit smaller than the maximum static friction, because surfaces at rest settle into closer contact."
+  },
+  "puzzle": {
+    "question": "Racing cars use wide, smooth 'slick' tyres in dry weather but narrower grooved tyres in rain. If the simple model says friction doesn't depend on area, why do the tyre choices matter?",
+    "approach": "The simple model $F = \\mu R$ is an approximation. Rubber grips partly by deforming around tiny bumps and sticking to them, so a wide, smooth contact patch grips better and spreads heat and wear. In rain, a layer of water can lift the tyre off the road (aquaplaning); grooves channel water away so rubber still touches the road. Models have limits: knowing where they stop working is part of physics."
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "id": "g9-w12",
+  "year": "g9",
+  "week": 12,
+  "title": "Power and efficiency",
+  "unit": "Work energy and power",
+  "sim": "energy",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "en.power",
+    "en.efficiency"
+  ],
+  "prerequisites": [
+    "en.work"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate power as the rate of energy transfer, $P = E/t$."
+    },
+    {
+      "id": "o2",
+      "text": "I can calculate efficiency as useful output energy ÷ total input energy."
+    },
+    {
+      "id": "o3",
+      "text": "I can use $P = Fv$ for a vehicle moving at constant speed."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain why no real machine is 100% efficient."
+    }
+  ],
+  "hook": {
+    "question": "Two students of the same mass climb the same stairs. One runs, one walks. Who does more work? Who is more powerful?",
+    "reveal": "They do the same work, because each gains the same $mgh$. The runner is more powerful: she transfers that energy in less time."
+  },
+  "coreIdea": "**Power** is the rate at which energy is transferred: $P = E/t$, measured in watts (1 W = 1 J/s). A 2000 W kettle transfers energy twice as fast as a 1000 W one. For a vehicle moving at constant speed against a resistive force $F$, the power needed is $P = Fv$.\\n\\n**Efficiency** compares useful output with total input: efficiency = useful energy out ÷ total energy in. No real device reaches 100%: some energy is always dissipated, usually as heat from friction or electrical resistance.",
+  "explanation": [
+    "Power = energy transferred ÷ time: $P = E/t$. Rearranged, $E = Pt$.",
+    "For lifting: $P = mgh/t$.",
+    "For moving at constant speed against a force $F$: in one second the force acts over $v$ metres, so $P = Fv$.",
+    "Efficiency = useful output ÷ total input. Multiply by 100 for a percentage. You can use energies or powers.",
+    "Total input = useful output + wasted energy. The wasted part is never zero, because of friction, resistance and heating."
+  ],
+  "keyEquations": [
+    {
+      "tex": "P = \\dfrac{E}{t}",
+      "meaning": "Power in W, energy in J, time in s."
+    },
+    {
+      "tex": "P = Fv",
+      "meaning": "Power to move at constant speed against force $F$."
+    },
+    {
+      "tex": "\\text{efficiency} = \\dfrac{\\text{useful output}}{\\text{total input}}",
+      "meaning": "As a fraction, or × 100 for a percentage."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Power and energy are the same thing.",
+      "whyWrong": "Energy is an amount (J); power is how fast it is transferred (J/s, or W). A small battery and a big one can deliver the same power for different lengths of time."
+    },
+    {
+      "id": "m2",
+      "claim": "A more powerful machine always uses more energy.",
+      "whyWrong": "It uses energy faster. A 2000 W kettle running for 2 minutes uses less energy than a 1000 W microwave running for 5 minutes."
+    },
+    {
+      "id": "m3",
+      "claim": "A clever enough design could be more than 100% efficient.",
+      "whyWrong": "That would create energy, breaking conservation of energy. Real machines always waste some."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Running upstairs",
+      "situation": "A 60 kg student climbs 4 m of stairs in 5 s. What is her power? Take g = 9.8 m/s².",
+      "steps": [
+        "Work done: $mgh = 60 \\times 9.8 \\times 4 = 2352$ J.",
+        "$P = 2352/5 \\approx 470$ W."
+      ],
+      "answer": "About 470 W"
+    },
+    {
+      "title": "A car at cruising speed",
+      "situation": "A car cruises at 25 m/s against 800 N of resistive force. What power does the engine deliver to the wheels?",
+      "steps": [
+        "$P = Fv = 800 \\times 25$.",
+        "$= 20\\,000$ W = 20 kW."
+      ],
+      "answer": "20 kW"
+    },
+    {
+      "title": "An electric motor",
+      "situation": "A motor uses 500 J of electrical energy to lift a 10 kg load by 3 m. What is its efficiency?",
+      "steps": [
+        "Useful output: $mgh = 10 \\times 9.8 \\times 3 = 294$ J.",
+        "Efficiency $= 294/500 = 0.588$, or 58.8%."
+      ],
+      "answer": "About 59%",
+      "commonSlip": "Dividing input by output, giving more than 100%."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w12-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o1",
+      "prompt": "A 1200 W kettle runs for 150 s. How much energy does it transfer?",
+      "answer": {
+        "value": 180000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "1200*150",
+      "hints": [
+        "$E = Pt$.",
+        "$1200 \\times 150$.",
+        "180 000 J.",
+        "E = 180 kJ."
+      ],
+      "solution": "E = 180 kJ."
+    },
+    {
+      "id": "g9-w12-p2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o1",
+      "prompt": "A crane lifts a 500 kg load through 12 m in 20 s. What useful power does it deliver? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 2940,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "500*9.8*12/20",
+      "hints": [
+        "Energy: $mgh$.",
+        "$500 \\times 9.8 \\times 12 = 58\\,800$ J.",
+        "Power = energy ÷ time.",
+        "58 800/20 = 2940 W."
+      ],
+      "solution": "P = 58 800/20 = 2940 W."
+    },
+    {
+      "id": "g9-w12-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A light bulb uses 60 J of electrical energy every second and gives out 9 J of light. What is its efficiency, as a percentage?",
+      "answer": {
+        "value": 15,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "9/60*100",
+      "hints": [
+        "Efficiency = useful ÷ total.",
+        "9/60 = 0.15.",
+        "× 100 for a percentage.",
+        "15%."
+      ],
+      "solution": "9/60 = 15%."
+    },
+    {
+      "id": "g9-w12-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o3",
+      "prompt": "A cyclist rides at a steady 8 m/s against a total resistive force of 25 N. What power must she supply?",
+      "answer": {
+        "value": 200,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "25*8",
+      "hints": [
+        "At constant speed, $P = Fv$.",
+        "$25 \\times 8$.",
+        "200 W.",
+        "P = 25 × 8 = 200 W."
+      ],
+      "solution": "P = 25 × 8 = 200 W."
+    },
+    {
+      "id": "g9-w12-p5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o4",
+      "prompt": "Why can't a car engine be 100% efficient?",
+      "options": [
+        {
+          "text": "Some energy is always dissipated as heat through friction and hot exhaust gases",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The engine destroys some of the energy",
+          "feedback": "Energy can't be destroyed."
+        },
+        {
+          "text": "Fuel contains less energy than it should",
+          "feedback": "The fuel's energy is all accounted for: some useful, some wasted."
+        },
+        {
+          "text": "It could be 100% efficient if driven slowly",
+          "feedback": "Losses never fall to zero.",
+          "misconception": "A clever enough design could be more than 100% efficient."
+        }
+      ],
+      "hints": [
+        "Where does the wasted energy go?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Some energy is always dissipated as heat."
+    },
+    {
+      "id": "g9-w12-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A motor is 80% efficient. How much electrical energy must it take in to deliver 400 J of useful work?",
+      "answer": {
+        "value": 500,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "400/0.8",
+      "hints": [
+        "Efficiency = useful ÷ input.",
+        "Input = useful ÷ efficiency.",
+        "400/0.8.",
+        "500 J."
+      ],
+      "solution": "Input = 400/0.8 = 500 J."
+    },
+    {
+      "id": "g9-w12-p7",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o1",
+      "prompt": "Estimate the power you develop running up a flight of stairs 3 m high in 3 s. Use a sensible mass for a teenager.",
+      "answer": {
+        "value": 588,
+        "unit": "W",
+        "factor": 3
+      },
+      "hints": [
+        "Assume a mass, for example 60 kg.",
+        "Energy gained: $mgh$.",
+        "$60 \\times 9.8 \\times 3 \\approx 1760$ J.",
+        "Divide by 3 s."
+      ],
+      "solution": "About 600 W (for 60 kg): roughly the power of a small kitchen appliance."
+    },
+    {
+      "id": "g9-w12-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o4",
+      "prompt": "Explain, using efficiency, why LED bulbs are better than old filament bulbs.",
+      "model": "A filament bulb is only about 5% efficient: most of the electrical energy heats the filament and the room rather than producing light. An LED is many times more efficient (often over 30%), so it gives the same light for much less electrical power. That means less energy wasted as heat, lower electricity bills, and less fuel burned at power stations.",
+      "rubric": [
+        "Filament bulbs have low efficiency; most energy becomes heat.",
+        "LEDs are much more efficient.",
+        "The same light needs much less input power.",
+        "Less waste means lower cost and less environmental impact."
+      ],
+      "hints": [
+        "What fraction of a filament bulb's energy becomes light?",
+        "Where does the rest go?",
+        "How does an LED compare?",
+        "What does that mean for the electricity needed?"
+      ],
+      "solution": "LEDs give the same light with far less wasted energy."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w12-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o1",
+      "prompt": "A 2 kW heater runs for 10 minutes. How much energy does it transfer?",
+      "answer": {
+        "value": 1200000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "2000*600",
+      "hints": [
+        "Convert: 2 kW = 2000 W; 10 min = 600 s.",
+        "$E = Pt$.",
+        "2000 × 600 = 1 200 000 J.",
+        "E = 1.2 MJ."
+      ],
+      "solution": "E = 1.2 MJ."
+    },
+    {
+      "id": "g9-w12-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A machine takes in 800 J and gives out 200 J of useful energy. What is its efficiency, as a percentage?",
+      "answer": {
+        "value": 25,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "200/800*100",
+      "hints": [
+        "Useful ÷ total.",
+        "200/800 = 0.25.",
+        "25%.",
+        "25%."
+      ],
+      "solution": "25%."
+    },
+    {
+      "id": "g9-w12-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o3",
+      "prompt": "A boat's engine pushes with 1500 N at a steady 6 m/s. What power does it deliver?",
+      "answer": {
+        "value": 9000,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "1500*6",
+      "hints": [
+        "$P = Fv$.",
+        "1500 × 6.",
+        "9000 W.",
+        "P = 9 kW."
+      ],
+      "solution": "P = 9 kW."
+    },
+    {
+      "id": "g9-w12-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o1",
+      "prompt": "Which of these is a unit of power?",
+      "options": [
+        {
+          "text": "Watt (W)",
+          "correct": true,
+          "feedback": "Yes: 1 W = 1 J/s."
+        },
+        {
+          "text": "Joule (J)",
+          "feedback": "That's a unit of energy.",
+          "misconception": "Power and energy are the same thing."
+        },
+        {
+          "text": "Newton (N)",
+          "feedback": "That's a unit of force."
+        },
+        {
+          "text": "Kilowatt-hour (kWh)",
+          "feedback": "That's an amount of energy (power × time)."
+        }
+      ],
+      "hints": [
+        "Power is energy per second.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The watt."
+    }
+  ],
+  "prediction": {
+    "control": "friction",
+    "setup": "The starting height stays fixed. You will increase the energy loss.",
+    "explain": "More energy is dissipated as heat on the way down, so less arrives as useful kinetic energy: the speed at the bottom falls, and the efficiency of the energy transfer is lower."
+  },
+  "investigation": {
+    "question": "How efficient is a bouncing ball?",
+    "independent": "Drop height (m)",
+    "dependent": "Height of the first bounce (m)",
+    "controlled": [
+      "Same ball and floor",
+      "Measure to the bottom of the ball each time",
+      "Drop, don't throw"
+    ],
+    "method": [
+      "Stand a metre rule (or a tape on the wall) upright beside a hard floor.",
+      "Drop the ball from a measured height and note the top of the first bounce. Filming in slow motion helps.",
+      "Repeat three times at each height.",
+      "Use at least five drop heights."
+    ],
+    "safety": "Use a ball that won't damage anything, and clear the area.",
+    "columns": [
+      {
+        "name": "Drop height",
+        "unit": "m"
+      },
+      {
+        "name": "Bounce height",
+        "unit": "m"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. The gradient is the fraction of energy kept in each bounce: the bounce's efficiency (bounce GPE ÷ drop GPE). Compare different balls, or the same ball on different floors."
+  },
+  "vocabulary": [
+    [
+      "Power",
+      "The rate of energy transfer: energy ÷ time."
+    ],
+    [
+      "Watt (W)",
+      "The unit of power: one joule per second."
+    ],
+    [
+      "Efficiency",
+      "Useful energy out ÷ total energy in."
+    ],
+    [
+      "Useful energy",
+      "Energy transferred to the store you want, such as light from a bulb."
+    ],
+    [
+      "Wasted energy",
+      "Energy transferred to stores you don't want, usually heat."
+    ],
+    [
+      "Rate",
+      "How much of something happens per second."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students compare a 1000 W microwave and a 2000 W kettle.",
+    "a": "Asha: \"The kettle always uses more energy because it is more powerful.\"",
+    "b": "Ben: \"The kettle transfers energy twice as fast. How much energy each one uses depends on how long it runs: the kettle for 2 minutes uses less than the microwave for 5.\"",
+    "better": "b",
+    "why": "Ben is right. Energy = power × time: 2000 W × 120 s = 240 kJ, while 1000 W × 300 s = 300 kJ.",
+    "misconception": "A more powerful machine always uses more energy."
+  },
+  "puzzle": {
+    "question": "A fit person can keep up about 100 W of mechanical power for hours. How long would you have to pedal a generator to produce 1 kWh of electrical energy, which typically costs only a few rupees? What does that tell you about the value of electricity?",
+    "approach": "1 kWh = 1000 W × 3600 s = 3.6 MJ. At 100 W, that takes 36 000 s = 10 hours of hard pedalling, and more once you allow for the generator's efficiency. Electricity delivers, for a few rupees, energy that would take a whole day of human labour. That is why access to energy transforms lives."
+  }
+}

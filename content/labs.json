@@ -1,0 +1,68 @@
+{
+  "note": "Phone-sensor labs. Every lab also accepts typed-in readings. Drafted for review by a physics teacher.",
+  "labs": [
+    {
+      "id": "pendulum", "title": "Pendulum period and length", "tool": "stopwatch", "toolName": "Stopwatch", "divideBy": 10,
+      "find": "How the time for one swing depends on the length of the string, and an estimate of $g$.",
+      "ages": "9+", "time": "30 min",
+      "safety": "Use a small soft mass such as a bag of rice or a sock with a coin in it. Keep swings small and clear the space around it.",
+      "steps": ["Hang the mass on a string from a door frame or table edge. Measure the length from the pivot to the middle of the mass.", "Pull it aside a little (about the width of your hand) and let go. Do not push.", "Start the stopwatch as it passes the lowest point, and stop after 10 complete swings. The tool divides by 10.", "Repeat for at least 5 lengths between 0.2 m and 1.2 m."],
+      "analysis": "Fit a power law: the period should grow with the square root of the length ($n \\approx 0.5$). Then plot $T^2$ against $L$: the gradient is $4\\pi^2/g$, so $g = 4\\pi^2/\\text{gradient}$.",
+      "columns": [{ "name": "Length", "unit": "m" }, { "name": "Period", "unit": "s" }]
+    },
+    {
+      "id": "stopwatch", "title": "Rolling down a ramp", "tool": "stopwatch", "toolName": "Stopwatch",
+      "find": "Whether a ball's distance down a gentle ramp grows with the square of the time, as constant acceleration predicts.",
+      "ages": "11+", "time": "30 min",
+      "safety": "Keep the slope low and put a soft stop at the bottom. Keep the floor clear.",
+      "steps": ["Set a plank or curtain rail at a gentle slope and mark distances every 0.25 m.", "Release a ball from rest at the top and time how long it takes to reach a mark.", "Repeat three times for each mark and use the mean.", "Record distance and time for each mark."],
+      "analysis": "Fit a power law of time against distance. For constant acceleration, $t \\propto \\sqrt{s}$, so the exponent should be close to 0.5. The acceleration is $a = 2s/t^2$.",
+      "columns": [{ "name": "Distance", "unit": "m" }, { "name": "Time", "unit": "s" }]
+    },
+    {
+      "id": "drop", "title": "Timing a drop by sound", "tool": "clap", "toolName": "Two-click timer",
+      "find": "How fall time depends on drop height, and an estimate of $g$ from $h = \\tfrac12 g t^2$.",
+      "ages": "12+", "time": "30 min",
+      "safety": "Drop something soft but noisy when it lands, such as a bunch of keys onto a tray on the floor. Never drop the phone, and never lean out of windows or over stairs.",
+      "steps": ["Hold the keys at a measured height above a tray on the floor.", "Arm the timer, then tap the keys against a spoon as you let go: that click starts the timer.", "The landing clatter stops it.", "Repeat three times at each of 4 or 5 heights between 0.5 m and 2 m."],
+      "analysis": "Fit a power law of time against height: $t \\propto \\sqrt{h}$ gives an exponent near 0.5. For each row, $g = 2h/t^2$. Your reaction in tapping and letting go adds a small delay. Which way does that push your $g$?",
+      "columns": [{ "name": "Drop height", "unit": "m" }, { "name": "Fall time", "unit": "s" }]
+    },
+    {
+      "id": "turntable", "title": "Acceleration on a turntable", "tool": "accelerometer", "toolName": "Accelerometer",
+      "find": "How the centripetal acceleration depends on distance from the centre at a fixed rotation rate.",
+      "ages": "13+", "time": "30 min",
+      "safety": "Use a lazy Susan or turntable turned slowly by hand, with the phone held in place by tape or a rubber mat. Do not spin anyone, and do not throw the phone.",
+      "steps": ["Tape the phone flat on the turntable, a measured distance from the centre.", "Turn the turntable at a steady rate, one turn every two seconds is plenty, and press Record.", "Keep the same rate and repeat at 3 or 4 distances.", "Count turns during the 5 s recording to check your rate stayed the same."],
+      "analysis": "At a fixed rate, $a = \\omega^2 r$, so a straight line through the origin is expected. The gradient is $\\omega^2$. Compare it with $(2\\pi/T)^2$ from your counted turns.",
+      "columns": [{ "name": "Radius", "unit": "m" }, { "name": "Acceleration", "unit": "m/s^2" }]
+    },
+    {
+      "id": "bottle", "title": "Bottle resonance and the speed of sound", "tool": "pitch", "toolName": "Pitch meter",
+      "find": "How the note from blowing across a bottle depends on the length of the air column, and an estimate of the speed of sound.",
+      "ages": "11+", "time": "25 min",
+      "safety": "Use a plastic bottle. Blow gently; stop if you feel dizzy.",
+      "steps": ["Pour some water into a tall bottle and measure the length of the air column from the water surface to the top.", "Blow steadily across the top and press Listen. Note the steady frequency.", "Add water to shorten the air column and repeat at least 5 times."],
+      "analysis": "A pipe closed at one end resonates at $f \\approx v/4L$, so fit a power law: the exponent should be close to $-1$. Then $v \\approx 4fL$ for each row. The neck and the end correction make the real column slightly longer than you measured.",
+      "columns": [{ "name": "Air column length", "unit": "m" }, { "name": "Frequency", "unit": "Hz" }]
+    },
+    {
+      "id": "ramp-angle", "title": "Acceleration down a slope", "tool": "accelerometer", "toolName": "Accelerometer",
+      "find": "How acceleration down a ramp depends on its angle, compared with $a = g\\sin\\theta$.",
+      "ages": "13+", "time": "30 min",
+      "safety": "Put the phone inside a padded toy truck or box on wheels, use a low ramp, and catch it with a cushion at the bottom.",
+      "steps": ["Measure the ramp angle with a protractor, or from height and length: $\\sin\\theta = h/L$.", "Press Record and release the trolley from rest.", "Repeat at 4 or 5 angles between 5° and 25°."],
+      "analysis": "Plot acceleration against $\\sin\\theta$ (convert in your table). A straight line with gradient close to $g$ supports $a = g\\sin\\theta$; friction makes it a little lower.",
+      "columns": [{ "name": "Ramp angle", "unit": "deg" }, { "name": "Acceleration", "unit": "m/s^2" }]
+    },
+    {
+      "id": "light", "title": "Light and distance", "tool": "light", "toolName": "Light meter",
+      "find": "How brightness falls as you move away from a small lamp.",
+      "ages": "11+", "time": "20 min",
+      "safety": "Use an LED torch, never a hot bulb, and never point a light into anyone's eyes.",
+      "steps": ["In a dark room, point the phone camera at a small LED torch.", "Start the camera and record the brightness at several distances, from 0.2 m to 1 m.", "If the readings saturate at 255, move further away or dim the torch."],
+      "analysis": "For a small source, intensity falls with the inverse square of distance (exponent $-2$). Camera brightness is not a true light meter, and automatic exposure changes it, so expect a weaker trend and say why in your conclusion.",
+      "columns": [{ "name": "Distance", "unit": "m" }, { "name": "Brightness", "unit": "" }]
+    }
+  ]
+}

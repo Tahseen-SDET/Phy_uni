@@ -1,0 +1,500 @@
+{
+  "id": "g9-w16",
+  "year": "g9",
+  "week": 16,
+  "title": "Escape velocity",
+  "unit": "Gravitation",
+  "sim": "projectile",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "grav.escape"
+  ],
+  "prerequisites": [
+    "grav.orbits",
+    "en.conservation"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain what escape velocity means, using energy."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $v_{\\text{esc}} = \\sqrt{2GM/R}$ to calculate escape velocities."
+    },
+    {
+      "id": "o3",
+      "text": "I can compare escape velocity with orbital speed."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain why escape velocity does not depend on the object's mass or launch direction."
+    }
+  ],
+  "hook": {
+    "question": "If you could throw a ball upwards fast enough, would it never come back down? How fast would 'fast enough' be for Earth? Guess before reading on.",
+    "reveal": "About 11.2 km/s (around 40 000 km/h) from Earth's surface, ignoring air resistance. Above that speed, gravity keeps slowing the ball forever but never quite stops it."
+  },
+  "coreIdea": "A ball thrown upwards slows down as it rises, because it is trading kinetic energy for gravitational potential energy. Far from a planet, gravity weakens, so the energy needed to climb each extra metre gets smaller. The total energy needed to escape completely is finite: $GMm/R$.\\n\\nIf the launch kinetic energy is at least that much, $\\tfrac12 mv^2 \\ge GMm/R$, the object never comes back. The minimum speed is the **escape velocity**, $v_{\\text{esc}} = \\sqrt{2GM/R}$. The object's mass cancels, and the direction doesn't matter, as long as the path doesn't hit the planet. It is exactly $\\sqrt{2}$ times the speed of an orbit just above the surface.",
+  "explanation": [
+    "Escape velocity applies to an unpowered object: launched, then left to coast. Rockets don't need it at launch, because their engines keep doing work.",
+    "Energy needed to escape from the surface to very far away: $GMm/R$.",
+    "Set kinetic energy equal to it: $\\tfrac12 mv^2 = GMm/R$, so $v_{\\text{esc}} = \\sqrt{2GM/R}$.",
+    "Compare with a low orbit: $v_{\\text{orbit}} = \\sqrt{GM/R}$, so $v_{\\text{esc}} = \\sqrt{2}\\, v_{\\text{orbit}}$.",
+    "Air resistance makes escape from the ground harder in practice, which is why rockets climb steeply out of the thick lower atmosphere."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\tfrac12 mv_{\\text{esc}}^2 = \\dfrac{GMm}{R}",
+      "meaning": "Kinetic energy equals the energy needed to escape."
+    },
+    {
+      "tex": "v_{\\text{esc}} = \\sqrt{\\dfrac{2GM}{R}}",
+      "meaning": "Escape velocity from the surface."
+    },
+    {
+      "tex": "v_{\\text{esc}} = \\sqrt{2}\\, v_{\\text{orbit}}",
+      "meaning": "Compared with a low circular orbit."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A rocket must reach escape velocity at launch.",
+      "whyWrong": "Escape velocity is for an object that coasts after launch. A rocket keeps firing its engines, doing work on it, so it can climb out slowly."
+    },
+    {
+      "id": "m2",
+      "claim": "Heavier objects need a higher escape velocity.",
+      "whyWrong": "Both the kinetic energy and the energy needed are proportional to the object's mass, so the mass cancels: $v_{\\text{esc}} = \\sqrt{2GM/R}$."
+    },
+    {
+      "id": "m3",
+      "claim": "Above escape velocity, gravity stops acting on the object.",
+      "whyWrong": "Gravity acts at every distance and keeps slowing the object down. Escape velocity just means it never slows to a stop and falls back."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Escaping Earth",
+      "situation": "Find Earth's escape velocity. $GM = 3.98 \\times 10^{14}$ m³/s², $R = 6.37 \\times 10^6$ m.",
+      "steps": [
+        "$v = \\sqrt{2 \\times 3.98 \\times 10^{14}/6.37 \\times 10^6}$.",
+        "$= \\sqrt{1.25 \\times 10^8}$.",
+        "≈ 11 200 m/s."
+      ],
+      "answer": "About 11.2 km/s",
+      "commonSlip": "Forgetting the 2 under the square root."
+    },
+    {
+      "title": "Escaping the Moon",
+      "situation": "The Moon has $GM = 4.9 \\times 10^{12}$ m³/s² and $R = 1.74 \\times 10^6$ m. What is its escape velocity?",
+      "steps": [
+        "$v = \\sqrt{2 \\times 4.9 \\times 10^{12}/1.74 \\times 10^6}$.",
+        "$= \\sqrt{5.63 \\times 10^6} \\approx 2370$ m/s."
+      ],
+      "answer": "About 2.4 km/s"
+    },
+    {
+      "title": "Orbit versus escape",
+      "situation": "Orbiting just above Earth's surface needs about 7.9 km/s. What is the escape velocity?",
+      "steps": [
+        "$v_{\\text{esc}} = \\sqrt{2} \\times 7.9$.",
+        "≈ 11.2 km/s."
+      ],
+      "answer": "About 11.2 km/s"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w16-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.escape",
+      "outcome": "o1",
+      "prompt": "What does 'escape velocity' mean?",
+      "options": [
+        {
+          "text": "The minimum launch speed for an unpowered object never to fall back",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The speed at which gravity stops acting",
+          "feedback": "Gravity always acts; it just can't stop the object.",
+          "misconception": "Above escape velocity, gravity stops acting on the object."
+        },
+        {
+          "text": "The top speed of a rocket",
+          "feedback": "Rockets usually climb slower than escape velocity at first, because their engines keep firing.",
+          "misconception": "A rocket must reach escape velocity at launch."
+        },
+        {
+          "text": "The speed needed for a low orbit",
+          "feedback": "That's √2 times smaller."
+        }
+      ],
+      "hints": [
+        "Think of a ball thrown upwards that never comes back.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Minimum unpowered launch speed to escape."
+    },
+    {
+      "id": "g9-w16-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.escape",
+      "outcome": "o2",
+      "prompt": "Mars has $GM = 4.28 \\times 10^{13}$ m³/s² and radius $3.39 \\times 10^6$ m. What is its escape velocity?",
+      "answer": {
+        "value": 5025,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*4.28e13/3.39e6)",
+      "hints": [
+        "$v = \\sqrt{2GM/R}$.",
+        "$2 \\times 4.28 \\times 10^{13}/3.39 \\times 10^6 = 2.53 \\times 10^7$.",
+        "Square root.",
+        "About 5000 m/s."
+      ],
+      "solution": "$v \\approx 5.0$ km/s."
+    },
+    {
+      "id": "g9-w16-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.escape",
+      "outcome": "o4",
+      "prompt": "A 1 kg ball and a 1000 kg probe are launched from Earth. Compare their escape velocities.",
+      "options": [
+        {
+          "text": "They are the same",
+          "correct": true,
+          "feedback": "Yes: the mass cancels."
+        },
+        {
+          "text": "The probe's is 1000 times bigger",
+          "feedback": "Mass cancels in the energy equation.",
+          "misconception": "Heavier objects need a higher escape velocity."
+        },
+        {
+          "text": "The ball's is bigger",
+          "feedback": "No."
+        },
+        {
+          "text": "The probe's is √1000 times bigger",
+          "feedback": "Mass doesn't appear in the formula."
+        }
+      ],
+      "hints": [
+        "Does $m$ appear in $\\sqrt{2GM/R}$?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The same."
+    },
+    {
+      "id": "g9-w16-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.escape",
+      "outcome": "o3",
+      "prompt": "The speed for a low orbit just above an airless planet's surface is 3.0 km/s. What is the escape velocity from its surface, in km/s?",
+      "answer": {
+        "value": 4.24,
+        "unit": "km/s",
+        "tolerance": 0.02
+      },
+      "check": "3.0*sqrt(2)",
+      "hints": [
+        "$v_{\\text{esc}} = \\sqrt{2}\\, v_{\\text{orbit}}$.",
+        "$3.0 \\times 1.414$.",
+        "About 4.24 km/s.",
+        "√2 × 3.0 ≈ 4.24 km/s."
+      ],
+      "solution": "√2 × 3.0 ≈ 4.24 km/s."
+    },
+    {
+      "id": "g9-w16-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.escape",
+      "outcome": "o2",
+      "prompt": "Jupiter has $GM = 1.27 \\times 10^{17}$ m³/s² and radius $7.15 \\times 10^7$ m. What is its escape velocity, in km/s?",
+      "answer": {
+        "value": 59.6,
+        "unit": "km/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*1.27e17/7.15e7)/1000",
+      "hints": [
+        "$v = \\sqrt{2GM/R}$.",
+        "$2 \\times 1.27 \\times 10^{17}/7.15 \\times 10^7 = 3.55 \\times 10^9$.",
+        "Square root: about 59 600 m/s.",
+        "≈ 59.6 km/s."
+      ],
+      "solution": "≈ 59.6 km/s, over five times Earth's."
+    },
+    {
+      "id": "g9-w16-p6",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "grav.escape",
+      "outcome": "o1",
+      "prompt": "Which line of this derivation of Earth's escape velocity is wrong?",
+      "lines": [
+        "At launch the kinetic energy is $\\tfrac12 mv^2$.",
+        "To escape, the kinetic energy must at least equal the energy needed, $GMm/R$.",
+        "So $\\tfrac12 mv^2 = GMm/R$, giving $v = \\sqrt{GM/R}$.",
+        "For Earth, this gives 7.9 km/s."
+      ],
+      "wrong": 2,
+      "feedback": "Solving $\\tfrac12 v^2 = GM/R$ gives $v^2 = 2GM/R$, so $v = \\sqrt{2GM/R} \\approx 11.2$ km/s. The answer 7.9 km/s is the low-orbit speed, not the escape velocity.",
+      "hints": [
+        "Rearrange $\\tfrac12 v^2 = GM/R$ carefully.",
+        "Where did the ½ go?"
+      ],
+      "solution": "Line 3: $v = \\sqrt{2GM/R}$."
+    },
+    {
+      "id": "g9-w16-p7",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "grav.escape",
+      "outcome": "o2",
+      "prompt": "A rocky asteroid is about 10 km in radius, with a density of about 2500 kg/m³. Estimate its escape velocity. Could you jump off it? (A good human jump leaves the ground at about 4 m/s.)",
+      "answer": {
+        "value": 11.8,
+        "unit": "m/s",
+        "factor": 3
+      },
+      "hints": [
+        "Mass $= \\rho \\times \\tfrac43\\pi R^3$.",
+        "$\\tfrac43\\pi (10^4)^3 \\approx 4.2 \\times 10^{12}$ m³, so $M \\approx 1.0 \\times 10^{16}$ kg.",
+        "$GM \\approx 7 \\times 10^5$ m³/s².",
+        "$v = \\sqrt{2GM/R} = \\sqrt{140}$."
+      ],
+      "solution": "About 12 m/s, so you couldn't jump off this one (4 m/s isn't enough), but you could jump off an asteroid ten times smaller, where $v_{\\text{esc}} \\approx 1.2$ m/s."
+    },
+    {
+      "id": "g9-w16-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "grav.escape",
+      "outcome": "o4",
+      "prompt": "Explain why escape velocity is the same whichever direction you launch in, as long as the path doesn't hit the planet.",
+      "model": "Escape velocity comes from an energy argument. Kinetic energy, $\\tfrac12 mv^2$, depends only on speed, not direction. The energy needed to escape depends only on the starting and finishing positions (from the surface to very far away), not the path, because gravity's work depends only on the change in distance from the planet. So any launch with enough kinetic energy escapes, whatever its direction.",
+      "rubric": [
+        "The argument uses energy, not forces along a path.",
+        "Kinetic energy depends on speed only, not direction.",
+        "The energy needed depends only on start and end positions.",
+        "So the direction doesn't matter (provided the path misses the planet)."
+      ],
+      "hints": [
+        "Which method gives the escape-velocity formula?",
+        "Does kinetic energy depend on direction?",
+        "Does the energy needed depend on the route taken?",
+        "So what decides escape?"
+      ],
+      "solution": "Energy depends on speed and position, not direction."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w16-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.escape",
+      "outcome": "o2",
+      "prompt": "A planet has $GM = 2.0 \\times 10^{14}$ m³/s² and radius $4.0 \\times 10^6$ m. What is its escape velocity?",
+      "answer": {
+        "value": 10000,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*2.0e14/4.0e6)",
+      "hints": [
+        "$v = \\sqrt{2GM/R}$.",
+        "$\\sqrt{1.0 \\times 10^8}$.",
+        "10 000 m/s.",
+        "v = 10 km/s."
+      ],
+      "solution": "v = 10 km/s."
+    },
+    {
+      "id": "g9-w16-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.escape",
+      "outcome": "o3",
+      "prompt": "How does the escape velocity from a planet's surface compare with the speed of an orbit just above the surface?",
+      "options": [
+        {
+          "text": "It is √2 times bigger",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "It is twice as big",
+          "feedback": "It's √2, not 2."
+        },
+        {
+          "text": "They are equal",
+          "feedback": "Escape needs more energy than orbiting."
+        },
+        {
+          "text": "It is smaller",
+          "feedback": "Escape needs more speed."
+        }
+      ],
+      "hints": [
+        "Compare $\\sqrt{2GM/R}$ with $\\sqrt{GM/R}$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "√2 times bigger."
+    },
+    {
+      "id": "g9-w16-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.escape",
+      "outcome": "o4",
+      "prompt": "How does Earth's escape velocity for a 2000 kg probe compare with that for a 2 kg probe?",
+      "options": [
+        {
+          "text": "It is the same",
+          "correct": true,
+          "feedback": "Yes: mass cancels."
+        },
+        {
+          "text": "It is 1000 times bigger",
+          "feedback": "Mass cancels.",
+          "misconception": "Heavier objects need a higher escape velocity."
+        },
+        {
+          "text": "It is √1000 times bigger",
+          "feedback": "No."
+        },
+        {
+          "text": "It is smaller",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Does the object's mass appear in the formula?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The same."
+    },
+    {
+      "id": "g9-w16-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "grav.escape",
+      "outcome": "o1",
+      "prompt": "Why can a rocket leave Earth even though it moves much slower than 11.2 km/s as it climbs?",
+      "options": [
+        {
+          "text": "Its engines keep doing work on it; escape velocity applies to objects with no further thrust",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Rockets are lighter than air",
+          "feedback": "They're very heavy."
+        },
+        {
+          "text": "Gravity doesn't act on rockets",
+          "feedback": "Gravity acts on everything.",
+          "misconception": "Above escape velocity, gravity stops acting on the object."
+        },
+        {
+          "text": "It must reach 11.2 km/s in the first second",
+          "feedback": "Not necessary while the engines fire.",
+          "misconception": "A rocket must reach escape velocity at launch."
+        }
+      ],
+      "hints": [
+        "Escape velocity is for an object that coasts. Does a rocket coast?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Engines keep supplying energy."
+    }
+  ],
+  "prediction": {
+    "control": "speed",
+    "setup": "The launch angle and gravity stay fixed. You will change the launch speed.",
+    "explain": "Faster launches land further away: the range grows with $v^2$. Imagine going faster still: the ground curves away beneath the projectile (an orbit), and faster again, about 11.2 km/s from Earth, it never comes back."
+  },
+  "investigation": {
+    "question": "Does the formula $\\sqrt{2GM/R}$ match the published escape velocities of planets and moons?",
+    "independent": "Escape velocity predicted from $\\sqrt{2GM/R}$ (km/s)",
+    "dependent": "Published escape velocity (km/s)",
+    "controlled": [
+      "Use one reliable data source (such as NASA's planetary fact sheets)",
+      "Use mean radius and the same units throughout"
+    ],
+    "method": [
+      "Look up the mass and radius of the Moon, Mercury, Mars, Venus, Earth and Jupiter.",
+      "Calculate $\\sqrt{2GM/R}$ for each, in km/s.",
+      "Look up the published escape velocity for each.",
+      "Enter predicted and published values in the notebook."
+    ],
+    "safety": "No practical hazards: this is a data investigation.",
+    "columns": [
+      {
+        "name": "Predicted escape velocity",
+        "unit": "km/s"
+      },
+      {
+        "name": "Published escape velocity",
+        "unit": "km/s"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. A gradient close to 1 shows the formula works across worlds 3000 times different in mass. Which points differ most, and why might they?"
+  },
+  "vocabulary": [
+    [
+      "Escape velocity",
+      "The minimum launch speed for an unpowered object to escape a planet's gravity for good."
+    ],
+    [
+      "Unpowered",
+      "Moving under gravity alone, with no engine thrust."
+    ],
+    [
+      "Orbital speed",
+      "The speed for a circular orbit; just above a surface it is $\\sqrt{GM/R}$."
+    ],
+    [
+      "Energy to escape",
+      "The energy needed to move from a surface to very far away: $GMm/R$."
+    ],
+    [
+      "Atmosphere",
+      "The layer of gas held to a planet by its gravity; low escape velocities let gases leak away."
+    ],
+    [
+      "Black hole",
+      "An object so compact that its escape velocity exceeds the speed of light."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why the Moon has almost no atmosphere.",
+    "a": "Asha: \"The Moon's escape velocity is only about 2.4 km/s, so gas molecules heated by sunlight, some moving that fast, gradually leak away into space.\"",
+    "b": "Ben: \"There's no gravity on the Moon, so air just floats away.\"",
+    "better": "a",
+    "why": "Asha is right. The Moon has gravity (1.6 N/kg), but its escape velocity is low enough that, over billions of years, fast-moving gas molecules escape.",
+    "misconception": "Above escape velocity, gravity stops acting on the object."
+  },
+  "puzzle": {
+    "question": "A black hole is an object whose escape velocity at its surface equals the speed of light, 3 × 10⁸ m/s. How small would Earth have to be squashed to become a black hole?",
+    "approach": "Set $\\sqrt{2GM/R} = c$, so $R = 2GM/c^2 = 2 \\times 3.98 \\times 10^{14}/(9 \\times 10^{16}) \\approx 0.009$ m: about 9 mm, the size of a marble. Newtonian reasoning happens to give the same radius as Einstein's general relativity, though the true explanation of black holes needs relativity."
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "id": "g9-w14",
+  "year": "g9",
+  "week": 14,
+  "title": "Weight and free fall",
+  "unit": "Gravitation",
+  "sim": "projectile",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "grav.field",
+    "kin.freefall"
+  ],
+  "prerequisites": [
+    "grav.law",
+    "kin.suvat",
+    "dyn.mass-weight"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate weight with $W = mg$ and explain gravitational field strength."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain why all objects fall with the same acceleration without air resistance."
+    },
+    {
+      "id": "o3",
+      "text": "I can solve free-fall problems using the equations of motion."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how air resistance leads to terminal velocity."
+    }
+  ],
+  "hook": {
+    "question": "An astronaut on the Moon drops a hammer and a feather at the same moment. Which lands first?",
+    "reveal": "They land together. Apollo 15 astronaut David Scott did exactly this in 1971. With no air, every object falls with the same acceleration."
+  },
+  "coreIdea": "**Gravitational field strength** $g$ is the force of gravity on each kilogram: 9.8 N/kg at Earth's surface, 1.6 N/kg on the Moon, about 25 N/kg on Jupiter. An object's **weight** is $W = mg$. Its mass (the amount of matter) is the same everywhere; its weight depends on where it is.\\n\\nIn **free fall**, gravity is the only force. Then $a = W/m = mg/m = g$: the mass cancels, so all objects fall with the same acceleration. On Earth, air resistance spoils this for light, wide objects; as a falling object speeds up, air resistance grows until it balances the weight, and the object falls at a steady **terminal velocity**.",
+  "explanation": [
+    "Weight $= mg$. Mass is in kg; weight is a force, in N.",
+    "In free fall the acceleration is $g$ whatever the mass, because the bigger weight of a heavier object is exactly matched by its bigger inertia.",
+    "Free-fall problems are constant-acceleration problems with $a = g$: use $v = u + gt$, $s = ut + \\tfrac12 gt^2$, $v^2 = u^2 + 2gs$.",
+    "A ball thrown up slows by 9.8 m/s every second, stops for an instant at the top, then speeds up downwards. Its acceleration is $g$ downwards the whole time, including at the top.",
+    "With air resistance: drag grows with speed, so the resultant force and acceleration fall. When drag equals weight, the object reaches terminal velocity."
+  ],
+  "keyEquations": [
+    {
+      "tex": "W = mg",
+      "meaning": "Weight in N."
+    },
+    {
+      "tex": "g = \\dfrac{GM}{r^2}",
+      "meaning": "Field strength at distance $r$ from a planet's centre."
+    },
+    {
+      "tex": "s = \\tfrac12 gt^2,\\quad v = gt",
+      "meaning": "Free fall from rest."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Heavier objects fall faster.",
+      "whyWrong": "Without air resistance, all objects fall with acceleration $g$. On Earth, a feather falls slowly because air resistance is large compared with its tiny weight."
+    },
+    {
+      "id": "m2",
+      "claim": "Mass and weight are the same thing.",
+      "whyWrong": "Mass (kg) is the amount of matter and is the same everywhere. Weight (N) is the gravitational force, and changes from planet to planet."
+    },
+    {
+      "id": "m3",
+      "claim": "At the top of its flight, a ball thrown upward has zero acceleration.",
+      "whyWrong": "Its velocity is momentarily zero, but gravity still acts, so its acceleration is still 9.8 m/s² downward. If it were zero, the ball would hang in mid-air."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Weight on two worlds",
+      "situation": "What does a 50 kg student weigh on Earth ($g = 9.8$ N/kg) and on the Moon ($g = 1.6$ N/kg)?",
+      "steps": [
+        "Earth: $50 \\times 9.8 = 490$ N.",
+        "Moon: $50 \\times 1.6 = 80$ N.",
+        "Her mass is 50 kg in both places."
+      ],
+      "answer": "490 N and 80 N"
+    },
+    {
+      "title": "A stone off a cliff",
+      "situation": "A stone is dropped from a cliff and hits the sea 3.0 s later. Ignoring air resistance, how fast is it going, and how high is the cliff? Take g = 9.8 m/s².",
+      "steps": [
+        "$v = gt = 9.8 \\times 3.0 = 29.4$ m/s.",
+        "$s = \\tfrac12 gt^2 = 4.9 \\times 9 = 44.1$ m."
+      ],
+      "answer": "29.4 m/s; 44.1 m"
+    },
+    {
+      "title": "g on Mars",
+      "situation": "Mars has mass $6.42 \\times 10^{23}$ kg and radius $3.39 \\times 10^6$ m. Find $g$ at its surface. Use $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "steps": [
+        "$g = GM/r^2 = 6.67 \\times 10^{-11} \\times 6.42 \\times 10^{23}/(3.39 \\times 10^6)^2$.",
+        "$= 4.28 \\times 10^{13}/1.15 \\times 10^{13} \\approx 3.7$ N/kg."
+      ],
+      "answer": "About 3.7 N/kg"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w14-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o1",
+      "prompt": "What is the weight of a 75 kg person on Earth? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 735,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "75*9.8",
+      "hints": [
+        "$W = mg$.",
+        "$75 \\times 9.8$.",
+        "735 N.",
+        "W = 735 N."
+      ],
+      "solution": "W = 735 N."
+    },
+    {
+      "id": "g9-w14-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o1",
+      "prompt": "A 12 kg rover is on Mars, where $g = 3.7$ N/kg. What is its weight there?",
+      "answer": {
+        "value": 44.4,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "12*3.7",
+      "hints": [
+        "$W = mg$ with Mars's $g$.",
+        "$12 \\times 3.7$.",
+        "44.4 N.",
+        "W = 44.4 N."
+      ],
+      "solution": "W = 44.4 N."
+    },
+    {
+      "id": "g9-w14-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o2",
+      "prompt": "A coin and a feather are released together inside a tube with all the air pumped out. Which lands first?",
+      "options": [
+        {
+          "text": "They land together",
+          "correct": true,
+          "feedback": "Yes: with no air resistance, both fall with acceleration g."
+        },
+        {
+          "text": "The coin",
+          "feedback": "Only air resistance makes the coin win on Earth.",
+          "misconception": "Heavier objects fall faster."
+        },
+        {
+          "text": "The feather",
+          "feedback": "No."
+        },
+        {
+          "text": "Neither falls in a vacuum",
+          "feedback": "Gravity still acts in a vacuum."
+        }
+      ],
+      "hints": [
+        "Which force slows the feather in ordinary air?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Together."
+    },
+    {
+      "id": "g9-w14-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "A stone falls from rest for 2.5 s. How far does it fall? Ignore air resistance. Take g = 9.8 m/s².",
+      "answer": {
+        "value": 30.625,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*9.8*2.5^2",
+      "hints": [
+        "$s = \\tfrac12 gt^2$.",
+        "$4.9 \\times 6.25$.",
+        "About 30.6 m.",
+        "s = ½ × 9.8 × 6.25 ≈ 30.6 m."
+      ],
+      "solution": "s = ½ × 9.8 × 6.25 ≈ 30.6 m."
+    },
+    {
+      "id": "g9-w14-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "A ball is dropped from a height of 45 m. How long does it take to reach the ground? Ignore air resistance. Take g = 9.8 m/s².",
+      "answer": {
+        "value": 3.03,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*45/9.8)",
+      "hints": [
+        "$s = \\tfrac12 gt^2$, so $t = \\sqrt{2s/g}$.",
+        "$\\sqrt{90/9.8}$.",
+        "$\\sqrt{9.18}$.",
+        "About 3.03 s."
+      ],
+      "solution": "$t = \\sqrt{2 \\times 45/9.8} \\approx 3.0$ s."
+    },
+    {
+      "id": "g9-w14-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "A ball is thrown straight up. At the very top of its path, what is its acceleration?",
+      "options": [
+        {
+          "text": "9.8 m/s² downwards",
+          "correct": true,
+          "feedback": "Yes: gravity still acts."
+        },
+        {
+          "text": "Zero",
+          "feedback": "Its velocity is zero for an instant, but its acceleration isn't.",
+          "misconception": "At the top of its flight, a ball thrown upward has zero acceleration."
+        },
+        {
+          "text": "9.8 m/s² upwards",
+          "feedback": "Gravity pulls down."
+        },
+        {
+          "text": "It depends on how hard it was thrown",
+          "feedback": "The acceleration is g however it was thrown."
+        }
+      ],
+      "hints": [
+        "Which forces act on the ball at the top?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "g downwards."
+    },
+    {
+      "id": "g9-w14-p7",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "A skydiver jumps from a plane. Which shape is her velocity–time graph from the jump until she is falling steadily (before the parachute opens)?",
+      "axes": "velocity (up) against time (across)",
+      "shapes": [
+        "rising-curve-down",
+        "through-origin",
+        "hump",
+        "rising-curve-up"
+      ],
+      "answer": "rising-curve-down",
+      "feedback": "Correct: the acceleration starts at g, then falls as air resistance grows, until velocity levels off at terminal velocity.",
+      "shapeFeedback": {
+        "through-origin": "That would be free fall with no air resistance: the speed would keep rising.",
+        "hump": "She doesn't slow down before the parachute opens.",
+        "rising-curve-up": "That would mean her acceleration increases. Air resistance makes it decrease."
+      },
+      "hints": [
+        "What happens to air resistance as she speeds up?",
+        "So does her acceleration (the gradient) grow or shrink?"
+      ],
+      "solution": "A curve that rises and levels off."
+    },
+    {
+      "id": "g9-w14-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "Explain why a skydiver reaches a terminal velocity.",
+      "model": "At first the skydiver moves slowly, so air resistance is small and the resultant force is almost her whole weight: she accelerates at nearly g. As she speeds up, air resistance grows. The resultant force (weight minus air resistance) gets smaller, so her acceleration gets smaller. Eventually air resistance equals her weight, the resultant force is zero, and she falls at a constant velocity: terminal velocity.",
+      "rubric": [
+        "At first air resistance is small, so she accelerates at nearly g.",
+        "Air resistance increases with speed.",
+        "The resultant force and acceleration decrease.",
+        "When air resistance equals weight, the resultant is zero and velocity is constant."
+      ],
+      "hints": [
+        "What forces act on the skydiver?",
+        "How does air resistance change with speed?",
+        "What happens to the resultant force?",
+        "When does the resultant become zero?"
+      ],
+      "solution": "Drag rises until it balances weight."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w14-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o1",
+      "prompt": "What is the weight of a 2.5 kg bag on Earth? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 24.5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "2.5*9.8",
+      "hints": [
+        "$W = mg$.",
+        "$2.5 \\times 9.8$.",
+        "24.5 N.",
+        "W = 24.5 N."
+      ],
+      "solution": "W = 24.5 N."
+    },
+    {
+      "id": "g9-w14-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "An object falls from rest for 4 s with no air resistance. How fast is it moving? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 39.2,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "9.8*4",
+      "hints": [
+        "$v = gt$.",
+        "$9.8 \\times 4$.",
+        "39.2 m/s.",
+        "v = 39.2 m/s."
+      ],
+      "solution": "v = 39.2 m/s."
+    },
+    {
+      "id": "g9-w14-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "When a skydiver falls at terminal velocity, the air resistance on her is:",
+      "options": [
+        {
+          "text": "Equal to her weight",
+          "correct": true,
+          "feedback": "Yes: the resultant force is zero."
+        },
+        {
+          "text": "Zero",
+          "feedback": "She is moving fast through the air, so drag is large."
+        },
+        {
+          "text": "Greater than her weight",
+          "feedback": "Then she would slow down."
+        },
+        {
+          "text": "Half her weight",
+          "feedback": "Then she'd still be accelerating."
+        }
+      ],
+      "hints": [
+        "Constant velocity means what resultant force?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Equal to her weight."
+    },
+    {
+      "id": "g9-w14-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.field",
+      "outcome": "o1",
+      "prompt": "An astronaut weighs 784 N on Earth. What does she weigh on the Moon, where $g = 1.6$ N/kg? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 128,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "784/9.8*1.6",
+      "hints": [
+        "First find her mass.",
+        "m = 784/9.8 = 80 kg.",
+        "Moon weight: $80 \\times 1.6$.",
+        "128 N."
+      ],
+      "solution": "m = 80 kg; W = 128 N."
+    }
+  ],
+  "prediction": {
+    "control": "gravity",
+    "setup": "The launch angle and speed stay fixed. You will change the strength of gravity, as if moving to another world.",
+    "explain": "Stronger gravity pulls the projectile down faster, so it spends less time in the air and lands closer: $R = v^2\\sin 2\\theta/g$. Weaker gravity, like on the Moon, gives a much longer range."
+  },
+  "investigation": {
+    "question": "How does the time a dropped object takes to fall depend on the height it falls from?",
+    "independent": "Drop height (m)",
+    "dependent": "Fall time (s)",
+    "controlled": [
+      "Same object (a bunch of keys)",
+      "Dropped from rest",
+      "Same landing tray"
+    ],
+    "method": [
+      "Use the two-click timer in Data & Labs: tap the keys as you release them, and the landing stops the timer.",
+      "Measure the drop height from the bottom of the keys to the tray.",
+      "Repeat three times at each height.",
+      "Use heights from 0.5 m to 2 m."
+    ],
+    "safety": "Never drop the phone or lean over stairs, balconies or windows. Drop onto a tray on the floor.",
+    "columns": [
+      {
+        "name": "Drop height",
+        "unit": "m"
+      },
+      {
+        "name": "Fall time",
+        "unit": "s"
+      }
+    ],
+    "analysis": "Fit a power law: free fall gives $t \\propto \\sqrt{h}$, an exponent near 0.5. Work out $g = 2h/t^2$ for each row and take the mean. How close to 9.8 m/s² do you get?",
+    "sensorLab": "drop"
+  },
+  "vocabulary": [
+    [
+      "Weight",
+      "The gravitational force on an object: $W = mg$, in newtons."
+    ],
+    [
+      "Mass",
+      "The amount of matter in an object, in kilograms; the same everywhere."
+    ],
+    [
+      "Gravitational field strength (g)",
+      "Gravitational force per kilogram, in N/kg; 9.8 N/kg at Earth's surface."
+    ],
+    [
+      "Free fall",
+      "Motion under gravity alone, with acceleration g."
+    ],
+    [
+      "Air resistance",
+      "The drag force from air on a moving object; it grows with speed."
+    ],
+    [
+      "Terminal velocity",
+      "The steady velocity reached when air resistance balances weight."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a feather falls more slowly than a hammer on Earth.",
+    "a": "Asha: \"The hammer is heavier, and heavier things fall faster.\"",
+    "b": "Ben: \"Air resistance on the feather is large compared with its tiny weight, so its resultant force and acceleration are small. In a vacuum they'd fall together.\"",
+    "better": "b",
+    "why": "Ben is right. Gravity alone gives everything the same acceleration; the difference on Earth comes entirely from air resistance.",
+    "misconception": "Heavier objects fall faster."
+  },
+  "puzzle": {
+    "question": "Galileo is said to have dropped balls from the Leaning Tower of Pisa, about 56 m high. Ignoring air resistance, how long would they take to land, and how fast would they be going? With air, which would land first: a wooden ball or an iron ball of the same size?",
+    "approach": "$t = \\sqrt{2 \\times 56/9.8} \\approx 3.4$ s and $v = gt \\approx 33$ m/s. With air, both balls feel the same air resistance at the same speed (same size and shape), but the iron ball is much heavier, so drag is a smaller fraction of its weight. It lands first, by a small margin."
+  }
+}

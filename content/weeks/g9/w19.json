@@ -1,0 +1,474 @@
+{
+  "id": "g9-w19",
+  "year": "g9",
+  "week": 19,
+  "title": "Fluid flow and continuity",
+  "unit": "Fluids",
+  "sim": "fluid",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "fl.continuity"
+  ],
+  "prerequisites": [
+    "fl.density",
+    "kin.speed"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain volume flow rate and calculate it as $Q = Av$."
+    },
+    {
+      "id": "o2",
+      "text": "I can use the continuity equation $A_1v_1 = A_2v_2$."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain why a liquid speeds up through a narrow section."
+    },
+    {
+      "id": "o4",
+      "text": "I can apply continuity to rivers, hoses and blood vessels."
+    }
+  ],
+  "hook": {
+    "question": "Put your thumb over the end of a garden hose and the water sprays much further. Why?",
+    "reveal": "The same volume of water per second must get out through a smaller opening, so it has to move faster: $A_1v_1 = A_2v_2$."
+  },
+  "coreIdea": "The **volume flow rate** $Q$ is the volume of fluid passing a point each second. If fluid moves at speed $v$ through a pipe of cross-sectional area $A$, then in one second a cylinder of length $v$ passes, so $Q = Av$ (m³/s).\\n\\nLiquids barely compress, and in steady flow nothing builds up inside the pipe, so the same volume per second must pass every point. That gives the **continuity equation**, $A_1v_1 = A_2v_2$: where the pipe narrows, the liquid speeds up; where it widens, the liquid slows down.",
+  "explanation": [
+    "Flow rate $Q$ = volume ÷ time, or $Q = Av$.",
+    "Steady flow of an incompressible liquid: $Q$ is the same everywhere along the pipe.",
+    "So $A_1v_1 = A_2v_2$, or $v_2 = v_1 A_1/A_2$.",
+    "For circular pipes, $A = \\pi r^2$, so the speed depends on $1/d^2$: halving the diameter quarters the area and makes the flow four times faster.",
+    "The same idea explains rivers (fast in narrow gorges) and blood (slow in the capillaries, whose total area is huge)."
+  ],
+  "keyEquations": [
+    {
+      "tex": "Q = Av",
+      "meaning": "Volume flow rate, m³/s."
+    },
+    {
+      "tex": "A_1 v_1 = A_2 v_2",
+      "meaning": "Continuity equation."
+    },
+    {
+      "tex": "A = \\pi r^2",
+      "meaning": "Area of a circular pipe."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Water slows down in a narrow pipe because it gets squeezed.",
+      "whyWrong": "It speeds up: the same volume per second has to get through a smaller area."
+    },
+    {
+      "id": "m2",
+      "claim": "Flow rate and flow speed are the same thing.",
+      "whyWrong": "Flow rate is volume per second; speed is metres per second. They are linked by $Q = Av$: a wide, slow river can carry far more water than a narrow, fast stream."
+    },
+    {
+      "id": "m3",
+      "claim": "Halving a pipe's diameter doubles the flow speed.",
+      "whyWrong": "Area depends on diameter squared, so halving the diameter quarters the area, and the speed becomes four times faster."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Filling a bucket",
+      "situation": "A tap fills a 10-litre bucket in 40 s. What is the flow rate in m³/s?",
+      "steps": [
+        "10 litres $= 0.010$ m³.",
+        "$Q = 0.010/40 = 2.5 \\times 10^{-4}$ m³/s."
+      ],
+      "answer": "$2.5 \\times 10^{-4}$ m³/s (0.25 litres per second)"
+    },
+    {
+      "title": "A narrowing pipe",
+      "situation": "Water flows at 1.5 m/s through a pipe of area 6 cm², which narrows to 2 cm². How fast does it move in the narrow part?",
+      "steps": [
+        "$v_2 = v_1 A_1/A_2 = 1.5 \\times 6/2$.",
+        "= 4.5 m/s."
+      ],
+      "answer": "4.5 m/s"
+    },
+    {
+      "title": "A river gorge",
+      "situation": "A river 20 m wide and 2 m deep flows at 0.5 m/s. It enters a gorge 8 m wide and 2.5 m deep. How fast does it flow there?",
+      "steps": [
+        "$Q = 20 \\times 2 \\times 0.5 = 20$ m³/s.",
+        "In the gorge, $A = 8 \\times 2.5 = 20$ m², so $v = 20/20 = 1$ m/s."
+      ],
+      "answer": "1 m/s"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w19-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.continuity",
+      "outcome": "o1",
+      "prompt": "Water flows at 3 m/s through a pipe of cross-sectional area 0.002 m². What is the volume flow rate?",
+      "answer": {
+        "value": 0.006,
+        "unit": "m^3/s",
+        "tolerance": 0.02
+      },
+      "check": "0.002*3",
+      "hints": [
+        "$Q = Av$.",
+        "$0.002 \\times 3$.",
+        "0.006 m³/s.",
+        "Q = 0.006 m³/s (6 litres per second)."
+      ],
+      "solution": "Q = 0.006 m³/s (6 litres per second)."
+    },
+    {
+      "id": "g9-w19-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.continuity",
+      "outcome": "o2",
+      "prompt": "Water flows at 2 m/s in a pipe of area 8 cm², which narrows to 2 cm². What is its speed in the narrow part?",
+      "answer": {
+        "value": 8,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*8/2",
+      "hints": [
+        "$A_1v_1 = A_2v_2$.",
+        "$v_2 = 2 \\times 8/2$.",
+        "8 m/s.",
+        "8 m/s."
+      ],
+      "solution": "8 m/s."
+    },
+    {
+      "id": "g9-w19-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.continuity",
+      "outcome": "o3",
+      "prompt": "Water flows from a wide pipe into a narrower one. In the narrow section, the water moves:",
+      "options": [
+        {
+          "text": "Faster",
+          "correct": true,
+          "feedback": "Yes: the same volume per second through a smaller area."
+        },
+        {
+          "text": "Slower",
+          "feedback": "It speeds up, not down.",
+          "misconception": "Water slows down in a narrow pipe because it gets squeezed."
+        },
+        {
+          "text": "At the same speed",
+          "feedback": "Then less water would get through each second."
+        },
+        {
+          "text": "Not at all",
+          "feedback": "The flow continues."
+        }
+      ],
+      "hints": [
+        "The same volume per second must pass every point.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Faster."
+    },
+    {
+      "id": "g9-w19-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.continuity",
+      "outcome": "o2",
+      "prompt": "A garden hose has a diameter of 2 cm and its nozzle has a diameter of 0.5 cm. The water moves at 1 m/s in the hose. How fast does it leave the nozzle?",
+      "answer": {
+        "value": 16,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "1*(2/0.5)^2",
+      "hints": [
+        "Area depends on diameter squared.",
+        "Area ratio $= (2/0.5)^2 = 16$.",
+        "$v_2 = 1 \\times 16$.",
+        "16 m/s."
+      ],
+      "solution": "Speed × (2/0.5)² = 16 m/s."
+    },
+    {
+      "id": "g9-w19-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.continuity",
+      "outcome": "o1",
+      "prompt": "A hose delivers $5 \\times 10^{-4}$ m³/s through a nozzle of area $2.5 \\times 10^{-5}$ m². How fast does the water leave?",
+      "answer": {
+        "value": 20,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "5e-4/2.5e-5",
+      "hints": [
+        "$Q = Av$, so $v = Q/A$.",
+        "$5 \\times 10^{-4}/2.5 \\times 10^{-5}$.",
+        "20 m/s.",
+        "v = 20 m/s."
+      ],
+      "solution": "v = 20 m/s."
+    },
+    {
+      "id": "g9-w19-p6",
+      "type": "estimate",
+      "difficulty": 1,
+      "topic": "fl.continuity",
+      "outcome": "o4",
+      "prompt": "Estimate the flow rate of a kitchen tap turned fully on, in litres per second. (A 1-litre bottle under a fully open tap fills in about 8 s.)",
+      "answer": {
+        "value": 0.125,
+        "unit": "L/s",
+        "factor": 3
+      },
+      "hints": [
+        "Flow rate = volume ÷ time.",
+        "1 litre in about 8 s.",
+        "1/8.",
+        "About 0.1 L/s."
+      ],
+      "solution": "About 0.1–0.2 litres per second."
+    },
+    {
+      "id": "g9-w19-p7",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.continuity",
+      "outcome": "o4",
+      "prompt": "Blood leaves the heart through the aorta (area about 3 cm²) and later flows through millions of capillaries (total area about 3000 cm²). How does the blood's speed in the capillaries compare?",
+      "options": [
+        {
+          "text": "About 1000 times slower",
+          "correct": true,
+          "feedback": "Yes: the total area is 1000 times bigger."
+        },
+        {
+          "text": "About 1000 times faster",
+          "feedback": "Capillaries are narrow, but there are so many that their total area is huge.",
+          "misconception": "Water slows down in a narrow pipe because it gets squeezed."
+        },
+        {
+          "text": "The same",
+          "feedback": "The total area changes a lot."
+        },
+        {
+          "text": "Faster, because the heart pushes harder there",
+          "feedback": "Continuity depends on total area."
+        }
+      ],
+      "hints": [
+        "Use the total area of all the capillaries together.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "About 1000 times slower, which gives time for exchange with the tissues."
+    },
+    {
+      "id": "g9-w19-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "fl.continuity",
+      "outcome": "o3",
+      "prompt": "Explain why a river flows faster where it is narrow and shallow.",
+      "model": "Water is not created or stored along the river, so the same volume passes every point each second. Where the river is narrow and shallow, its cross-sectional area is smaller. Since flow rate = area × speed and the flow rate stays the same, a smaller area means a greater speed: $A_1v_1 = A_2v_2$.",
+      "rubric": [
+        "The same volume of water passes every point per second.",
+        "Narrow and shallow means a smaller cross-sectional area.",
+        "Flow rate = area × speed.",
+        "Smaller area, same flow rate, so greater speed."
+      ],
+      "hints": [
+        "Is water piling up anywhere along the river?",
+        "What happens to the cross-sectional area?",
+        "Write the link between flow rate, area and speed.",
+        "What must the speed do?"
+      ],
+      "solution": "Same flow rate through a smaller area means faster flow."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w19-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.continuity",
+      "outcome": "o1",
+      "prompt": "Water flows at 0.5 m/s through a channel of cross-sectional area 0.01 m². What is the flow rate?",
+      "answer": {
+        "value": 0.005,
+        "unit": "m^3/s",
+        "tolerance": 0.02
+      },
+      "check": "0.01*0.5",
+      "hints": [
+        "$Q = Av$.",
+        "0.01 × 0.5.",
+        "0.005 m³/s.",
+        "0.005 m³/s."
+      ],
+      "solution": "0.005 m³/s."
+    },
+    {
+      "id": "g9-w19-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.continuity",
+      "outcome": "o2",
+      "prompt": "Water moving at 3 m/s enters a section of pipe with half the cross-sectional area. What is its new speed?",
+      "answer": {
+        "value": 6,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "3*2",
+      "hints": [
+        "Half the area.",
+        "Double the speed.",
+        "6 m/s.",
+        "6 m/s."
+      ],
+      "solution": "6 m/s."
+    },
+    {
+      "id": "g9-w19-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.continuity",
+      "outcome": "o2",
+      "prompt": "A pipe's diameter is halved. What happens to the speed of the water flowing through it?",
+      "options": [
+        {
+          "text": "It becomes 4 times faster",
+          "correct": true,
+          "feedback": "Yes: the area is a quarter."
+        },
+        {
+          "text": "It becomes 2 times faster",
+          "feedback": "Area depends on diameter squared.",
+          "misconception": "Halving a pipe's diameter doubles the flow speed."
+        },
+        {
+          "text": "It halves",
+          "feedback": "Narrower means faster."
+        },
+        {
+          "text": "It stays the same",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "$A = \\pi r^2$. What happens to the area?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "4 times faster."
+    },
+    {
+      "id": "g9-w19-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.continuity",
+      "outcome": "o2",
+      "prompt": "Water flows at 0.8 m/s in a pipe of area 10 cm², then into a pipe of area 4 cm². How fast does it flow in the narrower pipe?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "0.8*10/4",
+      "hints": [
+        "$v_2 = v_1 A_1/A_2$.",
+        "0.8 × 10/4.",
+        "2 m/s.",
+        "2 m/s."
+      ],
+      "solution": "2 m/s."
+    }
+  ],
+  "prediction": {
+    "control": "narrow",
+    "setup": "The input speed stays at 2 m/s. You will change the width of the narrow section.",
+    "explain": "The same volume per second must pass every point: $A_1v_1 = A_2v_2$. A narrower section forces the flow to go faster; widening it slows the flow down."
+  },
+  "investigation": {
+    "question": "For a fixed flow of water, how does the speed of the water depend on the width of the channel?",
+    "independent": "Channel width (m)",
+    "dependent": "Surface speed (m/s): timed with a floating scrap of paper over 0.5 m",
+    "controlled": [
+      "Same steady flow from the tap",
+      "Same depth of water (roughly)",
+      "Same timing distance"
+    ],
+    "method": [
+      "Lay a length of plastic guttering (or a long tray) almost level, with a tap or hose running steadily into one end.",
+      "Use blocks along the sides to narrow the channel to a measured width.",
+      "Drop a scrap of paper on the water and time it over 0.5 m. Repeat three times.",
+      "Test at least five widths."
+    ],
+    "safety": "Work outdoors or over a sink. Keep the floor dry.",
+    "columns": [
+      {
+        "name": "Channel width",
+        "unit": "m"
+      },
+      {
+        "name": "Surface speed",
+        "unit": "m/s"
+      }
+    ],
+    "analysis": "Fit a power law. If the depth stays roughly the same, continuity predicts speed $\\propto 1/\\text{width}$: an exponent near $-1$. If your exponent differs, check whether the depth changed too."
+  },
+  "vocabulary": [
+    [
+      "Volume flow rate",
+      "Volume of fluid passing a point per second, $Q = Av$."
+    ],
+    [
+      "Cross-sectional area",
+      "The area of a slice across the pipe or channel."
+    ],
+    [
+      "Continuity equation",
+      "$A_1v_1 = A_2v_2$: the flow rate is the same all along a pipe."
+    ],
+    [
+      "Incompressible",
+      "Not squeezable: a liquid's volume hardly changes under pressure."
+    ],
+    [
+      "Steady flow",
+      "Flow that doesn't change over time at any given point."
+    ],
+    [
+      "Streamline",
+      "A line showing the path that bits of fluid follow in steady flow."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why covering the end of a hose with your thumb makes the water spray further.",
+    "a": "Asha: \"Your thumb squeezes the water, which makes it more powerful.\"",
+    "b": "Ben: \"The same volume of water per second has to leave through a smaller gap, so it must come out faster.\"",
+    "better": "b",
+    "why": "Ben is right: continuity, $A_1v_1 = A_2v_2$. Faster water leaving the hose travels further before it lands.",
+    "misconception": "Water slows down in a narrow pipe because it gets squeezed."
+  },
+  "puzzle": {
+    "question": "Watch a smooth stream of water falling from a tap: it gets narrower as it falls. Why?",
+    "approach": "As the water falls, gravity speeds it up. The flow rate $Q$ is the same at every height (no water is added or lost), so as the speed $v$ increases, the cross-sectional area $A = Q/v$ must decrease: the stream gets thinner. You can even use the narrowing to estimate the flow rate."
+  }
+}

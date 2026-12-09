@@ -1,0 +1,479 @@
+{
+  "id": "g9-w29",
+  "year": "g9",
+  "week": 29,
+  "title": "Geometrical optics fundamentals",
+  "unit": "Light and electricity",
+  "sim": "lens",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "opt.refraction",
+    "opt.lenses"
+  ],
+  "prerequisites": [
+    "opt.reflection",
+    "math.trig"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can use the law of reflection."
+    },
+    {
+      "id": "o2",
+      "text": "I can use Snell's law and the refractive index $n = c/v$."
+    },
+    {
+      "id": "o3",
+      "text": "I can use the lens equation $\\dfrac1f = \\dfrac1u + \\dfrac1v$ and magnification for a converging lens."
+    },
+    {
+      "id": "o4",
+      "text": "I can draw ray diagrams to find images and say whether they are real or virtual."
+    }
+  ],
+  "hook": {
+    "question": "A straw standing in a glass of water looks bent at the surface. Is the straw bent, or is something happening to the light?",
+    "reveal": "The light. Rays from the underwater part of the straw bend as they leave the water, so your brain traces them back to the wrong place. This bending is called refraction."
+  },
+  "coreIdea": "When light hits a mirror, the angle of reflection equals the angle of incidence, both measured from the **normal** (the line at 90° to the surface).\\n\\nWhen light passes from one material into another at an angle, it changes speed and bends: **refraction**. Light slows down in glass and water, and bends towards the normal as it enters them. The **refractive index** $n = c/v$ compares the speed of light in a vacuum with its speed in the material, and **Snell's law** gives the angles: $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$.\\n\\nA **converging lens** bends parallel rays so they meet at its **focal point**, a distance $f$ from the lens. For an object a distance $u$ from the lens, the image forms at a distance $v$ given by $\\dfrac1f = \\dfrac1u + \\dfrac1v$, and the magnification is $m = v/u$.",
+  "explanation": [
+    "Measure angles from the normal, not from the surface.",
+    "Reflection: angle of incidence = angle of reflection.",
+    "Refraction: $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$, with $n_{\\text{air}} \\approx 1$. Light going into a slower material bends towards the normal.",
+    "Converging lens: $\\dfrac1f = \\dfrac1u + \\dfrac1v$ (all distances positive for real objects and real images). Magnification $m = v/u$ = image height ÷ object height.",
+    "Object beyond $f$: a real, inverted image that can be caught on a screen. Object inside $f$: a virtual, upright, magnified image (a magnifying glass)."
+  ],
+  "keyEquations": [
+    {
+      "tex": "n = \\dfrac{c}{v}",
+      "meaning": "Refractive index."
+    },
+    {
+      "tex": "n_1\\sin\\theta_1 = n_2\\sin\\theta_2",
+      "meaning": "Snell's law."
+    },
+    {
+      "tex": "\\dfrac1f = \\dfrac1u + \\dfrac1v",
+      "meaning": "Thin converging lens."
+    },
+    {
+      "tex": "m = \\dfrac{v}{u}",
+      "meaning": "Magnification."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Light bends at glass because the glass pulls it.",
+      "whyWrong": "Light bends because it changes speed at the boundary. One side of the wavefront reaches the glass first and slows down, so the beam turns, like a car whose wheels on one side hit sand."
+    },
+    {
+      "id": "m2",
+      "claim": "Light always bends when it enters glass.",
+      "whyWrong": "Light hitting the surface along the normal (at 0°) slows down but does not change direction."
+    },
+    {
+      "id": "m3",
+      "claim": "A converging lens always makes things look bigger.",
+      "whyWrong": "Only when the object is inside the focal length. Objects far away give small, inverted, real images; that's how cameras and your eyes work."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Reflection",
+      "situation": "A ray hits a mirror at 35° to the normal. At what angle does it reflect?",
+      "steps": [
+        "Angle of reflection = angle of incidence.",
+        "35° to the normal (on the other side)."
+      ],
+      "answer": "35°",
+      "commonSlip": "Measuring from the mirror surface instead of the normal."
+    },
+    {
+      "title": "Into glass",
+      "situation": "Light in air hits glass ($n = 1.5$) at 40° to the normal. At what angle does it travel in the glass?",
+      "steps": [
+        "$1.0 \\times \\sin 40° = 1.5 \\sin\\theta_2$.",
+        "$\\sin\\theta_2 = 0.643/1.5 = 0.429$.",
+        "$\\theta_2 \\approx 25°$."
+      ],
+      "answer": "About 25°, bent towards the normal"
+    },
+    {
+      "title": "A converging lens",
+      "situation": "An object is 30 cm from a converging lens with $f = 10$ cm. Find the image distance and magnification.",
+      "steps": [
+        "$\\dfrac1v = \\dfrac1{10} - \\dfrac1{30} = \\dfrac{2}{30}$, so $v = 15$ cm.",
+        "$m = v/u = 15/30 = 0.5$."
+      ],
+      "answer": "15 cm; real, inverted, half size",
+      "commonSlip": "Adding the reciprocals instead of subtracting."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w29-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "opt.reflection",
+      "outcome": "o1",
+      "prompt": "A ray of light hits a flat mirror at 30° to the normal. What is the angle of reflection?",
+      "options": [
+        {
+          "text": "30°",
+          "correct": true,
+          "feedback": "Yes: angle of reflection = angle of incidence."
+        },
+        {
+          "text": "60°",
+          "feedback": "That's the angle to the mirror surface."
+        },
+        {
+          "text": "90°",
+          "feedback": "No."
+        },
+        {
+          "text": "15°",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Both angles are measured from the normal.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "30°."
+    },
+    {
+      "id": "g9-w29-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.refraction",
+      "outcome": "o2",
+      "prompt": "Glass has a refractive index of 1.5. How fast does light travel in it? ($c = 3.0 \\times 10^8$ m/s)",
+      "answer": {
+        "value": 200000000.0,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "3.0e8/1.5",
+      "hints": [
+        "$n = c/v$, so $v = c/n$.",
+        "$3.0 \\times 10^8/1.5$.",
+        "$2.0 \\times 10^8$ m/s.",
+        "$v = 2.0 \\times 10^8$ m/s."
+      ],
+      "solution": "$v = 2.0 \\times 10^8$ m/s."
+    },
+    {
+      "id": "g9-w29-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.refraction",
+      "outcome": "o2",
+      "prompt": "Light in air enters water ($n = 1.33$) at 50° to the normal. What is the angle of refraction?",
+      "answer": {
+        "value": 35.17,
+        "unit": "deg",
+        "tolerance": 0.02
+      },
+      "check": "asin(sin(50)/1.33)",
+      "hints": [
+        "$1.0 \\sin 50° = 1.33 \\sin\\theta_2$.",
+        "$\\sin\\theta_2 = 0.766/1.33 = 0.576$.",
+        "$\\theta_2 = \\sin^{-1}(0.576)$.",
+        "About 35°."
+      ],
+      "solution": "$\\theta_2 \\approx 35°$."
+    },
+    {
+      "id": "g9-w29-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.refraction",
+      "outcome": "o3",
+      "prompt": "A converging lens has $f = 20$ cm. An object is 60 cm from it. Where does the image form?",
+      "answer": {
+        "value": 30,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "1/(1/20-1/60)",
+      "hints": [
+        "$\\dfrac1v = \\dfrac1f - \\dfrac1u$.",
+        "$\\dfrac1{20} - \\dfrac1{60} = \\dfrac{2}{60}$.",
+        "v = 30 cm.",
+        "v = 30 cm, on the far side of the lens."
+      ],
+      "solution": "v = 30 cm, on the far side of the lens."
+    },
+    {
+      "id": "g9-w29-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.refraction",
+      "outcome": "o3",
+      "prompt": "For that lens ($f = 20$ cm, object at 60 cm, image at 30 cm), what is the magnification? (Give a number.)",
+      "answer": {
+        "value": 0.5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "30/60",
+      "hints": [
+        "$m = v/u$.",
+        "30/60.",
+        "0.5.",
+        "m = 0.5: the image is half the object's height."
+      ],
+      "solution": "m = 0.5: the image is half the object's height."
+    },
+    {
+      "id": "g9-w29-p6",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "opt.refraction",
+      "outcome": "o4",
+      "prompt": "An object is placed closer to a converging lens than its focal point, as with a magnifying glass. What kind of image forms?",
+      "options": [
+        {
+          "text": "Virtual, upright and magnified",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Real, inverted and smaller",
+          "feedback": "That's for objects far away.",
+          "misconception": "A converging lens always makes things look bigger."
+        },
+        {
+          "text": "Real, upright and magnified",
+          "feedback": "A real image from a single lens is inverted."
+        },
+        {
+          "text": "No image at all",
+          "feedback": "You see a virtual image through the lens."
+        }
+      ],
+      "hints": [
+        "Think about a magnifying glass.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Virtual, upright, magnified."
+    },
+    {
+      "id": "g9-w29-p7",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "opt.refraction",
+      "outcome": "o4",
+      "prompt": "Put the steps for drawing a ray diagram for a converging lens in order.",
+      "items": [
+        "Draw the lens as a vertical line, with the principal axis, and mark F on both sides.",
+        "Draw a ray from the top of the object parallel to the axis; after the lens it passes through F on the far side.",
+        "Draw a second ray from the top of the object straight through the centre of the lens, undeviated.",
+        "Mark where the two rays cross: that is the top of the image.",
+        "Measure the image's distance and height, and say whether it is real or virtual."
+      ],
+      "hints": [
+        "You need the lens and focal points before any rays.",
+        "The image is where the rays meet."
+      ],
+      "solution": "Set up, two rays, crossing point, then describe the image."
+    },
+    {
+      "id": "g9-w29-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "opt.refraction",
+      "outcome": "o2",
+      "prompt": "Explain why a straw in a glass of water looks bent at the surface.",
+      "model": "Light from the underwater part of the straw travels up through the water and into the air. At the surface it speeds up and bends away from the normal. Your eye and brain assume light travels in straight lines, so they trace the rays back to a point higher than where the straw really is. The underwater part of the straw therefore seems raised, and the straw looks bent at the surface.",
+      "rubric": [
+        "Light from the straw passes from water into air.",
+        "It speeds up and bends away from the normal at the surface.",
+        "The brain traces rays back in straight lines.",
+        "So the underwater part appears higher, and the straw looks bent."
+      ],
+      "hints": [
+        "Which way does light travel from the underwater part to your eye?",
+        "What happens to its speed and direction at the surface?",
+        "How does your brain decide where the light came from?",
+        "So where does the straw seem to be?"
+      ],
+      "solution": "Refraction at the surface makes the underwater part appear higher."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w29-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.reflection",
+      "outcome": "o1",
+      "prompt": "A ray hits a mirror at an angle of incidence of 25°. What is the angle of reflection?",
+      "answer": {
+        "value": 25,
+        "unit": "deg",
+        "tolerance": 0.02
+      },
+      "check": "25",
+      "hints": [
+        "Law of reflection.",
+        "Angle of reflection = angle of incidence.",
+        "25°.",
+        "25°."
+      ],
+      "solution": "25°."
+    },
+    {
+      "id": "g9-w29-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.refraction",
+      "outcome": "o2",
+      "prompt": "Light travels at $2.25 \\times 10^8$ m/s in a material. What is its refractive index? ($c = 3.0 \\times 10^8$ m/s)",
+      "answer": {
+        "value": 1.333,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "3.0e8/2.25e8",
+      "hints": [
+        "$n = c/v$.",
+        "$3.0/2.25$.",
+        "1.33.",
+        "n ≈ 1.33 (water)."
+      ],
+      "solution": "n ≈ 1.33 (water)."
+    },
+    {
+      "id": "g9-w29-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.refraction",
+      "outcome": "o3",
+      "prompt": "A converging lens has $f = 15$ cm. An object is 30 cm away. Where does the image form?",
+      "answer": {
+        "value": 30,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "1/(1/15-1/30)",
+      "hints": [
+        "$\\dfrac1v = \\dfrac1{15} - \\dfrac1{30}$.",
+        "$= \\dfrac1{30}$.",
+        "v = 30 cm.",
+        "v = 30 cm (object at 2f gives image at 2f, same size)."
+      ],
+      "solution": "v = 30 cm (object at 2f gives image at 2f, same size)."
+    },
+    {
+      "id": "g9-w29-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "opt.refraction",
+      "outcome": "o4",
+      "prompt": "A camera lens forms an image of a distant mountain on the sensor. What is the image like?",
+      "options": [
+        {
+          "text": "Real, inverted and smaller",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Virtual and upright",
+          "feedback": "It can be caught on a sensor, so it's real."
+        },
+        {
+          "text": "Real and magnified",
+          "feedback": "A distant object gives a small image."
+        },
+        {
+          "text": "Virtual and magnified",
+          "feedback": "That's a magnifying glass."
+        }
+      ],
+      "hints": [
+        "Can the image be projected onto a surface?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Real, inverted, smaller."
+    }
+  ],
+  "prediction": {
+    "control": "object",
+    "setup": "The focal length stays at 70. You will change the distance of the object from the lens.",
+    "explain": "By the lens equation $\\dfrac1f = \\dfrac1u + \\dfrac1v$, moving the object further away brings the image in towards the focal point and makes it smaller; moving the object in towards F pushes the image further away and makes it larger."
+  },
+  "investigation": {
+    "question": "How does the image distance depend on the object distance for a converging lens?",
+    "independent": "1/u: one divided by the object distance (1/m)",
+    "dependent": "1/v: one divided by the image distance (1/m)",
+    "controlled": [
+      "Same lens (a magnifying glass works)",
+      "Sharp image each time",
+      "Distances measured from the centre of the lens"
+    ],
+    "method": [
+      "In a dim room, place a small bright object (an LED torch behind a cut-out shape) on a table.",
+      "Put the lens in front of it and move a sheet of white card behind the lens until the image is sharp.",
+      "Measure the object distance u and image distance v. Work out 1/u and 1/v.",
+      "Repeat for at least five object distances."
+    ],
+    "safety": "Never use a lens to focus sunlight, and never look at the Sun or a bright lamp through it.",
+    "columns": [
+      {
+        "name": "1/u",
+        "unit": "1/m"
+      },
+      {
+        "name": "1/v",
+        "unit": "1/m"
+      }
+    ],
+    "analysis": "Fit a straight line. The lens equation rearranges to $\\dfrac1v = -\\dfrac1u + \\dfrac1f$, so the gradient should be close to $-1$ and the intercept equals $1/f$. Work out the focal length from your intercept."
+  },
+  "vocabulary": [
+    [
+      "Normal",
+      "A line at 90° to a surface, from which angles are measured."
+    ],
+    [
+      "Refraction",
+      "The change in direction of light as it changes speed between materials."
+    ],
+    [
+      "Refractive index",
+      "How much a material slows light: $n = c/v$."
+    ],
+    [
+      "Focal length",
+      "The distance from a lens to the point where parallel rays meet."
+    ],
+    [
+      "Real image",
+      "An image formed where rays actually meet; it can be projected onto a screen."
+    ],
+    [
+      "Virtual image",
+      "An image that rays only appear to come from; it can't be projected."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a swimming pool looks shallower than it really is.",
+    "a": "Asha: \"Light from the bottom bends away from the normal as it leaves the water, so it seems to come from a point higher than the real bottom.\"",
+    "b": "Ben: \"The water magnifies the floor, making it look closer.\"",
+    "better": "a",
+    "why": "Asha is right. It's the same refraction that makes a straw look bent. Divers and swimmers misjudge depth for this reason."
+  },
+  "puzzle": {
+    "question": "Optical fibres carry internet data as pulses of light through glass thinner than a hair, even around bends. How can light stay trapped inside a bent glass fibre?",
+    "approach": "By total internal reflection. Light inside the glass core hits the boundary with the outer cladding (which has a lower refractive index) at a large angle. If the angle is bigger than the critical angle $C$, where $\\sin C = n_{\\text{cladding}}/n_{\\text{core}}$, no light escapes: it is all reflected back in. The light zig-zags along the fibre, even around gentle bends."
+  }
+}

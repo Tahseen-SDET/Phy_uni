@@ -1,0 +1,474 @@
+{
+  "id": "g9-w32",
+  "year": "g9",
+  "week": 32,
+  "title": "Electrical energy",
+  "unit": "Light and electricity",
+  "sim": "circuit",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "el.energy",
+    "el.cost"
+  ],
+  "prerequisites": [
+    "el.resistance",
+    "en.power"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate electrical power with $P = VI$ and $P = I^2R$."
+    },
+    {
+      "id": "o2",
+      "text": "I can calculate energy transferred with $E = Pt$ and $E = VIt$."
+    },
+    {
+      "id": "o3",
+      "text": "I can calculate the cost of electricity using kilowatt-hours."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how fuses work and why electricity is transmitted at high voltage."
+    }
+  ],
+  "hook": {
+    "question": "A 2 kW heater and a 10 W LED bulb each run for an hour. How many hours could the LED run on the energy the heater used?",
+    "reveal": "200 hours. Energy = power × time: the heater uses 2 kWh, while the LED uses only 0.01 kWh each hour."
+  },
+  "coreIdea": "Electrical **power** is the rate at which energy is transferred: $P = VI$. Using $V = IR$, this can also be written $P = I^2R$ or $P = V^2/R$. The energy transferred in a time $t$ is $E = Pt = VIt$.\\n\\nElectricity companies measure energy in **kilowatt-hours**: 1 kWh is the energy a 1 kW appliance uses in 1 hour, equal to 3.6 million joules. Cost = energy in kWh × price per kWh. A **fuse** contains a thin wire that melts if the current gets too high, breaking the circuit before wires overheat and cause a fire. Power stations send electricity across the country at very high voltages: for the same power, a higher voltage means a lower current, and heating losses in the cables ($I^2R$) fall dramatically.",
+  "explanation": [
+    "$P = VI$; use $P = I^2R$ when you know the current and resistance.",
+    "Energy in joules: $E = Pt$ with $P$ in W and $t$ in s.",
+    "Energy in kWh: power in kW × time in hours. 1 kWh = $3.6 \\times 10^6$ J.",
+    "Cost = kWh × price per kWh.",
+    "Choose a fuse rated a little above the normal current: find $I = P/V$, then pick the next fuse up (3 A, 5 A or 13 A in many plugs)."
+  ],
+  "keyEquations": [
+    {
+      "tex": "P = VI = I^2R = \\dfrac{V^2}{R}",
+      "meaning": "Electrical power."
+    },
+    {
+      "tex": "E = Pt = VIt",
+      "meaning": "Energy transferred."
+    },
+    {
+      "tex": "1\\ \\text{kWh} = 3.6 \\times 10^6\\ \\text{J}",
+      "meaning": "Kilowatt-hours."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "An appliance with a higher voltage rating always uses more energy.",
+      "whyWrong": "Energy depends on power and time; power depends on both voltage and current. A 230 V lamp can use less energy than a 12 V car starter motor."
+    },
+    {
+      "id": "m2",
+      "claim": "Fuses protect people from electric shocks.",
+      "whyWrong": "Fuses protect wiring and appliances from overheating. A shock can kill with far less current than blows a fuse; residual-current devices (RCDs) are what protect people."
+    },
+    {
+      "id": "m3",
+      "claim": "High-voltage power lines waste more energy because the voltage is higher.",
+      "whyWrong": "For the same power, higher voltage means lower current, and cable losses depend on $I^2R$. Raising the voltage cuts the losses enormously."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "An electric kettle",
+      "situation": "A kettle runs on 230 V and draws 10 A. What is its power?",
+      "steps": [
+        "$P = VI = 230 \\times 10$.",
+        "= 2300 W = 2.3 kW."
+      ],
+      "answer": "2.3 kW"
+    },
+    {
+      "title": "A lamp left on",
+      "situation": "A 60 W bulb is left on for 5 hours. How much energy does it use, in kWh and in joules?",
+      "steps": [
+        "In kWh: $0.06 \\times 5 = 0.3$ kWh.",
+        "In joules: $0.3 \\times 3.6 \\times 10^6 = 1.08 \\times 10^6$ J."
+      ],
+      "answer": "0.3 kWh, about 1.1 MJ"
+    },
+    {
+      "title": "A monthly bill",
+      "situation": "A 2 kW heater runs for 3 hours a day for 30 days. Electricity costs ₹8 per kWh. What does it cost?",
+      "steps": [
+        "Energy: $2 \\times 3 \\times 30 = 180$ kWh.",
+        "Cost: $180 \\times 8 = ₹1440$."
+      ],
+      "answer": "₹1440",
+      "commonSlip": "Forgetting to convert watts to kilowatts."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w32-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.energy",
+      "outcome": "o1",
+      "prompt": "A toaster runs on 230 V and draws 4 A. What is its power?",
+      "answer": {
+        "value": 920,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "230*4",
+      "hints": [
+        "$P = VI$.",
+        "$230 \\times 4$.",
+        "920 W.",
+        "P = 920 W."
+      ],
+      "solution": "P = 920 W."
+    },
+    {
+      "id": "g9-w32-p2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.energy",
+      "outcome": "o1",
+      "prompt": "A current of 3 A flows through a 20 Ω resistor. What power is transferred?",
+      "answer": {
+        "value": 180,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "3^2*20",
+      "hints": [
+        "$P = I^2R$.",
+        "$3^2 \\times 20$.",
+        "180 W.",
+        "P = 180 W."
+      ],
+      "solution": "P = 180 W."
+    },
+    {
+      "id": "g9-w32-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.energy",
+      "outcome": "o2",
+      "prompt": "A 1500 W hair dryer is used for 10 minutes. How much energy does it transfer, in joules?",
+      "answer": {
+        "value": 900000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "1500*600",
+      "hints": [
+        "Convert the time: 10 min = 600 s.",
+        "$E = Pt$.",
+        "$1500 \\times 600$.",
+        "900 000 J."
+      ],
+      "solution": "E = 900 kJ."
+    },
+    {
+      "id": "g9-w32-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.energy",
+      "outcome": "o3",
+      "prompt": "A 100 W television is on for 6 hours. How much energy does it use, in kWh?",
+      "answer": {
+        "value": 0.6,
+        "unit": "kWh",
+        "tolerance": 0.02
+      },
+      "check": "0.1*6",
+      "hints": [
+        "Convert to kW: 100 W = 0.1 kW.",
+        "Energy = kW × hours.",
+        "0.1 × 6.",
+        "0.6 kWh."
+      ],
+      "solution": "0.6 kWh."
+    },
+    {
+      "id": "g9-w32-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.energy",
+      "outcome": "o3",
+      "prompt": "A 2.5 kW water heater runs for 2 hours a day for 30 days. Electricity costs ₹8 per kWh. What is the cost, in rupees? (Give just the number.)",
+      "answer": {
+        "value": 1200,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "2.5*2*30*8",
+      "hints": [
+        "Energy per day: 2.5 × 2 = 5 kWh.",
+        "For 30 days: 150 kWh.",
+        "Cost = 150 × 8.",
+        "₹1200."
+      ],
+      "solution": "₹1200."
+    },
+    {
+      "id": "g9-w32-p6",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.energy",
+      "outcome": "o4",
+      "prompt": "What does a fuse do?",
+      "options": [
+        {
+          "text": "Melts and breaks the circuit if the current gets too high, preventing overheating and fire",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Stops people getting electric shocks",
+          "feedback": "It protects wiring; RCDs protect people.",
+          "misconception": "Fuses protect people from electric shocks."
+        },
+        {
+          "text": "Increases the voltage to the appliance",
+          "feedback": "No."
+        },
+        {
+          "text": "Stores charge for later",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "What happens to a thin wire when too much current flows?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Melts to break the circuit."
+    },
+    {
+      "id": "g9-w32-p7",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.energy",
+      "outcome": "o4",
+      "prompt": "Which fuse should be fitted in the plug of a 2300 W kettle running on 230 V? (Available: 3 A, 5 A, 13 A.)",
+      "options": [
+        {
+          "text": "13 A",
+          "correct": true,
+          "feedback": "Yes: the kettle draws 10 A, so you need the next fuse above that."
+        },
+        {
+          "text": "3 A",
+          "feedback": "It would blow straight away: the kettle draws 10 A."
+        },
+        {
+          "text": "5 A",
+          "feedback": "Still too small for 10 A."
+        },
+        {
+          "text": "No fuse is needed",
+          "feedback": "Fuses protect the cable from overheating."
+        }
+      ],
+      "hints": [
+        "First find the current: $I = P/V$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "13 A (the kettle draws 10 A)."
+    },
+    {
+      "id": "g9-w32-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.energy",
+      "outcome": "o4",
+      "prompt": "Explain why electricity is transmitted across the country at very high voltages.",
+      "model": "The power carried is $P = VI$. For the same power, stepping the voltage up makes the current much smaller. Cables have resistance, and the energy wasted heating them is $P = I^2R$, which depends on the square of the current. So a lower current cuts the losses dramatically: ten times the voltage means a tenth of the current and only a hundredth of the heating loss. Transformers step the voltage up at power stations and back down near homes.",
+      "rubric": [
+        "Power transmitted is $P = VI$.",
+        "Higher voltage means lower current for the same power.",
+        "Heating losses in cables are $I^2R$.",
+        "Lower current greatly reduces losses (by the square)."
+      ],
+      "hints": [
+        "Write the power equation.",
+        "For fixed power, what happens to the current if the voltage rises?",
+        "How do cable losses depend on current?",
+        "What does squaring do to the saving?"
+      ],
+      "solution": "Lower current means much lower $I^2R$ losses."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w32-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.energy",
+      "outcome": "o1",
+      "prompt": "A device runs on 12 V and draws 2 A. What is its power?",
+      "answer": {
+        "value": 24,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "12*2",
+      "hints": [
+        "$P = VI$.",
+        "12 × 2.",
+        "24 W.",
+        "24 W."
+      ],
+      "solution": "24 W."
+    },
+    {
+      "id": "g9-w32-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.energy",
+      "outcome": "o2",
+      "prompt": "A 40 W lamp is on for 2 hours. How much energy does it use, in joules?",
+      "answer": {
+        "value": 288000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "40*7200",
+      "hints": [
+        "2 h = 7200 s.",
+        "$E = Pt$.",
+        "40 × 7200.",
+        "288 000 J."
+      ],
+      "solution": "288 kJ."
+    },
+    {
+      "id": "g9-w32-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.energy",
+      "outcome": "o3",
+      "prompt": "A 3 kW oven runs for 4 hours. Electricity costs ₹7 per kWh. What is the cost, in rupees? (Give just the number.)",
+      "answer": {
+        "value": 84,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "3*4*7",
+      "hints": [
+        "Energy: 3 × 4 = 12 kWh.",
+        "Cost: 12 × 7.",
+        "₹84.",
+        "₹84."
+      ],
+      "solution": "₹84."
+    },
+    {
+      "id": "g9-w32-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.energy",
+      "outcome": "o4",
+      "prompt": "The current in a power cable doubles. What happens to the energy wasted heating the cable?",
+      "options": [
+        {
+          "text": "It becomes four times as big",
+          "correct": true,
+          "feedback": "Yes: losses depend on I²."
+        },
+        {
+          "text": "It doubles",
+          "feedback": "Losses depend on the square of the current."
+        },
+        {
+          "text": "It halves",
+          "feedback": "More current, more loss."
+        },
+        {
+          "text": "It stays the same",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Heating loss is $I^2R$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Four times as big."
+    }
+  ],
+  "prediction": {
+    "control": "voltage",
+    "setup": "The resistance stays at 6 Ω. You will change the battery voltage.",
+    "explain": "More voltage drives more current: $I = V/R$. The power $P = VI = V^2/R$ grows even faster: doubling the voltage doubles the current and quadruples the power."
+  },
+  "investigation": {
+    "question": "How much electrical energy does a kettle use to boil different amounts of water?",
+    "independent": "Volume of water (L)",
+    "dependent": "Energy used (kWh): from a plug-in energy meter, or power × time",
+    "controlled": [
+      "Same kettle",
+      "Water starting at the same temperature",
+      "Kettle cooled down between runs"
+    ],
+    "method": [
+      "Plug the kettle into a plug-in energy meter (or note its power rating and time each boil).",
+      "Boil 0.5 L of cold water and record the energy used.",
+      "Repeat with 0.75, 1.0, 1.25 and 1.5 L, starting each time with cold water and a cool kettle.",
+      "Record volume and energy."
+    ],
+    "safety": "Let an adult handle the kettle and boiling water. Keep the cable away from the edge of the worktop.",
+    "columns": [
+      {
+        "name": "Volume of water",
+        "unit": "L"
+      },
+      {
+        "name": "Energy used",
+        "unit": "kWh"
+      }
+    ],
+    "analysis": "Fit a straight line. The gradient is the energy per litre: compare it with $mc\\Delta T$ for 1 kg of water warmed by 80 °C (about 0.093 kWh). The intercept shows the energy that heats the kettle itself, and the efficiency is the theoretical energy ÷ the measured energy."
+  },
+  "vocabulary": [
+    [
+      "Electrical power",
+      "The rate of energy transfer in a circuit: $P = VI$."
+    ],
+    [
+      "Kilowatt-hour (kWh)",
+      "The energy used by a 1 kW appliance in 1 hour: $3.6 \times 10^6$ J."
+    ],
+    [
+      "Fuse",
+      "A thin wire that melts to break a circuit when the current is too high."
+    ],
+    [
+      "Earth wire",
+      "A safety wire that carries current to the ground if a metal case becomes live."
+    ],
+    [
+      "National grid",
+      "The network of cables and transformers that carries electricity from power stations to homes."
+    ],
+    [
+      "Transformer",
+      "A device that changes the voltage of an alternating supply."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a phone charger gets warm while charging.",
+    "a": "Asha: \"Some electrical energy is transferred to the thermal store of the charger's components, because current flows through resistance: $P = I^2R$.\"",
+    "b": "Ben: \"Electricity leaks out of the charger as heat, which means it's faulty.\"",
+    "better": "a",
+    "why": "Asha is right. All real components have resistance, so some energy is always dissipated as heat. A charger gets warm even when working normally; it is only a problem if it gets very hot."
+  },
+  "puzzle": {
+    "question": "A home's monthly electricity bill shows 250 units (kWh). How many 100 W bulbs could you run nonstop for a 30-day month on that energy? At ₹8 per unit, what does the month cost?",
+    "approach": "Each bulb uses $0.1 \\text{ kW} \\times 720 \\text{ h} = 72$ kWh per month, so 250 kWh would run about 3.5 bulbs nonstop. The bill is $250 \\times 8 = ₹2000$. Most of a typical home's use comes from heating and cooling (geysers, air conditioners) rather than lighting, especially now that LED bulbs use about a tenth of the power."
+  }
+}

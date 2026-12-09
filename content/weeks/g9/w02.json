@@ -1,0 +1,494 @@
+{
+  "id": "g9-w02",
+  "year": "g9",
+  "week": 2,
+  "title": "Equations of uniform acceleration",
+  "unit": "Physical quantities and motion",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted reference pack; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "kin.suvat"
+  ],
+  "prerequisites": [
+    "kin.accel",
+    "math.algebra"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can name the five quantities s, u, v, a and t and say which ones a problem gives."
+    },
+    {
+      "id": "o2",
+      "text": "I can choose the equation that links the four quantities in a problem."
+    },
+    {
+      "id": "o3",
+      "text": "I can solve problems about speeding up and slowing down, with units."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain when these equations stop being valid."
+    }
+  ],
+  "hook": {
+    "question": "A car brakes from 20 m/s and stops in 40 m. If it had been going twice as fast, 40 m/s, how far would it need to stop with the same brakes? Write your guess and your reason before reading on.",
+    "reveal": "It needs 160 m, four times as far, not twice. Stopping distance grows with the square of the speed. By Friday you will be able to show why from $v^2 = u^2 + 2as$."
+  },
+  "coreIdea": "When acceleration is constant, five quantities describe a straight-line journey: displacement $s$, initial velocity $u$, final velocity $v$, acceleration $a$ and time $t$. Each of the four equations below links four of them and leaves one out. If you know any three of the five, one equation gives you the fourth directly.\n\nThe equations only work when the acceleration stays the same for the whole stretch of motion. A car speeding up evenly, or an object falling with little air resistance, fits that well. A car in stop-start traffic does not.",
+  "explanation": [
+    "Start from the definition of acceleration: $a = \\dfrac{v - u}{t}$. Rearranged, it says $v = u + at$: every second, the velocity changes by $a$.",
+    "If velocity changes steadily, the average velocity is halfway between start and end, $\\tfrac{u+v}{2}$. Displacement is average velocity times time, so $s = \\tfrac{(u+v)}{2}t$.",
+    "Substituting $v = u + at$ into that gives $s = ut + \\tfrac12 at^2$. The first term is the distance you would cover at the starting speed; the second is the extra from speeding up.",
+    "Eliminating $t$ gives $v^2 = u^2 + 2as$. It is the fastest route when a problem says nothing about time, like braking distances.",
+    "Choose a positive direction first. A velocity or acceleration pointing the other way is negative. Braking means $a$ is negative when $u$ is positive."
+  ],
+  "keyEquations": [
+    {
+      "tex": "v = u + at",
+      "meaning": "No $s$: use when distance is not given or wanted."
+    },
+    {
+      "tex": "s = \\tfrac{(u+v)}{2}\\,t",
+      "meaning": "No $a$."
+    },
+    {
+      "tex": "s = ut + \\tfrac{1}{2}at^2",
+      "meaning": "No $v$."
+    },
+    {
+      "tex": "v^2 = u^2 + 2as",
+      "meaning": "No $t$."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "If the speed doubles, the stopping distance doubles.",
+      "whyWrong": "With $v = 0$, the equation $v^2 = u^2 + 2as$ gives $s = -u^2/2a$. Distance depends on $u^2$, so doubling $u$ makes $s$ four times larger for the same braking acceleration."
+    },
+    {
+      "id": "m2",
+      "claim": "Distance is just final speed × time.",
+      "whyWrong": "That only works when the speed is constant. When the object speeds up, it spends the early part of the journey moving slower, so you must use the average velocity $\\tfrac{u+v}{2}$, or $s = ut + \\tfrac12 at^2$."
+    },
+    {
+      "id": "m3",
+      "claim": "Acceleration can't be negative, because it is just how fast you speed up.",
+      "whyWrong": "Acceleration is a vector. If it points opposite to the chosen positive direction, it is negative. A braking car moving forward has a negative acceleration."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A cyclist speeding up",
+      "situation": "A cyclist starts at 2 m/s and accelerates at 0.5 m/s² for 8 s. How fast is she going at the end?",
+      "steps": [
+        "List what you know: $u = 2$ m/s, $a = 0.5$ m/s², $t = 8$ s. Wanted: $v$.",
+        "The quantity not involved is $s$, so use $v = u + at$.",
+        "$v = 2 + 0.5 \\times 8 = 2 + 4 = 6$ m/s."
+      ],
+      "answer": "6 m/s",
+      "commonSlip": "Writing $v = at = 4$ m/s and forgetting the starting velocity."
+    },
+    {
+      "title": "Braking distance",
+      "situation": "A car travelling at 25 m/s brakes with an acceleration of −5 m/s². How far does it travel before stopping?",
+      "steps": [
+        "Take forward as positive: $u = 25$ m/s, $v = 0$, $a = -5$ m/s². Wanted: $s$. Time is not mentioned.",
+        "Use $v^2 = u^2 + 2as$: $0 = 25^2 + 2(-5)s$.",
+        "$10s = 625$, so $s = 62.5$ m."
+      ],
+      "answer": "62.5 m",
+      "commonSlip": "Using $a = +5$ m/s², which gives a negative distance, and then dropping the minus sign without understanding why."
+    },
+    {
+      "title": "A dropped stone",
+      "situation": "A stone is dropped from rest down a well and hits the water 1.5 s later. Ignoring air resistance ($a = 9.8$ m/s² downward), how deep is the well?",
+      "steps": [
+        "Take downward as positive: $u = 0$, $a = 9.8$ m/s², $t = 1.5$ s. Wanted: $s$.",
+        "Final velocity is not given or wanted, so use $s = ut + \\tfrac12 at^2$.",
+        "$s = 0 + \\tfrac12 \\times 9.8 \\times 1.5^2 = 4.9 \\times 2.25 \\approx 11$ m."
+      ],
+      "answer": "About 11 m",
+      "commonSlip": "Forgetting to square the time, which gives 7.35 m."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w02-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o1",
+      "prompt": "A train starts from rest and reaches 30 m/s after 60 s. Which quantities does this problem give you?",
+      "options": [
+        {
+          "text": "$u$, $v$ and $t$",
+          "correct": true,
+          "feedback": "Yes. \"From rest\" means $u = 0$, and that counts as a given value."
+        },
+        {
+          "text": "$v$ and $t$ only",
+          "feedback": "\"Starts from rest\" also tells you something. What is the initial velocity?",
+          "misconception": "Missing hidden givens such as 'from rest'."
+        },
+        {
+          "text": "$u$, $a$ and $t$",
+          "feedback": "The acceleration is not stated. You could work it out, but it is not given."
+        },
+        {
+          "text": "$s$, $v$ and $t$",
+          "feedback": "Nothing in the question tells you the distance."
+        }
+      ],
+      "hints": [
+        "Read each phrase and ask: which letter does this give a value to?",
+        "\"Starts from rest\" is a value in disguise.",
+        "Givens: $u = 0$, $v = 30$ m/s, $t = 60$ s."
+      ],
+      "solution": "\"Starts from rest\" gives $u = 0$. \"Reaches 30 m/s\" gives $v$, and \"after 60 s\" gives $t$. So the givens are $u$, $v$ and $t$."
+    },
+    {
+      "id": "g9-w02-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "A car moving at 5 m/s speeds up at 2 m/s² for 4 s. How far does it travel in that time?",
+      "answer": {
+        "value": 36,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "5*4 + 0.5*2*4^2",
+      "hints": [
+        "Which quantities do you know, and which do you want?",
+        "You know $u$, $a$ and $t$ and want $s$. Which equation links exactly those four?",
+        "$s = ut + \\tfrac12 at^2$. Work out $ut$ first.",
+        "$ut = 20$ m and $\\tfrac12 at^2 = \\tfrac12 \\times 2 \\times 16 = 16$ m, so $s = 36$ m."
+      ],
+      "solution": "$u = 5$ m/s, $a = 2$ m/s², $t = 4$ s. Using $s = ut + \\tfrac12 at^2 = 5 \\times 4 + \\tfrac12 \\times 2 \\times 4^2 = 20 + 16 = 36$ m."
+    },
+    {
+      "id": "g9-w02-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "A sprinter accelerates from rest at 3.2 m/s². How fast is she moving after covering 10 m?",
+      "answer": {
+        "value": 8,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*3.2*10)",
+      "hints": [
+        "Is time given or wanted? If not, which equation leaves out $t$?",
+        "Use $v^2 = u^2 + 2as$ with $u = 0$.",
+        "$v^2 = 2 \\times 3.2 \\times 10 = 64$.",
+        "$v = \\sqrt{64} = 8$ m/s."
+      ],
+      "solution": "No time is involved, so use $v^2 = u^2 + 2as = 0 + 2 \\times 3.2 \\times 10 = 64$, giving $v = 8$ m/s."
+    },
+    {
+      "id": "g9-w02-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "A bus travelling at 18 m/s brakes evenly and stops in 6 s. What is its acceleration? Take the direction of motion as positive.",
+      "answer": {
+        "value": -3,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(0-18)/6",
+      "hints": [
+        "Which equation links $u$, $v$, $a$ and $t$?",
+        "$v = u + at$ with $v = 0$.",
+        "$0 = 18 + 6a$.",
+        "$a = -18/6 = -3$ m/s². The minus sign means the acceleration points backwards."
+      ],
+      "solution": "$v = u + at$ gives $0 = 18 + a \\times 6$, so $a = -3$ m/s². The negative sign shows the acceleration is opposite to the motion: the bus is slowing down."
+    },
+    {
+      "id": "g9-w02-p5",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o2",
+      "prompt": "Put these steps for solving a constant-acceleration problem in a sensible order.",
+      "items": [
+        "Choose which direction counts as positive.",
+        "Write down the values of the known quantities, with signs and units.",
+        "Identify the quantity you want and the one that is not involved.",
+        "Pick the equation that leaves out the uninvolved quantity.",
+        "Substitute, solve, and check that the answer makes physical sense."
+      ],
+      "hints": [
+        "Signs depend on a decision you must make before writing any values.",
+        "You can only choose an equation once you know which quantity is missing."
+      ],
+      "solution": "Direction first, so that every value gets the right sign. Then list knowns, spot the wanted and missing quantities, choose the equation, and finally solve and sanity-check."
+    },
+    {
+      "id": "g9-w02-p6",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "Ravi's solution: \"A ball is thrown straight up at 12 m/s. How high does it rise?\" Which line contains the mistake?",
+      "lines": [
+        "Take upwards as positive: $u = 12$ m/s, $v = 0$ at the top.",
+        "Gravity pulls down, so $a = +9.8$ m/s².",
+        "$v^2 = u^2 + 2as$ gives $0 = 144 + 2(9.8)s$.",
+        "$s = -144/19.6 = -7.3$ m, so the height is 7.3 m."
+      ],
+      "wrong": 1,
+      "feedback": "Gravity points downwards, which Ravi chose as negative, so $a = -9.8$ m/s². His negative height in line 4 was the warning sign. With the right sign, $s = +7.3$ m.",
+      "hints": [
+        "Check each sign against the direction chosen in line 1.",
+        "Which way does gravity point, and which way is positive?"
+      ],
+      "solution": "Line 2 is wrong. Up is positive, gravity acts down, so $a = -9.8$ m/s². Then $0 = 144 - 19.6s$ and $s = 7.3$ m."
+    },
+    {
+      "id": "g9-w02-p7",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o1",
+      "prompt": "A trolley starts from rest and accelerates uniformly. Which shape is its distance–time graph?",
+      "axes": "distance (up) against time (across)",
+      "shapes": [
+        "rising-line",
+        "rising-curve-up",
+        "rising-curve-down",
+        "flat"
+      ],
+      "answer": "rising-curve-up",
+      "feedback": "Correct. $s = \\tfrac12 at^2$ is a parabola: the trolley covers more distance in each second than in the one before, so the graph gets steeper.",
+      "shapeFeedback": {
+        "rising-line": "A straight line means equal distances in equal times, which is constant speed. This trolley is speeding up.",
+        "rising-curve-down": "That shape means the trolley is slowing down.",
+        "flat": "A flat line means the trolley isn't moving."
+      },
+      "hints": [
+        "Does the trolley cover the same distance every second, or more each second?",
+        "The gradient of a distance–time graph is the speed. Is the speed rising?"
+      ],
+      "solution": "The speed rises steadily, so the gradient of the distance–time graph increases: a curve that gets steeper, $s = \\tfrac12 at^2$."
+    },
+    {
+      "id": "g9-w02-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "A friend uses $s = ut + \\tfrac12 at^2$ to find how far a parachutist falls in the 20 s after jumping. Explain why the answer will be wrong.",
+      "model": "The equations assume constant acceleration. A parachutist's acceleration starts near $9.8$ m/s² but falls as air resistance grows with speed; within about 10–15 s she reaches terminal velocity, where acceleration is zero. Using $a = 9.8$ m/s² for all 20 s greatly overestimates the speed and the distance (it predicts about 1960 m; a real skydiver falls less than half of that in 20 s).",
+      "rubric": [
+        "States that the equations need constant acceleration.",
+        "Explains that air resistance increases with speed, so the acceleration falls.",
+        "Mentions terminal velocity (acceleration becomes zero).",
+        "Says the calculation overestimates the distance."
+      ],
+      "hints": [
+        "What do all four equations assume about $a$?",
+        "What happens to air resistance as the parachutist speeds up?",
+        "What is the acceleration once the forces balance?",
+        "So $a$ is not constant: the formula overestimates both speed and distance."
+      ],
+      "solution": "The equations need constant acceleration; the parachutist's acceleration falls to zero as drag grows, so the formula overestimates the distance."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w02-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "A skateboarder rolls down a slope, starting at 1 m/s and accelerating at 1.5 m/s² for 6 s. What is her final speed?",
+      "answer": {
+        "value": 10,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "1 + 1.5*6",
+      "hints": [
+        "No distance is involved.",
+        "Use $v = u + at$.",
+        "$v = 1 + 1.5 \\times 6$.",
+        "$v = 10$ m/s."
+      ],
+      "solution": "$v = u + at = 1 + 1.5 \\times 6 = 10$ m/s."
+    },
+    {
+      "id": "g9-w02-e2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o2",
+      "prompt": "A plane lands at 70 m/s and must stop on the runway. You know the braking acceleration and want the length of runway needed. Which equation goes straight to the answer?",
+      "options": [
+        {
+          "text": "$v^2 = u^2 + 2as$",
+          "correct": true,
+          "feedback": "Yes. Time is neither given nor wanted, and this is the equation without $t$."
+        },
+        {
+          "text": "$v = u + at$",
+          "feedback": "This one has no $s$, and $s$ is what you want.",
+          "misconception": "Choosing an equation without checking which quantity it leaves out."
+        },
+        {
+          "text": "$s = ut + \\tfrac12 at^2$",
+          "feedback": "This needs $t$, which you don't know. You would have to find it first."
+        },
+        {
+          "text": "$s = vt$",
+          "feedback": "That is only for constant speed. The plane is slowing down.",
+          "misconception": "Distance is just final speed × time."
+        }
+      ],
+      "hints": [
+        "List $u$, $v$, $a$ and the wanted quantity. Which one is missing?",
+        "Time is not involved."
+      ],
+      "solution": "Knowns: $u = 70$ m/s, $v = 0$, $a$. Wanted: $s$. Time is not involved, so $v^2 = u^2 + 2as$."
+    },
+    {
+      "id": "g9-w02-e3",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "A car brakes from 30 m/s to rest over a distance of 75 m. Find its acceleration, taking the direction of motion as positive.",
+      "answer": {
+        "value": -6,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(0 - 30^2)/(2*75)",
+      "hints": [
+        "Time is not mentioned.",
+        "Use $v^2 = u^2 + 2as$ with $v = 0$.",
+        "$0 = 900 + 150a$.",
+        "$a = -900/150 = -6$ m/s²."
+      ],
+      "solution": "$0 = 30^2 + 2a(75)$, so $a = -900/150 = -6$ m/s²."
+    },
+    {
+      "id": "g9-w02-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "For which of these can you use the constant-acceleration equations with good accuracy?",
+      "options": [
+        {
+          "text": "A ball rolling down a short, smooth ramp",
+          "correct": true,
+          "feedback": "Yes. Its acceleration is almost constant along the ramp."
+        },
+        {
+          "text": "A car driving through city traffic",
+          "feedback": "Its acceleration keeps changing as it speeds up, slows and stops."
+        },
+        {
+          "text": "A feather falling through the air",
+          "feedback": "Air resistance quickly balances its weight, so the acceleration does not stay constant.",
+          "misconception": "All falling objects have constant acceleration g."
+        },
+        {
+          "text": "A rocket whose engines get stronger as it climbs",
+          "feedback": "Changing thrust and decreasing mass mean the acceleration changes."
+        }
+      ],
+      "hints": [
+        "The equations need $a$ to stay the same for the whole motion.",
+        "Which situation has the steadiest forces?"
+      ],
+      "solution": "Only the ball on a short smooth ramp has close to constant acceleration."
+    }
+  ],
+  "prediction": {
+    "control": "push",
+    "setup": "The cart starts from rest with friction and mass fixed. You will increase the push.",
+    "explain": "A bigger push gives a bigger net force, so the acceleration rises, as $a = (F_{\\text{push}} - F_{\\text{friction}})/m$. Because $s = \\tfrac12 at^2$, the cart also covers more distance in the same time."
+  },
+  "investigation": {
+    "question": "How does the distance a ball rolls from rest down a ramp depend on the time it has been rolling?",
+    "independent": "Time since release (s)",
+    "dependent": "Distance travelled down the ramp (m)",
+    "controlled": [
+      "Same ball",
+      "Same ramp angle",
+      "Ball released from rest, not pushed",
+      "Same release point"
+    ],
+    "method": [
+      "Set a smooth plank or curtain rail at a gentle slope (about 5°) and mark distances every 0.25 m from the top.",
+      "Release the ball from rest at the top and time how long it takes to reach each mark. Use a phone stopwatch or the Stopwatch lab.",
+      "Repeat each timing three times and take the mean.",
+      "Enter distance against time in the data notebook."
+    ],
+    "safety": "Keep the slope low and the ball on the floor or a table with a soft stop at the end. Clear the floor so nobody trips.",
+    "columns": [
+      {
+        "name": "Time",
+        "unit": "s"
+      },
+      {
+        "name": "Distance",
+        "unit": "m"
+      }
+    ],
+    "analysis": "Use a power-law fit. If the acceleration is constant, distance should grow with the square of time ($n \\approx 2$). Then plot distance against time² and find the gradient, which equals $\\tfrac12 a$.",
+    "sensorLab": "stopwatch"
+  },
+  "vocabulary": [
+    [
+      "Displacement (s)",
+      "Distance moved in a stated direction from the starting point. It is a vector."
+    ],
+    [
+      "Initial velocity (u)",
+      "Velocity at the start of the time interval being studied."
+    ],
+    [
+      "Final velocity (v)",
+      "Velocity at the end of the time interval."
+    ],
+    [
+      "Uniform acceleration",
+      "Acceleration that stays the same in size and direction throughout the motion."
+    ],
+    [
+      "Deceleration",
+      "Everyday word for slowing down. In equations it appears as a negative acceleration."
+    ],
+    [
+      "Average velocity",
+      "Total displacement divided by total time. For uniform acceleration it equals $(u+v)/2$."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a car going twice as fast needs a much longer distance to stop.",
+    "a": "Asha: \"At double the speed the car covers twice the distance every second, and it also takes twice as long to stop, so the stopping distance is 2 × 2 = 4 times as long.\"",
+    "b": "Ben: \"At double the speed the car has twice as much speed to lose, so it needs twice the distance.\"",
+    "better": "a",
+    "why": "Asha is right. With the same braking acceleration, the stopping time doubles and the average speed doubles too, so the distance is four times as far. That matches $s = u^2/2|a|$. Ben forgets that the time also doubles.",
+    "misconception": "If the speed doubles, the stopping distance doubles."
+  },
+  "puzzle": {
+    "question": "Highway codes print stopping distances as \"thinking distance + braking distance\". Why does the thinking distance grow in proportion to speed, while the braking distance grows much faster?",
+    "approach": "During the thinking time (about 0.7 s) the car moves at constant speed, so thinking distance = speed × reaction time, proportional to $u$. Braking happens at a roughly constant deceleration, so braking distance = $u^2/2|a|$, proportional to $u^2$. At high speed the braking term dominates, which is why speed limits near schools save lives."
+  }
+}

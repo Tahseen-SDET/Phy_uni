@@ -1,0 +1,515 @@
+{
+  "id": "g9-w24",
+  "year": "g9",
+  "week": 24,
+  "title": "Resonance",
+  "unit": "Oscillations and sound",
+  "sim": "pendulum",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "osc.resonance"
+  ],
+  "prerequisites": [
+    "osc.shm",
+    "wave.speed"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can define natural frequency and resonance."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain how pushing at the natural frequency builds up a large amplitude."
+    },
+    {
+      "id": "o3",
+      "text": "I can give useful and harmful examples of resonance."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how damping reduces resonance."
+    }
+  ],
+  "hook": {
+    "question": "How can a child on a swing go higher and higher with only small pushes?",
+    "reveal": "Each push comes at exactly the right moment, once per swing, matching the swing's natural frequency. Energy builds up swing after swing. That is resonance."
+  },
+  "coreIdea": "Every object that can oscillate has a **natural frequency**: the frequency it vibrates at when disturbed and left alone. A pendulum's is $f_0 = \\frac{1}{2\\pi}\\sqrt{g/L}$; a mass on a spring's is $f_0 = \\frac{1}{2\\pi}\\sqrt{k/m}$.\\n\\nIf a repeated push (a **driving force**) has the same frequency as the natural frequency, each push adds energy at just the right moment, and the amplitude grows large. This is **resonance**. Pushing at other frequencies sometimes adds energy and sometimes takes it away, so the amplitude stays small. **Damping** (friction, air resistance, shock absorbers) removes energy each cycle and limits how large the resonance gets.",
+  "explanation": [
+    "Find the natural frequency $f_0$ of the system.",
+    "A driving force at frequency $f$ makes the object oscillate at $f$.",
+    "When $f = f_0$, energy is added in step every cycle and the amplitude becomes large: resonance.",
+    "A graph of amplitude against driving frequency has a peak at $f_0$. More damping makes the peak lower and broader.",
+    "Air in pipes and bottles also resonates: a pipe closed at one end has $f \\approx v/4L$, which is how wind instruments make their notes."
+  ],
+  "keyEquations": [
+    {
+      "tex": "f_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{g}{L}}",
+      "meaning": "Natural frequency of a pendulum."
+    },
+    {
+      "tex": "f_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}",
+      "meaning": "Natural frequency of a mass on a spring."
+    },
+    {
+      "tex": "f \\approx \\dfrac{v}{4L}",
+      "meaning": "Lowest resonance of a pipe closed at one end."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Resonance happens whenever something vibrates.",
+      "whyWrong": "Resonance means a large response when the driving frequency matches the natural frequency. A forced vibration at other frequencies stays small."
+    },
+    {
+      "id": "m2",
+      "claim": "A harder push always makes a swing go higher, whatever the timing.",
+      "whyWrong": "Timing matters most. A push against the motion takes energy out; small pushes at the right moment beat big pushes at the wrong one."
+    },
+    {
+      "id": "m3",
+      "claim": "Damping changes the natural frequency a lot.",
+      "whyWrong": "Damping mainly lowers and broadens the resonance peak; the frequency of the peak moves only slightly."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Pushing a swing",
+      "situation": "A swing's ropes are 2.5 m long. How often should you push it for resonance? Take g = 9.8 m/s².",
+      "steps": [
+        "$f_0 = \\frac{1}{2\\pi}\\sqrt{9.8/2.5} = \\frac{1}{2\\pi} \\times 1.98$.",
+        "$f_0 \\approx 0.315$ Hz, so push about every $1/0.315 \\approx 3.2$ s."
+      ],
+      "answer": "Once every 3.2 s"
+    },
+    {
+      "title": "A spring system",
+      "situation": "A 2.0 kg mass hangs on a spring with $k = 200$ N/m. What is its natural frequency?",
+      "steps": [
+        "$f_0 = \\frac{1}{2\\pi}\\sqrt{200/2.0} = \\frac{10}{2\\pi}$.",
+        "≈ 1.6 Hz."
+      ],
+      "answer": "About 1.6 Hz"
+    },
+    {
+      "title": "A bottle note",
+      "situation": "Air in a bottle has a column 0.20 m long. What is its lowest resonant frequency? Take the speed of sound in air as 340 m/s.",
+      "steps": [
+        "$f \\approx v/4L = 340/(4 \\times 0.20)$.",
+        "= 425 Hz."
+      ],
+      "answer": "About 425 Hz"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w24-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o1",
+      "prompt": "When does resonance occur?",
+      "options": [
+        {
+          "text": "When the driving frequency equals the natural frequency",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Whenever an object vibrates",
+          "feedback": "Only when the frequencies match.",
+          "misconception": "Resonance happens whenever something vibrates."
+        },
+        {
+          "text": "When the amplitude is small",
+          "feedback": "Resonance produces a large amplitude."
+        },
+        {
+          "text": "When damping is large",
+          "feedback": "Damping reduces resonance."
+        }
+      ],
+      "hints": [
+        "Think about pushing a swing at the right moment.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Driving frequency = natural frequency."
+    },
+    {
+      "id": "g9-w24-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o1",
+      "prompt": "What is the natural frequency of a 1.0 m pendulum? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 0.498,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(9.8/1.0)/(2*pi)",
+      "hints": [
+        "$f_0 = \\frac{1}{2\\pi}\\sqrt{g/L}$.",
+        "$\\sqrt{9.8} \\approx 3.13$.",
+        "$3.13/2\\pi$.",
+        "About 0.50 Hz."
+      ],
+      "solution": "$f_0 \\approx 0.50$ Hz."
+    },
+    {
+      "id": "g9-w24-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "osc.resonance",
+      "outcome": "o1",
+      "prompt": "A 0.5 kg mass hangs on a spring with $k = 50$ N/m. What is its natural frequency?",
+      "answer": {
+        "value": 1.59,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(50/0.5)/(2*pi)",
+      "hints": [
+        "$f_0 = \\frac{1}{2\\pi}\\sqrt{k/m}$.",
+        "$\\sqrt{100} = 10$.",
+        "$10/2\\pi$.",
+        "About 1.6 Hz."
+      ],
+      "solution": "$f_0 \\approx 1.6$ Hz."
+    },
+    {
+      "id": "g9-w24-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o2",
+      "prompt": "To make a swing go higher, how should you push it?",
+      "options": [
+        {
+          "text": "Once per swing, in time with its motion",
+          "correct": true,
+          "feedback": "Yes: matching its natural frequency."
+        },
+        {
+          "text": "As hard as possible, at random moments",
+          "feedback": "Badly timed pushes can take energy away.",
+          "misconception": "A harder push always makes a swing go higher, whatever the timing."
+        },
+        {
+          "text": "Twice as often as it swings",
+          "feedback": "Every other push would oppose the motion."
+        },
+        {
+          "text": "Only when it's moving towards you",
+          "feedback": "That would push against its motion."
+        }
+      ],
+      "hints": [
+        "When does a push add energy to the swing?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Once per swing, in step."
+    },
+    {
+      "id": "g9-w24-p5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o3",
+      "prompt": "Which of these is a harmful effect of resonance?",
+      "options": [
+        {
+          "text": "A footbridge swaying dangerously when crowds walk across it",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "A guitar's body making its notes louder",
+          "feedback": "That's a useful effect."
+        },
+        {
+          "text": "Tuning a radio to one station",
+          "feedback": "Also useful."
+        },
+        {
+          "text": "An MRI scanner picking up signals from atoms",
+          "feedback": "Also useful."
+        }
+      ],
+      "hints": [
+        "Which one causes damage or danger?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The swaying bridge."
+    },
+    {
+      "id": "g9-w24-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "osc.resonance",
+      "outcome": "o1",
+      "prompt": "A pipe closed at one end is 0.85 m long. What is its lowest resonant frequency? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 100,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "340/(4*0.85)",
+      "hints": [
+        "$f \\approx v/4L$.",
+        "$340/(4 \\times 0.85)$.",
+        "340/3.4.",
+        "100 Hz."
+      ],
+      "solution": "f = 100 Hz."
+    },
+    {
+      "id": "g9-w24-p7",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "osc.resonance",
+      "outcome": "o2",
+      "prompt": "An oscillator is driven at different frequencies. Which graph shows its amplitude against driving frequency?",
+      "axes": "amplitude (up) against driving frequency (across)",
+      "shapes": [
+        "hump",
+        "rising-line",
+        "flat",
+        "valley"
+      ],
+      "answer": "hump",
+      "feedback": "Correct: the amplitude peaks at the natural frequency, the resonance peak.",
+      "shapeFeedback": {
+        "rising-line": "The amplitude doesn't keep growing with frequency; it peaks and falls again.",
+        "flat": "The response depends strongly on frequency.",
+        "valley": "Resonance is a peak, not a dip."
+      },
+      "hints": [
+        "Where is the amplitude largest?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A peak at the natural frequency."
+    },
+    {
+      "id": "g9-w24-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "osc.resonance",
+      "outcome": "o4",
+      "prompt": "Explain how dampers in tall buildings help keep them safe in earthquakes and strong winds.",
+      "model": "A tall building has natural frequencies at which it sways. Earthquakes and gusts of wind can push it at or near those frequencies, which could build up a dangerously large sway by resonance. Dampers, such as a huge pendulum or hydraulic shock absorbers, remove energy from the swaying every cycle, transferring it to heat. This keeps the amplitude of the resonance small, so the building moves much less.",
+      "rubric": [
+        "The building has natural frequencies of sway.",
+        "Earthquakes or wind can drive it near those frequencies, risking resonance.",
+        "Dampers remove energy each cycle (to heat).",
+        "This reduces the peak amplitude, making the sway smaller."
+      ],
+      "hints": [
+        "What is the building's natural frequency?",
+        "What could drive it at that frequency?",
+        "What do dampers do with energy?",
+        "What happens to the amplitude?"
+      ],
+      "solution": "Dampers remove energy, limiting the resonance amplitude."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w24-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o1",
+      "prompt": "What is an object's natural frequency?",
+      "options": [
+        {
+          "text": "The frequency it vibrates at when disturbed and left alone",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The highest frequency it can vibrate at",
+          "feedback": "No."
+        },
+        {
+          "text": "The frequency of the force pushing it",
+          "feedback": "That's the driving frequency."
+        },
+        {
+          "text": "Always 1 Hz",
+          "feedback": "It depends on the object."
+        }
+      ],
+      "hints": [
+        "Tap a wine glass and listen.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Its free vibration frequency."
+    },
+    {
+      "id": "g9-w24-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o1",
+      "prompt": "What is the natural frequency of a 0.25 m pendulum? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 0.9965,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(9.8/0.25)/(2*pi)",
+      "hints": [
+        "$f_0 = \\frac{1}{2\\pi}\\sqrt{g/L}$.",
+        "$\\sqrt{39.2} \\approx 6.26$.",
+        "About 1.0 Hz.",
+        "$f_0 \\approx 1.0$ Hz."
+      ],
+      "solution": "$f_0 \\approx 1.0$ Hz."
+    },
+    {
+      "id": "g9-w24-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o4",
+      "prompt": "What do a car's shock absorbers do?",
+      "options": [
+        {
+          "text": "Damp the oscillations, so the car doesn't keep bouncing after a bump",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Make the car resonate",
+          "feedback": "The opposite."
+        },
+        {
+          "text": "Raise the natural frequency a lot",
+          "feedback": "They mainly remove energy.",
+          "misconception": "Damping changes the natural frequency a lot."
+        },
+        {
+          "text": "Store energy to give it back later",
+          "feedback": "They turn it into heat."
+        }
+      ],
+      "hints": [
+        "What does damping do to energy?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Damp the oscillations."
+    },
+    {
+      "id": "g9-w24-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.resonance",
+      "outcome": "o2",
+      "prompt": "A singer holds a note and a wine glass shatters. What is the explanation?",
+      "options": [
+        {
+          "text": "The note matches the glass's natural frequency, so resonance builds up a large vibration",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The note is simply very loud",
+          "feedback": "Loudness alone rarely breaks glass; the matching frequency is the key.",
+          "misconception": "Resonance happens whenever something vibrates."
+        },
+        {
+          "text": "Sound makes the glass hotter",
+          "feedback": "Not enough to break it."
+        },
+        {
+          "text": "The singer's breath pushes the glass",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Why does the frequency of the note matter?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Resonance."
+    }
+  ],
+  "prediction": {
+    "control": "length",
+    "setup": "Gravity stays fixed. You will change the length of the pendulum.",
+    "explain": "Length sets the natural frequency: a longer pendulum has a lower natural frequency and a longer period. To drive it into resonance, you would push it less often."
+  },
+  "investigation": {
+    "question": "How does a pendulum respond when you shake its support at different frequencies?",
+    "independent": "Driving frequency (Hz): shakes per second",
+    "dependent": "Amplitude of the swing (cm)",
+    "controlled": [
+      "Same pendulum length (e.g. 0.5 m)",
+      "Same size of hand movement",
+      "Shake for the same time (20 s) before measuring"
+    ],
+    "method": [
+      "Hold the top of a 0.5 m string pendulum and move your hand side to side by about 2 cm.",
+      "Use a metronome app to set the shaking rate; frequency = beats per minute ÷ 60 (one shake per beat).",
+      "After 20 s, measure the size of the swing against a ruler.",
+      "Repeat for frequencies from 0.3 Hz to 1.5 Hz."
+    ],
+    "safety": "Use a soft bob and keep the swing clear of faces.",
+    "columns": [
+      {
+        "name": "Driving frequency",
+        "unit": "Hz"
+      },
+      {
+        "name": "Amplitude",
+        "unit": "cm"
+      }
+    ],
+    "analysis": "Look at the graph rather than a fitted line: where is the peak? Compare it with the natural frequency $f_0 = \\frac{1}{2\\pi}\\sqrt{g/L}$, which is about 0.70 Hz for 0.5 m."
+  },
+  "vocabulary": [
+    [
+      "Natural frequency",
+      "The frequency an object vibrates at when disturbed and left alone."
+    ],
+    [
+      "Resonance",
+      "A large amplitude produced when the driving frequency matches the natural frequency."
+    ],
+    [
+      "Driving force",
+      "A repeated push that forces an object to oscillate."
+    ],
+    [
+      "Damping",
+      "Loss of energy from an oscillation, usually to heat, which reduces its amplitude."
+    ],
+    [
+      "Amplitude",
+      "The size of an oscillation: its largest displacement."
+    ],
+    [
+      "Standing wave",
+      "A wave pattern in a string or pipe at resonance, with fixed points of no movement."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why soldiers are ordered to break step when marching across a bridge.",
+    "a": "Asha: \"Marching in step pushes the bridge at a steady frequency. If that matches the bridge's natural frequency, resonance could build up a dangerous sway.\"",
+    "b": "Ben: \"Soldiers' boots are heavy, and walking out of step spreads their weight out.\"",
+    "better": "a",
+    "why": "Asha is right. The danger isn't the soldiers' total weight, which is the same either way; it's the regular timing of their footsteps.",
+    "misconception": "A harder push always makes a swing go higher, whatever the timing."
+  },
+  "puzzle": {
+    "question": "London's Millennium Bridge wobbled sideways on its opening day in 2000. People naturally sway slightly from side to side as they walk, about once per second. How could a small wobble grow into a big one when nobody was trying to march in step?",
+    "approach": "The bridge happened to have a sideways natural frequency close to 1 Hz. A small sideways wobble made walkers adjust their steps to keep their balance, which unconsciously brought their swaying into step with the bridge. That pushed the bridge in time with its own motion, a feedback loop that built up resonance. Engineers fixed it by adding dampers."
+  }
+}

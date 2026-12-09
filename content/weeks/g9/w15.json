@@ -1,0 +1,499 @@
+{
+  "id": "g9-w15",
+  "year": "g9",
+  "week": 15,
+  "title": "Satellite orbit basics",
+  "unit": "Gravitation",
+  "sim": "orbit",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "grav.orbits"
+  ],
+  "prerequisites": [
+    "grav.law",
+    "dyn.circular"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain that an orbit is free fall combined with fast sideways motion."
+    },
+    {
+      "id": "o2",
+      "text": "I can derive and use $v = \\sqrt{GM/r}$ for circular orbits."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain why satellites further out move more slowly and take longer to orbit."
+    },
+    {
+      "id": "o4",
+      "text": "I can describe low Earth orbits and geostationary orbits and what they are used for."
+    }
+  ],
+  "hook": {
+    "question": "The International Space Station travels at about 7.7 km/s, and its engines are off most of the time. Why doesn't it fall down?",
+    "reveal": "It does fall, all the time. But it moves sideways so fast that Earth's curved surface drops away beneath it as quickly as it falls. That endless falling-and-missing is an orbit."
+  },
+  "coreIdea": "Imagine firing a cannonball horizontally from a high mountain. Faster shots land further away. At about 8 km/s, Earth's surface curves away as fast as the ball falls, and it never lands: it is in **orbit**.\\n\\nFor a circular orbit, gravity provides the centripetal force: $\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$, so $v = \\sqrt{\\dfrac{GM}{r}}$. The satellite's mass cancels. Here $r$ is measured from Earth's centre (Earth's radius plus the altitude). Further out, gravity is weaker, so orbits are slower and longer: the period $T = 2\\pi r/v$ grows with distance.",
+  "explanation": [
+    "Find $r$: Earth's radius ($6.37 \\times 10^6$ m) plus the altitude.",
+    "Gravity supplies the centripetal force: $GMm/r^2 = mv^2/r$.",
+    "Cancel $m$ and one $r$: $v^2 = GM/r$, so $v = \\sqrt{GM/r}$. For Earth, $GM = 3.98 \\times 10^{14}$ m³/s².",
+    "Period: $T = 2\\pi r/v$. Larger $r$ means a lower speed and a longer path, so a much longer period ($T^2 \\propto r^3$).",
+    "Low Earth orbit (a few hundred km up, period about 90 minutes) suits imaging and the space station; geostationary orbit (period 24 hours, $r \\approx 42\\,000$ km, above the equator) keeps a satellite over the same spot, ideal for TV and weather."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}",
+      "meaning": "Gravity provides the centripetal force."
+    },
+    {
+      "tex": "v = \\sqrt{\\dfrac{GM}{r}}",
+      "meaning": "Circular orbital speed."
+    },
+    {
+      "tex": "T = \\dfrac{2\\pi r}{v}",
+      "meaning": "Orbital period."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Satellites need their engines on to stay in orbit.",
+      "whyWrong": "Gravity alone keeps a satellite in orbit. Engines are used only to change orbit or to make up for the tiny air drag in low orbits."
+    },
+    {
+      "id": "m2",
+      "claim": "Heavier satellites must orbit faster.",
+      "whyWrong": "The satellite's mass cancels in $GMm/r^2 = mv^2/r$. A spanner dropped by an astronaut orbits alongside the station."
+    },
+    {
+      "id": "m3",
+      "claim": "Astronauts float because there is no gravity in orbit.",
+      "whyWrong": "Gravity at the station's height is about 90% of its surface value. Astronauts float because they and the station are falling together."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "The International Space Station",
+      "situation": "The station orbits 400 km above Earth's surface. Find its speed and period. Use $GM = 3.98 \\times 10^{14}$ m³/s² and $R_E = 6.37 \\times 10^6$ m.",
+      "steps": [
+        "$r = 6.37 \\times 10^6 + 0.40 \\times 10^6 = 6.77 \\times 10^6$ m.",
+        "$v = \\sqrt{3.98 \\times 10^{14}/6.77 \\times 10^6} \\approx 7670$ m/s.",
+        "$T = 2\\pi \\times 6.77 \\times 10^6/7670 \\approx 5550$ s, about 92 minutes."
+      ],
+      "answer": "About 7.7 km/s; 92 minutes",
+      "commonSlip": "Using 400 km as the radius instead of adding Earth's radius."
+    },
+    {
+      "title": "Geostationary orbit",
+      "situation": "A geostationary satellite has $r = 4.22 \\times 10^7$ m and a period of 24 hours. How fast does it move?",
+      "steps": [
+        "$v = 2\\pi r/T = 2\\pi \\times 4.22 \\times 10^7/86\\,400$.",
+        "≈ 3070 m/s."
+      ],
+      "answer": "About 3.1 km/s"
+    },
+    {
+      "title": "Further out is slower",
+      "situation": "A satellite's orbit radius is made 4 times bigger. By what factor does its speed change?",
+      "steps": [
+        "$v \\propto 1/\\sqrt{r}$.",
+        "$1/\\sqrt{4} = 1/2$."
+      ],
+      "answer": "It halves"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w15-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o1",
+      "prompt": "Why doesn't the Moon crash into Earth?",
+      "options": [
+        {
+          "text": "It is falling towards Earth, but its sideways speed carries it round so it keeps missing",
+          "correct": true,
+          "feedback": "Yes: that's what an orbit is."
+        },
+        {
+          "text": "There's no gravity that far from Earth",
+          "feedback": "Earth's gravity holds the Moon in orbit.",
+          "misconception": "Astronauts float because there is no gravity in orbit."
+        },
+        {
+          "text": "An outward centrifugal force balances gravity",
+          "feedback": "There's no outward force; gravity is the centripetal force."
+        },
+        {
+          "text": "The Sun's gravity holds it up",
+          "feedback": "The Sun pulls both Earth and Moon; it doesn't hold the Moon up."
+        }
+      ],
+      "hints": [
+        "What would the Moon do if gravity suddenly vanished?",
+        "So what is gravity doing to its path?"
+      ],
+      "solution": "Falling and missing: an orbit."
+    },
+    {
+      "id": "g9-w15-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "A satellite orbits Earth with $r = 8.0 \\times 10^6$ m. Using $GM = 3.98 \\times 10^{14}$ m³/s², what is its orbital speed?",
+      "answer": {
+        "value": 7053,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(3.98e14/8.0e6)",
+      "hints": [
+        "$v = \\sqrt{GM/r}$.",
+        "$3.98 \\times 10^{14}/8.0 \\times 10^6 = 4.98 \\times 10^7$.",
+        "Take the square root.",
+        "About 7050 m/s."
+      ],
+      "solution": "$v = \\sqrt{4.98 \\times 10^7} \\approx 7050$ m/s."
+    },
+    {
+      "id": "g9-w15-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "What is the period of that satellite ($r = 8.0 \\times 10^6$ m, $v \\approx 7050$ m/s)?",
+      "answer": {
+        "value": 7127,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*8.0e6/sqrt(3.98e14/8.0e6)",
+      "hints": [
+        "$T = 2\\pi r/v$.",
+        "$2\\pi \\times 8.0 \\times 10^6 = 5.03 \\times 10^7$ m.",
+        "Divide by the speed.",
+        "About 7130 s (just under 2 hours)."
+      ],
+      "solution": "T ≈ 7130 s ≈ 1 h 59 min."
+    },
+    {
+      "id": "g9-w15-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o3",
+      "prompt": "Satellite A orbits Earth at a larger radius than satellite B. Compared with B, A has:",
+      "options": [
+        {
+          "text": "A lower speed and a longer period",
+          "correct": true,
+          "feedback": "Yes: weaker gravity further out means a slower orbit along a longer path."
+        },
+        {
+          "text": "A higher speed and a shorter period",
+          "feedback": "Further out means weaker gravity, so slower."
+        },
+        {
+          "text": "The same speed",
+          "feedback": "Speed depends on radius."
+        },
+        {
+          "text": "A lower speed but a shorter period",
+          "feedback": "A slower speed around a longer path takes longer."
+        }
+      ],
+      "hints": [
+        "$v = \\sqrt{GM/r}$: what happens to $v$ as $r$ grows?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Slower and longer period."
+    },
+    {
+      "id": "g9-w15-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.orbits",
+      "outcome": "o3",
+      "prompt": "A satellite's orbit radius is made 4 times bigger. By what factor does its orbital speed change? (Give a number, such as 0.5 or 2.)",
+      "answer": {
+        "value": 0.5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1/sqrt(4)",
+      "hints": [
+        "$v \\propto 1/\\sqrt{r}$.",
+        "$1/\\sqrt{4}$.",
+        "0.5: the speed halves.",
+        "Speed × 1/√4 = 0.5."
+      ],
+      "solution": "Speed × 1/√4 = 0.5."
+    },
+    {
+      "id": "g9-w15-p6",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o4",
+      "prompt": "What is special about a geostationary orbit?",
+      "options": [
+        {
+          "text": "Its 24-hour period above the equator keeps the satellite over the same spot on Earth",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "It is the lowest possible orbit",
+          "feedback": "It is very high: about 36 000 km up."
+        },
+        {
+          "text": "It passes over both poles",
+          "feedback": "That's a polar orbit."
+        },
+        {
+          "text": "Satellites in it don't move",
+          "feedback": "It moves at about 3 km/s, keeping pace with Earth's rotation."
+        }
+      ],
+      "hints": [
+        "How long does Earth take to turn once?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Same period as Earth's rotation, over the equator."
+    },
+    {
+      "id": "g9-w15-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "GPS satellites orbit with $r = 2.66 \\times 10^7$ m. Using $GM = 3.98 \\times 10^{14}$ m³/s², what is their period, in hours?",
+      "answer": {
+        "value": 12.0,
+        "unit": "h",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*2.66e7/sqrt(3.98e14/2.66e7)/3600",
+      "hints": [
+        "Speed first: $v = \\sqrt{GM/r}$.",
+        "$v = \\sqrt{1.50 \\times 10^7} \\approx 3870$ m/s.",
+        "$T = 2\\pi r/v \\approx 43\\,200$ s.",
+        "÷ 3600: about 12 hours."
+      ],
+      "solution": "T ≈ 43 200 s = 12 h: they circle Earth twice a day."
+    },
+    {
+      "id": "g9-w15-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "Explain why a satellite's orbital speed does not depend on its own mass.",
+      "model": "The gravitational force on the satellite, $GMm/r^2$, is proportional to its mass $m$. The centripetal force needed for its circular path, $mv^2/r$, is also proportional to $m$. Setting them equal, $m$ cancels, leaving $v = \\sqrt{GM/r}$. A heavier satellite is pulled harder, but needs exactly that much more force to curve its path.",
+      "rubric": [
+        "Gravitational force is proportional to the satellite's mass.",
+        "The centripetal force needed is also proportional to its mass.",
+        "Setting them equal, the mass cancels.",
+        "So $v = \\sqrt{GM/r}$ depends only on the planet and the radius."
+      ],
+      "hints": [
+        "Write the gravitational force on the satellite.",
+        "Write the centripetal force needed.",
+        "Set them equal. What cancels?",
+        "What is left?"
+      ],
+      "solution": "Mass cancels in $GMm/r^2 = mv^2/r$."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w15-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "A satellite orbits a planet with $GM = 4.0 \\times 10^{14}$ m³/s² at $r = 1.0 \\times 10^7$ m. What is its orbital speed?",
+      "answer": {
+        "value": 6325,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(4.0e14/1.0e7)",
+      "hints": [
+        "$v = \\sqrt{GM/r}$.",
+        "$\\sqrt{4.0 \\times 10^7}$.",
+        "About 6320 m/s.",
+        "$v \\approx 6320$ m/s."
+      ],
+      "solution": "$v \\approx 6320$ m/s."
+    },
+    {
+      "id": "g9-w15-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o3",
+      "prompt": "Which of these satellites has the longest orbital period?",
+      "options": [
+        {
+          "text": "The one furthest from Earth",
+          "correct": true,
+          "feedback": "Yes: slower and further to go."
+        },
+        {
+          "text": "The one closest to Earth",
+          "feedback": "Close orbits are fastest."
+        },
+        {
+          "text": "The heaviest one",
+          "feedback": "Mass doesn't affect the orbit.",
+          "misconception": "Heavier satellites must orbit faster."
+        },
+        {
+          "text": "They are all the same",
+          "feedback": "Period depends on radius."
+        }
+      ],
+      "hints": [
+        "How do speed and path length change with radius?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The furthest one."
+    },
+    {
+      "id": "g9-w15-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o1",
+      "prompt": "Astronauts float inside the space station because:",
+      "options": [
+        {
+          "text": "They and the station are both in free fall around Earth",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "There is no gravity at that height",
+          "feedback": "Gravity there is about 90% of its surface value.",
+          "misconception": "Astronauts float because there is no gravity in orbit."
+        },
+        {
+          "text": "The air pressure inside holds them up",
+          "feedback": "Air pressure doesn't support people."
+        },
+        {
+          "text": "They are above the atmosphere",
+          "feedback": "Being above the air doesn't switch off gravity."
+        }
+      ],
+      "hints": [
+        "What is the station doing all the time?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Free fall together."
+    },
+    {
+      "id": "g9-w15-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "A probe orbits the Moon ($GM = 4.9 \\times 10^{12}$ m³/s²) with $r = 2.0 \\times 10^6$ m. What is its orbital speed?",
+      "answer": {
+        "value": 1565,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(4.9e12/2.0e6)",
+      "hints": [
+        "$v = \\sqrt{GM/r}$.",
+        "$\\sqrt{2.45 \\times 10^6}$.",
+        "About 1570 m/s.",
+        "$v \\approx 1570$ m/s."
+      ],
+      "solution": "$v \\approx 1570$ m/s."
+    }
+  ],
+  "prediction": {
+    "control": "radius",
+    "setup": "Gravity alone keeps the satellite in orbit. You will move it to a bigger orbit.",
+    "explain": "Further out, gravity is weaker, so the orbital speed $v = \\sqrt{GM/r}$ is lower. The path is also longer, so the period increases, following $T^2 \\propto r^3$."
+  },
+  "investigation": {
+    "question": "Using real data on Jupiter's four largest moons, how does orbital period depend on orbit radius?",
+    "independent": "Orbit radius (m)",
+    "dependent": "Orbital period (days)",
+    "controlled": [
+      "Same central body (Jupiter)",
+      "Circular orbits assumed",
+      "Published values from one reliable source"
+    ],
+    "method": [
+      "Look up the orbit radius and period of Io, Europa, Ganymede and Callisto (NASA's planetary fact sheets list them). With binoculars on a clear night, you can see the moons yourself.",
+      "Enter radius and period for each moon.",
+      "Fit a power law.",
+      "Use your fit to predict the period of a moon at twice Callisto's distance."
+    ],
+    "safety": "If you observe, never look at or near the Sun with binoculars.",
+    "columns": [
+      {
+        "name": "Orbit radius",
+        "unit": "m"
+      },
+      {
+        "name": "Period",
+        "unit": "days"
+      }
+    ],
+    "analysis": "The exponent should be close to 1.5 ($T^2 \\propto r^3$, Kepler's third law). From $T^2 = 4\\pi^2 r^3/GM$ you can even estimate Jupiter's mass; convert the period to seconds first."
+  },
+  "vocabulary": [
+    [
+      "Orbit",
+      "The curved path of an object around a planet or star, kept there by gravity."
+    ],
+    [
+      "Satellite",
+      "Any object in orbit, natural (the Moon) or artificial."
+    ],
+    [
+      "Orbital speed",
+      "The speed needed for a circular orbit at radius $r$: $\\sqrt{GM/r}$."
+    ],
+    [
+      "Orbital period",
+      "The time for one complete orbit."
+    ],
+    [
+      "Geostationary orbit",
+      "An orbit above the equator with a 24-hour period, so the satellite stays over one spot."
+    ],
+    [
+      "Low Earth orbit",
+      "An orbit a few hundred kilometres up, with a period of about 90 minutes."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain how a satellite stays up.",
+    "a": "Asha: \"Its engines push it up against gravity.\"",
+    "b": "Ben: \"Gravity provides exactly the centripetal force needed for its circular path. It's in free fall, moving sideways fast enough to keep missing Earth.\"",
+    "better": "b",
+    "why": "Ben is right. Most satellites have no engines running at all; their sideways speed and gravity together make the orbit.",
+    "misconception": "Satellites need their engines on to stay in orbit."
+  },
+  "puzzle": {
+    "question": "Newton imagined a cannon on a very high mountain. Ignoring air resistance, how fast must a cannonball be fired horizontally to circle Earth just above the surface? How long would one lap take?",
+    "approach": "Just above the surface, gravity gives $g$ as the centripetal acceleration: $v^2/R = g$, so $v = \\sqrt{gR} = \\sqrt{9.8 \\times 6.37 \\times 10^6} \\approx 7900$ m/s. One lap takes $T = 2\\pi R/v \\approx 5100$ s, about 84 minutes. Real satellites orbit a little higher to avoid the atmosphere, so they take about 90 minutes."
+  }
+}

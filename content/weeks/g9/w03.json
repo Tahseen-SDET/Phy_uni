@@ -1,0 +1,485 @@
+{
+  "id": "g9-w03",
+  "year": "g9",
+  "week": 3,
+  "title": "Graph-based kinematics",
+  "unit": "Physical quantities and motion",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "kin.graphs"
+  ],
+  "prerequisites": [
+    "kin.accel",
+    "math.gradient"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can find velocity from the gradient of a displacement–time graph."
+    },
+    {
+      "id": "o2",
+      "text": "I can find acceleration from the gradient of a velocity–time graph."
+    },
+    {
+      "id": "o3",
+      "text": "I can find displacement from the area under a velocity–time graph."
+    },
+    {
+      "id": "o4",
+      "text": "I can sketch motion graphs for a journey described in words."
+    }
+  ],
+  "hook": {
+    "question": "A bus pulls away from a stop, cruises for a while, then slows to the next stop. Sketch its velocity–time graph before reading on. Which feature of your sketch tells you how far it travelled?",
+    "reveal": "The area under a velocity–time graph is the distance travelled, and its gradient is the acceleration. By Friday you will read both off a graph at a glance."
+  },
+  "coreIdea": "A motion graph is a compact story of a journey. On a **displacement–time** graph, the gradient is the velocity: a steep line means fast, a flat line means stopped. On a **velocity–time** graph, the gradient is the acceleration and the **area** between the line and the time axis is the displacement.\\n\\nThe same journey looks quite different on the two kinds of graph, so always read the axis labels first. A rising line on a displacement–time graph means moving at steady speed; a rising line on a velocity–time graph means speeding up.",
+  "explanation": [
+    "Read the axes first: what quantity is plotted against time, and in what units?",
+    "Gradient of a straight line $= \\dfrac{\\text{rise}}{\\text{run}} = \\dfrac{\\Delta y}{\\Delta x}$. On a displacement–time graph this is $\\Delta s/\\Delta t$, the velocity.",
+    "On a velocity–time graph the gradient is $\\Delta v/\\Delta t$, the acceleration. A horizontal line means constant velocity, not standing still.",
+    "The area under a velocity–time graph is velocity × time, which is displacement. Split the area into rectangles and triangles: a triangle has area $\\tfrac12 \\times$ base $\\times$ height.",
+    "For a curve, the gradient at a point is the gradient of the tangent drawn there. A displacement–time curve that gets steeper means the object is speeding up."
+  ],
+  "keyEquations": [
+    {
+      "tex": "v = \\dfrac{\\Delta s}{\\Delta t}",
+      "meaning": "Gradient of a displacement–time graph."
+    },
+    {
+      "tex": "a = \\dfrac{\\Delta v}{\\Delta t}",
+      "meaning": "Gradient of a velocity–time graph."
+    },
+    {
+      "tex": "s = \\text{area under the } v\\text{–}t \\text{ graph}",
+      "meaning": "Split into rectangles and triangles."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A steeper line on any motion graph means the object is going faster.",
+      "whyWrong": "It depends on the graph. On a displacement–time graph, steeper means faster. On a velocity–time graph, steeper means a bigger acceleration: the object's speed is changing faster, but it may still be slow."
+    },
+    {
+      "id": "m2",
+      "claim": "If a velocity–time graph slopes downwards, the object is moving backwards.",
+      "whyWrong": "A falling line above the time axis means the velocity is still positive but getting smaller: the object is slowing down while still moving forwards. It only moves backwards when the line goes below the axis."
+    },
+    {
+      "id": "m3",
+      "claim": "A horizontal line on a velocity–time graph means the object is not moving.",
+      "whyWrong": "It means the velocity is constant. The object is at rest only if that line lies on the time axis, at $v = 0$. A horizontal line on a displacement–time graph does mean at rest."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Speed from a distance–time graph",
+      "situation": "A cyclist's distance–time graph is a straight line from 40 m at 10 s to 160 m at 40 s. What is her speed?",
+      "steps": [
+        "Gradient $= \\dfrac{160 - 40}{40 - 10} = \\dfrac{120}{30}$.",
+        "$= 4$ m/s."
+      ],
+      "answer": "4 m/s",
+      "commonSlip": "Dividing 160 by 40 and ignoring the starting point."
+    },
+    {
+      "title": "A car pulling away",
+      "situation": "A car's velocity rises steadily from 0 to 20 m/s in 8 s. Find its acceleration and the distance it covers.",
+      "steps": [
+        "Gradient: $a = 20/8 = 2.5$ m/s².",
+        "Area of the triangle: $\\tfrac12 \\times 8 \\times 20 = 80$ m."
+      ],
+      "answer": "2.5 m/s² and 80 m"
+    },
+    {
+      "title": "A train speeding up",
+      "situation": "A train's velocity rises steadily from 10 m/s to 30 m/s over 20 s. How far does it travel?",
+      "steps": [
+        "The area under the graph is a trapezium (a rectangle plus a triangle).",
+        "Rectangle: $10 \\times 20 = 200$ m. Triangle: $\\tfrac12 \\times 20 \\times 20 = 200$ m.",
+        "Total: 400 m."
+      ],
+      "answer": "400 m",
+      "commonSlip": "Using only the triangle and forgetting the train was already moving at 10 m/s."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w03-p1",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "A runner moves at a constant speed along a straight track. Which shape is her distance–time graph?",
+      "axes": "distance (up) against time (across)",
+      "shapes": [
+        "rising-line",
+        "flat",
+        "rising-curve-up",
+        "rising-curve-down"
+      ],
+      "answer": "rising-line",
+      "feedback": "Correct: equal distances in equal times give a straight line; its gradient is her speed.",
+      "shapeFeedback": {
+        "flat": "A flat line means she is standing still.",
+        "rising-curve-up": "A curve getting steeper means she is speeding up.",
+        "rising-curve-down": "A curve levelling off means she is slowing down."
+      },
+      "hints": [
+        "Does she cover the same distance each second?",
+        "Equal distances in equal times means a constant gradient."
+      ],
+      "solution": "Constant speed gives a straight rising line."
+    },
+    {
+      "id": "g9-w03-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o1",
+      "prompt": "A distance–time graph is a straight line from 0 m at 0 s to 150 m at 25 s. What is the speed?",
+      "answer": {
+        "value": 6,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "150/25",
+      "hints": [
+        "Speed is the gradient of this graph.",
+        "Gradient $= \\Delta s / \\Delta t$.",
+        "$150 / 25$.",
+        "6 m/s."
+      ],
+      "solution": "Speed = gradient = 150/25 = 6 m/s."
+    },
+    {
+      "id": "g9-w03-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "A velocity–time graph is a straight line from 4 m/s at t = 0 to 16 m/s at t = 6 s. What is the acceleration?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(16-4)/6",
+      "hints": [
+        "Acceleration is the gradient of a velocity–time graph.",
+        "Gradient $= \\Delta v/\\Delta t$.",
+        "$(16 - 4)/6$.",
+        "2 m/s²."
+      ],
+      "solution": "a = (16 − 4)/6 = 2 m/s²."
+    },
+    {
+      "id": "g9-w03-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "For the same graph (4 m/s rising to 16 m/s over 6 s), how far does the object travel?",
+      "answer": {
+        "value": 60,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*(4+16)*6",
+      "hints": [
+        "Displacement is the area under the velocity–time graph.",
+        "The shape is a trapezium: a rectangle under 4 m/s plus a triangle on top.",
+        "Rectangle $4 \\times 6 = 24$ m; triangle $\\tfrac12 \\times 6 \\times 12 = 36$ m.",
+        "Total 60 m."
+      ],
+      "solution": "Area = ½(4 + 16) × 6 = 60 m."
+    },
+    {
+      "id": "g9-w03-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "On a velocity–time graph, a straight line slopes downwards but stays above the time axis. What is the object doing?",
+      "options": [
+        {
+          "text": "Slowing down while still moving forwards",
+          "correct": true,
+          "feedback": "Yes: velocity is positive but decreasing."
+        },
+        {
+          "text": "Moving backwards",
+          "feedback": "It only moves backwards when the velocity is negative, below the axis.",
+          "misconception": "If a velocity–time graph slopes downwards, the object is moving backwards."
+        },
+        {
+          "text": "Standing still",
+          "feedback": "Standing still would be a line along the axis at v = 0."
+        },
+        {
+          "text": "Speeding up",
+          "feedback": "The velocity is getting smaller, not larger."
+        }
+      ],
+      "hints": [
+        "Is the velocity positive or negative above the axis?",
+        "Is it getting bigger or smaller?"
+      ],
+      "solution": "Positive but decreasing velocity: slowing down while moving forwards."
+    },
+    {
+      "id": "g9-w03-p6",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "A ball is dropped and falls freely. Ignore air resistance. Which shape is its velocity–time graph, taking downwards as positive?",
+      "axes": "velocity (up) against time (across)",
+      "shapes": [
+        "through-origin",
+        "rising-curve-down",
+        "flat",
+        "falling-line"
+      ],
+      "answer": "through-origin",
+      "feedback": "Correct: it starts at rest and gains 9.8 m/s every second, a straight line from the origin.",
+      "shapeFeedback": {
+        "rising-curve-down": "That shape appears with air resistance, as the ball approaches terminal velocity. Without it, the acceleration stays constant.",
+        "flat": "A flat line would mean a constant velocity.",
+        "falling-line": "The ball speeds up as it falls, so its velocity increases."
+      },
+      "hints": [
+        "What is its velocity at the start?",
+        "Is the acceleration constant?"
+      ],
+      "solution": "Starting from rest with constant acceleration gives a straight line through the origin."
+    },
+    {
+      "id": "g9-w03-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "A car travels at 20 m/s for 10 s, then brakes steadily to rest in 4 s. What is the total distance it travels?",
+      "answer": {
+        "value": 240,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "20*10 + 0.5*4*20",
+      "hints": [
+        "Sketch the velocity–time graph: a flat section, then a sloping section to zero.",
+        "The area splits into a rectangle and a triangle.",
+        "Rectangle: $20 \\times 10 = 200$ m. Triangle: $\\tfrac12 \\times 4 \\times 20$.",
+        "200 + 40 = 240 m."
+      ],
+      "solution": "Rectangle 200 m + triangle 40 m = 240 m."
+    },
+    {
+      "id": "g9-w03-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o1",
+      "prompt": "Explain how you can tell from a distance–time graph that an object is speeding up.",
+      "model": "The gradient of a distance–time graph is the speed. If the object is speeding up, the gradient must be increasing, so the line curves and gets steeper as time goes on. A straight line would mean a constant speed, and a curve that flattens out would mean slowing down.",
+      "rubric": [
+        "States that the gradient of a distance–time graph is the speed.",
+        "Says speeding up means the gradient increases.",
+        "Describes the shape: a curve that gets steeper.",
+        "Contrasts with a straight line (constant speed) or a flattening curve."
+      ],
+      "hints": [
+        "What does the gradient of this graph represent?",
+        "If the speed rises, what must happen to the gradient?",
+        "What does a line with increasing gradient look like?",
+        "A curve that gets steeper over time."
+      ],
+      "solution": "Gradient = speed, so a steepening curve shows speeding up."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w03-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "A velocity–time graph falls in a straight line from 30 m/s to 0 m/s in 5 s. What is the acceleration? Take the direction of motion as positive.",
+      "answer": {
+        "value": -6,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(0-30)/5",
+      "hints": [
+        "Gradient $= \\Delta v/\\Delta t$.",
+        "$(0 - 30)/5$.",
+        "$-6$ m/s².",
+        "a = (0 − 30)/5 = −6 m/s²."
+      ],
+      "solution": "a = (0 − 30)/5 = −6 m/s²."
+    },
+    {
+      "id": "g9-w03-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "A cyclist accelerates steadily from rest to 8 m/s in 4 s, then rides at 8 m/s for 6 s. What is the total distance travelled?",
+      "answer": {
+        "value": 64,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*4*8 + 8*6",
+      "hints": [
+        "Split the area into a triangle and a rectangle.",
+        "Triangle: ½ × 4 × 8.",
+        "Rectangle: 8 × 6.",
+        "16 + 48 = 64 m."
+      ],
+      "solution": "16 m + 48 m = 64 m."
+    },
+    {
+      "id": "g9-w03-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o1",
+      "prompt": "What does a horizontal line on a distance–time graph mean?",
+      "options": [
+        {
+          "text": "The object is at rest",
+          "correct": true,
+          "feedback": "Yes: the distance is not changing."
+        },
+        {
+          "text": "The object moves at constant speed",
+          "feedback": "That would be a straight sloping line.",
+          "misconception": "A horizontal line on a velocity–time graph means the object is not moving."
+        },
+        {
+          "text": "The object has constant acceleration",
+          "feedback": "That would be a curve."
+        },
+        {
+          "text": "The object is moving backwards",
+          "feedback": "Moving back would make the distance from the start decrease."
+        }
+      ],
+      "hints": [
+        "Is the distance changing?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The distance stays the same, so the object is at rest."
+    },
+    {
+      "id": "g9-w03-e4",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "A car brakes steadily from cruising speed to a stop. Which shape is its velocity–time graph?",
+      "axes": "velocity (up) against time (across)",
+      "shapes": [
+        "falling-line",
+        "falling-curve",
+        "flat",
+        "hump"
+      ],
+      "answer": "falling-line",
+      "feedback": "Correct: steady braking is a constant negative gradient down to zero.",
+      "shapeFeedback": {
+        "falling-curve": "A curve would mean the braking changes over time.",
+        "flat": "A flat line would mean constant velocity.",
+        "hump": "The car never speeds up here."
+      },
+      "hints": [
+        "Steady braking means constant acceleration. What does that look like on a v–t graph?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A straight line sloping down to the time axis."
+    }
+  ],
+  "prediction": {
+    "control": "push",
+    "setup": "Picture the cart's velocity–time graph as it runs. You will increase the push while friction and mass stay the same.",
+    "explain": "A bigger push gives a bigger net force and so a bigger acceleration. On the velocity–time graph, that shows as a steeper straight line: gradient $= a$."
+  },
+  "investigation": {
+    "question": "How does a toy car's position change as it rolls down a ramp and then along the floor?",
+    "independent": "Time since release (s)",
+    "dependent": "Distance from the release point (m)",
+    "controlled": [
+      "Same car and ramp",
+      "Released from rest each time",
+      "Same floor surface"
+    ],
+    "method": [
+      "Set up a gentle ramp onto a long, smooth floor. Mark distances every 0.5 m from the release point.",
+      "Film the run with a phone next to a metre rule, or time the car past each mark.",
+      "Use the video's timestamps or your times to read the time at each mark.",
+      "Enter time and distance in the data notebook."
+    ],
+    "safety": "Keep the ramp low and the floor clear. Do not stand on the ramp.",
+    "columns": [
+      {
+        "name": "Time",
+        "unit": "s"
+      },
+      {
+        "name": "Distance",
+        "unit": "m"
+      }
+    ],
+    "analysis": "Look at the graph: the ramp section should curve upwards (speeding up), and the floor section should be close to a straight line (nearly constant speed, slowly decreasing). Fit a straight line to the floor section only to find the car's speed there.",
+    "sensorLab": "stopwatch"
+  },
+  "vocabulary": [
+    [
+      "Gradient",
+      "How steep a line is: the change in the vertical quantity divided by the change in the horizontal quantity."
+    ],
+    [
+      "Area under a graph",
+      "For a velocity–time graph, the displacement over that time interval."
+    ],
+    [
+      "Distance–time graph",
+      "A graph of distance from the start against time; its gradient is the speed."
+    ],
+    [
+      "Velocity–time graph",
+      "A graph of velocity against time; its gradient is the acceleration."
+    ],
+    [
+      "Tangent",
+      "A straight line that just touches a curve at one point; its gradient is the curve's gradient there."
+    ],
+    [
+      "Constant velocity",
+      "Moving in a straight line at a steady speed: zero acceleration."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students describe a velocity–time graph that rises, stays flat, then falls to zero.",
+    "a": "Asha: \"The car drove up a hill, along the flat top, then down the other side.\"",
+    "b": "Ben: \"The car sped up, travelled at constant velocity, then slowed down and stopped.\"",
+    "better": "b",
+    "why": "Ben is right. The graph shows velocity, not height. Reading a graph as a picture of the road is a very common mistake: always read the axis labels first.",
+    "misconception": "A velocity–time graph shows the shape of the road."
+  },
+  "puzzle": {
+    "question": "A lift's velocity–time graph is a trapezium: it speeds up to 3 m/s in 2 s, moves steadily for 10 s, then slows to rest in 2 s. How high does it go? How would the graph change for a lift that must cover the same height in less time, with the same maximum acceleration?",
+    "approach": "The height is the area: $\\tfrac12 \\times 2 \\times 3 + 10 \\times 3 + \\tfrac12 \\times 2 \\times 3 = 36$ m. A faster lift reaches a higher top speed. With the same acceleration its sloping sides keep the same steepness but run for longer, so the trapezium is taller and narrower; the flat part gets shorter because the area must still be 36 m. A taller, narrower trapezium covers the same height in less time."
+  }
+}

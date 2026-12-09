@@ -1,0 +1,499 @@
+{
+  "id": "g9-w27",
+  "year": "g9",
+  "week": 27,
+  "title": "Thermal expansion",
+  "unit": "Thermal physics",
+  "sim": "heat",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "th.expansion"
+  ],
+  "prerequisites": [
+    "th.particles"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain thermal expansion using the particle model."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $\\Delta L = \\alpha L \\Delta T$ to calculate how much a solid expands."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain how engineers allow for expansion, and how bimetallic strips use it."
+    },
+    {
+      "id": "o4",
+      "text": "I can describe the unusual behaviour of water between 0 °C and 4 °C."
+    }
+  ],
+  "hook": {
+    "question": "Why do railway tracks and long bridges have small gaps built into them?",
+    "reveal": "Steel expands when it warms up. Without gaps, long rails on a hot summer day would push against each other and buckle sideways."
+  },
+  "coreIdea": "When most materials are heated, their particles vibrate more strongly and, on average, sit slightly further apart. The material **expands** in every direction; when it cools, it contracts. Gases expand most, then liquids, then solids.\\n\\nFor a solid rod, the change in length is $\\Delta L = \\alpha L \\Delta T$, where $\\alpha$ is the **coefficient of linear expansion** (about $1.2 \\times 10^{-5}$ per °C for steel). That seems tiny, but a 1 km steel bridge warming by 40 °C grows by almost half a metre. Water is unusual: it contracts as it warms from 0 °C to 4 °C and is densest at 4 °C, which is why lakes freeze from the top down.",
+  "explanation": [
+    "Particles don't get bigger; they move further apart because they vibrate more.",
+    "Expansion of a length: $\\Delta L = \\alpha L \\Delta T$, with $\\alpha$ in /°C.",
+    "Engineers leave expansion gaps, add loops in pipes, hang cables with some sag, and use rollers under bridge ends.",
+    "A bimetallic strip bonds two metals with different $\\alpha$. When heated, the one that expands more ends up on the outside of the curve; thermostats use this to switch circuits.",
+    "Water is densest at 4 °C. In winter, the coldest water and ice float on top, so fish survive in the liquid water beneath."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\Delta L = \\alpha L \\Delta T",
+      "meaning": "Linear expansion of a solid."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "When a material is heated, its particles get bigger.",
+      "whyWrong": "The particles stay the same size. They vibrate more, so their average separation increases."
+    },
+    {
+      "id": "m2",
+      "claim": "Thermal expansion is too small to matter.",
+      "whyWrong": "For long structures it adds up: a 500 m steel bridge warming by 40 °C grows by $1.2 \\times 10^{-5} \\times 500 \\times 40 = 0.24$ m."
+    },
+    {
+      "id": "m3",
+      "claim": "All liquids keep contracting as they cool towards freezing.",
+      "whyWrong": "Water is the famous exception: below 4 °C it expands as it cools, and it expands a lot more when it freezes, which is why ice floats."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A railway rail",
+      "situation": "A 25 m steel rail ($\\alpha = 1.2 \\times 10^{-5}$ /°C) warms by 30 °C. How much longer does it get?",
+      "steps": [
+        "$\\Delta L = \\alpha L \\Delta T = 1.2 \\times 10^{-5} \\times 25 \\times 30$.",
+        "= 0.009 m = 9 mm."
+      ],
+      "answer": "9 mm"
+    },
+    {
+      "title": "A concrete bridge",
+      "situation": "A 500 m concrete bridge ($\\alpha = 1.0 \\times 10^{-5}$ /°C) experiences temperatures from −5 °C to 45 °C. How much does its length vary?",
+      "steps": [
+        "$\\Delta T = 50$ °C.",
+        "$\\Delta L = 1.0 \\times 10^{-5} \\times 500 \\times 50 = 0.25$ m."
+      ],
+      "answer": "25 cm"
+    },
+    {
+      "title": "A bimetallic strip",
+      "situation": "Brass ($\\alpha = 1.9 \\times 10^{-5}$) is bonded to steel ($\\alpha = 1.2 \\times 10^{-5}$). Which way does the strip bend when heated?",
+      "steps": [
+        "Brass expands more, so the brass side becomes longer.",
+        "The strip curves with brass on the outside of the bend."
+      ],
+      "answer": "Brass on the outside"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w27-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o1",
+      "prompt": "When a metal bar is heated, why does it expand?",
+      "options": [
+        {
+          "text": "Its particles vibrate more and move slightly further apart",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Its particles get bigger",
+          "feedback": "Particles don't change size.",
+          "misconception": "When a material is heated, its particles get bigger."
+        },
+        {
+          "text": "Heat is a substance that fills the gaps",
+          "feedback": "Heat isn't a substance; it's energy transferred."
+        },
+        {
+          "text": "More particles are created",
+          "feedback": "The number of particles doesn't change."
+        }
+      ],
+      "hints": [
+        "What does heating do to particle motion?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "More vibration, larger spacing."
+    },
+    {
+      "id": "g9-w27-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A 2.0 m copper pipe ($\\alpha = 1.7 \\times 10^{-5}$ /°C) is heated by 50 °C. How much does it expand?",
+      "answer": {
+        "value": 0.0017,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1.7e-5*2.0*50",
+      "hints": [
+        "$\\Delta L = \\alpha L \\Delta T$.",
+        "$1.7 \\times 10^{-5} \\times 2.0 \\times 50$.",
+        "0.0017 m (1.7 mm).",
+        "ΔL = 1.7 mm."
+      ],
+      "solution": "ΔL = 1.7 mm."
+    },
+    {
+      "id": "g9-w27-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A 300 m steel bridge ($\\alpha = 1.2 \\times 10^{-5}$ /°C) goes through a temperature change of 40 °C. How much does its length change?",
+      "answer": {
+        "value": 0.144,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1.2e-5*300*40",
+      "hints": [
+        "$\\Delta L = \\alpha L \\Delta T$.",
+        "$1.2 \\times 10^{-5} \\times 300 \\times 40$.",
+        "0.144 m.",
+        "ΔL ≈ 14 cm."
+      ],
+      "solution": "ΔL ≈ 14 cm."
+    },
+    {
+      "id": "g9-w27-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Why are overhead power cables hung with a slight sag when they are put up in summer?",
+      "options": [
+        {
+          "text": "So they don't snap when they contract in cold weather",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "So birds can sit on them",
+          "feedback": "No."
+        },
+        {
+          "text": "To make them conduct better",
+          "feedback": "Sag doesn't affect conduction."
+        },
+        {
+          "text": "Because cables are too heavy to pull tight",
+          "feedback": "They could be pulled tighter, but would then snap in winter."
+        }
+      ],
+      "hints": [
+        "What happens to the cables' length in winter?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Room to contract."
+    },
+    {
+      "id": "g9-w27-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "A bimetallic strip of brass and steel is heated. Brass expands more than steel. What happens?",
+      "options": [
+        {
+          "text": "It bends, with the brass on the outside of the curve",
+          "correct": true,
+          "feedback": "Yes: the longer brass side goes round the outside."
+        },
+        {
+          "text": "It bends, with the steel on the outside",
+          "feedback": "Steel expands less, so it's on the inside."
+        },
+        {
+          "text": "It stays straight but gets longer",
+          "feedback": "The difference in expansion makes it bend."
+        },
+        {
+          "text": "It shrinks",
+          "feedback": "Heating makes both metals expand."
+        }
+      ],
+      "hints": [
+        "Which side gets longer?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Brass on the outside."
+    },
+    {
+      "id": "g9-w27-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "An aluminium rod ($\\alpha = 2.3 \\times 10^{-5}$ /°C) grows by 0.46 mm when heated by 20 °C. What was its original length?",
+      "answer": {
+        "value": 1.0,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.46e-3/(2.3e-5*20)",
+      "hints": [
+        "Rearrange: $L = \\Delta L/(\\alpha \\Delta T)$.",
+        "Convert 0.46 mm to 0.00046 m.",
+        "$0.00046/(2.3 \\times 10^{-5} \\times 20)$.",
+        "1.0 m."
+      ],
+      "solution": "L = 1.0 m."
+    },
+    {
+      "id": "g9-w27-p7",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o4",
+      "prompt": "In winter, lakes freeze from the top down rather than from the bottom up. Why?",
+      "options": [
+        {
+          "text": "Water is densest at 4 °C, so the coldest water and ice float at the top",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The Sun heats the bottom of the lake",
+          "feedback": "No."
+        },
+        {
+          "text": "Ice is heavier than water",
+          "feedback": "Ice is less dense, so it floats.",
+          "misconception": "All liquids keep contracting as they cool towards freezing."
+        },
+        {
+          "text": "Cold air sinks into the water",
+          "feedback": "Not the reason."
+        }
+      ],
+      "hints": [
+        "Where does the densest water end up?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Water is densest at 4 °C."
+    },
+    {
+      "id": "g9-w27-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Explain how a thermostat containing a bimetallic strip switches a heater off when a room gets warm enough.",
+      "model": "The bimetallic strip is made of two metals bonded together, which expand by different amounts when heated. As the room warms up, the strip bends because one side gets longer than the other. The bending moves its tip away from an electrical contact, breaking the circuit and switching the heater off. When the room cools, the strip straightens, touches the contact again and switches the heater back on.",
+      "rubric": [
+        "Two metals with different expansion are bonded together.",
+        "Heating makes the strip bend.",
+        "The bending opens a contact and breaks the circuit.",
+        "Cooling straightens it, closing the circuit again."
+      ],
+      "hints": [
+        "What is the strip made of?",
+        "What happens when it warms up?",
+        "How can bending switch a circuit?",
+        "What happens as the room cools?"
+      ],
+      "solution": "Bending opens and closes a contact."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w27-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A 20 m steel rail ($\\alpha = 1.2 \\times 10^{-5}$ /°C) warms by 25 °C. How much does it expand?",
+      "answer": {
+        "value": 0.006,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1.2e-5*20*25",
+      "hints": [
+        "$\\Delta L = \\alpha L \\Delta T$.",
+        "$1.2 \\times 10^{-5} \\times 20 \\times 25$.",
+        "0.006 m.",
+        "6 mm."
+      ],
+      "solution": "6 mm."
+    },
+    {
+      "id": "g9-w27-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o1",
+      "prompt": "Thermal expansion happens because, when heated, particles:",
+      "options": [
+        {
+          "text": "Move slightly further apart on average",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Get bigger",
+          "feedback": "No.",
+          "misconception": "When a material is heated, its particles get bigger."
+        },
+        {
+          "text": "Stop moving",
+          "feedback": "They move more."
+        },
+        {
+          "text": "Turn into gas",
+          "feedback": "Only if it boils."
+        }
+      ],
+      "hints": [
+        "Think about vibration.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Move further apart."
+    },
+    {
+      "id": "g9-w27-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Why are there gaps between sections of a concrete pavement?",
+      "options": [
+        {
+          "text": "To allow for expansion in hot weather",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "To let rain soak away",
+          "feedback": "That's not their main purpose."
+        },
+        {
+          "text": "To save concrete",
+          "feedback": "No."
+        },
+        {
+          "text": "To make it easier to walk on",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "What happens to the concrete in summer?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "To allow for expansion."
+    },
+    {
+      "id": "g9-w27-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A 50 m steel pipe warms from 10 °C to 60 °C. How much does it expand? ($\\alpha = 1.2 \\times 10^{-5}$ /°C)",
+      "answer": {
+        "value": 0.03,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1.2e-5*50*50",
+      "hints": [
+        "$\\Delta T = 50$ °C.",
+        "$1.2 \\times 10^{-5} \\times 50 \\times 50$.",
+        "0.03 m.",
+        "3 cm."
+      ],
+      "solution": "3 cm."
+    }
+  ],
+  "prediction": {
+    "control": "hot",
+    "setup": "The cool side and the insulation stay fixed. You will change the temperature of the warm side.",
+    "explain": "A bigger temperature difference drives heat through the wall faster. In a real structure, the warmer side also expands more than the cooler side, which is why engineers worry about uneven heating: it can make materials bend or crack."
+  },
+  "investigation": {
+    "question": "How does the level of water in a home-made thermometer depend on temperature?",
+    "independent": "Temperature of the water bath (°C)",
+    "dependent": "Height of the water in the straw (mm)",
+    "controlled": [
+      "Same bottle and straw",
+      "Bottle completely full, sealed around the straw with modelling clay",
+      "Wait two minutes at each temperature"
+    ],
+    "method": [
+      "Fill a small plastic bottle to the brim with coloured cold water and seal a clear straw into the cap with modelling clay.",
+      "Stand the bottle in bowls of water at different temperatures (from cold tap water up to about 50 °C), measured with a kitchen thermometer.",
+      "After two minutes, measure the height of the water in the straw.",
+      "Record five or more temperatures."
+    ],
+    "safety": "Use warm water no hotter than about 50 °C, and let an adult handle the kettle.",
+    "columns": [
+      {
+        "name": "Temperature",
+        "unit": "°C"
+      },
+      {
+        "name": "Height in straw",
+        "unit": "mm"
+      }
+    ],
+    "analysis": "Fit a straight line. A steady gradient means the water expands evenly as it warms, which is what makes a liquid thermometer work. (Below about 4 °C, water would behave oddly; try it with ice water to see.)"
+  },
+  "vocabulary": [
+    [
+      "Thermal expansion",
+      "The increase in size of a material when it is heated."
+    ],
+    [
+      "Coefficient of linear expansion",
+      "The fractional change in length per °C, $\\alpha$."
+    ],
+    [
+      "Expansion gap",
+      "A space left in a structure to allow it to expand safely."
+    ],
+    [
+      "Bimetallic strip",
+      "Two bonded metals that bend when heated because they expand by different amounts."
+    ],
+    [
+      "Thermostat",
+      "A device that switches heating or cooling on and off to keep a set temperature."
+    ],
+    [
+      "Anomalous expansion of water",
+      "Water contracting as it warms from 0 °C to 4 °C, so it is densest at 4 °C."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why running a tight metal lid under hot water helps open a glass jar.",
+    "a": "Asha: \"The metal lid expands more than the glass when heated, so it gets slightly bigger than the jar's neck and loosens.\"",
+    "b": "Ben: \"The hot water makes the lid slippery.\"",
+    "better": "a",
+    "why": "Asha is right. Most metals expand more than glass for the same temperature rise, so the lid loosens its grip on the jar.",
+    "misconception": "Thermal expansion is too small to matter."
+  },
+  "puzzle": {
+    "question": "The Eiffel Tower is about 300 m tall and is roughly 15 cm taller on hot summer days than in winter. If its iron has $\\alpha \\approx 1.2 \\times 10^{-5}$ /°C, what temperature difference does that imply? Does it seem reasonable?",
+    "approach": "$\\Delta T = \\Delta L/(\\alpha L) = 0.15/(1.2 \\times 10^{-5} \\times 300) \\approx 42$ °C. Iron in direct summer sunshine can reach well above the air temperature, while winter days in Paris are near 0 °C, so a 40 °C difference is reasonable. (The tower also leans slightly away from the Sun as its sunny side expands.)"
+  }
+}

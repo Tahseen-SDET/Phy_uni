@@ -1,0 +1,524 @@
+{
+  "id": "g9-w20",
+  "year": "g9",
+  "week": 20,
+  "title": "Viscosity",
+  "unit": "Fluids",
+  "sim": "fluid",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "fl.viscosity"
+  ],
+  "prerequisites": [
+    "fl.continuity",
+    "dyn.friction"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain viscosity as internal friction in a fluid."
+    },
+    {
+      "id": "o2",
+      "text": "I can describe how temperature affects the viscosity of liquids."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain drag and terminal velocity for objects falling through liquids."
+    },
+    {
+      "id": "o4",
+      "text": "I can compare smooth (laminar) and turbulent flow."
+    }
+  ],
+  "hook": {
+    "question": "Pour honey and water off a spoon. Why does honey flow so slowly, and what happens if you warm it first?",
+    "reveal": "Honey has a high viscosity: neighbouring layers of honey drag on each other strongly. Warming it lets its molecules slip past each other more easily, so its viscosity drops and it flows faster."
+  },
+  "coreIdea": "**Viscosity** is a fluid's resistance to flowing: a kind of internal friction between layers of fluid sliding past each other. Water has low viscosity; honey, oil and glycerol have high viscosity. Heating a liquid usually lowers its viscosity a lot.\\n\\nAn object moving through a fluid feels a **drag** force that grows with speed. For a small ball moving slowly through a viscous liquid, drag is proportional to speed (Stokes' law, $F = 6\\pi\\eta r v$, where $\\eta$ is the viscosity). A falling ball reaches **terminal velocity** when drag plus upthrust balances its weight. Slow, orderly flow in layers is **laminar**; fast flow becomes chaotic and swirling, or **turbulent**.",
+  "explanation": [
+    "Viscosity is not the same as density: oil floats on water (less dense) yet flows more slowly (more viscous).",
+    "Liquids flow more easily when warm: engine oil is thick on a cold morning and runny once the engine is hot.",
+    "Forces on a ball falling through a liquid: weight down; upthrust and drag up.",
+    "Drag grows with speed until weight = upthrust + drag. The resultant is then zero: terminal velocity.",
+    "At low speeds flow is laminar and drag ∝ speed; at higher speeds flow becomes turbulent and drag grows faster (roughly ∝ speed²)."
+  ],
+  "keyEquations": [
+    {
+      "tex": "F_{\\text{drag}} = 6\\pi\\eta r v",
+      "meaning": "Stokes' law: drag on a small sphere moving slowly."
+    },
+    {
+      "tex": "W = F_{\\text{up}} + F_{\\text{drag}}",
+      "meaning": "At terminal velocity."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Thick, viscous liquids are always denser.",
+      "whyWrong": "Viscosity and density are different properties. Cooking oil is more viscous than water but less dense, so it floats."
+    },
+    {
+      "id": "m2",
+      "claim": "A liquid's viscosity doesn't depend on temperature.",
+      "whyWrong": "Most liquids become much less viscous when heated: warm honey flows easily, cold honey barely moves."
+    },
+    {
+      "id": "m3",
+      "claim": "A ball dropped into oil keeps speeding up until it reaches the bottom.",
+      "whyWrong": "Drag grows with speed and quickly balances the weight (minus upthrust), so the ball falls at a steady terminal velocity for most of the way."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Forces at terminal velocity",
+      "situation": "A ball bearing falls through oil at terminal velocity. Its weight is 0.050 N and the upthrust on it is 0.006 N. What is the drag force?",
+      "steps": [
+        "At terminal velocity: weight = upthrust + drag.",
+        "Drag = 0.050 − 0.006 = 0.044 N."
+      ],
+      "answer": "0.044 N",
+      "commonSlip": "Setting drag equal to the weight and forgetting the upthrust."
+    },
+    {
+      "title": "Stokes' law",
+      "situation": "A sphere of radius 2 mm moves at 0.03 m/s through a liquid of viscosity 1.0 Pa s. What is the drag force?",
+      "steps": [
+        "$F = 6\\pi\\eta r v = 6\\pi \\times 1.0 \\times 0.002 \\times 0.03$.",
+        "$\\approx 1.1 \\times 10^{-3}$ N."
+      ],
+      "answer": "About 1.1 mN",
+      "commonSlip": "Using the diameter instead of the radius."
+    },
+    {
+      "title": "How drag changes with speed",
+      "situation": "For a slowly moving sphere, what happens to the drag force if its speed doubles?",
+      "steps": [
+        "Stokes' law: $F \\propto v$.",
+        "Double the speed, double the drag. (At high speed, with turbulence, it roughly quadruples.)"
+      ],
+      "answer": "It doubles"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w20-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o1",
+      "prompt": "Which liquid has the highest viscosity at room temperature?",
+      "options": [
+        {
+          "text": "Honey",
+          "correct": true,
+          "feedback": "Yes: it flows very slowly."
+        },
+        {
+          "text": "Water",
+          "feedback": "Water flows easily."
+        },
+        {
+          "text": "Petrol",
+          "feedback": "Petrol is very runny."
+        },
+        {
+          "text": "Alcohol",
+          "feedback": "Alcohol is runny."
+        }
+      ],
+      "hints": [
+        "Which one is hardest to pour?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Honey."
+    },
+    {
+      "id": "g9-w20-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o2",
+      "prompt": "As engine oil warms up, its viscosity:",
+      "options": [
+        {
+          "text": "Decreases",
+          "correct": true,
+          "feedback": "Yes: warm oil flows more easily."
+        },
+        {
+          "text": "Increases",
+          "feedback": "Liquids get runnier when warm.",
+          "misconception": "A liquid's viscosity doesn't depend on temperature."
+        },
+        {
+          "text": "Stays the same",
+          "feedback": "It changes a lot."
+        },
+        {
+          "text": "Becomes zero",
+          "feedback": "It drops, but never to zero."
+        }
+      ],
+      "hints": [
+        "Think about honey in summer and winter.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "It decreases."
+    },
+    {
+      "id": "g9-w20-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o3",
+      "prompt": "A marble falls through shampoo at terminal velocity. Its weight is 0.06 N and the upthrust on it is 0.02 N. What is the drag force?",
+      "answer": {
+        "value": 0.04,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.06-0.02",
+      "hints": [
+        "At terminal velocity the forces balance.",
+        "Weight = upthrust + drag.",
+        "Drag = 0.06 − 0.02.",
+        "0.04 N."
+      ],
+      "solution": "Drag = 0.04 N."
+    },
+    {
+      "id": "g9-w20-p4",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "fl.viscosity",
+      "outcome": "o3",
+      "prompt": "A ball bearing is dropped into a tall tube of oil. Which shape is its velocity–time graph?",
+      "axes": "velocity (up) against time (across)",
+      "shapes": [
+        "rising-curve-down",
+        "through-origin",
+        "rising-curve-up",
+        "hump"
+      ],
+      "answer": "rising-curve-down",
+      "feedback": "Correct: it speeds up at first, then drag grows until it falls at a steady terminal velocity.",
+      "shapeFeedback": {
+        "through-origin": "That would mean no drag: steady acceleration all the way down.",
+        "rising-curve-up": "Drag makes the acceleration decrease, not increase.",
+        "hump": "It doesn't slow down again while falling."
+      },
+      "hints": [
+        "What happens to drag as the ball speeds up?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Rises, then levels off at terminal velocity."
+    },
+    {
+      "id": "g9-w20-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.viscosity",
+      "outcome": "o3",
+      "prompt": "Using Stokes' law, $F = 6\\pi\\eta r v$, find the drag on a sphere of radius 0.003 m moving at 0.05 m/s through a liquid of viscosity 0.8 Pa s.",
+      "answer": {
+        "value": 0.002262,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6*pi*0.8*0.003*0.05",
+      "hints": [
+        "Substitute into $F = 6\\pi\\eta r v$.",
+        "$6\\pi \\times 0.8 \\times 0.003 \\times 0.05$.",
+        "$\\approx 2.26 \\times 10^{-3}$ N.",
+        "$F \\approx 2.3 \\times 10^{-3}$ N."
+      ],
+      "solution": "$F \\approx 2.3 \\times 10^{-3}$ N."
+    },
+    {
+      "id": "g9-w20-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.viscosity",
+      "outcome": "o1",
+      "prompt": "Cooking oil floats on water, but it pours more slowly than water. What does this show?",
+      "options": [
+        {
+          "text": "Viscosity and density are different properties",
+          "correct": true,
+          "feedback": "Yes: oil is less dense but more viscous."
+        },
+        {
+          "text": "Oil is denser than water",
+          "feedback": "Then it would sink.",
+          "misconception": "Thick, viscous liquids are always denser."
+        },
+        {
+          "text": "Water is more viscous than oil",
+          "feedback": "Water pours faster, so it's less viscous."
+        },
+        {
+          "text": "Floating liquids are always more viscous",
+          "feedback": "No such rule."
+        }
+      ],
+      "hints": [
+        "What does floating tell you? What does slow pouring tell you?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "They are different properties."
+    },
+    {
+      "id": "g9-w20-p7",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o4",
+      "prompt": "Smooth, orderly flow, where layers of fluid slide past each other without mixing, is called:",
+      "options": [
+        {
+          "text": "Laminar flow",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Turbulent flow",
+          "feedback": "Turbulent flow is chaotic and swirling."
+        },
+        {
+          "text": "Viscous flow",
+          "feedback": "All real fluids are viscous; the name for orderly layers is laminar."
+        },
+        {
+          "text": "Continuous flow",
+          "feedback": "Not the technical term."
+        }
+      ],
+      "hints": [
+        "Latin 'lamina' means a thin layer.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Laminar flow."
+    },
+    {
+      "id": "g9-w20-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "fl.viscosity",
+      "outcome": "o3",
+      "prompt": "Explain why a small ball bearing dropped into a tall tube of glycerol quickly reaches a steady speed.",
+      "model": "As soon as the ball starts moving, three forces act: its weight down, and upthrust and viscous drag up. At first drag is small, so the ball accelerates. Drag increases with speed, so the resultant force and the acceleration get smaller. Very soon drag plus upthrust equals the weight; the resultant force is zero and the ball falls at a constant terminal velocity. Glycerol's high viscosity makes the drag large even at low speed, so this happens quickly.",
+      "rubric": [
+        "Forces: weight down; upthrust and drag up.",
+        "Drag increases with speed.",
+        "The resultant force (and acceleration) falls to zero.",
+        "High viscosity means terminal velocity is reached quickly, at a low speed."
+      ],
+      "hints": [
+        "List the forces on the ball.",
+        "How does drag change as the ball speeds up?",
+        "When does the acceleration become zero?",
+        "How does high viscosity affect how soon this happens?"
+      ],
+      "solution": "Drag grows with speed until the forces balance."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w20-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o2",
+      "prompt": "Honey flows more quickly when it is:",
+      "options": [
+        {
+          "text": "Warmed",
+          "correct": true,
+          "feedback": "Yes: warming lowers its viscosity."
+        },
+        {
+          "text": "Cooled",
+          "feedback": "Cold honey is thicker.",
+          "misconception": "A liquid's viscosity doesn't depend on temperature."
+        },
+        {
+          "text": "Stirred with salt",
+          "feedback": "No."
+        },
+        {
+          "text": "Put in a bigger jar",
+          "feedback": "The jar doesn't change viscosity."
+        }
+      ],
+      "hints": [
+        "Temperature changes viscosity.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Warmed."
+    },
+    {
+      "id": "g9-w20-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o3",
+      "prompt": "A ball falls through a liquid at terminal velocity. Its weight is 0.10 N and the upthrust is 0.03 N. What is the drag force?",
+      "answer": {
+        "value": 0.07,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.10-0.03",
+      "hints": [
+        "Weight = upthrust + drag.",
+        "0.10 − 0.03.",
+        "0.07 N.",
+        "0.07 N."
+      ],
+      "solution": "0.07 N."
+    },
+    {
+      "id": "g9-w20-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o4",
+      "prompt": "As the speed of water through a pipe increases a lot, smooth flow tends to become:",
+      "options": [
+        {
+          "text": "Turbulent",
+          "correct": true,
+          "feedback": "Yes: fast flow becomes chaotic and swirling."
+        },
+        {
+          "text": "Laminar",
+          "feedback": "Laminar flow is the slow, smooth kind."
+        },
+        {
+          "text": "Frozen",
+          "feedback": "No."
+        },
+        {
+          "text": "Less viscous",
+          "feedback": "Viscosity is a property of the liquid, not of the speed."
+        }
+      ],
+      "hints": [
+        "Think of a gentle stream versus white-water rapids.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Turbulent."
+    },
+    {
+      "id": "g9-w20-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.viscosity",
+      "outcome": "o1",
+      "prompt": "Which is the best description of viscosity?",
+      "options": [
+        {
+          "text": "A fluid's internal resistance to flowing",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "How heavy a fluid is for its size",
+          "feedback": "That's density.",
+          "misconception": "Thick, viscous liquids are always denser."
+        },
+        {
+          "text": "How fast a fluid moves",
+          "feedback": "That's speed."
+        },
+        {
+          "text": "How much a fluid pushes up on objects",
+          "feedback": "That's upthrust."
+        }
+      ],
+      "hints": [
+        "Viscosity is a kind of friction.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Internal resistance to flow."
+    }
+  ],
+  "prediction": {
+    "control": "speed",
+    "setup": "The width of the narrow section stays fixed. You will change the input speed.",
+    "explain": "By continuity, the speed in the narrow section rises and falls with the input speed. In a real viscous fluid, faster flow also means more drag from the pipe walls, so a pump must work harder, and very fast flow turns turbulent."
+  },
+  "investigation": {
+    "question": "How does the terminal speed of a ball falling through washing-up liquid depend on the ball's diameter?",
+    "independent": "Diameter of the ball (mm)",
+    "dependent": "Terminal speed (m/s): timed between two marks low down the tube",
+    "controlled": [
+      "Same liquid and temperature",
+      "Balls of the same material (e.g. steel ball bearings or glass marbles)",
+      "Timing marks well below the surface, so terminal speed has been reached"
+    ],
+    "method": [
+      "Fill a tall clear bottle or tube with washing-up liquid. Mark two lines 10 cm apart, low down.",
+      "Drop a ball gently at the centre of the surface and time it between the marks.",
+      "Repeat three times for each ball size.",
+      "Use at least four sizes."
+    ],
+    "safety": "Wipe up spills immediately. Use a magnet or a sieve to recover the balls.",
+    "columns": [
+      {
+        "name": "Diameter",
+        "unit": "mm"
+      },
+      {
+        "name": "Terminal speed",
+        "unit": "m/s"
+      }
+    ],
+    "analysis": "Fit a power law. Stokes' law predicts terminal speed $\\propto r^2$ for small, slow balls: an exponent close to 2. Larger, faster balls may fall below the line, because the flow around them stops being smooth."
+  },
+  "vocabulary": [
+    [
+      "Viscosity",
+      "A fluid's resistance to flowing; internal friction between its layers."
+    ],
+    [
+      "Laminar flow",
+      "Smooth flow in which layers slide past each other without mixing."
+    ],
+    [
+      "Turbulent flow",
+      "Chaotic, swirling flow, usually at high speed."
+    ],
+    [
+      "Drag",
+      "The resistive force on an object moving through a fluid."
+    ],
+    [
+      "Terminal velocity",
+      "The steady speed reached when the forces on a falling object balance."
+    ],
+    [
+      "Lubricant",
+      "A fluid that reduces friction between surfaces, chosen for its viscosity."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a marble falls more slowly through honey than through water.",
+    "a": "Asha: \"Honey is denser, so it pushes up harder on the marble.\"",
+    "b": "Ben: \"Honey's much higher viscosity gives a much larger drag force at the same speed, so the marble's terminal velocity is much lower.\"",
+    "better": "b",
+    "why": "Ben is right. Honey is about 1.4 times as dense as water, which raises the upthrust a little, but it is thousands of times more viscous. The viscous drag is what slows the marble so dramatically.",
+    "misconception": "Thick, viscous liquids are always denser."
+  },
+  "puzzle": {
+    "question": "When a fish stops swimming, it glides on for a while. When a bacterium stops swimming, it stops almost instantly, within less than the width of an atom. Why the difference?",
+    "approach": "For tiny, slow-moving things, viscous forces are enormous compared with their inertia. To a bacterium, water feels thicker than honey feels to us. With so little momentum and so much drag, it can't coast at all. Physicists compare the two effects with a number called the Reynolds number: about a million for a fish, about one hundred-thousandth for a bacterium."
+  }
+}

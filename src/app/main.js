@@ -1,0 +1,88 @@
+// Pocket Uni v4 entry point. Runs after the legacy v3.6 app code and before the first draw().
+// It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
+import { loadContent, content, pack } from './core/content.js';
+import * as store from './core/store.js';
+import { tex } from './core/dom.js';
+import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
+import { enhanceLab, applyLock } from './features/predictLab.js';
+import { enhanceAtlas } from './features/atlasMap.js';
+import { renderLabs } from './features/labsView.js';
+import { renderExams } from './features/exams.js';
+import { renderStudio, enhanceResearchClass } from './features/research.js';
+import { renderTranscript, applyElectives } from './features/credits.js';
+import { enhancePreview, enhanceHome, enhanceCatalog } from './features/preview.js';
+import { enhanceGrades } from './features/reportCard.js';
+import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
+import { maybeFirstRun } from './features/placement.js';
+import { migrateLegacySave, validateBackup } from './core/migrate.js';
+import { instance as problemInstance } from './engine/problems.js';
+
+loadContent();
+const PU = window.PU = {
+  version: content().version, content, pack, currentPack, store,
+  labsTab: 'notebook',
+  views: { labs: renderLabs, exams: renderExams, studio: renderStudio, transcript: renderTranscript },
+  renderClass: () => renderPackClass(),
+  renderBook: () => renderPackBook(),
+  migrateLegacySave, validateBackup,
+  problems: { instance: problemInstance }
+};
+
+// The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.
+// The pack's own animation replaces the default one for that week.
+const legacyCurrentWeek = window.currentWeek;
+window.currentWeek = function () {
+  const c = legacyCurrentWeek();
+  const p = pack(state.year, state.week);
+  if (p && p.sim && SIM_NAMES[p.sim]) c.sim = p.sim;
+  return c;
+};
+
+function renderFormulas(root) {
+  const map = content().formulaTex || {};
+  root.querySelectorAll('.formula:not([data-tex])').forEach(el => {
+    const t = el.textContent.trim();
+    if (map[t]) { el.dataset.tex = '1'; el.innerHTML = tex(map[t], true); }
+  });
+}
+
+function after(view) {
+  const v = document.getElementById('view-' + view);
+  if (!v) return;
+  try {
+    if (view === 'home') enhanceHome(v);
+    if (view === 'class' || view === 'book') { enhancePreview(v, view); enhanceResearchClass(v, view); if (currentPack() && v.querySelector('#quickCheck')) { v.querySelectorAll('#quickCheck, .jumpnav').forEach(x => x.remove()); if (typeof addJumpNav === 'function') addJumpNav(v); } }
+    if (view === 'class' && currentPack() && state.day === 3) setTimeout(() => applyLock('class'), 0);
+    if (view === 'lab') setTimeout(enhanceLab, 0);
+    if (view === 'atlas') enhanceAtlas();
+    if (view === 'grades') enhanceGrades(v);
+    if (view === 'settings') enhanceSettings(v);
+    if (view === 'catalog') enhanceCatalog(v);
+    renderFormulas(v);
+  } catch (e) { console.error('Pocket Uni enhancement failed on', view, e); }
+}
+
+const legacyDraw = window.draw;
+window.draw = function () {
+  if (PU.views[state.view]) {
+    progressHeader();
+    cancelAnimationFrame(raf);
+    const v = document.getElementById('view-' + state.view);
+    try { PU.views[state.view](v); } catch (e) { console.error(e); v.innerHTML = '<div class="alert">This page failed to load. Please export a backup and report the problem.</div>'; }
+    enhanceView();
+    after(state.view);
+    if (v.querySelector('#simCanvas')) setTimeout(mountSim, 0);
+    return;
+  }
+  legacyDraw();
+  after(state.view);
+};
+
+applyElectives();
+backupHooks();
+store.initStore(PROFILES.active).then(() => {
+  if ((STORED.schemaVersion || 2) < 3 && !IS_FIRST_RUN) persist();
+  applyElectives();
+  if (document.readyState !== 'loading') draw();
+  maybeFirstRun();
+});

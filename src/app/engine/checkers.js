@@ -1,0 +1,137 @@
+// Answer checkers for every problem type. Pure functions: (problem, response) -> result.
+// result = { correct: bool, status: 'right'|'wrong'|'unit'|'nounit'|'format'|'close', feedback: string, misconception?: string }
+import { splitQuantity, parseUnit, sameDims, convert } from './units.js';
+import { tryEvaluate } from './expr.js';
+
+export function expectedValue(problem) {
+  const a = problem.answer || {};
+  if (typeof a.value === 'number') return a.value;
+  if (problem.check) return tryEvaluate(problem.check);
+  return null;
+}
+
+function readNumber(input, expectedUnit) {
+  const raw = String(input ?? '').trim();
+  if (!raw) return { error: 'empty' };
+  let q = splitQuantity(raw);
+  if (!q) {
+    // allow a small expression like "5*4+0.5*2*16"
+    const v = tryEvaluate(raw);
+    if (v === null) return { error: 'format' };
+    q = { value: v, unit: '' };
+  }
+  if (q.unit && /^[-+*/^()\d.\s]/.test(q.unit)) {
+    const v = tryEvaluate(raw.replace(/[a-zA-Zµμ°Ω%/·⁻²³ ]+$/, ''));
+    if (v === null) return { error: 'format' };
+    q = { value: v, unit: '' };
+  }
+  if (!expectedUnit) return { value: q.value, unit: q.unit };
+  if (!q.unit) {
+    const pe0 = parseUnit(expectedUnit);
+    // Dimensionless answers (%, degrees, plain ratios with a unit label): a bare number is read in the expected unit.
+    if (pe0 && pe0.dims.every(d => d === 0)) return { value: q.value, unit: expectedUnit };
+    return { value: q.value, unit: '', missingUnit: true };
+  }
+  const pu = parseUnit(q.unit), pe = parseUnit(expectedUnit);
+  if (!pu) return { value: q.value, unit: q.unit, unknownUnit: true };
+  if (!sameDims(pu, pe)) return { value: q.value, unit: q.unit, wrongDims: true };
+  return { value: convert(q.value, q.unit, expectedUnit), unit: expectedUnit, given: q.value };
+}
+
+const within = (v, target, rel, abs) => Math.abs(v - target) <= Math.max(Math.abs(target) * rel, abs || 0);
+
+export function checkNumeric(problem, input) {
+  const a = problem.answer || {};
+  const target = expectedValue(problem);
+  const unit = a.unit || '';
+  const rel = typeof a.tolerance === 'number' ? a.tolerance : 0.02;
+  // Temperature differences: °C and K steps are the same size, so no 273.15 offset applies.
+  const fixDelta = u => a.delta ? String(u).replace(/°\s*C|degC/g, 'K') : u;
+  const r = readNumber(a.delta ? fixDelta(input) : input, fixDelta(unit));
+  if (r.error === 'empty') return { correct: false, status: 'format', feedback: 'Type an answer first.' };
+  if (r.error) return { correct: false, status: 'format', feedback: 'Write a number, then its unit, for example "36 m".' };
+  if (r.unknownUnit) return { correct: false, status: 'unit', feedback: `I don't recognise the unit "${r.unit}". Try a standard SI unit such as ${unit || 'm, s, kg'}.` };
+  if (r.wrongDims) return { correct: false, status: 'unit', feedback: `"${r.unit}" measures a different kind of quantity from the answer. Which quantity is the question asking for?` };
+  const ok = within(r.value, target, rel, a.abs);
+  if (r.missingUnit) {
+    return ok ? { correct: false, status: 'nounit', feedback: `Right number, but a physics answer needs its unit. Add the unit (${unit}).` }
+      : { correct: false, status: 'wrong', feedback: 'Not yet. Also remember to include a unit.' };
+  }
+  if (ok) return { correct: true, status: 'right', feedback: 'Correct.' };
+  // common slips: off by factor 10^n, sign error, forgot to halve/double
+  const ratio = r.value / target;
+  if (target !== 0 && Math.abs(Math.abs(ratio) - 1) < rel * 1.5 && ratio < 0) return { correct: false, status: 'close', feedback: 'The size is right but the sign is not. Which direction did you choose as positive?' };
+  if (target !== 0 && [10, 100, 1000, 0.1, 0.01, 0.001].some(f => within(ratio, f, 0.02))) return { correct: false, status: 'close', feedback: 'Your answer is off by a power of ten. Check your unit conversions.' };
+  if (target !== 0 && [2, 0.5].some(f => within(ratio, f, 0.02))) return { correct: false, status: 'close', feedback: 'You are out by a factor of 2. Check for a missing ½ or a doubled quantity.' };
+  return { correct: false, status: 'wrong', feedback: 'Not yet. Re-read what the question asks for and check each step.' };
+}
+
+export function checkEstimate(problem, input) {
+  const a = problem.answer || {};
+  const target = expectedValue(problem);
+  const factor = a.factor || 10;
+  const r = readNumber(input, a.unit || '');
+  if (r.error) return { correct: false, status: 'format', feedback: 'Give a rough number and a unit, for example "2000 kg".' };
+  if (r.wrongDims || r.unknownUnit) return { correct: false, status: 'unit', feedback: 'Check the unit: it should measure the same kind of quantity as the question.' };
+  if (r.missingUnit) return { correct: false, status: 'nounit', feedback: `Add a unit (${a.unit}).` };
+  if (r.value <= 0 || target <= 0) return { correct: false, status: 'wrong', feedback: 'An estimate of this quantity should be positive.' };
+  const ratio = r.value / target;
+  if (ratio <= factor && ratio >= 1 / factor) return { correct: true, status: 'right', feedback: `Good estimate: within a factor of ${factor} of a careful value (about ${fmt(target)} ${a.unit}).` };
+  return { correct: false, status: 'wrong', feedback: ratio > 1 ? 'Too large. Which of your assumed values could be smaller?' : 'Too small. Which of your assumed values could be larger?' };
+}
+
+export function checkChoice(problem, index) {
+  const opt = (problem.options || [])[index];
+  if (!opt) return { correct: false, status: 'format', feedback: 'Choose an option.' };
+  if (opt.correct) return { correct: true, status: 'right', feedback: opt.feedback || 'Correct.' };
+  return { correct: false, status: 'wrong', feedback: opt.feedback || 'Not this one. Think about why it is tempting, then try again.', misconception: opt.misconception };
+}
+
+export function checkOrder(problem, order) {
+  const n = (problem.items || []).length;
+  if (!Array.isArray(order) || order.length !== n) return { correct: false, status: 'format', feedback: 'Put every step in order.' };
+  const ok = order.every((v, i) => v === i);
+  if (ok) return { correct: true, status: 'right', feedback: 'Correct order.' };
+  const right = order.filter((v, i) => v === i).length;
+  return { correct: false, status: 'wrong', feedback: `${right} of ${n} steps are in the right place. Which step must come first, and why?` };
+}
+
+export function checkSpot(problem, index) {
+  if (index === problem.wrong) return { correct: true, status: 'right', feedback: problem.feedback || 'Yes, that is the faulty line.' };
+  return { correct: false, status: 'wrong', feedback: 'That line is fine. Check each step against the one before it.' };
+}
+
+export function checkSketch(problem, shape) {
+  if (!shape) return { correct: false, status: 'format', feedback: 'Pick a graph shape.' };
+  if (shape === problem.answer) return { correct: true, status: 'right', feedback: problem.feedback || 'Correct shape.' };
+  const fb = (problem.shapeFeedback || {})[shape];
+  return { correct: false, status: 'wrong', feedback: fb || 'Not that shape. Think about how the quantity changes at the start compared with later.' };
+}
+
+// Explanations are self-marked against the marking guide: score = ticked points / total.
+export function scoreExplain(problem, ticked) {
+  const total = (problem.rubric || []).length || 1;
+  const got = (ticked || []).length;
+  const score = got / total;
+  return { correct: score >= 0.75, status: score >= 0.75 ? 'right' : 'wrong', score, feedback: `You covered ${got} of ${total} key points.` };
+}
+
+export function check(problem, response) {
+  switch (problem.type) {
+    case 'numeric': return checkNumeric(problem, response);
+    case 'estimate': return checkEstimate(problem, response);
+    case 'choice': return checkChoice(problem, response);
+    case 'order': return checkOrder(problem, response);
+    case 'spot': return checkSpot(problem, response);
+    case 'sketch': return checkSketch(problem, response);
+    case 'explain': return scoreExplain(problem, response);
+    default: return { correct: false, status: 'format', feedback: 'Unknown problem type.' };
+  }
+}
+
+export function fmt(v) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return String(v);
+  const a = Math.abs(v);
+  if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(2).replace('e+', ' × 10^').replace('e-', ' × 10^-');
+  return String(Math.round(v * 1000) / 1000);
+}

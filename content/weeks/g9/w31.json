@@ -1,0 +1,468 @@
+{
+  "id": "g9-w31",
+  "year": "g9",
+  "week": 31,
+  "title": "Current resistance",
+  "unit": "Light and electricity",
+  "sim": "circuit",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "el.resistance"
+  ],
+  "prerequisites": [
+    "el.current",
+    "el.pd"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can define current as the rate of flow of charge, $I = Q/t$."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $V = IR$."
+    },
+    {
+      "id": "o3",
+      "text": "I can describe the current–voltage graphs of a resistor, a filament lamp and a diode."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how a wire's resistance depends on its length, thickness and material."
+    }
+  ],
+  "hook": {
+    "question": "A thin wire and a thick wire, made of the same metal and the same length, are each connected to the same battery. Which one carries more current?",
+    "reveal": "The thick wire. A larger cross-section gives the charges more room to flow, so its resistance is lower and the current is higher."
+  },
+  "coreIdea": "**Current** is the rate at which charge flows: $I = Q/t$, in amperes (1 A = 1 C/s). A **potential difference** (voltage) across a component pushes the charges through it. **Resistance** measures how hard it is for current to flow: $R = V/I$, in ohms (Ω).\\n\\nFor a metal wire at constant temperature, current is proportional to potential difference: **Ohm's law**, $V = IR$, with $R$ constant. A filament lamp's resistance rises as it heats up, so its graph curves. A diode lets current flow in one direction only. A wire's resistance depends on its material (its **resistivity** $\\rho$), length and cross-sectional area: $R = \\rho L/A$.",
+  "explanation": [
+    "Charge = current × time: $Q = It$.",
+    "$V = IR$: for a fixed resistance, more voltage drives more current.",
+    "Ohmic conductor: a straight line through the origin on an $I$–$V$ graph. Filament lamp: a curve that flattens as the filament heats up. Diode: almost no current one way.",
+    "$R = \\rho L/A$: double the length, double the resistance; double the area, halve it.",
+    "In a single loop (series circuit), the current is the same everywhere: charge isn't used up, only energy is transferred."
+  ],
+  "keyEquations": [
+    {
+      "tex": "I = \\dfrac{Q}{t}",
+      "meaning": "Current, A."
+    },
+    {
+      "tex": "V = IR",
+      "meaning": "Potential difference, current, resistance."
+    },
+    {
+      "tex": "R = \\dfrac{\\rho L}{A}",
+      "meaning": "Resistance of a wire."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Current gets used up as it goes round a circuit.",
+      "whyWrong": "The current is the same at every point in a series circuit. What gets transferred to the components is energy, not charge."
+    },
+    {
+      "id": "m2",
+      "claim": "A battery always supplies the same current.",
+      "whyWrong": "A battery provides a potential difference. The current depends on the resistance of the circuit: $I = V/R$."
+    },
+    {
+      "id": "m3",
+      "claim": "A higher resistance lets more current through.",
+      "whyWrong": "Resistance opposes current: for the same voltage, doubling the resistance halves the current."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Charge flowing",
+      "situation": "A current of 0.5 A flows for 60 s. How much charge passes?",
+      "steps": [
+        "$Q = It = 0.5 \\times 60$.",
+        "= 30 C."
+      ],
+      "answer": "30 C"
+    },
+    {
+      "title": "Ohm's law",
+      "situation": "A potential difference of 12 V is applied across a 4 Ω resistor. What current flows?",
+      "steps": [
+        "$I = V/R = 12/4$.",
+        "= 3 A."
+      ],
+      "answer": "3 A"
+    },
+    {
+      "title": "A copper wire",
+      "situation": "A copper wire ($\\rho = 1.7 \\times 10^{-8}$ Ω m) is 10 m long with a cross-sectional area of $1.0 \\times 10^{-6}$ m². What is its resistance?",
+      "steps": [
+        "$R = \\rho L/A = 1.7 \\times 10^{-8} \\times 10/(1.0 \\times 10^{-6})$.",
+        "= 0.17 Ω."
+      ],
+      "answer": "0.17 Ω"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w31-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "A current of 2 A flows for 30 s. How much charge passes a point?",
+      "answer": {
+        "value": 60,
+        "unit": "C",
+        "tolerance": 0.02
+      },
+      "check": "2*30",
+      "hints": [
+        "$Q = It$.",
+        "$2 \\times 30$.",
+        "60 C.",
+        "Q = 60 C."
+      ],
+      "solution": "Q = 60 C."
+    },
+    {
+      "id": "g9-w31-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A potential difference of 9 V is applied across a 3 Ω resistor. What current flows?",
+      "answer": {
+        "value": 3,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "9/3",
+      "hints": [
+        "$I = V/R$.",
+        "9/3.",
+        "3 A.",
+        "I = 3 A."
+      ],
+      "solution": "I = 3 A."
+    },
+    {
+      "id": "g9-w31-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A current of 0.2 A flows through a resistor when the potential difference across it is 4 V. What is its resistance?",
+      "answer": {
+        "value": 20,
+        "unit": "ohm",
+        "tolerance": 0.02
+      },
+      "check": "4/0.2",
+      "hints": [
+        "$R = V/I$.",
+        "4/0.2.",
+        "20 Ω.",
+        "R = 20 Ω."
+      ],
+      "solution": "R = 20 Ω."
+    },
+    {
+      "id": "g9-w31-p4",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o3",
+      "prompt": "Which shape is the current–voltage graph for a resistor at constant temperature (an ohmic conductor)?",
+      "axes": "current (up) against voltage (across)",
+      "shapes": [
+        "through-origin",
+        "rising-curve-down",
+        "step",
+        "flat"
+      ],
+      "answer": "through-origin",
+      "feedback": "Correct: current is proportional to voltage, so the resistance is constant.",
+      "shapeFeedback": {
+        "rising-curve-down": "That's a filament lamp: its resistance rises as it heats.",
+        "step": "That's closer to a diode, which conducts only above a small voltage in one direction.",
+        "flat": "The current changes with voltage."
+      },
+      "hints": [
+        "Ohm's law: $I = V/R$ with $R$ constant.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A straight line through the origin."
+    },
+    {
+      "id": "g9-w31-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o3",
+      "prompt": "Why does the current–voltage graph for a filament lamp curve?",
+      "options": [
+        {
+          "text": "The filament heats up as the current rises, and its resistance increases",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The lamp runs out of charge",
+          "feedback": "Charge isn't used up.",
+          "misconception": "Current gets used up as it goes round a circuit."
+        },
+        {
+          "text": "Light takes energy away so less current flows",
+          "feedback": "Not the reason for the curve."
+        },
+        {
+          "text": "The voltage stops working at high values",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "What happens to a metal's resistance when it gets hot?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Heating raises its resistance."
+    },
+    {
+      "id": "g9-w31-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o4",
+      "prompt": "A wire has a resistance of 5 Ω. A wire of the same material and thickness, but twice as long, is used instead. What is its resistance?",
+      "answer": {
+        "value": 10,
+        "unit": "ohm",
+        "tolerance": 0.02
+      },
+      "check": "5*2",
+      "hints": [
+        "$R = \\rho L/A$.",
+        "R is proportional to length.",
+        "Double the length, double the resistance.",
+        "10 Ω."
+      ],
+      "solution": "10 Ω."
+    },
+    {
+      "id": "g9-w31-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.resistance",
+      "outcome": "o4",
+      "prompt": "A nichrome wire ($\\rho = 1.1 \\times 10^{-6}$ Ω m) is 2.0 m long with a cross-sectional area of $2.0 \\times 10^{-7}$ m². What is its resistance?",
+      "answer": {
+        "value": 11,
+        "unit": "ohm",
+        "tolerance": 0.02
+      },
+      "check": "1.1e-6*2.0/2.0e-7",
+      "hints": [
+        "$R = \\rho L/A$.",
+        "$1.1 \\times 10^{-6} \\times 2.0/(2.0 \\times 10^{-7})$.",
+        "11 Ω.",
+        "R = 11 Ω."
+      ],
+      "solution": "R = 11 Ω."
+    },
+    {
+      "id": "g9-w31-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "Explain why the current is the same at every point in a simple series circuit.",
+      "model": "Current is the rate of flow of charge. Charge cannot be created or destroyed, and in a series circuit there is only one path, with nowhere for charge to pile up or leak out. So the same amount of charge must pass every point each second: the current is the same everywhere. What the components take from the charges is energy, not charge.",
+      "rubric": [
+        "Current is the rate of flow of charge.",
+        "Charge is conserved: not created or destroyed.",
+        "There is a single path, with nowhere for charge to build up.",
+        "So the same charge per second passes every point; energy, not charge, is transferred."
+      ],
+      "hints": [
+        "What is current?",
+        "Can charge disappear in a lamp?",
+        "How many paths are there?",
+        "What do the components take from the charges?"
+      ],
+      "solution": "Charge is conserved on a single path."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w31-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A 12 V battery is connected to a 6 Ω resistor. What current flows?",
+      "answer": {
+        "value": 2,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "12/6",
+      "hints": [
+        "$I = V/R$.",
+        "12/6.",
+        "2 A.",
+        "2 A."
+      ],
+      "solution": "2 A."
+    },
+    {
+      "id": "g9-w31-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "120 C of charge passes a point in 60 s. What is the current?",
+      "answer": {
+        "value": 2,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "120/60",
+      "hints": [
+        "$I = Q/t$.",
+        "120/60.",
+        "2 A.",
+        "2 A."
+      ],
+      "solution": "2 A."
+    },
+    {
+      "id": "g9-w31-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o4",
+      "prompt": "Which wire has the lowest resistance (same material)?",
+      "options": [
+        {
+          "text": "A short, thick wire",
+          "correct": true,
+          "feedback": "Yes: R ∝ L/A."
+        },
+        {
+          "text": "A long, thin wire",
+          "feedback": "That has the highest resistance."
+        },
+        {
+          "text": "A long, thick wire",
+          "feedback": "Short is better."
+        },
+        {
+          "text": "A short, thin wire",
+          "feedback": "Thick is better."
+        }
+      ],
+      "hints": [
+        "$R = \\rho L/A$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Short and thick."
+    },
+    {
+      "id": "g9-w31-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A lamp draws a current of 0.25 A from the 230 V mains. What is its resistance when lit?",
+      "answer": {
+        "value": 920,
+        "unit": "ohm",
+        "tolerance": 0.02
+      },
+      "check": "230/0.25",
+      "hints": [
+        "$R = V/I$.",
+        "230/0.25.",
+        "920 Ω.",
+        "R = 920 Ω."
+      ],
+      "solution": "R = 920 Ω."
+    }
+  ],
+  "prediction": {
+    "control": "resistance",
+    "setup": "The battery stays at 6 V and the switch is closed. You will change the resistance.",
+    "explain": "By $I = V/R$, more resistance means less current for the same voltage, and less resistance means more current. Halving the resistance doubles the current."
+  },
+  "investigation": {
+    "question": "How does the current through a resistor depend on the potential difference across it?",
+    "independent": "Potential difference across the resistor (V)",
+    "dependent": "Current through it (A)",
+    "controlled": [
+      "Same resistor",
+      "Let it cool between readings",
+      "Use batteries only (no mains)"
+    ],
+    "method": [
+      "Connect a resistor (for example 100 Ω) to a battery pack through a multimeter set to measure current.",
+      "Measure the voltage across the resistor with a second meter (or the same meter between readings).",
+      "Change the voltage using 1, 2, 3 and 4 cells in the battery pack.",
+      "Record voltage and current each time."
+    ],
+    "safety": "Use only low-voltage batteries (up to 6 V). Never connect anything to mains sockets. Disconnect if anything gets hot.",
+    "columns": [
+      {
+        "name": "Potential difference",
+        "unit": "V"
+      },
+      {
+        "name": "Current",
+        "unit": "A"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. A straight line means the resistor obeys Ohm's law; the resistance is $1/\\text{gradient}$. Compare it with the resistor's colour code."
+  },
+  "vocabulary": [
+    [
+      "Current",
+      "The rate of flow of charge, in amperes: $I = Q/t$."
+    ],
+    [
+      "Potential difference",
+      "The energy transferred per coulomb between two points, in volts."
+    ],
+    [
+      "Resistance",
+      "Opposition to current: $R = V/I$, in ohms."
+    ],
+    [
+      "Ohm (Ω)",
+      "The unit of resistance: 1 V per A."
+    ],
+    [
+      "Ohm's law",
+      "For a metal at constant temperature, current is proportional to potential difference."
+    ],
+    [
+      "Resistivity",
+      "A property of a material that sets its resistance: $R = \\rho L/A$."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a lamp lights instantly when you switch it on, even though electrons drift along the wire at only about 0.1 mm/s.",
+    "a": "Asha: \"The wire is already full of free electrons. When the switch closes, the electric field travels round the circuit almost at the speed of light, so all the electrons start drifting at once.\"",
+    "b": "Ben: \"The electrons rush from the switch to the lamp at the speed of light.\"",
+    "better": "a",
+    "why": "Asha is right. Like water in a full hosepipe, the charges are already everywhere in the circuit; they all start moving together, even though each one moves slowly.",
+    "misconception": "Current gets used up as it goes round a circuit."
+  },
+  "puzzle": {
+    "question": "Birds sit safely on bare high-voltage power lines. Why don't they get electrocuted, while a person on a ladder touching the same line would be killed?",
+    "approach": "A bird has both feet on the same wire, so there is almost no potential difference between its feet, and almost no current flows through it. A person on a ladder touches the line with one hand while their body is connected to the ground; the huge potential difference between the line and the earth drives a deadly current through their body."
+  }
+}

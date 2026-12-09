@@ -1,0 +1,487 @@
+{
+  "id": "g9-w33",
+  "year": "g9",
+  "week": 33,
+  "title": "Vector diagrams",
+  "unit": "Scientific practice",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "meth.vector-diagrams"
+  ],
+  "prerequisites": [
+    "kin.vectors",
+    "math.trig"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can add vectors by scale drawing, tip to tail."
+    },
+    {
+      "id": "o2",
+      "text": "I can resolve a vector into two perpendicular components."
+    },
+    {
+      "id": "o3",
+      "text": "I can add vectors using components and find the size and direction of the resultant."
+    },
+    {
+      "id": "o4",
+      "text": "I can use a vector diagram to check whether forces are in equilibrium."
+    }
+  ],
+  "hook": {
+    "question": "Two people pull a heavy box with ropes: one pulls due east with 300 N, the other due north with 400 N. What single pull would have the same effect?",
+    "reveal": "A pull of 500 N, about 53° north of east. Drawn tip to tail to scale, the two pulls make a 3–4–5 right-angled triangle."
+  },
+  "coreIdea": "Vectors can be added by **scale drawing**: choose a scale (for example 1 cm = 50 N), draw the first vector as an arrow with the right length and direction, draw the second starting from the tip of the first, and the **resultant** runs from the tail of the first to the tip of the last. Measure its length and angle, then convert back with the scale.\\n\\nFor more precise answers, **resolve** each vector into perpendicular components ($F\\cos\\theta$ and $F\\sin\\theta$), add all the horizontal parts and all the vertical parts separately, then recombine: $R = \\sqrt{R_x^2 + R_y^2}$, $\\tan\\theta = R_y/R_x$. If an object is in **equilibrium**, the forces on it add to zero: drawn tip to tail, they form a closed shape (a triangle, for three forces).",
+  "explanation": [
+    "Choose a scale that makes the drawing large, for accuracy.",
+    "Draw vectors tip to tail with a ruler and protractor; the resultant goes from the first tail to the last tip.",
+    "Resolve: $F_x = F\\cos\\theta$, $F_y = F\\sin\\theta$ (angle measured from the horizontal).",
+    "Add components: $R_x = \\sum F_x$, $R_y = \\sum F_y$. Then $R = \\sqrt{R_x^2 + R_y^2}$ and $\\theta = \\tan^{-1}(R_y/R_x)$.",
+    "Equilibrium: $R_x = 0$ and $R_y = 0$; the force arrows close up into a polygon."
+  ],
+  "keyEquations": [
+    {
+      "tex": "F_x = F\\cos\\theta,\\quad F_y = F\\sin\\theta",
+      "meaning": "Components."
+    },
+    {
+      "tex": "R = \\sqrt{R_x^2 + R_y^2}",
+      "meaning": "Size of the resultant."
+    },
+    {
+      "tex": "\\tan\\theta = \\dfrac{R_y}{R_x}",
+      "meaning": "Direction of the resultant."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A scale drawing gives the exact answer.",
+      "whyWrong": "A drawing is limited by how precisely you can draw and measure: about ±1 mm and ±1°. Calculation by components is more precise; a drawing is a good check."
+    },
+    {
+      "id": "m2",
+      "claim": "The components of a force are extra forces acting as well as the force.",
+      "whyWrong": "Components replace the original force: together they have exactly the same effect. Count either the force or its components, never both."
+    },
+    {
+      "id": "m3",
+      "claim": "Forces in equilibrium must all be the same size.",
+      "whyWrong": "Three forces of different sizes can balance, as long as their arrows, drawn tip to tail, form a closed triangle."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "By scale drawing",
+      "situation": "Find the resultant of 300 N east and 400 N north, using a scale of 1 cm = 50 N.",
+      "steps": [
+        "Draw 6 cm east, then 8 cm north from its tip.",
+        "The resultant measures 10 cm → 10 × 50 = 500 N.",
+        "Its angle measures 53° north of east."
+      ],
+      "answer": "500 N at 53° north of east"
+    },
+    {
+      "title": "Resolving a force",
+      "situation": "Resolve a 50 N force acting at 60° above the horizontal.",
+      "steps": [
+        "$F_x = 50\\cos 60° = 25$ N.",
+        "$F_y = 50\\sin 60° \\approx 43.3$ N."
+      ],
+      "answer": "25 N horizontal, 43.3 N vertical",
+      "commonSlip": "Swapping sine and cosine."
+    },
+    {
+      "title": "Adding by components",
+      "situation": "Add 20 N east and 30 N north-east (45° north of east).",
+      "steps": [
+        "$R_x = 20 + 30\\cos 45° = 20 + 21.2 = 41.2$ N.",
+        "$R_y = 30\\sin 45° = 21.2$ N.",
+        "$R = \\sqrt{41.2^2 + 21.2^2} \\approx 46.4$ N at $\\tan^{-1}(21.2/41.2) \\approx 27°$ north of east."
+      ],
+      "answer": "About 46 N at 27° north of east"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w33-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o1",
+      "prompt": "In the tip-to-tail method, where is the resultant drawn?",
+      "options": [
+        {
+          "text": "From the tail of the first vector to the tip of the last",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "From the tip of the first vector to the tail of the second",
+          "feedback": "That just joins them."
+        },
+        {
+          "text": "Along the longest vector",
+          "feedback": "The resultant usually points somewhere new."
+        },
+        {
+          "text": "Halfway between the two vectors",
+          "feedback": "Only for two equal vectors would it bisect the angle."
+        }
+      ],
+      "hints": [
+        "Where do you start, and where do you end up?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Tail of the first to the tip of the last."
+    },
+    {
+      "id": "g9-w33-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "A force of 80 N acts at 30° above the horizontal. What is its vertical component?",
+      "answer": {
+        "value": 40,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "80*sin(30)",
+      "hints": [
+        "$F_y = F\\sin\\theta$.",
+        "$80 \\times \\sin 30°$.",
+        "40 N.",
+        "40 N."
+      ],
+      "solution": "40 N."
+    },
+    {
+      "id": "g9-w33-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "For the same 80 N force at 30° above the horizontal, what is its horizontal component?",
+      "answer": {
+        "value": 69.28,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "80*cos(30)",
+      "hints": [
+        "$F_x = F\\cos\\theta$.",
+        "$80 \\times \\cos 30°$.",
+        "About 69.3 N.",
+        "≈ 69.3 N."
+      ],
+      "solution": "≈ 69.3 N."
+    },
+    {
+      "id": "g9-w33-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "Forces of 12 N east and 5 N north act on an object. What is the size of the resultant?",
+      "answer": {
+        "value": 13,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(12^2+5^2)",
+      "hints": [
+        "$R = \\sqrt{R_x^2 + R_y^2}$.",
+        "$\\sqrt{144 + 25}$.",
+        "13 N.",
+        "13 N."
+      ],
+      "solution": "13 N."
+    },
+    {
+      "id": "g9-w33-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "For that resultant (12 N east and 5 N north), what angle does it make north of east?",
+      "answer": {
+        "value": 22.62,
+        "unit": "deg",
+        "tolerance": 0.02
+      },
+      "check": "atan(5/12)",
+      "hints": [
+        "$\\tan\\theta = R_y/R_x$.",
+        "$\\tan^{-1}(5/12)$.",
+        "About 22.6°.",
+        "≈ 22.6° north of east."
+      ],
+      "solution": "≈ 22.6° north of east."
+    },
+    {
+      "id": "g9-w33-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "A 10 N force acts due east and another 10 N force acts at 60° north of east. What is the size of their resultant?",
+      "answer": {
+        "value": 17.32,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "sqrt((10+10*cos(60))^2+(10*sin(60))^2)",
+      "hints": [
+        "$R_x = 10 + 10\\cos 60° = 15$ N.",
+        "$R_y = 10\\sin 60° \\approx 8.66$ N.",
+        "$R = \\sqrt{15^2 + 8.66^2}$.",
+        "$\\sqrt{300} \\approx 17.3$ N."
+      ],
+      "solution": "R ≈ 17.3 N."
+    },
+    {
+      "id": "g9-w33-p7",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "Three forces act on a picture hanging still on a wall. Drawn tip to tail, what do the three force arrows make?",
+      "options": [
+        {
+          "text": "A closed triangle",
+          "correct": true,
+          "feedback": "Yes: the resultant is zero."
+        },
+        {
+          "text": "A straight line",
+          "feedback": "Only if all three forces were along one line."
+        },
+        {
+          "text": "Three arrows all pointing up",
+          "feedback": "Weight points down."
+        },
+        {
+          "text": "Three arrows of equal length",
+          "feedback": "Balanced forces needn't be equal.",
+          "misconception": "Forces in equilibrium must all be the same size."
+        }
+      ],
+      "hints": [
+        "What is the resultant force on an object in equilibrium?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A closed triangle."
+    },
+    {
+      "id": "g9-w33-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o1",
+      "prompt": "Describe how to find the resultant of two forces by scale drawing, and how to make your answer as accurate as possible.",
+      "model": "Choose a scale, such as 1 cm = 10 N, and draw the first force as an arrow of the right length in the right direction, using a ruler and protractor. From its tip, draw the second force the same way. Draw the resultant from the tail of the first arrow to the tip of the second, then measure its length and angle and convert the length back to newtons using the scale. For accuracy, use as large a scale as fits the page, a sharp pencil, and careful protractor readings, and check the answer by calculation.",
+      "rubric": [
+        "Choose a suitable scale.",
+        "Draw the vectors tip to tail with a ruler and protractor.",
+        "Draw and measure the resultant, then convert using the scale.",
+        "Accuracy: large scale, sharp pencil, careful angles, check by calculation."
+      ],
+      "hints": [
+        "What do you decide before drawing?",
+        "Where does the second arrow start?",
+        "Which line is the resultant?",
+        "What limits accuracy?"
+      ],
+      "solution": "Scale, tip to tail, measure, convert; large scale for accuracy."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w33-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "A 100 N force acts at 60° to the horizontal. What is its horizontal component?",
+      "answer": {
+        "value": 50,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "100*cos(60)",
+      "hints": [
+        "$F_x = F\\cos\\theta$.",
+        "$100 \\times \\cos 60°$.",
+        "50 N.",
+        "50 N."
+      ],
+      "solution": "50 N."
+    },
+    {
+      "id": "g9-w33-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "Forces of 9 N east and 12 N north act on an object. What is the size of the resultant?",
+      "answer": {
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(9^2+12^2)",
+      "hints": [
+        "$\\sqrt{9^2 + 12^2}$.",
+        "$\\sqrt{225}$.",
+        "15 N.",
+        "15 N."
+      ],
+      "solution": "15 N."
+    },
+    {
+      "id": "g9-w33-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "A force is replaced by its horizontal and vertical components. Which statement is true?",
+      "options": [
+        {
+          "text": "Together, the components have exactly the same effect as the original force",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The components act as well as the original force",
+          "feedback": "They replace it.",
+          "misconception": "The components of a force are extra forces acting as well as the force."
+        },
+        {
+          "text": "The components are always smaller than half the force",
+          "feedback": "Not necessarily."
+        },
+        {
+          "text": "The components add up (as numbers) to the force",
+          "feedback": "They add as vectors, not as plain numbers."
+        }
+      ],
+      "hints": [
+        "Do you count both the force and its components?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Same effect as the original."
+    },
+    {
+      "id": "g9-w33-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "A hanging lamp is in equilibrium. What is the vector sum of the forces on it?",
+      "options": [
+        {
+          "text": "Zero",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Equal to its weight",
+          "feedback": "The forces balance."
+        },
+        {
+          "text": "Equal to the tension",
+          "feedback": "Tension and weight cancel."
+        },
+        {
+          "text": "Upwards",
+          "feedback": "There's no resultant."
+        }
+      ],
+      "hints": [
+        "What does equilibrium mean?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Zero."
+    }
+  ],
+  "prediction": {
+    "control": "friction",
+    "setup": "The push stays at 7 N to the right. You will change the friction, which acts to the left.",
+    "explain": "Drawn tip to tail, the push and the friction arrows point in opposite directions, so the resultant is their difference. Changing the friction changes the resultant force, and so the acceleration."
+  },
+  "investigation": {
+    "question": "How accurate are scale drawings compared with calculation?",
+    "independent": "Resultant by calculation (N)",
+    "dependent": "Resultant by scale drawing (N)",
+    "controlled": [
+      "Same scale for all drawings",
+      "Same ruler and protractor",
+      "Perpendicular pairs of forces"
+    ],
+    "method": [
+      "Choose six pairs of perpendicular forces, such as 3 N and 4 N, 5 N and 12 N, 20 N and 21 N.",
+      "Calculate the resultant of each with Pythagoras.",
+      "Find the resultant of each by careful scale drawing on graph paper.",
+      "Record both values."
+    ],
+    "safety": "No practical hazards.",
+    "columns": [
+      {
+        "name": "Calculated resultant",
+        "unit": "N"
+      },
+      {
+        "name": "Drawn resultant",
+        "unit": "N"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. A gradient of 1 means your drawings match the calculations. The scatter of points about the line shows how precise scale drawing is: estimate it as a percentage."
+  },
+  "vocabulary": [
+    [
+      "Scale drawing",
+      "A drawing in which lengths represent quantities using a fixed ratio, such as 1 cm = 10 N."
+    ],
+    [
+      "Tip-to-tail",
+      "Placing each vector arrow so it starts where the previous one ends."
+    ],
+    [
+      "Resultant",
+      "The single vector equivalent to several vectors added together."
+    ],
+    [
+      "Resolving",
+      "Splitting a vector into two perpendicular components."
+    ],
+    [
+      "Component",
+      "The part of a vector in a chosen direction."
+    ],
+    [
+      "Triangle of forces",
+      "Three forces in equilibrium form a closed triangle when drawn tip to tail."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a washing line can never be pulled perfectly straight with a shirt hanging from it.",
+    "a": "Asha: \"The line's tension pulls almost horizontally, so only a tiny vertical component holds the shirt up. To have any vertical component at all, the line must sag; pulling it perfectly straight would need an infinite tension.\"",
+    "b": "Ben: \"The washing line stretches because the shirt is heavy.\"",
+    "better": "a",
+    "why": "Asha is right. Resolving the tension shows that the vertical components must balance the shirt's weight; a perfectly straight line has no vertical component, however hard you pull."
+  },
+  "puzzle": {
+    "question": "A sailing boat can sail partly into the wind. How can a wind blowing from the north help a boat move towards the north-east?",
+    "approach": "The wind pushes on the sail with a force roughly at right angles to the sail. Resolve that force along the boat's length and across it. The keel under the water strongly resists sideways motion, cancelling most of the sideways component, while the forward component drives the boat along. By zig-zagging (tacking) a boat can work its way upwind."
+  }
+}

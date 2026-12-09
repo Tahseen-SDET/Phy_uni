@@ -1,0 +1,485 @@
+{
+  "id": "g9-w25",
+  "year": "g9",
+  "week": 25,
+  "title": "Temperature and calorimetry",
+  "unit": "Thermal physics",
+  "sim": "heat",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "th.shc"
+  ],
+  "prerequisites": [
+    "th.temperature",
+    "th.heat"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can tell the difference between temperature and thermal energy."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $Q = mc\\Delta T$ to calculate the energy needed to heat something."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain why water's high specific heat capacity matters in everyday life and climate."
+    },
+    {
+      "id": "o4",
+      "text": "I can measure a specific heat capacity using a heater, a balance and a thermometer."
+    }
+  ],
+  "hook": {
+    "question": "Which contains more thermal energy: a bath of warm water at 40 °C, or a cup of boiling water at 100 °C?",
+    "reveal": "The bath, by far. Temperature tells you how hot something is (how energetic its particles are on average); the total thermal energy also depends on how much material there is."
+  },
+  "coreIdea": "**Temperature** measures how hot something is: the average kinetic energy of its particles. **Thermal energy** is the total energy stored in the motion of all those particles, so it depends on mass and material as well as temperature.\\n\\nThe **specific heat capacity** $c$ of a material is the energy needed to raise the temperature of 1 kg of it by 1 °C. Water's is unusually large, 4200 J/(kg °C); copper's is only 385 J/(kg °C). The energy needed to change the temperature of a mass $m$ by $\\Delta T$ is $Q = mc\\Delta T$. A change of 1 °C is the same size as a change of 1 K.",
+  "explanation": [
+    "Find the temperature change $\\Delta T$ = final − initial.",
+    "Use $Q = mc\\Delta T$, with $m$ in kg and $c$ in J/(kg °C).",
+    "Rearrange as needed: $\\Delta T = Q/(mc)$, or $c = Q/(m\\Delta T)$.",
+    "For an electric heater, energy supplied $= Pt$ (power × time).",
+    "In experiments some energy escapes to the surroundings, so measured values of $c$ usually come out too high. Insulation reduces the error."
+  ],
+  "keyEquations": [
+    {
+      "tex": "Q = mc\\Delta T",
+      "meaning": "Energy to change temperature."
+    },
+    {
+      "tex": "c = \\dfrac{Q}{m\\Delta T}",
+      "meaning": "Specific heat capacity, J/(kg °C)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Temperature and heat are the same thing.",
+      "whyWrong": "Temperature measures how hot something is; heat is energy transferred because of a temperature difference. A spark at 1000 °C carries far less energy than a bath at 40 °C."
+    },
+    {
+      "id": "m2",
+      "claim": "At the same temperature, a bigger object is hotter.",
+      "whyWrong": "At the same temperature both are equally hot, though the bigger one stores more thermal energy."
+    },
+    {
+      "id": "m3",
+      "claim": "Every material needs the same energy to warm up by 1 °C.",
+      "whyWrong": "It depends on the material: 1 kg of water needs 4200 J per °C, while 1 kg of copper needs only 385 J. That's why a metal pan heats up much faster than the water in it."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Boiling a kettle",
+      "situation": "How much energy is needed to heat 1.5 kg of water from 20 °C to 100 °C? The specific heat capacity of water is 4200 J/(kg °C).",
+      "steps": [
+        "$\\Delta T = 100 - 20 = 80$ °C.",
+        "$Q = 1.5 \\times 4200 \\times 80 = 504\\,000$ J."
+      ],
+      "answer": "504 kJ"
+    },
+    {
+      "title": "Heating copper",
+      "situation": "A 0.5 kg copper block (c = 385 J/(kg °C)) absorbs 10 000 J. By how much does its temperature rise?",
+      "steps": [
+        "$\\Delta T = Q/(mc) = 10\\,000/(0.5 \\times 385)$.",
+        "≈ 52 °C."
+      ],
+      "answer": "About 52 °C"
+    },
+    {
+      "title": "Measuring c",
+      "situation": "A 50 W heater runs for 300 s in a 1.0 kg aluminium block. Its temperature rises by 16.5 °C. Estimate the specific heat capacity of aluminium.",
+      "steps": [
+        "Energy supplied: $50 \\times 300 = 15\\,000$ J.",
+        "$c = 15\\,000/(1.0 \\times 16.5) \\approx 910$ J/(kg °C)."
+      ],
+      "answer": "About 910 J/(kg °C)",
+      "commonSlip": "Using the final temperature instead of the temperature change."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w25-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o2",
+      "prompt": "How much energy is needed to warm 2 kg of water by 10 °C? The specific heat capacity of water is 4200 J/(kg °C).",
+      "answer": {
+        "value": 84000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "2*4200*10",
+      "hints": [
+        "$Q = mc\\Delta T$.",
+        "$2 \\times 4200 \\times 10$.",
+        "84 000 J.",
+        "Q = 84 kJ."
+      ],
+      "solution": "Q = 84 kJ."
+    },
+    {
+      "id": "g9-w25-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o2",
+      "prompt": "How much energy is needed to heat 0.3 kg of aluminium (c = 900 J/(kg °C)) from 20 °C to 70 °C?",
+      "answer": {
+        "value": 13500,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.3*900*50",
+      "hints": [
+        "$\\Delta T = 50$ °C.",
+        "$Q = 0.3 \\times 900 \\times 50$.",
+        "13 500 J.",
+        "Q = 13.5 kJ."
+      ],
+      "solution": "Q = 13.5 kJ."
+    },
+    {
+      "id": "g9-w25-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o1",
+      "prompt": "Which contains more thermal energy?",
+      "options": [
+        {
+          "text": "A swimming pool at 25 °C",
+          "correct": true,
+          "feedback": "Yes: its enormous mass means far more energy, even at a lower temperature."
+        },
+        {
+          "text": "A cup of tea at 80 °C",
+          "feedback": "Hotter, but tiny.",
+          "misconception": "Temperature and heat are the same thing."
+        },
+        {
+          "text": "They contain the same",
+          "feedback": "Mass matters as well as temperature."
+        },
+        {
+          "text": "You can't compare them",
+          "feedback": "You can: thermal energy depends on mass, material and temperature."
+        }
+      ],
+      "hints": [
+        "Thermal energy depends on how much material there is.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The swimming pool."
+    },
+    {
+      "id": "g9-w25-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o2",
+      "prompt": "A 2 kW kettle heats 1.0 kg of water for 60 s. Ignoring losses, by how much does the water's temperature rise? The specific heat capacity of water is 4200 J/(kg °C).",
+      "answer": {
+        "value": 28.57,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "2000*60/(1.0*4200)",
+      "hints": [
+        "Energy supplied: $Pt = 2000 \\times 60 = 120\\,000$ J.",
+        "$\\Delta T = Q/(mc)$.",
+        "$120\\,000/(1.0 \\times 4200)$.",
+        "About 28.6 °C."
+      ],
+      "solution": "ΔT ≈ 28.6 °C."
+    },
+    {
+      "id": "g9-w25-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "A 0.8 kg block absorbs 24 000 J and its temperature rises by 30 °C. What is its specific heat capacity?",
+      "answer": {
+        "value": 1000,
+        "unit": "J/(kg K)",
+        "tolerance": 0.02
+      },
+      "check": "24000/(0.8*30)",
+      "hints": [
+        "$c = Q/(m\\Delta T)$.",
+        "$24\\,000/(0.8 \\times 30)$.",
+        "1000 J/(kg °C).",
+        "c = 1000 J/(kg °C)."
+      ],
+      "solution": "c = 1000 J/(kg °C)."
+    },
+    {
+      "id": "g9-w25-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "Why do places by the sea usually have milder climates than places far inland?",
+      "options": [
+        {
+          "text": "Water's high specific heat capacity means the sea warms and cools slowly, evening out temperatures",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Sea air is always warmer",
+          "feedback": "In summer, sea air is often cooler."
+        },
+        {
+          "text": "The sea reflects sunlight",
+          "feedback": "That's not the main reason."
+        },
+        {
+          "text": "Salt water can't change temperature",
+          "feedback": "It can, just slowly."
+        }
+      ],
+      "hints": [
+        "Which warms faster in sunshine: land or sea?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "High specific heat capacity of water."
+    },
+    {
+      "id": "g9-w25-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.shc",
+      "outcome": "o2",
+      "prompt": "A 60 W immersion heater warms 0.5 kg of water for 5 minutes. Ignoring losses, what is the temperature rise? The specific heat capacity of water is 4200 J/(kg °C).",
+      "answer": {
+        "value": 8.571,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "60*300/(0.5*4200)",
+      "hints": [
+        "Convert 5 minutes to 300 s.",
+        "Energy: $60 \\times 300 = 18\\,000$ J.",
+        "$\\Delta T = 18\\,000/(0.5 \\times 4200)$.",
+        "About 8.6 °C."
+      ],
+      "solution": "ΔT ≈ 8.6 °C."
+    },
+    {
+      "id": "g9-w25-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "Describe how to measure the specific heat capacity of an aluminium block, and explain why the result usually comes out too high.",
+      "model": "Weigh the block (mass $m$). Put a heater of known power $P$ and a thermometer into holes in the block, record the starting temperature, then heat for a measured time $t$ and record the final temperature. Energy supplied $= Pt$, so $c = Pt/(m\\Delta T)$. Some energy escapes to the air and the bench instead of heating the block, so the temperature rise is smaller than it would be. Dividing by a too-small $\\Delta T$ makes $c$ too big. Wrapping the block in insulation reduces this error.",
+      "rubric": [
+        "Measure mass, power, time and temperature change.",
+        "Calculate $c = Pt/(m\\Delta T)$.",
+        "Energy is lost to the surroundings, so the temperature rise is too small.",
+        "So the calculated value is too high; insulation reduces the error."
+      ],
+      "hints": [
+        "Which quantities do you need to measure?",
+        "How do you get the energy supplied?",
+        "Where else could the heater's energy go?",
+        "How does a smaller ΔT affect c?"
+      ],
+      "solution": "$c = Pt/(m\\Delta T)$; heat losses make it too high."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w25-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o2",
+      "prompt": "How much energy is needed to warm 3 kg of water by 5 °C? The specific heat capacity of water is 4200 J/(kg °C).",
+      "answer": {
+        "value": 63000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "3*4200*5",
+      "hints": [
+        "$Q = mc\\Delta T$.",
+        "$3 \\times 4200 \\times 5$.",
+        "63 000 J.",
+        "Q = 63 kJ."
+      ],
+      "solution": "Q = 63 kJ."
+    },
+    {
+      "id": "g9-w25-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o1",
+      "prompt": "What does temperature measure?",
+      "options": [
+        {
+          "text": "The average kinetic energy of the particles",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The total energy of the object",
+          "feedback": "That's thermal energy.",
+          "misconception": "Temperature and heat are the same thing."
+        },
+        {
+          "text": "How much heat an object contains",
+          "feedback": "Objects don't 'contain heat'."
+        },
+        {
+          "text": "The object's mass",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Think about particles.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Average particle kinetic energy."
+    },
+    {
+      "id": "g9-w25-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o2",
+      "prompt": "A 1.0 kg copper block (c = 385 J/(kg °C)) absorbs 7700 J. By how much does its temperature rise?",
+      "answer": {
+        "value": 20,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "7700/(1.0*385)",
+      "hints": [
+        "$\\Delta T = Q/(mc)$.",
+        "7700/385.",
+        "20 °C.",
+        "ΔT = 20 °C."
+      ],
+      "solution": "ΔT = 20 °C."
+    },
+    {
+      "id": "g9-w25-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "Equal masses of water and dry sand absorb the same energy from the Sun. Which warms up more?",
+      "options": [
+        {
+          "text": "The sand",
+          "correct": true,
+          "feedback": "Yes: it has a much lower specific heat capacity."
+        },
+        {
+          "text": "The water",
+          "feedback": "Water's high c means it warms less.",
+          "misconception": "Every material needs the same energy to warm up by 1 °C."
+        },
+        {
+          "text": "They warm equally",
+          "feedback": "Different materials have different c."
+        },
+        {
+          "text": "Neither warms",
+          "feedback": "Both absorb energy."
+        }
+      ],
+      "hints": [
+        "Which has the higher specific heat capacity?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The sand."
+    }
+  ],
+  "prediction": {
+    "control": "hot",
+    "setup": "The cool side and the insulation stay fixed. You will change the temperature of the warm side.",
+    "explain": "Heat flows from hot to cold, and faster when the temperature difference is bigger. Changing the warm side's temperature changes the difference, so it changes the rate of heat flow through the wall."
+  },
+  "investigation": {
+    "question": "How does the temperature rise of water depend on how long it is heated?",
+    "independent": "Heating time in a microwave (s)",
+    "dependent": "Temperature rise (°C)",
+    "controlled": [
+      "Same mass of water (200 g) in the same cup",
+      "Same microwave power setting",
+      "Stir before measuring"
+    ],
+    "method": [
+      "Measure 200 g of cold water into a microwave-safe cup and record its temperature.",
+      "Heat for 10 s, stir, and measure the temperature again.",
+      "Start with fresh cold water each time and repeat for 20, 30, 40 and 50 s.",
+      "Temperature rise = final − starting temperature."
+    ],
+    "safety": "Keep the water below about 60 °C, use oven gloves, and let an adult handle the microwave.",
+    "columns": [
+      {
+        "name": "Heating time",
+        "unit": "s"
+      },
+      {
+        "name": "Temperature rise",
+        "unit": "°C"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. The gradient is $P/(mc)$, so the power actually reaching the water is $P = \\text{gradient} \\times 0.2 \\times 4200$. Compare it with the microwave's label: what fraction reaches the water?"
+  },
+  "vocabulary": [
+    [
+      "Temperature",
+      "How hot something is; the average kinetic energy of its particles."
+    ],
+    [
+      "Thermal energy",
+      "The total energy stored in the motion of an object's particles."
+    ],
+    [
+      "Specific heat capacity",
+      "Energy needed to raise 1 kg of a material by 1 °C."
+    ],
+    [
+      "Calorimetry",
+      "Measuring energy changes from temperature changes."
+    ],
+    [
+      "Kelvin (K)",
+      "The SI unit of temperature; a 1 K change equals a 1 °C change."
+    ],
+    [
+      "Insulation",
+      "Material that reduces energy transfer by heating."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a hot-water bottle stays warm for hours.",
+    "a": "Asha: \"Water has a very high specific heat capacity, so a kilogram of hot water stores a lot of energy and releases it slowly as it cools.\"",
+    "b": "Ben: \"Water is a good conductor of heat, so it keeps the heat in.\"",
+    "better": "a",
+    "why": "Asha is right. Water is actually a poor conductor; its huge specific heat capacity is what lets it store so much energy for each degree it cools."
+  },
+  "puzzle": {
+    "question": "Your body produces about 100 W of heat at rest. If none of it escaped, how much would your temperature rise in one hour? Take your mass as 70 kg and your specific heat capacity as about 3500 J/(kg °C).",
+    "approach": "$Q = Pt = 100 \\times 3600 = 360\\,000$ J. $\\Delta T = Q/(mc) = 360\\,000/(70 \\times 3500) \\approx 1.5$ °C per hour. Within two hours you'd have a fever. Your body must lose heat continuously, by radiation, convection and sweating, to stay at 37 °C."
+  }
+}

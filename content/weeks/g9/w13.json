@@ -1,0 +1,499 @@
+{
+  "id": "g9-w13",
+  "year": "g9",
+  "week": 13,
+  "title": "Newton's gravitational law",
+  "unit": "Gravitation",
+  "sim": "orbit",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "grav.law"
+  ],
+  "prerequisites": [
+    "dyn.newton2",
+    "math.sci-notation"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can use $F = \\dfrac{Gm_1m_2}{r^2}$ to calculate gravitational forces."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain the inverse-square law: doubling the distance quarters the force."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain why gravity is only noticeable when at least one mass is huge."
+    },
+    {
+      "id": "o4",
+      "text": "I can work confidently with powers of ten in gravity calculations."
+    }
+  ],
+  "hook": {
+    "question": "You and a friend, each 60 kg, stand 1 m apart. Do you attract each other gravitationally? If so, roughly how strong is the pull? Guess before reading on.",
+    "reveal": "Yes: $F = 6.67 \\times 10^{-11} \\times 60 \\times 60/1^2 \\approx 2.4 \\times 10^{-7}$ N, about the weight of a speck of dust. Gravity is incredibly weak; we notice it only because Earth's mass is enormous."
+  },
+  "coreIdea": "Newton's law of gravitation says every mass attracts every other mass. The force acts along the line joining their centres and is \\n\\n$$F = \\frac{Gm_1m_2}{r^2}$$\\n\\nwhere $r$ is the distance between the centres and $G = 6.67 \\times 10^{-11}$ N m²/kg² is the gravitational constant. Because $G$ is so tiny, the force between everyday objects is undetectable without delicate apparatus.\\n\\nThe force falls with the **square** of the distance: twice as far gives a quarter of the force; three times as far, a ninth. And by Newton's third law, the two masses pull on each other equally hard.",
+  "explanation": [
+    "Measure $r$ from centre to centre. For an object on Earth's surface, $r$ is Earth's radius, $6.37 \\times 10^6$ m.",
+    "Multiply the two masses, divide by $r^2$, then multiply by $G$. Keep track of powers of ten: multiply numbers and add exponents.",
+    "Inverse square: multiply the distance by $k$ and the force divides by $k^2$.",
+    "Both masses feel the same size of force (Newton's third law). The smaller mass accelerates more, because $a = F/m$.",
+    "At Earth's surface, $F = \\dfrac{GM_E m}{R_E^2} = mg$, which is where $g \\approx 9.8$ N/kg comes from."
+  ],
+  "keyEquations": [
+    {
+      "tex": "F = \\dfrac{Gm_1m_2}{r^2}",
+      "meaning": "Newton's law of gravitation."
+    },
+    {
+      "tex": "G = 6.67 \\times 10^{-11}\\ \\text{N m}^2/\\text{kg}^2",
+      "meaning": "The gravitational constant."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "There is no gravity in space.",
+      "whyWrong": "Gravity acts at every distance, getting weaker with the square of the distance. At the height of the International Space Station it is still about 90% as strong as on the ground."
+    },
+    {
+      "id": "m2",
+      "claim": "The heavier object pulls harder on the lighter one than the lighter one pulls back.",
+      "whyWrong": "By Newton's third law the forces are equal and opposite. Earth pulls you with your weight, and you pull Earth with the same force; Earth's acceleration is just immeasurably small."
+    },
+    {
+      "id": "m3",
+      "claim": "Doubling the distance halves the gravitational force.",
+      "whyWrong": "The force depends on $1/r^2$, so doubling the distance divides it by $2^2 = 4$."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Earth and Moon",
+      "situation": "Earth ($5.97 \\times 10^{24}$ kg) and the Moon ($7.35 \\times 10^{22}$ kg) are $3.84 \\times 10^8$ m apart. What is the gravitational force between them?",
+      "steps": [
+        "$F = \\dfrac{6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} \\times 7.35 \\times 10^{22}}{(3.84 \\times 10^8)^2}$.",
+        "Numerator: $2.93 \\times 10^{37}$; denominator: $1.47 \\times 10^{17}$.",
+        "$F \\approx 2.0 \\times 10^{20}$ N."
+      ],
+      "answer": "About $2 \\times 10^{20}$ N",
+      "commonSlip": "Forgetting to square the distance."
+    },
+    {
+      "title": "Where g comes from",
+      "situation": "Find the gravitational force on 1 kg at Earth's surface ($M_E = 5.97 \\times 10^{24}$ kg, $R_E = 6.37 \\times 10^6$ m).",
+      "steps": [
+        "$F = \\dfrac{6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} \\times 1}{(6.37 \\times 10^6)^2}$.",
+        "$= \\dfrac{3.98 \\times 10^{14}}{4.06 \\times 10^{13}} \\approx 9.8$ N."
+      ],
+      "answer": "9.8 N, so g = 9.8 N/kg"
+    },
+    {
+      "title": "Further from Earth",
+      "situation": "A satellite weighs 800 N at Earth's surface. What gravitational force acts on it at twice Earth's radius from the centre?",
+      "steps": [
+        "The distance from the centre doubles.",
+        "The force divides by $2^2 = 4$.",
+        "800/4 = 200 N."
+      ],
+      "answer": "200 N",
+      "commonSlip": "Halving instead of quartering."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w13-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o4",
+      "prompt": "Two 1000 kg masses are 2 m apart (centre to centre). What is the gravitational force between them? Use $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "answer": {
+        "value": 1.6675e-05,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6.67e-11*1000*1000/2^2",
+      "hints": [
+        "$F = Gm_1m_2/r^2$.",
+        "$m_1m_2 = 10^6$; $r^2 = 4$.",
+        "$6.67 \\times 10^{-11} \\times 10^6/4$.",
+        "$\\approx 1.67 \\times 10^{-5}$ N."
+      ],
+      "solution": "$F \\approx 1.7 \\times 10^{-5}$ N: tiny."
+    },
+    {
+      "id": "g9-w13-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "The distance between two masses is tripled. What happens to the gravitational force between them?",
+      "options": [
+        {
+          "text": "It becomes $\\tfrac19$ as big",
+          "correct": true,
+          "feedback": "Yes: $1/3^2 = 1/9$."
+        },
+        {
+          "text": "It becomes $\\tfrac13$ as big",
+          "feedback": "The force depends on $1/r^2$, not $1/r$.",
+          "misconception": "Doubling the distance halves the gravitational force."
+        },
+        {
+          "text": "It becomes 3 times as big",
+          "feedback": "More distance means less force."
+        },
+        {
+          "text": "It becomes 9 times as big",
+          "feedback": "Right factor, wrong direction."
+        }
+      ],
+      "hints": [
+        "The force depends on $1/r^2$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "1/9 as big."
+    },
+    {
+      "id": "g9-w13-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "A satellite feels a gravitational force of 800 N at Earth's surface. What force does it feel at twice Earth's radius from the centre?",
+      "answer": {
+        "value": 200,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "800/2^2",
+      "hints": [
+        "The distance from the centre doubles.",
+        "Inverse square: divide by $2^2$.",
+        "800/4.",
+        "200 N."
+      ],
+      "solution": "800/4 = 200 N."
+    },
+    {
+      "id": "g9-w13-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o3",
+      "prompt": "Why don't you feel the gravitational pull of the person sitting next to you?",
+      "options": [
+        {
+          "text": "Gravity between small masses is extremely weak because G is tiny",
+          "correct": true,
+          "feedback": "Yes: it's around $10^{-7}$ N."
+        },
+        {
+          "text": "Gravity only acts between planets and stars",
+          "feedback": "It acts between all masses.",
+          "misconception": "There is no gravity in space."
+        },
+        {
+          "text": "Your weights cancel it out",
+          "feedback": "Weight acts downwards, and doesn't cancel a sideways pull."
+        },
+        {
+          "text": "The air between you blocks it",
+          "feedback": "Nothing blocks gravity."
+        }
+      ],
+      "hints": [
+        "Estimate $Gm_1m_2/r^2$ for two people.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "G is tiny, so the force is negligible."
+    },
+    {
+      "id": "g9-w13-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o1",
+      "prompt": "What is the gravitational force between Earth ($5.97 \\times 10^{24}$ kg) and a 70 kg person on its surface ($r = 6.37 \\times 10^6$ m)? Use $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "answer": {
+        "value": 686.9,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6.67e-11*5.97e24*70/(6.37e6)^2",
+      "hints": [
+        "$F = GMm/r^2$.",
+        "$GM = 6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} = 3.98 \\times 10^{14}$.",
+        "Divide by $r^2 = 4.06 \\times 10^{13}$ and multiply by 70.",
+        "About 687 N: the person's weight."
+      ],
+      "solution": "F ≈ 687 N, which is mg with g ≈ 9.8 N/kg."
+    },
+    {
+      "id": "g9-w13-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "Earth pulls the Moon with a gravitational force F. How hard does the Moon pull Earth?",
+      "options": [
+        {
+          "text": "With force F, towards the Moon",
+          "correct": true,
+          "feedback": "Yes: Newton's third law."
+        },
+        {
+          "text": "With less than F, because the Moon is smaller",
+          "feedback": "The forces are equal and opposite.",
+          "misconception": "The heavier object pulls harder on the lighter one than the lighter one pulls back."
+        },
+        {
+          "text": "With more than F",
+          "feedback": "They are equal."
+        },
+        {
+          "text": "Not at all",
+          "feedback": "Every mass attracts every other mass."
+        }
+      ],
+      "hints": [
+        "Which of Newton's laws applies to a pair of objects pulling on each other?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Equal and opposite: F towards the Moon."
+    },
+    {
+      "id": "g9-w13-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "At what distance from Earth's centre is your weight a quarter of its value at the surface? Give your answer as a number of Earth radii.",
+      "answer": {
+        "value": 2,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(4)",
+      "hints": [
+        "Force is proportional to $1/r^2$.",
+        "For a quarter of the force, $r^2$ must be 4 times bigger.",
+        "$r = \\sqrt{4} = 2$ Earth radii.",
+        "2 Earth radii (one Earth radius above the surface)."
+      ],
+      "solution": "2 Earth radii from the centre."
+    },
+    {
+      "id": "g9-w13-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "Gravity spreads out from a planet equally in all directions. Explain why that makes an inverse-square law sensible.",
+      "model": "Imagine the planet's gravitational influence spreading out over spheres centred on it. A sphere of radius $r$ has area $4\\pi r^2$. At twice the distance, the same influence is spread over a sphere with four times the area, so its strength per unit area is a quarter. The strength therefore falls as $1/r^2$. Light and sound from a point source spread out the same way and obey the same law.",
+      "rubric": [
+        "Influence spreads over the surface of a sphere.",
+        "A sphere's area is proportional to $r^2$ ($4\\pi r^2$).",
+        "Double the distance: four times the area, a quarter of the strength.",
+        "So strength falls as $1/r^2$."
+      ],
+      "hints": [
+        "What shape is the surface at a fixed distance from a point?",
+        "How does a sphere's area depend on its radius?",
+        "If the same 'amount' spreads over 4 times the area, what happens to its strength?",
+        "Strength ∝ 1/area ∝ $1/r^2$."
+      ],
+      "solution": "Spreading over a sphere's area, $4\\pi r^2$, gives $1/r^2$."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w13-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o4",
+      "prompt": "Two 500 kg masses are 1 m apart. What is the gravitational force between them? Use $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "answer": {
+        "value": 1.6675e-05,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6.67e-11*500*500/1^2",
+      "hints": [
+        "$F = Gm_1m_2/r^2$.",
+        "$6.67 \\times 10^{-11} \\times 250\\,000$.",
+        "$\\approx 1.67 \\times 10^{-5}$ N.",
+        "$F \\approx 1.7 \\times 10^{-5}$ N."
+      ],
+      "solution": "$F \\approx 1.7 \\times 10^{-5}$ N."
+    },
+    {
+      "id": "g9-w13-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "The distance between two masses is halved. The gravitational force becomes:",
+      "options": [
+        {
+          "text": "4 times as big",
+          "correct": true,
+          "feedback": "Yes: $1/(\\tfrac12)^2 = 4$."
+        },
+        {
+          "text": "2 times as big",
+          "feedback": "It depends on $1/r^2$.",
+          "misconception": "Doubling the distance halves the gravitational force."
+        },
+        {
+          "text": "Half as big",
+          "feedback": "Closer means stronger."
+        },
+        {
+          "text": "A quarter as big",
+          "feedback": "Closer means stronger, not weaker."
+        }
+      ],
+      "hints": [
+        "Inverse square: what is $1/(\\tfrac12)^2$?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "4 times as big."
+    },
+    {
+      "id": "g9-w13-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "The gravitational force between two objects is 36 N at a distance r. What is it at a distance 3r?",
+      "answer": {
+        "value": 4,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "36/3^2",
+      "hints": [
+        "Inverse square: divide by $3^2$.",
+        "36/9.",
+        "4 N.",
+        "36/9 = 4 N."
+      ],
+      "solution": "36/9 = 4 N."
+    },
+    {
+      "id": "g9-w13-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o1",
+      "prompt": "In $F = Gm_1m_2/r^2$, what does $r$ stand for?",
+      "options": [
+        {
+          "text": "The distance between the centres of the two masses",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The radius of the larger mass",
+          "feedback": "Only at the surface does $r$ equal the radius."
+        },
+        {
+          "text": "The distance between their surfaces",
+          "feedback": "Measure from centre to centre."
+        },
+        {
+          "text": "The radius of the smaller mass",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Where does the force act from?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Centre-to-centre distance."
+    }
+  ],
+  "prediction": {
+    "control": "radius",
+    "setup": "Gravity supplies the centripetal force for the orbit. You will move the orbit further out.",
+    "explain": "Gravity weakens with the square of the distance, so further out the pull is weaker. The orbiting body moves more slowly along a longer path, and the time for one orbit increases."
+  },
+  "investigation": {
+    "question": "Inverse-square laws appear whenever something spreads out from a point. How does the brightness of a small lamp fall with distance?",
+    "independent": "Distance from the lamp (m)",
+    "dependent": "Brightness reading (relative units)",
+    "controlled": [
+      "Same lamp and power",
+      "Dark room, no other light",
+      "Camera pointed straight at the lamp"
+    ],
+    "method": [
+      "In a dark room, set a small LED torch on a table.",
+      "Use the phone light meter (Data & Labs) or a light sensor to take a reading at 0.2 m.",
+      "Move back in steps to 1 m, taking readings.",
+      "Record distance and brightness."
+    ],
+    "safety": "Never point a torch into anyone's eyes. Use LEDs, not hot bulbs.",
+    "columns": [
+      {
+        "name": "Distance",
+        "unit": "m"
+      },
+      {
+        "name": "Brightness",
+        "unit": ""
+      }
+    ],
+    "analysis": "Fit a power law. A true inverse-square law gives an exponent of $-2$, the same law as gravity. A phone camera adjusts its exposure, so your exponent may be less steep: explain why in your conclusion.",
+    "sensorLab": "light"
+  },
+  "vocabulary": [
+    [
+      "Gravitational force",
+      "The attractive force between any two masses."
+    ],
+    [
+      "Gravitational constant (G)",
+      "$6.67 \\times 10^{-11}$ N m²/kg²: sets the strength of gravity."
+    ],
+    [
+      "Inverse-square law",
+      "A quantity that falls as $1/r^2$: twice as far, a quarter as strong."
+    ],
+    [
+      "Scientific notation",
+      "Writing numbers as $a \\times 10^n$, such as $5.97 \\times 10^{24}$."
+    ],
+    [
+      "Centre of mass",
+      "The point where an object's mass can be treated as concentrated; distances in the gravity law are measured from it."
+    ],
+    [
+      "Newton's third law",
+      "The two masses pull on each other with equal and opposite forces."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why the Moon doesn't fall down onto Earth.",
+    "a": "Asha: \"At the Moon's distance there's no gravity left, so it just floats there.\"",
+    "b": "Ben: \"The Moon is falling towards Earth all the time, but it's moving sideways so fast that it keeps missing. Gravity bends its path into a circle.\"",
+    "better": "b",
+    "why": "Ben is right. Earth's gravity at the Moon is weaker, but far from zero: it supplies exactly the centripetal force for the Moon's orbit.",
+    "misconception": "There is no gravity in space."
+  },
+  "puzzle": {
+    "question": "Newton tested his law by comparing the Moon with a falling apple. The Moon is 60 Earth radii away, so gravity there should be $g/60^2$. The Moon's orbit has radius $3.84 \\times 10^8$ m and period 27.3 days. Is its centripetal acceleration $v^2/r$ equal to $9.8/3600$?",
+    "approach": "$v = 2\\pi r/T = 2\\pi \\times 3.84 \\times 10^8/(27.3 \\times 86\\,400) \\approx 1020$ m/s. Then $v^2/r \\approx 1.05 \\times 10^6/3.84 \\times 10^8 \\approx 2.7 \\times 10^{-3}$ m/s². And $9.8/3600 \\approx 2.7 \\times 10^{-3}$ m/s². They match: the same force pulls the apple and holds the Moon. Newton called this the 'moon test'."
+  }
+}

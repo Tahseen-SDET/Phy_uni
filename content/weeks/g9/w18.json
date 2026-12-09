@@ -1,0 +1,475 @@
+{
+  "id": "g9-w18",
+  "year": "g9",
+  "week": 18,
+  "title": "Pascal's and Archimedes' laws",
+  "unit": "Fluids",
+  "sim": "buoyancy",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "fl.hydrostatic",
+    "fl.pascal",
+    "fl.buoyancy"
+  ],
+  "prerequisites": [
+    "fl.pressure",
+    "fl.density",
+    "dyn.balanced"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate the pressure in a liquid with $p = \\rho g h$."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain how a hydraulic system multiplies force (Pascal's principle)."
+    },
+    {
+      "id": "o3",
+      "text": "I can use Archimedes' principle: upthrust equals the weight of fluid displaced."
+    },
+    {
+      "id": "o4",
+      "text": "I can predict whether an object floats or sinks from its density."
+    }
+  ],
+  "hook": {
+    "question": "A steel ship weighs thousands of tonnes and floats. A steel nail sinks. What's the difference?",
+    "reveal": "The ship's hollow shape displaces a huge volume of water. Upthrust equals the weight of the water displaced, and the ship sinks only until it has pushed aside its own weight of water."
+  },
+  "coreIdea": "Pressure in a liquid increases with depth: $p = \\rho g h$. It depends only on depth and the liquid's density, not on the shape of the container, and it pushes equally in all directions.\\n\\n**Pascal's principle:** pressure applied to an enclosed liquid is passed on equally throughout it. In a hydraulic jack, a small force on a small piston creates a pressure that pushes on a large piston with a large force: $F_1/A_1 = F_2/A_2$.\\n\\n**Archimedes' principle:** an object in a fluid feels an upward force, the **upthrust**, equal to the weight of the fluid it displaces. An object floats if it can displace its own weight of fluid before it is completely submerged, which happens when its average density is less than the fluid's.",
+  "explanation": [
+    "Liquid pressure: $p = \\rho g h$, with $h$ the depth below the surface. Add atmospheric pressure (about 100 000 Pa) for the total pressure.",
+    "Hydraulics: the pressure is the same at both pistons, so $F_2 = F_1 \\times A_2/A_1$. The big piston moves a shorter distance, so energy is conserved.",
+    "Upthrust $= \\rho_{\\text{fluid}} \\times g \\times V_{\\text{displaced}}$.",
+    "If upthrust (when fully submerged) is bigger than the weight, the object rises and floats; if smaller, it sinks.",
+    "A floating object displaces exactly its own weight of fluid. Fraction submerged $= \\rho_{\\text{object}}/\\rho_{\\text{fluid}}$."
+  ],
+  "keyEquations": [
+    {
+      "tex": "p = \\rho g h",
+      "meaning": "Pressure due to a liquid at depth $h$."
+    },
+    {
+      "tex": "\\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2}",
+      "meaning": "Hydraulic system."
+    },
+    {
+      "tex": "F_{\\text{up}} = \\rho_{\\text{fluid}}\\, g\\, V_{\\text{displaced}}",
+      "meaning": "Archimedes' principle."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Heavy objects sink and light objects float.",
+      "whyWrong": "What matters is average density compared with the fluid. A ship weighing 100 000 tonnes floats; a 1 g pebble sinks."
+    },
+    {
+      "id": "m2",
+      "claim": "The pressure at the bottom of a container depends on its width or shape.",
+      "whyWrong": "It depends only on depth and density: $p = \\rho g h$. A narrow tube and a wide tank filled to the same depth have the same pressure at the bottom."
+    },
+    {
+      "id": "m3",
+      "claim": "Upthrust on a submerged object grows the deeper it goes.",
+      "whyWrong": "Once fully submerged, it displaces the same volume at any depth, so the upthrust stays the same (water barely compresses)."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Diving to 10 m",
+      "situation": "What is the extra pressure from the water at a depth of 10 m in fresh water? Take g = 9.8 m/s².",
+      "steps": [
+        "$p = \\rho g h = 1000 \\times 9.8 \\times 10$.",
+        "= 98 000 Pa."
+      ],
+      "answer": "About 98 000 Pa: roughly one extra atmosphere"
+    },
+    {
+      "title": "A hydraulic jack",
+      "situation": "A force of 200 N pushes a piston of area 2 cm². The output piston has an area of 100 cm². What force can it lift?",
+      "steps": [
+        "$F_2 = F_1 \\times A_2/A_1 = 200 \\times 100/2$.",
+        "= 10 000 N."
+      ],
+      "answer": "10 000 N"
+    },
+    {
+      "title": "A stone under water",
+      "situation": "A stone of volume 0.002 m³ weighs 52 N. What is the upthrust when it is fully submerged in water, and what does it seem to weigh?",
+      "steps": [
+        "Upthrust: $1000 \\times 9.8 \\times 0.002 = 19.6$ N.",
+        "Apparent weight: 52 − 19.6 = 32.4 N."
+      ],
+      "answer": "Upthrust 19.6 N; it seems to weigh 32.4 N"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w18-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.hydrostatic",
+      "outcome": "o1",
+      "prompt": "What is the pressure due to the water at a depth of 5 m in fresh water (density 1000 kg/m³)? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 49000,
+        "unit": "Pa",
+        "tolerance": 0.02
+      },
+      "check": "1000*9.8*5",
+      "hints": [
+        "$p = \\rho g h$.",
+        "$1000 \\times 9.8 \\times 5$.",
+        "49 000 Pa.",
+        "p = 49 000 Pa."
+      ],
+      "solution": "p = 49 000 Pa."
+    },
+    {
+      "id": "g9-w18-p2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.hydrostatic",
+      "outcome": "o1",
+      "prompt": "Sea water has a density of 1030 kg/m³. What is the pressure due to the water at a depth of 200 m? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 2018800,
+        "unit": "Pa",
+        "tolerance": 0.02
+      },
+      "check": "1030*9.8*200",
+      "hints": [
+        "$p = \\rho g h$.",
+        "$1030 \\times 9.8 \\times 200$.",
+        "About 2.02 million Pa.",
+        "$p \\approx 2.0 \\times 10^6$ Pa: about 20 atmospheres."
+      ],
+      "solution": "$p \\approx 2.0 \\times 10^6$ Pa: about 20 atmospheres."
+    },
+    {
+      "id": "g9-w18-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.hydrostatic",
+      "outcome": "o2",
+      "prompt": "In a hydraulic lift, a 50 N force pushes a 5 cm² piston. The output piston has an area of 500 cm². What force does it exert?",
+      "answer": {
+        "value": 5000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "50*500/5",
+      "hints": [
+        "$F_2 = F_1 \\times A_2/A_1$.",
+        "$50 \\times 500/5$.",
+        "5000 N.",
+        "F = 5000 N."
+      ],
+      "solution": "F = 5000 N."
+    },
+    {
+      "id": "g9-w18-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.hydrostatic",
+      "outcome": "o3",
+      "prompt": "A log of volume 0.5 m³ is held completely under fresh water. What is the upthrust on it? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 4900,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1000*9.8*0.5",
+      "hints": [
+        "Upthrust $= \\rho g V$.",
+        "$1000 \\times 9.8 \\times 0.5$.",
+        "4900 N.",
+        "Upthrust = 4900 N."
+      ],
+      "solution": "Upthrust = 4900 N."
+    },
+    {
+      "id": "g9-w18-p5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.hydrostatic",
+      "outcome": "o4",
+      "prompt": "A block of density 0.6 g/cm³ is placed in water. What happens?",
+      "options": [
+        {
+          "text": "It floats, with 60% of its volume under the surface",
+          "correct": true,
+          "feedback": "Yes: fraction submerged = 0.6/1.0."
+        },
+        {
+          "text": "It sinks",
+          "feedback": "It's less dense than water."
+        },
+        {
+          "text": "It floats with 40% under the surface",
+          "feedback": "That's the fraction above the surface."
+        },
+        {
+          "text": "It floats entirely on top",
+          "feedback": "Some of it must be submerged to displace its weight."
+        }
+      ],
+      "hints": [
+        "Fraction submerged $= \\rho_{\\text{object}}/\\rho_{\\text{fluid}}$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Floats, 60% submerged."
+    },
+    {
+      "id": "g9-w18-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.hydrostatic",
+      "outcome": "o1",
+      "prompt": "Three vases of different widths are filled with water to the same depth of 30 cm. How do the pressures at their bottoms compare?",
+      "options": [
+        {
+          "text": "They are all the same",
+          "correct": true,
+          "feedback": "Yes: pressure depends only on depth and density."
+        },
+        {
+          "text": "The widest vase has the highest pressure",
+          "feedback": "More water, but spread over more area.",
+          "misconception": "The pressure at the bottom of a container depends on its width or shape."
+        },
+        {
+          "text": "The narrowest vase has the highest pressure",
+          "feedback": "Width doesn't matter."
+        },
+        {
+          "text": "It depends on the vases' material",
+          "feedback": "Only the water matters."
+        }
+      ],
+      "hints": [
+        "What does $p = \\rho g h$ depend on?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "All the same."
+    },
+    {
+      "id": "g9-w18-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.hydrostatic",
+      "outcome": "o3",
+      "prompt": "A 3.0 kg object weighs 18 N when fully submerged in water. What is its volume? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 0.0011633,
+        "unit": "m^3",
+        "tolerance": 0.02
+      },
+      "check": "(3*9.8-18)/(1000*9.8)",
+      "hints": [
+        "Its true weight is $3 \\times 9.8 = 29.4$ N.",
+        "Upthrust = 29.4 − 18 = 11.4 N.",
+        "Upthrust $= \\rho g V$, so $V = 11.4/(1000 \\times 9.8)$.",
+        "$V \\approx 1.16 \\times 10^{-3}$ m³."
+      ],
+      "solution": "$V \\approx 1.16 \\times 10^{-3}$ m³ (1.16 litres)."
+    },
+    {
+      "id": "g9-w18-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "fl.hydrostatic",
+      "outcome": "o3",
+      "prompt": "Explain how a submarine can float, sink and hover at a steady depth.",
+      "model": "A submarine has ballast tanks. To dive, it lets sea water into the tanks: its average density becomes greater than the sea's, its weight exceeds the upthrust, and it sinks. To rise, compressed air blows water out of the tanks, lowering its average density so the upthrust exceeds its weight. To hover, it adjusts the water in the tanks until its weight exactly equals the upthrust.",
+      "rubric": [
+        "Ballast tanks are filled with water to sink: weight greater than upthrust.",
+        "Water is blown out with compressed air to rise.",
+        "Changing the water in the tanks changes the submarine's average density.",
+        "Hovering means weight equals upthrust."
+      ],
+      "hints": [
+        "What can a submarine change about itself?",
+        "How does that change its weight or average density?",
+        "Compare weight and upthrust for sinking and rising.",
+        "What must be true to hover?"
+      ],
+      "solution": "It changes its weight with ballast water until it matches the upthrust."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w18-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.hydrostatic",
+      "outcome": "o1",
+      "prompt": "What is the pressure due to fresh water at a depth of 2 m? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 19600,
+        "unit": "Pa",
+        "tolerance": 0.02
+      },
+      "check": "1000*9.8*2",
+      "hints": [
+        "$\\rho g h$.",
+        "$1000 \\times 9.8 \\times 2$.",
+        "19 600 Pa.",
+        "19 600 Pa."
+      ],
+      "solution": "19 600 Pa."
+    },
+    {
+      "id": "g9-w18-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.hydrostatic",
+      "outcome": "o2",
+      "prompt": "A hydraulic press has a 10 cm² input piston pushed with 100 N, and a 400 cm² output piston. What is the output force?",
+      "answer": {
+        "value": 4000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "100*400/10",
+      "hints": [
+        "$F_2 = F_1 A_2/A_1$.",
+        "100 × 40.",
+        "4000 N.",
+        "4000 N."
+      ],
+      "solution": "4000 N."
+    },
+    {
+      "id": "g9-w18-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.hydrostatic",
+      "outcome": "o3",
+      "prompt": "An object displaces 0.003 m³ of fresh water. What is the upthrust on it? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 29.4,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1000*9.8*0.003",
+      "hints": [
+        "$\\rho g V$.",
+        "$1000 \\times 9.8 \\times 0.003$.",
+        "29.4 N.",
+        "29.4 N."
+      ],
+      "solution": "29.4 N."
+    },
+    {
+      "id": "g9-w18-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.hydrostatic",
+      "outcome": "o4",
+      "prompt": "Which of these floats in water (1.0 g/cm³)?",
+      "options": [
+        {
+          "text": "Ice (0.92 g/cm³)",
+          "correct": true,
+          "feedback": "Yes: less dense than water."
+        },
+        {
+          "text": "Aluminium (2.7 g/cm³)",
+          "feedback": "Denser than water."
+        },
+        {
+          "text": "Glass (2.5 g/cm³)",
+          "feedback": "Denser than water."
+        },
+        {
+          "text": "Brick (1.9 g/cm³)",
+          "feedback": "Denser than water."
+        }
+      ],
+      "hints": [
+        "Compare each density with water's.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Ice."
+    }
+  ],
+  "prediction": {
+    "control": "fluid",
+    "setup": "The object's density stays at 0.7 g/cm³. You will change the density of the fluid.",
+    "explain": "Upthrust depends on the fluid's density. In a denser fluid, less of the object needs to be submerged to displace its own weight, so it floats higher; in a less dense fluid it sits lower, and may sink."
+  },
+  "investigation": {
+    "question": "How does the upthrust on an object depend on how much of it is under water?",
+    "independent": "Volume under water (cm³)",
+    "dependent": "Upthrust (N): the drop in the newton-meter reading",
+    "controlled": [
+      "Same object",
+      "Same water",
+      "Object not touching the sides or bottom"
+    ],
+    "method": [
+      "Hang a heavy object (such as a full, sealed drinks can) from a newton-meter or luggage scale and note its weight in air.",
+      "Mark the can every centimetre of height and work out the volume below each mark.",
+      "Lower it into a bucket of water mark by mark, noting the reading each time.",
+      "Upthrust = weight in air − reading in water."
+    ],
+    "safety": "Mop up splashes straight away. Keep electrical items away from the water.",
+    "columns": [
+      {
+        "name": "Volume submerged",
+        "unit": "cm^3"
+      },
+      {
+        "name": "Upthrust",
+        "unit": "N"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. Archimedes' principle predicts a gradient of $\\rho g$ = 0.0098 N per cm³ for water. Is your gradient close?"
+  },
+  "vocabulary": [
+    [
+      "Upthrust",
+      "The upward force a fluid exerts on an object in it."
+    ],
+    [
+      "Archimedes' principle",
+      "Upthrust equals the weight of fluid displaced."
+    ],
+    [
+      "Pascal's principle",
+      "Pressure applied to an enclosed fluid is passed on equally throughout it."
+    ],
+    [
+      "Hydraulic system",
+      "A machine that uses liquid pressure to multiply force."
+    ],
+    [
+      "Hydrostatic pressure",
+      "Pressure in a still fluid due to its weight: $\\rho g h$."
+    ],
+    [
+      "Displaced fluid",
+      "The fluid pushed out of the way by an object."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why it's easier to lift a friend in a swimming pool.",
+    "a": "Asha: \"The water pushes up on my friend with an upthrust equal to the weight of the water they displace, so I only have to lift the difference.\"",
+    "b": "Ben: \"My friend's weight is smaller under water, because gravity is weaker there.\"",
+    "better": "a",
+    "why": "Asha is right. Gravity, and so your friend's weight, is the same; the upthrust from the water supports most of it."
+  },
+  "puzzle": {
+    "question": "An ice cube floats in a glass filled to the brim with water. When it melts, does the glass overflow? What if the ice cube had a small stone frozen inside it?",
+    "approach": "Floating ice displaces exactly its own weight of water. When it melts, it becomes exactly that much water, which fills the space it displaced, so the level stays the same: no overflow. With a stone inside, the floating ice displaced water equal to the weight of ice plus stone. After melting, the stone sinks and displaces only its own volume, which is less water than its weight's worth (it's denser than water), so the level falls slightly."
+  }
+}

@@ -1,0 +1,69 @@
+# Pocket Uni · Physics Universe Academy v4
+
+A physics school and university in one offline web app, from Nursery to PhD. Version 4 implements the *Pocket Uni implementation plan* on top of Physics Universe Academy v3.6.
+
+## Quick start
+
+```
+npm install          # once
+npm run check        # validate content, run unit tests, build
+npm run e2e          # browser smoke test (needs Python + Playwright)
+```
+
+The build writes two things to `dist/`:
+
+| Output | What it is |
+| --- | --- |
+| `dist/Pocket_Uni.html` | The whole app in one file. Open it in any modern browser, even from a USB stick. |
+| `dist/site/` | The same app plus offline support (service worker, manifest, icons). Upload this folder to any static host (GitHub Pages, Netlify) and it installs on phones and works offline. |
+
+## What's in v4
+
+| Phase | Feature | Where |
+| --- | --- | --- |
+| 0 | Source project split out of the single file; legacy app rebuilt text-for-text identical to v3.6 (40 views checked) | `src/legacy/`, `content/legacy/`, `tools/extract.mjs` |
+| 0 | Versioned saves (legacy save v3, learner data v4 in IndexedDB), backup format v3 that also accepts v3.6 backups | `src/app/core/migrate.js`, `store.js` |
+| 0 | KaTeX maths, including TeX for the app's existing formulas | `content/formula_tex.json` |
+| 0 | Offline web app, content validator, unit tests, CI | `public/`, `tools/validate.mjs`, `tests/`, `.github/workflows/ci.yml` |
+| 1A | All 36 Grade 9 week packs (432 checked problems), drafted and awaiting teacher review | `content/weeks/g9/`, sources in `tools/packs/` |
+| 1B | Problem engine: 7 problem types, unit-aware checking, 4-rung hint ladder, confidence, model answers after an attempt, attempt log | `src/app/engine/` |
+| 1B | Locked-in predictions for all 24 animations | `src/app/engine/predict.js`, `features/predictLab.js` |
+| 2 | Prerequisite map (98 topics, 141 links), mastery tracking, exit checks that gate week completion, adaptive placement test, gap-repair bridges, spaced review, term exams and year final | `content/graph.json`, `content/placement.json`, `features/` |
+| 3 | Data notebook with linear, proportional and power-law fits; 7 phone-sensor labs; 8 historic experiments; weekly judge-the-explanation and open puzzle; research studio for BSc 3 to PhD | `features/notebook.js`, `sensors.js`, `labsView.js`, `research.js`, `content/labs.json`, `content/historic/` |
+| 4 | Credits and printable transcript, electives (BSc 3 and MSc 2), thesis milestones with file attachments | `features/credits.js`, `content/electives.json` |
+| — | Honest labelling: years without packs are marked "Syllabus preview" and their template text is folded away | `features/preview.js` |
+
+Not built (by choice): the AI tutor (Phase 4.1) and cloud sync (Phase 4.5). Both need a server, an API key and a children's-privacy review.
+
+## Project layout
+
+```
+src/legacy/     v3.6 code, CSS and markup (edited only where v4 hooks in)
+src/app/        v4 modules (ES modules, bundled by esbuild)
+  core/         content access, learner store, migrations, DOM + KaTeX helpers
+  engine/       pure logic: checkers, units, expressions, mastery, placement, fits, predictions, problem cards
+  features/     views and page enhancements
+content/        all course content as JSON (validated)
+schema/         JSON Schema for week packs
+tools/          build, validate, extract, and pack-authoring scripts
+tests/          Vitest unit tests (engine, migrations)
+e2e/            Playwright browser tests
+public/         offline files for the hosted build
+```
+
+## How the pieces fit
+
+The legacy app still draws every page. `src/app/main.js` loads first-class v4 content and learner data, wraps the legacy `draw()` to add four new views (Exams & Review, Data & Labs, Research & Thesis, Transcript), and enhances legacy pages after each render. `renderClass()` and `renderBook()` hand over to the week-pack pages whenever a pack exists for that week.
+
+## Tests
+
+| Command | Checks |
+| --- | --- |
+| `npm run validate` | Schema, recomputes every numeric answer from its `check` expression, units, graph loops, ids, syllabus titles |
+| `npm test` | 28 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations |
+| `python3 e2e/smoke.py dist/Pocket_Uni.html` | 33 end-to-end checks across every v4 feature, desktop and phone |
+| `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers all 432 Grade 9 problems through the UI and confirms each is accepted |
+| `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors |
+| `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text |
+
+See `CONTENT_GUIDE.md` for writing and reviewing week packs.

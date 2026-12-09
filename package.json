@@ -1,0 +1,20 @@
+{
+  "name": "pocket-uni",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Pocket Uni (Physics Universe Academy v4): a physics school and university in one offline web app.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "validate": "node tools/validate.mjs",
+    "test": "vitest run",
+    "e2e": "python3 e2e/smoke.py dist/Pocket_Uni.html",
+    "check": "npm run validate && npm test && npm run build"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "esbuild": "^0.24.2",
+    "katex": "^0.16.47",
+    "vitest": "^2.1.9"
+  }
+}

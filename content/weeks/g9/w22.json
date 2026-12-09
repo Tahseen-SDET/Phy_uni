@@ -1,0 +1,496 @@
+{
+  "id": "g9-w22",
+  "year": "g9",
+  "week": 22,
+  "title": "Sound wave characteristics",
+  "unit": "Oscillations and sound",
+  "sim": "sound",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "snd.characteristics",
+    "wave.speed"
+  ],
+  "prerequisites": [
+    "wave.basics",
+    "snd.nature"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can describe sound as a longitudinal wave of compressions and rarefactions."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $v = f\\lambda$ for sound waves."
+    },
+    {
+      "id": "o3",
+      "text": "I can link pitch to frequency and loudness to amplitude."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain why sound needs a medium and travels at different speeds in different materials."
+    }
+  ],
+  "hook": {
+    "question": "In space, can anyone hear you shout? Why or why not?",
+    "reveal": "No. Sound is a vibration passed from particle to particle. In the near-vacuum of space there are almost no particles to pass it on."
+  },
+  "coreIdea": "A vibrating object pushes and pulls on the air next to it, making regions where particles are squashed together (**compressions**) and spread apart (**rarefactions**). These travel outwards as a **longitudinal wave**: the particles vibrate back and forth along the direction the wave travels, passing energy on without travelling with it.\\n\\nLike all waves, sound obeys $v = f\\lambda$. In air at room temperature $v \\approx 340$ m/s; it is faster in water (about 1500 m/s) and faster still in steel (about 5000 m/s). **Pitch** depends on frequency; humans hear roughly 20 Hz to 20 000 Hz. **Loudness** depends on amplitude. Sound cannot travel through a vacuum.",
+  "explanation": [
+    "A source vibrates and creates compressions and rarefactions in the medium.",
+    "Particles oscillate about fixed positions; the energy travels, not the air.",
+    "Wave equation: $v = f\\lambda$. Wavelength is the distance from one compression to the next.",
+    "Higher frequency gives a higher pitch; bigger amplitude gives a louder sound. The two are independent.",
+    "Speed depends on the medium: closely linked particles (solids) pass vibrations on fastest."
+  ],
+  "keyEquations": [
+    {
+      "tex": "v = f\\lambda",
+      "meaning": "Wave speed = frequency × wavelength."
+    },
+    {
+      "tex": "T = \\dfrac{1}{f}",
+      "meaning": "Period of the vibration."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Sound is air particles travelling from the source to your ear.",
+      "whyWrong": "Each particle only vibrates back and forth around its own position. The pattern of vibration, and its energy, is what travels."
+    },
+    {
+      "id": "m2",
+      "claim": "Louder sounds travel faster.",
+      "whyWrong": "The speed of sound depends on the medium (and its temperature), not on loudness. Loud and soft sounds arrive together."
+    },
+    {
+      "id": "m3",
+      "claim": "High-pitched sounds are louder.",
+      "whyWrong": "Pitch depends on frequency; loudness depends on amplitude. A quiet high note and a loud low note are both possible."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Concert A",
+      "situation": "The note A above middle C has a frequency of 440 Hz. What is its wavelength in air? Take the speed of sound in air as 340 m/s.",
+      "steps": [
+        "$\\lambda = v/f = 340/440$.",
+        "≈ 0.77 m."
+      ],
+      "answer": "About 0.77 m"
+    },
+    {
+      "title": "A dog whistle",
+      "situation": "A dog whistle sounds at 25 000 Hz. What is its wavelength in air?",
+      "steps": [
+        "$\\lambda = 340/25\\,000$.",
+        "= 0.0136 m ≈ 1.4 cm."
+      ],
+      "answer": "About 1.4 cm"
+    },
+    {
+      "title": "How far is the storm?",
+      "situation": "You see lightning and hear the thunder 3.0 s later. How far away was the strike?",
+      "steps": [
+        "Light arrives almost instantly; the delay is the sound's travel time.",
+        "$d = vt = 340 \\times 3.0 = 1020$ m."
+      ],
+      "answer": "About 1 km"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w22-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o2",
+      "prompt": "A sound has a frequency of 170 Hz. What is its wavelength in air? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 2,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "340/170",
+      "hints": [
+        "$\\lambda = v/f$.",
+        "340/170.",
+        "2 m.",
+        "λ = 2 m."
+      ],
+      "solution": "λ = 2 m."
+    },
+    {
+      "id": "g9-w22-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o2",
+      "prompt": "A sound in air has a wavelength of 0.5 m. What is its frequency? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 680,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "340/0.5",
+      "hints": [
+        "$f = v/\\lambda$.",
+        "340/0.5.",
+        "680 Hz.",
+        "f = 680 Hz."
+      ],
+      "solution": "f = 680 Hz."
+    },
+    {
+      "id": "g9-w22-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o3",
+      "prompt": "A guitarist plucks the same string harder. How does the sound change?",
+      "options": [
+        {
+          "text": "It is louder, with the same pitch",
+          "correct": true,
+          "feedback": "Yes: bigger amplitude, same frequency."
+        },
+        {
+          "text": "It is higher-pitched",
+          "feedback": "Pitch depends on frequency, which is set by the string.",
+          "misconception": "High-pitched sounds are louder."
+        },
+        {
+          "text": "It travels faster",
+          "feedback": "Speed depends on the air, not on how hard you pluck.",
+          "misconception": "Louder sounds travel faster."
+        },
+        {
+          "text": "It is lower-pitched",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Which property does a harder pluck change: amplitude or frequency?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Louder, same pitch."
+    },
+    {
+      "id": "g9-w22-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o1",
+      "prompt": "In a sound wave travelling through air, what do the air particles do?",
+      "options": [
+        {
+          "text": "Vibrate back and forth along the direction the wave travels",
+          "correct": true,
+          "feedback": "Yes: sound is longitudinal."
+        },
+        {
+          "text": "Travel from the source to your ear",
+          "feedback": "They stay roughly in place.",
+          "misconception": "Sound is air particles travelling from the source to your ear."
+        },
+        {
+          "text": "Vibrate up and down, across the direction of travel",
+          "feedback": "That's a transverse wave."
+        },
+        {
+          "text": "Stay completely still",
+          "feedback": "They must vibrate to pass the wave on."
+        }
+      ],
+      "hints": [
+        "Is sound a longitudinal or a transverse wave?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Back and forth along the direction of travel."
+    },
+    {
+      "id": "g9-w22-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "snd.characteristics",
+      "outcome": "o2",
+      "prompt": "Medical ultrasound at 2.0 MHz travels through body tissue at 1540 m/s. What is its wavelength?",
+      "answer": {
+        "value": 0.00077,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1540/2.0e6",
+      "hints": [
+        "$\\lambda = v/f$.",
+        "2.0 MHz $= 2.0 \\times 10^6$ Hz.",
+        "$1540/2.0 \\times 10^6$.",
+        "$7.7 \\times 10^{-4}$ m (0.77 mm)."
+      ],
+      "solution": "λ ≈ 0.77 mm: small enough to show fine detail."
+    },
+    {
+      "id": "g9-w22-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "snd.characteristics",
+      "outcome": "o4",
+      "prompt": "You see lightning and hear the thunder 4.5 s later. How far away was the strike? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 1530,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "340*4.5",
+      "hints": [
+        "Light arrives almost instantly.",
+        "$d = vt$.",
+        "$340 \\times 4.5$.",
+        "1530 m."
+      ],
+      "solution": "d ≈ 1.5 km."
+    },
+    {
+      "id": "g9-w22-p7",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o4",
+      "prompt": "In which of these does sound travel fastest?",
+      "options": [
+        {
+          "text": "Steel",
+          "correct": true,
+          "feedback": "Yes: about 5000 m/s."
+        },
+        {
+          "text": "Water",
+          "feedback": "About 1500 m/s: fast, but slower than steel."
+        },
+        {
+          "text": "Air",
+          "feedback": "About 340 m/s."
+        },
+        {
+          "text": "A vacuum",
+          "feedback": "Sound can't travel through a vacuum at all."
+        }
+      ],
+      "hints": [
+        "Where are the particles most tightly linked?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Steel."
+    },
+    {
+      "id": "g9-w22-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "snd.characteristics",
+      "outcome": "o4",
+      "prompt": "Explain why sound cannot travel through space but light can.",
+      "model": "Sound is a mechanical wave: a vibration passed from one particle to the next. Space is almost empty, so there are no particles to carry the vibration. Light is an electromagnetic wave, made of changing electric and magnetic fields; it doesn't need a medium, so it crosses empty space, which is how sunlight reaches us.",
+      "rubric": [
+        "Sound is a mechanical wave carried by particles.",
+        "Space is (nearly) a vacuum, with no particles.",
+        "Light is an electromagnetic wave.",
+        "Electromagnetic waves need no medium."
+      ],
+      "hints": [
+        "What carries a sound wave?",
+        "What is in space?",
+        "What kind of wave is light?",
+        "Does light need a medium?"
+      ],
+      "solution": "Sound needs particles; light doesn't."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w22-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o2",
+      "prompt": "A sound wave has a frequency of 500 Hz and a wavelength of 0.68 m. What is its speed?",
+      "answer": {
+        "value": 340,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "500*0.68",
+      "hints": [
+        "$v = f\\lambda$.",
+        "500 × 0.68.",
+        "340 m/s.",
+        "v = 340 m/s."
+      ],
+      "solution": "v = 340 m/s."
+    },
+    {
+      "id": "g9-w22-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o3",
+      "prompt": "Which property of a sound wave determines its pitch?",
+      "options": [
+        {
+          "text": "Frequency",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Amplitude",
+          "feedback": "That sets loudness.",
+          "misconception": "High-pitched sounds are louder."
+        },
+        {
+          "text": "Speed",
+          "feedback": "Speed depends on the medium."
+        },
+        {
+          "text": "Wave direction",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "High notes vibrate more times per second.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Frequency."
+    },
+    {
+      "id": "g9-w22-e3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o2",
+      "prompt": "Sound travels through water at 1500 m/s. What is the wavelength of a 3000 Hz sound in water?",
+      "answer": {
+        "value": 0.5,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1500/3000",
+      "hints": [
+        "$\\lambda = v/f$.",
+        "1500/3000.",
+        "0.5 m.",
+        "λ = 0.5 m."
+      ],
+      "solution": "λ = 0.5 m."
+    },
+    {
+      "id": "g9-w22-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.characteristics",
+      "outcome": "o1",
+      "prompt": "What are the regions of a sound wave where air particles are squashed together called?",
+      "options": [
+        {
+          "text": "Compressions",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Rarefactions",
+          "feedback": "Those are where particles are spread out."
+        },
+        {
+          "text": "Crests",
+          "feedback": "Crests belong to transverse waves."
+        },
+        {
+          "text": "Nodes",
+          "feedback": "Nodes are points of no vibration in standing waves."
+        }
+      ],
+      "hints": [
+        "Squashed together: compressed.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Compressions."
+    }
+  ],
+  "prediction": {
+    "control": "freq",
+    "setup": "The amplitude stays fixed. You will change the frequency of the vibration.",
+    "explain": "Frequency is the number of vibrations per second; the period is $T = 1/f$. A higher frequency means a shorter period and a higher pitch, and, at a fixed wave speed, a shorter wavelength: $\\lambda = v/f$."
+  },
+  "investigation": {
+    "question": "How does the note from a bottle depend on the length of its air column?",
+    "independent": "Length of the air column (m)",
+    "dependent": "Frequency of the note (Hz)",
+    "controlled": [
+      "Same bottle",
+      "Blow steadily across the top the same way",
+      "Measure from the water surface to the top of the neck"
+    ],
+    "method": [
+      "Pour a little water into a tall plastic bottle and measure the air column.",
+      "Blow across the top and use the Pitch meter lab to read the frequency.",
+      "Add water to shorten the column and repeat.",
+      "Record at least five lengths."
+    ],
+    "safety": "Use a plastic bottle. Blow gently and stop if you feel light-headed.",
+    "columns": [
+      {
+        "name": "Air column length",
+        "unit": "m"
+      },
+      {
+        "name": "Frequency",
+        "unit": "Hz"
+      }
+    ],
+    "analysis": "Fit a power law. A pipe closed at one end resonates at $f \\approx v/4L$, so the exponent should be close to $-1$. Estimate the speed of sound from $v = 4fL$ for each row.",
+    "sensorLab": "bottle"
+  },
+  "vocabulary": [
+    [
+      "Longitudinal wave",
+      "A wave in which particles vibrate along the direction of travel."
+    ],
+    [
+      "Compression",
+      "A region of a sound wave where particles are pushed together."
+    ],
+    [
+      "Rarefaction",
+      "A region of a sound wave where particles are spread apart."
+    ],
+    [
+      "Wavelength",
+      "The distance between two neighbouring compressions (or any two matching points)."
+    ],
+    [
+      "Pitch",
+      "How high or low a sound seems; set by frequency."
+    ],
+    [
+      "Medium",
+      "The material a mechanical wave travels through."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a whistle sounds higher than a drum.",
+    "a": "Asha: \"The air in the whistle vibrates many more times per second. Higher frequency means a higher pitch.\"",
+    "b": "Ben: \"The whistle is louder, so it sounds higher.\"",
+    "better": "a",
+    "why": "Asha is right. Pitch depends on frequency, not loudness: a whistle blown softly still sounds high.",
+    "misconception": "High-pitched sounds are louder."
+  },
+  "puzzle": {
+    "question": "After breathing in helium, a person's voice sounds squeaky. Their vocal cords vibrate at about the same rate as usual. So what has changed?",
+    "approach": "Sound travels nearly three times faster in helium than in air. The resonances of your throat and mouth (which shape the quality of your voice) depend on $f = v/\\lambda$ for wavelengths fixed by the size of your vocal tract, so they shift to higher frequencies. The basic pitch barely changes; the tone colour does, which we hear as 'squeaky'."
+  }
+}

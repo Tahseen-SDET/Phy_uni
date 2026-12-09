@@ -1,0 +1,501 @@
+{
+  "id": "g9-w08",
+  "year": "g9",
+  "week": 8,
+  "title": "Circular force",
+  "unit": "Newtonian dynamics",
+  "sim": "orbit",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "dyn.circular"
+  ],
+  "prerequisites": [
+    "dyn.newton2",
+    "kin.speed"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain why an object moving in a circle at constant speed is accelerating."
+    },
+    {
+      "id": "o2",
+      "text": "I can calculate centripetal acceleration and force using $v^2/r$."
+    },
+    {
+      "id": "o3",
+      "text": "I can identify which real force provides the centripetal force."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain what happens when the centripetal force is removed."
+    }
+  ],
+  "hook": {
+    "question": "You whirl a ball on a string in a horizontal circle, then let go. Which way does the ball fly: straight outward along the string, or off along the edge of the circle? Sketch your prediction.",
+    "reveal": "It flies off in a straight line along the tangent: the direction it was moving at the moment you let go. There is no outward force; the string was pulling it inward all along."
+  },
+  "coreIdea": "An object moving in a circle at constant speed keeps changing direction, so its velocity keeps changing: it is accelerating. The acceleration points towards the centre of the circle and has size $a = v^2/r$.\\n\\nBy Newton's second law, this needs a resultant force towards the centre, the **centripetal force**, $F = mv^2/r$. It is not a new kind of force: tension, friction, gravity or a normal force supplies it. Take that force away and the object carries on in a straight line, as Newton's first law says.",
+  "explanation": [
+    "The velocity is always along the tangent to the circle. As the object goes round, the direction of the velocity turns, so the velocity changes.",
+    "The change in velocity always points towards the centre, so the acceleration does too: $a = v^2/r$.",
+    "By $F = ma$, a resultant force $F = mv^2/r$ must point towards the centre.",
+    "Identify which real force supplies it: the string's tension for a whirled ball, friction for a car on a bend, gravity for a satellite.",
+    "If that force is removed, nothing pulls the object inward, so it moves off along the tangent. The 'outward pull' you feel in a turning car is your own inertia, with the door pushing you inward."
+  ],
+  "keyEquations": [
+    {
+      "tex": "a = \\dfrac{v^2}{r}",
+      "meaning": "Centripetal acceleration, towards the centre."
+    },
+    {
+      "tex": "F = \\dfrac{mv^2}{r}",
+      "meaning": "Resultant force needed towards the centre."
+    },
+    {
+      "tex": "v = \\dfrac{2\\pi r}{T}",
+      "meaning": "Speed from the period $T$ of one revolution."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "An outward 'centrifugal force' pushes things away from the centre.",
+      "whyWrong": "Seen from the ground, there is no outward force. Objects tend to keep moving in a straight line; the only force is the inward one that bends their path. The outward 'push' you feel in a turning car is the door pushing you inward."
+    },
+    {
+      "id": "m2",
+      "claim": "Centripetal force is an extra force to add to a free-body diagram.",
+      "whyWrong": "It is the name for the resultant inward force, and it is always provided by real forces you have already drawn: tension, friction, gravity or a normal force."
+    },
+    {
+      "id": "m3",
+      "claim": "An object moving at constant speed has no acceleration.",
+      "whyWrong": "If its direction changes, its velocity changes, so it accelerates. Circular motion at constant speed is accelerated motion."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A car on a roundabout",
+      "situation": "An 800 kg car goes round a roundabout of radius 25 m at 15 m/s. Find its acceleration and the friction force needed.",
+      "steps": [
+        "$a = v^2/r = 225/25 = 9$ m/s².",
+        "$F = ma = 800 \\times 9 = 7200$ N, supplied by friction on the tyres."
+      ],
+      "answer": "9 m/s² towards the centre; 7200 N"
+    },
+    {
+      "title": "A ball on a string",
+      "situation": "A 0.2 kg ball on a 0.8 m string makes 2 revolutions every second. Find its speed and the tension (ignore gravity).",
+      "steps": [
+        "$v = 2\\pi r f = 2\\pi \\times 0.8 \\times 2 \\approx 10.05$ m/s.",
+        "$T = mv^2/r = 0.2 \\times 101/0.8 \\approx 25$ N."
+      ],
+      "answer": "About 10 m/s and 25 N",
+      "commonSlip": "Using $v = 2$ m/s (the number of revolutions per second) instead of the speed."
+    },
+    {
+      "title": "Top speed on a bend",
+      "situation": "The tyres of a 1000 kg car can provide at most 6000 N of sideways friction. What is the fastest it can take a bend of radius 50 m?",
+      "steps": [
+        "$mv^2/r \\le 6000$, so $v^2 \\le 6000 \\times 50/1000 = 300$.",
+        "$v \\le \\sqrt{300} \\approx 17.3$ m/s."
+      ],
+      "answer": "About 17 m/s (62 km/h)"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w08-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o1",
+      "prompt": "A satellite moves round Earth in a circle at constant speed. Which way does its acceleration point?",
+      "options": [
+        {
+          "text": "Towards the centre of the circle",
+          "correct": true,
+          "feedback": "Yes: the change in velocity always points inward."
+        },
+        {
+          "text": "Nowhere: it is zero because the speed is constant",
+          "feedback": "Its direction is changing, so it is accelerating.",
+          "misconception": "An object moving at constant speed has no acceleration."
+        },
+        {
+          "text": "Outwards, away from Earth",
+          "feedback": "There is no outward force.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "Forwards along its path",
+          "feedback": "That would speed it up."
+        }
+      ],
+      "hints": [
+        "Is the velocity changing?",
+        "Which way must the velocity be nudged to keep turning?"
+      ],
+      "solution": "Towards the centre."
+    },
+    {
+      "id": "g9-w08-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A runner goes round a bend of radius 32 m at 8 m/s. What is her centripetal acceleration?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "8^2/32",
+      "hints": [
+        "$a = v^2/r$.",
+        "$64/32$.",
+        "2 m/s².",
+        "a = 64/32 = 2 m/s²."
+      ],
+      "solution": "a = 64/32 = 2 m/s²."
+    },
+    {
+      "id": "g9-w08-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A 0.5 kg ball moves in a horizontal circle of radius 1.2 m at 6 m/s. Ignoring gravity, what is the tension in the string?",
+      "answer": {
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.5*6^2/1.2",
+      "hints": [
+        "$F = mv^2/r$.",
+        "The tension provides it.",
+        "$0.5 \\times 36/1.2$.",
+        "15 N."
+      ],
+      "solution": "T = 0.5 × 36/1.2 = 15 N."
+    },
+    {
+      "id": "g9-w08-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o3",
+      "prompt": "What provides the centripetal force for a car turning on a flat road?",
+      "options": [
+        {
+          "text": "Friction between the tyres and the road",
+          "correct": true,
+          "feedback": "Yes: sideways friction on the tyres pushes the car towards the centre."
+        },
+        {
+          "text": "The engine",
+          "feedback": "The engine drives the car forward, not sideways."
+        },
+        {
+          "text": "Centrifugal force",
+          "feedback": "That points outward, and doesn't exist in the ground's frame.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "The car's weight",
+          "feedback": "Weight acts straight down."
+        }
+      ],
+      "hints": [
+        "Which real force can push the car sideways towards the centre?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Friction on the tyres."
+    },
+    {
+      "id": "g9-w08-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o4",
+      "prompt": "A stone is whirled in a horizontal circle on a string, which suddenly breaks. Seen from above, what path does the stone take?",
+      "options": [
+        {
+          "text": "A straight line along the tangent at the point of release",
+          "correct": true,
+          "feedback": "Yes: with no inward force, it keeps the velocity it had."
+        },
+        {
+          "text": "Straight outwards along the line of the string",
+          "feedback": "There is no outward force to push it that way.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "A wider circle",
+          "feedback": "Circles need an inward force."
+        },
+        {
+          "text": "A spiral inwards",
+          "feedback": "Nothing pulls it inwards any more."
+        }
+      ],
+      "hints": [
+        "Which way is the stone moving at the instant the string breaks?",
+        "Newton's first law: what happens with no resultant force?"
+      ],
+      "solution": "Along the tangent, in a straight line."
+    },
+    {
+      "id": "g9-w08-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A 1000 kg car goes round a bend of radius 40 m at 12 m/s. What friction force is needed?",
+      "answer": {
+        "value": 3600,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1000*12^2/40",
+      "hints": [
+        "$F = mv^2/r$.",
+        "$1000 \\times 144/40$.",
+        "3600 N.",
+        "F = 1000 × 144/40 = 3600 N."
+      ],
+      "solution": "F = 1000 × 144/40 = 3600 N."
+    },
+    {
+      "id": "g9-w08-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A washing-machine drum of radius 0.25 m spins 20 times per second. How fast does a point on the drum move?",
+      "answer": {
+        "value": 31.4,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*0.25*20",
+      "hints": [
+        "Distance in one revolution: $2\\pi r$.",
+        "Revolutions per second: 20.",
+        "$v = 2\\pi \\times 0.25 \\times 20$.",
+        "About 31.4 m/s."
+      ],
+      "solution": "v = 2π × 0.25 × 20 ≈ 31.4 m/s."
+    },
+    {
+      "id": "g9-w08-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o4",
+      "prompt": "Explain why passengers in a car turning left feel pushed to the right, against the door.",
+      "model": "As the car turns left, the passengers' bodies tend to keep moving in a straight line (inertia, Newton's first law). The car turns left beneath them, so the right-hand door comes towards them. The door then pushes them to the left, providing the centripetal force that makes them follow the turn. There is no actual force pushing them right; what they feel is the door pushing inward.",
+      "rubric": [
+        "Bodies tend to keep moving in a straight line (inertia).",
+        "The car turns beneath them, so the door moves into them.",
+        "The door pushes them towards the centre, providing the centripetal force.",
+        "No real outward force acts on them."
+      ],
+      "hints": [
+        "Without any force, what path would a passenger follow?",
+        "What does the car do relative to that path?",
+        "Which object pushes the passenger, and in which direction?",
+        "So the felt 'push outward' is really the door pushing inward."
+      ],
+      "solution": "Inertia carries them straight; the door pushes them inward round the bend."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w08-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "An object moves in a circle of radius 20 m at 10 m/s. What is its centripetal acceleration?",
+      "answer": {
+        "value": 5,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "10^2/20",
+      "hints": [
+        "$a = v^2/r$.",
+        "$100/20$.",
+        "5 m/s².",
+        "a = 100/20 = 5 m/s²."
+      ],
+      "solution": "a = 100/20 = 5 m/s²."
+    },
+    {
+      "id": "g9-w08-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A 2 kg mass on a 0.5 m string moves in a horizontal circle at 3 m/s. What is the tension? Ignore gravity.",
+      "answer": {
+        "value": 36,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "2*3^2/0.5",
+      "hints": [
+        "$T = mv^2/r$.",
+        "$2 \\times 9/0.5$.",
+        "36 N.",
+        "T = 2 × 9/0.5 = 36 N."
+      ],
+      "solution": "T = 2 × 9/0.5 = 36 N."
+    },
+    {
+      "id": "g9-w08-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o3",
+      "prompt": "What provides the centripetal force that keeps the Moon in orbit around Earth?",
+      "options": [
+        {
+          "text": "Earth's gravitational pull on the Moon",
+          "correct": true,
+          "feedback": "Yes: gravity points towards Earth, the centre of the orbit."
+        },
+        {
+          "text": "The Moon's speed",
+          "feedback": "Speed is not a force."
+        },
+        {
+          "text": "A centrifugal force",
+          "feedback": "There is no outward force in Earth's frame.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "Sunlight pushing on the Moon",
+          "feedback": "That force is far too small and points the wrong way."
+        }
+      ],
+      "hints": [
+        "Which force points from the Moon towards Earth?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Gravity."
+    },
+    {
+      "id": "g9-w08-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o4",
+      "prompt": "A car's tyres lose all grip on an icy bend. What does the car do?",
+      "options": [
+        {
+          "text": "Carries on in a straight line along the tangent",
+          "correct": true,
+          "feedback": "Yes: with no friction, nothing turns it."
+        },
+        {
+          "text": "Slides straight outwards along the radius",
+          "feedback": "There is no outward force.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "Spirals in towards the centre",
+          "feedback": "Nothing pulls it inward."
+        },
+        {
+          "text": "Stops immediately",
+          "feedback": "Nothing stops it either."
+        }
+      ],
+      "hints": [
+        "Without friction, what forces act sideways on the car?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "It continues in a straight line."
+    }
+  ],
+  "prediction": {
+    "control": "radius",
+    "setup": "Gravity from the central body supplies the centripetal force. You will make the orbit bigger.",
+    "explain": "Further out, gravity is weaker, so less centripetal force is available and the orbiting body moves more slowly. Its path is also longer, so the time for one orbit increases."
+  },
+  "investigation": {
+    "question": "How does the force needed to keep a bung moving in a circle depend on its speed?",
+    "independent": "Speed of the bung (m/s): $2\\pi r/T$ with a fixed radius",
+    "dependent": "Centripetal force (N): the weight hanging below the tube",
+    "controlled": [
+      "Same radius (keep a paper-clip marker just below the tube)",
+      "Same bung",
+      "Horizontal circle"
+    ],
+    "method": [
+      "Thread a string through a smooth tube (an old pen barrel). Tie a rubber bung on top and hang washers below.",
+      "Whirl the bung in a horizontal circle so the marker stays just below the tube: the hanging weight then provides the centripetal force.",
+      "Time 10 revolutions and work out the speed.",
+      "Repeat with different numbers of washers."
+    ],
+    "safety": "Wear eye protection and whirl the bung above head height in a clear space. Check the knot before every run.",
+    "columns": [
+      {
+        "name": "Speed",
+        "unit": "m/s"
+      },
+      {
+        "name": "Centripetal force",
+        "unit": "N"
+      }
+    ],
+    "analysis": "Fit a power law. For $F = mv^2/r$ with a fixed radius, the exponent should be close to 2."
+  },
+  "vocabulary": [
+    [
+      "Centripetal force",
+      "The resultant force towards the centre needed for circular motion, $mv^2/r$."
+    ],
+    [
+      "Centripetal acceleration",
+      "The acceleration of an object moving in a circle, $v^2/r$, towards the centre."
+    ],
+    [
+      "Tangent",
+      "A straight line that touches the circle at one point; the velocity points along it."
+    ],
+    [
+      "Period",
+      "The time for one complete revolution."
+    ],
+    [
+      "Uniform circular motion",
+      "Moving in a circle at constant speed."
+    ],
+    [
+      "Inertia",
+      "The tendency of an object to keep moving in a straight line at constant speed."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why mud flies off a spinning bicycle wheel.",
+    "a": "Asha: \"Centrifugal force throws the mud outwards.\"",
+    "b": "Ben: \"The tyre can only hold the mud with a limited force. When the force needed, $mv^2/r$, is bigger than that, the mud leaves and carries on in a straight line along the tangent.\"",
+    "better": "b",
+    "why": "Ben is right. Nothing pushes the mud outwards; once the sticking force can't supply enough centripetal force, the mud simply continues in a straight line, which carries it away from the wheel.",
+    "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+  },
+  "puzzle": {
+    "question": "A space station is a ring of radius 100 m. How fast must its rim move so that astronauts are pressed against the floor as hard as by gravity on Earth (9.8 m/s²)? How long does one rotation take?",
+    "approach": "Set $v^2/r = 9.8$: $v = \\sqrt{9.8 \\times 100} \\approx 31$ m/s. One rotation takes $T = 2\\pi r/v \\approx 20$ s. Faster spins in a smaller station cause dizziness because your head and feet move at noticeably different speeds; that's why designers prefer large, slowly turning rings."
+  }
+}

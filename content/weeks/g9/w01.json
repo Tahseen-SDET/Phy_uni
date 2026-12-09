@@ -1,0 +1,477 @@
+{
+  "id": "g9-w01",
+  "year": "g9",
+  "week": 1,
+  "title": "Scalars and vectors",
+  "unit": "Physical quantities and motion",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "kin.vectors"
+  ],
+  "prerequisites": [
+    "kin.distance",
+    "kin.speed",
+    "math.pythag"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can sort physical quantities into scalars and vectors."
+    },
+    {
+      "id": "o2",
+      "text": "I can add vectors along a line using signs for direction."
+    },
+    {
+      "id": "o3",
+      "text": "I can add two perpendicular vectors to find the size and direction of the resultant."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain the difference between distance and displacement, and between speed and velocity."
+    }
+  ],
+  "hook": {
+    "question": "You walk 3 km east, then 4 km north. How far are you from where you started? Write your guess before reading on.",
+    "reveal": "5 km, not 7 km. You walked 7 km, but your displacement is the straight arrow from start to finish: $\\sqrt{3^2 + 4^2} = 5$ km, about 53° north of east."
+  },
+  "coreIdea": "A **scalar** has only a size: mass, time, distance, speed, energy and temperature are scalars. A **vector** has a size and a direction: displacement, velocity, acceleration, force and momentum are vectors.\\n\\nVectors do not add like ordinary numbers. Two forces of 3 N and 4 N can give anything from 1 N to 7 N, depending on their directions. To add vectors, draw them as arrows placed tip to tail; the resultant runs from the tail of the first to the tip of the last.",
+  "explanation": [
+    "Draw a vector as an arrow. Its length shows the size (to scale) and it points in the vector's direction.",
+    "For vectors along one line, choose a positive direction. Vectors pointing the other way are negative, and you add them with their signs: $+300\\ \\text{N} + (-250\\ \\text{N}) = +50\\ \\text{N}$.",
+    "For two perpendicular vectors, place them tip to tail. The resultant is the hypotenuse: $R = \\sqrt{a^2 + b^2}$, at an angle given by $\\tan\\theta = b/a$.",
+    "Any vector can be split into two perpendicular components. A force $F$ at angle $\\theta$ to the horizontal has components $F\\cos\\theta$ (horizontal) and $F\\sin\\theta$ (vertical).",
+    "Distance is the length of the path; displacement is the straight-line change in position. A full lap of a track has a distance of 400 m but a displacement of zero."
+  ],
+  "keyEquations": [
+    {
+      "tex": "R = \\sqrt{a^2 + b^2}",
+      "meaning": "Size of the resultant of two perpendicular vectors."
+    },
+    {
+      "tex": "\\tan\\theta = \\dfrac{b}{a}",
+      "meaning": "Direction of that resultant, measured from vector $a$."
+    },
+    {
+      "tex": "F_x = F\\cos\\theta, \\quad F_y = F\\sin\\theta",
+      "meaning": "Components of a vector at angle $\\theta$ to the horizontal."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Adding a 3 N force and a 4 N force always gives 7 N.",
+      "whyWrong": "Only if they point the same way. Opposite directions give 1 N; at right angles they give $\\sqrt{9+16} = 5$ N. Any answer from 1 N to 7 N is possible."
+    },
+    {
+      "id": "m2",
+      "claim": "Speed and velocity mean the same thing.",
+      "whyWrong": "Velocity includes direction. A car going round a bend at a steady 20 m/s has a constant speed but a changing velocity."
+    },
+    {
+      "id": "m3",
+      "claim": "A negative velocity means the object is slowing down.",
+      "whyWrong": "The sign only shows direction compared with the positive direction you chose. A car reversing faster and faster has a negative velocity and is speeding up."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Tug of war",
+      "situation": "One team pulls left with 250 N; the other pulls right with 310 N. What is the resultant force on the rope?",
+      "steps": [
+        "Take right as positive: $+310$ N and $-250$ N.",
+        "Add with signs: $310 + (-250) = +60$ N."
+      ],
+      "answer": "60 N to the right",
+      "commonSlip": "Writing 560 N by adding the sizes and ignoring direction."
+    },
+    {
+      "title": "A plane in a crosswind",
+      "situation": "A plane flies north at 200 m/s through air that moves east at 50 m/s. What is its velocity relative to the ground?",
+      "steps": [
+        "The two velocities are perpendicular, so place them tip to tail.",
+        "Size: $\\sqrt{200^2 + 50^2} = \\sqrt{42\\,500} \\approx 206$ m/s.",
+        "Direction: $\\tan\\theta = 50/200$, so $\\theta \\approx 14°$ east of north."
+      ],
+      "answer": "About 206 m/s, 14° east of north"
+    },
+    {
+      "title": "Pulling a suitcase",
+      "situation": "You pull a suitcase handle with 40 N at 30° above the horizontal. How much of the pull moves it forward, and how much lifts it?",
+      "steps": [
+        "Horizontal component: $40\\cos 30° \\approx 34.6$ N.",
+        "Vertical component: $40\\sin 30° = 20$ N."
+      ],
+      "answer": "34.6 N forward and 20 N upward",
+      "commonSlip": "Swapping sine and cosine. The component next to the angle uses cosine."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w01-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.vectors",
+      "outcome": "o1",
+      "prompt": "Which list contains only vectors?",
+      "options": [
+        {
+          "text": "Displacement, velocity, force",
+          "correct": true,
+          "feedback": "Yes. Each one needs a direction to be complete."
+        },
+        {
+          "text": "Mass, time, energy",
+          "feedback": "All three are scalars: none has a direction."
+        },
+        {
+          "text": "Speed, distance, force",
+          "feedback": "Speed and distance are scalars; only force is a vector.",
+          "misconception": "Speed and velocity mean the same thing."
+        },
+        {
+          "text": "Temperature, acceleration, weight",
+          "feedback": "Temperature is a scalar."
+        }
+      ],
+      "hints": [
+        "Ask of each quantity: does it make sense to say which way it points?",
+        "Speed and distance have no direction; velocity and displacement do."
+      ],
+      "solution": "Displacement, velocity and force all have a direction, so they are vectors."
+    },
+    {
+      "id": "g9-w01-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.vectors",
+      "outcome": "o2",
+      "prompt": "A swimmer swims 40 m east, then turns and swims 15 m west. What is her displacement? Take east as positive.",
+      "answer": {
+        "value": 25,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "40-15",
+      "hints": [
+        "Give each leg a sign.",
+        "East is $+40$ m, west is $-15$ m.",
+        "Add them with their signs.",
+        "$40 + (-15) = +25$ m, so 25 m east."
+      ],
+      "solution": "Displacement $= +40 + (-15) = +25$ m: 25 m east of the start. The distance swum is 55 m."
+    },
+    {
+      "id": "g9-w01-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o2",
+      "prompt": "Two people push a broken-down car forwards with 300 N and 250 N. Friction acts backwards with 400 N. What is the resultant force on the car?",
+      "answer": {
+        "value": 150,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "300+250-400",
+      "hints": [
+        "Choose forwards as positive.",
+        "Forwards: $+300$ and $+250$. Backwards: $-400$.",
+        "Add all three with signs.",
+        "$300 + 250 - 400 = 150$ N forwards."
+      ],
+      "solution": "Resultant $= 300 + 250 - 400 = 150$ N forwards."
+    },
+    {
+      "id": "g9-w01-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o3",
+      "prompt": "A hiker walks 6 km south, then 8 km west. How far is she from her starting point?",
+      "answer": {
+        "value": 10,
+        "unit": "km",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(6^2+8^2)",
+      "hints": [
+        "Sketch the two legs tip to tail. What shape do they make with the resultant?",
+        "A right-angled triangle: use Pythagoras.",
+        "$R = \\sqrt{6^2 + 8^2}$.",
+        "$R = \\sqrt{100} = 10$ km."
+      ],
+      "solution": "The legs are perpendicular, so $R = \\sqrt{6^2 + 8^2} = 10$ km."
+    },
+    {
+      "id": "g9-w01-p5",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.vectors",
+      "outcome": "o3",
+      "prompt": "For the same hiker (6 km south, then 8 km west), at what angle west of south does her displacement point?",
+      "answer": {
+        "value": 53.13,
+        "unit": "deg",
+        "tolerance": 0.02
+      },
+      "check": "atan(8/6)",
+      "hints": [
+        "Draw the triangle and mark the angle at the start, between south and the resultant.",
+        "The side opposite that angle is the west leg; the side next to it is the south leg.",
+        "$\\tan\\theta = \\dfrac{8}{6}$.",
+        "$\\theta = \\tan^{-1}(1.33) \\approx 53°$."
+      ],
+      "solution": "$\\tan\\theta = 8/6$, so $\\theta \\approx 53°$ west of south."
+    },
+    {
+      "id": "g9-w01-p6",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o4",
+      "prompt": "Maya runs one lap of a 400 m track in 80 s and finishes where she started. Which line of her working is wrong?",
+      "lines": [
+        "Distance travelled = 400 m.",
+        "Displacement = 0 m, because she ends where she started.",
+        "Average speed = 400 m ÷ 80 s = 5 m/s.",
+        "Average velocity = 400 m ÷ 80 s = 5 m/s."
+      ],
+      "wrong": 3,
+      "feedback": "Average velocity is displacement ÷ time = 0 ÷ 80 = 0 m/s. Using the distance gives average speed, not average velocity.",
+      "hints": [
+        "Speed uses distance. What does velocity use?",
+        "What is her displacement after a full lap?"
+      ],
+      "solution": "Line 4: average velocity = displacement/time = 0 m/s."
+    },
+    {
+      "id": "g9-w01-p7",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o3",
+      "prompt": "A rope pulls a sledge with a force of 120 N at 35° above the horizontal. What is the horizontal component of the force?",
+      "answer": {
+        "value": 98.3,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "120*cos(35)",
+      "hints": [
+        "Which component is next to the 35° angle?",
+        "The horizontal side is adjacent to the angle, so use cosine.",
+        "$F_x = 120 \\cos 35°$.",
+        "$F_x \\approx 98.3$ N."
+      ],
+      "solution": "$F_x = 120\\cos 35° \\approx 98.3$ N."
+    },
+    {
+      "id": "g9-w01-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o4",
+      "prompt": "A car drives round a roundabout at a steady 30 km/h. Explain why it is accelerating even though its speed does not change.",
+      "model": "Velocity is a vector, so it has a direction as well as a size. Going round the roundabout, the car's direction keeps changing, so its velocity keeps changing. Acceleration is the rate of change of velocity, so the car is accelerating, towards the centre of the roundabout, even though its speed stays at 30 km/h.",
+      "rubric": [
+        "States that velocity is a vector (it includes direction).",
+        "Says that the direction of motion keeps changing.",
+        "Links a change in velocity to acceleration.",
+        "Notes that speed can stay constant while velocity changes."
+      ],
+      "hints": [
+        "Is speed a scalar or a vector? What about velocity?",
+        "What happens to the car's direction on the roundabout?",
+        "What is acceleration the rate of change of?",
+        "A change in direction is a change in velocity, so there is acceleration."
+      ],
+      "solution": "The direction of the velocity changes, so the velocity changes; that is acceleration, even at constant speed."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w01-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.vectors",
+      "outcome": "o1",
+      "prompt": "Which of these is a scalar?",
+      "options": [
+        {
+          "text": "Energy",
+          "correct": true,
+          "feedback": "Correct. Energy has a size but no direction."
+        },
+        {
+          "text": "Weight",
+          "feedback": "Weight is a force, so it points (downwards): a vector."
+        },
+        {
+          "text": "Momentum",
+          "feedback": "Momentum has a direction, the same as the velocity."
+        },
+        {
+          "text": "Acceleration",
+          "feedback": "Acceleration has a direction."
+        }
+      ],
+      "hints": [
+        "Which one can't point anywhere?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Energy is a scalar; the others are vectors."
+    },
+    {
+      "id": "g9-w01-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.vectors",
+      "outcome": "o2",
+      "prompt": "A lift goes up 12 m, then down 20 m. Taking up as positive, what is its displacement?",
+      "answer": {
+        "value": -8,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "12-20",
+      "hints": [
+        "Up is $+12$ m, down is $-20$ m.",
+        "Add with signs.",
+        "$12 - 20$.",
+        "$-8$ m: 8 m below the start."
+      ],
+      "solution": "$12 + (-20) = -8$ m, 8 m below where it started."
+    },
+    {
+      "id": "g9-w01-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o3",
+      "prompt": "A boat heads straight across a river at 3 m/s while the current carries it downstream at 4 m/s. What is its speed relative to the bank?",
+      "answer": {
+        "value": 5,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(3^2+4^2)",
+      "hints": [
+        "The two velocities are at right angles.",
+        "Use Pythagoras.",
+        "$\\sqrt{3^2 + 4^2}$.",
+        "5 m/s."
+      ],
+      "solution": "$\\sqrt{3^2 + 4^2} = 5$ m/s."
+    },
+    {
+      "id": "g9-w01-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o4",
+      "prompt": "A cyclist rides once round a circular track of length 500 m in 100 s, finishing at the start. Which is correct?",
+      "options": [
+        {
+          "text": "Average speed 5 m/s; average velocity 0",
+          "correct": true,
+          "feedback": "Yes: speed uses distance, velocity uses displacement."
+        },
+        {
+          "text": "Both are 5 m/s",
+          "feedback": "Displacement after a full lap is zero, so the average velocity is zero.",
+          "misconception": "Speed and velocity mean the same thing."
+        },
+        {
+          "text": "Average speed 0; average velocity 5 m/s",
+          "feedback": "That swaps the two."
+        },
+        {
+          "text": "Both are zero",
+          "feedback": "She covered 500 m of distance, so her average speed isn't zero."
+        }
+      ],
+      "hints": [
+        "What is her displacement after one full lap?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Average speed = 500/100 = 5 m/s; average velocity = 0/100 = 0."
+    }
+  ],
+  "prediction": {
+    "control": "friction",
+    "setup": "The push stays at 7 N to the right. You will increase the friction, which acts to the left.",
+    "explain": "Friction points opposite to the push, so it counts as negative. The resultant force $F_{\\text{push}} - F_{\\text{friction}}$ shrinks, so the acceleration falls. Vectors in opposite directions subtract."
+  },
+  "investigation": {
+    "question": "How well does Pythagoras predict how far you end up after walking two perpendicular legs?",
+    "independent": "Length of the second leg (m), with the first leg fixed at 4 m",
+    "dependent": "Straight-line distance from start to finish, measured with a tape (m)",
+    "controlled": [
+      "The same first leg of 4 m",
+      "A true right angle between the legs (use the edge of a path or a large set square)",
+      "The same measuring tape"
+    ],
+    "method": [
+      "In a park or hall, mark a start point. Walk 4 m in one direction and mark the corner.",
+      "Turn through a right angle and walk a second leg of 1 m. Mark the finish.",
+      "Measure the straight-line distance from start to finish.",
+      "Repeat for second legs of 2, 3, 4, 5 and 6 m."
+    ],
+    "safety": "Work in a clear, flat space away from roads. Take care when walking backwards with a tape.",
+    "columns": [
+      {
+        "name": "Second leg",
+        "unit": "m"
+      },
+      {
+        "name": "Straight-line distance",
+        "unit": "m"
+      }
+    ],
+    "analysis": "For each row, calculate $\\sqrt{4^2 + b^2}$ and compare it with your measurement. The differences show the size of your measurement uncertainty. Does the straight-line distance approach the length of the second leg when that leg is long?"
+  },
+  "vocabulary": [
+    [
+      "Scalar",
+      "A quantity with size only, such as mass, time or energy."
+    ],
+    [
+      "Vector",
+      "A quantity with size and direction, such as force or velocity."
+    ],
+    [
+      "Magnitude",
+      "The size of a vector, ignoring its direction."
+    ],
+    [
+      "Resultant",
+      "The single vector with the same effect as two or more vectors added together."
+    ],
+    [
+      "Component",
+      "The part of a vector acting in one chosen direction, such as horizontal or vertical."
+    ],
+    [
+      "Displacement",
+      "The straight-line change in position, with a direction."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a plane flying north in a crosswind ends up east of its target.",
+    "a": "Asha: \"The plane's velocity relative to the ground is the vector sum of its velocity through the air (north) and the wind's velocity (east), so it actually travels north-east.\"",
+    "b": "Ben: \"The wind slows the plane down, so it runs out of fuel before it reaches the target.\"",
+    "better": "a",
+    "why": "Asha is right. The plane keeps its airspeed, but the moving air carries it sideways; adding the two velocity vectors gives a ground velocity pointing north-east. Ben treats the wind as only changing the speed, not the direction."
+  },
+  "puzzle": {
+    "question": "A swimmer wants to cross a 40 m river to the point directly opposite. The current flows at 1 m/s and she swims at 2 m/s through the water. Which way should she aim, and how long will the crossing take?",
+    "approach": "She must aim partly upstream so that the upstream part of her velocity cancels the current: $2\\sin\\theta = 1$, so $\\theta = 30°$ upstream of straight across. Her speed across is then $2\\cos 30° \\approx 1.73$ m/s, so the crossing takes about $40/1.73 \\approx 23$ s. Aiming straight across would take only 20 s but land her 20 m downstream: a trade-off between time and landing point."
+  }
+}

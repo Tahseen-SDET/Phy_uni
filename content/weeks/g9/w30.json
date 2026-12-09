@@ -1,0 +1,499 @@
+{
+  "id": "g9-w30",
+  "year": "g9",
+  "week": 30,
+  "title": "Electric charge and field",
+  "unit": "Light and electricity",
+  "sim": "charge",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "el.field"
+  ],
+  "prerequisites": [
+    "el.charge",
+    "dyn.force"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain how objects become charged by gaining or losing electrons."
+    },
+    {
+      "id": "o2",
+      "text": "I can use Coulomb's law, $F = \\dfrac{kq_1q_2}{r^2}$."
+    },
+    {
+      "id": "o3",
+      "text": "I can describe electric fields and draw field lines."
+    },
+    {
+      "id": "o4",
+      "text": "I can calculate electric field strength, $E = F/q$."
+    }
+  ],
+  "hook": {
+    "question": "Rub a balloon on your hair and it sticks to the wall. What has moved, and why should a neutral wall attract it?",
+    "reveal": "Electrons moved from your hair to the balloon. The charged balloon pushes the wall's electrons slightly away, leaving the nearby surface with the opposite charge, and opposite charges attract."
+  },
+  "coreIdea": "Atoms contain positive protons and negative electrons, with charges of $\\pm 1.6 \\times 10^{-19}$ C. Rubbing two materials together can transfer electrons from one to the other: the one that gains electrons becomes negatively charged, the one that loses them positively charged. Charge is never created or destroyed. Like charges repel; unlike charges attract.\\n\\nThe force between two point charges follows **Coulomb's law**, $F = \\dfrac{kq_1q_2}{r^2}$, with $k = 9.0 \\times 10^9$ N m²/C²: an inverse-square law, just like gravity. Around every charge is an **electric field**, a region where other charges feel a force. Its strength is the force per coulomb, $E = F/q$, in N/C. Field lines point the way a positive charge would be pushed: away from positive charges and towards negative ones.",
+  "explanation": [
+    "Charging by friction moves electrons, not protons. Gaining electrons makes an object negative; losing them makes it positive.",
+    "Coulomb's law: $F = kq_1q_2/r^2$. Use charges in coulombs (1 µC = $10^{-6}$ C, 1 nC = $10^{-9}$ C) and distance in metres.",
+    "Doubling the distance quarters the force (inverse square).",
+    "Field strength $E = F/q$: the force on each coulomb of charge placed in the field.",
+    "Field lines start on positive charges and end on negative ones; where they are closer together, the field is stronger."
+  ],
+  "keyEquations": [
+    {
+      "tex": "F = \\dfrac{kq_1q_2}{r^2}",
+      "meaning": "Coulomb's law."
+    },
+    {
+      "tex": "E = \\dfrac{F}{q}",
+      "meaning": "Electric field strength, N/C."
+    },
+    {
+      "tex": "k = 9.0 \\times 10^9\\ \\text{N m}^2/\\text{C}^2",
+      "meaning": "Coulomb's constant."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Rubbing creates electric charge.",
+      "whyWrong": "Rubbing transfers electrons from one material to the other. The total charge stays the same: one object gains exactly the negative charge the other loses."
+    },
+    {
+      "id": "m2",
+      "claim": "A positively charged rod has gained positive charge.",
+      "whyWrong": "In solids, protons stay locked in the nuclei. A positive object has lost electrons."
+    },
+    {
+      "id": "m3",
+      "claim": "A charged object can only attract objects with the opposite charge.",
+      "whyWrong": "It can also attract neutral objects, by pushing or pulling their electrons and leaving the near side oppositely charged (polarisation)."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Counting electrons",
+      "situation": "A balloon gains a charge of $-3.2 \\times 10^{-8}$ C. How many extra electrons does it carry? ($e = 1.6 \\times 10^{-19}$ C)",
+      "steps": [
+        "$n = q/e = 3.2 \\times 10^{-8}/1.6 \\times 10^{-19}$.",
+        "$= 2 \\times 10^{11}$ electrons."
+      ],
+      "answer": "200 billion electrons"
+    },
+    {
+      "title": "Coulomb's law",
+      "situation": "Two charges of 2 µC each are 0.3 m apart. What force acts between them? Take $k = 9.0 \\times 10^9$ N m²/C².",
+      "steps": [
+        "$F = 9.0 \\times 10^9 \\times (2 \\times 10^{-6})^2/0.3^2$.",
+        "$= 9.0 \\times 10^9 \\times 4 \\times 10^{-12}/0.09$.",
+        "= 0.4 N (repulsive)."
+      ],
+      "answer": "0.4 N, repulsive",
+      "commonSlip": "Forgetting to convert µC to C."
+    },
+    {
+      "title": "Field strength",
+      "situation": "A charge of $4 \\times 10^{-6}$ C feels a force of 0.02 N in an electric field. What is the field strength?",
+      "steps": [
+        "$E = F/q = 0.02/(4 \\times 10^{-6})$.",
+        "= 5000 N/C."
+      ],
+      "answer": "5000 N/C"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w30-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o1",
+      "prompt": "A polythene rod becomes negatively charged when it is rubbed with a cloth. What happened?",
+      "options": [
+        {
+          "text": "Electrons moved from the cloth to the rod",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Positive charge moved from the rod to the cloth",
+          "feedback": "Protons don't move in solids.",
+          "misconception": "A positively charged rod has gained positive charge."
+        },
+        {
+          "text": "Negative charge was created on the rod",
+          "feedback": "Charge is transferred, not created.",
+          "misconception": "Rubbing creates electric charge."
+        },
+        {
+          "text": "Protons moved onto the rod",
+          "feedback": "Protons stay in the nuclei."
+        }
+      ],
+      "hints": [
+        "Which particles can move between materials when rubbed?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Electrons moved to the rod."
+    },
+    {
+      "id": "g9-w30-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o2",
+      "prompt": "Two charges of 3 µC each are 0.1 m apart. What is the force between them? Take $k = 9.0 \\times 10^9$ N m²/C².",
+      "answer": {
+        "value": 8.1,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "9.0e9*(3e-6)^2/0.1^2",
+      "hints": [
+        "$F = kq_1q_2/r^2$.",
+        "$q_1q_2 = 9 \\times 10^{-12}$; $r^2 = 0.01$.",
+        "$9.0 \\times 10^9 \\times 9 \\times 10^{-12}/0.01$.",
+        "8.1 N."
+      ],
+      "solution": "F = 8.1 N."
+    },
+    {
+      "id": "g9-w30-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o2",
+      "prompt": "The distance between two charges is doubled. What happens to the force between them?",
+      "options": [
+        {
+          "text": "It becomes a quarter as big",
+          "correct": true,
+          "feedback": "Yes: inverse square."
+        },
+        {
+          "text": "It halves",
+          "feedback": "Coulomb's law depends on $1/r^2$."
+        },
+        {
+          "text": "It doubles",
+          "feedback": "More distance means less force."
+        },
+        {
+          "text": "It stays the same",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Coulomb's law, like gravity, is an inverse-square law.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A quarter."
+    },
+    {
+      "id": "g9-w30-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "A charge of $2 \\times 10^{-6}$ C is in an electric field of strength 3000 N/C. What force acts on it?",
+      "answer": {
+        "value": 0.006,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "2e-6*3000",
+      "hints": [
+        "$F = Eq$.",
+        "$3000 \\times 2 \\times 10^{-6}$.",
+        "0.006 N.",
+        "F = 0.006 N."
+      ],
+      "solution": "F = 0.006 N."
+    },
+    {
+      "id": "g9-w30-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.field",
+      "outcome": "o1",
+      "prompt": "How many electrons must be removed from an object to give it a charge of $+1.6 \\times 10^{-9}$ C? ($e = 1.6 \\times 10^{-19}$ C)",
+      "answer": {
+        "value": 10000000000.0,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1.6e-9/1.6e-19",
+      "hints": [
+        "$n = q/e$.",
+        "$1.6 \\times 10^{-9}/1.6 \\times 10^{-19}$.",
+        "$10^{10}$.",
+        "$10^{10}$ electrons."
+      ],
+      "solution": "$10^{10}$ electrons."
+    },
+    {
+      "id": "g9-w30-p6",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o3",
+      "prompt": "Which statement about electric field lines is correct?",
+      "options": [
+        {
+          "text": "They point from positive towards negative charges, and are closer together where the field is stronger",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "They point from negative to positive charges",
+          "feedback": "They show the force on a positive charge."
+        },
+        {
+          "text": "They show the path electrons always take",
+          "feedback": "They show force directions, not paths."
+        },
+        {
+          "text": "They are equally spaced everywhere",
+          "feedback": "Spacing shows field strength."
+        }
+      ],
+      "hints": [
+        "Which way would a positive test charge be pushed?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Positive to negative; closer means stronger."
+    },
+    {
+      "id": "g9-w30-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.field",
+      "outcome": "o2",
+      "prompt": "In a hydrogen atom, the electron and proton are $5.3 \\times 10^{-11}$ m apart. What is the electric force between them? ($e = 1.6 \\times 10^{-19}$ C) Take $k = 9.0 \\times 10^9$ N m²/C².",
+      "answer": {
+        "value": 8.2e-08,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "9.0e9*(1.6e-19)^2/(5.3e-11)^2",
+      "hints": [
+        "$F = ke^2/r^2$.",
+        "$e^2 = 2.56 \\times 10^{-38}$; $r^2 = 2.81 \\times 10^{-21}$.",
+        "$9.0 \\times 10^9 \\times 2.56 \\times 10^{-38}/2.81 \\times 10^{-21}$.",
+        "$\\approx 8.2 \\times 10^{-8}$ N."
+      ],
+      "solution": "$F \\approx 8.2 \\times 10^{-8}$ N, attractive."
+    },
+    {
+      "id": "g9-w30-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.field",
+      "outcome": "o1",
+      "prompt": "Explain why a negatively charged balloon sticks to a neutral wall.",
+      "model": "The negatively charged balloon repels electrons in the surface of the wall, pushing them slightly away. This leaves the part of the wall nearest the balloon slightly positive, and the part further away slightly negative (the wall becomes polarised). The attraction to the nearby positive region is stronger than the repulsion from the more distant negative region, because electric force weakens with distance. So the overall force is attractive and the balloon sticks.",
+      "rubric": [
+        "The balloon repels electrons in the wall's surface.",
+        "The near surface becomes slightly positive (polarisation).",
+        "Attraction to nearby positive charge beats repulsion from further negative charge.",
+        "Because the force weakens with distance, the net force is attractive."
+      ],
+      "hints": [
+        "What does the balloon's negative charge do to electrons in the wall?",
+        "What charge is left on the wall's surface near the balloon?",
+        "Which is closer: the positive or negative region?",
+        "How does force depend on distance?"
+      ],
+      "solution": "Polarisation: nearer opposite charge, stronger attraction."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w30-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o2",
+      "prompt": "Charges of 1 µC and 4 µC are 0.2 m apart. What is the force between them? Take $k = 9.0 \\times 10^9$ N m²/C².",
+      "answer": {
+        "value": 0.9,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "9.0e9*1e-6*4e-6/0.2^2",
+      "hints": [
+        "$F = kq_1q_2/r^2$.",
+        "$9.0 \\times 10^9 \\times 4 \\times 10^{-12}/0.04$.",
+        "0.9 N.",
+        "F = 0.9 N."
+      ],
+      "solution": "F = 0.9 N."
+    },
+    {
+      "id": "g9-w30-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o1",
+      "prompt": "An object becomes positively charged when it:",
+      "options": [
+        {
+          "text": "Loses electrons",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Gains protons",
+          "feedback": "Protons don't move in solids.",
+          "misconception": "A positively charged rod has gained positive charge."
+        },
+        {
+          "text": "Gains electrons",
+          "feedback": "That makes it negative."
+        },
+        {
+          "text": "Is heated",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Which particles move?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Loses electrons."
+    },
+    {
+      "id": "g9-w30-e3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "A $5 \\times 10^{-6}$ C charge feels a force of 0.1 N in an electric field. What is the field strength?",
+      "answer": {
+        "value": 20000,
+        "unit": "N/C",
+        "tolerance": 0.02
+      },
+      "check": "0.1/5e-6",
+      "hints": [
+        "$E = F/q$.",
+        "$0.1/(5 \\times 10^{-6})$.",
+        "20 000 N/C.",
+        "E = 20 000 N/C."
+      ],
+      "solution": "E = 20 000 N/C."
+    },
+    {
+      "id": "g9-w30-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o3",
+      "prompt": "Around a charged sphere, where is the electric field strongest?",
+      "options": [
+        {
+          "text": "Close to the sphere's surface",
+          "correct": true,
+          "feedback": "Yes: the field lines are closest there."
+        },
+        {
+          "text": "Far from the sphere",
+          "feedback": "The field weakens with distance."
+        },
+        {
+          "text": "The same everywhere",
+          "feedback": "It depends on distance."
+        },
+        {
+          "text": "Only inside the sphere",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Where are the field lines closest together?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Near the surface."
+    }
+  ],
+  "prediction": {
+    "control": "gap",
+    "setup": "Both charges stay at +2 nC. You will change the distance between them.",
+    "explain": "Coulomb's law is an inverse-square law, like gravity: $F \\propto 1/r^2$. Moving the charges apart weakens the repulsion; doubling the gap quarters it."
+  },
+  "investigation": {
+    "question": "How does the push between two charged balloons depend on their separation?",
+    "independent": "Separation between the balloons' centres (m)",
+    "dependent": "Sideways deflection of the hanging balloon (cm)",
+    "controlled": [
+      "Same balloons, rubbed the same number of times",
+      "Dry air (humidity lets charge leak away)",
+      "Hanging thread length kept the same"
+    ],
+    "method": [
+      "Hang one balloon from a thread so it can swing freely; mark its resting position on paper behind it.",
+      "Charge both balloons by rubbing each 20 times on wool or hair.",
+      "Bring the second balloon towards the first, holding it at measured separations.",
+      "Measure how far the hanging balloon is pushed sideways. Work quickly before the charge leaks away."
+    ],
+    "safety": "Use balloons, not metal objects near sockets. No other hazards.",
+    "columns": [
+      {
+        "name": "Separation",
+        "unit": "m"
+      },
+      {
+        "name": "Deflection",
+        "unit": "cm"
+      }
+    ],
+    "analysis": "For small deflections, deflection is roughly proportional to the force. Fit a power law: ideal point charges would give an exponent of $-2$. Expect a weaker trend: charge leaks away, and balloons aren't points. Say which effect you think matters most."
+  },
+  "vocabulary": [
+    [
+      "Electric charge",
+      "A property of particles: protons positive, electrons negative."
+    ],
+    [
+      "Electron",
+      "A negatively charged particle that can be transferred between materials."
+    ],
+    [
+      "Coulomb (C)",
+      "The unit of charge; one electron carries $1.6 \times 10^{-19}$ C."
+    ],
+    [
+      "Coulomb's law",
+      "The force between two charges: $F = kq_1q_2/r^2$."
+    ],
+    [
+      "Electric field",
+      "A region where a charge feels a force; strength $E = F/q$."
+    ],
+    [
+      "Field line",
+      "A line showing the direction of force on a positive charge."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why you sometimes get a small shock from a car door after sliding across the seat.",
+    "a": "Asha: \"Sliding transfers electrons between me and the seat, so I become charged. Touching the metal door lets the charge flow suddenly, as a spark.\"",
+    "b": "Ben: \"The car's battery leaks electricity into the door.\"",
+    "better": "a",
+    "why": "Asha is right. The car battery has nothing to do with it; it's static charge built up by friction, discharged when you touch a conductor.",
+    "misconception": "Rubbing creates electric charge."
+  },
+  "puzzle": {
+    "question": "The electric force between an electron and a proton is about 10³⁹ times stronger than the gravitational force between them. So why does gravity, not electricity, shape planets, stars and galaxies?",
+    "approach": "Matter is almost perfectly neutral: equal numbers of positive and negative charges, so the electric forces from big objects cancel out. Gravity has only one sign; it always attracts, so every bit of mass adds up. Over large distances and huge masses, the weak but uncancelled force wins."
+  }
+}

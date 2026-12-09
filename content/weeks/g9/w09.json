@@ -1,0 +1,473 @@
+{
+  "id": "g9-w09",
+  "year": "g9",
+  "week": 9,
+  "title": "Work energy theorem",
+  "unit": "Work energy and power",
+  "sim": "energy",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "en.work",
+    "en.kinetic"
+  ],
+  "prerequisites": [
+    "en.forms",
+    "dyn.force",
+    "kin.suvat"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate the work done by a force, $W = Fd\\cos\\theta$."
+    },
+    {
+      "id": "o2",
+      "text": "I can calculate kinetic energy, $E_k = \\tfrac12 mv^2$."
+    },
+    {
+      "id": "o3",
+      "text": "I can use the work–energy theorem: the net work done equals the change in kinetic energy."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain when a force does no work."
+    }
+  ],
+  "hook": {
+    "question": "You carry a heavy bag along a flat corridor at a steady speed, and your arms ache. Have you done any work on the bag, in the physics sense? Decide before reading on.",
+    "reveal": "No. Your upward force is at right angles to the bag's motion, so it does no work on the bag: $W = Fd\\cos 90° = 0$. Your muscles still use energy (their fibres keep twitching to hold the load), but none of it goes into the bag."
+  },
+  "coreIdea": "**Work** is energy transferred by a force. When a force $F$ moves its point of action a distance $d$, the work done is $W = Fd\\cos\\theta$, where $\\theta$ is the angle between the force and the movement. Work is measured in joules: 1 J = 1 N m.\\n\\nA moving object has **kinetic energy** $E_k = \\tfrac12 mv^2$. The **work–energy theorem** links the two: the net work done on an object equals its change in kinetic energy. Push something forwards and you give it kinetic energy; brakes do negative work and take it away.",
+  "explanation": [
+    "Work needs both a force and a movement: no movement, no work.",
+    "Only the part of the force along the movement does work: $W = Fd\\cos\\theta$. At 90°, $\\cos\\theta = 0$, so a perpendicular force does no work.",
+    "Kinetic energy depends on the square of the speed: $E_k = \\tfrac12 mv^2$. Double the speed and the kinetic energy becomes four times as big.",
+    "Work–energy theorem: $W_{\\text{net}} = \\Delta E_k = \\tfrac12 mv^2 - \\tfrac12 mu^2$.",
+    "Braking: the brakes do negative work equal to the kinetic energy lost. With a fixed braking force, $F d = \\tfrac12 mu^2$, so the braking distance grows with $u^2$."
+  ],
+  "keyEquations": [
+    {
+      "tex": "W = Fd\\cos\\theta",
+      "meaning": "Work done by a force at angle $\\theta$ to the movement."
+    },
+    {
+      "tex": "E_k = \\tfrac12 mv^2",
+      "meaning": "Kinetic energy."
+    },
+    {
+      "tex": "W_{\\text{net}} = \\Delta E_k",
+      "meaning": "Work–energy theorem."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Holding something still is doing work on it.",
+      "whyWrong": "With no movement, $d = 0$ and the work done on the object is zero. Your body uses energy, but it doesn't go into the object."
+    },
+    {
+      "id": "m2",
+      "claim": "If speed doubles, kinetic energy doubles.",
+      "whyWrong": "$E_k = \\tfrac12 mv^2$ depends on $v^2$: doubling the speed makes the kinetic energy four times as big."
+    },
+    {
+      "id": "m3",
+      "claim": "Any force acting on a moving object does work on it.",
+      "whyWrong": "A force at right angles to the motion does no work: the normal force on a sliding box, or the tension in a string whirling a ball in a circle."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Pushing a trolley",
+      "situation": "You push a trolley with 30 N along 12 m of corridor, in the direction it moves. How much work do you do?",
+      "steps": [
+        "$W = Fd = 30 \\times 12$.",
+        "$= 360$ J."
+      ],
+      "answer": "360 J"
+    },
+    {
+      "title": "A car's kinetic energy",
+      "situation": "What is the kinetic energy of a 1200 kg car moving at 25 m/s?",
+      "steps": [
+        "$E_k = \\tfrac12 \\times 1200 \\times 25^2$.",
+        "$= 600 \\times 625 = 375\\,000$ J."
+      ],
+      "answer": "375 kJ",
+      "commonSlip": "Forgetting to square the speed."
+    },
+    {
+      "title": "Work done by brakes",
+      "situation": "A 1000 kg car slows from 20 m/s to 10 m/s. How much work do the brakes do? With a braking force of 5000 N, over what distance?",
+      "steps": [
+        "$\\Delta E_k = \\tfrac12 \\times 1000 \\times (10^2 - 20^2) = -150\\,000$ J.",
+        "The brakes do −150 kJ of work: they remove 150 kJ.",
+        "$d = 150\\,000/5000 = 30$ m."
+      ],
+      "answer": "150 kJ removed, over 30 m"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w09-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.work",
+      "outcome": "o1",
+      "prompt": "A force of 50 N pushes a box 8 m along the floor, in the direction of the force. How much work does the force do?",
+      "answer": {
+        "value": 400,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "50*8",
+      "hints": [
+        "$W = Fd$ when the force is along the motion.",
+        "$50 \\times 8$.",
+        "400 J.",
+        "W = 50 × 8 = 400 J."
+      ],
+      "solution": "W = 50 × 8 = 400 J."
+    },
+    {
+      "id": "g9-w09-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "What is the kinetic energy of a 70 kg runner moving at 6 m/s?",
+      "answer": {
+        "value": 1260,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*70*6^2",
+      "hints": [
+        "$E_k = \\tfrac12 mv^2$.",
+        "$\\tfrac12 \\times 70 \\times 36$.",
+        "1260 J.",
+        "Ek = ½ × 70 × 36 = 1260 J."
+      ],
+      "solution": "Ek = ½ × 70 × 36 = 1260 J."
+    },
+    {
+      "id": "g9-w09-p3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o4",
+      "prompt": "In which case does the force do zero work?",
+      "options": [
+        {
+          "text": "The tension in a string keeping a ball moving in a circle",
+          "correct": true,
+          "feedback": "Yes: the tension is always at 90° to the ball's motion."
+        },
+        {
+          "text": "Gravity on a falling apple",
+          "feedback": "Gravity is along the motion, so it does positive work."
+        },
+        {
+          "text": "Friction on a sliding box",
+          "feedback": "Friction does negative work, taking energy away.",
+          "misconception": "Any force acting on a moving object does work on it."
+        },
+        {
+          "text": "Your push on a door as it swings open",
+          "feedback": "Your push is along the door's motion."
+        }
+      ],
+      "hints": [
+        "When is $\\cos\\theta = 0$?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A force at 90° to the motion does no work."
+    },
+    {
+      "id": "g9-w09-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o1",
+      "prompt": "A girl pulls a sled 20 m along flat snow with a rope at 30° above the horizontal. The tension is 60 N. How much work does the rope do?",
+      "answer": {
+        "value": 1039.2,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "60*20*cos(30)",
+      "hints": [
+        "Only the horizontal part of the pull does work.",
+        "$W = Fd\\cos\\theta$.",
+        "$60 \\times 20 \\times \\cos 30°$.",
+        "About 1040 J."
+      ],
+      "solution": "W = 60 × 20 × cos 30° ≈ 1040 J."
+    },
+    {
+      "id": "g9-w09-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 2 kg trolley starts at rest. A resultant force of 10 N acts on it over 5 m. What is its final speed?",
+      "answer": {
+        "value": 7.07,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*10*5/2)",
+      "hints": [
+        "Net work = change in kinetic energy.",
+        "$W = 10 \\times 5 = 50$ J.",
+        "$50 = \\tfrac12 \\times 2 \\times v^2$, so $v^2 = 50$.",
+        "v ≈ 7.07 m/s."
+      ],
+      "solution": "$\\tfrac12 mv^2 = Fd = 50$ J, so $v = \\sqrt{50} \\approx 7.07$ m/s."
+    },
+    {
+      "id": "g9-w09-p6",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "Which graph shows how a car's kinetic energy depends on its speed?",
+      "axes": "kinetic energy (up) against speed (across)",
+      "shapes": [
+        "rising-curve-up",
+        "rising-line",
+        "rising-curve-down",
+        "flat"
+      ],
+      "answer": "rising-curve-up",
+      "feedback": "Correct. $E_k \\propto v^2$: a curve that gets steeper, a parabola.",
+      "shapeFeedback": {
+        "rising-line": "A straight line would mean doubling the speed doubles the energy. It actually quadruples it.",
+        "rising-curve-down": "That shape would mean each extra m/s adds less energy. It adds more.",
+        "flat": "Kinetic energy depends on speed."
+      },
+      "hints": [
+        "What happens to $E_k$ when the speed doubles?",
+        "Four times as much: the graph gets steeper."
+      ],
+      "solution": "A parabola: rising and getting steeper."
+    },
+    {
+      "id": "g9-w09-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 1500 kg car brakes from 20 m/s to rest with a steady braking force of 6000 N. What is its braking distance?",
+      "answer": {
+        "value": 50,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*1500*20^2/6000",
+      "hints": [
+        "The brakes must remove all the kinetic energy.",
+        "$E_k = \\tfrac12 \\times 1500 \\times 400 = 300\\,000$ J.",
+        "Work by brakes $= Fd$, so $d = E_k/F$.",
+        "300 000/6000 = 50 m."
+      ],
+      "solution": "d = ½mu²/F = 300 000/6000 = 50 m."
+    },
+    {
+      "id": "g9-w09-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o4",
+      "prompt": "Treat the Moon's orbit as a circle. Gravity acts on the Moon all the time, so why doesn't its kinetic energy change?",
+      "model": "In a circular orbit, Earth's gravitational pull on the Moon always points towards the centre, at right angles to the Moon's velocity. A force at 90° to the motion does no work ($W = Fd\\cos 90° = 0$), so no energy is transferred to or from the Moon's kinetic store. Gravity changes the Moon's direction, but not its speed.",
+      "rubric": [
+        "Gravity points towards the centre of the orbit.",
+        "That is at right angles to the Moon's velocity.",
+        "A perpendicular force does no work.",
+        "So the kinetic energy and the speed stay constant; only the direction changes."
+      ],
+      "hints": [
+        "Which way does gravity point, and which way does the Moon move?",
+        "What is the angle between them?",
+        "What is $\\cos 90°$?",
+        "No work means no change in kinetic energy."
+      ],
+      "solution": "Gravity is perpendicular to the motion, so it does no work."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w09-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.work",
+      "outcome": "o1",
+      "prompt": "A force of 120 N moves its point of action 3 m in the direction of the force. How much work is done?",
+      "answer": {
+        "value": 360,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "120*3",
+      "hints": [
+        "$W = Fd$.",
+        "$120 \\times 3$.",
+        "360 J.",
+        "W = 360 J."
+      ],
+      "solution": "W = 360 J."
+    },
+    {
+      "id": "g9-w09-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "What is the kinetic energy of a 0.4 kg ball moving at 10 m/s?",
+      "answer": {
+        "value": 20,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*0.4*10^2",
+      "hints": [
+        "$E_k = \\tfrac12 mv^2$.",
+        "$\\tfrac12 \\times 0.4 \\times 100$.",
+        "20 J.",
+        "Ek = 20 J."
+      ],
+      "solution": "Ek = 20 J."
+    },
+    {
+      "id": "g9-w09-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 0.5 kg ball's kinetic energy rises from 4 J to 25 J. How much net work was done on it?",
+      "answer": {
+        "value": 21,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "25-4",
+      "hints": [
+        "Net work = change in kinetic energy.",
+        "$25 - 4$.",
+        "21 J.",
+        "W = ΔEk = 21 J."
+      ],
+      "solution": "W = ΔEk = 21 J."
+    },
+    {
+      "id": "g9-w09-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "A cyclist doubles her speed. What happens to her kinetic energy?",
+      "options": [
+        {
+          "text": "It becomes four times as big",
+          "correct": true,
+          "feedback": "Yes: kinetic energy depends on the square of the speed."
+        },
+        {
+          "text": "It doubles",
+          "feedback": "Kinetic energy depends on v², not v.",
+          "misconception": "If speed doubles, kinetic energy doubles."
+        },
+        {
+          "text": "It stays the same",
+          "feedback": "Faster means more kinetic energy."
+        },
+        {
+          "text": "It halves",
+          "feedback": "It goes up, not down."
+        }
+      ],
+      "hints": [
+        "$E_k = \\tfrac12 mv^2$. What is $2^2$?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Four times as big."
+    }
+  ],
+  "prediction": {
+    "control": "height",
+    "setup": "Energy loss stays fixed. You will change the starting height.",
+    "explain": "Gravity does work $mgh$ on the cart as it descends, so its kinetic energy at the bottom depends on the starting height. More height, more speed; less height, less speed. The speed changes only as $\\sqrt{h}$: four times the height gives twice the speed."
+  },
+  "investigation": {
+    "question": "How far does a toy car roll across carpet after coming down a ramp from different heights?",
+    "independent": "Release height on the ramp (m)",
+    "dependent": "Distance rolled on the carpet before stopping (m)",
+    "controlled": [
+      "Same car, ramp angle and carpet",
+      "Released from rest",
+      "Measure height vertically, not along the ramp"
+    ],
+    "method": [
+      "Put a ramp at the edge of a carpet so the car runs smoothly onto it.",
+      "Release the car from rest at a measured height and measure how far it rolls on the carpet.",
+      "Repeat three times at each height and take the mean.",
+      "Use at least five heights."
+    ],
+    "safety": "Keep the ramp low and stable. Clear the floor of trip hazards.",
+    "columns": [
+      {
+        "name": "Release height",
+        "unit": "m"
+      },
+      {
+        "name": "Stopping distance",
+        "unit": "m"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. By the work–energy theorem, the friction force × stopping distance equals the energy gained, which is proportional to the height. So stopping distance should be proportional to height."
+  },
+  "vocabulary": [
+    [
+      "Work",
+      "Energy transferred when a force moves its point of action: $Fd\\cos\\theta$."
+    ],
+    [
+      "Joule (J)",
+      "The unit of energy and work: 1 J = 1 N m."
+    ],
+    [
+      "Kinetic energy",
+      "Energy stored because an object is moving: $\\tfrac12 mv^2$."
+    ],
+    [
+      "Work–energy theorem",
+      "The net work done on an object equals its change in kinetic energy."
+    ],
+    [
+      "Energy transfer",
+      "Energy moving from one store to another, by a force or by heating."
+    ],
+    [
+      "Perpendicular",
+      "At right angles; a perpendicular force does no work."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a car's braking distance becomes four times longer when its speed doubles.",
+    "a": "Asha: \"Kinetic energy is ½mv², so doubling the speed gives four times the kinetic energy. The brakes remove a fixed amount of energy per metre (W = Fd), so they need four times the distance.\"",
+    "b": "Ben: \"At double the speed the car is going twice as fast, so it needs twice the distance to stop.\"",
+    "better": "a",
+    "why": "Asha is right. With a fixed braking force, braking distance is proportional to kinetic energy, which depends on the square of the speed.",
+    "misconception": "If speed doubles, kinetic energy doubles."
+  },
+  "puzzle": {
+    "question": "Which has more kinetic energy: a 50 g bullet at 400 m/s, or a 1000 kg car rolling at 2 m/s? If you had to be hit by one, which would hurt less, and why isn't kinetic energy the whole story?",
+    "approach": "The bullet has $\\tfrac12 \\times 0.05 \\times 400^2 = 4000$ J; the car has $\\tfrac12 \\times 1000 \\times 2^2 = 2000$ J. But the car has far more momentum (2000 kg m/s against 20 kg m/s) and would push you along, while the bullet delivers its energy into a tiny area in a tiny time, which is what makes it deadly. Damage depends on how energy and momentum are delivered, not just on the total energy. (Neither is a good choice.)"
+  }
+}

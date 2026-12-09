@@ -1,0 +1,462 @@
+{
+  "id": "g9-w04",
+  "year": "g9",
+  "week": 4,
+  "title": "Relative motion",
+  "unit": "Physical quantities and motion",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "kin.relative"
+  ],
+  "prerequisites": [
+    "kin.vectors",
+    "kin.speed"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain why every velocity is measured relative to something."
+    },
+    {
+      "id": "o2",
+      "text": "I can find relative velocity along a line by subtracting velocities."
+    },
+    {
+      "id": "o3",
+      "text": "I can combine perpendicular velocities, such as a boat crossing a river."
+    },
+    {
+      "id": "o4",
+      "text": "I can choose a frame of reference that makes a problem simpler."
+    }
+  ],
+  "hook": {
+    "question": "You are on a train moving at 30 m/s and you walk towards the front at 1.5 m/s. How fast are you moving? Write an answer, and say relative to what.",
+    "reveal": "1.5 m/s relative to the train, 31.5 m/s relative to the ground, and about 30 km/s relative to the Sun. Every velocity is measured relative to something: a frame of reference."
+  },
+  "coreIdea": "There is no such thing as just \\\"the\\\" velocity of an object. A velocity is always measured relative to a **frame of reference**: an observer with their own rulers and clocks. The passenger who sits still on a train is at rest relative to the train and moving fast relative to the ground.\\n\\nTo find how A moves as seen from B, subtract B's velocity from A's: $v_{AB} = v_A - v_B$. When velocities are not along one line, add or subtract them as vectors.",
+  "explanation": [
+    "Pick a frame: the ground, a train, the water in a river. All velocities in one calculation must be measured in the same frame, with the same positive direction.",
+    "The velocity of A relative to B is $v_{AB} = v_A - v_B$. Moving the same way, the relative speed is the difference: a car at 30 m/s overtakes a lorry at 25 m/s at only 5 m/s.",
+    "Moving towards each other, the velocities have opposite signs, so the speeds add: the closing speed of two cars at 20 m/s each, head on, is 40 m/s.",
+    "When velocities are perpendicular, such as a boat heading across a river with a current, add them as vectors: velocity relative to the ground = velocity relative to the water + velocity of the water.",
+    "The laws of motion work the same way in any frame moving at constant velocity. Choose the frame that makes the problem simplest; often that is the frame of one of the moving objects."
+  ],
+  "keyEquations": [
+    {
+      "tex": "v_{AB} = v_A - v_B",
+      "meaning": "Velocity of A as measured by B (all in the same frame and direction convention)."
+    },
+    {
+      "tex": "\\vec v_{\\text{ground}} = \\vec v_{\\text{rel. water}} + \\vec v_{\\text{water}}",
+      "meaning": "Adding velocities for a boat in a current."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Velocity belongs to an object alone, like its mass.",
+      "whyWrong": "Velocity depends on the observer. A parked car is at rest relative to the road but moving at about 460 m/s relative to Earth's centre, because Earth spins."
+    },
+    {
+      "id": "m2",
+      "claim": "Two cars approaching each other at 50 km/h each close the gap at 50 km/h.",
+      "whyWrong": "Their velocities point in opposite directions, so the relative speed is 50 + 50 = 100 km/h. That is why head-on collisions are so dangerous."
+    },
+    {
+      "id": "m3",
+      "claim": "If something is not moving relative to you, it is not moving at all.",
+      "whyWrong": "A passenger asleep on a plane is at rest relative to the plane but moving at about 250 m/s relative to the ground. 'At rest' always means at rest relative to something."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Overtaking",
+      "situation": "A car at 30 m/s overtakes a lorry at 25 m/s on a straight road. How long does the car take to gain 40 m on the lorry?",
+      "steps": [
+        "Relative velocity: $30 - 25 = 5$ m/s.",
+        "Time $= 40/5 = 8$ s."
+      ],
+      "answer": "8 s",
+      "commonSlip": "Using 30 m/s instead of the relative speed."
+    },
+    {
+      "title": "Head-on approach",
+      "situation": "Two trains on parallel tracks are 7 km apart and head towards each other at 20 m/s and 15 m/s. How long until they pass?",
+      "steps": [
+        "Closing speed: $20 + 15 = 35$ m/s.",
+        "Time $= 7000/35 = 200$ s."
+      ],
+      "answer": "200 s (3 min 20 s)",
+      "commonSlip": "Forgetting to convert 7 km to 7000 m."
+    },
+    {
+      "title": "Crossing a river",
+      "situation": "A boat heads straight across an 80 m wide river at 4 m/s relative to the water. The current flows at 3 m/s. Find its speed over the ground and how far downstream it lands.",
+      "steps": [
+        "Ground speed: $\\sqrt{4^2 + 3^2} = 5$ m/s.",
+        "The crossing time depends only on the across part: $80/4 = 20$ s.",
+        "Drift downstream: $3 \\times 20 = 60$ m."
+      ],
+      "answer": "5 m/s; lands 60 m downstream",
+      "commonSlip": "Dividing 80 m by 5 m/s for the time; the current does not help or hinder the crossing."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w04-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o1",
+      "prompt": "A passenger sits still on a moving bus. Relative to which of these is she moving?",
+      "options": [
+        {
+          "text": "The road",
+          "correct": true,
+          "feedback": "Yes: relative to the road she moves at the bus's velocity."
+        },
+        {
+          "text": "The bus seat",
+          "feedback": "She and the seat move together.",
+          "misconception": "If something is not moving relative to you, it is not moving at all."
+        },
+        {
+          "text": "The driver",
+          "feedback": "The driver moves with the bus too."
+        },
+        {
+          "text": "The bag on her lap",
+          "feedback": "Her bag moves with her."
+        }
+      ],
+      "hints": [
+        "Which of these is not travelling with the bus?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Relative to the road she is moving; relative to everything on the bus she is at rest."
+    },
+    {
+      "id": "g9-w04-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "A car at 28 m/s overtakes a cyclist riding at 8 m/s in the same direction. What is the car's velocity relative to the cyclist?",
+      "answer": {
+        "value": 20,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "28-8",
+      "hints": [
+        "Both move the same way, so subtract.",
+        "$v_{\\text{car}} - v_{\\text{cyclist}}$.",
+        "$28 - 8$.",
+        "20 m/s."
+      ],
+      "solution": "28 − 8 = 20 m/s, in the direction of travel."
+    },
+    {
+      "id": "g9-w04-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two runners run towards each other at 4 m/s and 5 m/s. At what speed does the gap between them close?",
+      "answer": {
+        "value": 9,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "4+5",
+      "hints": [
+        "They move in opposite directions.",
+        "Take one direction as positive: $+4$ and $-5$.",
+        "Relative velocity $= 4 - (-5)$.",
+        "9 m/s."
+      ],
+      "solution": "Opposite directions, so the speeds add: 9 m/s."
+    },
+    {
+      "id": "g9-w04-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "The same runners (4 m/s and 5 m/s, towards each other) start 180 m apart. How long until they meet?",
+      "answer": {
+        "value": 20,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "180/(4+5)",
+      "hints": [
+        "Use the closing speed from the last question.",
+        "Time = gap ÷ closing speed.",
+        "$180 / 9$.",
+        "20 s."
+      ],
+      "solution": "180 / 9 = 20 s."
+    },
+    {
+      "id": "g9-w04-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o3",
+      "prompt": "A plane flies east at 240 m/s relative to the air, and the wind blows north at 70 m/s. What is the plane's speed over the ground?",
+      "answer": {
+        "value": 250,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(240^2+70^2)",
+      "hints": [
+        "The two velocities are perpendicular.",
+        "Add them as vectors with Pythagoras.",
+        "$\\sqrt{240^2 + 70^2}$.",
+        "$\\sqrt{62\\,500} = 250$ m/s."
+      ],
+      "solution": "$\\sqrt{240^2 + 70^2} = 250$ m/s."
+    },
+    {
+      "id": "g9-w04-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.relative",
+      "outcome": "o3",
+      "prompt": "A boat heads straight across a 120 m river at 3 m/s relative to the water. The current flows at 2 m/s. How far downstream does it land?",
+      "answer": {
+        "value": 80,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "2*120/3",
+      "hints": [
+        "The crossing time depends only on the across speed.",
+        "Time $= 120/3 = 40$ s.",
+        "During that time the current carries the boat downstream.",
+        "$2 \\times 40 = 80$ m."
+      ],
+      "solution": "Time = 120/3 = 40 s; drift = 2 × 40 = 80 m."
+    },
+    {
+      "id": "g9-w04-p7",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Car A drives east at 20 m/s and car B drives west at 30 m/s. Which line of this working is wrong?",
+      "lines": [
+        "Take east as positive: $v_A = +20$ m/s, $v_B = -30$ m/s.",
+        "The velocity of A relative to B is $v_A - v_B$.",
+        "$v_A - v_B = 20 - 30 = -10$ m/s.",
+        "So the cars approach each other at 10 m/s."
+      ],
+      "wrong": 2,
+      "feedback": "Subtracting a negative: $20 - (-30) = 50$ m/s. They close at 50 m/s, not 10 m/s.",
+      "hints": [
+        "Check the signs when you substitute.",
+        "What is $20 - (-30)$?"
+      ],
+      "solution": "Line 3: $20 - (-30) = +50$ m/s."
+    },
+    {
+      "id": "g9-w04-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o4",
+      "prompt": "A passenger on a smoothly moving train throws a ball straight up. Explain why it lands back in her hand rather than behind her.",
+      "model": "Before it is thrown, the ball is already moving forward with the train at the same velocity as the passenger. Once released, nothing pushes it horizontally (ignoring air), so it keeps that horizontal velocity. In the train's frame, the ball simply goes straight up and comes straight down, and the train has not moved relative to it. The laws of motion work the same in any frame moving at constant velocity.",
+      "rubric": [
+        "The ball shares the train's forward velocity before release.",
+        "No horizontal force acts after release, so the horizontal velocity is unchanged.",
+        "In the train's frame the motion is straight up and down.",
+        "Physics works the same in any frame moving at constant velocity."
+      ],
+      "hints": [
+        "Before she throws it, how fast is the ball moving relative to the ground?",
+        "Is there any horizontal force on the ball in the air?",
+        "So how does its horizontal velocity compare with the train's?",
+        "In the train's frame it goes straight up and down."
+      ],
+      "solution": "The ball keeps the train's forward velocity, so it moves with her."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w04-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "A train at 35 m/s passes a car moving at 25 m/s in the same direction. What is the train's speed relative to the car?",
+      "answer": {
+        "value": 10,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "35-25",
+      "hints": [
+        "Same direction: subtract.",
+        "$35 - 25$.",
+        "10 m/s.",
+        "35 − 25 = 10 m/s."
+      ],
+      "solution": "35 − 25 = 10 m/s."
+    },
+    {
+      "id": "g9-w04-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two cars drive towards each other, each at 20 m/s, starting 600 m apart. How long until they meet?",
+      "answer": {
+        "value": 15,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "600/(20+20)",
+      "hints": [
+        "Closing speed = 20 + 20.",
+        "Time = gap ÷ closing speed.",
+        "600 / 40 = 15 s.",
+        "600 / 40 = 15 s."
+      ],
+      "solution": "600 / 40 = 15 s."
+    },
+    {
+      "id": "g9-w04-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o3",
+      "prompt": "A swimmer heads straight across a river at 1.2 m/s relative to the water. The current flows at 0.5 m/s. What is her speed relative to the bank?",
+      "answer": {
+        "value": 1.3,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(1.2^2+0.5^2)",
+      "hints": [
+        "The velocities are perpendicular.",
+        "Use Pythagoras.",
+        "$\\sqrt{1.44 + 0.25} = \\sqrt{1.69}$.",
+        "1.3 m/s."
+      ],
+      "solution": "$\\sqrt{1.2^2 + 0.5^2} = 1.3$ m/s."
+    },
+    {
+      "id": "g9-w04-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o1",
+      "prompt": "Which statement is correct?",
+      "options": [
+        {
+          "text": "A velocity means nothing until you say what it is measured relative to",
+          "correct": true,
+          "feedback": "Yes. Every velocity needs a frame of reference."
+        },
+        {
+          "text": "The ground is the only true frame of reference",
+          "feedback": "The ground is convenient, but it is not special: Earth itself moves.",
+          "misconception": "Velocity belongs to an object alone, like its mass."
+        },
+        {
+          "text": "Anything at rest on Earth is absolutely at rest",
+          "feedback": "Earth spins and orbits the Sun, so nothing on it is absolutely at rest."
+        },
+        {
+          "text": "Relative velocity only matters for cars and trains",
+          "feedback": "It matters everywhere, from planes to planets."
+        }
+      ],
+      "hints": [
+        "Is there one frame in which everything is truly at rest?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Velocities always need a reference frame."
+    }
+  ],
+  "prediction": {
+    "control": "mass",
+    "setup": "Push and friction stay fixed. You will increase the cart's mass.",
+    "explain": "With the same net force, more mass means less acceleration, $a = F_{\\text{net}}/m$. An observer on a smoothly moving bus would measure exactly the same acceleration: moving at constant velocity does not change accelerations, which is why the laws of motion are the same in every such frame."
+  },
+  "investigation": {
+    "question": "Do closing speeds really add?",
+    "independent": "Predicted closing speed (m/s): the sum of two walkers' separately measured speeds",
+    "dependent": "Measured closing speed (m/s): starting gap ÷ time to meet",
+    "controlled": [
+      "Same 20 m starting gap",
+      "Each walker keeps a steady pace",
+      "Same flat surface"
+    ],
+    "method": [
+      "Time each walker separately over 10 m at a steady pace and work out their speeds.",
+      "Mark two points 20 m apart. The walkers start together at the two ends and walk towards each other.",
+      "Time how long they take to meet. Measured closing speed = 20 m ÷ time.",
+      "Repeat with different pace combinations (slow–slow, slow–fast, fast–fast)."
+    ],
+    "safety": "Walk, don't run, and stop before you collide: meeting means reaching arm's length.",
+    "columns": [
+      {
+        "name": "Predicted closing speed",
+        "unit": "m/s"
+      },
+      {
+        "name": "Measured closing speed",
+        "unit": "m/s"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. A gradient close to 1 means the measured closing speed equals the sum of the two speeds, as relative velocity predicts. Which source of error is largest?"
+  },
+  "vocabulary": [
+    [
+      "Frame of reference",
+      "An observer, with rulers and clocks, from whose point of view positions and velocities are measured."
+    ],
+    [
+      "Relative velocity",
+      "The velocity of one object as measured by another: $v_A - v_B$."
+    ],
+    [
+      "Closing speed",
+      "How fast the gap between two objects shrinks."
+    ],
+    [
+      "Observer",
+      "The person or instrument doing the measuring."
+    ],
+    [
+      "Resultant velocity",
+      "The vector sum of two or more velocities."
+    ],
+    [
+      "Inertial frame",
+      "A frame of reference that is not accelerating; the laws of motion hold in their simple form."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why raindrops falling straight down look slanted to a passenger in a moving car.",
+    "a": "Asha: \"Relative to the car, each drop moves down and also backwards, because the car moves forwards. Its velocity relative to the car points down and back, so the streaks slant.\"",
+    "b": "Ben: \"The air rushing over the car blows the raindrops sideways.\"",
+    "better": "a",
+    "why": "Asha is right. Even in still air the streaks slant: the drop's velocity relative to the car is its velocity relative to the ground minus the car's velocity. Wind can add an effect, but it is not the cause."
+  },
+  "puzzle": {
+    "question": "On a still day, rain falls vertically at 8 m/s. How fast would you have to run for the rain to hit you at 45°? On a 100 m dash to shelter, do you get less wet by running or walking?",
+    "approach": "The rain's velocity relative to you has a horizontal part equal to your speed, so it arrives at 45° when you run at 8 m/s. Rain hitting your head depends on how long you are out (less when running), while rain hitting your front depends on how much air you sweep through, which is the same 100 m either way. So running keeps you drier overall."
+  }
+}

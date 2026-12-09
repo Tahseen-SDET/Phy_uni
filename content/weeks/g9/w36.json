@@ -1,0 +1,499 @@
+{
+  "id": "g9-w36",
+  "year": "g9",
+  "week": 36,
+  "title": "Term practical investigation",
+  "unit": "Scientific practice",
+  "sim": "pendulum",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "prac.graph-analysis"
+  ],
+  "prerequisites": [
+    "prac.investigation",
+    "meth.errors"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can choose what to plot to turn a relationship into a straight line."
+    },
+    {
+      "id": "o2",
+      "text": "I can find a gradient and intercept from a graph and explain what they mean physically."
+    },
+    {
+      "id": "o3",
+      "text": "I can use a power-law (log–log) fit to find an unknown exponent."
+    },
+    {
+      "id": "o4",
+      "text": "I can write a complete practical report: aim, method, results, analysis and evaluation."
+    }
+  ],
+  "hook": {
+    "question": "You measure how a pendulum's period depends on its length. Plotted directly, the graph curves. How could you choose what to plot so that it becomes a straight line?",
+    "reveal": "Plot $T^2$ against $L$. Since $T^2 = \\dfrac{4\\pi^2}{g}L$, that graph is a straight line through the origin, and its gradient gives you $g$."
+  },
+  "coreIdea": "A straight-line graph is the easiest to read: $y = mx + c$, with gradient $m$ and intercept $c$. Many physics relationships aren't straight lines as they stand, but you can **linearise** them by choosing what to plot. For a pendulum, $T^2$ against $L$; for free fall, distance against $t^2$; for a lens, $1/v$ against $1/u$. The gradient and intercept then have physical meanings, with units.\\n\\nIf you don't know the relationship, assume a power law $y = Ax^n$ and plot $\\log y$ against $\\log x$: the gradient is the power $n$. A **best-fit line** balances the scatter of the points, and a non-zero intercept where theory predicts zero is a clue to a systematic error. A full **report** tells the story: aim, method, results, analysis, conclusion and evaluation.",
+  "explanation": [
+    "Rearrange the theory into the form $y = mx + c$ to decide what to plot on each axis.",
+    "Draw a best-fit line with points scattered evenly either side; don't force it through every point.",
+    "Gradient = rise ÷ run, using a large triangle, with units. Link it to the theory (e.g. gradient $= 4\\pi^2/g$).",
+    "Intercept: compare with the theory. An unexpected intercept often means a systematic error.",
+    "Unknown relationship? Use a log–log plot (the notebook's power-law fit): gradient = exponent."
+  ],
+  "keyEquations": [
+    {
+      "tex": "y = mx + c",
+      "meaning": "Straight line."
+    },
+    {
+      "tex": "T^2 = \\dfrac{4\\pi^2}{g}\\,L",
+      "meaning": "Pendulum, linearised."
+    },
+    {
+      "tex": "\\log y = n\\log x + \\log A",
+      "meaning": "Power law $y = Ax^n$ on log–log axes."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A best-fit line must go through every point.",
+      "whyWrong": "Real data scatter. The best-fit line follows the trend, with points spread evenly on either side; joining dot to dot adds noise rather than meaning."
+    },
+    {
+      "id": "m2",
+      "claim": "A best-fit line must always pass through the origin.",
+      "whyWrong": "Only when theory says so and there is no systematic error. Forcing it through the origin can hide a real error that the intercept would have revealed."
+    },
+    {
+      "id": "m3",
+      "claim": "A curved graph means the experiment went wrong.",
+      "whyWrong": "Many laws produce curves. Choosing what to plot (or using log–log axes) turns them into straight lines you can analyse."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "g from a pendulum",
+      "situation": "A graph of $T^2$ against $L$ has a gradient of 4.03 s²/m. Find $g$.",
+      "steps": [
+        "Gradient $= 4\\pi^2/g$.",
+        "$g = 4\\pi^2/4.03 = 39.48/4.03$.",
+        "≈ 9.80 m/s²."
+      ],
+      "answer": "9.80 m/s²"
+    },
+    {
+      "title": "g from free fall",
+      "situation": "A graph of drop height $s$ against $t^2$ has a gradient of 4.9 m/s². Find $g$.",
+      "steps": [
+        "$s = \\tfrac12 g t^2$, so the gradient is $g/2$.",
+        "g = 2 × 4.9 = 9.8 m/s²."
+      ],
+      "answer": "9.8 m/s²",
+      "commonSlip": "Forgetting the ½, giving g = 4.9 m/s²."
+    },
+    {
+      "title": "An unknown power",
+      "situation": "On a log–log graph of a planet's period against its orbit radius, the gradient is 1.5. What does that mean?",
+      "steps": [
+        "Gradient = power: $T \\propto r^{1.5}$.",
+        "Equivalently $T^2 \\propto r^3$: Kepler's third law."
+      ],
+      "answer": "$T \\propto r^{1.5}$"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w36-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "prac.graph-analysis",
+      "outcome": "o1",
+      "prompt": "For a ball falling from rest, $s = \\tfrac12 gt^2$. What should you plot to get a straight line through the origin?",
+      "options": [
+        {
+          "text": "$s$ against $t^2$",
+          "correct": true,
+          "feedback": "Yes: then the gradient is $g/2$."
+        },
+        {
+          "text": "$s$ against $t$",
+          "feedback": "That gives a curve."
+        },
+        {
+          "text": "$s$ against $1/t$",
+          "feedback": "That doesn't linearise this law."
+        },
+        {
+          "text": "$s^2$ against $t$",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Match the equation to $y = mx$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "s against t²."
+    },
+    {
+      "id": "g9-w36-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "prac.graph-analysis",
+      "outcome": "o2",
+      "prompt": "A graph of $T^2$ against $L$ for a pendulum has a gradient of 4.0 s²/m. What value of $g$ does that give? ($T^2 = 4\\pi^2 L/g$)",
+      "answer": {
+        "value": 9.87,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "4*pi^2/4.0",
+      "hints": [
+        "Gradient $= 4\\pi^2/g$.",
+        "$g = 4\\pi^2/\\text{gradient}$.",
+        "$39.5/4.0$.",
+        "About 9.87 m/s²."
+      ],
+      "solution": "g ≈ 9.87 m/s²."
+    },
+    {
+      "id": "g9-w36-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.graph-analysis",
+      "outcome": "o2",
+      "prompt": "A graph of distance $s$ against $t^2$ for a ball rolling from rest has a gradient of 0.60 m/s². What is its acceleration? ($s = \\tfrac12 at^2$)",
+      "answer": {
+        "value": 1.2,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "2*0.60",
+      "hints": [
+        "Gradient $= a/2$.",
+        "a = 2 × gradient.",
+        "2 × 0.60.",
+        "1.2 m/s²."
+      ],
+      "solution": "a = 1.2 m/s²."
+    },
+    {
+      "id": "g9-w36-p4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "prac.graph-analysis",
+      "outcome": "o2",
+      "prompt": "A graph of spring extension against load is a straight line, but it shows an extension of 2 mm at zero load. What does this most likely suggest?",
+      "options": [
+        {
+          "text": "A zero error in how the extension was read",
+          "correct": true,
+          "feedback": "Yes: a systematic offset."
+        },
+        {
+          "text": "Hooke's law is wrong",
+          "feedback": "The straight line supports Hooke's law; only the offset is odd.",
+          "misconception": "A best-fit line must always pass through the origin."
+        },
+        {
+          "text": "A random error",
+          "feedback": "Random errors scatter; they don't shift the whole line."
+        },
+        {
+          "text": "The spring has no mass",
+          "feedback": "Not relevant."
+        }
+      ],
+      "hints": [
+        "What could shift every reading by the same amount?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A systematic (zero) error."
+    },
+    {
+      "id": "g9-w36-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.graph-analysis",
+      "outcome": "o3",
+      "prompt": "On a log–log graph of period against orbit radius, the gradient is 1.5. If the orbit radius is multiplied by 4, by what factor does the period change? (Give a number.)",
+      "answer": {
+        "value": 8,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "4^1.5",
+      "hints": [
+        "Gradient 1.5 means $T \\propto r^{1.5}$.",
+        "Multiply $r$ by 4: $T$ is multiplied by $4^{1.5}$.",
+        "$4^{1.5} = (\\sqrt{4})^3 = 2^3$.",
+        "8."
+      ],
+      "solution": "×8."
+    },
+    {
+      "id": "g9-w36-p6",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "prac.graph-analysis",
+      "outcome": "o3",
+      "prompt": "Why use a log–log graph?",
+      "options": [
+        {
+          "text": "To find an unknown power $n$ in $y = Ax^n$ from the gradient",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "To make every graph look straight",
+          "feedback": "Only power laws become straight."
+        },
+        {
+          "text": "To make the numbers smaller",
+          "feedback": "Not the point."
+        },
+        {
+          "text": "Because it's more accurate than a normal graph",
+          "feedback": "It's useful, not automatically more accurate."
+        }
+      ],
+      "hints": [
+        "What does the gradient of a log–log graph tell you?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "To find an unknown power."
+    },
+    {
+      "id": "g9-w36-p7",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "prac.graph-analysis",
+      "outcome": "o4",
+      "prompt": "Put the sections of a practical report in order.",
+      "items": [
+        "Aim and hypothesis",
+        "Variables and method, including safety",
+        "Results table, with units and repeats",
+        "Graph with a best-fit line",
+        "Analysis: gradient, intercept and conclusion",
+        "Evaluation: uncertainty, anomalies and improvements"
+      ],
+      "hints": [
+        "A report tells the story of the investigation from question to evaluation.",
+        "You can't analyse before you have a graph."
+      ],
+      "solution": "Aim, method, results, graph, analysis, evaluation."
+    },
+    {
+      "id": "g9-w36-p8",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "prac.graph-analysis",
+      "outcome": "o2",
+      "prompt": "A student plots $T^2$ against $L$ for a pendulum. She gets a straight line with gradient 4.10 s²/m and an intercept of 0.05 s². Explain what each tells her.",
+      "model": "The gradient equals $4\\pi^2/g$, so $g = 4\\pi^2/4.10 \\approx 9.6$ m/s², slightly below the accepted 9.8 m/s². Theory says the line should pass through the origin, so the positive intercept points to a systematic error: most likely she measured each length to the top of the bob instead of its centre, making every $L$ a little too short. She should measure to the centre of the bob (or simply use the gradient, which isn't affected by a constant offset in $L$).",
+      "rubric": [
+        "Uses gradient $= 4\\pi^2/g$ to find $g$.",
+        "Calculates g ≈ 9.6 m/s² and compares it with 9.8 m/s².",
+        "Recognises that a non-zero intercept means a systematic error.",
+        "Gives a plausible cause (length measured to the top of the bob) and a fix."
+      ],
+      "hints": [
+        "What does theory say the gradient equals?",
+        "Work out g. Is it close to 9.8?",
+        "What does theory predict for the intercept?",
+        "What could shift every length by the same amount?"
+      ],
+      "solution": "Gradient gives g ≈ 9.6 m/s²; intercept reveals a length-measurement offset."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w36-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "prac.graph-analysis",
+      "outcome": "o1",
+      "prompt": "For a pendulum, what should you plot to get a straight line through the origin?",
+      "options": [
+        {
+          "text": "$T^2$ against $L$",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "$T$ against $L$",
+          "feedback": "That curves."
+        },
+        {
+          "text": "$T$ against $L^2$",
+          "feedback": "No."
+        },
+        {
+          "text": "$1/T$ against $L$",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "$T^2 = \\dfrac{4\\pi^2}{g}L$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "T² against L."
+    },
+    {
+      "id": "g9-w36-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "prac.graph-analysis",
+      "outcome": "o2",
+      "prompt": "A graph of $T^2$ against $L$ has a gradient of 4.05 s²/m. What value of $g$ does that give?",
+      "answer": {
+        "value": 9.748,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "4*pi^2/4.05",
+      "hints": [
+        "$g = 4\\pi^2/\\text{gradient}$.",
+        "39.48/4.05.",
+        "About 9.75 m/s².",
+        "g ≈ 9.75 m/s²."
+      ],
+      "solution": "g ≈ 9.75 m/s²."
+    },
+    {
+      "id": "g9-w36-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.graph-analysis",
+      "outcome": "o3",
+      "prompt": "On a log–log graph, the gradient is −2. If x doubles, y becomes how many times as big? (Give a number.)",
+      "answer": {
+        "value": 0.25,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "2^-2",
+      "hints": [
+        "$y \\propto x^{-2}$.",
+        "$2^{-2}$.",
+        "0.25.",
+        "×0.25 (an inverse-square law)."
+      ],
+      "solution": "×0.25 (an inverse-square law)."
+    },
+    {
+      "id": "g9-w36-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "prac.graph-analysis",
+      "outcome": "o2",
+      "prompt": "How should a best-fit line be drawn?",
+      "options": [
+        {
+          "text": "With roughly equal numbers of points scattered on each side",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Through every point, dot to dot",
+          "feedback": "That follows the noise.",
+          "misconception": "A best-fit line must go through every point."
+        },
+        {
+          "text": "Always through the origin",
+          "feedback": "Only if theory says so.",
+          "misconception": "A best-fit line must always pass through the origin."
+        },
+        {
+          "text": "Through the first and last points only",
+          "feedback": "That ignores the others."
+        }
+      ],
+      "hints": [
+        "A best-fit line shows the trend.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Balanced scatter either side."
+    }
+  ],
+  "prediction": {
+    "control": "length",
+    "setup": "Gravity stays fixed. You will change the length of the pendulum.",
+    "explain": "The period depends on length as $T = 2\\pi\\sqrt{L/g}$. On a graph of $T$ against $L$ that's a curve; plot $T^2$ against $L$ instead and you get a straight line through the origin with gradient $4\\pi^2/g$."
+  },
+  "investigation": {
+    "question": "Term practical: measure g with a pendulum. How does T² depend on L?",
+    "independent": "Length to the centre of the bob (m)",
+    "dependent": "Period squared, T² (s²)",
+    "controlled": [
+      "Same bob and string",
+      "Small swings (under 15°)",
+      "Time 20 swings, three repeats per length"
+    ],
+    "method": [
+      "Set up a pendulum from a firm support. Measure the length to the centre of the bob.",
+      "Time 20 swings three times at each length using the Stopwatch lab; find the mean period, then square it.",
+      "Use at least six lengths from 0.3 m to 1.5 m.",
+      "Write a full report: aim, method, results table, graph, analysis and evaluation."
+    ],
+    "safety": "Keep the swing area clear and use a soft bob. Make sure the support can't fall.",
+    "columns": [
+      {
+        "name": "Length",
+        "unit": "m"
+      },
+      {
+        "name": "Period squared",
+        "unit": "s^2"
+      }
+    ],
+    "analysis": "Fit a straight line. The gradient is $4\\pi^2/g$, so $g = 4\\pi^2/\\text{gradient}$; the fit's uncertainty in the gradient gives the uncertainty in $g$. Is the intercept close to zero? If not, what systematic error could explain it? Compare your $g$ with 9.81 m/s².",
+    "sensorLab": "pendulum"
+  },
+  "vocabulary": [
+    [
+      "Best-fit line",
+      "A line drawn to follow the trend of the data, with points scattered evenly either side."
+    ],
+    [
+      "Gradient",
+      "The steepness of a line: change in y ÷ change in x, with units."
+    ],
+    [
+      "Intercept",
+      "Where a line crosses the y-axis; often tests a theory's prediction of zero."
+    ],
+    [
+      "Linearising",
+      "Choosing what to plot so a relationship gives a straight line."
+    ],
+    [
+      "Log–log graph",
+      "A graph of log y against log x; its gradient is the power in $y = Ax^n$."
+    ],
+    [
+      "Practical report",
+      "A full account of an investigation: aim, method, results, analysis and evaluation."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students measure g with a pendulum and get 9.62 m/s². The accepted value is 9.81 m/s².",
+    "a": "Asha: \"Our result is 2% low. That's within our uncertainty of ±3%, so it agrees with the accepted value. The most likely systematic error is measuring the length to the top of the bob.\"",
+    "b": "Ben: \"We got the wrong answer, so the experiment failed. We should change our data to give 9.81.\"",
+    "better": "a",
+    "why": "Asha is right. A result agrees with the accepted value if the difference is within the uncertainty. Changing data is never acceptable: it destroys the honesty that makes science work."
+  },
+  "puzzle": {
+    "question": "You have a phone, string, a small stone and everything from this course. Design the most accurate home measurement of g you can, and estimate your final uncertainty.",
+    "approach": "Use a long pendulum (at least 1.5 m) with a small, dense bob, and measure the length to its centre with a tape (±2 mm, about 0.13%). Time 20 swings several times with the phone stopwatch: a reaction error of ±0.1 s on about 50 s is 0.2%, and squaring $T$ doubles that to 0.4%. Keep swings small. Plot $T^2$ against $L$ for several lengths, so that a constant error in where the pivot really is shows up as an intercept instead of spoiling $g$. Overall, about 0.5%: $g \\approx 9.81 \\pm 0.05$ m/s² is achievable."
+  }
+}

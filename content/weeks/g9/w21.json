@@ -1,0 +1,479 @@
+{
+  "id": "g9-w21",
+  "year": "g9",
+  "week": 21,
+  "title": "SHM introduction",
+  "unit": "Oscillations and sound",
+  "sim": "pendulum",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "osc.shm",
+    "osc.periodic"
+  ],
+  "prerequisites": [
+    "dyn.newton2"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can define amplitude, period and frequency, and use $f = 1/T$."
+    },
+    {
+      "id": "o2",
+      "text": "I can describe simple harmonic motion: a restoring force proportional to displacement."
+    },
+    {
+      "id": "o3",
+      "text": "I can calculate the period of a pendulum and of a mass on a spring."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain where an oscillator moves fastest and where its acceleration is greatest."
+    }
+  ],
+  "hook": {
+    "question": "A child on a swing gets pushed higher. Does each swing now take longer, less time, or the same time? Decide before reading on.",
+    "reveal": "For small swings, about the same time. Galileo noticed in 1583 that a pendulum's period hardly depends on how far it swings. That property made accurate pendulum clocks possible."
+  },
+  "coreIdea": "An **oscillation** is a repeated back-and-forth motion about an **equilibrium position**. The **amplitude** is the biggest displacement from equilibrium; the **period** $T$ is the time for one complete cycle; the **frequency** $f$ is the number of cycles per second, in hertz: $f = 1/T$.\\n\\nIn **simple harmonic motion (SHM)**, the restoring force is proportional to the displacement and always points back towards equilibrium: $F = -kx$. That gives a period that does not depend on the amplitude. For a mass on a spring, $T = 2\\pi\\sqrt{m/k}$; for a pendulum swinging through small angles, $T = 2\\pi\\sqrt{L/g}$, which doesn't depend on the bob's mass.",
+  "explanation": [
+    "Measure the period by timing 10 or 20 oscillations and dividing: this reduces the effect of your reaction time.",
+    "Frequency $f = 1/T$.",
+    "SHM needs a restoring force proportional to displacement, $F = -kx$, so the acceleration is $a = -(k/m)x$: biggest at the ends, zero at the centre.",
+    "Speed is greatest at the centre (equilibrium) and zero at the ends, where the motion reverses.",
+    "Periods: spring $T = 2\\pi\\sqrt{m/k}$; pendulum $T = 2\\pi\\sqrt{L/g}$."
+  ],
+  "keyEquations": [
+    {
+      "tex": "f = \\dfrac{1}{T}",
+      "meaning": "Frequency and period."
+    },
+    {
+      "tex": "F = -kx",
+      "meaning": "Restoring force in SHM."
+    },
+    {
+      "tex": "T = 2\\pi\\sqrt{\\dfrac{m}{k}}",
+      "meaning": "Mass on a spring."
+    },
+    {
+      "tex": "T = 2\\pi\\sqrt{\\dfrac{L}{g}}",
+      "meaning": "Simple pendulum, small swings."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A bigger swing takes longer.",
+      "whyWrong": "In SHM the period doesn't depend on amplitude: a bigger swing covers more distance but moves faster. For a pendulum this holds well for swings up to about 15°."
+    },
+    {
+      "id": "m2",
+      "claim": "A heavier pendulum bob swings more slowly.",
+      "whyWrong": "For a pendulum, mass cancels: $T = 2\\pi\\sqrt{L/g}$. (For a mass on a spring, mass does matter: $T = 2\\pi\\sqrt{m/k}$.)"
+    },
+    {
+      "id": "m3",
+      "claim": "At the end of each swing the acceleration is zero, because the bob stops.",
+      "whyWrong": "The bob's velocity is zero for an instant, but the restoring force is biggest there, so the acceleration is at its maximum."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A swing",
+      "situation": "A swing hangs on ropes 2.0 m long. What is its period for small swings? Take g = 9.8 m/s².",
+      "steps": [
+        "$T = 2\\pi\\sqrt{L/g} = 2\\pi\\sqrt{2.0/9.8}$.",
+        "$= 2\\pi \\times 0.452 \\approx 2.84$ s."
+      ],
+      "answer": "About 2.8 s"
+    },
+    {
+      "title": "A mass on a spring",
+      "situation": "A 0.10 kg mass hangs on a spring with $k = 40$ N/m. Find its period and frequency.",
+      "steps": [
+        "$T = 2\\pi\\sqrt{0.10/40} = 2\\pi \\times 0.05 \\approx 0.314$ s.",
+        "$f = 1/T \\approx 3.2$ Hz."
+      ],
+      "answer": "0.31 s; 3.2 Hz"
+    },
+    {
+      "title": "A vibrating string",
+      "situation": "A guitar string vibrates 440 times per second. What is its period?",
+      "steps": [
+        "$f = 440$ Hz.",
+        "$T = 1/440 \\approx 0.00227$ s = 2.27 ms."
+      ],
+      "answer": "2.27 ms"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w21-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "osc.shm",
+      "outcome": "o1",
+      "prompt": "A pendulum makes 20 complete swings in 30 s. What is its period?",
+      "answer": {
+        "value": 1.5,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "30/20",
+      "hints": [
+        "Period = time for one complete swing.",
+        "30 s ÷ 20 swings.",
+        "1.5 s.",
+        "T = 1.5 s."
+      ],
+      "solution": "T = 1.5 s."
+    },
+    {
+      "id": "g9-w21-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "osc.shm",
+      "outcome": "o1",
+      "prompt": "An oscillation has a period of 0.25 s. What is its frequency?",
+      "answer": {
+        "value": 4,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "1/0.25",
+      "hints": [
+        "$f = 1/T$.",
+        "1/0.25.",
+        "4 Hz.",
+        "f = 4 Hz."
+      ],
+      "solution": "f = 4 Hz."
+    },
+    {
+      "id": "g9-w21-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "osc.shm",
+      "outcome": "o3",
+      "prompt": "What is the period of a 1.0 m pendulum on Earth? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 2.007,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*sqrt(1.0/9.8)",
+      "hints": [
+        "$T = 2\\pi\\sqrt{L/g}$.",
+        "$\\sqrt{1/9.8} \\approx 0.319$.",
+        "$2\\pi \\times 0.319$.",
+        "About 2.0 s."
+      ],
+      "solution": "$T \\approx 2.0$ s."
+    },
+    {
+      "id": "g9-w21-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "osc.shm",
+      "outcome": "o3",
+      "prompt": "A 0.4 kg mass oscillates on a spring with $k = 100$ N/m. What is its period?",
+      "answer": {
+        "value": 0.397,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*sqrt(0.4/100)",
+      "hints": [
+        "$T = 2\\pi\\sqrt{m/k}$.",
+        "$\\sqrt{0.004} \\approx 0.0632$.",
+        "$2\\pi \\times 0.0632$.",
+        "About 0.40 s."
+      ],
+      "solution": "$T \\approx 0.40$ s."
+    },
+    {
+      "id": "g9-w21-p5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.shm",
+      "outcome": "o4",
+      "prompt": "Where is a swinging pendulum bob moving fastest?",
+      "options": [
+        {
+          "text": "At the lowest point of its swing",
+          "correct": true,
+          "feedback": "Yes: at equilibrium, all the energy is kinetic."
+        },
+        {
+          "text": "At the ends of its swing",
+          "feedback": "There it stops for an instant."
+        },
+        {
+          "text": "Halfway between the centre and the ends",
+          "feedback": "It is still speeding up there on the way down."
+        },
+        {
+          "text": "It moves at the same speed everywhere",
+          "feedback": "It speeds up and slows down each swing."
+        }
+      ],
+      "hints": [
+        "Where does it have the least potential energy?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "At the lowest point."
+    },
+    {
+      "id": "g9-w21-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "osc.shm",
+      "outcome": "o2",
+      "prompt": "What defines simple harmonic motion?",
+      "options": [
+        {
+          "text": "The acceleration is proportional to the displacement and points back towards equilibrium",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The object moves at constant speed",
+          "feedback": "It speeds up and slows down."
+        },
+        {
+          "text": "The period gets longer as the amplitude grows",
+          "feedback": "In SHM the period doesn't depend on amplitude.",
+          "misconception": "A bigger swing takes longer."
+        },
+        {
+          "text": "The force is constant",
+          "feedback": "The force changes with displacement."
+        }
+      ],
+      "hints": [
+        "Think about $F = -kx$.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "a ∝ −x."
+    },
+    {
+      "id": "g9-w21-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "osc.shm",
+      "outcome": "o3",
+      "prompt": "How long must a pendulum be to have a period of exactly 2.0 s on Earth? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 0.993,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "9.8*(2.0/(2*pi))^2",
+      "hints": [
+        "Rearrange $T = 2\\pi\\sqrt{L/g}$.",
+        "$L = g\\left(\\dfrac{T}{2\\pi}\\right)^2$.",
+        "$9.8 \\times (2/2\\pi)^2 = 9.8/\\pi^2$.",
+        "About 0.99 m."
+      ],
+      "solution": "$L = 9.8/\\pi^2 \\approx 0.99$ m: the classic 'seconds pendulum'."
+    },
+    {
+      "id": "g9-w21-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "osc.shm",
+      "outcome": "o4",
+      "prompt": "A pendulum bob is momentarily at rest at the end of each swing. Explain why its acceleration is greatest there.",
+      "model": "In simple harmonic motion the acceleration is proportional to the displacement from equilibrium and points back towards it. At the ends of the swing the displacement is largest, so the restoring force, and the acceleration, are largest, even though the velocity is zero for an instant. At the bottom the displacement is zero, so the acceleration is zero while the speed is greatest.",
+      "rubric": [
+        "Acceleration depends on the restoring force, not on the velocity.",
+        "The restoring force is proportional to displacement.",
+        "Displacement is largest at the ends, so acceleration is largest there.",
+        "Contrast: at the centre, acceleration is zero but speed is maximum."
+      ],
+      "hints": [
+        "What does acceleration depend on: velocity or force?",
+        "How does the restoring force depend on displacement?",
+        "Where is the displacement biggest?",
+        "Zero velocity doesn't mean zero acceleration."
+      ],
+      "solution": "Biggest displacement means biggest restoring force."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w21-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "osc.shm",
+      "outcome": "o1",
+      "prompt": "An oscillation has a frequency of 5 Hz. What is its period?",
+      "answer": {
+        "value": 0.2,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "1/5",
+      "hints": [
+        "$T = 1/f$.",
+        "1/5.",
+        "0.2 s.",
+        "T = 0.2 s."
+      ],
+      "solution": "T = 0.2 s."
+    },
+    {
+      "id": "g9-w21-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "osc.shm",
+      "outcome": "o3",
+      "prompt": "What is the period of a 0.25 m pendulum on Earth? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 1.0035,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*sqrt(0.25/9.8)",
+      "hints": [
+        "$T = 2\\pi\\sqrt{L/g}$.",
+        "$\\sqrt{0.25/9.8} \\approx 0.160$.",
+        "About 1.0 s.",
+        "$T \\approx 1.0$ s."
+      ],
+      "solution": "$T \\approx 1.0$ s."
+    },
+    {
+      "id": "g9-w21-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "osc.shm",
+      "outcome": "o2",
+      "prompt": "A mass on a spring is pulled down 3 cm instead of 1 cm, then released. How does its period change?",
+      "options": [
+        {
+          "text": "It stays the same",
+          "correct": true,
+          "feedback": "Yes: in SHM the period doesn't depend on amplitude."
+        },
+        {
+          "text": "It triples",
+          "feedback": "Amplitude doesn't change the period.",
+          "misconception": "A bigger swing takes longer."
+        },
+        {
+          "text": "It increases a bit",
+          "feedback": "Not in SHM."
+        },
+        {
+          "text": "It decreases",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Does amplitude appear in $T = 2\\pi\\sqrt{m/k}$?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The same."
+    },
+    {
+      "id": "g9-w21-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "osc.shm",
+      "outcome": "o3",
+      "prompt": "A 1.0 kg mass oscillates on a spring with $k = 25$ N/m. What is its frequency?",
+      "answer": {
+        "value": 0.796,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "1/(2*pi*sqrt(1/25))",
+      "hints": [
+        "Period first: $T = 2\\pi\\sqrt{1/25} = 2\\pi \\times 0.2$.",
+        "T ≈ 1.257 s.",
+        "$f = 1/T$.",
+        "About 0.80 Hz."
+      ],
+      "solution": "$f \\approx 0.80$ Hz."
+    }
+  ],
+  "prediction": {
+    "control": "length",
+    "setup": "Gravity stays at 9.8 m/s². You will change the length of the pendulum.",
+    "explain": "The period depends on length: $T = 2\\pi\\sqrt{L/g}$. A longer pendulum swings more slowly; four times the length doubles the period. The size of the swing doesn't matter much for small swings."
+  },
+  "investigation": {
+    "question": "How does the period of a pendulum depend on its length?",
+    "independent": "Length from the pivot to the middle of the bob (m)",
+    "dependent": "Period (s): time for 10 swings ÷ 10",
+    "controlled": [
+      "Same bob",
+      "Small swings (less than about 15°)",
+      "Released, not pushed"
+    ],
+    "method": [
+      "Hang a small heavy object on a string from a firm support.",
+      "Pull it a little to one side and let go. Time 10 complete swings with the Stopwatch lab.",
+      "Repeat three times and use the mean.",
+      "Test at least five lengths from 0.2 m to 1.2 m."
+    ],
+    "safety": "Keep swings small and the area clear. Use a soft bob.",
+    "columns": [
+      {
+        "name": "Length",
+        "unit": "m"
+      },
+      {
+        "name": "Period",
+        "unit": "s"
+      }
+    ],
+    "analysis": "Fit a power law: $T \\propto \\sqrt{L}$ gives an exponent near 0.5. Then use $g = 4\\pi^2 L/T^2$ for each row. How close to 9.8 m/s² is your mean?",
+    "sensorLab": "pendulum"
+  },
+  "vocabulary": [
+    [
+      "Oscillation",
+      "A repeated back-and-forth motion about an equilibrium position."
+    ],
+    [
+      "Amplitude",
+      "The largest displacement from equilibrium."
+    ],
+    [
+      "Period",
+      "The time for one complete oscillation."
+    ],
+    [
+      "Frequency",
+      "The number of oscillations per second, in hertz: $f = 1/T$."
+    ],
+    [
+      "Restoring force",
+      "A force pulling an oscillator back towards equilibrium."
+    ],
+    [
+      "Simple harmonic motion",
+      "Oscillation in which acceleration is proportional to displacement and directed towards equilibrium."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a pendulum clock keeps good time even as its swing slowly gets smaller.",
+    "a": "Asha: \"For small swings, a pendulum's period doesn't depend on its amplitude, so the ticks stay evenly spaced as the swing dies down.\"",
+    "b": "Ben: \"The clock's spring pushes harder as the swing gets smaller, to keep it going at the same speed.\"",
+    "better": "a",
+    "why": "Asha is right. Smaller swings are slower but shorter, and the two effects cancel: the period stays almost the same. (The clock's mechanism tops up the energy lost, but that isn't what keeps the timing.)",
+    "misconception": "A bigger swing takes longer."
+  },
+  "puzzle": {
+    "question": "A grandfather clock runs slow in hot weather. Why might that be, and how would you correct it?",
+    "approach": "Heat makes the pendulum rod expand slightly, so $L$ increases and the period $T = 2\\pi\\sqrt{L/g}$ gets longer: each tick takes a little longer, and the clock loses time. Correct it by raising the bob with the adjusting nut to shorten the pendulum, or use a rod made of a material that barely expands, such as Invar."
+  }
+}

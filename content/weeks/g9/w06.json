@@ -1,0 +1,474 @@
+{
+  "id": "g9-w06",
+  "year": "g9",
+  "week": 6,
+  "title": "Newton laws in free-body diagrams",
+  "unit": "Newtonian dynamics",
+  "sim": "motion",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "dyn.fbd",
+    "dyn.newton3"
+  ],
+  "prerequisites": [
+    "dyn.newton2",
+    "kin.vectors"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can draw a free-body diagram showing every force on one object."
+    },
+    {
+      "id": "o2",
+      "text": "I can identify Newton's third-law pairs and explain why they don't cancel."
+    },
+    {
+      "id": "o3",
+      "text": "I can use a free-body diagram to find the resultant force and acceleration."
+    },
+    {
+      "id": "o4",
+      "text": "I can analyse a lift or hanging object using vertical forces."
+    }
+  ],
+  "hook": {
+    "question": "A horse pulls a cart. By Newton's third law, the cart pulls back on the horse with an equal force. So how do they ever get moving? Write your answer.",
+    "reveal": "The two equal forces act on different objects, so they never cancel each other. Whether the cart moves depends only on the forces on the cart; whether the horse moves depends on the forces on the horse, including the ground pushing its hooves forward."
+  },
+  "coreIdea": "A **free-body diagram** shows one object on its own, with an arrow for every force acting *on it*: weight, normal force, tension, friction, drag, thrust. Forces the object exerts on other things do not go on its diagram.\\n\\n**Newton's third law:** when object A pushes or pulls on object B, B pushes or pulls on A with a force of the same size, in the opposite direction, and of the same type. The two forces in a third-law pair always act on *different* objects, which is why they never cancel.",
+  "explanation": [
+    "Choose one object and draw it on its own, as a box or a dot.",
+    "Find every force acting on it: gravity (weight $mg$), plus one force for each thing touching it.",
+    "Draw each force as an arrow starting on the object, pointing the way the force acts, labelled with its name and size.",
+    "Add the forces in each direction to find the resultant, then use $F_{\\text{net}} = ma$.",
+    "To find a third-law partner, swap the two objects in the description: \\\"Earth pulls the book down\\\" pairs with \\\"the book pulls Earth up\\\"."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\vec F_{A \\text{ on } B} = -\\vec F_{B \\text{ on } A}",
+      "meaning": "Newton's third law."
+    },
+    {
+      "tex": "R - mg = ma",
+      "meaning": "Vertical forces on a person in a lift (up positive)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Third-law pairs cancel out, so nothing could ever accelerate.",
+      "whyWrong": "The two forces act on different objects. To find an object's acceleration, add only the forces on that object."
+    },
+    {
+      "id": "m2",
+      "claim": "The normal force always equals the weight.",
+      "whyWrong": "Only when there is no vertical acceleration and no other vertical force. In a lift accelerating upwards the floor pushes harder than your weight; on a slope the normal force is smaller than the weight."
+    },
+    {
+      "id": "m3",
+      "claim": "A book's weight and the table's upward push on it are a third-law pair.",
+      "whyWrong": "Both act on the book, and they are different types of force. The weight pairs with the book pulling Earth upwards; the table's push pairs with the book pushing down on the table."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A book on a table",
+      "situation": "A 0.6 kg book rests on a table. Draw its free-body diagram and find the resultant force.",
+      "steps": [
+        "Weight: $0.6 \\times 9.8 \\approx 5.9$ N down.",
+        "Normal force from the table: 5.9 N up.",
+        "Resultant: zero, so the book stays at rest."
+      ],
+      "answer": "Zero resultant force"
+    },
+    {
+      "title": "A lift accelerating upwards",
+      "situation": "A 70 kg person stands in a lift accelerating upwards at 1.5 m/s². What force does the floor exert on them?",
+      "steps": [
+        "Up positive: $R - mg = ma$.",
+        "$R = 70 \\times 9.8 + 70 \\times 1.5 = 686 + 105$.",
+        "$R = 791$ N."
+      ],
+      "answer": "791 N, more than their weight",
+      "commonSlip": "Writing $R = mg$ and ignoring the acceleration."
+    },
+    {
+      "title": "Towing a trailer",
+      "situation": "A 1000 kg car pulls a 500 kg trailer with a driving force of 3000 N. Ignoring resistance, find the acceleration and the tension in the tow bar.",
+      "steps": [
+        "Treat car and trailer together: $a = 3000/1500 = 2$ m/s².",
+        "Free-body diagram of the trailer alone: only the tension acts forward, so $T = 500 \\times 2 = 1000$ N."
+      ],
+      "answer": "2 m/s²; tension 1000 N",
+      "commonSlip": "Using the whole driving force for the trailer."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w06-p1",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.fbd",
+      "outcome": "o2",
+      "prompt": "A book rests on a table. Earth pulls the book down (its weight). What is the Newton's third-law partner of this force?",
+      "options": [
+        {
+          "text": "The book pulls Earth upwards",
+          "correct": true,
+          "feedback": "Yes: same size, opposite direction, same type (gravity), on the other object."
+        },
+        {
+          "text": "The table pushes the book upwards",
+          "feedback": "That force also acts on the book, and it is a contact force, not gravity.",
+          "misconception": "A book's weight and the table's upward push on it are a third-law pair."
+        },
+        {
+          "text": "The book pushes down on the table",
+          "feedback": "That is the partner of the table's push on the book."
+        },
+        {
+          "text": "Air pressure pushes on the book",
+          "feedback": "That's unrelated to gravity."
+        }
+      ],
+      "hints": [
+        "Swap the two objects in \"Earth pulls the book\".",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "\"Earth pulls the book down\" pairs with \"the book pulls Earth up\"."
+    },
+    {
+      "id": "g9-w06-p2",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "dyn.fbd",
+      "outcome": "o1",
+      "prompt": "Put the steps for drawing a free-body diagram in order.",
+      "items": [
+        "Choose one object and draw it on its own.",
+        "List everything touching it, plus gravity.",
+        "Draw one arrow per force, starting on the object and pointing the way the force acts.",
+        "Label each arrow with its name and size.",
+        "Add the forces as vectors to find the resultant."
+      ],
+      "hints": [
+        "You can't list forces until you know which object you are looking at.",
+        "Adding the forces comes last."
+      ],
+      "solution": "Object, list of forces, arrows, labels, then add."
+    },
+    {
+      "id": "g9-w06-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.fbd",
+      "outcome": "o3",
+      "prompt": "A 2 kg box is pulled to the right with 15 N. Friction on it is 5 N to the left. What is its acceleration?",
+      "answer": {
+        "value": 5,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(15-5)/2",
+      "hints": [
+        "Draw the free-body diagram: 15 N right, 5 N left.",
+        "Resultant: $15 - 5 = 10$ N.",
+        "$a = 10/2$.",
+        "5 m/s²."
+      ],
+      "solution": "a = (15 − 5)/2 = 5 m/s² to the right."
+    },
+    {
+      "id": "g9-w06-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.fbd",
+      "outcome": "o4",
+      "prompt": "A 50 kg person stands in a lift that accelerates upwards at 2 m/s². What is the normal force from the floor? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 590,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "50*(9.8+2)",
+      "hints": [
+        "Up positive: $R - mg = ma$.",
+        "$R = mg + ma$.",
+        "$R = 50 \\times 9.8 + 50 \\times 2$.",
+        "590 N."
+      ],
+      "solution": "R = 50(9.8 + 2) = 590 N."
+    },
+    {
+      "id": "g9-w06-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.fbd",
+      "outcome": "o4",
+      "prompt": "The same 50 kg person is in the lift as it accelerates downwards at 2 m/s². What is the normal force now? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 390,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "50*(9.8-2)",
+      "hints": [
+        "Up positive, so $a = -2$ m/s².",
+        "$R = mg + ma = m(g + a)$.",
+        "$R = 50 \\times (9.8 - 2)$.",
+        "390 N."
+      ],
+      "solution": "R = 50(9.8 − 2) = 390 N: she feels lighter."
+    },
+    {
+      "id": "g9-w06-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.fbd",
+      "outcome": "o3",
+      "prompt": "A 1200 kg car tows an 800 kg trailer with a driving force of 4000 N. Ignoring resistance, what is the tension in the tow bar?",
+      "answer": {
+        "value": 1600,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "800*4000/2000",
+      "hints": [
+        "First find the acceleration of the whole system.",
+        "$a = 4000/2000 = 2$ m/s².",
+        "Draw the trailer's free-body diagram: only the tension pulls it forward.",
+        "$T = 800 \\times 2 = 1600$ N."
+      ],
+      "solution": "a = 2 m/s²; T = 800 × 2 = 1600 N."
+    },
+    {
+      "id": "g9-w06-p7",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.fbd",
+      "outcome": "o2",
+      "prompt": "You push on a wall with a force of 50 N. What force does the wall exert on you?",
+      "options": [
+        {
+          "text": "50 N, away from the wall",
+          "correct": true,
+          "feedback": "Yes: equal and opposite, by the third law."
+        },
+        {
+          "text": "Zero, because walls can't push",
+          "feedback": "Then your hand would go through the wall."
+        },
+        {
+          "text": "Less than 50 N, because you push first",
+          "feedback": "The pair arises together; neither comes first.",
+          "misconception": "Third-law pairs cancel out, so nothing could ever accelerate."
+        },
+        {
+          "text": "More than 50 N",
+          "feedback": "The third-law forces are always equal in size."
+        }
+      ],
+      "hints": [
+        "Third-law forces are always equal in size and opposite in direction.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "50 N away from the wall."
+    },
+    {
+      "id": "g9-w06-p8",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.fbd",
+      "outcome": "o2",
+      "prompt": "A horse pulls a cart forward, and the cart pulls back on the horse with an equal force. Explain why the cart can still accelerate.",
+      "model": "The forward pull of the horse on the cart and the backward pull of the cart on the horse are a third-law pair, so they act on different objects and do not cancel. The cart's acceleration depends only on the forces on the cart: the horse's pull forwards and friction backwards. If the pull is bigger than the friction, the cart accelerates. The horse moves forward because the ground pushes its hooves forward harder than the cart pulls it back.",
+      "rubric": [
+        "The equal forces act on different objects.",
+        "Only forces on the cart decide the cart's acceleration.",
+        "The cart accelerates if the horse's pull exceeds friction on the cart.",
+        "The ground's forward push on the hooves explains the horse's motion."
+      ],
+      "hints": [
+        "Which object does each of the two equal forces act on?",
+        "To find the cart's acceleration, which forces do you add?",
+        "What opposes the horse's pull on the cart?",
+        "What pushes the horse forward?"
+      ],
+      "solution": "Third-law forces act on different bodies; add only the forces on the cart."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w06-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.fbd",
+      "outcome": "o3",
+      "prompt": "A 3 kg trolley has 18 N acting forwards and 6 N acting backwards. What is its acceleration?",
+      "answer": {
+        "value": 4,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(18-6)/3",
+      "hints": [
+        "Resultant first: 18 − 6.",
+        "12 N.",
+        "a = 12/3 = 4 m/s².",
+        "a = 12/3 = 4 m/s²."
+      ],
+      "solution": "a = 12/3 = 4 m/s²."
+    },
+    {
+      "id": "g9-w06-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.fbd",
+      "outcome": "o4",
+      "prompt": "A 60 kg person rides in a lift moving upwards at a constant velocity. What is the normal force from the floor? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 588,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "60*9.8",
+      "hints": [
+        "Constant velocity means zero acceleration.",
+        "So $R = mg$.",
+        "$60 \\times 9.8$.",
+        "588 N."
+      ],
+      "solution": "No acceleration, so R = mg = 588 N."
+    },
+    {
+      "id": "g9-w06-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.fbd",
+      "outcome": "o2",
+      "prompt": "Which of these is a Newton's third-law pair?",
+      "options": [
+        {
+          "text": "Your foot pushes back on the ground; the ground pushes forward on your foot",
+          "correct": true,
+          "feedback": "Yes: two objects, equal and opposite, same type (friction)."
+        },
+        {
+          "text": "A cup's weight and the table's upward force on the cup",
+          "feedback": "Both act on the cup.",
+          "misconception": "A book's weight and the table's upward push on it are a third-law pair."
+        },
+        {
+          "text": "The thrust and drag on a plane",
+          "feedback": "Both act on the plane."
+        },
+        {
+          "text": "The tension in a rope pulling a box and the friction on the box",
+          "feedback": "Both act on the box."
+        }
+      ],
+      "hints": [
+        "A third-law pair involves two objects acting on each other.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Foot on ground and ground on foot."
+    },
+    {
+      "id": "g9-w06-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.fbd",
+      "outcome": "o3",
+      "prompt": "A 4 kg box hangs from a rope that pulls it up with 50 N. Taking up as positive, what is its acceleration? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 2.7,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(50-4*9.8)/4",
+      "hints": [
+        "Weight: $4 \\times 9.8 = 39.2$ N down.",
+        "Resultant: $50 - 39.2 = 10.8$ N up.",
+        "$a = 10.8/4$.",
+        "2.7 m/s² upwards."
+      ],
+      "solution": "a = (50 − 39.2)/4 = 2.7 m/s² upwards."
+    }
+  ],
+  "prediction": {
+    "control": "push",
+    "setup": "Draw a free-body diagram of the cart: push forwards, friction backwards, weight down, normal force up. You will increase the push.",
+    "explain": "Only the horizontal forces are unbalanced. A bigger push makes the resultant $F_{\\text{push}} - F_{\\text{friction}}$ bigger, so the acceleration rises. Weight and the normal force still cancel each other."
+  },
+  "investigation": {
+    "question": "Do two spring balances pulling on each other always read the same?",
+    "independent": "Reading on balance A (N)",
+    "dependent": "Reading on balance B (N)",
+    "controlled": [
+      "Balances hooked directly together",
+      "Both held level",
+      "Readings taken while still"
+    ],
+    "method": [
+      "Hook two newton-meters (spring balances or luggage scales) together.",
+      "Hold one still and pull the other gently.",
+      "Read both at the same moment. Swap hands and repeat.",
+      "Repeat for at least 6 different pulls."
+    ],
+    "safety": "Pull gently and never let a stretched spring snap back towards anyone's face.",
+    "columns": [
+      {
+        "name": "Reading A",
+        "unit": "N"
+      },
+      {
+        "name": "Reading B",
+        "unit": "N"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. A gradient close to 1 shows the two forces are equal, as Newton's third law predicts, whichever balance does the pulling."
+  },
+  "vocabulary": [
+    [
+      "Free-body diagram",
+      "A sketch of one object showing every force acting on it."
+    ],
+    [
+      "Normal force",
+      "The push of a surface on an object, at right angles to the surface."
+    ],
+    [
+      "Tension",
+      "The pulling force in a stretched string, rope or cable."
+    ],
+    [
+      "Newton's third law",
+      "If A exerts a force on B, B exerts an equal and opposite force of the same type on A."
+    ],
+    [
+      "Weight",
+      "The gravitational force on an object, $mg$."
+    ],
+    [
+      "Interaction pair",
+      "The two forces in a third-law pair, acting on two different objects."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why you feel heavier as a lift starts moving upwards.",
+    "a": "Asha: \"The floor must push up harder than my weight to give me an upward acceleration, and that bigger push is what I feel.\"",
+    "b": "Ben: \"My weight increases when the lift accelerates upwards.\"",
+    "better": "a",
+    "why": "Asha is right. Your weight, $mg$, doesn't change. What you feel is the normal force from the floor, which must exceed your weight to give an upward resultant force: $R = m(g + a)$."
+  },
+  "puzzle": {
+    "question": "If you stood on bathroom scales in a lift whose cable snapped, what would the scales read? And why do astronauts in orbit feel weightless, even though gravity there is about 90% as strong as on the ground?",
+    "approach": "In free fall, you and the scales accelerate down together at $g$, so the scales don't need to push on you: $R = m(g - g) = 0$. Astronauts in orbit are also in continuous free fall: gravity supplies exactly the centripetal force for their circular path, and the station falls with them, so nothing pushes on them. 'Weightless' means no normal force, not no gravity."
+  }
+}

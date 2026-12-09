@@ -1,0 +1,494 @@
+{
+  "id": "g9-w26",
+  "year": "g9",
+  "week": 26,
+  "title": "Latent heat",
+  "unit": "Thermal physics",
+  "sim": "heat",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "th.latent"
+  ],
+  "prerequisites": [
+    "th.shc",
+    "th.particles"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain why the temperature stays constant while a substance melts or boils."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $Q = mL$ for changes of state."
+    },
+    {
+      "id": "o3",
+      "text": "I can interpret a heating curve."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain why evaporation cools things down."
+    }
+  ],
+  "hook": {
+    "question": "Ice at 0 °C or water at 0 °C: which is better for cooling a drink? Why?",
+    "reveal": "Ice. Each kilogram of ice absorbs 334 000 J just to melt, without its temperature rising at all. That's about 80 times the energy needed to warm the same water by 1 °C."
+  },
+  "coreIdea": "While a substance melts or boils, its temperature stays constant even though energy is still flowing in. The energy goes into separating the particles (breaking the bonds between them), not into making them move faster. This hidden energy is called **latent heat**.\\n\\nThe **specific latent heat** $L$ is the energy needed to change the state of 1 kg without changing its temperature: $Q = mL$. For water, the latent heat of fusion (melting) is 334 000 J/kg and the latent heat of vaporisation (boiling) is 2 260 000 J/kg. The same energy is released when the change is reversed: freezing and condensing give out latent heat.",
+  "explanation": [
+    "On a heating curve, sloping parts show a temperature rise ($Q = mc\\Delta T$); flat parts show a change of state ($Q = mL$).",
+    "During melting or boiling, energy increases the particles' potential energy (pulling them apart), not their kinetic energy, so the temperature doesn't change.",
+    "Energy for a change of state: $Q = mL$.",
+    "For a full journey, add the steps: warm the solid, melt it, warm the liquid, boil it.",
+    "Evaporation happens at any temperature: the fastest particles escape from the surface, taking energy with them, so the liquid left behind cools."
+  ],
+  "keyEquations": [
+    {
+      "tex": "Q = mL",
+      "meaning": "Energy for a change of state."
+    },
+    {
+      "tex": "Q_{\\text{total}} = mc\\Delta T + mL",
+      "meaning": "Warming and changing state."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "If you keep heating boiling water, its temperature keeps rising.",
+      "whyWrong": "While water boils at normal pressure it stays at 100 °C. Extra energy only makes it boil away faster."
+    },
+    {
+      "id": "m2",
+      "claim": "Melting ice warms up as it melts.",
+      "whyWrong": "A mixture of ice and water stays at 0 °C until all the ice has melted."
+    },
+    {
+      "id": "m3",
+      "claim": "Steam at 100 °C and water at 100 °C cause equally bad burns.",
+      "whyWrong": "Steam is far worse: when it condenses on skin it releases its latent heat of vaporisation (2.26 MJ/kg) before it even starts to cool."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Melting ice",
+      "situation": "How much energy is needed to melt 0.2 kg of ice at 0 °C? (L = 334 000 J/kg)",
+      "steps": [
+        "$Q = mL = 0.2 \\times 334\\,000$.",
+        "= 66 800 J."
+      ],
+      "answer": "66.8 kJ"
+    },
+    {
+      "title": "Boiling a pan dry",
+      "situation": "How much energy is needed to boil away 0.5 kg of water already at 100 °C? (L = 2 260 000 J/kg)",
+      "steps": [
+        "$Q = mL = 0.5 \\times 2\\,260\\,000$.",
+        "= 1 130 000 J."
+      ],
+      "answer": "1.13 MJ: over twice the energy to heat it from 20 °C"
+    },
+    {
+      "title": "Ice to warm water",
+      "situation": "How much energy turns 0.1 kg of ice at 0 °C into water at 20 °C? The specific heat capacity of water is 4200 J/(kg °C).",
+      "steps": [
+        "Melt: $0.1 \\times 334\\,000 = 33\\,400$ J.",
+        "Warm: $0.1 \\times 4200 \\times 20 = 8400$ J.",
+        "Total: 41 800 J."
+      ],
+      "answer": "41.8 kJ",
+      "commonSlip": "Forgetting the melting step."
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w26-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "How much energy is needed to melt 0.5 kg of ice at 0 °C? (L = 334 000 J/kg)",
+      "answer": {
+        "value": 167000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*334000",
+      "hints": [
+        "$Q = mL$.",
+        "$0.5 \\times 334\\,000$.",
+        "167 000 J.",
+        "Q = 167 kJ."
+      ],
+      "solution": "Q = 167 kJ."
+    },
+    {
+      "id": "g9-w26-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "How much energy is needed to turn 0.2 kg of water at 100 °C into steam? (L = 2 260 000 J/kg)",
+      "answer": {
+        "value": 452000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.2*2260000",
+      "hints": [
+        "$Q = mL$.",
+        "$0.2 \\times 2\\,260\\,000$.",
+        "452 000 J.",
+        "Q = 452 kJ."
+      ],
+      "solution": "Q = 452 kJ."
+    },
+    {
+      "id": "g9-w26-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "While a pan of water boils steadily on the stove, what happens to its temperature?",
+      "options": [
+        {
+          "text": "It stays at 100 °C",
+          "correct": true,
+          "feedback": "Yes: the energy goes into turning water into steam."
+        },
+        {
+          "text": "It keeps rising",
+          "feedback": "Not while it is boiling.",
+          "misconception": "If you keep heating boiling water, its temperature keeps rising."
+        },
+        {
+          "text": "It slowly falls",
+          "feedback": "No: energy is still going in."
+        },
+        {
+          "text": "It goes up and down",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Where does the energy go during boiling?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "It stays at 100 °C."
+    },
+    {
+      "id": "g9-w26-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o3",
+      "prompt": "On a heating curve (temperature against time) for ice heated steadily until it boils, what do the flat sections show?",
+      "options": [
+        {
+          "text": "Changes of state (melting and boiling)",
+          "correct": true,
+          "feedback": "Yes: energy goes in, but the temperature doesn't change."
+        },
+        {
+          "text": "Times when the heater was switched off",
+          "feedback": "The heater stays on."
+        },
+        {
+          "text": "The substance cooling down",
+          "feedback": "Cooling would make the graph fall."
+        },
+        {
+          "text": "Faster heating",
+          "feedback": "Faster heating gives steeper slopes, not flat ones."
+        }
+      ],
+      "hints": [
+        "When does energy go in without raising the temperature?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Changes of state."
+    },
+    {
+      "id": "g9-w26-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "A 3 kW kettle keeps water boiling at 100 °C for 2 minutes. What mass of water boils away? (L = 2 260 000 J/kg)",
+      "answer": {
+        "value": 0.1593,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "3000*120/2260000",
+      "hints": [
+        "Energy: $3000 \\times 120 = 360\\,000$ J.",
+        "$m = Q/L$.",
+        "$360\\,000/2\\,260\\,000$.",
+        "About 0.16 kg."
+      ],
+      "solution": "m ≈ 0.16 kg."
+    },
+    {
+      "id": "g9-w26-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "How much energy turns 0.2 kg of ice at 0 °C into water at 30 °C? (L = 334 000 J/kg) The specific heat capacity of water is 4200 J/(kg °C).",
+      "answer": {
+        "value": 92000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.2*334000 + 0.2*4200*30",
+      "hints": [
+        "Two steps: melt, then warm.",
+        "Melt: $0.2 \\times 334\\,000 = 66\\,800$ J.",
+        "Warm: $0.2 \\times 4200 \\times 30 = 25\\,200$ J.",
+        "Total 92 000 J."
+      ],
+      "solution": "92 kJ."
+    },
+    {
+      "id": "g9-w26-p7",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o4",
+      "prompt": "Why does sweating cool you down?",
+      "options": [
+        {
+          "text": "Evaporating sweat takes latent heat from your skin",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Sweat is colder than your skin",
+          "feedback": "It comes out at body temperature."
+        },
+        {
+          "text": "Sweat reflects sunlight",
+          "feedback": "No."
+        },
+        {
+          "text": "Wet skin conducts heat to the air much faster",
+          "feedback": "Evaporation is the main effect."
+        }
+      ],
+      "hints": [
+        "What does a liquid need in order to evaporate?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Evaporation absorbs latent heat."
+    },
+    {
+      "id": "g9-w26-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "Ice is heated steadily, yet while it melts its temperature stays at 0 °C. Explain this using the particle model.",
+      "model": "Temperature depends on the average kinetic energy of the particles. In a solid, the particles are held in place by strong bonds. While the ice melts, the energy supplied is used to break those bonds and move the particles further apart, increasing their potential energy rather than their kinetic energy. Because the average kinetic energy doesn't change, the temperature stays at 0 °C until all the ice has melted.",
+      "rubric": [
+        "Temperature relates to the particles' average kinetic energy.",
+        "Energy is used to break bonds between particles.",
+        "This increases potential energy, not kinetic energy.",
+        "So the temperature stays constant until melting is complete."
+      ],
+      "hints": [
+        "What does temperature measure?",
+        "What holds a solid together?",
+        "Where does the energy go during melting?",
+        "So what happens to the kinetic energy?"
+      ],
+      "solution": "Energy breaks bonds instead of speeding particles up."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w26-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "How much energy is needed to melt 2 kg of ice at 0 °C? (L = 334 000 J/kg)",
+      "answer": {
+        "value": 668000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "2*334000",
+      "hints": [
+        "$Q = mL$.",
+        "$2 \\times 334\\,000$.",
+        "668 000 J.",
+        "668 kJ."
+      ],
+      "solution": "668 kJ."
+    },
+    {
+      "id": "g9-w26-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "While a solid melts, what does the energy supplied do?",
+      "options": [
+        {
+          "text": "Breaks the bonds holding particles in the solid",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Makes the particles move faster",
+          "feedback": "That would raise the temperature.",
+          "misconception": "Melting ice warms up as it melts."
+        },
+        {
+          "text": "Makes the particles bigger",
+          "feedback": "Particles don't grow."
+        },
+        {
+          "text": "Nothing: it is lost",
+          "feedback": "Energy is conserved."
+        }
+      ],
+      "hints": [
+        "Why doesn't the temperature rise?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "It breaks bonds."
+    },
+    {
+      "id": "g9-w26-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "1 000 000 J of energy is supplied to water at 100 °C. What mass boils away? (L = 2 260 000 J/kg)",
+      "answer": {
+        "value": 0.4425,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "1000000/2260000",
+      "hints": [
+        "$m = Q/L$.",
+        "1 000 000/2 260 000.",
+        "About 0.44 kg.",
+        "m ≈ 0.44 kg."
+      ],
+      "solution": "m ≈ 0.44 kg."
+    },
+    {
+      "id": "g9-w26-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o4",
+      "prompt": "Why does a wet T-shirt dry faster on a windy day?",
+      "options": [
+        {
+          "text": "The wind carries away water vapour, so more water can evaporate",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Wind is always warmer",
+          "feedback": "Not necessarily."
+        },
+        {
+          "text": "Wind pushes the water out of the fabric",
+          "feedback": "Evaporation, not pushing, dries it."
+        },
+        {
+          "text": "Wind adds latent heat",
+          "feedback": "Not directly."
+        }
+      ],
+      "hints": [
+        "What slows evaporation down?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Wind removes the vapour."
+    }
+  ],
+  "prediction": {
+    "control": "insulation",
+    "setup": "The temperatures stay fixed. You will change the amount of insulation.",
+    "explain": "Insulation slows the flow of heat. That's why an insulated cool box keeps ice frozen for longer: energy reaches the ice more slowly, so it takes longer to supply the latent heat needed to melt it."
+  },
+  "investigation": {
+    "question": "How does the time ice takes to melt depend on the mass of ice?",
+    "independent": "Mass of ice (g)",
+    "dependent": "Time until completely melted (min)",
+    "controlled": [
+      "Same cups and the same room",
+      "Ice from the same freezer",
+      "Cups away from sunlight and heaters"
+    ],
+    "method": [
+      "Weigh different amounts of ice (for example 20, 40, 60, 80 and 100 g) into identical cups.",
+      "Start a timer and check every few minutes.",
+      "Record when the last ice in each cup has melted.",
+      "Note the room temperature."
+    ],
+    "safety": "Wipe up any spills. No hazards beyond a wet floor.",
+    "columns": [
+      {
+        "name": "Mass of ice",
+        "unit": "g"
+      },
+      {
+        "name": "Melting time",
+        "unit": "min"
+      }
+    ],
+    "analysis": "Fit a straight line through the origin. If heat flows into each cup at roughly the same rate, the melting time should be proportional to the mass, because the energy needed is $mL$. Why might big lumps of ice melt more slowly than this predicts?"
+  },
+  "vocabulary": [
+    [
+      "Latent heat",
+      "Energy taken in or given out during a change of state, with no change in temperature."
+    ],
+    [
+      "Specific latent heat of fusion",
+      "Energy needed to melt 1 kg of a solid at its melting point."
+    ],
+    [
+      "Specific latent heat of vaporisation",
+      "Energy needed to boil 1 kg of a liquid at its boiling point."
+    ],
+    [
+      "Change of state",
+      "Melting, freezing, boiling, condensing or subliming."
+    ],
+    [
+      "Heating curve",
+      "A graph of temperature against time as a substance is heated; flat parts show changes of state."
+    ],
+    [
+      "Evaporation",
+      "Particles escaping from the surface of a liquid, which cools what is left."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why steam at 100 °C causes worse burns than boiling water at 100 °C.",
+    "a": "Asha: \"When steam condenses on your skin, it releases its large latent heat of vaporisation as well as cooling down, so much more energy reaches your skin.\"",
+    "b": "Ben: \"Steam is hotter than boiling water.\"",
+    "better": "a",
+    "why": "Asha is right. Both are at 100 °C; the extra 2.26 MJ per kilogram released when steam condenses is what makes steam burns so serious.",
+    "misconception": "Steam at 100 °C and water at 100 °C cause equally bad burns."
+  },
+  "puzzle": {
+    "question": "Clay water pots (matkas) keep drinking water noticeably cooler than the surrounding air in hot, dry weather. How do they work, and why do they work less well in humid weather?",
+    "approach": "The unglazed clay is porous, so water slowly seeps through to the outer surface and evaporates. Evaporation takes latent heat from the pot and the water inside, cooling them below the air temperature. In humid air, there's already a lot of water vapour, so evaporation is slower and the cooling effect is weaker."
+  }
+}

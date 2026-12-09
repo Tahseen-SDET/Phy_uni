@@ -1,0 +1,495 @@
+{
+  "id": "g9-w28",
+  "year": "g9",
+  "week": 28,
+  "title": "Heat exchange",
+  "unit": "Thermal physics",
+  "sim": "heat",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "covers": [
+    "th.mixing"
+  ],
+  "prerequisites": [
+    "th.shc",
+    "th.latent"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain thermal equilibrium: heat flows from hot to cold until the temperatures are equal."
+    },
+    {
+      "id": "o2",
+      "text": "I can use 'heat lost = heat gained' to find the final temperature in a mixing problem."
+    },
+    {
+      "id": "o3",
+      "text": "I can include melting ice in heat-exchange calculations."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how insulation reduces heat transfer."
+    }
+  ],
+  "hook": {
+    "question": "You mix 1 kg of water at 80 °C with 1 kg of water at 20 °C. What will the final temperature be? Guess before reading on.",
+    "reveal": "50 °C, exactly halfway, because the masses and materials are equal. The hot water loses exactly as much energy as the cold water gains."
+  },
+  "coreIdea": "When a hot object and a cold one are in contact, energy flows from hot to cold until they reach the same temperature: **thermal equilibrium**. If no energy escapes to the surroundings, the energy lost by the hot object equals the energy gained by the cold one:\\n\\n$$m_1 c_1 (T_1 - T_f) = m_2 c_2 (T_f - T_2)$$\\n\\nSolve this for the final temperature $T_f$. If one of the objects is ice, add the latent heat needed to melt it. Insulation, such as foam, trapped air or a vacuum, slows the heat flow so that hot things stay hot and cold things stay cold.",
+  "explanation": [
+    "Write the energy lost by the hot object: $m_1 c_1 (T_1 - T_f)$.",
+    "Write the energy gained by the cold object: $m_2 c_2 (T_f - T_2)$.",
+    "Set them equal (no losses) and solve for $T_f$.",
+    "For the same substance, this simplifies to a weighted average: $T_f = \\dfrac{m_1T_1 + m_2T_2}{m_1 + m_2}$.",
+    "With ice at 0 °C: energy gained by the ice $= mL + mc(T_f - 0)$."
+  ],
+  "keyEquations": [
+    {
+      "tex": "m_1 c_1 (T_1 - T_f) = m_2 c_2 (T_f - T_2)",
+      "meaning": "Heat lost = heat gained."
+    },
+    {
+      "tex": "T_f = \\dfrac{m_1T_1 + m_2T_2}{m_1 + m_2}",
+      "meaning": "Same substance only."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Cold flows into warm things to cool them down.",
+      "whyWrong": "Only energy flows, and it always flows from hot to cold. Ice cools a drink because energy flows from the drink into the ice."
+    },
+    {
+      "id": "m2",
+      "claim": "Mixing equal amounts of hot and cold always gives the average temperature.",
+      "whyWrong": "Only for equal masses of the same substance. If one has a higher specific heat capacity, the final temperature ends up closer to its starting temperature."
+    },
+    {
+      "id": "m3",
+      "claim": "Two objects at the same temperature contain the same thermal energy.",
+      "whyWrong": "Thermal energy also depends on mass and material. At equilibrium the temperatures match, not the energies."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Mixing water",
+      "situation": "2 kg of water at 70 °C is mixed with 3 kg of water at 20 °C. What is the final temperature?",
+      "steps": [
+        "Same substance: $T_f = (2 \\times 70 + 3 \\times 20)/(2 + 3)$.",
+        "= 200/5 = 40 °C."
+      ],
+      "answer": "40 °C"
+    },
+    {
+      "title": "Hot iron into water",
+      "situation": "A 0.5 kg iron block (c = 450 J/(kg °C)) at 100 °C is dropped into 1.0 kg of water at 20 °C. What is the final temperature? The specific heat capacity of water is 4200 J/(kg °C).",
+      "steps": [
+        "$0.5 \\times 450 \\times (100 - T) = 1.0 \\times 4200 \\times (T - 20)$.",
+        "$22\\,500 - 225T = 4200T - 84\\,000$.",
+        "$106\\,500 = 4425T$, so $T \\approx 24$ °C."
+      ],
+      "answer": "About 24 °C",
+      "commonSlip": "Forgetting that the water's huge heat capacity keeps the final temperature close to 20 °C."
+    },
+    {
+      "title": "Ice in water",
+      "situation": "0.05 kg of ice at 0 °C is added to 0.5 kg of water at 30 °C. What is the final temperature? (L = 334 000 J/kg) The specific heat capacity of water is 4200 J/(kg °C).",
+      "steps": [
+        "Energy gained by ice: $0.05 \\times 334\\,000 + 0.05 \\times 4200 \\times T = 16\\,700 + 210T$.",
+        "Energy lost by water: $0.5 \\times 4200 \\times (30 - T) = 63\\,000 - 2100T$.",
+        "$63\\,000 - 2100T = 16\\,700 + 210T$, so $T \\approx 20$ °C."
+      ],
+      "answer": "About 20 °C"
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-w28-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.mixing",
+      "outcome": "o2",
+      "prompt": "1 kg of water at 60 °C is mixed with 1 kg of water at 20 °C. What is the final temperature?",
+      "answer": {
+        "value": 40,
+        "unit": "°C",
+        "tolerance": 0.02
+      },
+      "check": "(1*60+1*20)/2",
+      "hints": [
+        "Equal masses of the same substance.",
+        "The final temperature is halfway.",
+        "(60 + 20)/2.",
+        "40 °C."
+      ],
+      "solution": "40 °C."
+    },
+    {
+      "id": "g9-w28-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.mixing",
+      "outcome": "o2",
+      "prompt": "2 kg of water at 80 °C is mixed with 6 kg of water at 20 °C. What is the final temperature?",
+      "answer": {
+        "value": 35,
+        "unit": "°C",
+        "tolerance": 0.02
+      },
+      "check": "(2*80+6*20)/(2+6)",
+      "hints": [
+        "$T_f = (m_1T_1 + m_2T_2)/(m_1 + m_2)$.",
+        "$(160 + 120)/8$.",
+        "35 °C.",
+        "35 °C."
+      ],
+      "solution": "35 °C."
+    },
+    {
+      "id": "g9-w28-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.mixing",
+      "outcome": "o1",
+      "prompt": "Hot tea is poured into a cold mug. Which way does energy flow?",
+      "options": [
+        {
+          "text": "From the tea to the mug, until they reach the same temperature",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "From the mug to the tea: 'cold' flows into the tea",
+          "feedback": "Only energy flows, from hot to cold.",
+          "misconception": "Cold flows into warm things to cool them down."
+        },
+        {
+          "text": "Both ways equally, all the time",
+          "feedback": "There is a net flow from hot to cold."
+        },
+        {
+          "text": "No energy flows",
+          "feedback": "They're at different temperatures."
+        }
+      ],
+      "hints": [
+        "Energy always flows from hot to cold.",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "From tea to mug."
+    },
+    {
+      "id": "g9-w28-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.mixing",
+      "outcome": "o2",
+      "prompt": "A 0.2 kg copper block (c = 385 J/(kg °C)) at 100 °C is placed in 0.5 kg of water at 20 °C. Ignoring losses, what is the final temperature? The specific heat capacity of water is 4200 J/(kg °C).",
+      "answer": {
+        "value": 22.83,
+        "unit": "°C",
+        "tolerance": 0.02
+      },
+      "check": "(0.2*385*100 + 0.5*4200*20)/(0.2*385 + 0.5*4200)",
+      "hints": [
+        "Heat lost by copper = heat gained by water.",
+        "$0.2 \\times 385 \\times (100 - T) = 0.5 \\times 4200 \\times (T - 20)$.",
+        "$7700 - 77T = 2100T - 42\\,000$.",
+        "$49\\,700 = 2177T$, so $T \\approx 22.8$ °C."
+      ],
+      "solution": "T ≈ 22.8 °C."
+    },
+    {
+      "id": "g9-w28-p5",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.mixing",
+      "outcome": "o3",
+      "prompt": "0.1 kg of ice at 0 °C is added to 1.0 kg of water at 40 °C. What is the final temperature once all the ice has melted? (L = 334 000 J/kg) The specific heat capacity of water is 4200 J/(kg °C).",
+      "answer": {
+        "value": 29.13,
+        "unit": "°C",
+        "tolerance": 0.02
+      },
+      "check": "(1.0*4200*40 - 0.1*334000)/(1.0*4200 + 0.1*4200)",
+      "hints": [
+        "The ice must melt and then warm up to the final temperature.",
+        "Gained by ice: $33\\,400 + 0.1 \\times 4200 \\times T$.",
+        "Lost by water: $1.0 \\times 4200 \\times (40 - T)$.",
+        "$168\\,000 - 4200T = 33\\,400 + 420T$, so $T \\approx 29.1$ °C."
+      ],
+      "solution": "T ≈ 29.1 °C."
+    },
+    {
+      "id": "g9-w28-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.mixing",
+      "outcome": "o2",
+      "prompt": "Equal masses of water at 80 °C and cooking oil at 20 °C (with half water's specific heat capacity) are mixed. What is the final temperature?",
+      "options": [
+        {
+          "text": "Higher than 50 °C",
+          "correct": true,
+          "feedback": "Yes: water holds twice as much energy per degree, so the mixture ends up closer to 80 °C. (It's 60 °C.)"
+        },
+        {
+          "text": "Exactly 50 °C",
+          "feedback": "That's only for equal masses of the same substance.",
+          "misconception": "Mixing equal amounts of hot and cold always gives the average temperature."
+        },
+        {
+          "text": "Lower than 50 °C",
+          "feedback": "The water has the bigger heat capacity, and it started hot."
+        },
+        {
+          "text": "It depends on which you pour first",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Which liquid stores more energy per degree?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Above 50 °C (60 °C)."
+    },
+    {
+      "id": "g9-w28-p7",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.mixing",
+      "outcome": "o4",
+      "prompt": "Why does a vacuum flask keep drinks hot for hours?",
+      "options": [
+        {
+          "text": "The vacuum stops conduction and convection, and silvered walls reduce radiation",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The flask generates heat",
+          "feedback": "It has no energy source."
+        },
+        {
+          "text": "The vacuum is very hot",
+          "feedback": "A vacuum has no temperature to speak of."
+        },
+        {
+          "text": "Plastic lids are magnetic",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "Which ways can heat be transferred?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "It blocks conduction, convection and radiation."
+    },
+    {
+      "id": "g9-w28-p8",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.mixing",
+      "outcome": "o2",
+      "prompt": "Explain how you could use the method of mixtures to measure the specific heat capacity of a metal.",
+      "model": "Weigh the metal block and heat it in boiling water until it is at 100 °C. Weigh some cold water into an insulated cup and measure its temperature. Quickly move the hot metal into the cup, stir, and record the highest steady temperature $T_f$. Assuming no losses, heat lost by the metal equals heat gained by the water: $m_m c_m (100 - T_f) = m_w c_w (T_f - T_w)$. Solve for $c_m$. Heat lost while moving the block makes the result less accurate, so move it quickly and insulate the cup.",
+      "rubric": [
+        "Heat the metal to a known temperature (in boiling water).",
+        "Add it to a known mass of water at a measured temperature, in an insulated cup.",
+        "Record the final temperature.",
+        "Use heat lost = heat gained to calculate c of the metal."
+      ],
+      "hints": [
+        "How can you get the metal to a known temperature?",
+        "What do you measure about the water?",
+        "What equation links the two?",
+        "What makes the result less accurate?"
+      ],
+      "solution": "Heat lost by metal = heat gained by water."
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w28-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.mixing",
+      "outcome": "o2",
+      "prompt": "3 kg of water at 50 °C is mixed with 1 kg of water at 10 °C. What is the final temperature?",
+      "answer": {
+        "value": 40,
+        "unit": "°C",
+        "tolerance": 0.02
+      },
+      "check": "(3*50+1*10)/4",
+      "hints": [
+        "$T_f = (3 \\times 50 + 1 \\times 10)/4$.",
+        "160/4.",
+        "40 °C.",
+        "40 °C."
+      ],
+      "solution": "40 °C."
+    },
+    {
+      "id": "g9-w28-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.mixing",
+      "outcome": "o1",
+      "prompt": "What does 'thermal equilibrium' mean?",
+      "options": [
+        {
+          "text": "There is no net heat flow, because the objects are at the same temperature",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The objects contain the same thermal energy",
+          "feedback": "Same temperature, not same energy.",
+          "misconception": "Two objects at the same temperature contain the same thermal energy."
+        },
+        {
+          "text": "All heat has been destroyed",
+          "feedback": "No."
+        },
+        {
+          "text": "Both objects are at 0 °C",
+          "feedback": "No."
+        }
+      ],
+      "hints": [
+        "When does heat stop flowing?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Same temperature, no net flow."
+    },
+    {
+      "id": "g9-w28-e3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.mixing",
+      "outcome": "o2",
+      "prompt": "0.5 kg of water at 90 °C is mixed with 0.5 kg of water at 30 °C. What is the final temperature?",
+      "answer": {
+        "value": 60,
+        "unit": "°C",
+        "tolerance": 0.02
+      },
+      "check": "(90+30)/2",
+      "hints": [
+        "Equal masses, same substance.",
+        "Halfway.",
+        "60 °C.",
+        "60 °C."
+      ],
+      "solution": "60 °C."
+    },
+    {
+      "id": "g9-w28-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.mixing",
+      "outcome": "o3",
+      "prompt": "Ice at 0 °C cools a drink more than the same mass of cold water at 0 °C. Why?",
+      "options": [
+        {
+          "text": "The ice must also absorb latent heat to melt",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Ice is colder than 0 °C water",
+          "feedback": "They're both at 0 °C."
+        },
+        {
+          "text": "Ice is denser",
+          "feedback": "Ice is less dense."
+        },
+        {
+          "text": "Water can't absorb heat",
+          "feedback": "It can."
+        }
+      ],
+      "hints": [
+        "What extra energy does ice need?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Latent heat of melting."
+    }
+  ],
+  "prediction": {
+    "control": "cool",
+    "setup": "The warm side and the insulation stay fixed. You will change the temperature of the cool side.",
+    "explain": "Heat flow depends on the temperature difference. As the cool side gets closer to the warm side's temperature, heat flows more slowly; at equal temperatures (thermal equilibrium) the net flow stops."
+  },
+  "investigation": {
+    "question": "How does the final temperature of a mixture depend on how much hot water you add?",
+    "independent": "Mass of hot water added (g)",
+    "dependent": "Final temperature (°C)",
+    "controlled": [
+      "Same starting mass (200 g) and temperature of cold water",
+      "Same hot-water temperature (about 50 °C)",
+      "Insulated cup, stirred"
+    ],
+    "method": [
+      "Weigh 200 g of cold water into an insulated cup and record its temperature.",
+      "Weigh out a known mass of hot water at about 50 °C and record its temperature.",
+      "Pour it in, stir, and record the final temperature.",
+      "Repeat with 50, 100, 150, 200 and 250 g of hot water."
+    ],
+    "safety": "Use water no hotter than about 50 °C and let an adult handle the kettle.",
+    "columns": [
+      {
+        "name": "Mass of hot water",
+        "unit": "g"
+      },
+      {
+        "name": "Final temperature",
+        "unit": "°C"
+      }
+    ],
+    "analysis": "This isn't a straight line or a power law. For each row, work out the predicted $T_f = \\dfrac{m_hT_h + m_cT_c}{m_h + m_c}$ and compare it with your measurement. Are your measured values a little lower? That's energy lost to the cup and the air."
+  },
+  "vocabulary": [
+    [
+      "Thermal equilibrium",
+      "The state when objects in contact are at the same temperature, so no net heat flows."
+    ],
+    [
+      "Heat exchange",
+      "Energy moving from hotter objects to colder ones."
+    ],
+    [
+      "Method of mixtures",
+      "Finding a specific heat capacity by mixing and using heat lost = heat gained."
+    ],
+    [
+      "Insulation",
+      "Material that slows heat transfer."
+    ],
+    [
+      "Heat capacity",
+      "The energy needed to raise a whole object by 1 °C: $mc$."
+    ],
+    [
+      "Conduction",
+      "Heat transfer through a material by particles passing on vibrations."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain why a metal spoon at room temperature feels colder than a wooden spoon at the same temperature.",
+    "a": "Asha: \"Metal conducts heat away from my hand much faster, so my skin cools faster. I feel how fast heat leaves my hand, not the spoon's temperature.\"",
+    "b": "Ben: \"The metal spoon is actually colder than the wooden one.\"",
+    "better": "a",
+    "why": "Asha is right. Both spoons are at room temperature. Metal is a much better conductor, so it draws heat from your skin faster, and your skin senses that heat loss as cold."
+  },
+  "puzzle": {
+    "question": "A swimming pool at 26 °C feels cold when you get in, but air at 26 °C feels pleasantly warm. Why?",
+    "approach": "Your skin is at about 33 °C, so you lose heat to both. Water conducts heat about 25 times better than air and has a far higher heat capacity, so it carries heat away from your body much faster. What you feel as 'cold' is the rate of heat loss, not the temperature itself."
+  }
+}
