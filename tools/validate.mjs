@@ -81,7 +81,7 @@ if (has('content/weeks')) {
       if (pk.review.status === 'published' && (!pk.review.reviewer || !pk.review.date)) err(where, 'published packs need a reviewer and a date');
       for (const id of [...pk.covers, ...pk.prerequisites]) if (graph && !nodeIds.has(id)) err(where, `unknown graph node "${id}"`);
       const outs = pk.outcomes.map(o => o.id);
-      for (const p of [...pk.problems, ...pk.exit]) {
+      for (const p of [...pk.problems, ...pk.exit, ...(pk.problemSet || [])]) {
         if (allIds.has(p.id)) err(where, 'duplicate problem id ' + p.id); allIds.add(p.id);
         if (!p.id.startsWith(pk.id + '-')) err(where, `problem id ${p.id} should start with ${pk.id}-`);
         checkProblem(`${where} ${p.id}`, p, outs);

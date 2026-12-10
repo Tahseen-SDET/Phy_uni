@@ -61,3 +61,7 @@ You can also edit the JSON files directly; if you do, stop using `build_packs.py
 | explain | writes, then self-marks against a rubric | `model`, `rubric` |
 
 All problems take 2–4 `hints`; the last rung should be the full solution.
+
+## Problem sets (BSc and above)
+
+From BSc Year 1, Day 5 of each pack week has a marked **problem set**, due that Friday in the learner's calendar. By default it is built from the week's harder practice problems plus two from the week before. To write a dedicated set, add a `problemSet` array to the pack, using the same problem format, with ids ending `-s1`, `-s2`, … (for example `ug1-w03-s2`). The validator checks them like any other problem.

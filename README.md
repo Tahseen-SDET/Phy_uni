@@ -33,9 +33,15 @@ The build writes two things to `dist/`:
 | 2 | Prerequisite map (98 topics, 141 links), mastery tracking, exit checks that gate week completion, adaptive placement test, gap-repair bridges, spaced review, term exams and year final | `content/graph.json`, `content/placement.json`, `features/` |
 | 3 | Data notebook with linear, proportional and power-law fits; 7 phone-sensor labs; 8 historic experiments; weekly judge-the-explanation and open puzzle; research studio for BSc 3 to PhD | `features/notebook.js`, `sensors.js`, `labsView.js`, `research.js`, `content/labs.json`, `content/historic/` |
 | 4 | Credits and printable transcript, electives (BSc 3 and MSc 2), thesis milestones with file attachments | `features/credits.js`, `content/electives.json` |
+| 4.1 | AI tutor on practice problems, using the family's own Anthropic API key: guides without giving unsolved answers, child-safety rules, answer-leak guard, daily limit, every chat kept for the parent | `features/tutor.js`, `core/family.js` |
+| 4.4 | Recorded viva: record answers to viva questions, play back, self-mark against a checklist, mark as reviewed | `features/research.js` |
+| 4.5 | Google Drive sync (private app-data folder in the family's own Drive) and a parent view of every learner | `features/sync.js`, `engine/syncmerge.js` |
+| 2.6 | Weekly marked problem sets for BSc and above, due Friday, late flagged, counted in the unit grade | `features/problemSets.js` |
+| 0.3 | Hosted site loads each year's packs on first use and keeps them offline; the single file still has everything | `core/content.js`, `tools/build.mjs` |
+| 3 | Python lab: JupyterLite built into the hosted site, with a starter notebook for fitting your own data; works offline after the first visit | `tools/build_lab.sh`, `tools/jupyterlite/` |
 | — | Honest labelling: years without packs are marked "Syllabus preview" and their template text is folded away | `features/preview.js` |
 
-Not built (by choice): the AI tutor (Phase 4.1) and cloud sync (Phase 4.5). Both need a server, an API key and a children's-privacy review.
+The tutor and sync need no server: see **`FAMILY_SETUP.md`** for the parent PIN, the tutor key and the one-time Google setup. Both are optional and off until a parent switches them on.
 
 ## Project layout
 
@@ -68,6 +74,13 @@ The legacy app still draws every page. `src/app/main.js` loads first-class v4 co
 | `python3 e2e/phone.py dist/site` | Phone check of the hosted build, emulating an Android phone and an iPhone: fits the screen, installs to the home screen, starts offline, and records with the motion sensor (including the motion-permission prompt) |
 | `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers all 432 Grade 9 problems through the UI and confirms each is accepted |
 | `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors |
+| `python3 e2e/tutor.py dist/Pocket_Uni.html` | AI tutor against a stand-in API: PIN and key, what the tutor is told, answer-leak guard, limits, errors, offline, parent view |
+| `python3 e2e/sync.py dist/site` | Drive sync between two devices against a stand-in Google Drive: merging, the different-learner guard, parent view, expired sign-in |
+| `python3 e2e/psets.py dist/Pocket_Uni.html` | BSc problem sets: due date, marking, late flag, transcript |
+| `python3 e2e/viva.py dist/Pocket_Uni.html` | Recorded viva with a fake microphone: record, play back, self-mark, delete, refused microphone |
+| `python3 e2e/lab.py dist/site` | Python lab: opens the starter notebook, works offline, leaves the app's offline support intact (`RUN_KERNEL=1` also runs the Python, as CI does) |
+
+The Python lab is built separately: `pip install jupyterlite-core==0.8.8 jupyterlite-pyodide-kernel==0.8.8 jupyter-server`, then `npm run lab` (after `npm run build`). CI does this on every push.
 | `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text |
 
 On Windows, type `python` where these docs say `python3` (for example `python tools/packs/build_packs.py`).
