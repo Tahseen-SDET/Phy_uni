@@ -118,3 +118,28 @@
   .card{box-shadow:none!important;break-inside:avoid}
   #view-transcript select,#view-transcript .pu-field{display:none}
 }
+
+/* ---------- AI tutor ---------- */
+.pu-sheet{position:fixed;inset:0;z-index:80;background:rgba(10,20,40,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.pu-sheet-card{background:var(--card,#fff);color:inherit;width:min(640px,100%);max-height:min(88vh,760px);display:flex;flex-direction:column;gap:8px;border-radius:20px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+@media (min-width:900px){.pu-sheet{align-items:center}}
+.pu-sheet-head{display:flex;align-items:center;gap:8px}.pu-sheet-head .pf-btn{margin-left:auto}
+.pu-chat-q{max-height:96px;overflow:auto;padding:8px 10px;border-radius:12px;background:rgba(99,102,241,.07)}
+.pu-chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:120px;padding:4px 2px}
+.pu-msg{padding:9px 12px;border-radius:14px;max-width:88%;line-height:1.45;word-wrap:break-word}
+.pu-msg p{margin:0}
+.pu-msg.ai{background:rgba(99,102,241,.1);align-self:flex-start;border-bottom-left-radius:4px}
+.pu-msg.me{background:#4f46e5;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.pu-convo .pu-msg.me{background:rgba(79,70,229,.14);color:inherit}
+.pu-typing{opacity:.7;font-style:italic}
+.pu-chat-form{display:flex;gap:8px;align-items:flex-end}.pu-chat-form textarea{flex:1;min-height:44px;resize:vertical;border-radius:12px;padding:8px 10px;font:inherit;border:1px solid rgba(0,0,0,.15)}
+.pu-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.pu-form-grid label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92em}
+.pu-form-grid input,.pu-form-grid select,.pu-family input{padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,.15);font:inherit}
+.pu-convo{border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:8px 12px;margin:8px 0}.pu-convo summary{cursor:pointer;font-weight:600}
+.pu-convo .pu-msg{max-width:100%;margin:6px 0}
+:root[data-theme="dark"] .pu-sheet-card{background:#141b2d}
+:root[data-theme="dark"] .pu-chat-form textarea,:root[data-theme="dark"] .pu-form-grid input,:root[data-theme="dark"] .pu-form-grid select,:root[data-theme="dark"] .pu-family input{background:#0f1524;color:inherit;border-color:rgba(255,255,255,.15)}
+@media print{.pu-tutor-btn,.pu-sheet{display:none!important}}
+body:has(#puTutor) .back-to-top{display:none!important}
+.pu-sheet{z-index:1000}

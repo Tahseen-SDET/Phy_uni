@@ -16,6 +16,8 @@ import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
 import { migrateLegacySave, validateBackup } from './core/migrate.js';
 import { instance as problemInstance } from './engine/problems.js';
+import * as tutor from './features/tutor.js';
+import * as family from './core/family.js';
 
 loadContent();
 const PU = window.PU = {
@@ -25,7 +27,8 @@ const PU = window.PU = {
   renderClass: () => renderPackClass(),
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
-  problems: { instance: problemInstance }
+  problems: { instance: problemInstance },
+  tutor, family
 };
 
 // The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.
@@ -56,7 +59,7 @@ function after(view) {
     if (view === 'lab') setTimeout(enhanceLab, 0);
     if (view === 'atlas') enhanceAtlas();
     if (view === 'grades') enhanceGrades(v);
-    if (view === 'settings') enhanceSettings(v);
+    if (view === 'settings') { enhanceSettings(v); tutor.enhanceFamilySettings(v); }
     if (view === 'catalog') enhanceCatalog(v);
     renderFormulas(v);
   } catch (e) { console.error('Pocket Uni enhancement failed on', view, e); }

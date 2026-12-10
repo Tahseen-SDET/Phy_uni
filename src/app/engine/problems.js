@@ -7,6 +7,9 @@ import { attemptScore, scheduleReview, seededShuffle } from './mastery.js';
 import { SHAPES, SHAPE_NAME } from './shapes.js';
 
 const INST = new Map();
+// Other features (the AI tutor) add buttons to a problem card's actions: each hook returns HTML for an instance.
+export const ACTION_HOOKS = [];
+const hookHtml = inst => inst.mode === 'exam' ? '' : ACTION_HOOKS.map(f => { try { return f(inst) || ''; } catch (e) { return ''; } }).join('');
 const HINT_WAIT = 60000;
 const TYPE_LABEL = { numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain' };
 
@@ -18,7 +21,7 @@ export function renderProblem(problem, opts = {}) {
   const prev = INST.get(iid);
   const inst = prev && prev.problem === problem ? prev : {
     iid, problem, mode, ctx: opts.ctx || {}, attempts: 0, hints: 0, sinceHint: 0, lastHintAt: Date.now(), startedAt: Date.now(),
-    solved: false, solutionViewed: false, eventId: null, selected: null, order: null, wrong: 0, ticked: [], explainOpen: false, text: ''
+    solved: false, solutionViewed: false, eventId: null, selected: null, order: null, wrong: 0, ticked: [], explainOpen: false, text: '', history: []
   };
   if (problem.type === 'order' && !inst.order) {
     const idx = problem.items.map((_, i) => i);
@@ -66,11 +69,11 @@ function rubricHtml(inst) {
 
 function actionsHtml(inst) {
   const p = inst.problem;
-  if (inst.solved) return `<div class="pu-actions"><span class="small muted">${inst.mode === 'review' ? 'Review done.' : 'Solved. Try the next one.'}</span></div>`;
+  if (inst.solved) return `<div class="pu-actions"><span class="small muted">${inst.mode === 'review' ? 'Review done.' : 'Solved. Try the next one.'}</span>${hookHtml(inst)}</div>`;
   if (p.type === 'explain') {
-    return `<div class="pu-actions">${inst.explainOpen ? '' : `<button type="button" class="btn sm" data-pu-compare>Compare with the model answer</button><span class="small muted">The model answer opens only after you have written at least two sentences.</span>`}${hintBtn(inst)}</div>`;
+    return `<div class="pu-actions">${inst.explainOpen ? '' : `<button type="button" class="btn sm" data-pu-compare>Compare with the model answer</button><span class="small muted">The model answer opens only after you have written at least two sentences.</span>`}${hintBtn(inst)}${hookHtml(inst)}</div>`;
   }
-  return `<div class="pu-actions"><span class="small muted pu-sure">How sure are you?</span><button type="button" class="btn sm" data-pu-check="sure">Check · sure</button><button type="button" class="btn sm outline" data-pu-check="unsure">Check · unsure</button><button type="button" class="btn sm outline" data-pu-check="guess">Check · guessing</button>${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}</div>`;
+  return `<div class="pu-actions"><span class="small muted pu-sure">How sure are you?</span><button type="button" class="btn sm" data-pu-check="sure">Check · sure</button><button type="button" class="btn sm outline" data-pu-check="unsure">Check · unsure</button><button type="button" class="btn sm outline" data-pu-check="guess">Check · guessing</button>${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
 }
 
 function hintState(inst) {
@@ -85,6 +88,17 @@ function hintBtn(inst) {
   if (!h.show || inst.mode === 'exam') return '';
   const last = h.n === h.total;
   return `<button type="button" class="btn sm outline pu-hint-btn" data-pu-hint ${h.unlocked ? '' : 'disabled'}>💡 ${last ? 'Full solution' : 'Hint'} ${h.n} of ${h.total}${h.unlocked ? '' : ` <span class="small">(try once more or wait ${h.wait}s)</span>`}</button>`;
+}
+
+// Plain-text answer facts for teacher-only use (the AI tutor's private notes).
+export function answerFacts(p) {
+  if (p.type === 'numeric' || p.type === 'estimate') return `${fmt(expectedValue(p))} ${(p.answer && p.answer.unit) || ''}`.trim();
+  if (p.type === 'choice') return 'Correct option: ' + ((p.options.find(o => o.correct) || {}).text || '');
+  if (p.type === 'order') return 'Correct order: ' + p.items.join(' → ');
+  if (p.type === 'spot') return `Faulty line: ${p.wrong + 1} (${p.lines[p.wrong]})`;
+  if (p.type === 'sketch') return 'Correct shape: ' + (SHAPE_NAME[p.answer] || p.answer);
+  if (p.type === 'explain') return 'Model answer: ' + p.model;
+  return '';
 }
 
 function solutionHtml(p) {
@@ -148,6 +162,7 @@ function doCheck(inst, confidence) {
   const res = check(p, resp);
   if (res.status === 'format') { refresh(inst, esc(res.feedback), 'warn'); return; }
   inst.attempts++; inst.sinceHint++;
+  (inst.history || (inst.history = [])).push({ response: shortResp(p, resp), status: res.status, correct: !!res.correct, feedback: String(res.feedback || ''), confidence });
   const flagged = confidence === 'sure' && !res.correct && !['nounit', 'unit'].includes(res.status);
   if (!inst.eventId) {
     const ev = logEvent(inst, { correct: res.correct, attemptNo: 1, confidence, status: res.status, response: shortResp(p, resp), misconception: res.misconception || null, sureWrong: flagged, score: res.correct ? undefined : 0 });

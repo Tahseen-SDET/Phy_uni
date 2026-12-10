@@ -26,7 +26,7 @@ export function emptyV4() {
   return {
     schemaVersion: V4_VERSION, attempts: [], predictions: [], reviewQueue: {}, hooks: {}, misconceptionVotes: {},
     exams: {}, placement: null, notebook: { datasets: {} }, research: {}, electives: {}, thesis: {},
-    puzzles: {}, judges: {}, worked: {}, settings: { showDrafts: true, parentOverride: false }, lastBackup: null, createdAt: Date.now()
+    puzzles: {}, judges: {}, worked: {}, tutor: { sessions: [], daily: {} }, settings: { showDrafts: true, parentOverride: false }, lastBackup: null, createdAt: Date.now()
   };
 }
 
