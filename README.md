@@ -17,12 +17,14 @@ The build writes two things to `dist/`:
 | `dist/Pocket_Uni.html` | The whole app in one file. Open it in any modern browser, even from a USB stick. |
 | `dist/site/` | The same app plus offline support (service worker, manifest, icons). Upload this folder to any static host (GitHub Pages, Netlify) and it installs on phones and works offline. |
 
+**Live site.** Every push to `main` that passes the checks is published automatically to GitHub Pages at <https://tahseen-sdet.github.io/Phy_uni/> by `.github/workflows/ci.yml`. One-time setup: in the repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. To publish again without a new commit, open the **Actions** tab, pick **check and publish**, and click **Run workflow**.
+
 ## What's in v4
 
 | Phase | Feature | Where |
 | --- | --- | --- |
 | 0 | Source project split out of the single file; legacy app rebuilt text-for-text identical to v3.6 (40 views checked) | `src/legacy/`, `content/legacy/`, `tools/extract.mjs` |
-| 0 | Versioned saves (legacy save v3, learner data v4 in IndexedDB), backup format v3 that also accepts v3.6 backups | `src/app/core/migrate.js`, `store.js` |
+| 0 | Versioned saves (legacy save v3, learner data v4 in IndexedDB), backup format v3 that also accepts v3.6 backups; an untouched safety copy is kept before any save is converted, downloadable from Family & Settings | `src/app/core/migrate.js`, `store.js`, `features/settingsExtra.js` |
 | 0 | KaTeX maths, including TeX for the app's existing formulas | `content/formula_tex.json` |
 | 0 | Offline web app, content validator, unit tests, CI | `public/`, `tools/validate.mjs`, `tests/`, `.github/workflows/ci.yml` |
 | 1A | All 36 Grade 9 week packs (432 checked problems), drafted and awaiting teacher review | `content/weeks/g9/`, sources in `tools/packs/` |
@@ -62,6 +64,7 @@ The legacy app still draws every page. `src/app/main.js` loads first-class v4 co
 | `npm run validate` | Schema, recomputes every numeric answer from its `check` expression, units, graph loops, ids, syllabus titles |
 | `npm test` | 28 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations |
 | `python3 e2e/smoke.py dist/Pocket_Uni.html` | 33 end-to-end checks across every v4 feature, desktop and phone |
+| `python3 e2e/migration.py dist/Pocket_Uni.html` | Upgrade safety: a save made by the real v3.6 app is kept as a safety copy before conversion, and that copy restores through Import |
 | `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers all 432 Grade 9 problems through the UI and confirms each is accepted |
 | `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors |
 | `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text |

@@ -1,5 +1,5 @@
 // Settings additions (draft packs, parent override, storage status, placement) and backup reminders.
-import { esc, toast } from '../core/dom.js';
+import { esc, toast, download } from '../core/dom.js';
 import * as store from '../core/store.js';
 
 const BACKUP_EVERY = 14 * 86400000;
@@ -28,11 +28,40 @@ export function enhanceSettings(v) {
   <label class="pu-tick"><input type="checkbox" data-pu-set="parentOverride" ${s.parentOverride ? 'checked' : ''}> <span><strong>Parent override for completing weeks</strong><br><span class="small muted">Normally a week is complete only after its exit check reaches 80%. Turn this on for young children (Nursery to Grade 2), where a parent judges progress instead.</span></span></label>
   <div class="row section"><button class="btn sm outline" data-pu-placement>Retake the placement check</button><button class="btn sm outline" data-export>⬇ Export a backup</button></div>
   <p class="small muted">Learner data: ${store.usingIndexedDb() ? 'stored in this browser\'s IndexedDB' : 'stored in this browser\'s local storage'} · protected from automatic clearing: <span id="puPersisted">${persisted}</span> · last backup: ${d.lastBackup ? new Date(d.lastBackup).toLocaleDateString() : 'never'}.</p>
+  <div id="puSafety"></div>
   <div class="alert"><strong>Reset problem-set data</strong><p class="small" style="margin:6px 0">Deletes this learner's answers, mastery, review queue, exams, predictions, notebook and research studio. Day completion and notes are kept.</p><button class="btn sm outline" data-pu-reset>Reset problem-set data</button></div>`;
   const first = v.querySelector('.card');
   if (first) first.insertAdjacentElement('beforebegin', sec); else v.appendChild(sec);
   if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const el = document.getElementById('puPersisted'); if (el) el.textContent = p ? 'yes' : 'not yet (export backups regularly)'; });
+  showSafetyCopies();
 }
+
+const SAFETY_LABEL = { 'v3.6-save': 'Your progress as it was in v3.6', 'v4-data': 'Problem-set data before its last format upgrade' };
+let safetyCopies = [];
+async function showSafetyCopies() {
+  safetyCopies = await store.getSafetyCopies();
+  const el = document.getElementById('puSafety');
+  if (!el || !safetyCopies.length) return;
+  el.innerHTML = `<div class="note-box section"><strong>Copies saved before upgrades</strong><p class="small muted" style="margin:6px 0">Pocket Uni kept these automatically before converting your saved progress to a newer format. Each downloads as a normal backup file that Import can restore.</p>${safetyCopies.map((c, i) => `<div class="row"><span class="small">${esc(SAFETY_LABEL[c.kind] || c.kind)} · saved ${esc(new Date(c.at).toLocaleDateString())}</span><button class="btn sm outline" data-pu-safety="${i}">⬇ Download</button></div>`).join('')}</div>`;
+}
+
+// Turn a safety copy into a backup file in the same format as Export, so Import accepts it.
+export function safetyCopyAsBackup(c) {
+  const legacy = c.kind === 'v3.6-save' ? c.data : { year: state.year, week: state.week, day: state.day, start: state.start, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, skip: XS.skip, quiz: XS.quiz, lab: XS.lab };
+  const obj = k => (legacy[k] && typeof legacy[k] === 'object' ? legacy[k] : {});
+  return {
+    app: 'Physics Universe Academy', version: c.kind === 'v3.6-save' ? 2 : 3, exported: c.at, learner: currentProfile().name,
+    year: legacy.year || state.year, week: legacy.week || 1, day: legacy.day || 1, start: legacy.start || state.start,
+    done: obj('done'), notes: obj('notes'), ratings: obj('ratings'), attendance: obj('attendance'),
+    skip: typeof legacy.skip === 'string' ? legacy.skip : '', quiz: obj('quiz'), lab: obj('lab'),
+    ...(c.kind === 'v4-data' ? { v4: c.data } : {})
+  };
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pu-safety]'); if (!b) return;
+  const c = safetyCopies[+b.dataset.puSafety]; if (!c) return;
+  download('Pocket_Uni_' + currentProfile().name.replace(/[^\w-]+/g, '_') + '_before_upgrade_' + c.at.slice(0, 10) + '.json', JSON.stringify(safetyCopyAsBackup(c), null, 2), 'application/json');
+});
 
 document.addEventListener('change', e => {
   const t = e.target; if (!t || !t.dataset || !t.dataset.puSet) return;

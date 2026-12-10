@@ -1,7 +1,7 @@
 // v4 learner data: one record per learner profile, kept in IndexedDB (database "pocket-uni"),
 // with a localStorage fallback where IndexedDB is unavailable. Loaded once at start-up into memory;
 // every change is written back (debounced).
-import { migrateV4, emptyV4 } from './migrate.js';
+import { migrateV4, emptyV4, V4_VERSION } from './migrate.js';
 
 const DB = 'pocket-uni', STORE = 'learners', BLOBS = 'files';
 let db = null, data = emptyV4(), profileId = 'main', ready = false, timer = null;
@@ -39,6 +39,9 @@ export async function initStore(pid) {
   db = await openDb();
   let raw = db ? await idb(STORE, 'readonly', s => s.get(profileId)) : undefined;
   if (raw === undefined) { try { raw = JSON.parse(localStorage.getItem(lsKey()) || 'null'); } catch (e) { raw = null; } }
+  if (raw && typeof raw === 'object' && (raw.schemaVersion || 0) < V4_VERSION) {
+    await keepSafetyCopy('v4-data', { fromVersion: raw.schemaVersion || 0, data: raw });
+  }
   data = migrateV4(raw);
   ready = true;
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* ignore */ }
@@ -68,6 +71,38 @@ export function resetData() { data = emptyV4(); return flush(); }
 export async function deleteProfileData(pid) {
   if (db) await idb(STORE, 'readwrite', s => s.delete(pid));
   try { localStorage.removeItem('pu-v4:' + pid); } catch (e) { /* ignore */ }
+  for (const kind of SAFETY_KINDS) {
+    if (db) await idb(BLOBS, 'readwrite', s => s.delete(pid + ':premigrate:' + kind));
+    try { localStorage.removeItem('pu-premigrate:' + pid + ':' + kind); } catch (e) { /* ignore */ }
+  }
+}
+
+// Safety copies: before a save is migrated to a newer format, the untouched old save is kept,
+// so an upgrade can never lose progress. Only the first copy of each kind is kept.
+export const SAFETY_KINDS = ['v3.6-save', 'v4-data'];
+export async function keepSafetyCopy(kind, copy) {
+  const rec = { kind, at: new Date().toISOString(), ...copy };
+  if (db) {
+    const key = profileId + ':premigrate:' + kind;
+    if (await idb(BLOBS, 'readonly', s => s.get(key))) return false;
+    await idb(BLOBS, 'readwrite', s => s.put(rec, key));
+    return true;
+  }
+  try {
+    const k = 'pu-premigrate:' + profileId + ':' + kind;
+    if (localStorage.getItem(k)) return false;
+    localStorage.setItem(k, JSON.stringify(rec)); return true;
+  } catch (e) { return false; }
+}
+export async function getSafetyCopies() {
+  const out = [];
+  for (const kind of SAFETY_KINDS) {
+    let rec;
+    if (db) rec = await idb(BLOBS, 'readonly', s => s.get(profileId + ':premigrate:' + kind));
+    else { try { rec = JSON.parse(localStorage.getItem('pu-premigrate:' + profileId + ':' + kind) || 'null'); } catch (e) { rec = null; } }
+    if (rec) out.push(rec);
+  }
+  return out;
 }
 
 // Files attached to thesis milestones (kept in IndexedDB only).

@@ -1,0 +1,76 @@
+import pathlib
+# Upgrade test: a save written by the real v3.6 app is kept as a safety copy before v4 converts it,
+# and that copy downloads as a backup that Import restores.
+# Usage: python3 e2e/migration.py dist/Pocket_Uni.html [tools/v3.6-original.html]
+import sys, os, json
+from playwright.sync_api import sync_playwright
+
+app = pathlib.Path(sys.argv[1]).resolve().as_uri()
+old = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '..', 'tools', 'v3.6-original.html')).resolve().as_uri()
+fails = []
+def check(cond, msg):
+    print(('PASS ' if cond else 'FAIL ') + msg)
+    if not cond: fails.append(msg)
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    ctx = b.new_context(accept_downloads=True)
+    pg = ctx.new_page()
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('dialog', lambda d: d.accept())
+
+    # 1. Make a save with the original v3.6 app.
+    pg.goto(old); pg.wait_for_timeout(600)
+    pg.evaluate("""() => { setYear('g9'); state.done['g9:1:1'] = true; state.done['g9:1:2'] = true;
+                         state.notes['g9:1:1'] = 'Speed is distance over time.'; state.ratings['g9:1:1'] = 'confident'; persist(); }""")
+    v36 = pg.evaluate("localStorage.getItem('pu-academy-v2')")
+    check(v36 and 'schemaVersion' not in json.loads(v36), 'the v3.6 app wrote a save without a schema version')
+
+    # 2. Open Pocket Uni v4 on the same save (copy it across, since file pages may not share storage).
+    pg.goto(app); pg.wait_for_timeout(300)
+    pg.evaluate("s => { localStorage.clear(); localStorage.setItem('pu-academy-v2', s); }", v36)
+    pg.reload(); pg.wait_for_timeout(900)
+    if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
+    saved = json.loads(pg.evaluate("localStorage.getItem('pu-academy-v2')"))
+    check(saved.get('schemaVersion') == 3, 'v4 converted the save to schemaVersion 3')
+    check(saved['notes'].get('g9:1:1') == 'Speed is distance over time.', 'the note survived the conversion')
+    copies = pg.evaluate("PU.store.getSafetyCopies()")
+    check(len(copies) == 1 and copies[0]['kind'] == 'v3.6-save', 'one safety copy of the v3.6 save was kept')
+    check(copies and copies[0]['data'] == json.loads(v36), 'the safety copy is the untouched v3.6 save')
+    first_at = copies[0]['at'] if copies else None
+
+    # 3. Later reloads keep the original copy.
+    pg.evaluate("state.notes['g9:1:1'] = 'changed later'; persist();")
+    pg.reload(); pg.wait_for_timeout(700)
+    copies = pg.evaluate("PU.store.getSafetyCopies()")
+    check(len(copies) == 1 and copies[0]['at'] == first_at and copies[0]['data']['notes']['g9:1:1'] == 'Speed is distance over time.', 'the safety copy is not overwritten later')
+
+    # 4. Settings offers it as a download that is a valid backup.
+    pg.evaluate("navigate('settings')"); pg.wait_for_timeout(400)
+    check(pg.locator('[data-pu-safety]').count() == 1, 'Settings lists the copy saved before the upgrade')
+    with pg.expect_download() as dl:
+        pg.click('[data-pu-safety="0"]')
+    data = json.load(open(dl.value.path(), encoding='utf-8'))
+    check(pg.evaluate("d => PU.validateBackup(d, SCHOOL_YEARS.map(y => y.id))", data) is None and data['version'] == 2, 'the download is a valid version-2 backup')
+
+    # 5. Importing it restores the v3.6 progress.
+    pg.set_input_files('#importFile', dl.value.path()); pg.wait_for_timeout(600)
+    check(pg.evaluate("state.notes['g9:1:1']") == 'Speed is distance over time.' and pg.evaluate("state.done['g9:1:2']") is True, 'importing the copy restores the v3.6 progress')
+
+    # 6. A fresh learner gets no safety copy.
+    p2 = b.new_context().new_page(); p2.on('pageerror', lambda e: errs.append(str(e)))
+    p2.goto(app); p2.wait_for_timeout(700)
+    check(p2.evaluate("PU.store.getSafetyCopies()") == [], 'a brand-new learner has no safety copy')
+
+    # 7. Problem-set data in an older v4 format is kept before it is upgraded.
+    old_v4 = {'schemaVersion': 3, 'attempts': [{'pid': 'g9-w01-p1', 'at': 1, 'correct': True}], 'predictions': []}
+    p2.evaluate("d => { localStorage.setItem('pu-academy-v2', JSON.stringify({schemaVersion: 3, year: 'g9', week: 1, day: 1, done: {}, notes: {}, ratings: {}})); localStorage.setItem('pu-v4:main', JSON.stringify(d)); }", old_v4)
+    p2.reload(); p2.wait_for_timeout(800)
+    c2 = p2.evaluate("PU.store.getSafetyCopies()")
+    check(len(c2) == 1 and c2[0]['kind'] == 'v4-data' and c2[0]['data'] == old_v4, 'older problem-set data is kept before its format upgrade')
+    check(p2.evaluate("PU.store.get().attempts.length") == 1, 'the upgraded problem-set data still has its attempt')
+
+    check(not errs, f'no page errors ({errs[:3]})')
+    b.close()
+print(f'\n{len(fails)} failures')
+sys.exit(1 if fails else 0)

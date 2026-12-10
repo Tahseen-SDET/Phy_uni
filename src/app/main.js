@@ -80,8 +80,12 @@ window.draw = function () {
 
 applyElectives();
 backupHooks();
-store.initStore(PROFILES.active).then(() => {
-  if ((STORED.schemaVersion || 2) < 3 && !IS_FIRST_RUN) persist();
+store.initStore(PROFILES.active).then(async () => {
+  if ((STORED.schemaVersion || 2) < 3 && !IS_FIRST_RUN) {
+    // Keep the untouched v3.6 save before stamping it with the new format.
+    await store.keepSafetyCopy('v3.6-save', { fromVersion: STORED.schemaVersion || 2, data: JSON.parse(JSON.stringify(STORED)) });
+    persist();
+  }
   applyElectives();
   if (document.readyState !== 'loading') draw();
   maybeFirstRun();
