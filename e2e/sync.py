@@ -66,6 +66,7 @@ def device(b, name):
 def parent_setup(pg):
     pg.evaluate("navigate('settings')"); pg.wait_for_timeout(300)
     pg.fill('[data-fam-newpin]', '1357'); pg.fill('[data-fam-newpin2]', '1357'); pg.click('[data-fam-setpin]'); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('.pu-sync details').open = true")
     pg.fill('[data-sync-client]', CLIENT); pg.click('[data-sync-saveclient]'); pg.wait_for_timeout(200)
 
 def sync(pg):
