@@ -19,6 +19,7 @@ import { instance as problemInstance } from './engine/problems.js';
 import * as tutor from './features/tutor.js';
 import * as family from './core/family.js';
 import * as sync from './features/sync.js';
+import * as problemSets from './features/problemSets.js';
 
 loadContent();
 const PU = window.PU = {
@@ -29,7 +30,7 @@ const PU = window.PU = {
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
   problems: { instance: problemInstance },
-  tutor, family, sync
+  tutor, family, sync, problemSets
 };
 
 // The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.

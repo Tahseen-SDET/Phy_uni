@@ -28,6 +28,7 @@ jobs:
       - run: python e2e/phone.py dist/site
       - run: python e2e/tutor.py dist/Pocket_Uni.html
       - run: python e2e/sync.py dist/site
+      - run: python e2e/psets.py dist/Pocket_Uni.html
       - uses: actions/upload-artifact@v6
         with: { name: pocket-uni, path: dist/ }
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

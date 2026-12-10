@@ -39,6 +39,11 @@ describe('sync merge', () => {
     expect(ab.v4.settings.showDrafts).toBe(false);
     expect(ab.updatedAt).toBe(200);
   });
+  it('keeps submitted problem sets from both devices', () => {
+    const A = doc(1, { done: {} }, { problemSets: { 'ug1-w01': { score: 0.5 } } });
+    const B = doc(2, { done: {} }, { problemSets: { 'ug1-w02': { score: 0.9 } } });
+    expect(Object.keys(mergeDocs(A, B).v4.problemSets).sort()).toEqual(['ug1-w01', 'ug1-w02']);
+  });
   it('treats a missing side as nothing to merge', () => {
     const A = doc(1, { done: {} }, { attempts: [] });
     expect(sameContent(mergeDocs(A, null), A)).toBe(true);

@@ -8,6 +8,7 @@ import { predictionCard } from './predictLab.js';
 import { warmupHtml } from './review.js';
 import { openDatasetFor } from './notebook.js';
 import { graphName } from './atlasMap.js';
+import { problemSetHtml } from './problemSets.js';
 
 const DAY_PLAN = {
   1: { label: 'Explore and learn', practice: [0, 2] },
@@ -119,7 +120,7 @@ export function renderPackClass() {
   if (day === 2) body = workedHtml(p) + practiceHtml(p, 2);
   if (day === 3) body = simHtml(p) + practiceHtml(p, 3);
   if (day === 4) body = investigationHtml(p) + judgeHtml(p) + practiceHtml(p, 4);
-  if (day === 5) body = exitHtml(p) + puzzleHtml(p) + `<div class="card pad section"><h3>Reflect</h3><p>Which outcome do you feel least sure about? Write one question you would ask a teacher, then look at your report card for this week.</p><button class="btn outline sm" data-nav="grades">Open my report card →</button></div>`;
+  if (day === 5) body = exitHtml(p) + problemSetHtml(p) + puzzleHtml(p) + `<div class="card pad section"><h3>Reflect</h3><p>Which outcome do you feel least sure about? Write one question you would ask a teacher, then look at your report card for this week.</p><button class="btn outline sm" data-nav="grades">Open my report card →</button></div>`;
   $('#view-class').innerHTML = header(p) + warmupHtml(3) + body + `<div class="section">${renderExercise(c, l)}</div>`;
   return true;
 }

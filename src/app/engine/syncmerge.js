@@ -65,7 +65,7 @@ export function mergeV4(local, remote, localIsNewer) {
     if (V4_EVENTS[k]) out[k] = mergeEvents(o, n, V4_EVENTS[k][0]);
     else if (k === 'tutor') out[k] = mergeTutor(o, n);
     else if (k === 'notebook') out[k] = { ...mergeMap(o, n), datasets: mergeMap(o && o.datasets, n && n.datasets) };
-    else if (k === 'reviewQueue' || k === 'exams' || k === 'thesis' || k === 'research' || k === 'puzzles' || k === 'judges' || k === 'worked' || k === 'hooks' || k === 'misconceptionVotes' || k === 'electives') out[k] = mergeMap(o, n);
+    else if (k === 'reviewQueue' || k === 'exams' || k === 'thesis' || k === 'research' || k === 'puzzles' || k === 'judges' || k === 'worked' || k === 'hooks' || k === 'misconceptionVotes' || k === 'electives' || k === 'problemSets') out[k] = mergeMap(o, n);
     else if (k === 'settings') out[k] = mergeMap(o, n);
     else if (k === 'lastBackup' || k === 'updatedAt') out[k] = Math.max(o || 0, n || 0) || null;
     else if (k === 'createdAt') out[k] = Math.min(o || Infinity, n || Infinity) === Infinity ? Date.now() : Math.min(o || Infinity, n || Infinity);
