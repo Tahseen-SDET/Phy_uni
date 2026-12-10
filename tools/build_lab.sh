@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the Python lab (JupyterLite with the Pyodide kernel) into dist/site/python for the hosted site.
-# Needs Python with: pip install jupyterlite-core==0.8.8 jupyterlite-pyodide-kernel==0.8.8
+# Needs Python with: pip install jupyterlite-core==0.8.8 jupyterlite-pyodide-kernel==0.8.8 jupyter-server
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist/site/python
