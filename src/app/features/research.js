@@ -1,5 +1,6 @@
 // "Research & Thesis" studio for BSc Year 3, MSc and PhD: literature map, proposal, methods checklist,
 // mock viva questions, and a thesis space with milestones, files and a supervisor checklist.
+import { pythonLabUrl } from '../core/links.js';
 import { esc, rich, toast, download } from '../core/dom.js';
 import { content } from '../core/content.js';
 import * as store from '../core/store.js';
@@ -100,7 +101,7 @@ export function renderStudio(v) {
   }
   const tabs = [['thesis', 'Thesis milestones'], ['lit', 'Literature map'], ['proposal', 'Proposal'], ['methods', 'Methods checklist'], ['viva', 'Mock viva']];
   const body = tab === 'lit' ? literatureHtml() : tab === 'proposal' ? proposalHtml() : tab === 'methods' ? methodsHtml() : tab === 'viva' ? vivaHtml() : thesisHtml();
-  v.innerHTML = `<div class="eyebrow">RESEARCH &amp; THESIS · ${esc(YEAR_BY_ID[state.year].name)}</div><h1>Research studio</h1><p class="muted">In research years the weekly chapters set the topic; the real work happens here. For analysis, run Python in your browser with <a href="https://jupyter.org/try-jupyter/lab/" target="_blank" rel="noopener">JupyterLite</a> (needs an internet connection) and record results in the data notebook.</p><div class="row pu-tabs">${tabs.map(([id, l]) => `<button class="btn sm ${tab === id ? '' : 'outline'}" data-rs-tab="${id}">${l}</button>`).join('')}</div><div class="card pad section">${body}</div>`;
+  v.innerHTML = `<div class="eyebrow">RESEARCH &amp; THESIS · ${esc(YEAR_BY_ID[state.year].name)}</div><h1>Research studio</h1><p class="muted">In research years the weekly chapters set the topic; the real work happens here. For analysis, open the <a href="${pythonLabUrl()}" target="_blank" rel="noopener">Python lab</a>: Python running in your browser, with a starter notebook that fits your data. Export a dataset as CSV from the data notebook and drag it in. It needs the internet the first time; after that it also works offline.</p><div class="row pu-tabs">${tabs.map(([id, l]) => `<button class="btn sm ${tab === id ? '' : 'outline'}" data-rs-tab="${id}">${l}</button>`).join('')}</div><div class="card pad section">${body}</div>`;
 }
 
 export function enhanceResearchClass(v, view) {

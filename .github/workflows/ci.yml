@@ -30,6 +30,10 @@ jobs:
       - run: python e2e/sync.py dist/site
       - run: python e2e/psets.py dist/Pocket_Uni.html
       - run: python e2e/viva.py dist/Pocket_Uni.html
+      - name: Build the Python lab (JupyterLite)
+        run: pip install jupyterlite-core==0.8.8 jupyterlite-pyodide-kernel==0.8.8 && bash tools/build_lab.sh
+      - run: python e2e/lab.py dist/site
+        env: { RUN_KERNEL: '1' }
       - uses: actions/upload-artifact@v6
         with: { name: pocket-uni, path: dist/ }
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
