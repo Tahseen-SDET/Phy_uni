@@ -57,6 +57,25 @@ with sync_playwright() as pw:
     pg.set_input_files('#importFile', dl.value.path()); pg.wait_for_timeout(600)
     check(pg.evaluate("state.notes['g9:1:1']") == 'Speed is distance over time.' and pg.evaluate("state.done['g9:1:2']") is True, 'importing the copy restores the v3.6 progress')
 
+    # 5b. A backup file exported by the real v3.6 app imports into v4 with nothing lost.
+    pg.goto(old); pg.wait_for_timeout(600)
+    pg.evaluate("""() => { setYear('g10'); state.week = 7; state.day = 3; state.done['g10:7:1'] = true; state.done['g10:7:2'] = true;
+                         state.notes['g10:7:1'] = 'Momentum is conserved in every collision.'; state.ratings['g10:7:1'] = 'growing'; persist(); }""")
+    with pg.expect_download() as dl36:
+        pg.evaluate("downloadExport()")
+    exp = json.load(open(dl36.value.path(), encoding='utf-8'))
+    check(exp.get('app') == 'Physics Universe Academy' and exp.get('version') == 2, 'the v3.6 app exports a version-2 backup file')
+    pg.goto(app); pg.wait_for_timeout(300)
+    pg.evaluate("localStorage.clear(); indexedDB.deleteDatabase('pocket-uni')"); pg.reload(); pg.wait_for_timeout(900)
+    if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
+    pg.evaluate("navigate('settings')"); pg.wait_for_timeout(300)
+    pg.set_input_files('#importFile', dl36.value.path()); pg.wait_for_timeout(700)
+    got = pg.evaluate("({year: state.year, week: state.week, day: state.day, done: state.done, notes: state.notes, ratings: state.ratings})")
+    check(got['year'] == 'g10' and got['week'] == 7 and got['day'] == 3, 'import restores the year, week and day')
+    check(all(got['done'].get(k) == v for k, v in exp['done'].items()) and got['notes'] == exp['notes'] and got['ratings'] == exp['ratings'], 'import restores every completed day, note and rating')
+    pg.reload(); pg.wait_for_timeout(800)
+    check(pg.evaluate("state.notes['g10:7:1']") == 'Momentum is conserved in every collision.', 'the imported progress is still there after a reload')
+
     # 6. A fresh learner gets no safety copy.
     p2 = b.new_context().new_page(); p2.on('pageerror', lambda e: errs.append(str(e)))
     p2.goto(app); p2.wait_for_timeout(700)

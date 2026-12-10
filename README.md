@@ -64,7 +64,8 @@ The legacy app still draws every page. `src/app/main.js` loads first-class v4 co
 | `npm run validate` | Schema, recomputes every numeric answer from its `check` expression, units, graph loops, ids, syllabus titles |
 | `npm test` | 28 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations |
 | `python3 e2e/smoke.py dist/Pocket_Uni.html` | 33 end-to-end checks across every v4 feature, desktop and phone |
-| `python3 e2e/migration.py dist/Pocket_Uni.html` | Upgrade safety: a save made by the real v3.6 app is kept as a safety copy before conversion, and that copy restores through Import |
+| `python3 e2e/migration.py dist/Pocket_Uni.html` | Upgrade safety: a save made by the real v3.6 app is kept as a safety copy before conversion and restores through Import; a backup exported by the real v3.6 app imports with nothing lost |
+| `python3 e2e/phone.py dist/site` | Phone check of the hosted build, emulating an Android phone and an iPhone: fits the screen, installs to the home screen, starts offline, and records with the motion sensor (including the motion-permission prompt) |
 | `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers all 432 Grade 9 problems through the UI and confirms each is accepted |
 | `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors |
 | `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text |

@@ -46,7 +46,7 @@ function swRender() { const t = sw.acc + (sw.on ? (performance.now() - sw.t0) / 
 // ---------- motion ----------
 async function startAccel() {
   if (!support.motion()) { toast('Motion sensor not available.'); return; }
-  try { if (typeof DeviceMotionEvent.requestPermission === 'function') { const r = await DeviceMotionEvent.requestPermission(); if (r !== 'granted') { toast('Motion permission was not given.'); return; } } } catch (e) { toast('Motion permission failed.'); return; }
+  try { if (typeof DeviceMotionEvent.requestPermission === 'function') { const r = await DeviceMotionEvent.requestPermission(); if (r !== 'granted') { toast('Motion sensors are blocked for this site. Allow them in your browser\'s site settings and tap Record again, or type a reading below.'); return; } } } catch (e) { toast('Motion permission failed.'); return; }
   const samples = [], t0 = performance.now();
   const on = ev => {
     const a = ev.acceleration && ev.acceleration.x !== null ? ev.acceleration : null, g = ev.accelerationIncludingGravity;

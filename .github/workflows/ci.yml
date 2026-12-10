@@ -25,6 +25,7 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python e2e/smoke.py dist/Pocket_Uni.html
       - run: python e2e/migration.py dist/Pocket_Uni.html
+      - run: python e2e/phone.py dist/site
       - uses: actions/upload-artifact@v6
         with: { name: pocket-uni, path: dist/ }
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
