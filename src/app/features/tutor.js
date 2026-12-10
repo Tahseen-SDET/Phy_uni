@@ -33,7 +33,7 @@ ACTION_HOOKS.push(inst => {
 
 // ---------- what the tutor is told ----------
 function yearInfo() {
-  const y = (window.SCHOOL_YEARS || []).find(x => x.id === state.year) || {};
+  const y = (typeof SCHOOL_YEARS !== 'undefined' ? SCHOOL_YEARS : []).find(x => x.id === state.year) || {};
   return { name: y.name || state.year, age: y.age || '' };
 }
 function packTitle(inst) {
@@ -262,7 +262,7 @@ export function enhanceFamilySettings(v) {
   if (!sec) { sec = document.createElement('section'); sec.className = 'card pad section pu-family'; const after = v.querySelector('.pu-settings'); if (after) after.after(sec); else v.appendChild(sec); }
   sec.innerHTML = parentCardHtml();
 }
-const rerender = () => { const v = document.getElementById('view-settings'); if (v) enhanceFamilySettings(v); };
+const rerender = () => { const v = document.getElementById('view-settings'); if (v) enhanceFamilySettings(v); document.dispatchEvent(new CustomEvent('pu:family-changed')); };
 document.addEventListener('click', async e => {
   const t = e.target.closest && e.target.closest('[data-fam-setpin],[data-fam-unlock],[data-fam-forgot],[data-fam-lock],[data-fam-savekey],[data-fam-removekey],[data-fam-test],[data-fam-clearchats]');
   if (!t) return;

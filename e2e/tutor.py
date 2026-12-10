@@ -78,6 +78,7 @@ with sync_playwright() as pw:
     check(body['model'] == 'claude-haiku-5-5' and body['messages'][-1] == {'role': 'user', 'content': 'I got it wrong, why?'}, 'request uses the chosen model and the learner\'s message')
     sysp = body['system']
     check(prob['prompt'][:40] in sysp and str(wrong) in sysp, 'the tutor sees the problem and the learner\'s wrong attempt')
+    check('Grade 9 (age 14–15 years)' in sysp, 'the tutor is told the learner\'s year and age')
     check('Never state the final answer' in sysp and 'trusted adult' in sysp and 'personal details' in sysp, 'the tutor gets the no-answers and child-safety rules')
     check('Which quantity did you divide by?' in pg.inner_text('.pu-chat'), 'the tutor\'s reply appears in the chat')
 

@@ -54,6 +54,7 @@ export const get = () => data;
 export const usingIndexedDb = () => !!db;
 
 export function save() {
+  if (data) data.updatedAt = Date.now();
   clearTimeout(timer);
   timer = setTimeout(flush, 250);
 }

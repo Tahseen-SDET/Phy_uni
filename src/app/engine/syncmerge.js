@@ -1,0 +1,93 @@
+// Merging one learner's progress from two devices (Google Drive sync). Pure functions, unit-tested.
+// Rule of thumb: anything that only grows (completed days, attempts, predictions, tutor chats) is combined;
+// anything that is edited (notes, settings, current position) takes the value from the more recently changed copy.
+// A sync document: { format: 'pocket-uni-sync', version: 1, profile: {id, name}, updatedAt, legacy: {...}, v4: {...} }
+
+const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+const clone = x => JSON.parse(JSON.stringify(x === undefined ? null : x));
+
+// Per-key merge for maps: keys from both; on a clash the newer copy wins.
+export function mergeMap(older, newer) {
+  return { ...(isObj(older) ? clone(older) : {}), ...(isObj(newer) ? clone(newer) : {}) };
+}
+// Per-key merge where "true" (done) on either side wins.
+export function mergeFlags(a, b) {
+  const out = mergeMap(a, b);
+  for (const src of [a, b]) if (isObj(src)) for (const [k, v] of Object.entries(src)) if (v) out[k] = v;
+  return out;
+}
+// Arrays of events: union by id (or a derived key); for the same event keep the more complete record.
+export function mergeEvents(a, b, keyOf = e => e.id, rank = e => Math.max(e.resolvedAt || 0, e.at || 0, (e.tries || 0))) {
+  const m = new Map();
+  for (const e of [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]) {
+    if (!e || typeof e !== 'object') continue;
+    const k = keyOf(e);
+    if (k === undefined || k === null) continue;
+    const prev = m.get(k);
+    if (!prev || rank(e) > rank(prev) || (rank(e) === rank(prev) && Object.keys(e).length > Object.keys(prev).length)) m.set(k, clone(e));
+  }
+  return [...m.values()].sort((x, y) => (x.at || 0) - (y.at || 0));
+}
+
+const LEGACY_SCALARS = ['year', 'week', 'day', 'start', 'skip'];
+export function mergeLegacy(local, remote, localIsNewer) {
+  const [older, newer] = localIsNewer ? [remote || {}, local || {}] : [local || {}, remote || {}];
+  const out = {};
+  for (const k of LEGACY_SCALARS) out[k] = newer[k] !== undefined ? newer[k] : older[k];
+  out.done = mergeFlags(older.done, newer.done);
+  out.attendance = mergeFlags(older.attendance, newer.attendance);
+  for (const k of ['notes', 'ratings', 'quiz', 'lab']) {
+    out[k] = mergeMap(older[k], newer[k]);
+    // An empty note on the newer side does not wipe a written one.
+    if (k === 'notes' && isObj(older.notes)) for (const [nk, nv] of Object.entries(older.notes)) if (nv && !out.notes[nk]) out.notes[nk] = nv;
+  }
+  return out;
+}
+
+export function mergeTutor(a, b) {
+  const sa = (a && a.sessions) || [], sb = (b && b.sessions) || [];
+  const sessions = mergeEvents(sa, sb, s => s.id, s => (s.messages || []).length).sort((x, y) => (x.startedAt || 0) - (y.startedAt || 0));
+  const daily = {};
+  for (const src of [a && a.daily, b && b.daily]) if (isObj(src)) for (const [d, n] of Object.entries(src)) daily[d] = Math.max(daily[d] || 0, n || 0);
+  return { sessions, daily };
+}
+
+const V4_EVENTS = {
+  attempts: [e => e.id],
+  predictions: [e => e.key ? e.key + '@' + e.at : e.at]
+};
+export function mergeV4(local, remote, localIsNewer) {
+  const [older, newer] = localIsNewer ? [remote || {}, local || {}] : [local || {}, remote || {}];
+  const out = {};
+  const keys = new Set([...Object.keys(older), ...Object.keys(newer)]);
+  for (const k of keys) {
+    const o = older[k], n = newer[k];
+    if (V4_EVENTS[k]) out[k] = mergeEvents(o, n, V4_EVENTS[k][0]);
+    else if (k === 'tutor') out[k] = mergeTutor(o, n);
+    else if (k === 'notebook') out[k] = { ...mergeMap(o, n), datasets: mergeMap(o && o.datasets, n && n.datasets) };
+    else if (k === 'reviewQueue' || k === 'exams' || k === 'thesis' || k === 'research' || k === 'puzzles' || k === 'judges' || k === 'worked' || k === 'hooks' || k === 'misconceptionVotes' || k === 'electives') out[k] = mergeMap(o, n);
+    else if (k === 'settings') out[k] = mergeMap(o, n);
+    else if (k === 'lastBackup' || k === 'updatedAt') out[k] = Math.max(o || 0, n || 0) || null;
+    else if (k === 'createdAt') out[k] = Math.min(o || Infinity, n || Infinity) === Infinity ? Date.now() : Math.min(o || Infinity, n || Infinity);
+    else out[k] = n !== undefined ? clone(n) : clone(o);
+  }
+  return out;
+}
+
+export function mergeDocs(local, remote) {
+  if (!remote) return clone(local);
+  if (!local) return clone(remote);
+  const localIsNewer = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    format: 'pocket-uni-sync', version: 1,
+    profile: (localIsNewer ? local : remote).profile || local.profile || remote.profile,
+    updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+    legacy: mergeLegacy(local.legacy, remote.legacy, localIsNewer),
+    v4: mergeV4(local.v4, remote.v4, localIsNewer)
+  };
+}
+
+// True when merging changed nothing relative to the given copy (so no upload or reload is needed).
+const stable = x => Array.isArray(x) ? '[' + x.map(stable).join(',') + ']' : isObj(x) ? '{' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + stable(x[k])).join(',') + '}' : JSON.stringify(x === undefined ? null : x);
+export const sameContent = (a, b) => stable(strip(a)) === stable(strip(b));
+function strip(d) { if (!d) return d; const c = clone(d); delete c.updatedAt; if (c.v4) delete c.v4.updatedAt; return c; }

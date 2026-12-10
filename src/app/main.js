@@ -18,6 +18,7 @@ import { migrateLegacySave, validateBackup } from './core/migrate.js';
 import { instance as problemInstance } from './engine/problems.js';
 import * as tutor from './features/tutor.js';
 import * as family from './core/family.js';
+import * as sync from './features/sync.js';
 
 loadContent();
 const PU = window.PU = {
@@ -28,7 +29,7 @@ const PU = window.PU = {
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
   problems: { instance: problemInstance },
-  tutor, family
+  tutor, family, sync
 };
 
 // The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.
@@ -59,7 +60,7 @@ function after(view) {
     if (view === 'lab') setTimeout(enhanceLab, 0);
     if (view === 'atlas') enhanceAtlas();
     if (view === 'grades') enhanceGrades(v);
-    if (view === 'settings') { enhanceSettings(v); tutor.enhanceFamilySettings(v); }
+    if (view === 'settings') { enhanceSettings(v); tutor.enhanceFamilySettings(v); sync.enhanceSyncSettings(v); }
     if (view === 'catalog') enhanceCatalog(v);
     renderFormulas(v);
   } catch (e) { console.error('Pocket Uni enhancement failed on', view, e); }
@@ -90,6 +91,7 @@ store.initStore(PROFILES.active).then(async () => {
     persist();
   }
   applyElectives();
+  sync.installSyncHooks();
   if (document.readyState !== 'loading') draw();
   maybeFirstRun();
 });

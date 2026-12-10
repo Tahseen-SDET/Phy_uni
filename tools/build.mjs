@@ -49,7 +49,8 @@ function collectContent() {
     historic: readJsonDir('content/historic'),
     research: one('content/research.json'),
     electives: one('content/electives.json'),
-    formulaTex: one('content/formula_tex.json')
+    formulaTex: one('content/formula_tex.json'),
+    config: one('content/config.json')
   };
 }
 const safeJson = v => JSON.stringify(v).replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
