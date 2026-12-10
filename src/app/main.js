@@ -8,7 +8,7 @@ import { enhanceLab, applyLock } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
 import { renderLabs } from './features/labsView.js';
 import { renderExams } from './features/exams.js';
-import { renderStudio, enhanceResearchClass } from './features/research.js';
+import { renderStudio, enhanceResearchClass, hydrateAudio } from './features/research.js';
 import { renderTranscript, applyElectives } from './features/credits.js';
 import { enhancePreview, enhanceHome, enhanceCatalog } from './features/preview.js';
 import { enhanceGrades } from './features/reportCard.js';
@@ -61,6 +61,7 @@ function after(view) {
     if (view === 'lab') setTimeout(enhanceLab, 0);
     if (view === 'atlas') enhanceAtlas();
     if (view === 'grades') enhanceGrades(v);
+    if (view === 'studio') hydrateAudio();
     if (view === 'settings') { enhanceSettings(v); tutor.enhanceFamilySettings(v); sync.enhanceSyncSettings(v); }
     if (view === 'catalog') enhanceCatalog(v);
     renderFormulas(v);

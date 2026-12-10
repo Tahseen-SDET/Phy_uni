@@ -1,49 +1,231 @@
 {
   "proposalFields": [
-    { "id": "question", "label": "Research question", "help": "One sentence a specialist could answer yes or no, or with a number. Make it specific enough to be wrong." },
-    { "id": "background", "label": "Background and gap", "help": "What is already known (cite your literature map) and what is missing or disputed." },
-    { "id": "hypothesis", "label": "Hypothesis or expected result", "help": "What you expect and why. State what result would show you are wrong." },
-    { "id": "methods", "label": "Methods", "help": "Theory, simulation or experiment. Equipment, software, approximations and controls." },
-    { "id": "data", "label": "Data and analysis plan", "help": "What you will measure or compute, how many runs, and how you will estimate uncertainty." },
-    { "id": "risks", "label": "Risks and fallback", "help": "What could go wrong (equipment, time, a null result) and what you will do then." },
-    { "id": "ethics", "label": "Safety, ethics and integrity", "help": "Lab safety, data honesty, credit to others, and how you use AI tools." },
-    { "id": "timeline", "label": "Timeline", "help": "Milestones by month, matching the thesis milestones." },
-    { "id": "outputs", "label": "Outputs", "help": "Thesis chapters, a talk, code or data to share." }
+    {
+      "id": "question",
+      "label": "Research question",
+      "help": "One sentence a specialist could answer yes or no, or with a number. Make it specific enough to be wrong."
+    },
+    {
+      "id": "background",
+      "label": "Background and gap",
+      "help": "What is already known (cite your literature map) and what is missing or disputed."
+    },
+    {
+      "id": "hypothesis",
+      "label": "Hypothesis or expected result",
+      "help": "What you expect and why. State what result would show you are wrong."
+    },
+    {
+      "id": "methods",
+      "label": "Methods",
+      "help": "Theory, simulation or experiment. Equipment, software, approximations and controls."
+    },
+    {
+      "id": "data",
+      "label": "Data and analysis plan",
+      "help": "What you will measure or compute, how many runs, and how you will estimate uncertainty."
+    },
+    {
+      "id": "risks",
+      "label": "Risks and fallback",
+      "help": "What could go wrong (equipment, time, a null result) and what you will do then."
+    },
+    {
+      "id": "ethics",
+      "label": "Safety, ethics and integrity",
+      "help": "Lab safety, data honesty, credit to others, and how you use AI tools."
+    },
+    {
+      "id": "timeline",
+      "label": "Timeline",
+      "help": "Milestones by month, matching the thesis milestones."
+    },
+    {
+      "id": "outputs",
+      "label": "Outputs",
+      "help": "Thesis chapters, a talk, code or data to share."
+    }
   ],
   "methodsChecklist": [
-    { "id": "eq", "label": "Governing equations written down", "help": "Every symbol defined, with units." },
-    { "id": "assume", "label": "Assumptions and approximations listed", "help": "Say where each one could fail." },
-    { "id": "limits", "label": "Limiting cases checked", "help": "Your result reduces to known answers in simple limits." },
-    { "id": "units", "label": "Dimensional analysis done", "help": "Every result has the right units." },
-    { "id": "controls", "label": "Controls and calibration planned", "help": "A known case you can measure or compute first." },
-    { "id": "uncert", "label": "Uncertainty budget drafted", "help": "Random and systematic contributions, combined honestly." },
-    { "id": "repro", "label": "Reproducible workflow", "help": "Code and data under version control; results regenerate from raw data." },
-    { "id": "tests", "label": "Code tested", "help": "Unit tests or comparisons with analytic results." },
-    { "id": "blind", "label": "Bias guarded against", "help": "Analysis choices fixed before looking at the final result, where appropriate." },
-    { "id": "alt", "label": "Alternative explanations considered", "help": "What else could produce the same signal?" },
-    { "id": "cite", "label": "Sources cited and credit given", "help": "Every idea, figure and dataset that is not yours is attributed." },
-    { "id": "ai", "label": "AI use recorded", "help": "Where AI tools helped, and how their output was checked." }
+    {
+      "id": "eq",
+      "label": "Governing equations written down",
+      "help": "Every symbol defined, with units."
+    },
+    {
+      "id": "assume",
+      "label": "Assumptions and approximations listed",
+      "help": "Say where each one could fail."
+    },
+    {
+      "id": "limits",
+      "label": "Limiting cases checked",
+      "help": "Your result reduces to known answers in simple limits."
+    },
+    {
+      "id": "units",
+      "label": "Dimensional analysis done",
+      "help": "Every result has the right units."
+    },
+    {
+      "id": "controls",
+      "label": "Controls and calibration planned",
+      "help": "A known case you can measure or compute first."
+    },
+    {
+      "id": "uncert",
+      "label": "Uncertainty budget drafted",
+      "help": "Random and systematic contributions, combined honestly."
+    },
+    {
+      "id": "repro",
+      "label": "Reproducible workflow",
+      "help": "Code and data under version control; results regenerate from raw data."
+    },
+    {
+      "id": "tests",
+      "label": "Code tested",
+      "help": "Unit tests or comparisons with analytic results."
+    },
+    {
+      "id": "blind",
+      "label": "Bias guarded against",
+      "help": "Analysis choices fixed before looking at the final result, where appropriate."
+    },
+    {
+      "id": "alt",
+      "label": "Alternative explanations considered",
+      "help": "What else could produce the same signal?"
+    },
+    {
+      "id": "cite",
+      "label": "Sources cited and credit given",
+      "help": "Every idea, figure and dataset that is not yours is attributed."
+    },
+    {
+      "id": "ai",
+      "label": "AI use recorded",
+      "help": "Where AI tools helped, and how their output was checked."
+    }
   ],
   "vivaQuestions": {
-    "ug3": ["Summarise your project in two minutes for a non-physicist.", "Which assumption in your method worries you most, and why?", "What is the largest source of uncertainty in your result?", "If you had three more months, what would you do next?", "Which paper most influenced your approach, and do you agree with all of it?", "Show me a limiting case where your result reduces to something known.", "What would a result that disproved your hypothesis have looked like?", "What did you get wrong along the way, and how did you find out?"],
-    "msc": ["State your research question precisely. Why does it matter now?", "Where does your work sit relative to the two closest papers?", "Derive the key equation of your method on the board, stating every approximation.", "How did you validate your code or apparatus before trusting it?", "Walk me through your error budget. Which term dominates?", "What alternative explanation for your main result have you ruled out, and how?", "Which figure in your thesis is the most important, and what should I notice first?", "What would you change if you started again?"],
-    "phd": ["What is the original contribution of your thesis, in one sentence?", "Which result would you defend to a hostile referee, and which would you not?", "How robust are your conclusions to your main modelling choices?", "Describe your reproduction package. Could I regenerate Figure 3 tomorrow?", "Where does your work disagree with the literature, and who is right?", "What did you learn that is not in the thesis?", "Explain your work to a first-year undergraduate in three minutes.", "What is the most important open problem your thesis leaves, and how would you attack it?"]
+    "ug3": [
+      "Summarise your project in two minutes for a non-physicist.",
+      "Which assumption in your method worries you most, and why?",
+      "What is the largest source of uncertainty in your result?",
+      "If you had three more months, what would you do next?",
+      "Which paper most influenced your approach, and do you agree with all of it?",
+      "Show me a limiting case where your result reduces to something known.",
+      "What would a result that disproved your hypothesis have looked like?",
+      "What did you get wrong along the way, and how did you find out?"
+    ],
+    "msc": [
+      "State your research question precisely. Why does it matter now?",
+      "Where does your work sit relative to the two closest papers?",
+      "Derive the key equation of your method on the board, stating every approximation.",
+      "How did you validate your code or apparatus before trusting it?",
+      "Walk me through your error budget. Which term dominates?",
+      "What alternative explanation for your main result have you ruled out, and how?",
+      "Which figure in your thesis is the most important, and what should I notice first?",
+      "What would you change if you started again?"
+    ],
+    "phd": [
+      "What is the original contribution of your thesis, in one sentence?",
+      "Which result would you defend to a hostile referee, and which would you not?",
+      "How robust are your conclusions to your main modelling choices?",
+      "Describe your reproduction package. Could I regenerate Figure 3 tomorrow?",
+      "Where does your work disagree with the literature, and who is right?",
+      "What did you learn that is not in the thesis?",
+      "Explain your work to a first-year undergraduate in three minutes.",
+      "What is the most important open problem your thesis leaves, and how would you attack it?"
+    ]
   },
   "milestones": [
-    { "id": "proposal", "name": "Proposal", "desc": "A 2–4 page proposal agreed with your supervisor or mentor: question, background, methods, risks and timeline." },
-    { "id": "lit", "name": "Literature review", "desc": "A structured review of the closest 10–30 papers, showing agreements, disputes and the gap you address." },
-    { "id": "methods", "name": "Methods", "desc": "Validated apparatus, code or derivation, with controls and an uncertainty budget." },
-    { "id": "results", "name": "Results", "desc": "Final figures and tables regenerated from raw data, with uncertainties." },
-    { "id": "writeup", "name": "Write-up", "desc": "Full draft with introduction, methods, results, discussion, limitations and references." },
-    { "id": "viva", "name": "Viva", "desc": "An oral defence: a short talk and questions from a supervisor, mentor or panel." }
+    {
+      "id": "proposal",
+      "name": "Proposal",
+      "desc": "A 2–4 page proposal agreed with your supervisor or mentor: question, background, methods, risks and timeline."
+    },
+    {
+      "id": "lit",
+      "name": "Literature review",
+      "desc": "A structured review of the closest 10–30 papers, showing agreements, disputes and the gap you address."
+    },
+    {
+      "id": "methods",
+      "name": "Methods",
+      "desc": "Validated apparatus, code or derivation, with controls and an uncertainty budget."
+    },
+    {
+      "id": "results",
+      "name": "Results",
+      "desc": "Final figures and tables regenerated from raw data, with uncertainties."
+    },
+    {
+      "id": "writeup",
+      "name": "Write-up",
+      "desc": "Full draft with introduction, methods, results, discussion, limitations and references."
+    },
+    {
+      "id": "viva",
+      "name": "Viva",
+      "desc": "An oral defence: a short talk and questions from a supervisor, mentor or panel."
+    }
   ],
   "supervisorChecklist": [
-    { "id": "q", "label": "The research question is clear and answerable" },
-    { "id": "lit", "label": "The literature review is fair and up to date" },
-    { "id": "m", "label": "Methods are valid and controls are adequate" },
-    { "id": "u", "label": "Uncertainties are estimated honestly" },
-    { "id": "r", "label": "Results can be reproduced from the shared material" },
-    { "id": "w", "label": "The write-up is clear and properly referenced" },
-    { "id": "v", "label": "The learner defended the work well in the viva" }
+    {
+      "id": "q",
+      "label": "The research question is clear and answerable"
+    },
+    {
+      "id": "lit",
+      "label": "The literature review is fair and up to date"
+    },
+    {
+      "id": "m",
+      "label": "Methods are valid and controls are adequate"
+    },
+    {
+      "id": "u",
+      "label": "Uncertainties are estimated honestly"
+    },
+    {
+      "id": "r",
+      "label": "Results can be reproduced from the shared material"
+    },
+    {
+      "id": "w",
+      "label": "The write-up is clear and properly referenced"
+    },
+    {
+      "id": "v",
+      "label": "The learner defended the work well in the viva"
+    }
+  ],
+  "vivaRubric": [
+    {
+      "id": "answer",
+      "label": "I answered the question that was asked, not a nearby one"
+    },
+    {
+      "id": "claim",
+      "label": "My main claim was stated clearly in the first sentence or two"
+    },
+    {
+      "id": "evidence",
+      "label": "I backed it with evidence: data, a derivation, or a cited result"
+    },
+    {
+      "id": "limits",
+      "label": "I named at least one limitation or source of uncertainty"
+    },
+    {
+      "id": "terms",
+      "label": "I used physics terms correctly and defined any unusual ones"
+    },
+    {
+      "id": "time",
+      "label": "I kept to about two minutes without rushing or long pauses"
+    }
   ]
 }

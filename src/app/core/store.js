@@ -39,11 +39,15 @@ export async function initStore(pid) {
   db = await openDb();
   let raw = db ? await idb(STORE, 'readonly', s => s.get(profileId)) : undefined;
   if (raw === undefined) { try { raw = JSON.parse(localStorage.getItem(lsKey()) || 'null'); } catch (e) { raw = null; } }
+  // A copy written while the page was closing wins if it is newer (the database write may have been cut off).
+  let pending = null; try { pending = JSON.parse(localStorage.getItem(pendingKey()) || 'null'); } catch (e) { pending = null; }
+  if (pending && typeof pending === 'object' && (pending.updatedAt || 0) > ((raw && raw.updatedAt) || 0)) raw = pending;
   if (raw && typeof raw === 'object' && (raw.schemaVersion || 0) < V4_VERSION) {
     await keepSafetyCopy('v4-data', { fromVersion: raw.schemaVersion || 0, data: raw });
   }
   data = migrateV4(raw);
   ready = true;
+  if (pending) { await flush(); try { localStorage.removeItem(pendingKey()); } catch (e) { /* ignore */ } }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* ignore */ }
   listeners.forEach(f => f());
   return data;
@@ -59,7 +63,7 @@ export function save() {
   timer = setTimeout(flush, 250);
 }
 export async function flush() {
-  clearTimeout(timer);
+  clearTimeout(timer); timer = null;
   const copy = JSON.parse(JSON.stringify(data));
   if (db) { await idb(STORE, 'readwrite', s => s.put(copy, profileId)); }
   else { try { localStorage.setItem(lsKey(), JSON.stringify(copy)); } catch (e) { console.warn('Could not save learner data', e); } }
@@ -111,4 +115,9 @@ export async function putFile(key, blob) { if (!db) return false; await idb(BLOB
 export async function getFile(key) { return db ? idb(BLOBS, 'readonly', s => s.get(profileId + ':' + key)) : undefined; }
 export async function deleteFile(key) { if (db) await idb(BLOBS, 'readwrite', s => s.delete(profileId + ':' + key)); }
 
-window.addEventListener('pagehide', () => { if (timer) flush(); });
+const pendingKey = () => 'pu-v4-pending:' + profileId;
+// When the page is closed or hidden with a save still waiting, write it at once: a quick synchronous copy
+// plus the normal database write.
+function flushNow() { if (!timer || !data) return; try { localStorage.setItem(pendingKey(), JSON.stringify(data)); } catch (e) { /* too large or blocked */ } flush(); }
+window.addEventListener('pagehide', flushNow);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });

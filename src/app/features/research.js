@@ -25,9 +25,67 @@ function methodsHtml() {
   const done = list.filter(c => m.checks[c.id]).length;
   return `<p><strong>${done} of ${list.length}</strong> done.</p>${list.map(c => `<label class="pu-tick"><input type="checkbox" data-rs-check="${esc(c.id)}" ${m.checks[c.id] ? 'checked' : ''}> <span><strong>${esc(c.label)}</strong><br><span class="small muted">${esc(c.help)}</span></span></label>`).join('')}`;
 }
+// ---------- recorded viva (plan 4.4) ----------
+// Each answer can be recorded (audio, kept on this device), replayed, and self-assessed against a viva rubric;
+// a supervisor or mentor can mark a recording as reviewed.
+const MAX_REC_MS = 3 * 60000;
+let rec = null; // { q, recorder, chunks, startedAt, timer, stream }
+const recordings = q => { const m = mine(); m.recordings = m.recordings || {}; return (m.recordings[q] = m.recordings[q] || []); };
+const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function pickMime() { for (const t of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t; return ''; }
+function recorderHtml(i) {
+  const list = recordings(i), rubric = R().vivaRubric || [];
+  const live = rec && rec.q === i;
+  const controls = !canRecord() ? '<p class="small muted">This browser cannot record audio. Answer aloud to a mentor instead, then write your key points.</p>'
+    : live ? `<button class="btn sm" data-rs-recstop="${i}">■ Stop recording <span data-rs-clock>0:00</span></button> <span class="small muted">Up to ${MAX_REC_MS / 60000} minutes.</span>`
+    : `<button class="btn sm outline" data-rs-rec="${i}" ${rec ? 'disabled' : ''}>🎙 Record my answer</button>`;
+  return `<div class="pu-viva-rec">${controls}${list.map((r, j) => `<div class="note-box section pu-viva-take"><div class="between"><strong>Take ${j + 1}</strong><span class="small muted">${esc(new Date(r.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))} · ${mmss(r.dur)}</span></div>
+    <audio controls preload="none" data-rs-audio="${esc(r.key)}"></audio>
+    <p class="small"><strong>Mark your own answer:</strong></p>${rubric.map(c => `<label class="pu-tick"><input type="checkbox" data-rs-vmark="${i}:${j}:${esc(c.id)}" ${(r.marks || {})[c.id] ? 'checked' : ''}> ${esc(c.label)}</label>`).join('')}
+    <p class="small">Self-assessment: <strong>${Object.values(r.marks || {}).filter(Boolean).length} of ${rubric.length}</strong></p>
+    <label class="pu-tick"><input type="checkbox" data-rs-vreviewed="${i}:${j}" ${r.reviewed ? 'checked' : ''}> <span>Listened to and discussed with a supervisor or mentor</span></label>
+    <button class="btn sm outline" data-rs-vdel="${i}:${j}">Delete this take</button></div>`).join('')}</div>`;
+}
 function vivaHtml() {
   const m = mine(), qs = R().vivaQuestions[vivaSet(state.year)] || [];
-  return `<p class="small muted">Answer aloud first, as in a real viva, then write the key points. Ask a mentor to put two of these to you without warning.</p>${qs.map((q, i) => `<div class="pu-claim"><p><strong>${i + 1}. ${rich(q)}</strong></p><textarea class="pu-text" data-rs-viva="${i}">${esc(m.viva[i] || '')}</textarea></div>`).join('')}`;
+  return `<p class="small muted">Answer aloud first, as in a real viva: record your answer, listen back, and mark it against the checklist. Then write the key points. Ask a mentor to put two of these to you without warning. Recordings stay on this device; they are not included in backups or sync.</p>${qs.map((q, i) => `<div class="pu-claim"><p><strong>${i + 1}. ${rich(q)}</strong></p>${recorderHtml(i)}<textarea class="pu-text" data-rs-viva="${i}" placeholder="Key points of your answer">${esc(m.viva[i] || '')}</textarea></div>`).join('')}`;
+}
+// Audio players are filled in after the page is drawn (the files are read from this device's storage).
+const audioUrls = [];
+export async function hydrateAudio() {
+  while (audioUrls.length) URL.revokeObjectURL(audioUrls.pop());
+  for (const el of document.querySelectorAll('[data-rs-audio]')) {
+    const blob = await store.getFile(el.dataset.rsAudio);
+    if (blob) { const u = URL.createObjectURL(blob); audioUrls.push(u); el.src = u; } else el.replaceWith(Object.assign(document.createElement('span'), { className: 'small muted', textContent: 'Recording not found on this device.' }));
+  }
+}
+async function startRecording(q) {
+  if (rec) return;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { toast('Microphone access was not allowed. Allow it in the browser\'s site settings to record.'); return; }
+  const mime = pickMime();
+  const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  rec = { q, recorder, chunks: [], startedAt: Date.now(), stream, mime: recorder.mimeType || mime || 'audio/webm' };
+  recorder.ondataavailable = e => { if (e.data && e.data.size) rec.chunks.push(e.data); };
+  recorder.onstop = () => finishRecording();
+  recorder.start(1000);
+  rec.timer = setInterval(() => { const el = document.querySelector('[data-rs-clock]'); if (el) el.textContent = mmss(Date.now() - rec.startedAt); if (Date.now() - rec.startedAt >= MAX_REC_MS) stopRecording(); }, 500);
+  keep();
+}
+function stopRecording() { if (rec && rec.recorder.state !== 'inactive') rec.recorder.stop(); }
+async function finishRecording() {
+  const r = rec; if (!r) return;
+  clearInterval(r.timer); r.stream.getTracks().forEach(t => t.stop());
+  const blob = new Blob(r.chunks, { type: r.mime });
+  const dur = Date.now() - r.startedAt;
+  rec = null;
+  if (!blob.size) { toast('Nothing was recorded. Check the microphone and try again.'); keep(); return; }
+  const key = `viva:${state.year}:${r.q}:${Date.now()}`;
+  if (!(await store.putFile(key, blob))) { toast('This browser cannot store recordings. Try another browser.'); keep(); return; }
+  recordings(r.q).push({ key, at: Date.now(), dur, mime: r.mime, size: blob.size, marks: {}, reviewed: false });
+  store.save(); toast('Recording saved. Listen back and mark it.'); keep();
 }
 function thesisHtml() {
   const t = thesis(), ms = R().milestones;
@@ -60,10 +118,13 @@ function studioText() {
   return lines.join('\n');
 }
 
-const keep = () => { const y = window.scrollY; draw(); window.scrollTo(0, y); };
+const keep = () => { const y = window.scrollY; draw(); window.scrollTo(0, y); if (tab === 'viva') hydrateAudio(); };
 document.addEventListener('click', async e => {
   const b = e.target.closest && e.target.closest('button,label'); if (!b || state.view !== 'studio') return;
-  if (b.dataset.rsTab) { tab = b.dataset.rsTab; draw(); return; }
+  if (b.dataset.rsTab) { tab = b.dataset.rsTab; draw(); if (tab === 'viva') hydrateAudio(); return; }
+  if (b.dataset.rsRec !== undefined) { startRecording(Number(b.dataset.rsRec)); return; }
+  if (b.dataset.rsRecstop !== undefined) { stopRecording(); return; }
+  if (b.dataset.rsVdel) { const [q, j] = b.dataset.rsVdel.split(':').map(Number); if (!confirm('Delete this recording?')) return; const list = recordings(q); const t = list.splice(j, 1)[0]; if (t) await store.deleteFile(t.key); store.save(); keep(); return; }
   if (b.hasAttribute('data-rs-addpaper')) { mine().papers.push({ ref: '', claim: '', method: '', gap: '' }); store.save(); keep(); return; }
   if (b.dataset.rsDelpaper) { mine().papers.splice(Number(b.dataset.rsDelpaper), 1); store.save(); keep(); return; }
   if (b.hasAttribute('data-rs-export')) { download('Research_studio.txt', studioText()); return; }
@@ -82,6 +143,8 @@ document.addEventListener('change', async e => {
   const t = e.target; if (!t || !t.dataset || state.view !== 'studio') return;
   if (t.dataset.rsCheck) { mine().checks[t.dataset.rsCheck] = t.checked; store.save(); }
   if (t.dataset.rsSup) { thesis().supervisor[t.dataset.rsSup] = t.checked; store.save(); }
+  if (t.dataset.rsVmark) { const [q, j, id] = t.dataset.rsVmark.split(':'); const r = recordings(Number(q))[Number(j)]; if (r) { r.marks = r.marks || {}; r.marks[id] = t.checked; store.save(); keep(); } }
+  if (t.dataset.rsVreviewed) { const [q, j] = t.dataset.rsVreviewed.split(':').map(Number); const r = recordings(q)[j]; if (r) { r.reviewed = t.checked; store.save(); } }
   if (t.dataset.rsMstatus) { const ms = thesis().milestones; ms[t.dataset.rsMstatus] = ms[t.dataset.rsMstatus] || { status: 0, notes: '', files: [] }; ms[t.dataset.rsMstatus].status = Number(t.value); store.save(); }
   if (t.dataset.rsFile && t.files[0]) {
     const f = t.files[0]; if (f.size > 20 * 1024 * 1024) { toast('Files up to 20 MB, please.'); return; }
