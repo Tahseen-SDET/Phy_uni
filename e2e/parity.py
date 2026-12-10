@@ -1,3 +1,4 @@
+import pathlib
 # Compare the rebuilt legacy app with the original v3.6 file: every view, four years, no console errors.
 import sys, hashlib
 from playwright.sync_api import sync_playwright
@@ -7,9 +8,9 @@ YEARS = ['nursery','g9','ug1','phd1']
 def run(path, page):
     out = {}; errs = []
     page.on('pageerror', lambda e: errs.append(str(e)))
-    page.goto('file://' + path); page.evaluate("localStorage.clear()")
+    page.goto(pathlib.Path(path).resolve().as_uri()); page.evaluate("localStorage.clear()")
     page.evaluate("localStorage.setItem('pu-academy-v2', JSON.stringify({year:'g9',week:3,day:2,start:'2026-12-07'}))")
-    page.goto('file://' + path); page.wait_for_timeout(400)
+    page.goto(pathlib.Path(path).resolve().as_uri()); page.wait_for_timeout(400)
     for y in YEARS:
         page.evaluate(f"setYear('{y}')")
         for v in VIEWS:

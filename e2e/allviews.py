@@ -1,3 +1,4 @@
+import pathlib
 # Every view in every one of the 22 years renders without a page error.
 import sys, os
 from playwright.sync_api import sync_playwright
@@ -6,7 +7,7 @@ VIEWS = ['home','year','class','book','lab','atlas','grades','catalog','resource
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file://' + path); pg.wait_for_timeout(600)
+    pg.goto(pathlib.Path(path).resolve().as_uri()); pg.wait_for_timeout(600)
     if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
     years = pg.evaluate("SCHOOL_YEARS.map(y=>y.id)"); empty = []
     for y in years:

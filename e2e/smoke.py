@@ -1,3 +1,5 @@
+import tempfile
+import pathlib
 # End-to-end smoke test of Pocket Uni: every v4 feature, desktop and phone sizes.
 # Usage: python3 e2e/smoke.py dist/Pocket_Uni.html [screenshot-dir]
 import sys, os, json
@@ -16,7 +18,7 @@ with sync_playwright() as pw:
     ctx = b.new_context(viewport={'width': 1300, 'height': 950}, accept_downloads=True)
     pg = ctx.new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file://' + path); pg.wait_for_timeout(700)
+    pg.goto(pathlib.Path(path).resolve().as_uri()); pg.wait_for_timeout(700)
 
     # 1. Placement check from the first-run welcome
     check(pg.locator('.pu-modal').count() == 1, 'first-run welcome appears')
@@ -95,7 +97,7 @@ with sync_playwright() as pw:
 
     # 6. Labs: notebook CSV import, sensor lab, historic experiment
     pg.evaluate("navigate('labs')"); pg.wait_for_timeout(150)
-    csv = '/tmp/pu_test.csv'; open(csv, 'w').write('Length (m),Period (s)\n0.2,0.90\n0.4,1.27\n0.6,1.55\n0.8,1.79\n1.0,2.01\n')
+    csv = os.path.join(tempfile.gettempdir(), 'pu_test.csv'); open(csv, 'w', encoding='utf-8').write('Length (m),Period (s)\n0.2,0.90\n0.4,1.27\n0.6,1.55\n0.8,1.79\n1.0,2.01\n')
     pg.set_input_files('#nbImport', csv); pg.wait_for_timeout(200)
     pg.click('[data-nb-fit="power"]'); pg.wait_for_timeout(150)
     fit = pg.inner_text('#nbFit')
@@ -124,7 +126,7 @@ with sync_playwright() as pw:
     pg.click('[data-rs-tab="lit"]'); pg.click('[data-rs-addpaper]'); pg.wait_for_timeout(100)
     check(pg.locator('[data-rs-paper]').count() == 4, 'literature map row added')
     pg.click('[data-rs-tab="thesis"]'); pg.wait_for_timeout(100)
-    f = '/tmp/pu_draft.txt'; open(f, 'w').write('draft chapter')
+    f = os.path.join(tempfile.gettempdir(), 'pu_draft.txt'); open(f, 'w', encoding='utf-8').write('draft chapter')
     pg.set_input_files('[data-rs-file="proposal"]', f); pg.wait_for_timeout(300)
     check('pu_draft.txt' in pg.inner_text('#view-studio'), 'a file can be attached to a thesis milestone')
     shot(pg, '12-studio')
@@ -145,7 +147,7 @@ with sync_playwright() as pw:
     pg.click('[data-pu-set="showDrafts"]'); pg.wait_for_timeout(100)
     with pg.expect_download() as dl:
         pg.click('[data-export] >> nth=0')
-    p = dl.value.path(); data = json.load(open(p))
+    p = dl.value.path(); data = json.load(open(p, encoding='utf-8'))
     check(data['version'] == 3 and data['v4'] and len(data['v4']['attempts']) > 0, 'backup is version 3 and carries problem-set data')
     attempts = len(data['v4']['attempts'])
     pg.evaluate("PU.store.resetData()"); pg.wait_for_timeout(100)
@@ -160,7 +162,7 @@ with sync_playwright() as pw:
     # 10. Every view renders on a phone, light and dark
     m = b.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True)
     m.on('pageerror', lambda e: errs.append('mobile: ' + str(e)))
-    m.goto('file://' + path); m.wait_for_timeout(500)
+    m.goto(pathlib.Path(path).resolve().as_uri()); m.wait_for_timeout(500)
     if m.locator('[data-pl-close]').count(): m.click('[data-pl-close]')
     m.evaluate("setYear('g9'); jump(5,2,'class')"); m.wait_for_timeout(200)
     if shots: m.screenshot(path=f'{shots}/14-phone-class.png', full_page=False)

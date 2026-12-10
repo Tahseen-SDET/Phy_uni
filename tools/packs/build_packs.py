@@ -1,11 +1,11 @@
 """Build week-pack JSON files from the compact unit files in this folder.
-Usage: python3 tools/packs/build_packs.py   (writes content/weeks/<year>/wNN.json)
+Usage: python3 tools/packs/build_packs.py  (Windows: python tools/packs/build_packs.py)   (writes content/weeks/<year>/wNN.json)
 """
 import importlib.util, json, os, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-YEARS = {y['id']: y for y in json.load(open(os.path.join(ROOT, 'content/legacy/SCHOOL_YEARS.json')))}
+YEARS = {y['id']: y for y in json.load(open(os.path.join(ROOT, 'content/legacy/SCHOOL_YEARS.json'), encoding='utf-8'))}
 NOTE = "AI-drafted; needs a physics teacher's review before publishing."
 
 def finish(p):
@@ -46,7 +46,7 @@ def main():
         for p in mod.PACKS:
             out = finish(p)
             d = os.path.join(ROOT, 'content/weeks', out['year']); os.makedirs(d, exist_ok=True)
-            json.dump(out, open(os.path.join(d, f"w{out['week']:02d}.json"), 'w'), indent=2, ensure_ascii=False)
+            json.dump(out, open(os.path.join(d, f"w{out['week']:02d}.json"), 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)
             n += 1
     print(f'Wrote {n} week packs from {len(files)} unit files')
 

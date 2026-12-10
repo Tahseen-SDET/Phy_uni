@@ -66,4 +66,6 @@ The legacy app still draws every page. `src/app/main.js` loads first-class v4 co
 | `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors |
 | `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text |
 
+On Windows, type `python` where these docs say `python3` (for example `python tools/packs/build_packs.py`).
+
 See `CONTENT_GUIDE.md` for writing and reviewing week packs.

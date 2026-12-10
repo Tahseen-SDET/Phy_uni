@@ -1,11 +1,12 @@
 // Build Pocket Uni into one self-contained HTML file (dist/Pocket_Uni.html)
 // and a hostable folder with offline support (dist/site/).
 // Usage: node tools/build.mjs [--no-app]   (--no-app builds the legacy v3.6 app only, for parity checks)
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const r = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const exists = p => fs.existsSync(path.join(ROOT, p));
 const noApp = process.argv.includes('--no-app');

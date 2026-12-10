@@ -67,5 +67,5 @@ el.charge>el.field dyn.force>el.field math.sci-notation>el.field el.charge>el.cu
 el.resistance>el.energy en.power>el.energy el.energy>el.cost em.magnetism>em.induction el.current>em.induction
 math.calculus>ug.vector-calc math.calculus>ug.ode en.conservation>ug.lagrangian ug.ode>ug.lagrangian ug.vector-calc>ug.maxwell em.induction>ug.maxwell el.field>ug.maxwell th.first-law>ug.thermo math.calculus>ug.thermo"""
 edges=[e.split('>') for e in E.split()]
-json.dump({"note":"Prerequisite map: each edge [a, b] means topic a should come before topic b. Drafted for review by a physics teacher.","nodes":[{"id":a,"name":b,"category":c,"band":d} for a,b,c,d in N],"edges":edges},open('content/graph.json','w'),indent=1)
+json.dump({"note":"Prerequisite map: each edge [a, b] means topic a should come before topic b. Drafted for review by a physics teacher.","nodes":[{"id":a,"name":b,"category":c,"band":d} for a,b,c,d in N],"edges":edges},open('content/graph.json','w',encoding='utf-8',newline='\n'),indent=1)
 print(len(N),'nodes',len(edges),'edges')

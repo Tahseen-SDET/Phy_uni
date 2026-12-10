@@ -1,5 +1,6 @@
 // Content validator: schema + meaning checks for week packs, the prerequisite graph, placement bank and lab data.
 // Usage: node tools/validate.mjs   (exit code 1 on any error)
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv';
@@ -7,7 +8,7 @@ import { tryEvaluate } from '../src/app/engine/expr.js';
 import { parseUnit } from '../src/app/engine/units.js';
 import { SHAPES } from '../src/app/engine/shapes.js';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const has = p => fs.existsSync(path.join(ROOT, p));
 const errors = [], warnings = [];

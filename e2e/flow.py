@@ -1,3 +1,4 @@
+import pathlib
 # End-to-end flow through a Grade 9 week pack and every v4 view.
 import sys
 from playwright.sync_api import sync_playwright
@@ -7,7 +8,7 @@ def shot(pg,name):
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1300,'height':950})
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append('console:'+m.text) if m.type=='error' else None)
-    pg.goto('file://'+path); pg.wait_for_timeout(700)
+    pg.goto(pathlib.Path(path).resolve().as_uri()); pg.wait_for_timeout(700)
     pg.click('[data-pl-pick]')
     pg.evaluate("setYear('g9'); jump(2,1,'class')"); pg.wait_for_timeout(300)
     # Day 1: hook

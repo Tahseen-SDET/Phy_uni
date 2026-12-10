@@ -1,3 +1,4 @@
+import pathlib
 # Answers every problem in every week pack with its own correct answer, through the real UI, and checks the app accepts it.
 import sys, json
 from playwright.sync_api import sync_playwright
@@ -19,7 +20,7 @@ async (iid) => {
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file://' + path); pg.wait_for_timeout(600)
+    pg.goto(pathlib.Path(path).resolve().as_uri()); pg.wait_for_timeout(600)
     if pg.locator('[data-pl-pick]').count(): pg.click('[data-pl-pick]')
     pg.evaluate("setYear('g9')")
     total = 0; bad = []
