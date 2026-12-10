@@ -4,7 +4,7 @@
 import { esc, rich, toast } from '../core/dom.js';
 import * as store from '../core/store.js';
 import * as family from '../core/family.js';
-import { content } from '../core/content.js';
+import { packById } from '../core/content.js';
 import { ACTION_HOOKS, instance, answerFacts } from '../engine/problems.js';
 import { expectedValue } from '../engine/checkers.js';
 
@@ -37,7 +37,7 @@ function yearInfo() {
   return { name: y.name || state.year, age: y.age || '' };
 }
 function packTitle(inst) {
-  const p = inst.ctx && inst.ctx.packId && content().weeks[inst.ctx.packId];
+  const p = inst.ctx && inst.ctx.packId && packById(inst.ctx.packId);
   return p ? `Week ${p.week}: ${p.title}` : '';
 }
 function describeResponse(p, h) {

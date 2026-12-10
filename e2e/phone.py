@@ -74,6 +74,18 @@ with sync_playwright() as pw:
         check(pg.locator('[data-pu-prob]').count() > 0, f'{tag} Grade 9 problems work offline')
         ctx.set_offline(False)
 
+        # First visit only (no reload), then offline: the year's lessons must still be there.
+        fresh = b.new_context(**dev, service_workers='allow'); fp = fresh.new_page()
+        fp.goto(URL); fp.wait_for_timeout(300)
+        if fp.locator('[data-pl-close]').count(): fp.click('[data-pl-close]')
+        fp.evaluate("setYear('g9'); jump(3,2,'class')")   # opened straight away, before the offline worker takes over
+        fp.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000); fp.wait_for_timeout(1500)
+        fresh.set_offline(True); fp.reload(); fp.wait_for_timeout(1200)
+        if fp.locator('[data-pl-close]').count(): fp.click('[data-pl-close]')
+        fp.evaluate("setYear('g9'); jump(3,2,'class')"); fp.wait_for_timeout(500)
+        check(fp.locator('[data-pu-prob]').count() > 0, f'{tag} after a single first visit, Grade 9 lessons work offline')
+        fresh.close()
+
         # Motion-sensor lab (turntable): permission on iPhone, readings, result
         pg.evaluate("navigate('labs')"); pg.wait_for_timeout(200)
         pg.click('[data-labs-tab="sensors"]'); pg.wait_for_timeout(200)

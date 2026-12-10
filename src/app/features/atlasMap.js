@@ -1,7 +1,7 @@
 // The prerequisite map in the Physics Atlas: topics grouped by area and coloured by mastery,
 // with a focus view showing what each topic needs and what it unlocks.
 import { esc } from '../core/dom.js';
-import { content, allPacks, pack } from '../core/content.js';
+import { content, allPacks, pack, packIndex } from '../core/content.js';
 import * as store from '../core/store.js';
 import { topicMastery } from '../engine/mastery.js';
 
@@ -11,7 +11,7 @@ const BANDS = ['g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12', 'u
 const bandName = b => (typeof YEAR_BY_ID !== 'undefined' && YEAR_BY_ID[b]) ? YEAR_BY_ID[b].name : b;
 
 function masteryClass(m) { if (m.value === null) return 'none'; if (m.mastered) return 'ok'; if (m.value >= 0.6) return 'mid'; return 'low'; }
-function weeksTeaching(id) { return allPacks().filter(p => p.covers.includes(id) && pack(p.year, p.week)); }
+function weeksTeaching(id) { return packIndex().filter(p => p.covers.includes(id)); }
 
 export function atlasMapHtml() {
   const g = content().graph;

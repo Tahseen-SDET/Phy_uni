@@ -1,6 +1,6 @@
 // Pocket Uni v4 entry point. Runs after the legacy v3.6 app code and before the first draw().
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
-import { loadContent, content, pack } from './core/content.js';
+import { loadContent, content, pack, ensureYears } from './core/content.js';
 import * as store from './core/store.js';
 import { tex } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
@@ -84,7 +84,12 @@ window.draw = function () {
 
 applyElectives();
 backupHooks();
-store.initStore(PROFILES.active).then(async () => {
+// The learner's year and the year before (gap-repair bridges reach back one year).
+function startupYears() {
+  const ids = SCHOOL_YEARS.map(y => y.id), i = ids.indexOf(state.year);
+  return [state.year, i > 0 ? ids[i - 1] : null];
+}
+Promise.all([store.initStore(PROFILES.active), ensureYears(startupYears())]).then(async () => {
   if ((STORED.schemaVersion || 2) < 3 && !IS_FIRST_RUN) {
     // Keep the untouched v3.6 save before stamping it with the new format.
     await store.keepSafetyCopy('v3.6-save', { fromVersion: STORED.schemaVersion || 2, data: JSON.parse(JSON.stringify(STORED)) });
@@ -92,6 +97,8 @@ store.initStore(PROFILES.active).then(async () => {
   }
   applyElectives();
   sync.installSyncHooks();
+  // Problems due for spaced review may come from other years: load those years too (hosted site only).
+  ensureYears(Object.keys(store.get().reviewQueue || {}).map(pid => pid.split('-')[0])).then(r => { if (r.length && state.view === 'class') draw(); });
   if (document.readyState !== 'loading') draw();
   maybeFirstRun();
 });

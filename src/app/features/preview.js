@@ -1,13 +1,13 @@
 // Honest labelling: years and weeks without a written week pack are marked "Syllabus preview",
 // and their generic template text is folded away rather than presented as the chapter.
 import { esc } from '../core/dom.js';
-import { coverage, hasAnyPack, pack, content } from '../core/content.js';
+import { coverage, hasAnyPack, pack, content, packYears, visibleIndexed } from '../core/content.js';
 import * as store from '../core/store.js';
 import { dueCount } from './review.js';
 import { backupCardHtml } from './settingsExtra.js';
 
 export function enhancePreview(v, view) {
-  if (pack(state.year, state.week)) return;
+  if (visibleIndexed(state.year, state.week)) return;
   if (v.querySelector('.pu-preview-banner')) return;
   const banner = document.createElement('div');
   banner.className = 'alert pu-preview-banner';
@@ -35,7 +35,7 @@ export function enhancePreview(v, view) {
 }
 
 function packYearsText() {
-  const ys = [...new Set(Object.values(content().weeks).map(p => p.year))];
+  const ys = packYears();
   return ys.length ? ys.map(id => YEAR_BY_ID[id] ? YEAR_BY_ID[id].name : id).join(', ') : 'no years yet';
 }
 

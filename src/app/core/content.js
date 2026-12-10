@@ -1,31 +1,72 @@
-// Access to v4 content embedded at build time (<script id="pu-content">).
+// Access to v4 content. The single-file build embeds every week pack. The hosted site embeds only a small
+// index and loads each year's packs on first use (plan 0.3); the service worker then keeps them for offline use.
 import * as store from './store.js';
 
-let C = { weeks: {}, graph: null, placement: null, labs: null, historic: {}, research: null, electives: null, formulaTex: {} };
+let C = { weeks: {}, weekIndex: null, weekFiles: {}, graph: null, placement: null, labs: null, historic: {}, research: null, electives: null, formulaTex: {} };
+const loaded = new Set();
+const loading = {};
+const indexEntry = p => ({ id: p.id, year: p.year, week: p.week, title: p.title, covers: p.covers || [], status: (p.review && p.review.status) || 'draft' });
+
 export function loadContent() {
   const el = document.getElementById('pu-content');
   if (el) { try { C = { ...C, ...JSON.parse(el.textContent) }; } catch (e) { console.error('Content failed to load', e); } }
+  C.weekFiles = C.weekFiles || {};
+  if (!C.weekIndex) C.weekIndex = Object.values(C.weeks).map(indexEntry);
   return C;
 }
 export const content = () => C;
 
+// ---------- loading a year's packs ----------
+export const yearReady = year => !C.weekFiles[year] || loaded.has(year);
+export function ensureYear(year) {
+  if (yearReady(year)) return Promise.resolve(true);
+  if (loading[year]) return loading[year];
+  loading[year] = fetch(C.weekFiles[year])
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(packs => { for (const p of packs) C.weeks[`${p.year}:${p.week}`] = p; loaded.add(year); PROBLEM_INDEX = null; return true; })
+    .catch(e => { console.warn('Could not load week packs for', year, e); return false; })
+    .finally(() => { delete loading[year]; });
+  return loading[year];
+}
+export const yearLoading = year => !!loading[year];
+// Year files already fetched. On a first visit they arrive before the offline service worker takes over,
+// so they are fetched once more through it to be kept for offline use.
+export const loadedFiles = () => [...loaded].map(y => C.weekFiles[y]).filter(Boolean);
+if (typeof navigator !== 'undefined' && navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', () => { for (const f of loadedFiles()) fetch(f).catch(() => {}); });
+export function ensureYears(years) { return Promise.all([...new Set(years.filter(Boolean))].map(ensureYear)); }
+
+// ---------- packs ----------
+const showDrafts = () => store.isReady() ? store.get().settings.showDrafts !== false : true;
+const visible = status => status === 'published' || showDrafts();
+// The index entry for a week, whether or not its year has loaded.
+export const indexed = (year, week) => (C.weekIndex || []).find(e => e.year === year && e.week === week) || null;
+export const visibleIndexed = (year, week) => { const e = indexed(year, week); return e && visible(e.status) ? e : null; };
+
 // A week pack is shown if it is published, or if it is a draft and the learner's settings allow drafts.
+// If the pack exists but its year has not loaded yet, loading starts and the page redraws when it arrives.
 export function pack(year, week) {
+  if (!yearReady(year)) {
+    if (visibleIndexed(year, week) && !loading[year]) ensureYear(year).then(ok => { if (ok && typeof draw === 'function') draw(); });
+    return null;
+  }
   const p = C.weeks[`${year}:${week}`];
   if (!p) return null;
-  const st = (p.review && p.review.status) || 'draft';
-  if (st === 'published') return p;
-  const showDrafts = store.isReady() ? store.get().settings.showDrafts !== false : true;
-  return showDrafts ? p : null;
+  return visible((p.review && p.review.status) || 'draft') ? p : null;
 }
-export const hasAnyPack = year => Object.values(C.weeks).some(p => p.year === year);
+export const packById = id => Object.values(C.weeks).find(p => p.id === id) || null;
+export const hasAnyPack = year => (C.weekIndex || []).some(p => p.year === year);
 export function coverage(year) {
-  const packs = Object.values(C.weeks).filter(p => p.year === year);
-  return { total: 36, written: packs.length, published: packs.filter(p => p.review && p.review.status === 'published').length };
+  const packs = (C.weekIndex || []).filter(p => p.year === year);
+  return { total: 36, written: packs.length, published: packs.filter(p => p.status === 'published').length };
 }
-export const allPacks = () => Object.values(C.weeks).sort((a, b) => a.year === b.year ? a.week - b.week : a.year.localeCompare(b.year));
+const byYearWeek = (a, b) => a.year === b.year ? a.week - b.week : a.year.localeCompare(b.year);
+// Full packs that are loaded (all of them in the single-file build).
+export const allPacks = () => Object.values(C.weeks).sort(byYearWeek);
+// Light index entries for every pack in every year, visible to this learner.
+export const packIndex = () => (C.weekIndex || []).filter(e => visible(e.status)).slice().sort(byYearWeek);
+export const packYears = () => [...new Set((C.weekIndex || []).map(e => e.year))];
 
-// Every problem across packs, by id, with its pack.
+// Every problem across loaded packs, by id, with its pack.
 let PROBLEM_INDEX = null;
 export function problemIndex() {
   if (PROBLEM_INDEX) return PROBLEM_INDEX;

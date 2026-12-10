@@ -1,6 +1,6 @@
 // The class and textbook pages for weeks that have a written week pack.
 import { esc, rich, para, tex, toast } from '../core/dom.js';
-import { pack } from '../core/content.js';
+import { pack, visibleIndexed, yearReady, yearLoading } from '../core/content.js';
 import * as store from '../core/store.js';
 import { problemList, renderProblem } from '../engine/problems.js';
 import { exitResult, topicMastery } from '../engine/mastery.js';
@@ -101,9 +101,18 @@ function simHtml(p) {
   return `<div class="section">${predictionCard('class', p)}${renderSimulation(currentWeek().sim)}<div class="card pad section"><h3>After the run</h3>${para(p.prediction.explain)}</div></div>`;
 }
 
+// While a year's packs are still downloading (hosted site), show a short holding card instead of the template.
+function pendingHtml() {
+  const e = visibleIndexed(state.year, state.week);
+  const offline = !navigator.onLine && !yearLoading(state.year);
+  return `<div class="card pad section pu-pending"><div class="eyebrow">WEEK ${state.week}</div><h2>${esc(e ? e.title : '')}</h2><p>${offline ? 'This year\'s lessons have not been downloaded to this device yet. Connect to the internet once and they will be kept for offline use.' : 'Loading this week\'s lessons…'}</p>${offline ? '<button class="btn sm" data-pu-retry-year>Try again</button>' : ''}</div>`;
+}
+const isPending = () => !yearReady(state.year) && !!visibleIndexed(state.year, state.week);
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-pu-retry-year]')) { pack(state.year, state.week); draw(); } });
+
 export function renderPackClass() {
   const p = currentPack();
-  if (!p) return false;
+  if (!p) { if (isPending()) { $('#view-class').innerHTML = pendingHtml(); return true; } return false; }
   const day = state.day, c = currentWeek(), l = companion(currentYear(), state.week);
   let body = '';
   if (day === 1) body = hookHtml(p) + outcomesHtml(p) + conceptHtml(p) + misconceptionsHtml(p) + vocabHtml(p) + practiceHtml(p, 1);
@@ -118,6 +127,7 @@ export function renderPackClass() {
 // Textbook view for a pack week: the whole week on one page.
 export function renderPackBook() {
   const p = currentPack();
+  if (!p && isPending() && state.bookTab === 'read') { $('#view-book').innerHTML = pendingHtml(); return true; }
   if (!p || state.bookTab !== 'read') return false;
   const y = currentYear();
   const contents = y.units.map((u, i) => `<h4>UNIT ${i + 1}: ${esc(u.title)}</h4>${u.weeks.map((t, j) => { const w = i * 4 + j + 1; return `<button class="${w === state.week ? 'active' : ''}" data-chapter="${w}"><span>${w}</span>${esc(t)}${pack(state.year, w) ? ' <span class="pu-dot" title="Full week pack"></span>' : ''}</button>`; }).join('')}`).join('');
