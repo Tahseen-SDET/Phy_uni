@@ -32,6 +32,8 @@ with sync_playwright() as pw:
 
     lab = ctx.new_page()
     lab.goto(URL + 'python/lab/index.html?path=Pocket_Uni_analysis.ipynb')
+    lab.wait_for_function("navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.includes('/python/service-worker.js')", timeout=30000)
+    check(True, 'the lab runs its own offline worker (needed for Python to read uploaded files)')
     try:
         lab.wait_for_selector('.jp-RenderedMarkdown h1:has-text("Pocket Uni Python lab")', timeout=90000); ok = True
     except Exception: ok = False
@@ -46,7 +48,7 @@ with sync_playwright() as pw:
             return lab.inner_text('.jp-Notebook')
         out = run_cells()
         check('6 points' in out and 'g from the gradient = 9.8' in out, 'Python runs in the lab and fits the example data (g ≈ 9.8)')
-        lab.wait_for_timeout(3000)
+        lab.wait_for_timeout(50000)   # the page re-fetches its files through the lab's offline worker
         ctx.set_offline(True)
         lab.reload(); lab.wait_for_selector('.jp-RenderedMarkdown h1', timeout=90000); lab.wait_for_timeout(3000)
         try:
@@ -55,6 +57,16 @@ with sync_playwright() as pw:
         check(ok, 'after the first visit, Python in the lab also runs offline')
         ctx.set_offline(False)
     lab.wait_for_timeout(17000)
+    if os.environ.get('RUN_KERNEL') != '1':
+        lab.wait_for_timeout(30000)
+        ctx.set_offline(True)
+        try:
+            lab.reload(); lab.wait_for_selector('.jp-RenderedMarkdown h1', timeout=60000); ok = True
+        except Exception: ok = False
+        check(ok, 'after the first visit, the lab page itself opens offline')
+        regs = lab.evaluate("navigator.serviceWorker.getRegistrations().then(rs => rs.map(r => new URL(r.scope).pathname))")
+        check('/' in regs, f'opening the lab offline leaves Pocket Uni\'s offline worker in place ({regs})')
+        ctx.set_offline(False)
     regs = lab.evaluate("navigator.serviceWorker.getRegistrations().then(rs => rs.map(r => new URL(r.scope).pathname))")
     check('/' in regs and '/python/' in regs, f'after the lab sets up, Pocket Uni\'s offline worker is back alongside the lab\'s ({regs})')
     lab.close()
