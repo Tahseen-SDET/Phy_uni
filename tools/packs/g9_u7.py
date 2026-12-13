@@ -91,7 +91,7 @@ W26 = pack(26, sim="heat", covers=["th.latent"], prereq=["th.shc", "th.particles
   worked=[("Melting ice", "How much energy is needed to melt 0.2 kg of ice at 0 °C? (L = 334 000 J/kg)",
            [r"$Q = mL = 0.2 \times 334\,000$.", "= 66 800 J."], "66.8 kJ", None),
           ("Boiling a pan dry", "How much energy is needed to boil away 0.5 kg of water already at 100 °C? (L = 2 260 000 J/kg)",
-           [r"$Q = mL = 0.5 \times 2\,260\,000$.", "= 1 130 000 J."], "1.13 MJ: over twice the energy to heat it from 20 °C", None),
+           [r"$Q = mL = 0.5 \times 2\,260\,000$.", "= 1 130 000 J."], "1.13 MJ: about 7 times the 168 kJ needed to heat it from 20 °C to 100 °C", None),
           ("Ice to warm water", "How much energy turns 0.1 kg of ice at 0 °C into water at 20 °C? " + CW,
            [r"Melt: $0.1 \times 334\,000 = 33\,400$ J.", r"Warm: $0.1 \times 4200 \times 20 = 8400$ J.", "Total: 41 800 J."], "41.8 kJ", "Forgetting the melting step.")],
   problems=[

@@ -67,13 +67,22 @@ function rubricHtml(inst) {
   return `<div class="pu-rubric"><div class="callout green"><strong>Model answer</strong>${rich(p.model)}</div><p><strong>Tick each point your answer made clearly:</strong></p>${p.rubric.map((r, i) => `<label class="pu-tick"><input type="checkbox" data-pu-tick="${i}" ${inst.ticked.includes(i) ? 'checked' : ''} ${inst.solved ? 'disabled' : ''}> ${rich(r)}</label>`).join('')}${inst.solved ? '' : '<button type="button" class="btn sm" data-pu-selfmark>Score my answer</button>'}</div>`;
 }
 
+// The confidence control appears once there is an answer to check (U4).
+function answered(inst) {
+  const p = inst.problem;
+  if (p.type === 'numeric' || p.type === 'estimate') return !!String(inst.text || '').trim();
+  if (p.type === 'choice' || p.type === 'spot' || p.type === 'sketch') return inst.selected !== undefined && inst.selected !== null;
+  return true;
+}
+
 function actionsHtml(inst) {
   const p = inst.problem;
   if (inst.solved) return `<div class="pu-actions"><span class="small muted">${inst.mode === 'review' ? 'Review done.' : 'Solved. Try the next one.'}</span>${hookHtml(inst)}</div>`;
   if (p.type === 'explain') {
     return `<div class="pu-actions">${inst.explainOpen ? '' : `<button type="button" class="btn sm" data-pu-compare>Compare with the model answer</button><span class="small muted">The model answer opens only after you have written at least two sentences.</span>`}${hintBtn(inst)}${hookHtml(inst)}</div>`;
   }
-  return `<div class="pu-actions"><span class="small muted pu-sure">How sure are you?</span><button type="button" class="btn sm" data-pu-check="sure">Check · sure</button><button type="button" class="btn sm outline" data-pu-check="unsure">Check · unsure</button><button type="button" class="btn sm outline" data-pu-check="guess">Check · guessing</button>${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
+  const ready = answered(inst);
+  return `<div class="pu-actions"><div class="pu-confseg${ready ? '' : ' pu-wait'}" role="group" aria-label="Check your answer and say how sure you are"><span class="pu-sure">Check · how sure?</span><button type="button" class="pu-seg" data-pu-check="sure">Sure</button><button type="button" class="pu-seg" data-pu-check="unsure">Unsure</button><button type="button" class="pu-seg" data-pu-check="guess">Guessing</button></div>${ready ? '' : '<span class="small muted pu-typefirst">Type or choose an answer, then check it.</span>'}${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
 }
 
 function hintState(inst) {
@@ -221,7 +230,12 @@ document.addEventListener('input', e => {
   const iid = t.dataset.puInput || t.dataset.puText;
   if (!iid) return;
   const inst = INST.get(iid);
-  if (inst) inst.text = t.value;
+  if (inst) {
+    inst.text = t.value;
+    const card = t.closest('[data-pu-prob]');
+    const seg = card && card.querySelector('.pu-confseg');
+    if (seg) { const ready = answered(inst); seg.classList.toggle('pu-wait', !ready); const tip = card.querySelector('.pu-typefirst'); if (tip) tip.hidden = ready; }
+  }
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target.dataset || !e.target.dataset.puInput) return;

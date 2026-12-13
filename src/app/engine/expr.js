@@ -1,6 +1,6 @@
 // Safe arithmetic evaluator for answer "check" expressions and learner input.
 // Supports numbers (incl. 1.2e3), + - * / ^, parentheses, unary minus,
-// constants pi, e, g (9.81), and functions sqrt, sin, cos, tan, asin, acos, atan (degrees),
+// constants pi, e, g (9.8, as NCERT uses), and functions sqrt, sin, cos, tan, asin, acos, atan (degrees),
 // ln, log (base 10), exp, abs, min, max, round. No eval(), no property access.
 
 const FUNCS = {
@@ -9,7 +9,7 @@ const FUNCS = {
   asin: x => Math.asin(x) * 180 / Math.PI, acos: x => Math.acos(x) * 180 / Math.PI, atan: x => Math.atan(x) * 180 / Math.PI,
   min: Math.min, max: Math.max, round: Math.round
 };
-const CONSTS = { pi: Math.PI, e: Math.E, g: 9.81 };
+const CONSTS = { pi: Math.PI, e: Math.E, g: 9.8 };
 
 function tokenize(src) {
   const t = [];

@@ -34,7 +34,7 @@
     },
     {
       "id": "o4",
-      "text": "I can explain how fuses work and why electricity is transmitted at high voltage."
+      "text": "I can explain how fuses and MCBs work and why electricity is transmitted at high voltage."
     }
   ],
   "hook": {
@@ -47,7 +47,7 @@
     "Energy in joules: $E = Pt$ with $P$ in W and $t$ in s.",
     "Energy in kWh: power in kW × time in hours. 1 kWh = $3.6 \\times 10^6$ J.",
     "Cost = kWh × price per kWh.",
-    "Choose a fuse rated a little above the normal current: find $I = P/V$, then pick the next fuse up (3 A, 5 A or 13 A in many plugs)."
+    "Choose a fuse or MCB rated a little above the normal current: find $I = P/V$, then pick the next rating up (MCBs in Indian homes are usually 6 A, 10 A, 16 A or 32 A)."
   ],
   "keyEquations": [
     {
@@ -72,7 +72,7 @@
     {
       "id": "m2",
       "claim": "Fuses protect people from electric shocks.",
-      "whyWrong": "Fuses protect wiring and appliances from overheating. A shock can kill with far less current than blows a fuse; residual-current devices (RCDs) are what protect people."
+      "whyWrong": "Fuses and MCBs protect wiring and appliances from overheating. A shock can kill with far less current than trips them; residual-current devices (called RCCBs in Indian homes) are what protect people."
     },
     {
       "id": "m3",
@@ -231,7 +231,7 @@
         },
         {
           "text": "Stops people getting electric shocks",
-          "feedback": "It protects wiring; RCDs protect people.",
+          "feedback": "It protects wiring; RCCBs protect people.",
           "misconception": "Fuses protect people from electric shocks."
         },
         {
@@ -255,31 +255,31 @@
       "difficulty": 2,
       "topic": "el.energy",
       "outcome": "o4",
-      "prompt": "Which fuse should be fitted in the plug of a 2300 W kettle running on 230 V? (Available: 3 A, 5 A, 13 A.)",
+      "prompt": "Which MCB rating should protect the circuit of a 2000 W electric iron on 230 V? (Available: 6 A, 10 A, 16 A.)",
       "options": [
         {
-          "text": "13 A",
+          "text": "10 A",
           "correct": true,
-          "feedback": "Yes: the kettle draws 10 A, so you need the next fuse above that."
+          "feedback": "Yes: the iron draws about 8.7 A, so you need the next rating above that."
         },
         {
-          "text": "3 A",
-          "feedback": "It would blow straight away: the kettle draws 10 A."
+          "text": "6 A",
+          "feedback": "It would trip straight away: the iron draws about 8.7 A."
         },
         {
-          "text": "5 A",
-          "feedback": "Still too small for 10 A."
+          "text": "16 A",
+          "feedback": "It works, but it lets nearly twice the normal current flow before it trips, so the cable is less protected."
         },
         {
-          "text": "No fuse is needed",
-          "feedback": "Fuses protect the cable from overheating."
+          "text": "No protection is needed",
+          "feedback": "MCBs protect the cable from overheating."
         }
       ],
       "hints": [
         "First find the current: $I = P/V$.",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "13 A (the kettle draws 10 A)."
+      "solution": "10 A (the iron draws about 8.7 A)."
     },
     {
       "id": "g9-w32-p8",
@@ -441,11 +441,11 @@
     ],
     [
       "Kilowatt-hour (kWh)",
-      "The energy used by a 1 kW appliance in 1 hour: $3.6 \times 10^6$ J."
+      "The energy used by a 1 kW appliance in 1 hour: $3.6 \\times 10^6$ J."
     ],
     [
       "Fuse",
-      "A thin wire that melts to break a circuit when the current is too high."
+      "A thin wire that melts to break a circuit when the current is too high. Indian homes mostly use MCBs instead: switches that trip and can be reset."
     ],
     [
       "Earth wire",

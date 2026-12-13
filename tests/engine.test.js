@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { evaluate, tryEvaluate } from '../src/app/engine/expr.js';
 import { parseUnit, convert, splitQuantity } from '../src/app/engine/units.js';
-import { checkNumeric, checkEstimate, checkChoice, checkOrder, checkSpot, checkSketch, scoreExplain } from '../src/app/engine/checkers.js';
+import { checkNumeric, checkEstimate, checkChoice, checkOrder, checkSpot, checkSketch, scoreExplain, sigFigs, roundsTo } from '../src/app/engine/checkers.js';
 import { attemptScore, topicMastery, exitResult, scheduleReview, dueReviews, seededShuffle, DAY } from '../src/app/engine/mastery.js';
 import { createPlacement, nextItem, answerItem, placementResult, LEVELS } from '../src/app/engine/placement.js';
 import { linearFit, proportionalFit, powerFit, describeExponent, toCsv, parseCsv } from '../src/app/engine/fit.js';
@@ -203,5 +203,28 @@ describe('save migrations and backups', () => {
     expect(validateBackup({ ...base, version: 3 }, ['g9'])).toBeNull();
     expect(validateBackup({ ...base, version: 9 }, ['g9'])).toMatch(/Unsupported/);
     expect(validateBackup({ ...base, version: 2, year: 'zz' }, ['g9'])).toMatch(/unknown/);
+  });
+});
+
+
+describe('precision policy', () => {
+  const P = (value, unit) => ({ type: 'numeric', answer: { value, unit } });
+  it('counts significant figures', () => {
+    expect(sigFigs('3.2 m/s')).toBe(2); expect(sigFigs('0.0450')).toBe(3); expect(sigFigs('1200')).toBe(2); expect(sigFigs('x')).toBe(0);
+  });
+  it('accepts correct 2- and 3-figure roundings', () => {
+    expect(checkNumeric(P(3.17460317, 'm/s'), '3.2 m/s').correct).toBe(true);
+    expect(checkNumeric(P(1.3456, 'm'), '1.3 m').correct).toBe(true);
+    expect(checkNumeric(P(1.3456, 'm'), '1.35 m').correct).toBe(true);
+    expect(checkNumeric(P(0.0245, 'N'), '0.025 N').correct).toBe(true);
+  });
+  it('still rejects wrong roundings and 1-figure guesses', () => {
+    expect(checkNumeric(P(1.3456, 'm'), '1.4 m').correct).toBe(false);
+    expect(checkNumeric(P(3.4, 'm'), '3 m').correct).toBe(false);
+    expect(checkNumeric(P(10.4, 'm'), '11 m').correct).toBe(false);
+  });
+  it('works across units', () => {
+    expect(checkNumeric(P(1350, 'm'), '1.4 km').correct).toBe(true);
+    expect(roundsTo(1.4, 1.35, 2)).toBe(true);
   });
 });

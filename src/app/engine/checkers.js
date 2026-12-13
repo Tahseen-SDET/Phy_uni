@@ -40,6 +40,23 @@ function readNumber(input, expectedUnit) {
 
 const within = (v, target, rel, abs) => Math.abs(v - target) <= Math.max(Math.abs(target) * rel, abs || 0);
 
+// Significant figures in the number the learner typed (leading zeros never count; trailing zeros of a whole number don't).
+export function sigFigs(input) {
+  const m = String(input ?? '').trim().match(/^[-+\u2212]?(\d+(?:\.\d*)?|\.\d+)/);
+  if (!m) return 0;
+  let s = m[1];
+  if (s.includes('.')) return s.replace('.', '').replace(/^0+/, '').length;
+  return s.replace(/^0+/, '').replace(/0+$/, '').length;
+}
+
+// A rounded answer is right when the true value rounds to it: within half a unit of the learner's last figure.
+// Needs at least 2 significant figures, so "3" never passes for 3.4.
+export function roundsTo(given, target, k) {
+  if (!(k >= 2) || !Number.isFinite(given) || !Number.isFinite(target) || given === 0) return false;
+  const place = Math.pow(10, Math.floor(Math.log10(Math.abs(given))) - k + 1);
+  return Math.abs(given - target) <= place / 2 * (1 + 1e-9);
+}
+
 export function checkNumeric(problem, input) {
   const a = problem.answer || {};
   const target = expectedValue(problem);
@@ -52,7 +69,14 @@ export function checkNumeric(problem, input) {
   if (r.error) return { correct: false, status: 'format', feedback: 'Write a number, then its unit, for example "36 m".' };
   if (r.unknownUnit) return { correct: false, status: 'unit', feedback: `I don't recognise the unit "${r.unit}". Try a standard SI unit such as ${unit || 'm, s, kg'}.` };
   if (r.wrongDims) return { correct: false, status: 'unit', feedback: `"${r.unit}" measures a different kind of quantity from the answer. Which quantity is the question asking for?` };
-  const ok = within(r.value, target, rel, a.abs);
+  let ok = within(r.value, target, rel, a.abs);
+  // Precision policy: a correct value rounded to 2 or more significant figures is accepted, even when
+  // the stored answer carries more digits than the 2% tolerance allows for.
+  if (!ok && !a.exact && Number.isFinite(target)) {
+    const given = typeof r.given === 'number' ? r.given : r.value;
+    const factor = typeof r.given === 'number' && r.given !== 0 ? r.value / r.given : 1;
+    if (roundsTo(given, target / factor, sigFigs(input))) ok = true;
+  }
   if (r.missingUnit) {
     return ok ? { correct: false, status: 'nounit', feedback: `Right number, but a physics answer needs its unit. Add the unit (${unit}).` }
       : { correct: false, status: 'wrong', feedback: 'Not yet. Also remember to include a unit.' };

@@ -143,3 +143,22 @@
 @media print{.pu-tutor-btn,.pu-sheet{display:none!important}}
 body:has(#puTutor) .back-to-top{display:none!important}
 .pu-sheet{z-index:1000}
+
+
+/* Phase 1 accessibility: a focus ring that is easy to see in both themes (P4). */
+:root { --pu-focus: #1747c9; }
+[data-theme="dark"] { --pu-focus: #ffd166; }
+:where(a, button, input, select, textarea, summary, [tabindex], [role="button"]):focus-visible {
+  outline: 3px solid var(--pu-focus) !important;
+  outline-offset: 3px !important;
+}
+/* The back-to-top button steps aside while it would cover an animation. */
+.back-to-top { transition: opacity .2s ease, transform .2s ease; }
+.back-to-top.over-canvas { opacity: 0 !important; pointer-events: none; transform: translateY(10px); }
+
+/* One compact confidence control on one line, shown once an answer is typed (U4). */
+.pu-confseg { display: inline-flex; align-items: stretch; border: 1px solid var(--stroke, #d8e0ee); border-radius: 999px; overflow: hidden; background: var(--card, #fff); }
+.pu-confseg .pu-sure { display: flex; align-items: center; padding: 0 10px 0 14px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.pu-confseg .pu-seg { border: 0; border-left: 1px solid var(--stroke, #d8e0ee); background: transparent; color: var(--ink); padding: 7px 13px; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; min-height: 36px; }
+.pu-confseg .pu-seg:hover { background: rgba(60, 103, 237, .09); }
+.pu-confseg.pu-wait { display: none; }
