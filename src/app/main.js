@@ -4,7 +4,7 @@ import { loadContent, content, pack, ensureYears } from './core/content.js';
 import * as store from './core/store.js';
 import { tex } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
-import { enhanceLab, applyLock } from './features/predictLab.js';
+import { enhanceLab, applyLock, readoutFor, captionFor } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
 import { renderLabs } from './features/labsView.js';
 import { renderExams } from './features/exams.js';
@@ -30,7 +30,9 @@ const PU = window.PU = {
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
   problems: { instance: problemInstance },
-  tutor, family, sync, problemSets
+  tutor, family, sync, problemSets,
+  simReadout: readoutFor,
+  simCaption: captionFor
 };
 
 // The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.
@@ -67,12 +69,29 @@ function fixHeadingOrder(root, view) {
   }
 }
 
+// The day's step bar sticks just under the (sticky) top bar on wide screens.
+function setStickyTop() {
+  const tb = document.querySelector('.topbar');
+  if (tb) document.documentElement.style.setProperty('--pu-top', Math.round(tb.offsetHeight + 18) + 'px');
+}
+window.addEventListener('resize', () => { if (state.view === 'class') setStickyTop(); });
+
 function after(view) {
   const v = document.getElementById('view-' + view);
   if (!v) return;
   try {
     if (view === 'home') enhanceHome(v);
-    if (view === 'class' || view === 'book') { enhancePreview(v, view); enhanceResearchClass(v, view); if (currentPack() && v.querySelector('#quickCheck')) { v.querySelectorAll('#quickCheck, .jumpnav').forEach(x => x.remove()); if (typeof addJumpNav === 'function') addJumpNav(v); } }
+    if (view === 'class' || view === 'book') {
+      enhancePreview(v, view); enhanceResearchClass(v, view);
+      if (currentPack()) {
+        // Pack days have their own step bar, so the "On this page" links are only kept in the textbook.
+        const hadQuick = !!v.querySelector('#quickCheck');
+        v.querySelectorAll('#quickCheck').forEach(x => x.remove());
+        if (view === 'class' || state.bookTab !== 'read') v.querySelectorAll('.jumpnav').forEach(x => x.remove());
+        else if (hadQuick) { v.querySelectorAll('.jumpnav').forEach(x => x.remove()); if (typeof addJumpNav === 'function') addJumpNav(v); }
+        setStickyTop();
+      }
+    }
     if (view === 'class' && currentPack() && state.day === 3) setTimeout(() => applyLock('class'), 0);
     if (view === 'lab') setTimeout(enhanceLab, 0);
     if (view === 'atlas') enhanceAtlas();

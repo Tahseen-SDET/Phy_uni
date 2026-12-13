@@ -40,7 +40,7 @@
     "question": "How can a child on a swing go higher and higher with only small pushes?",
     "reveal": "Each push comes at exactly the right moment, once per swing, matching the swing's natural frequency. Energy builds up swing after swing. That is resonance."
   },
-  "coreIdea": "Every object that can oscillate has a **natural frequency**: the frequency it vibrates at when disturbed and left alone. A pendulum's is $f_0 = \\frac{1}{2\\pi}\\sqrt{g/L}$; a mass on a spring's is $f_0 = \\frac{1}{2\\pi}\\sqrt{k/m}$.\\n\\nIf a repeated push (a **driving force**) has the same frequency as the natural frequency, each push adds energy at just the right moment, and the amplitude grows large. This is **resonance**. Pushing at other frequencies sometimes adds energy and sometimes takes it away, so the amplitude stays small. **Damping** (friction, air resistance, shock absorbers) removes energy each cycle and limits how large the resonance gets.",
+  "coreIdea": "Every object that can oscillate has a **natural frequency**: the frequency it vibrates at when disturbed and left alone. A pendulum's is $f_0 = \\frac{1}{2\\pi}\\sqrt{g/L}$; a mass on a spring's is $f_0 = \\frac{1}{2\\pi}\\sqrt{k/m}$.\n\nIf a repeated push (a **driving force**) has the same frequency as the natural frequency, each push adds energy at just the right moment, and the amplitude grows large. This is **resonance**. Pushing at other frequencies sometimes adds energy and sometimes takes it away, so the amplitude stays small. **Damping** (friction, air resistance, shock absorbers) removes energy each cycle and limits how large the resonance gets.",
   "explanation": [
     "Find the natural frequency $f_0$ of the system.",
     "A driving force at frequency $f$ makes the object oscillate at $f$.",
@@ -443,8 +443,13 @@
   ],
   "prediction": {
     "control": "length",
-    "setup": "Gravity stays fixed. You will change the length of the pendulum.",
-    "explain": "Length sets the natural frequency: a longer pendulum has a lower natural frequency and a longer period. To drive it into resonance, you would push it less often."
+    "setup": "Gravity stays fixed. You will lengthen the pendulum from 100 px to 180 px.",
+    "explain": "A longer pendulum has a longer period, so it makes fewer complete swings each second: its natural frequency $f = 1/T$ falls, here from about 0.60 Hz to 0.45 Hz. To drive it into resonance, you would now have to push it less often.",
+    "look": "A pendulum swings freely at its own natural frequency. The reading under the model shows how many complete swings it makes each second.",
+    "output": "freq",
+    "caption": "Every pendulum has a natural frequency; small pushes at that frequency build up big swings.",
+    "from": 100,
+    "to": 180
   },
   "investigation": {
     "question": "How does a pendulum respond when you shake its support at different frequencies?",

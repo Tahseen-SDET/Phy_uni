@@ -45,6 +45,36 @@ You can also edit the JSON files directly; if you do, stop using `build_packs.py
 1. Copy the pattern of `tools/packs/g9_u1.py` into a new file such as `g10_u1.py`, and pass `year="g10"` to `pack(...)`.
 2. Titles and units come from the syllabus automatically; `covers` and `prerequisites` must be ids in `content/graph.json` (add nodes and links there first).
 3. Each pack needs 3–5 outcomes ("I can…"), 4–6 explanation steps, 3 misconceptions, 3 worked examples, at least 8 practice problems (3+ types), 4–5 exit problems, a prediction whose `control` is one of the animation's sliders, an investigation, 6 vocabulary terms, a judge-the-explanation and an open puzzle.
+
+## The Day 3 prediction
+
+Day 3 is one prediction card followed by the week's animation. Write it with `PRED(...)` in the unit file:
+
+| Field | What it is |
+| --- | --- |
+| `control` | The slider the learner moves (one of the animation's controls in `content/legacy/SIM_CONTROLS.json`) |
+| `setup` | One or two sentences: what stays fixed and what the learner will change |
+| `explain` | What the physics says. It is shown only after the learner has tested the prediction |
+| `look` | What the animation shows, written for the learner's age. It is read before predicting |
+| `output` | Optional: which quantity to predict, from `OUTPUTS` in `src/app/engine/predict.js` (for example `net`, `speed4` or `friction` for the cart). Without it, the animation's main result is used |
+| `frm`, `to` | The slider's starting value and the value to move it to (both inside the slider's range) |
+| `caption` | One plain-text line (no TeX, at most 110 characters) drawn under the week's animation. The animation's own warnings, such as "no image forms", still show when they apply |
+
+Give each week its own question: the validator warns when two weeks of a year use the same animation, control and quantity. The reading under the animation shows the predicted quantity live, so the learner can watch it change.
+
+## How a pack day is laid out
+
+Each class day has four steps, shown in a bar at the top: **Hook → Learn → Practise → Reflect**. A finished step folds away as soon as the learner starts a later step (and is already folded when they come back to the day); they can open it again from its heading or the bar. "Mark class complete" appears only when all four are done; on Day 5 the exit check must also be passed (80%).
+
+| Day | Hook | Learn | Practise |
+| --- | --- | --- | --- |
+| 1 | Lock in a first idea (`hook`) | Outcomes, explanation, the three claims to vote on, vocabulary | Problems 1–2 |
+| 2 | Write the key idea from memory, then compare with `coreIdea` | The three worked examples, step by step | Problems 3–5 |
+| 3 | The prediction (`prediction`) | Test it in the animation | Problems 6–7 |
+| 4 | A hypothesis for the `investigation` | The investigation and the judge-the-explanation | Problem 8 onwards |
+| 5 | Recall the week, then compare with the outcomes | The exit check | The open puzzle (and the problem set, from BSc) |
+
+Reflect is the same every day: one written reflection (the day's only Save button) and a confidence rating. The textbook's six tabs (chapter, audio, animation, worked examples, study companion and slides) are all built from the same pack, so there is nothing extra to write for them.
 4. Numeric problems need a `check` expression that recomputes the answer. Use `delta=True` for temperature changes, so °C and K are treated alike.
 5. Run `npm run check` until there are no errors, then have a teacher review the packs.
 

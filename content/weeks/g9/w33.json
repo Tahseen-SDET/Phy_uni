@@ -40,7 +40,7 @@
     "question": "Two people pull a heavy box with ropes: one pulls due east with 300 N, the other due north with 400 N. What single pull would have the same effect?",
     "reveal": "A pull of 500 N, about 53° north of east. Drawn tip to tail to scale, the two pulls make a 3–4–5 right-angled triangle."
   },
-  "coreIdea": "Vectors can be added by **scale drawing**: choose a scale (for example 1 cm = 50 N), draw the first vector as an arrow with the right length and direction, draw the second starting from the tip of the first, and the **resultant** runs from the tail of the first to the tip of the last. Measure its length and angle, then convert back with the scale.\\n\\nFor more precise answers, **resolve** each vector into perpendicular components ($F\\cos\\theta$ and $F\\sin\\theta$), add all the horizontal parts and all the vertical parts separately, then recombine: $R = \\sqrt{R_x^2 + R_y^2}$, $\\tan\\theta = R_y/R_x$. If an object is in **equilibrium**, the forces on it add to zero: drawn tip to tail, they form a closed shape (a triangle, for three forces).",
+  "coreIdea": "Vectors can be added by **scale drawing**: choose a scale (for example 1 cm = 50 N), draw the first vector as an arrow with the right length and direction, draw the second starting from the tip of the first, and the **resultant** runs from the tail of the first to the tip of the last. Measure its length and angle, then convert back with the scale.\n\nFor more precise answers, **resolve** each vector into perpendicular components ($F\\cos\\theta$ and $F\\sin\\theta$), add all the horizontal parts and all the vertical parts separately, then recombine: $R = \\sqrt{R_x^2 + R_y^2}$, $\\tan\\theta = R_y/R_x$. If an object is in **equilibrium**, the forces on it add to zero: drawn tip to tail, they form a closed shape (a triangle, for three forces).",
   "explanation": [
     "Choose a scale that makes the drawing large, for accuracy.",
     "Draw vectors tip to tail with a ruler and protractor; the resultant goes from the first tail to the last tip.",
@@ -415,9 +415,14 @@
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "The push stays at 7 N to the right. You will change the friction, which acts to the left.",
-    "explain": "Drawn tip to tail, the push and the friction arrows point in opposite directions, so the resultant is their difference. Changing the friction changes the resultant force, and so the acceleration."
+    "control": "push",
+    "setup": "Friction stays at 3 N to the left. You will increase the push from 4 N to 10 N to the right.",
+    "explain": "Tip to tail, the friction arrow cancels 3 N of the push, so the resultant is $F_{\\text{push}} - 3$ N: it grows from 1 N to 7 N and points the same way as the push.",
+    "look": "Drawn tip to tail, the blue push arrow points right and the orange friction arrow points left. The resultant is what is left over; the pill at the top left shows it.",
+    "output": "net",
+    "caption": "Add the forces tip to tail: the resultant is the push minus the friction, in the direction of the push.",
+    "from": 4,
+    "to": 10
   },
   "investigation": {
     "question": "How accurate are scale drawings compared with calculation?",

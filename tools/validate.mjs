@@ -7,6 +7,7 @@ import Ajv from 'ajv';
 import { tryEvaluate } from '../src/app/engine/expr.js';
 import { parseUnit } from '../src/app/engine/units.js';
 import { SHAPES } from '../src/app/engine/shapes.js';
+import { OUTPUTS } from '../src/app/engine/predict.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -59,6 +60,7 @@ function checkProblem(where, p, outcomes) {
 const ajv = new Ajv({ allErrors: true, strict: false });
 const validatePack = ajv.compile(J('schema/week.schema.json'));
 const allIds = new Set();
+const predictionSeen = {};
 let packCount = 0;
 if (has('content/weeks')) {
   for (const yr of fs.readdirSync(path.join(ROOT, 'content/weeks'))) {
@@ -78,7 +80,25 @@ if (has('content/weeks')) {
       const sim = pk.sim || weekSim[`${pk.year}:${pk.week}`];
       if (!simControls[sim]) err(where, `no animation "${sim}"`);
       else if (!simControls[sim].some(r => r[0] === pk.prediction.control)) err(where, `prediction control "${pk.prediction.control}" is not a control of the ${sim} animation`);
+      else {
+        const pr = pk.prediction, row = simControls[sim].find(r => r[0] === pr.control);
+        if (pr.output && !(OUTPUTS[sim] && OUTPUTS[sim][pr.output])) err(where, `prediction output "${pr.output}" is not a quantity of the ${sim} animation`);
+        if ((pr.from === undefined) !== (pr.to === undefined)) err(where, 'prediction needs both "from" and "to", or neither');
+        for (const k of ['from', 'to']) if (pr[k] !== undefined && (pr[k] < row[2] || pr[k] > row[3])) err(where, `prediction ${k} ${pr[k]} is outside the slider range ${row[2]}–${row[3]}`);
+        if (pr.from !== undefined && pr.from === pr.to) err(where, 'prediction from and to are the same');
+        if (!pr.look) warn(where, 'prediction has no "look" text describing the animation');
+        if (!pr.caption) warn(where, 'prediction has no "caption" line for the animation');
+        else if (/[$\\]/.test(pr.caption)) err(where, 'the animation caption cannot show TeX: write it as plain text');
+        const sig = `${pk.year}|${sim}|${pr.control}|${pr.output || ''}`;
+        if (predictionSeen[sig]) warn(where, `Day 3 prediction repeats week ${predictionSeen[sig]} (same animation, control and quantity)`);
+        else predictionSeen[sig] = pk.week;
+      }
       if (pk.review.status === 'published' && (!pk.review.reviewer || !pk.review.date)) err(where, 'published packs need a reviewer and a date');
+      // A raw Python string turns a paragraph break into the visible characters "\n\n".
+      const strays = []; (function walk(x, at) { if (typeof x === 'string') { if (x.includes('\\n\\n')) strays.push(at); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, at ? at + '.' + k : k); })(pk, '');
+      if (strays.length) err(where, 'literal "\\n\\n" in ' + strays.slice(0, 3).join(', ') + ' (use a real line break)');
+      const quotes = []; (function walk(x, at) { if (typeof x === 'string') { if (/\\["']/.test(x)) quotes.push(at); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, at ? at + '.' + k : k); })(pk, '');
+      if (quotes.length) err(where, 'a backslash before a quote mark in ' + quotes.slice(0, 3).join(', ') + ' (it shows on screen; use “ ” instead)');
       for (const id of [...pk.covers, ...pk.prerequisites]) if (graph && !nodeIds.has(id)) err(where, `unknown graph node "${id}"`);
       const outs = pk.outcomes.map(o => o.id);
       for (const p of [...pk.problems, ...pk.exit, ...(pk.problemSet || [])]) {

@@ -64,7 +64,11 @@ with sync_playwright() as p:
     pg.click('[data-pu-prob="exit:g9-w02-e4"] [data-pu-opt="0"]'); pg.click('[data-pu-prob="exit:g9-w02-e4"] [data-pu-check="sure"]')
     pg.wait_for_timeout(1300)
     print('exit status:', pg.locator('.pu-status').inner_text().replace('\n',' '))
-    pg.click('[data-mark]'); pg.wait_for_timeout(200)
+    # J1: the class completes only when its work is done: recall, exit check, puzzle and reflection
+    pg.fill('#puRecallText', 'Velocity changes steadily when acceleration is constant'); pg.click('[data-pu-recall]'); pg.wait_for_timeout(200)
+    pg.fill('#puPuzzleText', 'I would draw a velocity-time graph and find the area under it.'); pg.click('[data-pu-puzzle]'); pg.wait_for_timeout(200)
+    pg.fill('#puReflect', 'I am least sure about choosing the right equation of motion.'); pg.click('[data-pu-reflect]'); pg.wait_for_timeout(200)
+    pg.click('#puFinish [data-mark]'); pg.wait_for_timeout(200)
     print('day5 done:', pg.evaluate("state.done[key()]"))
     shot(pg,'d5')
     for v in ['grades','exams','labs','studio','transcript','atlas','settings','home','catalog','lab','book']:

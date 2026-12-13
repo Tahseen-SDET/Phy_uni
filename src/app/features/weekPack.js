@@ -4,18 +4,21 @@ import { pack, visibleIndexed, yearReady, yearLoading } from '../core/content.js
 import * as store from '../core/store.js';
 import { problemList, renderProblem } from '../engine/problems.js';
 import { exitResult, topicMastery } from '../engine/mastery.js';
-import { predictionCard } from './predictLab.js';
+import { predictionCard, predictionLocked, predictionTested, classKey, predictionInfo } from './predictLab.js';
+import { outputFor } from '../engine/predict.js';
+import { dayStages, finishCheck, words, MIN_IDEA_WORDS, MIN_REFLECTION_WORDS, DAY_PRACTICE } from '../engine/dayplan.js';
+import { speakable } from '../engine/speech.js';
 import { warmupHtml } from './review.js';
 import { openDatasetFor } from './notebook.js';
 import { graphName } from './atlasMap.js';
 import { problemSetHtml } from './problemSets.js';
 
 const DAY_PLAN = {
-  1: { label: 'Explore and learn', practice: [0, 2] },
-  2: { label: 'Worked examples and problems', practice: [2, 5] },
-  3: { label: 'Predict and test with the animation', practice: [5, 7] },
-  4: { label: 'Investigate and argue', practice: [7, 99] },
-  5: { label: 'Exit check and reflection', practice: [0, 0] }
+  1: { label: 'Explore and learn' },
+  2: { label: 'Worked examples and problems' },
+  3: { label: 'Predict and test with the animation' },
+  4: { label: 'Investigate and argue' },
+  5: { label: 'Exit check and reflection' }
 };
 
 export const currentPack = () => pack(state.year, state.week);
@@ -72,7 +75,7 @@ function workedHtml(p) {
 }
 
 function practiceHtml(p, day) {
-  const [a, b] = DAY_PLAN[day].practice;
+  const [a, b] = DAY_PRACTICE[day];
   const list = p.problems.slice(a, b);
   if (!list.length) return '';
   return `<div class="card pad section"><div class="eyebrow">PROBLEM SET · DAY ${day}</div><h2>Practice problems</h2><p class="small muted">Check your answer, say how sure you are, and use hints only after a real attempt. Each hint unlocks after another try or a minute of thinking.</p>${problemList(list, { mode: 'practice', ctx: { packId: p.id }, start: a })}</div>`;
@@ -95,11 +98,7 @@ function exitHtml(p) {
 
 function puzzleHtml(p) {
   const saved = store.get().puzzles[p.id];
-  return `<div class="card pad section"><div class="eyebrow">OPEN PUZZLE OF THE WEEK</div><p class="question">${rich(p.puzzle.question)}</p><p class="small muted">There is no single right answer. Write how you would attack it.</p><textarea class="pu-text" id="puPuzzleText" aria-label="Your approach">${esc(saved ? saved.text : '')}</textarea><div class="row"><button class="btn sm" data-pu-puzzle="${esc(p.id)}">Save my approach</button></div>${saved && saved.text && saved.text.length > 20 ? `<div class="callout green"><strong>One way a physicist might approach it</strong>${para(p.puzzle.approach)}</div>` : '<p class="small muted">A physicist\'s approach appears after you save at least a sentence of your own.</p>'}</div>`;
-}
-
-function simHtml(p) {
-  return `<div class="section">${predictionCard('class', p)}${renderSimulation(currentWeek().sim)}<div class="card pad section"><h3>After the run</h3>${para(p.prediction.explain)}</div></div>`;
+  return `<div class="card pad section"><div class="eyebrow">OPEN PUZZLE OF THE WEEK</div><p class="question">${rich(p.puzzle.question)}</p><p class="small muted">There is no single right answer. Write how you would attack it.</p><textarea class="pu-text" id="puPuzzleText" aria-label="Your approach">${esc(saved ? saved.text : '')}</textarea><div class="row"><button class="btn sm" data-pu-puzzle="${esc(p.id)}">Lock in my approach</button></div>${saved && saved.text && saved.text.length > 20 ? `<div class="callout green"><strong>One way a physicist might approach it</strong>${para(p.puzzle.approach)}</div>` : '<p class="small muted">A physicist\'s approach appears after you lock in at least a sentence of your own.</p>'}</div>`;
 }
 
 // While a year's packs are still downloading (hosted site), show a short holding card instead of the template.
@@ -111,30 +110,218 @@ function pendingHtml() {
 const isPending = () => !yearReady(state.year) && !!visibleIndexed(state.year, state.week);
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-pu-retry-year]')) { pack(state.year, state.week); draw(); } });
 
+// ---------- Day 3: one prediction, then the model (no storyboard, no template scenes) ----------
+export function packSimHtml(p, opts = {}) {
+  const sim = currentWeek().sim;
+  return `<div class="card sim-shell pu-packsim"><div class="between"><h3>🔬 The model · ${esc(SIM_NAMES[sim])}</h3>${opts.badge || ''}</div>${opts.look && p.prediction.look ? `<p class="small">${rich(p.prediction.look)}</p>` : ''}<canvas id="simCanvas" class="sim-canvas" width="960" height="480" role="img" aria-label="Animated model: ${esc(SIM_NAMES[sim])}"></canvas><div class="between" style="margin:11px 0"><div class="row"><button class="btn sm secondary" data-animation="toggle">${state.playing ? '⏸ Pause' : '▶ Play'}</button><button class="btn sm outline" data-animation="restart">↺ Replay</button><button class="btn sm outline" data-animation="reset">⟲ Reset values</button></div><span class="small pu-readout" id="simReadout"></span></div><div class="controls">${controlMarkup(sim)}</div><p class="stage-note">A simplified model: it shows the main idea and leaves out smaller real-world effects.</p></div>`;
+}
+
+// ---------- Day 2, 4 and 5 hooks: write from memory first, then compare ----------
+const RECALL = {
+  2: { eyebrow: 'WARM UP YOUR MEMORY', prompt: p => `Without looking back: what is the key idea of “${p.title}”? Write it in one or two sentences.`, label: 'What you remember', placeholder: 'The key idea is…', note: 'Recalling from memory, even imperfectly, is what makes it stick. Then compare.', title: 'Compare with the book', reveal: p => para(p.coreIdea) },
+  4: { eyebrow: 'BEFORE YOU INVESTIGATE', prompt: p => `${p.investigation.question} What do you expect to find, and why?`, label: 'Your hypothesis', placeholder: 'I expect… because…', note: 'A hypothesis is a prediction with a reason. Today you test it.', title: 'Now test it', reveal: () => '<p>Carry out the investigation below and record your results in the data notebook. Was your hypothesis right?</p>' },
+  5: { eyebrow: 'RECALL THE WEEK', prompt: () => 'Without looking back: what are the two or three most important things you learned this week?', label: 'What you remember', placeholder: 'This week I learned…', note: "Then check against the week's goals.", title: "This week's goals", reveal: p => `<ul class="pu-outcomes">${p.outcomes.map(o => `<li>${rich(o.text)}</li>`).join('')}</ul>` }
+};
+function recallHtml(p, day) {
+  const cfg = RECALL[day], r = (store.get().recalls || {})[p.id + ':' + day];
+  return `<div class="card pad section pu-recall"><div class="eyebrow">${cfg.eyebrow}</div><p class="question">${rich(cfg.prompt(p))}</p>${r ? `<div class="note-box"><strong>You wrote</strong><p>${esc(r.text)}</p></div><div class="callout green"><strong>${esc(cfg.title)}</strong>${cfg.reveal(p)}</div>` : `<textarea class="pu-text" id="puRecallText" placeholder="${esc(cfg.placeholder)}" aria-label="${esc(cfg.label)}"></textarea><div class="row"><button class="btn" data-pu-recall="${esc(p.id)}:${day}">Lock it in</button><span class="small muted">${esc(cfg.note)}</span></div>`}</div>`;
+}
+
+// ---------- Reflect: the day's one Save, then "Mark class complete" once the work is done ----------
+const REFLECT = {
+  1: p => `In your own words, what is the key idea of “${p.title}”? Which of the three claims surprised you most?`,
+  2: () => 'Which step in the worked examples are you most likely to get wrong, and how will you remember it?',
+  3: () => "Was your prediction right? Explain what the model showed, using this week's physics.",
+  4: () => 'What would you change to make the investigation fairer or more accurate, and why?',
+  5: () => 'Which of this week’s goals are you least sure about? Write one question you would ask a teacher.'
+};
+function dayRecord(p, day) {
+  const d = store.get(), k = classKey();
+  return { hooks: d.hooks, recalls: d.recalls || {}, votes: d.misconceptionVotes, worked: d.worked, judges: d.judges, puzzles: d.puzzles, attempts: d.attempts, note: state.notes[key()] || '', locked: predictionLocked(k), predicted: predictionTested(k), exit: exitStatus(p) };
+}
+function finishHtml(p, day) {
+  const k = key();
+  if (state.done[k]) return `<div class="callout green pu-done"><strong>✓ Class complete.</strong><div class="row" style="margin-top:8px">${(state.week - 1) * 5 + day < 180 ? '<button class="btn" data-move="1">Next class →</button>' : ''}<button class="btn sm outline" data-mark="${k}">↶ Mark unfinished</button></div></div>`;
+  const chk = finishCheck(p, day, dayRecord(p, day)), override = store.get().settings.parentOverride;
+  if (chk.ready || override) return `<div class="row"><button class="btn mint" data-mark="${k}">✓ Mark class complete</button>${chk.ready ? '<span class="small muted">All four steps are done.</span>' : '<span class="small muted">Parent override is on, so the work checks are skipped.</span>'}</div>`;
+  return `<div class="pu-todo"><strong>To finish this class:</strong><ul>${chk.missing.map(m => `<li><button type="button" class="pu-linkbtn" data-pu-goto="${m.stage}">${esc(m.text)}</button></li>`).join('')}</ul><p class="small muted">“Mark class complete” appears here when these are done.</p></div>`;
+}
+function reflectHtml(p, day) {
+  const k = key(), note = state.notes[k] || '', rate = state.ratings[k] || '';
+  return `<div class="card pad section pu-reflect"><div class="eyebrow">REFLECT · BEFORE YOU FINISH</div><label for="puReflect" class="question">${esc(REFLECT[day](p))}</label><textarea class="pu-text" id="puReflect" placeholder="Write two or three sentences.">${esc(note)}</textarea><div class="row"><button class="btn" data-pu-reflect>💾 Save my reflection</button><span class="small muted" id="puReflectState">${note ? 'Saved.' : `At least ${MIN_REFLECTION_WORDS} words.`}</span></div><fieldset class="pu-conf"><legend><strong>How well could you explain today's idea to a friend?</strong></legend><div class="row">${[['retry', '🌱 Not yet'], ['growing', '🌤️ Partly'], ['confident', '⭐ Yes, clearly']].map(([id, lab]) => `<button type="button" class="btn sm ${rate === id ? 'mint' : 'outline'}" data-rating="${id}" aria-pressed="${rate === id}">${lab}</button>`).join('')}</div></fieldset><div id="puFinish">${finishHtml(p, day)}</div>${day === 5 ? '<div class="row" style="margin-top:12px"><button class="btn outline sm" data-nav="grades">Open my report card →</button></div>' : ''}</div>`;
+}
+
+// ---------- the four steps of a day (U3) ----------
+// Steps already done when the learner arrives fold away; steps finished during this visit stay open.
+// Steps already done when the learner arrives start folded. A step finished during the visit stays open
+// until the learner starts a later step, then folds (unless they opened it themselves).
+const visit = { key: null, foldable: new Set(), folded: new Set(), user: {} };
+let lastStages = [];
+function noteVisit(stages) {
+  const k = key();
+  if (visit.key !== k) { visit.key = k; visit.foldable = new Set(stages.filter(s => s.done).map(s => s.id)); visit.folded = new Set(); visit.user = {}; }
+}
+const isOpen = s => s.id in visit.user ? visit.user[s.id] : visit.folded.has(s.id) ? false : !(s.done && visit.foldable.has(s.id));
+// Fold the finished steps above the one the learner is now working in, keeping what they touched in place.
+function foldBefore(stageEl, anchor) {
+  const all = [...document.querySelectorAll('#view-class details.pu-stage')];
+  const j = all.indexOf(stageEl);
+  if (j <= 0) return;
+  const done = id => (lastStages.find(s => s.id === id) || {}).done;
+  const fold = all.slice(0, j).filter(d => d.open && visit.user[d.dataset.puStage] !== true && done(d.dataset.puStage));
+  if (!fold.length) return;
+  const before = anchor.getBoundingClientRect().top;
+  fold.forEach(d => { visit.folded.add(d.dataset.puStage); d.open = false; });
+  const shift = anchor.getBoundingClientRect().top - before;
+  if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+}
+function onStageWork(e) {
+  if (state.view !== 'class' || !e.target || !e.target.closest) return;
+  const body = e.target.closest('#view-class .pu-stage-body');
+  if (body) foldBefore(body.closest('details.pu-stage'), e.target);
+}
+// Fold after a click has landed (never on mouse-down, which would move the button away from the pointer);
+// keyboard users trigger it when Tab moves focus into a later step.
+let lastPointer = 0;
+document.addEventListener('pointerdown', () => { lastPointer = Date.now(); }, true);
+document.addEventListener('click', onStageWork, true);
+document.addEventListener('focusin', e => { if (Date.now() - lastPointer > 800) onStageWork(e); });
+// The learner's own open/close of a step is remembered for the rest of the visit.
+document.addEventListener('click', e => {
+  const sum = e.target.closest && e.target.closest('#view-class details.pu-stage > summary');
+  if (sum) { const d = sum.parentElement; visit.user[d.dataset.puStage] = !d.open; }
+});
+function dayBar(stages) {
+  const cur = stages.findIndex(s => !s.done), n = stages.filter(s => s.done).length;
+  return `<nav class="pu-daybar" aria-label="Steps in this class"><ol>${stages.map((s, i) => `<li><button type="button" class="pu-step ${s.done ? 'done' : ''} ${i === cur ? 'current' : ''}" data-pu-goto="${s.id}"${i === cur ? ' aria-current="step"' : ''}><span class="pu-step-dot" aria-hidden="true">${s.done ? '✓' : i + 1}</span><span class="pu-step-text"><b>${s.name}</b><small>${esc(s.sub)}</small></span><span class="sr-only">${s.done ? ', done' : ', to do'}</span></button></li>`).join('')}</ol><span class="pu-daybar-count small" aria-live="polite">${n} of ${stages.length} done</span></nav>`;
+}
+function stageSection(s, i, inner) {
+  return `<details class="pu-stage ${s.done ? 'done' : ''}" id="puStage-${s.id}" data-pu-stage="${s.id}" ${isOpen(s) ? 'open' : ''}><summary><span class="pu-stage-num" aria-hidden="true">${s.done ? '✓' : i + 1}</span><span class="pu-stage-name">${s.name}</span><span class="pu-stage-sub">${esc(s.sub)}</span><span class="pu-stage-state">${s.done ? 'Done' : ''}</span></summary><div class="pu-stage-body">${inner}</div></details>`;
+}
+function predictionSummaryHtml(p) {
+  const info = predictionInfo(classKey()) || {}, o = outputFor(currentWeek().sim, p.prediction.output);
+  const said = { up: 'increase', down: 'decrease', same: 'stay the same' }[info.choice];
+  return `<div class="card pad section pu-psummary"><div class="eyebrow">YOUR PREDICTION</div><p>${said ? `You predicted the ${esc(o ? o.name : 'result')} would <strong>${said}</strong>${info.reason ? `, because “${esc(info.reason)}”` : ''}.` : 'You made a prediction.'} Test it with the model in the next step.</p></div>`;
+}
+function stageBodies(p, day) {
+  if (day === 1) return { hook: hookHtml(p), learn: outcomesHtml(p) + conceptHtml(p) + (store.get().hooks[p.id] ? `<div class="row section"><button class="btn sm secondary" data-pu-speak="all">🔊 Listen to the explanation</button><button class="btn sm outline" data-speak="stop">■ Stop</button></div>` : '') + misconceptionsHtml(p) + vocabHtml(p), practise: practiceHtml(p, 1) };
+  if (day === 2) return { hook: recallHtml(p, 2), learn: workedHtml(p), practise: practiceHtml(p, 2) };
+  if (day === 3) {
+    const info = predictionInfo(classKey()), moved = !!info && (info.phase !== 'predict' || info.free);
+    const card = `<div class="section">${predictionCard('class', p)}</div>`, sim = `<div class="section">${packSimHtml(p)}</div>`;
+    return moved ? { hook: predictionSummaryHtml(p), learn: card + sim, practise: practiceHtml(p, 3) } : { hook: card, learn: sim, practise: practiceHtml(p, 3) };
+  }
+  if (day === 4) return { hook: recallHtml(p, 4), learn: investigationHtml(p) + judgeHtml(p), practise: practiceHtml(p, 4) };
+  return { hook: recallHtml(p, 5), learn: exitHtml(p), practise: problemSetHtml(p) + puzzleHtml(p) };
+}
+
 export function renderPackClass() {
   const p = currentPack();
   if (!p) { if (isPending()) { $('#view-class').innerHTML = pendingHtml(); return true; } return false; }
-  const day = state.day, c = currentWeek(), l = companion(currentYear(), state.week);
-  let body = '';
-  if (day === 1) body = hookHtml(p) + outcomesHtml(p) + conceptHtml(p) + misconceptionsHtml(p) + vocabHtml(p) + practiceHtml(p, 1);
-  if (day === 2) body = workedHtml(p) + practiceHtml(p, 2);
-  if (day === 3) body = simHtml(p) + practiceHtml(p, 3);
-  if (day === 4) body = investigationHtml(p) + judgeHtml(p) + practiceHtml(p, 4);
-  if (day === 5) body = exitHtml(p) + problemSetHtml(p) + puzzleHtml(p) + `<div class="card pad section"><h3>Reflect</h3><p>Which outcome do you feel least sure about? Write one question you would ask a teacher, then look at your report card for this week.</p><button class="btn outline sm" data-nav="grades">Open my report card →</button></div>`;
-  $('#view-class').innerHTML = header(p) + warmupHtml(3) + body + `<div class="section">${renderExercise(c, l)}</div>`;
+  const day = state.day;
+  const bodies = stageBodies(p, day);          // builds the prediction state before the steps are counted
+  const stages = dayStages(p, day, dayRecord(p, day));
+  noteVisit(stages); lastStages = stages;
+  bodies.reflect = reflectHtml(p, day);
+  $('#view-class').innerHTML = header(p) + dayBar(stages) + warmupHtml(3) + stages.map((s, i) => stageSection(s, i, bodies[s.id])).join('');
   return true;
 }
 
-// Textbook view for a pack week: the whole week on one page.
+// Update the step bar, the step headings and the finish box without redrawing the page (keeps typing and scroll).
+function refreshDayChrome() {
+  if (state.view !== 'class') return;
+  const p = currentPack(), v = document.getElementById('view-class');
+  if (!p || !v) return;
+  const bar = v.querySelector('.pu-daybar'); if (!bar) return;
+  const stages = dayStages(p, state.day, dayRecord(p, state.day));
+  lastStages = stages;
+  bar.outerHTML = dayBar(stages);
+  stages.forEach((s, i) => {
+    const d = v.querySelector(`#puStage-${s.id}`); if (!d) return;
+    d.classList.toggle('done', s.done);
+    const n = d.querySelector('.pu-stage-num'); if (n) n.textContent = s.done ? '✓' : String(i + 1);
+    const t = d.querySelector('.pu-stage-state'); if (t) t.textContent = s.done ? 'Done' : '';
+  });
+  const fin = v.querySelector('#puFinish'); if (fin) fin.innerHTML = finishHtml(p, state.day);
+}
+let chromeTimer = null;
+const queueChrome = () => { clearTimeout(chromeTimer); chromeTimer = setTimeout(refreshDayChrome, 30); };
+['pu:attempt', 'pu:resolved', 'pu:daychange'].forEach(ev => document.addEventListener(ev, queueChrome));
+// Day 3: once the prediction is locked in, the card moves down beside the model (Learn); the Hook keeps a summary.
+document.addEventListener('pu:daychange', () => {
+  if (state.view !== 'class' || state.day !== 3 || !currentPack()) return;
+  const card = document.querySelector('#view-class .pu-predict'), info = predictionInfo(classKey());
+  if (!card || !card.closest('#puStage-hook') || !info || (info.phase === 'predict' && !info.free)) return;
+  const before = card.getBoundingClientRect().top;
+  draw();
+  const neu = document.querySelector('#view-class .pu-predict');
+  if (neu) window.scrollBy(0, neu.getBoundingClientRect().top - before);
+});
+
+// ---------- textbook (U2): every tab built from the week pack ----------
+function audioParts(p) {
+  const parts = [{ show: `<strong>${esc(p.title)}.</strong> ${rich(p.coreIdea)}`, say: `${p.title}. ${speakable(p.coreIdea)}` }];
+  p.explanation.forEach((t, i) => parts.push({ show: `<strong>Step ${i + 1}.</strong> ${rich(t)}`, say: `Step ${i + 1}. ${speakable(t)}` }));
+  (p.keyEquations || []).forEach(e => parts.push({ show: `<strong>Key equation.</strong> ${tex(e.tex)} ${rich(e.meaning)}`, say: `Key equation. ${speakable('$' + e.tex + '$')}. ${speakable(e.meaning)}` }));
+  p.misconceptions.forEach(m => parts.push({ show: `<strong>A common mistake:</strong> “${rich(m.claim)}” ${rich(m.whyWrong)}`, say: `A common mistake: ${speakable(m.claim)} ${speakable(m.whyWrong)}` }));
+  parts.push({ show: "<strong>Your turn.</strong> Pause the audio and say this week's key idea out loud, in your own words.", say: "Your turn. Pause the audio and say this week's key idea out loud, in your own words." });
+  return parts;
+}
+function audioHtml(p) {
+  const parts = audioParts(p);
+  return `<div class="card pad section"><div class="eyebrow">AUDIO LESSON · ${parts.length} PARTS</div><h2>Listen to “${esc(p.title)}”</h2><p class="small muted">Your device reads this week's explanation aloud with its own voice. Follow the text as you listen.</p><div class="row"><button class="btn" data-pu-speak="all">▶ Listen from the start</button><button class="btn outline" data-speak="pause">⏯ Pause or resume</button><button class="btn outline" data-speak="stop">■ Stop</button></div>${parts.map((t, i) => `<div class="note-box pu-apart"><div class="between"><span class="pill">PART ${i + 1}</span><button class="btn sm outline" data-pu-speak="${i}" aria-label="Play part ${i + 1}">▶ Play</button></div><p>${t.show}</p></div>`).join('')}</div>`;
+}
+function bookAnimHtml(p) {
+  return `<div class="section">${packSimHtml(p, { look: true })}</div><div class="card pad section"><h3>Test an idea</h3><p>${rich(p.prediction.setup)}</p><p class="small muted">On Day 3 you predict what will happen first, then test it with this model.</p><button class="btn secondary" data-jump="${state.week}:3">Go to the Day 3 prediction →</button></div>`;
+}
+function studyHtml(p) {
+  return `<div class="card pad section"><div class="eyebrow">STUDY COMPANION</div><h2>Revise “${esc(p.title)}”</h2><p class="small muted">Test yourself: say the answer before you reveal it. Getting it wrong first and then checking still helps you remember.</p>
+  <h3>Vocabulary flashcards</h3><div class="pu-flips">${p.vocabulary.map(([t, d]) => `<button type="button" class="pu-flip" data-pu-flip aria-expanded="false"><span class="pu-flip-term">${rich(t)}</span><span class="pu-flip-def" hidden>${rich(d)}</span><span class="pu-flip-hint small">Say the meaning, then tap</span></button>`).join('')}</div>
+  ${(p.keyEquations || []).length ? `<h3>Key equations</h3><div class="pu-eqs">${p.keyEquations.map(e => `<div class="pu-eq"><div>${tex(e.tex, true)}</div><p class="small">${rich(e.meaning)}</p></div>`).join('')}</div>` : ''}
+  <h3>Spot the mistake</h3><p class="small muted">Each claim is a common mistake. Say what is wrong with it, then reveal.</p>${p.misconceptions.map(m => `<div class="pu-claim"><p><strong>“${rich(m.claim)}”</strong></p><details class="pu-reveal"><summary>Reveal</summary><div class="callout gold">${para(m.whyWrong)}</div></details></div>`).join('')}
+  <h3>Can you…?</h3><ul class="pu-outcomes">${p.outcomes.map(o => `<li>${rich(o.text)}</li>`).join('')}</ul><p class="small muted">If any of these feels shaky, reread the chapter or redo that day's problems.</p></div>`;
+}
+function slides(p) {
+  const S = [{ kicker: `Week ${p.week} · ${p.unit}`, title: p.title, body: `<p class="pu-slide-q">${rich(p.hook.question)}</p>` }, { kicker: 'The big idea', title: '', body: para(p.coreIdea) }];
+  p.explanation.forEach((t, i) => S.push({ kicker: `How it works · step ${i + 1} of ${p.explanation.length}`, title: '', body: `<p class="pu-slide-big">${rich(t)}</p>` }));
+  if ((p.keyEquations || []).length) S.push({ kicker: 'Key equations', title: '', body: `<div class="pu-eqs">${p.keyEquations.map(e => `<div class="pu-eq"><div>${tex(e.tex, true)}</div><p class="small">${rich(e.meaning)}</p></div>`).join('')}</div>` });
+  const m = p.misconceptions[0];
+  S.push({ kicker: 'Watch out', title: 'A common mistake', body: `<p><strong>“${rich(m.claim)}”</strong></p>${para(m.whyWrong)}` });
+  const w = p.workedExamples[0];
+  S.push({ kicker: 'Worked example', title: w.title, body: `${para(w.situation)}<details class="pu-reveal"><summary>Show the solution</summary><ol class="pu-steps">${w.steps.map(t => `<li>${rich(t)}</li>`).join('')}</ol><p><strong>Answer:</strong> ${rich(w.answer)}</p></details>` });
+  S.push({ kicker: 'Your turn', title: 'Explain it back', body: `<ul class="pu-outcomes">${p.outcomes.map(o => `<li>${rich(o.text)}</li>`).join('')}</ul><p class="small muted">Present these slides to someone at home. Teaching an idea is the best test of understanding it.</p>` });
+  return S;
+}
+const deck = { pack: null, i: 0 };
+function slidesHtml(p) {
+  const S = slides(p);
+  if (deck.pack !== p.id) { deck.pack = p.id; deck.i = 0; }
+  deck.i = Math.min(deck.i, S.length - 1);
+  return `<div class="card pad section"><div class="eyebrow">PRESENTATION · ${S.length} SLIDES</div><div class="pu-slides" id="puSlides" tabindex="0" aria-roledescription="slide deck" aria-label="Slides for ${esc(p.title)}">${S.map((x, i) => `<section class="pu-slide ${i === deck.i ? 'on' : ''}" aria-roledescription="slide" aria-label="Slide ${i + 1} of ${S.length}" ${i === deck.i ? '' : 'hidden'}><div class="eyebrow">${esc(x.kicker)}</div>${x.title ? `<h2>${esc(x.title)}</h2>` : ''}${x.body}</section>`).join('')}</div><div class="between pu-slidenav"><button class="btn outline sm" data-pu-slide="prev">← Previous</button><span class="small" id="puSlideNo" aria-live="polite">Slide ${deck.i + 1} of ${S.length}</span><div class="row"><button class="btn secondary sm" data-pu-slide="next">Next →</button><button class="btn outline sm" data-pu-slide="full">⛶ Full screen</button></div></div><p class="small muted">Tip: the arrow keys move between slides.</p></div>`;
+}
+function showSlide(i) {
+  const box = document.getElementById('puSlides'); if (!box) return;
+  const all = [...box.querySelectorAll('.pu-slide')];
+  deck.i = Math.max(0, Math.min(all.length - 1, i));
+  all.forEach((el, j) => { el.classList.toggle('on', j === deck.i); el.hidden = j !== deck.i; });
+  const n = document.getElementById('puSlideNo'); if (n) n.textContent = `Slide ${deck.i + 1} of ${all.length}`;
+}
+function readHtml(p) {
+  const hooked = !!store.get().hooks[p.id];
+  return `${hookHtml(p)}${conceptHtml(p)}${hooked ? `<div class="card pad section"><h3>Common misconceptions</h3>${p.misconceptions.map(m => `<div class="pu-claim"><p><strong>“${rich(m.claim)}”</strong></p><div class="callout gold">${para(m.whyWrong)}</div></div>`).join('')}</div>${workedHtml(p)}` : ''}${vocabHtml(p)}<div class="card pad section"><h3>This week's practice</h3><p class="small muted">The problems are spread across the five class days. Open the class to work through them in order.</p><button class="btn secondary" data-jump="${state.week}:2">Go to Day 2 problems →</button></div>`;
+}
+
+// Textbook view for a pack week: the chapter plus five study tabs, all from the pack.
 export function renderPackBook() {
   const p = currentPack();
-  if (!p && isPending() && state.bookTab === 'read') { $('#view-book').innerHTML = pendingHtml(); return true; }
-  if (!p || state.bookTab !== 'read') return false;
+  if (!p && isPending()) { $('#view-book').innerHTML = pendingHtml(); return true; }
+  if (!p) return false;
   const y = currentYear();
   const contents = y.units.map((u, i) => `<h4>UNIT ${i + 1}: ${esc(u.title)}</h4>${u.weeks.map((t, j) => { const w = i * 4 + j + 1; return `<button class="${w === state.week ? 'active' : ''}" data-chapter="${w}"><span>${w}</span>${esc(t)}${pack(state.year, w) ? ' <span class="pu-dot" title="Full week pack"></span>' : ''}</button>`; }).join('')}`).join('');
   const tabs = [['read', '📖 Chapter'], ['listen', '🔊 Audio lesson'], ['animate', '🎬 Visual animation'], ['examples', '✏️ Worked examples'], ['study', '🧠 Study companion'], ['present', '🖥️ Presentation']];
-  const hooked = !!store.get().hooks[p.id];
-  $('#view-book').innerHTML = `<div class="eyebrow">THE PHYSICS TEXTBOOK · ${esc(y.name)}</div><h1>${esc(p.title)}</h1><div class="pu-status">${draftBadge(p)}</div><div class="reader"><aside class="chapters card"><div class="between"><h3>📚 Contents</h3><span class="pill">36 weeks</span></div>${contents}</aside><div><div class="booktabs row" style="margin-bottom:12px">${tabs.map(([id, lab]) => `<button class="btn sm ${state.bookTab === id ? '' : 'outline'}" data-booktab="${id}">${lab}</button>`).join('')}</div>${hookHtml(p)}${conceptHtml(p)}${hooked ? `<div class="card pad section"><h3>Common misconceptions</h3>${p.misconceptions.map(m => `<div class="pu-claim"><p><strong>“${rich(m.claim)}”</strong></p><div class="callout gold">${para(m.whyWrong)}</div></div>`).join('')}</div>${workedHtml(p)}` : ''}${vocabHtml(p)}<div class="card pad section"><h3>This week's practice</h3><p class="small muted">The problems are spread across the five class days. Open the class to work through them in order.</p><button class="btn secondary" data-jump="${state.week}:2">Go to Day 2 problems →</button></div></div></div>`;
+  const tab = tabs.some(t => t[0] === state.bookTab) ? state.bookTab : 'read';
+  const body = tab === 'listen' ? audioHtml(p) : tab === 'animate' ? bookAnimHtml(p) : tab === 'examples' ? workedHtml(p) + `<div class="card pad section"><h3>Now practise</h3><p class="small muted">The Day 2 problems use the same ideas as these examples.</p><button class="btn secondary" data-jump="${state.week}:2">Go to Day 2 problems →</button></div>` : tab === 'study' ? studyHtml(p) : tab === 'present' ? slidesHtml(p) : readHtml(p);
+  $('#view-book').innerHTML = `<div class="eyebrow">THE PHYSICS TEXTBOOK · ${esc(y.name)}</div><h1>${esc(p.title)}</h1><div class="pu-status">${draftBadge(p)}</div><div class="reader"><aside class="chapters card"><div class="between"><h3>📚 Contents</h3><span class="pill">36 weeks</span></div>${contents}</aside><div><div class="booktabs row" style="margin-bottom:12px">${tabs.map(([id, lab]) => `<button class="btn sm ${tab === id ? '' : 'outline'}" data-booktab="${id}" aria-pressed="${tab === id}">${lab}</button>`).join('')}</div>${body}</div></div>`;
   return true;
 }
 
@@ -150,24 +337,63 @@ document.addEventListener('click', e => {
   if (b.dataset.puVote) { const parts = b.dataset.puVote.split(':'); const v = parts.pop(); store.update(d => { d.misconceptionVotes[parts.join(':')] = v; }); draw(); return; }
   if (b.dataset.puStep) { const [pid, i] = b.dataset.puStep.split(':'); store.update(d => { d.worked[pid] = d.worked[pid] || {}; d.worked[pid][i] = (d.worked[pid][i] || 0) + 1; }); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
   if (b.dataset.puJudge) { const [pid, ch] = b.dataset.puJudge.split(':'); const reason = (document.getElementById('puJudgeReason') || {}).value || ''; store.update(d => { d.judges[pid] = { choice: ch, reason: reason.trim(), at: Date.now() }; }); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
-  if (b.dataset.puPuzzle) { const t = (document.getElementById('puPuzzleText') || {}).value || ''; store.update(d => { d.puzzles[b.dataset.puPuzzle] = { text: t.trim(), at: Date.now() }; }); toast('Approach saved.'); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
+  if (b.dataset.puPuzzle) { const t = (document.getElementById('puPuzzleText') || {}).value || ''; store.update(d => { d.puzzles[b.dataset.puPuzzle] = { text: t.trim(), at: Date.now() }; }); toast('Approach locked in.'); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
   if (b.dataset.puNotebook) { const p = currentPack(); if (p) openDatasetFor(p); return; }
+  if (b.dataset.puRecall) {
+    const [pid, d] = b.dataset.puRecall.split(':');
+    const t = (document.getElementById('puRecallText') || {}).value || '';
+    if (words(t) < MIN_IDEA_WORDS) { toast('Write a few words first: a rough idea is fine.'); return; }
+    store.update(x => { x.recalls = x.recalls || {}; x.recalls[pid + ':' + d] = { text: t.trim(), at: Date.now() }; }); const y = window.scrollY; draw(); window.scrollTo(0, y); return;
+  }
+  if (b.hasAttribute('data-pu-reflect')) {
+    const t = (document.getElementById('puReflect') || {}).value || '';
+    const st = document.getElementById('puReflectState');
+    if (words(t) < MIN_REFLECTION_WORDS) { toast(`Write a little more: at least ${MIN_REFLECTION_WORDS} words.`); if (st) st.textContent = `At least ${MIN_REFLECTION_WORDS} words, please.`; return; }
+    state.notes[key()] = t.trim(); persist(); if (st) st.textContent = 'Saved.'; toast('Reflection saved.'); refreshDayChrome(); return;
+  }
+  if (b.dataset.puGoto) {
+    const d = document.getElementById('puStage-' + b.dataset.puGoto); if (!d) return;
+    d.open = true; visit.user[b.dataset.puGoto] = true;
+    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => { const f = d.querySelector('textarea:not([disabled]), input:not([disabled]), .pu-stage-body button:not([disabled])'); if (f) f.focus({ preventScroll: true }); }, 400);
+    return;
+  }
+  if (b.hasAttribute('data-pu-flip')) { const def = b.querySelector('.pu-flip-def'), on = def.hidden; def.hidden = !on; b.classList.toggle('flipped', on); b.setAttribute('aria-expanded', String(on)); return; }
+  if (b.dataset.puSlide) {
+    if (b.dataset.puSlide === 'full') { const box = document.getElementById('puSlides'); if (box && box.requestFullscreen) box.requestFullscreen().catch(() => {}); return; }
+    showSlide(deck.i + (b.dataset.puSlide === 'next' ? 1 : -1)); return;
+  }
+  if (b.dataset.puSpeak !== undefined) {
+    const p = currentPack(); if (!p) return;
+    const parts = audioParts(p).map(x => x.say);
+    if (typeof stopVoice === 'function') stopVoice();
+    speakParts(b.dataset.puSpeak === 'all' ? parts : [parts[Number(b.dataset.puSpeak)]].filter(Boolean)); return;
+  }
   if (b.dataset.puRetakeExit) { window.__puExitRetake = (window.__puExitRetake || 0) + 1; import('../engine/problems.js').then(m => m.resetInstances('exit:' + b.dataset.puRetakeExit)); draw(); setTimeout(() => document.getElementById('puExit')?.scrollIntoView({ behavior: 'smooth' }), 50); return; }
 });
 
-// Completing Day 5 needs the exit check (unless a parent override is on for young learners).
+// J1: a class is complete only when its work is done (a parent override skips the checks).
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-mark]');
   if (!b || state.view !== 'class') return;
   const p = currentPack();
-  if (!p || state.day !== 5 || state.done[key()]) return;
+  if (!p || state.done[key()]) return;
   if (store.get().settings.parentOverride) return;
-  if (!exitStatus(p).passed) {
+  const chk = finishCheck(p, state.day, dayRecord(p, state.day));
+  if (!chk.ready) {
     e.stopImmediatePropagation(); e.preventDefault();
-    toast('Pass the exit check (80%) to complete this week.');
-    document.getElementById('puExit')?.scrollIntoView({ behavior: 'smooth' });
+    toast(chk.missing[0].text);
+    const d = document.getElementById('puStage-' + chk.missing[0].stage); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
 }, true);
+
+// Slides: arrow keys move through the presentation.
+document.addEventListener('keydown', e => {
+  if (state.view !== 'book' || state.bookTab !== 'present' || !document.getElementById('puSlides')) return;
+  if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { showSlide(deck.i + 1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { showSlide(deck.i - 1); e.preventDefault(); }
+});
 
 // Re-render the exit status pill when an exit question is resolved.
 document.addEventListener('pu:resolved', ev => {
@@ -175,7 +401,7 @@ document.addEventListener('pu:resolved', ev => {
   const p = currentPack(); if (!p) return;
   const ex = exitStatus(p);
   if (ex.answered === ex.total) {
-    toast(ex.passed ? `Exit check passed: ${ex.correct}/${ex.total}. You can mark the week complete.` : `Exit check: ${ex.correct}/${ex.total}. Review the solutions, then retake it.`);
+    toast(ex.passed ? `Exit check passed: ${ex.correct}/${ex.total}.` : `Exit check: ${ex.correct}/${ex.total}. Review the solutions, then retake it.`);
     setTimeout(() => { const y = window.scrollY; draw(); window.scrollTo(0, y); }, 900);
   }
 });

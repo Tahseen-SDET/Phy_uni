@@ -43,14 +43,26 @@ def X(diff, out, prompt, model, rubric, hints, solution, topic=None):
 def pack(week, *, sim=None, covers, prereq, outcomes, hook, reveal, core, steps, eqs=(), mis, worked, problems, exit, prediction, inv, vocab, judge, puzzle, year="g9"):
     return dict(year=year, week=week, sim=sim, covers=covers, prerequisites=prereq,
                 outcomes=[dict(id=f"o{i+1}", text=t) for i, t in enumerate(outcomes)],
-                hook=dict(question=hook, reveal=reveal), coreIdea=core, explanation=steps,
+                hook=dict(question=hook, reveal=reveal), coreIdea=core.replace('\\n\\n', '\n\n'), explanation=steps,
                 keyEquations=[dict(tex=t, meaning=m) for t, m in eqs],
                 misconceptions=[dict(id=f"m{i+1}", claim=c, whyWrong=w) for i, (c, w) in enumerate(mis)],
                 workedExamples=[dict(title=t, situation=s, steps=st, answer=a, **({"commonSlip": sl} if sl else {})) for t, s, st, a, sl in worked],
                 problems=problems, exit=exit,
-                prediction=dict(control=prediction[0], setup=prediction[1], explain=prediction[2]),
+                prediction=prediction if isinstance(prediction, dict) else dict(control=prediction[0], setup=prediction[1], explain=prediction[2]),
                 investigation=inv, vocabulary=[list(v) for v in vocab],
                 judge=judge, puzzle=dict(question=puzzle[0], approach=puzzle[1]))
+
+def PRED(control, setup, explain, look, output=None, frm=None, to=None, question=None, caption=None):
+    """Day 3 prediction. look: what the animation shows (read first). output: an id from OUTPUTS in predict.js
+    (default: the animation's main result). frm/to: the control's starting value and the value to move it to.
+    caption: one plain line (no TeX, at most 110 characters) drawn under the animation."""
+    d = dict(control=control, setup=setup, explain=explain, look=look)
+    if output: d['output'] = output
+    if question: d['question'] = question
+    if caption: d['caption'] = caption
+    if frm is not None: d['from'] = frm
+    if to is not None: d['to'] = to
+    return d
 
 def INV(question, independent, dependent, controlled, method, safety, columns, analysis, sensorLab=None):
     d = dict(question=question, independent=independent, dependent=dependent, controlled=controlled, method=method, safety=safety,

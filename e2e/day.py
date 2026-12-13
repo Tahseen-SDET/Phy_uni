@@ -1,0 +1,146 @@
+# Phase 2 "one clean day": a Grade 9 class day is built from the week pack only, in four steps
+# (Hook, Learn, Practise, Reflect), with one prediction, one Save, and "Mark class complete" only when the work is done.
+# Usage: python3 e2e/day.py dist/Pocket_Uni.html
+import pathlib, sys, json
+from playwright.sync_api import sync_playwright
+
+APP = pathlib.Path(sys.argv[1]).resolve().as_uri()
+failures = []
+def check(ok, msg):
+    print(('PASS ' if ok else 'FAIL ') + msg)
+    if not ok: failures.append(msg)
+
+TEMPLATE = ['Tell me your thinking', 'GUIDED TEACHER', 'CHAPTER STORYBOARD', 'Next idea', 'Next guiding question', 'Compare my reasoning']
+SENTENCE = 'Vectors need a size and a direction, so opposite forces subtract.'
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    pg = b.new_page(viewport={'width': 1300, 'height': 950})
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(APP); pg.wait_for_timeout(1200)
+    if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
+
+    # ---- every day of every Grade 9 week: no template blocks, four steps, no early "complete" button ----
+    bad = []
+    for w in range(1, 37):
+        for d in range(1, 6):
+            pg.evaluate(f"setYear('g9'); jump({w},{d},'class')")
+            r = pg.evaluate("""(()=>{const v=document.getElementById('view-class');return {text:v.innerText, steps:v.querySelectorAll('.pu-daybar .pu-step').length, stages:v.querySelectorAll('details.pu-stage').length, mark:v.querySelectorAll('[data-mark]').length, story:!!v.querySelector('.weekly-animation,#weeklyCanvas,#labSlider,.teaching-story,.sim-explanation,#classNote'), predict:v.querySelectorAll('.pu-predict').length, saves:[...v.querySelectorAll('button')].filter(x=>/^\\W*save\\b/i.test(x.innerText.trim())).length}})()""")
+            probs = [t for t in TEMPLATE if t in r['text']]
+            if probs or r['steps'] != 4 or r['stages'] != 4 or r['mark'] or r['story'] or r['saves'] != 1 or r['predict'] != (1 if d == 3 else 0):
+                bad.append((w, d, probs, r['steps'], r['stages'], r['mark'], r['story'], r['saves'], r['predict']))
+    check(not bad, f'all 180 Grade 9 days: four steps, one Save, one prediction on Day 3, no template text or storyboard, no early complete button {bad[:3]}')
+
+    # ---- Day 1, week 1: work through the four steps ----
+    pg.evaluate("setYear('g9'); jump(1,1,'class')"); pg.wait_for_timeout(300)
+    pg.fill('#puHookText', 'I think about seven kilometres away'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(200)
+    check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=0'), 'locking in the first idea ticks the Hook step')
+    check(pg.evaluate("document.getElementById('puStage-hook').open"), 'a step just finished stays open, so its reveal can be read')
+    vote = pg.locator('[data-pu-vote$=":disagree"] >> nth=0'); vote.scroll_into_view_if_needed()
+    y0 = vote.bounding_box()['y']
+    vote.click(); pg.wait_for_timeout(200)
+    check(not pg.evaluate("document.getElementById('puStage-hook').open"), 'starting the next step folds the finished one')
+    y1 = pg.locator('.pu-claim >> nth=0').bounding_box()['y']
+    check(abs(y1 - y0) < 140, f'folding does not make the page jump away from what the learner is doing ({y0:.0f} → {y1:.0f})')
+    for i in range(2): pg.click('[data-pu-vote$=":disagree"] >> nth=0'); pg.wait_for_timeout(120)
+    check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=1'), 'voting on the three claims ticks the Learn step')
+    pg.click('#puStage-hook > summary'); pg.wait_for_timeout(100)
+    pg.click('[data-pu-prob] .pu-num >> nth=0') if pg.locator('#puStage-practise .pu-num').count() else pg.click('#puStage-practise [data-pu-opt="0"] >> nth=0')
+    pg.wait_for_timeout(150)
+    check(pg.evaluate("document.getElementById('puStage-hook').open") and not pg.evaluate("document.getElementById('puStage-learn').open"), 'a step the learner reopened stays open; the other finished step folds')
+    # answer the two practice problems (right or wrong both count as attempts), without a page redraw
+    pg.evaluate("""(()=>{for(const c of document.querySelectorAll('#puStage-practise [data-pu-prob]')){const i=PU.problems.instance(c.dataset.puProb),p=i.problem;
+      if(p.type==='choice'){c.querySelector('[data-pu-opt="0"]').click();}
+      else if(p.type==='numeric'||p.type==='estimate'){const n=c.querySelector('.pu-num');n.value='1 m';n.dispatchEvent(new Event('input',{bubbles:true}));}
+      document.querySelector(`[data-pu-prob="${CSS.escape(c.dataset.puProb)}"] [data-pu-check="unsure"]`).click();}})()""")
+    pg.wait_for_timeout(300)
+    check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=2'), 'trying both practice problems ticks Practise without redrawing the page')
+    check(pg.locator('#puFinish [data-mark]').count() == 0 and 'reflection' in pg.inner_text('#puFinish'), 'before the reflection, the finish box lists what is left instead of a complete button')
+    # a stale complete button is refused until the work is done (J1)
+    pg.evaluate("""(()=>{const x=document.createElement('button');x.dataset.mark=key();x.id='fakeMark';document.getElementById('view-class').appendChild(x)})()""")
+    pg.click('#fakeMark'); pg.wait_for_timeout(150)
+    check(pg.evaluate("!state.done[key()]"), 'marking complete is refused while the reflection is missing')
+    pg.fill('#puReflect', 'too short'); pg.click('[data-pu-reflect]'); pg.wait_for_timeout(150)
+    check(pg.evaluate("!state.notes[key()]"), 'a reflection under six words is not saved')
+    pg.fill('#puReflect', SENTENCE); pg.click('[data-pu-reflect]'); pg.wait_for_timeout(200)
+    check(pg.evaluate("state.notes[key()]") == SENTENCE, 'the reflection is the day\'s one Save and is stored as the day\'s note')
+    check(pg.locator('#puFinish [data-mark]').count() == 1 and 'All four steps are done' in pg.inner_text('#puFinish'), '"Mark class complete" appears once all four steps are done')
+    pg.click('#puFinish [data-mark]'); pg.wait_for_timeout(250)
+    check(pg.evaluate("state.done[key()]") is True and 'Class complete' in pg.inner_text('#puFinish'), 'the class is marked complete')
+    pg.evaluate("jump(1,2,'class')"); pg.wait_for_timeout(150); pg.evaluate("jump(1,1,'class')"); pg.wait_for_timeout(250)
+    check(pg.evaluate("[...document.querySelectorAll('details.pu-stage')].every(d=>!d.open)"), 'coming back to a finished day, its steps are folded away')
+    pg.click('.pu-daybar [data-pu-goto="learn"]'); pg.wait_for_timeout(300)
+    check(pg.evaluate("document.getElementById('puStage-learn').open"), 'the step bar opens a folded step')
+
+    # ---- Day 3, week 1: one prediction card, week-specific question and values ----
+    pg.evaluate("jump(1,3,'class')"); pg.wait_for_timeout(500)
+    q = pg.inner_text('.pu-predict .question')
+    check('Friction' in q and '3 N' in q and '6 N' in q and 'resultant force on the cart' in q, f'week 1 asks its own question: {q}')
+    check(pg.evaluate("document.querySelector('#view-class [data-param=\"friction\"]').value") == '3', 'the friction slider starts at the value the question names')
+    check(pg.evaluate("[...document.querySelectorAll('#view-class .sim-shell [data-param]')].every(i=>i.disabled)"), 'the sliders are locked until a prediction is made')
+    check('What the physics says' not in pg.inner_text('#view-class'), 'the explanation is not shown before the test')
+    pg.click('[data-pu-pchoice="down"]'); pg.click('[data-pu-plock]'); pg.wait_for_timeout(250)
+    check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=0'), 'locking in the prediction ticks the Hook step')
+    check(pg.locator('#puStage-learn .pu-predict').count() == 1 and 'You predicted the resultant force on the cart would decrease' in pg.inner_text('#puStage-hook'), 'once locked, the card moves beside the model and the Hook keeps a summary')
+    check(pg.evaluate("PU.simCaption()") == pg.evaluate("PU.currentPack().prediction.caption"), 'the animation draws the week\'s own caption')
+    pg.evaluate("""(()=>{const i=document.querySelector('#view-class [data-param="friction"]');i.value=6;i.dispatchEvent(new Event('input',{bubbles:true}))})()"""); pg.wait_for_timeout(250)
+    check('Resultant force on the cart: 1 N' in pg.inner_text('#simReadout'), f'the reading under the model shows the quantity in the question: {pg.inner_text("#simReadout")}')
+    pg.click('[data-pu-pcheck]'); pg.wait_for_timeout(200)
+    res = pg.inner_text('.pu-predict')
+    check('went from 4 to 1' in res and 'decreased' in res and 'What the physics says' in res, 'the result compares the prediction with the model and then shows the explanation')
+    check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=1'), 'testing the prediction ticks the Learn step')
+
+    # ---- every week's Day 3 prediction runs and gives the intended answer ----
+    expected = {6: 'same', 18: 'same', 23: 'same', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 24: 'down', 34: 'down', 36: 'down', 32: 'up', 27: 'up'}
+    got = {1: 'down'}; broken = []; questions = {q}   # week 1 was tested above
+    for w in range(2, 37):
+        pg.evaluate(f"jump({w},3,'class')"); pg.wait_for_timeout(120)
+        info = pg.evaluate("""(()=>{const pk=PU.currentPack(),pr=pk.prediction;return {control:pr.control,to:pr.to,q:document.querySelector('.pu-predict .question').innerText}})()""")
+        questions.add(info['q'])
+        pg.click('[data-pu-pchoice="up"]'); pg.click('[data-pu-plock]')
+        pg.evaluate(f"""(()=>{{const i=document.querySelector('#view-class [data-param="{info['control']}"]');i.value={info['to']};i.dispatchEvent(new Event('input',{{bubbles:true}}))}})()""")
+        pg.click('[data-pu-pcheck]'); pg.wait_for_timeout(80)
+        t = pg.inner_text('.pu-predict')
+        if 'PREDICTION VS RESULT' not in t: broken.append(w); continue
+        got[w] = 'same' if 'stayed the same' in t.split('What the physics')[0] else 'up' if 'it increased' in t else 'down'
+    check(not broken, f'every week\'s Day 3 prediction can be tested {broken}')
+    check(len(questions) == 36, f'all 36 weeks ask a different Day 3 question ({len(questions)} distinct)')
+    wrong = {w: (got.get(w), e) for w, e in expected.items() if got.get(w) != e}
+    check(not wrong, f'predictions give the answers the packs explain {wrong}')
+
+    too_wide = pg.evaluate("""(()=>{const c=document.createElement('canvas').getContext('2d');c.font='700 14px system-ui, sans-serif';const out=[];for(let w=1;w<=36;w++){const t=PU.pack('g9',w).prediction.caption;if(!t||c.measureText(t).width>880)out.push(w)}return out})()""")
+    check(not too_wide, f'every week has a caption that fits under its animation {too_wide}')
+
+    # ---- Day 5 needs the exit check passed ----
+    pg.evaluate("jump(1,5,'class')"); pg.wait_for_timeout(200)
+    check('80%' not in pg.inner_text('#puFinish') and 'exit questions' in pg.inner_text('#puFinish'), 'Day 5 lists the exit check among the work to do')
+
+    # ---- textbook tabs come from the pack (U2) ----
+    pk = pg.evaluate("(()=>{const p=PU.pack('g9',1);return {core:p.coreIdea.slice(0,30),steps:p.explanation.length,eqs:(p.keyEquations||[]).length,mis:p.misconceptions.length,vocab:p.vocabulary.length,worked:p.workedExamples.map(w=>w.title)}})()")
+    pg.evaluate("jump(1,1,'book')"); pg.wait_for_timeout(150)
+    def tab(t): pg.click(f'[data-booktab="{t}"]'); pg.wait_for_timeout(350); return pg.inner_text('#view-book')
+    txt = tab('listen')
+    parts = pg.locator('.pu-apart').count()
+    check(parts == 1 + pk['steps'] + pk['eqs'] + pk['mis'] + 1 and 'Scalars and vectors' in txt, f'audio lesson reads the pack in {parts} parts')
+    say = pg.evaluate("(()=>{let said=[];window.speakParts=a=>{said=a};document.querySelector('[data-pu-speak=\"all\"]').click();return said})()")
+    check(len(say) == parts and '$' not in ''.join(say) and '\\\\' not in ''.join(say), 'the voice gets plain words, with no TeX left in them')
+    txt = tab('animate')
+    check(pg.locator('#view-book .pu-packsim #simCanvas').count() == 1 and 'A cart on a flat track' in txt and pg.locator('#view-book .weekly-animation').count() == 0, 'visual animation shows the model with the pack\'s own description')
+    txt = tab('examples')
+    check(all(t in txt for t in pk['worked']), 'worked examples are the pack\'s three examples')
+    txt = tab('study')
+    check(pg.locator('.pu-flip').count() == pk['vocab'] and 'Spot the mistake' in txt, 'study companion has the pack\'s vocabulary as flashcards and its misconceptions')
+    pg.click('.pu-flip >> nth=0'); pg.wait_for_timeout(100)
+    check(pg.evaluate("document.querySelector('.pu-flip').getAttribute('aria-expanded')") == 'true' and pg.locator('.pu-flip-def >> nth=0').is_visible(), 'a flashcard turns over to show its meaning')
+    tab('present')
+    n = pg.locator('.pu-slide').count()
+    check(n >= 7 and pg.locator('.pu-slide:visible').count() == 1, f'presentation has {n} slides, one shown at a time')
+    pg.click('[data-pu-slide="next"]'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(100)
+    check(pg.inner_text('#puSlideNo') == f'Slide 3 of {n}', 'Next and the arrow keys move through the slides')
+    check(not any(t in pg.inner_text('#view-book') for t in TEMPLATE), 'no template text in the textbook tabs')
+
+    check(not errs, f'no page errors {errs[:3]}')
+    b.close()
+
+print(f'\n{len(failures)} failures')
+sys.exit(1 if failures else 0)

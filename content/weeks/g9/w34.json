@@ -39,7 +39,7 @@
     "question": "Three students time the same pendulum swing: 1.42 s, 1.47 s and 1.38 s. What is 'the' period, and how sure can you be?",
     "reveal": "The mean is 1.42 s, with an uncertainty of about ±0.05 s (half the range). A measurement is only complete with its uncertainty: 1.42 ± 0.05 s."
   },
-  "coreIdea": "No measurement is perfect. **Random errors** make readings scatter unpredictably above and below the true value (for example, variation in your reaction time); repeating and averaging reduces their effect. **Systematic errors** push every reading the same way (a ruler with a worn end, a scale that doesn't read zero); repeating doesn't help, but checking and calibrating does.\\n\\nWe estimate the **uncertainty** from half the range of repeated readings, or from the instrument's resolution. **Percentage uncertainty** = (uncertainty ÷ value) × 100. When adding or subtracting quantities, add their absolute uncertainties; when multiplying or dividing, add their percentage uncertainties; when raising to a power, multiply the percentage uncertainty by the power.",
+  "coreIdea": "No measurement is perfect. **Random errors** make readings scatter unpredictably above and below the true value (for example, variation in your reaction time); repeating and averaging reduces their effect. **Systematic errors** push every reading the same way (a ruler with a worn end, a scale that doesn't read zero); repeating doesn't help, but checking and calibrating does.\n\nWe estimate the **uncertainty** from half the range of repeated readings, or from the instrument's resolution. **Percentage uncertainty** = (uncertainty ÷ value) × 100. When adding or subtracting quantities, add their absolute uncertainties; when multiplying or dividing, add their percentage uncertainties; when raising to a power, multiply the percentage uncertainty by the power.",
   "explanation": [
     "Take repeats. Mean = sum ÷ number of readings (leave out clear anomalies).",
     "Uncertainty ≈ half the range: $\\tfrac12(\\text{max} - \\text{min})$.",
@@ -408,8 +408,13 @@
   ],
   "prediction": {
     "control": "length",
-    "setup": "Gravity stays fixed. You will change the length of the pendulum.",
-    "explain": "Longer pendulums have longer periods. That also helps your measurements: a reaction-time error of about 0.1 s is a smaller fraction of a long swing than of a short one, so the percentage uncertainty is smaller."
+    "setup": "Gravity stays fixed and your timing error stays at 0.1 s. You will lengthen the pendulum from 100 px to 180 px.",
+    "explain": "Longer pendulums have longer periods. That also helps your measurements: a reaction-time error of about 0.1 s is a smaller fraction of a long swing than of a short one, so the percentage uncertainty falls, here from about 6% to 4.5%. Timing 10 swings and dividing by 10 shrinks it further.",
+    "look": "A pendulum swings back and forth. Suppose you time one swing with a stopwatch and your reaction time adds an error of about 0.1 s. The reading under the model shows that error as a percentage of the period.",
+    "output": "pctErr",
+    "caption": "A 0.1 s timing error matters less for a long swing. Timing 10 swings shrinks it further.",
+    "from": 100,
+    "to": 180
   },
   "investigation": {
     "question": "How does the uncertainty in a pendulum's period depend on how many swings you time?",

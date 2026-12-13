@@ -41,7 +41,7 @@
     "question": "A 2 kW heater and a 10 W LED bulb each run for an hour. How many hours could the LED run on the energy the heater used?",
     "reveal": "200 hours. Energy = power × time: the heater uses 2 kWh, while the LED uses only 0.01 kWh each hour."
   },
-  "coreIdea": "Electrical **power** is the rate at which energy is transferred: $P = VI$. Using $V = IR$, this can also be written $P = I^2R$ or $P = V^2/R$. The energy transferred in a time $t$ is $E = Pt = VIt$.\\n\\nElectricity companies measure energy in **kilowatt-hours**: 1 kWh is the energy a 1 kW appliance uses in 1 hour, equal to 3.6 million joules. Cost = energy in kWh × price per kWh. A **fuse** contains a thin wire that melts if the current gets too high, breaking the circuit before wires overheat and cause a fire. Power stations send electricity across the country at very high voltages: for the same power, a higher voltage means a lower current, and heating losses in the cables ($I^2R$) fall dramatically.",
+  "coreIdea": "Electrical **power** is the rate at which energy is transferred: $P = VI$. Using $V = IR$, this can also be written $P = I^2R$ or $P = V^2/R$. The energy transferred in a time $t$ is $E = Pt = VIt$.\n\nElectricity companies measure energy in **kilowatt-hours**: 1 kWh is the energy a 1 kW appliance uses in 1 hour, equal to 3.6 million joules. Cost = energy in kWh × price per kWh. A **fuse** contains a thin wire that melts if the current gets too high, breaking the circuit before wires overheat and cause a fire. Power stations send electricity across the country at very high voltages: for the same power, a higher voltage means a lower current, and heating losses in the cables ($I^2R$) fall dramatically.",
   "explanation": [
     "$P = VI$; use $P = I^2R$ when you know the current and resistance.",
     "Energy in joules: $E = Pt$ with $P$ in W and $t$ in s.",
@@ -403,8 +403,13 @@
   ],
   "prediction": {
     "control": "voltage",
-    "setup": "The resistance stays at 6 Ω. You will change the battery voltage.",
-    "explain": "More voltage drives more current: $I = V/R$. The power $P = VI = V^2/R$ grows even faster: doubling the voltage doubles the current and quadruples the power."
+    "setup": "The resistance stays at 6 Ω. You will double the battery voltage, from 3 V to 6 V.",
+    "explain": "More voltage drives more current: $I = V/R$. The power $P = VI = V^2/R$ grows even faster: doubling the voltage doubles the current and quadruples the power.",
+    "look": "A cell drives current through a resistor and a lamp. The meters show the current and the voltage; the reading under the model shows the power, the energy transferred in the resistor each second.",
+    "output": "power",
+    "caption": "Power = voltage × current. Double the voltage and the power in the resistor goes up four times.",
+    "from": 3,
+    "to": 6
   },
   "investigation": {
     "question": "How much electrical energy does a kettle use to boil different amounts of water?",

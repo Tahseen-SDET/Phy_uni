@@ -142,6 +142,7 @@ function logEvent(inst, fields) {
   const p = inst.problem;
   const ev = { id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), pid: p.id, topic: p.topic || null, mode: inst.mode, at: Date.now(), packId: inst.ctx.packId || null, outcome: p.outcome || null, ...fields };
   store.update(d => d.attempts.push(ev));
+  setTimeout(() => document.dispatchEvent(new CustomEvent('pu:attempt', { detail: { pid: ev.pid, mode: ev.mode } })), 0);
   return ev;
 }
 function findEvent(id) { return store.get().attempts.find(a => a.id === id); }

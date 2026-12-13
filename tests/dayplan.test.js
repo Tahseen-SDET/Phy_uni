@@ -1,0 +1,91 @@
+import { describe, it, expect } from 'vitest';
+import { dayStages, finishCheck, words } from '../src/app/engine/dayplan.js';
+import { speakable, texToWords } from '../src/app/engine/speech.js';
+import { MODELS, OUTPUTS, outputFor } from '../src/app/engine/predict.js';
+import fs from 'node:fs';
+
+const pack = JSON.parse(fs.readFileSync(new URL('../content/weeks/g9/w01.json', import.meta.url), 'utf8'));
+const att = (pid, mode = 'practice') => ({ pid, mode, at: 1 });
+const sentence = 'I learned that vectors need a direction to be complete.';
+
+describe('class day steps (U3, J1)', () => {
+  it('a new day has four steps, none done, and cannot be finished', () => {
+    for (const day of [1, 2, 3, 4, 5]) {
+      const st = dayStages(pack, day, {});
+      expect(st.map(s => s.id)).toEqual(['hook', 'learn', 'practise', 'reflect']);
+      expect(st.every(s => !s.done)).toBe(true);
+      expect(finishCheck(pack, day, {}).ready).toBe(false);
+    }
+  });
+  it('Day 1 is ready only when the idea, the three votes, the problems and the reflection are done', () => {
+    const votes = Object.fromEntries(pack.misconceptions.map(m => [pack.id + ':' + m.id, 'agree']));
+    const rec = { hooks: { [pack.id]: { text: 'x' } }, votes, attempts: [att(pack.problems[0].id)], note: sentence };
+    let chk = finishCheck(pack, 1, rec);
+    expect(chk.ready).toBe(false);
+    expect(chk.missing.map(m => m.stage)).toEqual(['practise']);
+    rec.attempts.push(att(pack.problems[1].id));
+    expect(finishCheck(pack, 1, rec).ready).toBe(true);
+    expect(finishCheck(pack, 1, { ...rec, note: 'too short' }).ready).toBe(false);
+  });
+  it('an attempt in another mode does not count as practice', () => {
+    const st = dayStages(pack, 1, { attempts: [att(pack.problems[0].id, 'review'), att(pack.problems[1].id, 'exit')] });
+    expect(st[2].done).toBe(false);
+  });
+  it('Day 2 needs the recall and every worked example opened to its answer', () => {
+    const worked = { [pack.id]: Object.fromEntries(pack.workedExamples.map((w, i) => [i, w.steps.length])) };
+    const rec = { recalls: { [pack.id + ':2']: { text: 'x' } }, worked, attempts: pack.problems.slice(2, 5).map(p => att(p.id)), note: sentence };
+    expect(finishCheck(pack, 2, rec).ready).toBe(true);
+    worked[pack.id][1] = 1;
+    expect(finishCheck(pack, 2, rec).missing[0].stage).toBe('learn');
+  });
+  it('Day 3 counts a locked prediction as the hook and a tested one as the learning', () => {
+    expect(dayStages(pack, 3, { locked: true }).map(s => s.done)).toEqual([true, false, false, false]);
+    expect(dayStages(pack, 3, { predicted: true }).map(s => s.done)).toEqual([true, true, false, false]);
+  });
+  it('Day 5 needs the exit check passed, not just answered', () => {
+    const rec = { recalls: { [pack.id + ':5']: { text: 'x' } }, puzzles: { [pack.id]: { text: 'Aim upstream so the current is cancelled.' } }, note: sentence, exit: { answered: 4, total: 4, passed: false } };
+    const chk = finishCheck(pack, 5, rec);
+    expect(chk.ready).toBe(false);
+    expect(chk.missing.map(m => m.text).join(' ')).toMatch(/80%/);
+    expect(finishCheck(pack, 5, { ...rec, exit: { answered: 4, total: 4, passed: true } }).ready).toBe(true);
+  });
+  it('counts words', () => {
+    expect(words('  one two\nthree ')).toBe(3);
+    expect(words('')).toBe(0);
+  });
+});
+
+describe('speech text', () => {
+  it('reads TeX as words', () => {
+    expect(texToWords('\\sqrt{3^2 + 4^2} = 5')).toBe('the square root of 3 squared plus 4 squared equals 5');
+    expect(texToWords('a = (F_{\\text{push}} - F_{\\text{friction}})/m')).toBe('a equals (F push minus F friction ) over m');
+    expect(texToWords('\\dfrac1v - \\dfrac1u = \\dfrac1f')).toBe('1 over v minus 1 over u equals 1 over f');
+  });
+  it('spells out units after numbers and drops emphasis marks', () => {
+    expect(speakable('It moves at 3 m/s and **then** 9.8 m/s² for 4 s.')).toBe('It moves at 3 metres per second and then 9.8 metres per second squared for 4 seconds.');
+    expect(speakable('A 6 Ω resistor at 20 °C.')).toBe('A 6 ohms resistor at 20 degrees Celsius.');
+    expect(speakable('the velocity–time graph')).toBe('the velocity–time graph');
+    expect(speakable('from 1 N to 7 N, 1.5 m, 1 m/s and 1 kWh')).toBe('from 1 newton to 7 newtons, 1.5 metres, 1 metre per second and 1 kilowatt hour');
+  });
+});
+
+describe('prediction quantities', () => {
+  it('every named output is a function of its animation\'s controls', () => {
+    const controls = JSON.parse(fs.readFileSync(new URL('../content/legacy/SIM_CONTROLS.json', import.meta.url), 'utf8'));
+    for (const [sim, outs] of Object.entries(OUTPUTS)) {
+      expect(MODELS[sim]).toBeTruthy();
+      const p = Object.fromEntries(controls[sim].map(r => [r[0], r[4]]));
+      for (const [id, o] of Object.entries(outs)) expect(Number.isFinite(o.f(p)), `${sim}.${id}`).toBe(true);
+    }
+  });
+  it('gives the week-specific answers the packs expect', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    expect(f('motion', 'friction', { push: 9, friction: 3, mass: 3 })).toBe(3);
+    expect(f('motion', 'net', { push: 7, friction: 3, mass: 5 })).toBe(f('motion', 'net', { push: 7, friction: 3, mass: 2 }));
+    expect(f('buoyancy', 'upthrust', { rho: 0.7, fluid: 1.4 })).toBeCloseTo(f('buoyancy', 'upthrust', { rho: 0.7, fluid: 1.0 }));
+    expect(f('orbit', 'force', { radius: 170 }) / f('orbit', 'force', { radius: 85 })).toBeCloseTo(0.25);
+    expect(f('pendulum', null, { length: 145, gravity: 9.8 })).toBeCloseTo(2.007, 2);
+    expect(f('heat', 'expand', { hot: 90 })).toBeCloseTo(0.84);
+    expect(outputFor('motion', null).name).toBe('acceleration');
+  });
+});

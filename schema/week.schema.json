@@ -255,6 +255,31 @@
         },
         "explain": {
           "type": "string"
+        },
+        "look": {
+          "type": "string",
+          "description": "What the animation shows, for a learner of this age, read before predicting."
+        },
+        "output": {
+          "type": "string",
+          "description": "Which measured quantity the prediction is about (an id from OUTPUTS in src/app/engine/predict.js). Default: the animation's main result."
+        },
+        "question": {
+          "type": "string",
+          "description": "Optional question wording; otherwise it is built from the control, the values and the output."
+        },
+        "from": {
+          "type": "number",
+          "description": "Starting value of the control."
+        },
+        "to": {
+          "type": "number",
+          "description": "Value the learner moves the control to."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 110,
+          "description": "One plain-text line drawn under the week's animation (no TeX: the canvas cannot show it)."
         }
       }
     },
