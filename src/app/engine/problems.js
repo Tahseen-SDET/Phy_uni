@@ -47,7 +47,7 @@ function inputHtml(inst) {
   const p = inst.problem, iid = esc(inst.iid);
   switch (p.type) {
     case 'numeric': case 'estimate':
-      return `<div class="pu-input-row"><input class="pu-num" data-pu-input="${iid}" inputmode="decimal" autocomplete="off" placeholder="${p.type === 'estimate' ? 'Rough value and unit, e.g. 2000 kg' : 'Number and unit, e.g. 36 m'}" aria-label="Your answer" value="${esc(inst.text)}">${p.answer && p.answer.unit ? `<span class="small muted">Give your answer in ${esc(p.answer.unit)} or another unit for the same quantity.</span>` : ''}</div>`;
+      return `<div class="pu-input-row"><input class="pu-num" data-pu-input="${iid}" inputmode="decimal" autocomplete="off" placeholder="${p.type === 'estimate' ? 'Rough value and unit, e.g. 2000 kg' : 'Number and unit, e.g. 36 m'}" aria-label="Your answer" value="${esc(inst.text)}">${p.answer && p.answer.unit ? `<span class="small muted">Give your answer in ${esc(p.answer.unit)} or another unit for the same quantity${p.type === 'numeric' ? ', rounded to 2 or 3 significant figures' : ''}.</span>` : ''}</div>`;
     case 'choice':
       return `<div class="pu-opts" role="group" aria-label="Options">${p.options.map((o, i) => `<button type="button" class="pu-opt ${inst.selected === i ? 'sel' : ''}" aria-pressed="${inst.selected === i}" data-pu-opt="${i}">${rich(o.text)}</button>`).join('')}</div>`;
     case 'order':
@@ -82,7 +82,7 @@ function actionsHtml(inst) {
     return `<div class="pu-actions">${inst.explainOpen ? '' : `<button type="button" class="btn sm" data-pu-compare>Compare with the model answer</button><span class="small muted">The model answer opens only after you have written at least two sentences.</span>`}${hintBtn(inst)}${hookHtml(inst)}</div>`;
   }
   const ready = answered(inst);
-  return `<div class="pu-actions"><div class="pu-confseg${ready ? '' : ' pu-wait'}" role="group" aria-label="Check your answer and say how sure you are"><span class="pu-sure">Check · how sure?</span><button type="button" class="pu-seg" data-pu-check="sure">Sure</button><button type="button" class="pu-seg" data-pu-check="unsure">Unsure</button><button type="button" class="pu-seg" data-pu-check="guess">Guessing</button></div>${ready ? '' : '<span class="small muted pu-typefirst">Type or choose an answer, then check it.</span>'}${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
+  return `<div class="pu-actions"><div class="pu-confseg${ready ? '' : ' pu-wait'}" role="group" aria-label="Check your answer and say how sure you are"><span class="pu-sure"><span class="pu-sure-long">Check · how sure?</span><span class="pu-sure-short">How sure?</span></span><button type="button" class="pu-seg" data-pu-check="sure">Sure</button><button type="button" class="pu-seg" data-pu-check="unsure">Unsure</button><button type="button" class="pu-seg" data-pu-check="guess">Guessing</button></div>${ready ? '' : '<span class="small muted pu-typefirst">Type or choose an answer, then check it.</span>'}${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
 }
 
 function hintState(inst) {
@@ -110,9 +110,25 @@ export function answerFacts(p) {
   return '';
 }
 
+// Precision policy (C6): show the answer to 3 significant figures, with the rounding step when it matters.
+function sfShow(v, k) {
+  if (!Number.isFinite(v)) return String(v);
+  const r = Number(v.toPrecision(k)), a = Math.abs(r);
+  if (a !== 0 && (a >= 1e5 || a < 1e-3)) { const [m, e] = r.toExponential().split('e'); return `${m} × 10^${Number(e)}`; }
+  return String(r);
+}
+function numericAnswerHtml(p) {
+  const v = expectedValue(p), unit = esc((p.answer && p.answer.unit) || '');
+  const digits = Number.isFinite(v) ? String(Number(Math.abs(v).toPrecision(12))).replace(/e.*$/, '').replace('.', '').replace(/^0+/, '').replace(/0+$/, '').length : 0;
+  const more = Number.isFinite(v) && Number(v.toPrecision(6)) !== v ? '…' : '';
+  const note = digits > 3 ? ` <span class="small muted">(${esc(sfShow(v, 6))}${more} rounded to 3 significant figures; answers to 2 or 3 significant figures are marked right)</span>` : '';
+  return `<p><strong>Answer:</strong> ${esc(sfShow(v, 3))} ${unit}${note}</p>`;
+}
+
 function solutionHtml(p) {
   let ans = '';
-  if (p.type === 'numeric' || p.type === 'estimate') ans = `<p><strong>Answer:</strong> ${esc(fmt(expectedValue(p)))} ${esc((p.answer && p.answer.unit) || '')}</p>`;
+  if (p.type === 'numeric') ans = numericAnswerHtml(p);
+  if (p.type === 'estimate') ans = `<p><strong>Answer:</strong> ${esc(fmt(expectedValue(p)))} ${esc((p.answer && p.answer.unit) || '')}</p>`;
   if (p.type === 'choice') ans = `<p><strong>Answer:</strong> ${rich((p.options.find(o => o.correct) || {}).text)}</p>`;
   if (p.type === 'order') ans = `<p><strong>Correct order:</strong></p><ol>${p.items.map(i => `<li>${rich(i)}</li>`).join('')}</ol>`;
   if (p.type === 'spot') ans = `<p><strong>Faulty line:</strong> ${p.wrong + 1}. ${rich(p.feedback || '')}</p>`;

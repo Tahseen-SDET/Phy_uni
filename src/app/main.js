@@ -51,6 +51,22 @@ function renderFormulas(root) {
   });
 }
 
+// Accessibility (P5): where a view jumps from h1 to h3 (or h2 to h4), add a hidden heading for the missing level.
+const SECTION_NAMES = { home: 'Your year at a glance', year: 'Plan your year', class: "Today's class", book: 'Textbook', lab: 'Model', atlas: 'Topics', resources: 'Resources', exams: 'Practice and exams', labs: 'Your lab work', studio: 'Study studio', grades: 'Progress', settings: 'Settings', transcript: 'Transcript', catalog: 'Years' };
+function fixHeadingOrder(root, view) {
+  if (!root) return;
+  for (let guard = 0; guard < 30; guard++) {
+    const hs = [...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h => h.offsetParent !== null || h.classList.contains('pu-heading-fix'));
+    let prev = 0, bad = null;
+    for (const h of hs) { const L = Number(h.tagName[1]); if (prev && L > prev + 1) { bad = { h, level: prev + 1 }; break; } prev = L; }
+    if (!bad) return;
+    const fix = document.createElement('h' + bad.level);
+    fix.className = 'sr-only pu-heading-fix';
+    fix.textContent = SECTION_NAMES[view] || 'Sections';
+    bad.h.parentNode.insertBefore(fix, bad.h);
+  }
+}
+
 function after(view) {
   const v = document.getElementById('view-' + view);
   if (!v) return;
@@ -65,6 +81,9 @@ function after(view) {
     if (view === 'settings') { enhanceSettings(v); tutor.enhanceFamilySettings(v); sync.enhanceSyncSettings(v); }
     if (view === 'catalog') enhanceCatalog(v);
     renderFormulas(v);
+    fixHeadingOrder(v, view);
+    setTimeout(() => fixHeadingOrder(document.getElementById('view-' + view), view), 450);
+    setTimeout(() => fixHeadingOrder(document.getElementById('view-' + view), view), 1500);
   } catch (e) { console.error('Pocket Uni enhancement failed on', view, e); }
 }
 

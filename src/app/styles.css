@@ -162,3 +162,36 @@ body:has(#puTutor) .back-to-top{display:none!important}
 .pu-confseg .pu-seg { border: 0; border-left: 1px solid var(--stroke, #d8e0ee); background: transparent; color: var(--ink); padding: 7px 13px; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; min-height: 36px; }
 .pu-confseg .pu-seg:hover { background: rgba(60, 103, 237, .09); }
 .pu-confseg.pu-wait { display: none; }
+
+/* Hidden text for screen readers only. */
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+/* U7: the learner's name and avatar. */
+.pu-who { display: grid; gap: 10px; margin: 10px 0 14px; }
+.pu-who .pu-field input { width: 100%; max-width: 320px; padding: 10px 12px; border: 1px solid var(--stroke, #d8e0ee); border-radius: 10px; font: inherit; background: var(--card, #fff); color: var(--ink); }
+.pu-avatars { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+.pu-avatars legend { margin-bottom: 6px; padding: 0; }
+.pu-av { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--stroke, #d8e0ee); border-radius: 12px; font-size: 22px; cursor: pointer; background: var(--card, #fff); }
+.pu-av input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.pu-av:has(input:checked) { border: 2px solid var(--pu-focus); background: rgba(23, 71, 201, .08); }
+.pu-av:has(input:focus-visible) { outline: 3px solid var(--pu-focus); outline-offset: 2px; }
+.pu-who-card h2 { font-size: 1.15rem; margin: 0 0 4px; }
+/* U4: the confidence control stays on one line on phones. */
+.pu-confseg .pu-sure, .pu-confseg .pu-seg { white-space: nowrap; }
+.pu-confseg .pu-sure-short { display: none; }
+@media (max-width: 480px) {
+  .pu-confseg .pu-sure-long { display: none; }
+  .pu-confseg .pu-sure-short { display: inline; }
+  .pu-confseg .pu-sure { padding: 0 8px 0 12px; }
+  .pu-confseg .pu-seg { padding: 7px 10px; }
+  .profile-chip { max-width: 132px !important; }
+}
+
+/* Phase 1 contrast fixes found by the accessibility scan. */
+#view-year button[data-week].active > small { color: #ffffff !important; }
+[data-theme="dark"] #view-year button[data-week]:not(.active) > small { color: #b9c4dc !important; }
+[data-theme="dark"] #view-book .chapters h4 { color: #a9b8d4 !important; }
+/* U7: the learner's name stays readable in the phone header; the year menu gives up space instead. */
+@media (max-width: 480px) {
+  .topbar-right .profile-chip { flex-shrink: 0; }
+  .topbar-right #yearSelect { min-width: 0 !important; flex: 1 1 84px; width: auto; }
+}

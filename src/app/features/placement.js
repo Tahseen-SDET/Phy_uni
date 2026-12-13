@@ -7,6 +7,20 @@ import { renderProblem, instance, grade, resetInstances } from '../engine/proble
 import { graphName } from './atlasMap.js';
 
 let st = null, overlay = null, current = null, age = 14;
+export const AVATARS = [['🦊', 'fox'], ['🐼', 'panda'], ['🦉', 'owl'], ['🐯', 'tiger'], ['🐬', 'dolphin'], ['🦁', 'lion'], ['🐧', 'penguin'], ['🐙', 'octopus'], ['🚀', 'rocket'], ['🔭', 'telescope'], ['⚛️', 'atom'], ['🌟', 'star']];
+// The name and avatar fields, used by the first-run welcome and the home page card (U7).
+export function whoFieldsHtml(idp) {
+  const pr = currentProfile();
+  const name = isDefaultLearnerName(pr.name) ? '' : pr.name;
+  const cur = pr.avatar || '';
+  return `<div class="pu-who"><label class="pu-field"><span class="small">Your first name</span><input id="${idp}Name" maxlength="30" autocomplete="given-name" placeholder="e.g. Aarav" value="${esc(name)}"></label><fieldset class="pu-avatars"><legend class="small">Pick an avatar</legend>${AVATARS.map(([a, n]) => `<label class="pu-av"><input type="radio" name="${idp}Avatar" value="${a}" ${a === cur ? 'checked' : ''}><span aria-hidden="true">${a}</span><span class="sr-only">${n}</span></label>`).join('')}</fieldset></div>`;
+}
+export function saveWhoFrom(root, idp) {
+  if (!root) return;
+  const n = root.querySelector('#' + idp + 'Name'), a = root.querySelector(`input[name="${idp}Avatar"]:checked`);
+  const name = n ? n.value.trim() : '', avatar = a ? a.value : '';
+  if (name || avatar) { setLearnerWho(name, avatar); document.querySelectorAll('.pu-who-card').forEach(c => c.remove()); }
+}
 
 function modal(html) {
   if (!overlay) {
@@ -20,7 +34,7 @@ function modal(html) {
 function close() { if (overlay) { overlay.remove(); overlay = null; } st = null; }
 
 function welcome() {
-  modal(`<h2 id="puModalTitle">Welcome, ${esc(currentProfile().name)}! Where shall we start?</h2><p class="muted">Pocket Uni runs from Nursery to PhD. A short adaptive check (about 10 minutes, 12–18 questions) can suggest a starting year, or you can choose one yourself.</p><div class="pu-welcome-choices"><div class="note-box"><h3>Take the placement check</h3><label class="pu-field"><span class="small">Learner's age</span><select id="puAge">${Array.from({ length: 23 }, (_, i) => i + 3).map(a => `<option value="${a}" ${a === 14 ? 'selected' : ''}>${a}${a === 25 ? '+' : ''}</option>`).join('')}</select></label><p class="small muted">For children under 8, a parent should read the questions aloud.</p><button class="btn" data-pl-begin>Start the check</button></div><div class="note-box"><h3>Choose a year myself</h3><select id="puYearPick" aria-label="Starting year">${SCHOOL_YEARS.map(y => `<option value="${y.id}" ${y.id === state.year ? 'selected' : ''}>${esc(y.name)}</option>`).join('')}</select><button class="btn outline" data-pl-pick>Start learning</button></div></div><button class="btn sm outline" data-pl-close>Not now</button>`);
+  modal(`<h2 id="puModalTitle">Welcome to Pocket Uni! Who's learning, and where shall we start?</h2>${whoFieldsHtml('puWho')}<p class="muted">Pocket Uni runs from Nursery to PhD. A short adaptive check (about 10 minutes, 12–18 questions) can suggest a starting year, or you can choose one yourself.</p><div class="pu-welcome-choices"><div class="note-box"><h3>Take the placement check</h3><label class="pu-field"><span class="small">Learner's age</span><select id="puAge">${Array.from({ length: 23 }, (_, i) => i + 3).map(a => `<option value="${a}" ${a === 14 ? 'selected' : ''}>${a}${a === 25 ? '+' : ''}</option>`).join('')}</select></label><p class="small muted">For children under 8, a parent should read the questions aloud.</p><button class="btn" data-pl-begin>Start the check</button></div><div class="note-box"><h3>Choose a year myself</h3><select id="puYearPick" aria-label="Starting year">${SCHOOL_YEARS.map(y => `<option value="${y.id}" ${y.id === state.year ? 'selected' : ''}>${esc(y.name)}</option>`).join('')}</select><button class="btn outline" data-pl-pick>Start learning</button></div></div><button class="btn sm outline" data-pl-close>Not now</button>`);
 }
 
 function showItem() {
@@ -49,9 +63,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button'); if (!b) return;
   if (b.hasAttribute('data-pu-placement')) { welcome(); return; }
   if (!overlay || !overlay.contains(b)) return;
-  if (b.hasAttribute('data-pl-close')) { persist(); close(); return; }
-  if (b.hasAttribute('data-pl-pick')) { setYear(overlay.querySelector('#puYearPick').value); persist(); close(); navigate('home'); return; }
-  if (b.hasAttribute('data-pl-begin')) { age = Number(overlay.querySelector('#puAge').value); resetInstances('placement'); st = createPlacement((content().placement && content().placement.items) || [], age); showItem(); return; }
+  if (b.hasAttribute('data-pl-close')) { saveWhoFrom(overlay, 'puWho'); persist(); close(); return; }
+  if (b.hasAttribute('data-pl-pick')) { saveWhoFrom(overlay, 'puWho'); setYear(overlay.querySelector('#puYearPick').value); persist(); close(); navigate('home'); return; }
+  if (b.hasAttribute('data-pl-begin')) { saveWhoFrom(overlay, 'puWho'); age = Number(overlay.querySelector('#puAge').value); resetInstances('placement'); st = createPlacement((content().placement && content().placement.items) || [], age); showItem(); return; }
   if (b.hasAttribute('data-pl-next') || b.hasAttribute('data-pl-skip')) {
     let ok = false;
     if (b.hasAttribute('data-pl-next')) {

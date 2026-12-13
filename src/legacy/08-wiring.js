@@ -19,12 +19,15 @@ document.addEventListener('click',e=>{
 function switchProfile(id){if(!PROFILES.list.some(p=>p.id===id)||id===PROFILES.active){saveProfiles();return}persist();PROFILES.active=id;saveProfiles();location.reload()}
 function addProfilesCard(v){if(v.querySelector('#profilesCard'))return;const sec=document.createElement('section');sec.id='profilesCard';sec.className='card pad section';
  sec.innerHTML='<div class="eyebrow">LEARNERS ON THIS DEVICE</div><h2>Learner profiles</h2><p class="muted small">Each learner keeps separate progress, notes, ratings, quick-check results and holiday dates. Export and Import apply to the selected learner. Everything stays in this browser.</p><div class="pf-list" role="radiogroup" aria-label="Active learner">'+
- PROFILES.list.map(p=>'<div class="pf-row"><label><input type="radio" name="pf" value="'+esc(p.id)+'"'+(p.id===PROFILES.active?' checked':'')+'> '+esc(p.name)+'</label><button type="button" class="pf-btn" data-pf="rename" data-id="'+esc(p.id)+'">Rename</button>'+(PROFILES.list.length>1?'<button type="button" class="pf-btn" data-pf="delete" data-id="'+esc(p.id)+'">Delete</button>':'')+'</div>').join('')+
+ PROFILES.list.map(p=>'<div class="pf-row"><label><input type="radio" name="pf" value="'+esc(p.id)+'"'+(p.id===PROFILES.active?' checked':'')+'> '+esc((p.avatar||'👤')+' '+p.name)+'</label><button type="button" class="pf-btn" data-pf="rename" data-id="'+esc(p.id)+'">Rename</button>'+(PROFILES.list.length>1?'<button type="button" class="pf-btn" data-pf="delete" data-id="'+esc(p.id)+'">Delete</button>':'')+'</div>').join('')+
  '</div><div class="pf-add"><input id="pfName" placeholder="New learner name" maxlength="30" aria-label="New learner name"><button type="button" class="pf-btn" data-pf="add">Add learner</button></div>';
  v.appendChild(sec)}
 function ensureProfileChip(){const r=document.querySelector('.topbar-right');if(!r)return;let c=r.querySelector('.profile-chip');
  if(!c){c=document.createElement('button');c.type='button';c.className='profile-chip';c.onclick=()=>{navigate('settings');setTimeout(()=>{const s=document.getElementById('profilesCard');s&&s.scrollIntoView({behavior:'smooth'})},80)};r.insertBefore(c,r.firstChild)}
- c.textContent='👤 '+currentProfile().name;c.setAttribute('aria-label','Learner: '+currentProfile().name+'. Open learner profiles')}
+ const pr=currentProfile();c.textContent=(pr.avatar||'👤')+' '+pr.name;c.title=pr.name;c.setAttribute('aria-label','Learner: '+pr.name+'. Open learner profiles')}
+/* U7: save the learner's own name and avatar (first run, or the home page's 'make it yours' card). */
+function setLearnerWho(name,avatar){const pr=currentProfile();if(!pr)return;const n=String(name||'').trim().slice(0,30);if(n)pr.name=n;if(avatar)pr.avatar=String(avatar).slice(0,8);pr.noName=true;saveProfiles();ensureProfileChip()}
+function isDefaultLearnerName(n){return /^Learner( \d+)?$/.test(String(n||''))}
 /* First-run welcome moved to src/app/features/placement.js (placement check or manual choice). */
 
 document.addEventListener('input',e=>{const t=e.target;if(!t||t.id!=='labSlider')return;const s=weekSpec();if(!s.first)return;state.params[s.first[0]]=Number(t.value);
