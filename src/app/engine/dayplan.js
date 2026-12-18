@@ -15,16 +15,25 @@ export const MIN_REFLECTION_WORDS = 6;
 export const MIN_PUZZLE_CHARS = 21;
 
 export const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
-export const dayProblems = (p, day) => { const [a, b] = DAY_PRACTICE[day] || [0, 0]; return p.problems.slice(a, b); };
+// Version-2 packs give each problem its day (5–6 a day on Days 1–4) and mark optional challenges;
+// older packs split their eight problems by position.
+export const hasDays = p => (p.problems || []).some(x => x.day);
+export const dayProblems = (p, day) => {
+  if (hasDays(p)) return p.problems.filter(x => x.day === day && !x.challenge);
+  const [a, b] = DAY_PRACTICE[day] || [0, 0]; return p.problems.slice(a, b);
+};
+export const dayChallenges = (p, day) => hasDays(p) ? p.problems.filter(x => x.day === day && x.challenge) : [];
+// The parts of a multi-part problem are answered one by one.
+export const flat = list => (list || []).flatMap(x => x.type === 'multi' ? x.parts : [x]);
 export const attempted = (attempts, pid, mode = 'practice') => (attempts || []).some(a => a.pid === pid && a.mode === mode);
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 function practiseStage(p, day, rec) {
-  const list = dayProblems(p, day);
+  const top = dayProblems(p, day), list = flat(top);
   const left = list.filter(x => !attempted(rec.attempts, x.id)).length;
   return {
-    id: 'practise', name: 'Practise', sub: list.length ? plural(list.length, 'problem', 'problems') : 'No problems today',
-    done: left === 0, todo: left === list.length ? `Try ${list.length === 1 ? 'the practice problem' : `all ${list.length} practice problems`}.` : `Try the ${plural(left, 'practice problem', 'practice problems')} you have not answered yet.`
+    id: 'practise', name: 'Practise', sub: top.length ? plural(top.length, 'problem', 'problems') : 'No problems today',
+    done: left === 0, todo: left === list.length ? `Try ${list.length === 1 ? 'the practice problem' : `all ${list.length} practice questions`}.` : `Try the ${plural(left, 'practice question', 'practice questions')} you have not answered yet.`
   };
 }
 function reflectStage(rec) {
@@ -43,7 +52,7 @@ export function dayStages(p, day, rec) {
     const seen = r.worked[p.id] || {};
     const left = p.workedExamples.filter((w, i) => (seen[i] || 0) < w.steps.length).length;
     hook = { id: 'hook', name: 'Hook', sub: 'What do you remember?', done: recalled(r, p, 2), todo: 'Write what you remember of the key idea.' };
-    learn = { id: 'learn', name: 'Learn', sub: 'Three worked examples', done: left === 0, todo: `Work through ${left === p.workedExamples.length ? 'the worked examples' : `the ${plural(left, 'worked example', 'worked examples')} left`}, step by step.` };
+    learn = { id: 'learn', name: 'Learn', sub: plural(p.workedExamples.length, 'worked example', 'worked examples'), done: left === 0, todo: `Work through ${left === p.workedExamples.length ? 'the worked examples' : `the ${plural(left, 'worked example', 'worked examples')} left`}, step by step.` };
   } else if (day === 3) {
     hook = { id: 'hook', name: 'Hook', sub: 'Predict', done: !!(r.locked || r.predicted), todo: 'Lock in your prediction.' };
     learn = { id: 'learn', name: 'Learn', sub: 'Test it in the model', done: !!r.predicted, todo: 'Test your prediction in the model, then press Check.' };

@@ -1,6 +1,6 @@
 // Credits, transcript and electives.
 import { esc, toast } from '../core/dom.js';
-import { content, pack } from '../core/content.js';
+import { content, pack, packProblems } from '../core/content.js';
 import * as store from '../core/store.js';
 import { exitResult } from '../engine/mastery.js';
 import { unitProblemSetMark, hasProblemSets } from './problemSets.js';
@@ -34,7 +34,7 @@ function unitRows(year) {
     const packs = weeks.map(w => pack(year, w)).filter(Boolean);
     const exits = packs.map(p => exitResult(at, p.id, p.exit.map(e => e.id)));
     const daysDone = weeks.reduce((s, w) => s + [1, 2, 3, 4, 5].filter(d => state.done[`${year}:${w}:${d}`]).length, 0);
-    const pids = new Set(packs.flatMap(p => [...p.problems, ...p.exit].map(x => x.id)));
+    const pids = new Set(packs.flatMap(p => packProblems(p).map(x => x.id)));
     let ec = 0, en = 0; for (const ex of exams) for (const a of ex.answers) if (pids.has(a.pid)) { en++; if (a.correct) ec++; }
     const exitPct = exits.length ? exits.reduce((s, x) => s + x.pct, 0) / exits.length : null;
     const examPct = en ? ec / en : null;

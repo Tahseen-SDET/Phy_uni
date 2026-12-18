@@ -140,8 +140,25 @@ export function scoreExplain(problem, ticked) {
   return { correct: score >= 0.75, status: score >= 0.75 ? 'right' : 'wrong', score, feedback: `You covered ${got} of ${total} key points.` };
 }
 
+// Vector problems: the response is the arrow's [sideways, up-down] parts; answer { x, y, tol } in grid units.
+// Optional `wrongs` give feedback for expected mistakes: [{ x, y, feedback, misconception }].
+export function checkVector(problem, r) {
+  const a = problem.answer || {}, tol = a.tol ?? 0.01;
+  if (!Array.isArray(r) || (r[0] === 0 && r[1] === 0)) return { correct: false, status: 'format', feedback: 'Drag the arrow tip (or use the arrow keys) to draw your arrow first.' };
+  const near = (u, v) => Math.abs(u - v) <= tol + 1e-9;
+  if (near(r[0], a.x) && near(r[1], a.y)) return { correct: true, status: 'right', feedback: problem.feedbackRight || 'Right: the arrow has the correct size and direction.' };
+  const w = (problem.wrongs || []).find(x => near(r[0], x.x) && near(r[1], x.y));
+  if (w) return { correct: false, status: 'wrong', feedback: w.feedback, misconception: w.misconception };
+  if (near(r[0], -a.x) && near(r[1], -a.y)) return { correct: false, status: 'wrong', feedback: 'Your arrow is the right length but points the opposite way. Which way does it act?' };
+  if (near(r[0], a.x)) return { correct: false, status: 'wrong', feedback: 'The sideways part is right. Check how far up or down the arrow should go.' };
+  if (near(r[1], a.y)) return { correct: false, status: 'wrong', feedback: 'The up-down part is right. Check the sideways part.' };
+  if (Math.abs(Math.hypot(r[0], r[1]) - Math.hypot(a.x, a.y)) <= tol * 1.5) return { correct: false, status: 'wrong', feedback: 'The length is right, but the direction is not.' };
+  return { correct: false, status: 'wrong', feedback: 'Not quite. Check each part of the arrow: how far across, and how far up or down?' };
+}
+
 export function check(problem, response) {
   switch (problem.type) {
+    case 'vector': return checkVector(problem, response);
     case 'numeric': return checkNumeric(problem, response);
     case 'estimate': return checkEstimate(problem, response);
     case 'choice': return checkChoice(problem, response);

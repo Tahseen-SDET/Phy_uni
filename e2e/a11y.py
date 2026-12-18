@@ -15,7 +15,15 @@ VIEWS = [
     ('chapter', "jump(9,1,'book')"), ('audio', "state.bookTab='listen'; draw()"), ('animation', "state.bookTab='animate'; draw()"),
     ('examples', "state.bookTab='examples'; draw()"), ('study', "state.bookTab='study'; draw()"), ('slides', "state.bookTab='present'; draw()"),
     ('report card', "state.view='grades'; draw()"), ('settings', "state.view='settings'; draw()"),
+    # Deeper weeks (pack version 2): chapter figures and sliders, drawn arrows, picture options, worked
+    # examples with a "your turn" problem, data tables and the unit's mixed set.
+    ('v2 day 1', "jump(1,1,'class')"), ('v2 day 2', "jump(1,2,'class')"), ('v2 day 4', "jump(1,4,'class')"),
+    ('v2 picture options', "jump(3,1,'class')"), ('v2 unit set', "jump(4,5,'class')"),
+    ('v2 your turn', "(()=>{jump(2,2,'class'); const p=PU.pack('g9',2); PU.store.update(x=>{x.worked[p.id]=x.worked[p.id]||{}; p.workedExamples.forEach((w,i)=>{ x.worked[p.id][i]=w.yourTurn ? w.yourTurn.after : w.steps.length; });}); draw();})()"),
+    ('v2 chapter', "jump(1,1,'book')"), ('v2 examples', "state.bookTab='examples'; draw()"),
 ]
+# Folded steps and closed panels are opened, so everything a learner can reach is checked.
+OPEN = "document.querySelectorAll('details').forEach(d => d.open = true)"
 RUN = """async (tags) => {
   const r = await axe.run(document, { runOnly: { type: 'tag', values: tags } });
   return r.violations.map(v => ({ id: v.id, n: v.nodes.length, ex: v.nodes.slice(0, 2).map(n => n.target.join(' ').slice(0, 80)) }));
@@ -29,7 +37,7 @@ with sync_playwright() as pw:
     pg.evaluate("setYear('g9')"); pg.add_script_tag(path=str(AXE))
     for theme in ('light', 'dark'):
         for name, js in VIEWS:
-            pg.evaluate(js); pg.wait_for_timeout(500)
+            pg.evaluate(js); pg.wait_for_timeout(500); pg.evaluate(OPEN); pg.wait_for_timeout(150)
             pg.evaluate(f"document.documentElement.dataset.theme='{theme}'"); pg.mouse.move(2, 2); pg.wait_for_timeout(250)
             for v in pg.evaluate(RUN, TAGS):
                 fails.append(f"  [{theme}] {name}: {v['id']} ×{v['n']} {v['ex']}")

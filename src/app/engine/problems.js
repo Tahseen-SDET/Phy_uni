@@ -5,13 +5,85 @@ import * as store from '../core/store.js';
 import { check, expectedValue, fmt } from './checkers.js';
 import { attemptScore, scheduleReview, seededShuffle } from './mastery.js';
 import { SHAPES, SHAPE_NAME } from './shapes.js';
+import { figureHtml, figureSvg, frame, sig3 } from './figure.js';
+import { linearFit, proportionalFit } from './fit.js';
+import { speakable } from './speech.js';
 
 const INST = new Map();
+// Answers worked out from the learner's own investigation data (Day 4): the week page supplies the rows.
+let DATA_PROVIDER = () => null;
+export function setDataProvider(fn) { DATA_PROVIDER = fn; }
+export function dataValue(p, ctx = {}) {
+  const fd = p.answer && p.answer.fromData;
+  if (!fd) return null;
+  const src = DATA_PROVIDER(ctx.packId || p.id.replace(/-[a-z]\d+[a-z]?$/, '')) || null;
+  if (!src) return null;
+  const xs = [], ys = [];
+  for (const r of src.rows) { const x = parseFloat(r[fd.x ?? 0]), y = parseFloat(r[fd.y ?? 1]); if (Number.isFinite(x) && Number.isFinite(y)) { xs.push(x); ys.push(y); } }
+  if (xs.length < 2) return null;
+  let v = null;
+  if (fd.fn === 'mean') v = ys.reduce((a, b) => a + b, 0) / ys.length;
+  else if (fd.fn === 'ratio') v = ys.reduce((a, y, i) => a + y / xs[i], 0) / ys.length;
+  else if (fd.fn === 'slope0') v = proportionalFit(xs, ys).k;
+  else if (fd.fn === 'intercept') v = linearFit(xs, ys).c;
+  else v = linearFit(xs, ys).m;
+  return Number.isFinite(v) ? { value: v, sample: !!src.sample, n: xs.length } : null;
+}
+// The problem as it is checked: a from-data answer takes the value computed from the learner's rows.
+function effective(p, ctx) {
+  const d = dataValue(p, ctx);
+  if (!d) return p;
+  return { ...p, check: undefined, answer: { ...p.answer, value: d.value }, solution: String(p.solution || '').replace(/\{value\}/g, sig3(d.value)) };
+}
 // Other features (the AI tutor) add buttons to a problem card's actions: each hook returns HTML for an instance.
 export const ACTION_HOOKS = [];
 const hookHtml = inst => inst.mode === 'exam' ? '' : ACTION_HOOKS.map(f => { try { return f(inst) || ''; } catch (e) { return ''; } }).join('');
 const HINT_WAIT = 60000;
-const TYPE_LABEL = { numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain' };
+// Button text with maths: drawn for the eye, and said in words for screen readers, which can't always
+// read drawn maths inside a button.
+const btnText = t => /\$/.test(t || '') ? `<span aria-hidden="true">${rich(t)}</span><span class="sr-only">${esc(speakable(t))}</span>` : rich(t);
+const TYPE_LABEL = { numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
+
+// A data table in a problem: { columns: [[name, unit], ...], rows: [[...], ...] }.
+export function tableHtml(t) {
+  if (!t) return '';
+  const head = t.columns.map(c => `<th scope="col">${rich(Array.isArray(c) ? c[0] : c)}${Array.isArray(c) && c[1] ? ` <span class="small muted">(${esc(c[1])})</span>` : ''}</th>`).join('');
+  return `<div class="pu-tablewrap"><table class="pu-ptable">${t.caption ? `<caption class="small muted">${esc(t.caption)}</caption>` : ''}<thead><tr>${head}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${rich(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function dataNote(inst) {
+  const p = inst.problem;
+  if (!(p.answer && p.answer.fromData)) return '';
+  const d = dataValue(p, inst.ctx);
+  if (!d) return '<p class="pu-datanote muted">Enter at least two rows of measurements in this week\'s investigation table first (Day 4, “Open this investigation in the data notebook”).</p>';
+  return `<p class="pu-datanote muted">${d.sample ? 'You have not entered your own measurements yet, so this uses the sample results (in the investigation, under “Sample results”).' : `This uses your own measurements (${d.n} rows).`}</p>`;
+}
+
+// ---------- drawing an arrow on a grid (vector problems) ----------
+// grid: { min: [x, y], max: [x, y], step, unit, names: [right, left, up, down] }; origin: the arrow's tail;
+// given: fixed arrows [{ from, to, label, c }]; answer: { x, y, tol } — the arrow's sideways and up-down parts.
+const vecGrid = p => ({ min: [0, 0], max: [6, 4], step: 1, names: ['right', 'left', 'up', 'down'], ...(p.grid || {}) });
+function vecSpec(p, tip) {
+  const g = vecGrid(p), o = p.origin || [0, 0], items = [];
+  for (let x = Math.ceil(g.min[0]); x <= g.max[0]; x += 1) items.push({ line: [[x, g.min[1]], [x, g.max[1]]], c: 1, w: 0.6, cls: 'grid' });
+  for (let y = Math.ceil(g.min[1]); y <= g.max[1]; y += 1) items.push({ line: [[g.min[0], y], [g.max[0], y]], c: 1, w: 0.6, cls: 'grid' });
+  for (const a of p.given || []) items.push({ arrow: [a.from, a.to], c: a.c || 2, label: a.label, at: a.at || 'mid', w: 2.6 });
+  if (tip && (tip[0] !== o[0] || tip[1] !== o[1])) items.push({ arrow: [o, tip], c: 1, w: 3.4, label: p.arrowLabel || '', at: 'end' });
+  items.push({ dot: o, c: 3, r: 4 });
+  // 320 wide: on a phone the grid shows at about 0.9 of its size, so its labels stay readable.
+  return { type: 'diagram', w: 320, h: Math.round(320 * (g.max[1] - g.min[1] + 0.8) / (g.max[0] - g.min[0] + 0.8)), view: [g.min[0] - 0.4, g.min[1] - 0.4, g.max[0] + 0.4, g.max[1] + 0.4], items, alt: p.alt || 'A grid for drawing an arrow' };
+}
+export function vecWords(p, v) {
+  const g = vecGrid(p), o = p.origin || [0, 0], dx = Math.round((v[0] - o[0]) * 100) / 100, dy = Math.round((v[1] - o[1]) * 100) / 100, u = g.unit ? ' ' + g.unit : '';
+  const part = (n, pos, neg) => n === 0 ? '' : `${Math.abs(n)}${u} ${n > 0 ? pos : neg}`;
+  return [part(dx, g.names[0], g.names[1]), part(dy, g.names[2], g.names[3])].filter(Boolean).join(', ') || 'no arrow yet';
+}
+function vecHtml(inst) {
+  const p = inst.problem, o = p.origin || [0, 0], tip = inst.vec || o;
+  const spec = vecSpec(p, tip), svg = figureSvg(spec, {}, false);
+  const F = frame(spec), hx = F.X(tip[0]), hy = F.Y(tip[1]);
+  const handle = `<g class="pu-vec-handle" tabindex="${inst.solved ? -1 : 0}" role="button" aria-label="Arrow tip: ${esc(vecWords(p, tip))}. Drag it, or use the arrow keys to move it." data-pu-vechandle><circle class="pu-vec-ring pu-stroke pu-c1" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="11" stroke-width="2"/><circle class="pu-fill-solid pu-c1" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6"/></g>`;
+  return `<div class="pu-vec" data-pu-vec="${esc(inst.iid)}">${svg.replace('role="img"', 'role="group"').replace('</svg>', handle + '</svg>')}<p class="pu-vec-read" aria-live="polite">Your arrow: <strong>${esc(vecWords(p, tip))}</strong></p>${inst.solved ? '' : '<p class="small muted pu-vec-how">Drag the blue handle to draw your arrow from the green dot. With a keyboard: Tab to the handle, then use the arrow keys.</p>'}</div>`;
+}
 
 export const shapeSvg = id => `<svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true"><path d="M8 4 V52 H76" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="${SHAPES[id] || ''}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
 
@@ -31,8 +103,9 @@ export function renderProblem(problem, opts = {}) {
   }
   INST.set(iid, inst);
   const exam = mode === 'exam';
-  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}</div>`;
-  return `<div class="pu-prob ${inst.solved ? 'is-solved' : ''}" data-pu-prob="${esc(iid)}" data-type="${esc(problem.type)}">${head}<div class="pu-prompt">${rich(problem.prompt)}</div>${inputHtml(inst)}${exam ? '' : actionsHtml(inst)}<div class="pu-feedback" aria-live="polite"></div>${exam ? '' : `<ol class="pu-hints">${(problem.hints || []).slice(0, inst.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol><div class="pu-solution" ${inst.solved || inst.solutionViewed ? '' : 'hidden'}>${solutionHtml(problem)}</div><div class="pu-bridge"></div>`}</div>`;
+  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}</div>`;
+  const stem = `<div class="pu-prompt">${rich(problem.prompt)}</div>${problem.figure ? figureHtml(problem.figure) : ''}${problem.table ? tableHtml(problem.table) : ''}${dataNote(inst)}`;
+  return `<div class="pu-prob ${inst.solved ? 'is-solved' : ''}" data-pu-prob="${esc(iid)}" data-type="${esc(problem.type)}" data-number="${esc(opts.number || '')}">${head}${stem}${inputHtml(inst)}${exam ? '' : actionsHtml(inst)}<div class="pu-feedback" aria-live="polite"></div>${exam ? '' : `<ol class="pu-hints">${(problem.hints || []).slice(0, inst.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol><div class="pu-solution" ${inst.solved || inst.solutionViewed ? '' : 'hidden'}>${solutionHtml(effective(problem, inst.ctx))}</div><div class="pu-bridge"></div>`}</div>`;
 }
 
 function prevPill(problem, mode, before) {
@@ -47,13 +120,19 @@ function inputHtml(inst) {
   const p = inst.problem, iid = esc(inst.iid);
   switch (p.type) {
     case 'numeric': case 'estimate':
-      return `<div class="pu-input-row"><input class="pu-num" data-pu-input="${iid}" inputmode="decimal" autocomplete="off" placeholder="${p.type === 'estimate' ? 'Rough value and unit, e.g. 2000 kg' : 'Number and unit, e.g. 36 m'}" aria-label="Your answer" value="${esc(inst.text)}">${p.answer && p.answer.unit ? `<span class="small muted">Give your answer in ${esc(p.answer.unit)} or another unit for the same quantity${p.type === 'numeric' ? ', rounded to 2 or 3 significant figures' : ''}.</span>` : ''}</div>`;
-    case 'choice':
-      return `<div class="pu-opts" role="group" aria-label="Options">${p.options.map((o, i) => `<button type="button" class="pu-opt ${inst.selected === i ? 'sel' : ''}" aria-pressed="${inst.selected === i}" data-pu-opt="${i}">${rich(o.text)}</button>`).join('')}</div>`;
+      return `<div class="pu-input-row"><input class="pu-num" data-pu-input="${iid}" inputmode="decimal" autocomplete="off" placeholder="${p.type === 'estimate' ? 'Rough value and unit, e.g. 2000 kg' : p.answer && p.answer.unit === '' ? 'A number, e.g. 0.95' : 'Number and unit, e.g. 36 m'}" aria-label="Your answer" value="${esc(inst.text)}">${p.answer && p.answer.unit ? `<span class="small muted">Give your answer in ${esc(p.answer.unit)} or another unit for the same quantity${p.type === 'numeric' ? ', rounded to 2 or 3 significant figures' : ''}.</span>` : ''}</div>`;
+    case 'choice': {
+      // Options appear in a fixed shuffled order per problem, so the right answer is not always first.
+      const figs = p.options.some(o => o.figure), idx = p.options.map((_, i) => i);
+      const order = p.keepOrder ? idx : seededShuffle(idx, p.id);
+      return `<div class="pu-opts${figs ? ' pu-figopts' : ''}" role="group" aria-label="Options">${order.map(i => { const o = p.options[i]; return `<button type="button" class="pu-opt ${inst.selected === i ? 'sel' : ''}" aria-pressed="${inst.selected === i}" data-pu-opt="${i}">${o.figure ? figureHtml(o.figure) : ''}${btnText(o.text)}</button>`; }).join('')}</div>`;
+    }
+    case 'vector':
+      return vecHtml(inst);
     case 'order':
       return `<ol class="pu-order">${inst.order.map((ix, pos) => `<li><span>${rich(p.items[ix])}</span><span class="pu-order-btns"><button type="button" class="pf-btn" data-pu-move="${pos}:-1" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>↑</button><button type="button" class="pf-btn" data-pu-move="${pos}:1" aria-label="Move down" ${pos === inst.order.length - 1 ? 'disabled' : ''}>↓</button></span></li>`).join('')}</ol>`;
     case 'spot':
-      return `<div class="pu-lines">${p.lines.map((l, i) => `<button type="button" class="pu-line ${inst.selected === i ? 'sel' : ''}" aria-pressed="${inst.selected === i}" data-pu-line="${i}"><span class="pu-line-no">${i + 1}</span>${rich(l)}</button>`).join('')}</div>`;
+      return `<div class="pu-lines">${p.lines.map((l, i) => `<button type="button" class="pu-line ${inst.selected === i ? 'sel' : ''}" aria-pressed="${inst.selected === i}" data-pu-line="${i}"><span class="pu-line-no">${i + 1}</span>${btnText(l)}</button>`).join('')}</div>`;
     case 'sketch':
       return `<div class="pu-shapes">${p.shapes.map(s => `<button type="button" class="pu-shape ${inst.selected === s ? 'sel' : ''}" aria-pressed="${inst.selected === s}" data-pu-shape="${esc(s)}">${shapeSvg(s)}<span>${esc(SHAPE_NAME[s] || s)}</span></button>`).join('')}</div>${p.axes ? `<p class="small muted">Axes: ${esc(p.axes)}</p>` : ''}`;
     case 'explain':
@@ -72,6 +151,7 @@ function answered(inst) {
   const p = inst.problem;
   if (p.type === 'numeric' || p.type === 'estimate') return !!String(inst.text || '').trim();
   if (p.type === 'choice' || p.type === 'spot' || p.type === 'sketch') return inst.selected !== undefined && inst.selected !== null;
+  if (p.type === 'vector') { const o = p.origin || [0, 0]; return !!inst.vec && (inst.vec[0] !== o[0] || inst.vec[1] !== o[1]); }
   return true;
 }
 
@@ -107,6 +187,7 @@ export function answerFacts(p) {
   if (p.type === 'spot') return `Faulty line: ${p.wrong + 1} (${p.lines[p.wrong]})`;
   if (p.type === 'sketch') return 'Correct shape: ' + (SHAPE_NAME[p.answer] || p.answer);
   if (p.type === 'explain') return 'Model answer: ' + p.model;
+  if (p.type === 'vector') { const o = p.origin || [0, 0]; return 'Correct arrow: ' + vecWords(p, [o[0] + p.answer.x, o[1] + p.answer.y]); }
   return '';
 }
 
@@ -133,6 +214,7 @@ function solutionHtml(p) {
   if (p.type === 'order') ans = `<p><strong>Correct order:</strong></p><ol>${p.items.map(i => `<li>${rich(i)}</li>`).join('')}</ol>`;
   if (p.type === 'spot') ans = `<p><strong>Faulty line:</strong> ${p.wrong + 1}. ${rich(p.feedback || '')}</p>`;
   if (p.type === 'sketch') ans = `<p><strong>Shape:</strong> ${esc(SHAPE_NAME[p.answer] || p.answer)}</p>`;
+  if (p.type === 'vector') { const o = p.origin || [0, 0]; ans = `<p><strong>Answer:</strong> an arrow ${esc(vecWords(p, [o[0] + p.answer.x, o[1] + p.answer.y]))}</p>`; }
   if (p.type === 'explain') return `<div class="callout green"><strong>Model answer</strong>${rich(p.model)}</div>`;
   return `<div class="callout green"><strong>Worked solution</strong>${ans}${p.solution ? `<div>${rich(p.solution)}</div>` : ''}</div>`;
 }
@@ -163,7 +245,6 @@ function refresh(inst, feedback, kind) {
   const wrap = document.createElement('div');
   wrap.innerHTML = renderProblem(inst.problem, { mode: inst.mode, ctx: inst.ctx, iidPrefix: inst.iid.split(':')[0], number: el.dataset.number });
   const neu = wrap.firstElementChild;
-  neu.dataset.number = el.dataset.number || '';
   el.replaceWith(neu);
   if (feedback) { const f = neu.querySelector('.pu-feedback'); f.innerHTML = feedback; f.className = 'pu-feedback ' + (kind || ''); }
 }
@@ -173,6 +254,7 @@ export function responseOf(inst) {
   if (p.type === 'numeric' || p.type === 'estimate') return inst.text;
   if (p.type === 'order') return inst.order;
   if (p.type === 'explain') return inst.ticked;
+  if (p.type === 'vector') { const o = p.origin || [0, 0], v = inst.vec || o; return [v[0] - o[0], v[1] - o[1]]; }
   return inst.selected;
 }
 export const instance = iid => INST.get(iid);
@@ -185,7 +267,8 @@ function previously(problem, mode, before) {
 function doCheck(inst, confidence) {
   const p = inst.problem;
   const resp = responseOf(inst);
-  const res = check(p, resp);
+  if (p.answer && p.answer.fromData && !dataValue(p, inst.ctx)) { refresh(inst, 'Enter your measurements in the investigation table first, then check.', 'warn'); return; }
+  const res = check(effective(p, inst.ctx), resp);
   if (res.status === 'format') { refresh(inst, esc(res.feedback), 'warn'); return; }
   inst.attempts++; inst.sinceHint++;
   (inst.history || (inst.history = [])).push({ response: shortResp(p, resp), status: res.status, correct: !!res.correct, feedback: String(res.feedback || ''), confidence });
@@ -258,6 +341,44 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target.dataset || !e.target.dataset.puInput) return;
   const inst = INST.get(e.target.dataset.puInput); if (inst && !inst.solved) { e.preventDefault(); doCheck(inst, 'unsure'); }
 });
+// ---------- vector problems: drag the arrow tip, or move it with the arrow keys ----------
+function vecSet(inst, tip) {
+  const g = vecGrid(inst.problem), st = g.step || 1, snap = v => Math.round(v / st) * st;
+  const x = Math.min(g.max[0], Math.max(g.min[0], snap(tip[0]))), y = Math.min(g.max[1], Math.max(g.min[1], snap(tip[1])));
+  const prev = inst.vec || [];
+  if (prev[0] === x && prev[1] === y) return false;
+  inst.vec = [Math.round(x * 1000) / 1000, Math.round(y * 1000) / 1000];
+  return true;
+}
+function vecFromPointer(inst, box, ev) {
+  const svg = box.querySelector('svg'); if (!svg) return;
+  const spec = vecSpec(inst.problem, inst.vec), F = frame(spec), r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+  const px = vb.x + (ev.clientX - r.left) * vb.width / r.width, py = vb.y + (ev.clientY - r.top) * vb.height / r.height;
+  const sx = F.X(1) - F.X(0), sy = F.Y(1) - F.Y(0);
+  if (vecSet(inst, [(px - F.X(0)) / sx, (py - F.Y(0)) / sy])) box.innerHTML = vecHtml(inst).replace(/^<div[^>]*>|<\/div>$/g, '');
+}
+let vecDrag = null;
+document.addEventListener('pointerdown', e => {
+  const box = e.target.closest && e.target.closest('[data-pu-vec]'); if (!box) return;
+  const inst = INST.get(box.dataset.puVec); if (!inst || inst.solved) return;
+  vecDrag = { box, inst }; try { box.setPointerCapture(e.pointerId); } catch (x) { /* not supported */ }
+  e.preventDefault(); vecFromPointer(inst, box, e);
+});
+document.addEventListener('pointermove', e => { if (vecDrag) vecFromPointer(vecDrag.inst, vecDrag.box, e); });
+const vecEnd = () => { if (!vecDrag) return; const { inst } = vecDrag; vecDrag = null; refresh(inst); };
+document.addEventListener('pointerup', vecEnd); document.addEventListener('pointercancel', vecEnd);
+document.addEventListener('keydown', e => {
+  const h = e.target.closest && e.target.closest('[data-pu-vechandle]'); if (!h) return;
+  const box = h.closest('[data-pu-vec]'), inst = box && INST.get(box.dataset.puVec); if (!inst || inst.solved) return;
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return;
+  e.preventDefault();
+  const st = vecGrid(inst.problem).step || 1, cur = inst.vec || inst.problem.origin || [0, 0];
+  if (vecSet(inst, [cur[0] + d[0] * st, cur[1] + d[1] * st])) {
+    refresh(inst);
+    const again = document.querySelector(`[data-pu-vec="${CSS.escape(inst.iid)}"] [data-pu-vechandle]`); if (again) again.focus();
+  }
+});
+
 // Update hint countdowns once a second.
 setInterval(() => {
   document.querySelectorAll('.pu-hint-btn[disabled]').forEach(b => {
@@ -267,8 +388,14 @@ setInterval(() => {
   });
 }, 1000);
 
+// A multi-part problem: one context (words, figure or table), then its parts as ordinary problem cards.
+function multiHtml(p, opts, n) {
+  return `<div class="pu-multi" data-pu-multi="${esc(p.id)}"><div class="pu-prob-head"><span class="pill">Q${n} · ${p.parts.length} parts</span>${p.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}</div><div class="pu-prompt">${rich(p.prompt)}</div>${p.figure ? figureHtml(p.figure) : ''}${p.table ? tableHtml(p.table) : ''}${p.parts.map((q, i) => renderProblem(q, { ...opts, number: n + 'abcdef'[i] })).join('')}</div>`;
+}
+// Every answerable problem in a list (the parts of a multi-part problem count one by one).
 export function problemList(problems, opts = {}) {
-  return `<div class="pu-problems">${problems.map((p, i) => renderProblem(p, { ...opts, number: (opts.start || 0) + i + 1 }).replace('data-pu-prob=', `data-number="${(opts.start || 0) + i + 1}" data-pu-prob=`)).join('')}</div>`;
+  let n = opts.start || 0;
+  return `<div class="pu-problems">${problems.map(p => p.type === 'multi' ? multiHtml(p, opts, ++n) : renderProblem(p, { ...opts, number: ++n })).join('')}</div>`;
 }
 export function grade(inst) { return check(inst.problem, responseOf(inst)); }
 export function logExamAnswer(inst, res, examId) {

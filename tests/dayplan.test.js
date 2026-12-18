@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dayStages, finishCheck, words } from '../src/app/engine/dayplan.js';
+import { dayStages, finishCheck, words, dayProblems, flat } from '../src/app/engine/dayplan.js';
 import { speakable, texToWords } from '../src/app/engine/speech.js';
 import { MODELS, OUTPUTS, outputFor } from '../src/app/engine/predict.js';
 import fs from 'node:fs';
@@ -19,11 +19,12 @@ describe('class day steps (U3, J1)', () => {
   });
   it('Day 1 is ready only when the idea, the three votes, the problems and the reflection are done', () => {
     const votes = Object.fromEntries(pack.misconceptions.map(m => [pack.id + ':' + m.id, 'agree']));
-    const rec = { hooks: { [pack.id]: { text: 'x' } }, votes, attempts: [att(pack.problems[0].id)], note: sentence };
+    const day1 = flat(dayProblems(pack, 1)).map(p => p.id);
+    const rec = { hooks: { [pack.id]: { text: 'x' } }, votes, attempts: day1.slice(0, -1).map(id => att(id)), note: sentence };
     let chk = finishCheck(pack, 1, rec);
     expect(chk.ready).toBe(false);
     expect(chk.missing.map(m => m.stage)).toEqual(['practise']);
-    rec.attempts.push(att(pack.problems[1].id));
+    rec.attempts.push(att(day1[day1.length - 1]));
     expect(finishCheck(pack, 1, rec).ready).toBe(true);
     expect(finishCheck(pack, 1, { ...rec, note: 'too short' }).ready).toBe(false);
   });
@@ -33,7 +34,7 @@ describe('class day steps (U3, J1)', () => {
   });
   it('Day 2 needs the recall and every worked example opened to its answer', () => {
     const worked = { [pack.id]: Object.fromEntries(pack.workedExamples.map((w, i) => [i, w.steps.length])) };
-    const rec = { recalls: { [pack.id + ':2']: { text: 'x' } }, worked, attempts: pack.problems.slice(2, 5).map(p => att(p.id)), note: sentence };
+    const rec = { recalls: { [pack.id + ':2']: { text: 'x' } }, worked, attempts: flat(dayProblems(pack, 2)).map(p => att(p.id)), note: sentence };
     expect(finishCheck(pack, 2, rec).ready).toBe(true);
     worked[pack.id][1] = 1;
     expect(finishCheck(pack, 2, rec).missing[0].stage).toBe('learn');

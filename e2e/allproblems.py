@@ -12,6 +12,7 @@ async (iid) => {
   else if (p.type === 'spot') { card.querySelector(`[data-pu-line="${p.wrong}"]`).click(); document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"] [data-pu-check="sure"]`).click(); }
   else if (p.type === 'sketch') { card.querySelector(`[data-pu-shape="${p.answer}"]`).click(); document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"] [data-pu-check="sure"]`).click(); }
   else if (p.type === 'order') { inst.order = p.items.map((_, i) => i); card.querySelector('[data-pu-check="sure"]').click(); }
+  else if (p.type === 'vector') { const o = p.origin || [0, 0]; inst.vec = [o[0] + p.answer.x, o[1] + p.answer.y]; card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'explain') { const t = card.querySelector('.pu-text'); t.value = 'This is my explanation of the physics. It has two full sentences in it.'; t.dispatchEvent(new Event('input', {bubbles:true})); card.querySelector('[data-pu-compare]').click();
     const c2 = document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"]`); c2.querySelectorAll('[data-pu-tick]').forEach(x => x.click()); c2.querySelector('[data-pu-selfmark]').click(); }
   const after = document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"]`);
@@ -29,6 +30,8 @@ with sync_playwright() as pw:
             pg.evaluate(f"jump({w},{d},'class')"); pg.wait_for_timeout(30)
             if d == 1 and pg.locator('#puHookText').count():
                 pg.fill('#puHookText', 'My first idea is that it depends on the speed.'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(20)
+            if d == 2:   # open the worked examples up to their "your turn" problems
+                pg.evaluate("(()=>{const p=PU.pack(state.year,state.week); if(!p) return; PU.store.update(x=>{x.worked[p.id]=x.worked[p.id]||{}; p.workedExamples.forEach((w,i)=>{ if(w.yourTurn) x.worked[p.id][i]=w.yourTurn.after; });}); draw();})()"); pg.wait_for_timeout(20)
             iids = pg.evaluate("[...document.querySelectorAll('#view-class [data-pu-prob]')].map(e=>e.dataset.puProb).filter(i=>!i.startsWith('review'))")
             for iid in iids:
                 r = pg.evaluate(JS_SOLVE, iid); total += 1

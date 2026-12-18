@@ -15,26 +15,52 @@ def finish(p):
     out = dict(id=pid, year=p['year'], week=p['week'], title=u['weeks'][(p['week'] - 1) % 4], unit=u['title'])
     if p.get('sim'): out['sim'] = p['sim']
     out['review'] = dict(status='draft', reviewer=None, date=None, note=NOTE)
-    for k in ['covers', 'prerequisites', 'outcomes', 'hook', 'coreIdea', 'explanation', 'keyEquations', 'misconceptions', 'workedExamples']:
+    v2 = p.get('version') == 2
+    if v2: out['version'] = 2
+    for k in ['covers', 'prerequisites', 'outcomes', 'hook', 'coreIdea', 'explanation', 'keyEquations', 'misconceptions']:
         out[k] = p[k]
+    if v2: out['chapter'] = p['chapter']
+    out['workedExamples'] = []          # keeps the key order; filled below
     if not out['keyEquations']: del out['keyEquations']
     if not out['hook'].get('reveal'): del out['hook']['reveal']
-    for key, prefix in (('problems', 'p'), ('exit', 'e')):
-        lst = []
-        for i, pr in enumerate(p[key]):
-            pr = dict(pr)
-            topic = pr.pop('_topic') or p['covers'][0]
+
+    def one(pr, id_):
+        pr = dict(pr)
+        topic = pr.pop('_topic', None) or p['covers'][0]
+        if pr['type'] == 'multi':
+            d = dict(id=id_, type='multi', prompt=pr['prompt'])
+            for k2, v in pr.items():
+                if k2 not in d and k2 != 'parts': d[k2] = v
+            d['parts'] = [one(q, id_ + 'abcd'[j]) for j, q in enumerate(pr['parts'])]
+            return d
+        if not v2:   # version 1 packs keep their old hint padding
             if pr['type'] in ('choice', 'sketch', 'order', 'spot') and len(pr['hints']) < 2:
                 pr['hints'] = pr['hints'] + ['Rule out the options you are sure are wrong, then test the ones left against the definition.']
             if pr['type'] in ('numeric', 'estimate', 'explain') and len(pr['hints']) < 4 and pr.get('solution'):
                 pr['hints'] = pr['hints'] + [pr['solution']]
-            d = dict(id=f"{pid}-{prefix}{i + 1}", type=pr['type'], difficulty=pr['difficulty'], topic=topic, outcome=pr['outcome'], prompt=pr['prompt'])
-            for k2, v in pr.items():
-                if k2 not in d and k2 != 'outcome': d[k2] = v
-            lst.append(d)
-        out[key] = lst
+        d = dict(id=id_, type=pr['type'], difficulty=pr['difficulty'], topic=topic, outcome=pr['outcome'], prompt=pr['prompt'])
+        for k2, v in pr.items():
+            if k2 not in d and k2 != 'outcome': d[k2] = v
+        return d
+
+    for key, prefix in (('problems', 'p'), ('exit', 'e')):
+        out[key] = [one(pr, f"{pid}-{prefix}{i + 1}") for i, pr in enumerate(p[key])]
+    worked, turns = [], 0
+    for w in p['workedExamples']:
+        w = dict(w)
+        turn = w.pop('_turn', None)
+        if turn:
+            turns += 1
+            w['yourTurn'] = dict(after=turn[0], problem=one(turn[1], f"{pid}-y{turns}"))
+        worked.append(w)
+    out['workedExamples'] = worked
     for k in ['prediction', 'investigation', 'vocabulary', 'judge', 'puzzle']:
         out[k] = p[k]
+    if p.get('focus'): out['focus'] = p['focus']
+    if p.get('unitSet'):
+        u = dict(p['unitSet'])
+        u['problems'] = [one(pr, f"{pid}-u{i + 1}") for i, pr in enumerate(u['problems'])]
+        out['unitSet'] = u
     return out
 
 def main():

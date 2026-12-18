@@ -1,17 +1,17 @@
 // Report card additions: per-outcome results for each week pack, "sure but wrong" flags, misconceptions,
 // mastery by topic, predictions over time, exams and a one-line summary per week for parents.
 import { esc, rich, pct } from '../core/dom.js';
-import { allPacks, pack } from '../core/content.js';
+import { allPacks, pack, packProblems } from '../core/content.js';
 import * as store from '../core/store.js';
 import { allMastery, exitResult } from '../engine/mastery.js';
 import { graphName } from './atlasMap.js';
 import { predictionStats } from './predictLab.js';
 
 function outcomeStats(p, attempts) {
-  const ids = new Set([...p.problems, ...p.exit].map(x => x.id));
+  const ids = new Set(packProblems(p).map(x => x.id));
   const ev = attempts.filter(a => ids.has(a.pid));
   return p.outcomes.map(o => {
-    const probs = [...p.problems, ...p.exit].filter(x => x.outcome === o.id).map(x => x.id);
+    const probs = packProblems(p).filter(x => x.outcome === o.id).map(x => x.id);
     const mine = ev.filter(a => probs.includes(a.pid));
     const scored = mine.filter(a => typeof a.score === 'number');
     const firstTry = scored.filter(a => a.score >= 1).length;
@@ -22,7 +22,7 @@ function outcomeStats(p, attempts) {
 function summaryLine(p, stats, attempts) {
   const strong = stats.filter(s => s.avg !== null && s.avg >= 0.8).map(s => s.o.text.replace(/^I can /, ''));
   const weak = stats.filter(s => s.avg !== null && s.avg < 0.6).map(s => s.o.text.replace(/^I can /, ''));
-  const ids = new Set([...p.problems, ...p.exit].map(x => x.id));
+  const ids = new Set(packProblems(p).map(x => x.id));
   const mis = attempts.filter(a => ids.has(a.pid) && a.misconception).map(a => a.misconception);
   const parts = [];
   if (strong.length) parts.push('Strong on: ' + strong.slice(0, 2).join('; ') + '.');
@@ -35,7 +35,7 @@ export function enhanceGrades(v) {
   if (v.querySelector('.pu-report')) return;
   const at = store.get().attempts;
   const packs = allPacks().filter(p => p.year === state.year && pack(p.year, p.week));
-  const touched = packs.filter(p => at.some(a => a.packId === p.id || [...p.problems, ...p.exit].some(x => x.id === a.pid)));
+  const touched = packs.filter(p => at.some(a => a.packId === p.id || packProblems(p).some(x => x.id === a.pid)));
   const mastery = allMastery(at);
   const flagged = at.filter(a => a.sureWrong).slice(-8).reverse();
   const ps = predictionStats();

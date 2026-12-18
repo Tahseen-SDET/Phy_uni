@@ -93,12 +93,17 @@ export const packYears = () => [...new Set((C.weekIndex || []).map(e => e.year))
 
 // Every problem across loaded packs, by id, with its pack.
 let PROBLEM_INDEX = null;
+// A part of a multi-part problem, made to stand on its own (exams, review, the report card): it carries
+// the shared question text, figure and table with it.
+export const standalonePart = (q, parent) => ({ ...q, prompt: `${parent.prompt}\n\n${q.prompt}`, figure: q.figure || parent.figure, table: q.table || parent.table });
+export const flatParts = list => (list || []).flatMap(x => x.type === 'multi' ? x.parts.map(q => standalonePart(q, x)) : [x]);
+// Every problem in a week pack, multi-part problems split into parts: practice, exit, unit set and "your turn".
+export const packProblems = p => flatParts([...(p.problems || []), ...(p.exit || []), ...((p.unitSet || {}).problems || []), ...(p.workedExamples || []).map(w => w.yourTurn && w.yourTurn.problem).filter(Boolean)]);
+
 export function problemIndex() {
   if (PROBLEM_INDEX) return PROBLEM_INDEX;
   PROBLEM_INDEX = {};
-  for (const p of Object.values(C.weeks)) {
-    for (const pr of [...(p.problems || []), ...(p.exit || [])]) PROBLEM_INDEX[pr.id] = { problem: pr, pack: p };
-  }
+  for (const p of Object.values(C.weeks)) for (const pr of packProblems(p)) PROBLEM_INDEX[pr.id] = { problem: pr, pack: p };
   for (const it of (C.placement && C.placement.items) || []) PROBLEM_INDEX[it.id] = { problem: it, pack: null };
   return PROBLEM_INDEX;
 }

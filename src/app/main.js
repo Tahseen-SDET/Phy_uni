@@ -16,6 +16,7 @@ import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
 import { migrateLegacySave, validateBackup } from './core/migrate.js';
 import { instance as problemInstance } from './engine/problems.js';
+import { figureHtml } from './engine/figure.js';
 import * as tutor from './features/tutor.js';
 import * as family from './core/family.js';
 import * as sync from './features/sync.js';
@@ -30,6 +31,7 @@ const PU = window.PU = {
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
   problems: { instance: problemInstance },
+  figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack
   tutor, family, sync, problemSets,
   simReadout: readoutFor,
   simCaption: captionFor,

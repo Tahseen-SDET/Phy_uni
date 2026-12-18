@@ -2,16 +2,29 @@
 import { esc, rich, para, tex, toast } from '../core/dom.js';
 import { pack, visibleIndexed, yearReady, yearLoading } from '../core/content.js';
 import * as store from '../core/store.js';
-import { problemList, renderProblem } from '../engine/problems.js';
+import { problemList, renderProblem, setDataProvider, tableHtml } from '../engine/problems.js';
 import { exitResult, topicMastery } from '../engine/mastery.js';
 import { predictionCard, predictionLocked, predictionTested, classKey, predictionInfo } from './predictLab.js';
 import { outputFor } from '../engine/predict.js';
-import { dayStages, finishCheck, words, MIN_IDEA_WORDS, MIN_REFLECTION_WORDS, DAY_PRACTICE } from '../engine/dayplan.js';
+import { dayStages, finishCheck, words, MIN_IDEA_WORDS, MIN_REFLECTION_WORDS, DAY_PRACTICE, dayProblems, dayChallenges, hasDays } from '../engine/dayplan.js';
+import { figureHtml, exploreBlock } from './figures.js';
 import { speakable } from '../engine/speech.js';
 import { warmupHtml } from './review.js';
 import { openDatasetFor } from './notebook.js';
 import { graphName } from './atlasMap.js';
 import { problemSetHtml } from './problemSets.js';
+
+// Day 4 analysis problems are checked against the learner's own measurements (two or more rows in the
+// week's notebook table), or the pack's sample results until there are some.
+setDataProvider(packId => {
+  const m = /^([a-z0-9]+)-w(\d+)$/.exec(packId); if (!m) return null;
+  const pk = pack(m[1], Number(m[2]));
+  const own = (((store.get() || {}).notebook || {}).datasets || {})['pack-' + packId];
+  const rows = own ? own.rows.filter(r => r.filter(v => Number.isFinite(parseFloat(v))).length >= 2) : [];
+  if (rows.length >= 2) return { rows, sample: false };
+  if (pk && pk.investigation && pk.investigation.sample) return { rows: pk.investigation.sample.map(r => r.map(String)), sample: true };
+  return null;
+});
 
 const DAY_PLAN = {
   1: { label: 'Explore and learn' },
@@ -45,12 +58,19 @@ function outcomesHtml(p) {
 
 function hookHtml(p) {
   const saved = store.get().hooks[p.id];
-  return `<div class="card pad section pu-hook"><div class="eyebrow">START WITH YOUR OWN IDEA</div><p class="question">${rich(p.hook.question)}</p>${saved ? `<div class="note-box"><strong>Your first idea</strong><p>${esc(saved.text)}</p></div>${p.hook.reveal ? `<div class="callout green"><strong>What physics says</strong>${para(p.hook.reveal)}</div>` : ''}` : `<textarea class="pu-text" id="puHookText" placeholder="I think… because…" aria-label="Your first idea"></textarea><div class="row"><button class="btn" data-pu-hook="${esc(p.id)}">Lock in my idea</button><span class="small muted">The explanation opens once you have written your guess. A wrong first idea is fine: it is how physicists start.</span></div>`}</div>`;
+  return `<div class="card pad section pu-hook"><div class="eyebrow">START WITH YOUR OWN IDEA</div><p class="question">${rich(p.hook.question)}</p>${saved ? `<div class="note-box"><strong>Your first idea</strong><p>${esc(saved.text)}</p></div>${p.hook.reveal ? `<div class="callout green"><strong>What physics says</strong>${para(p.hook.reveal)}${p.hook.figure ? figureHtml(p.hook.figure) : ''}</div>` : ''}` : `<textarea class="pu-text" id="puHookText" placeholder="I think… because…" aria-label="Your first idea"></textarea><div class="row"><button class="btn" data-pu-hook="${esc(p.id)}">Lock in my idea</button><span class="small muted">The explanation opens once you have written your guess. A wrong first idea is fine: it is how physicists start.</span></div>`}</div>`;
 }
 
+const eqsHtml = p => (p.keyEquations || []).length ? `<h3>Key equations</h3><div class="pu-eqs">${p.keyEquations.map(e => `<div class="pu-eq"><div>${tex(e.tex, true)}</div><p class="small">${rich(e.meaning)}</p></div>`).join('')}</div>` : '';
+// Version 2: an illustrated chapter (sections with figures and explorable figures), then the key points.
+function chapterHtml(p) {
+  const secs = p.chapter.map((c, i) => `${c.heading ? `<h3>${esc(c.heading)}</h3>` : ''}${para(c.text)}${c.figure ? figureHtml(c.figure) : ''}${c.explore ? exploreBlock(c.explore, p.id + ':x' + i) : ''}${c.after ? para(c.after) : ''}`).join('');
+  return `<div class="card pad section reading pu-chapter"><div class="eyebrow">THE CHAPTER</div><h2>${esc(p.title)}</h2>${secs}${eqsHtml(p)}<div class="callout"><strong>In short</strong><ul class="pu-outcomes">${p.explanation.map(s => `<li>${rich(s)}</li>`).join('')}</ul></div></div>`;
+}
 function conceptHtml(p) {
   const locked = !store.get().hooks[p.id];
-  if (locked) return `<div class="card pad section pu-locked"><h3>The explanation</h3><p class="muted">Write and lock in your first idea above to open the explanation.</p></div>`;
+  if (locked) return `<div class="card pad section pu-locked"><h3>${p.chapter ? 'The chapter' : 'The explanation'}</h3><p class="muted">Write and lock in your first idea above to open the ${p.chapter ? 'chapter' : 'explanation'}.</p></div>`;
+  if (p.chapter) return chapterHtml(p);
   return `<div class="card pad section reading"><div class="eyebrow">THE IDEA</div><h2>${esc(p.title)}</h2>${para(p.coreIdea)}<h3>How it works, step by step</h3><ol class="pu-steps">${p.explanation.map(s => `<li>${rich(s)}</li>`).join('')}</ol>${(p.keyEquations || []).length ? `<h3>Key equations</h3><div class="pu-eqs">${p.keyEquations.map(e => `<div class="pu-eq"><div>${tex(e.tex, true)}</div><p class="small">${rich(e.meaning)}</p></div>`).join('')}</div>` : ''}</div>`;
 }
 
@@ -66,24 +86,51 @@ function vocabHtml(p) {
   return `<details class="card pad section study-depth"><summary><strong>Vocabulary: six terms</strong></summary><div class="pu-vocab">${p.vocabulary.map(([t, d]) => `<div class="pu-vcard"><strong>${rich(t)}</strong><p class="small">${rich(d)}</p></div>`).join('')}</div></details>`;
 }
 
+// Worked examples. Version 2 steps think aloud: each is marked plan, draw, choose, solve or check, and may
+// carry a figure. One example may stop part-way with "your turn": a problem for the learner, after which
+// the rest of the solution can be shown.
+const KIND = { plan: 'Plan', draw: 'Draw', choose: 'Choose', solve: 'Solve', check: 'Check' };
+export const stepText = s => typeof s === 'string' ? s : s.text;
+const stepHtml = s => typeof s === 'string' ? `<li>${rich(s)}</li>` : `<li><span class="pu-wkind">${esc(KIND[s.kind] || s.kind || '')}</span><div>${rich(s.text)}${s.figure ? figureHtml(s.figure) : ''}</div></li>`;
+const triedTurn = pr => store.get().attempts.some(a => a.pid === pr.id);
 function workedHtml(p) {
-  const seen = store.get().worked[p.id] || {};
-  return `<div class="card pad section"><div class="eyebrow">WORKED EXAMPLES · TRY FIRST</div><h2>Three worked examples</h2><p class="small muted">Read the situation and attempt it in your notebook. Then reveal the solution one step at a time.</p>${p.workedExamples.map((w, i) => {
-    const shown = seen[i] || 0;
-    return `<div class="pu-worked"><h3>${i + 1}. ${esc(w.title)}</h3>${para(w.situation)}<ol class="pu-steps">${w.steps.slice(0, shown).map(s => `<li>${rich(s)}</li>`).join('')}</ol>${shown >= w.steps.length ? `<p><strong>Answer:</strong> ${rich(w.answer)}</p>${w.commonSlip ? `<p class="small"><span class="pill warn">Common slip</span> ${rich(w.commonSlip)}</p>` : ''}` : `<button class="btn sm secondary" data-pu-step="${esc(p.id)}:${i}">${shown ? 'Show the next step' : 'I have tried it: show step 1'}</button>`}</div>`;
+  const seen = store.get().worked[p.id] || {}, n = p.workedExamples.length;
+  const words = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
+  return `<div class="card pad section"><div class="eyebrow">WORKED EXAMPLES · TRY FIRST</div><h2>${words[n] || n} worked example${n === 1 ? '' : 's'}</h2><p class="small muted">Read the situation and attempt it in your notebook. Then reveal the solution one step at a time.</p>${p.workedExamples.map((w, i) => {
+    const shown = seen[i] || 0, v2 = typeof w.steps[0] !== 'string', yt = w.yourTurn;
+    const list = `<ol class="${v2 ? 'pu-wsteps' : 'pu-steps'}">${w.steps.slice(0, shown).map(stepHtml).join('')}</ol>`;
+    let more;
+    if (shown >= w.steps.length) more = `<p><strong>Answer:</strong> ${rich(w.answer)}</p>${w.commonSlip ? `<p class="small"><span class="pill warn">Common slip</span> ${rich(w.commonSlip)}</p>` : ''}`;
+    else if (yt && shown >= yt.after) more = `<div class="pu-yourturn"><div class="eyebrow">YOUR TURN</div><p class="small">Finish the solution yourself, then compare with the rest of it.</p>${renderProblem(yt.problem, { mode: 'practice', ctx: { packId: p.id } })}${triedTurn(yt.problem) ? `<button class="btn sm secondary" data-pu-step="${esc(p.id)}:${i}">Show the rest of the solution</button>` : ''}</div>`;
+    else more = `<button class="btn sm secondary" data-pu-step="${esc(p.id)}:${i}">${shown ? 'Show the next step' : 'I have tried it: show step 1'}</button>`;
+    return `<div class="pu-worked"><h3>${i + 1}. ${esc(w.title)}${yt ? ' <span class="pill">Finish it yourself</span>' : ''}</h3>${para(w.situation)}${w.figure ? figureHtml(w.figure) : ''}${list}${more}</div>`;
   }).join('')}</div>`;
 }
 
 function practiceHtml(p, day) {
-  const [a, b] = DAY_PRACTICE[day];
-  const list = p.problems.slice(a, b);
-  if (!list.length) return '';
-  return `<div class="card pad section"><div class="eyebrow">PROBLEM SET · DAY ${day}</div><h2>Practice problems</h2><p class="small muted">Check your answer, say how sure you are, and use hints only after a real attempt. Each hint unlocks after another try or a minute of thinking.</p>${problemList(list, { mode: 'practice', ctx: { packId: p.id }, start: a })}</div>`;
+  const intro = '<p class="small muted">Check your answer, say how sure you are, and use hints only after a real attempt. Each hint unlocks after another try or a minute of thinking.</p>';
+  if (!hasDays(p)) {
+    const [a, b] = DAY_PRACTICE[day];
+    const list = p.problems.slice(a, b);
+    if (!list.length) return '';
+    return `<div class="card pad section"><div class="eyebrow">PROBLEM SET · DAY ${day}</div><h2>Practice problems</h2>${intro}${problemList(list, { mode: 'practice', ctx: { packId: p.id }, start: a })}</div>`;
+  }
+  const list = dayProblems(p, day), ch = dayChallenges(p, day);
+  if (!list.length && !ch.length) return '';
+  const start = [1, 2, 3, 4].filter(d => d < day).reduce((n, d) => n + dayProblems(p, d).length + dayChallenges(p, d).length, 0);
+  return `<div class="card pad section"><div class="eyebrow">PROBLEM SET · DAY ${day}</div><h2>Practice problems</h2>${intro}${problemList(list, { mode: 'practice', ctx: { packId: p.id }, start })}${ch.length ? `<div class="pu-challenge"><h3>Challenge</h3><p class="small muted">Harder, and not needed to finish the day. Try it if you have time.</p>${problemList(ch, { mode: 'practice', ctx: { packId: p.id }, start: start + list.length })}</div>` : ''}</div>`;
+}
+
+// The last week of a unit: an optional mixed set that connects the unit's weeks (C8).
+function unitSetHtml(p) {
+  const u = p.unitSet;
+  if (!u) return '';
+  return `<div class="card pad section pu-unitset"><div class="eyebrow">UNIT ${currentWeek().unitNumber} · MIXED PROBLEM SET</div><h2>${esc(u.title)}</h2>${u.intro ? para(u.intro) : ''}<p class="small muted">Optional, and not needed to finish the week. The problems mix the whole unit, so they are good practice before a term exam.</p>${problemList(u.problems, { mode: 'practice', ctx: { packId: p.id } })}</div>`;
 }
 
 function investigationHtml(p) {
   const inv = p.investigation;
-  return `<div class="card pad section"><div class="eyebrow">INVESTIGATION</div><h2>${rich(inv.question)}</h2><div class="pu-vars"><div><strong>Change</strong><p>${rich(inv.independent)}</p></div><div><strong>Measure</strong><p>${rich(inv.dependent)}</p></div><div><strong>Keep the same</strong><ul>${inv.controlled.map(c => `<li>${rich(c)}</li>`).join('')}</ul></div></div><h3>Method</h3><ol>${inv.method.map(m => `<li>${rich(m)}</li>`).join('')}</ol><div class="alert"><strong>Safety:</strong> ${rich(inv.safety)}</div><h3>Analysis</h3>${para(inv.analysis)}<div class="row"><button class="btn" data-pu-notebook="${esc(p.id)}">📈 Open this investigation in the data notebook</button>${inv.sensorLab ? `<button class="btn outline" data-pu-sensorlab="${esc(inv.sensorLab)}">📱 Use a phone-sensor tool</button>` : ''}</div></div>`;
+  return `<div class="card pad section"><div class="eyebrow">INVESTIGATION</div><h2>${rich(inv.question)}</h2><div class="pu-vars"><div><strong>Change</strong><p>${rich(inv.independent)}</p></div><div><strong>Measure</strong><p>${rich(inv.dependent)}</p></div><div><strong>Keep the same</strong><ul>${inv.controlled.map(c => `<li>${rich(c)}</li>`).join('')}</ul></div></div><h3>Method</h3><ol>${inv.method.map(m => `<li>${rich(m)}</li>`).join('')}</ol><div class="alert"><strong>Safety:</strong> ${rich(inv.safety)}</div><h3>Analysis</h3>${para(inv.analysis)}${inv.sample ? `<details class="pu-sample"><summary>Sample results, if you could not measure</summary>${tableHtml({ columns: inv.columns.map(c => [c.name, c.unit]), rows: inv.sample })}<p class="small muted">Today's analysis problems use your own measurements once you have entered at least two rows; until then they use these.</p></details>` : ''}<div class="row"><button class="btn" data-pu-notebook="${esc(p.id)}">📈 Open this investigation in the data notebook</button>${inv.sensorLab ? `<button class="btn outline" data-pu-sensorlab="${esc(inv.sensorLab)}">📱 Use a phone-sensor tool</button>` : ''}</div></div>`;
 }
 
 function judgeHtml(p) {
@@ -212,7 +259,7 @@ function stageBodies(p, day) {
     return moved ? { hook: predictionSummaryHtml(p), learn: card + sim, practise: practiceHtml(p, 3) } : { hook: card, learn: sim, practise: practiceHtml(p, 3) };
   }
   if (day === 4) return { hook: recallHtml(p, 4), learn: investigationHtml(p) + judgeHtml(p), practise: practiceHtml(p, 4) };
-  return { hook: recallHtml(p, 5), learn: exitHtml(p), practise: problemSetHtml(p) + puzzleHtml(p) };
+  return { hook: recallHtml(p, 5), learn: exitHtml(p), practise: problemSetHtml(p) + puzzleHtml(p) + unitSetHtml(p) };
 }
 
 export function renderPackClass() {
@@ -261,7 +308,8 @@ document.addEventListener('pu:daychange', () => {
 // ---------- textbook (U2): every tab built from the week pack ----------
 function audioParts(p) {
   const parts = [{ show: `<strong>${esc(p.title)}.</strong> ${rich(p.coreIdea)}`, say: `${p.title}. ${speakable(p.coreIdea)}` }];
-  p.explanation.forEach((t, i) => parts.push({ show: `<strong>Step ${i + 1}.</strong> ${rich(t)}`, say: `Step ${i + 1}. ${speakable(t)}` }));
+  if (p.chapter) p.chapter.forEach(c => parts.push({ show: `${c.heading ? `<strong>${esc(c.heading)}.</strong> ` : ''}${rich(c.text)}`, say: `${c.heading ? c.heading + '. ' : ''}${speakable(c.text)}` }));
+  else p.explanation.forEach((t, i) => parts.push({ show: `<strong>Step ${i + 1}.</strong> ${rich(t)}`, say: `Step ${i + 1}. ${speakable(t)}` }));
   (p.keyEquations || []).forEach(e => parts.push({ show: `<strong>Key equation.</strong> ${tex(e.tex)} ${rich(e.meaning)}`, say: `Key equation. ${speakable('$' + e.tex + '$')}. ${speakable(e.meaning)}` }));
   p.misconceptions.forEach(m => parts.push({ show: `<strong>A common mistake:</strong> “${rich(m.claim)}” ${rich(m.whyWrong)}`, say: `A common mistake: ${speakable(m.claim)} ${speakable(m.whyWrong)}` }));
   parts.push({ show: "<strong>Your turn.</strong> Pause the audio and say this week's key idea out loud, in your own words.", say: "Your turn. Pause the audio and say this week's key idea out loud, in your own words." });
@@ -283,12 +331,13 @@ function studyHtml(p) {
 }
 function slides(p) {
   const S = [{ kicker: `Week ${p.week} · ${p.unit}`, title: p.title, body: `<p class="pu-slide-q">${rich(p.hook.question)}</p>` }, { kicker: 'The big idea', title: '', body: para(p.coreIdea) }];
-  p.explanation.forEach((t, i) => S.push({ kicker: `How it works · step ${i + 1} of ${p.explanation.length}`, title: '', body: `<p class="pu-slide-big">${rich(t)}</p>` }));
+  if (p.chapter) p.chapter.forEach((c, i) => S.push({ kicker: `The chapter · ${i + 1} of ${p.chapter.length}`, title: c.heading || '', body: `${c.figure ? figureHtml(c.figure) : ''}<p>${rich(String(c.text).split(/\n\n/)[0])}</p>` }));
+  else p.explanation.forEach((t, i) => S.push({ kicker: `How it works · step ${i + 1} of ${p.explanation.length}`, title: '', body: `<p class="pu-slide-big">${rich(t)}</p>` }));
   if ((p.keyEquations || []).length) S.push({ kicker: 'Key equations', title: '', body: `<div class="pu-eqs">${p.keyEquations.map(e => `<div class="pu-eq"><div>${tex(e.tex, true)}</div><p class="small">${rich(e.meaning)}</p></div>`).join('')}</div>` });
   const m = p.misconceptions[0];
   S.push({ kicker: 'Watch out', title: 'A common mistake', body: `<p><strong>“${rich(m.claim)}”</strong></p>${para(m.whyWrong)}` });
   const w = p.workedExamples[0];
-  S.push({ kicker: 'Worked example', title: w.title, body: `${para(w.situation)}<details class="pu-reveal"><summary>Show the solution</summary><ol class="pu-steps">${w.steps.map(t => `<li>${rich(t)}</li>`).join('')}</ol><p><strong>Answer:</strong> ${rich(w.answer)}</p></details>` });
+  S.push({ kicker: 'Worked example', title: w.title, body: `${para(w.situation)}${w.figure ? figureHtml(w.figure) : ''}<details class="pu-reveal"><summary>Show the solution</summary><ol class="pu-steps">${w.steps.map(t => `<li>${rich(stepText(t))}</li>`).join('')}</ol><p><strong>Answer:</strong> ${rich(w.answer)}</p></details>` });
   S.push({ kicker: 'Your turn', title: 'Explain it back', body: `<ul class="pu-outcomes">${p.outcomes.map(o => `<li>${rich(o.text)}</li>`).join('')}</ul><p class="small muted">Present these slides to someone at home. Teaching an idea is the best test of understanding it.</p>` });
   return S;
 }
@@ -335,7 +384,12 @@ document.addEventListener('click', e => {
     store.update(d => { d.hooks[b.dataset.puHook] = { text: t.trim(), at: Date.now() }; }); draw(); return;
   }
   if (b.dataset.puVote) { const parts = b.dataset.puVote.split(':'); const v = parts.pop(); store.update(d => { d.misconceptionVotes[parts.join(':')] = v; }); draw(); return; }
-  if (b.dataset.puStep) { const [pid, i] = b.dataset.puStep.split(':'); store.update(d => { d.worked[pid] = d.worked[pid] || {}; d.worked[pid][i] = (d.worked[pid][i] || 0) + 1; }); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
+  if (b.dataset.puStep) {
+    const [pid, i] = b.dataset.puStep.split(':'), w = (currentPack() || { workedExamples: [] }).workedExamples[i];
+    // After "your turn", the rest of the solution opens at once.
+    store.update(d => { d.worked[pid] = d.worked[pid] || {}; const cur = d.worked[pid][i] || 0; d.worked[pid][i] = w && w.yourTurn && cur >= w.yourTurn.after ? w.steps.length : cur + 1; });
+    const y = window.scrollY; draw(); window.scrollTo(0, y); return;
+  }
   if (b.dataset.puJudge) { const [pid, ch] = b.dataset.puJudge.split(':'); const reason = (document.getElementById('puJudgeReason') || {}).value || ''; store.update(d => { d.judges[pid] = { choice: ch, reason: reason.trim(), at: Date.now() }; }); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
   if (b.dataset.puPuzzle) { const t = (document.getElementById('puPuzzleText') || {}).value || ''; store.update(d => { d.puzzles[b.dataset.puPuzzle] = { text: t.trim(), at: Date.now() }; }); toast('Approach locked in.'); const y = window.scrollY; draw(); window.scrollTo(0, y); return; }
   if (b.dataset.puNotebook) { const p = currentPack(); if (p) openDatasetFor(p); return; }
@@ -393,6 +447,16 @@ document.addEventListener('keydown', e => {
   if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { showSlide(deck.i + 1); e.preventDefault(); }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') { showSlide(deck.i - 1); e.preventDefault(); }
+});
+
+// A worked example's "your turn" problem: once tried, offer the rest of the solution without redrawing the page.
+document.addEventListener('pu:attempt', ev => {
+  const p = currentPack(); if (!p || !ev.detail) return;
+  p.workedExamples.forEach((w, i) => {
+    if (!w.yourTurn || w.yourTurn.problem.id !== ev.detail.pid) return;
+    const card = document.querySelector(`[data-pu-prob="practice:${CSS.escape(w.yourTurn.problem.id)}"]`), box = card && card.closest('.pu-yourturn');
+    if (box && !box.querySelector('[data-pu-step]')) box.insertAdjacentHTML('beforeend', `<button class="btn sm secondary" data-pu-step="${esc(p.id)}:${i}">Show the rest of the solution</button>`);
+  });
 });
 
 // Re-render the exit status pill when an exit question is resolved.

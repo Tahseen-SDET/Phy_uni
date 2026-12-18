@@ -27,7 +27,7 @@ The build writes two things to `dist/`:
 | 0 | Versioned saves (legacy save v3, learner data v4 in IndexedDB), backup format v3 that also accepts v3.6 backups; an untouched safety copy is kept before any save is converted, downloadable from Family & Settings | `src/app/core/migrate.js`, `store.js`, `features/settingsExtra.js` |
 | 0 | KaTeX maths, including TeX for the app's existing formulas | `content/formula_tex.json` |
 | 0 | Offline web app, content validator, unit tests, CI | `public/`, `tools/validate.mjs`, `tests/`, `.github/workflows/ci.yml` |
-| 1A | All 36 Grade 9 week packs (432 checked problems), drafted and awaiting teacher review | `content/weeks/g9/`, sources in `tools/packs/` |
+| 1A | All 36 Grade 9 week packs (525 checked problems), drafted and awaiting teacher review | `content/weeks/g9/`, sources in `tools/packs/` |
 | 1B | Problem engine: 7 problem types, unit-aware checking, 4-rung hint ladder, confidence, model answers after an attempt, attempt log | `src/app/engine/` |
 | 1B | Locked-in predictions for all 24 animations | `src/app/engine/predict.js`, `features/predictLab.js` |
 | 2 | Prerequisite map (98 topics, 141 links), mastery tracking, exit checks that gate week completion, adaptive placement test, gap-repair bridges, spaced review, term exams and year final | `content/graph.json`, `content/placement.json`, `features/` |
@@ -40,6 +40,7 @@ The build writes two things to `dist/`:
 | 0.3 | Hosted site loads each year's packs on first use and keeps them offline; the single file still has everything | `core/content.js`, `tools/build.mjs` |
 | 3 | Python lab: JupyterLite built into the hosted site, with a starter notebook for fitting your own data; works offline after the first visit | `tools/build_lab.sh`, `tools/jupyterlite/` |
 | — | Honest labelling: years without packs are marked "Syllabus preview" and their template text is folded away | `features/preview.js` |
+| Audit 4 | Deeper weeks (pack version 2), piloted in Grade 9 weeks 1–4: a chapter with figures and sliders, worked examples that show the thinking with a "your turn" problem, about 20 problems a week by day plus a daily challenge, drag-the-arrow vector problems, multi-part questions, a Day 4 answer worked out from the learner's own data, and a mixed problem set for the unit | `engine/figure.js`, `features/figures.js`, `tools/packs/g9w01.py`–`g9w04.py`, `CONTENT_GUIDE.md` |
 
 The tutor and sync need no server: see **`FAMILY_SETUP.md`** for the parent PIN, the tutor key and the one-time Google setup. Both are optional and off until a parent switches them on.
 
@@ -80,13 +81,16 @@ Budgets: `npm run build` fails if the hosted page's start-up JavaScript is over 
 | Command | Checks |
 | --- | --- |
 | `npm run validate` | Schema, recomputes every numeric answer from its `check` expression, units, graph loops, ids, syllabus titles |
-| `npm test` | 50 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations |
+| `npm test` | 63 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations, figures, the arrow checker, day plans |
 | `python3 e2e/smoke.py dist/Pocket_Uni.html` | 33 end-to-end checks across every v4 feature, desktop and phone |
 | `python3 e2e/migration.py dist/Pocket_Uni.html` | Upgrade safety: a save made by the real v3.6 app is kept as a safety copy before conversion and restores through Import; a backup exported by the real v3.6 app imports with nothing lost |
 | `python3 e2e/phone.py dist/site` | Phone check of the hosted build, emulating an Android phone and an iPhone: fits the screen, installs to the home screen, starts offline, and records with the motion sensor (including the motion-permission prompt) |
-| `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers all 432 Grade 9 problems through the UI and confirms each is accepted |
+| `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers all 525 Grade 9 problems through the UI (drawn arrows, multi-part questions, "your turn" problems and the unit set included) and confirms each is accepted |
+| `python3 e2e/day.py dist/Pocket_Uni.html` | A class day is built from its week pack in four steps: hook, learn, practise, reflect; the finish box, Day 3 predictions for all 36 weeks, the textbook tabs |
+| `python3 e2e/flow.py dist/Pocket_Uni.html` | A whole week (week 2) walked through, Day 1 to Day 5, then every view |
+| `python3 e2e/figures.py dist/Pocket_Uni.html` | Every figure in the deeper weeks: labels inside the drawing, not on each other and not on a line; sliders of explorable figures checked at both ends |
 | `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors. With `dist/site`, also checks that a page needing the template tables waits for them and then opens |
-| `python3 e2e/a11y.py dist/Pocket_Uni.html` | Accessibility (axe, WCAG 2.1 A and AA): 15 screens, including all five Grade 9 class days and the book tabs, in light and dark themes |
+| `python3 e2e/a11y.py dist/Pocket_Uni.html` | Accessibility (axe, WCAG 2.1 A and AA): 23 screens, including all five Grade 9 class days, the deeper weeks' chapter, drawn-arrow, picture-option, "your turn" and unit-set screens, and the book tabs, in light and dark themes, with every folded section opened |
 | `python3 e2e/perf.py dist/site --budget` | Speed budgets on a mid-range phone (see Speed above) |
 | `python3 e2e/tutor.py dist/Pocket_Uni.html` | AI tutor against a stand-in API: PIN and key, what the tutor is told, answer-leak guard, limits, errors, offline, parent view |
 | `python3 e2e/sync.py dist/site` | Drive sync between two devices against a stand-in Google Drive: merging, the different-learner guard, parent view, expired sign-in |

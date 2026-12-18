@@ -8,6 +8,7 @@ import { tryEvaluate } from '../src/app/engine/expr.js';
 import { parseUnit } from '../src/app/engine/units.js';
 import { SHAPES } from '../src/app/engine/shapes.js';
 import { OUTPUTS } from '../src/app/engine/predict.js';
+import { linearFit, proportionalFit } from '../src/app/engine/fit.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -38,11 +39,51 @@ if (graph) {
   if (count !== nodeIds.size) err('graph', 'the prerequisite map contains a loop');
 }
 
+// ---------- figures ----------
+const ITEM_KINDS = ['line', 'curve', 'points', 'area', 'arrow', 'dot', 'text', 'box', 'circle', 'arc', 'rise'];
+function checkFigure(where, f, params = {}) {
+  if (!f) return;
+  if (f.type === 'plot' && !(f.x && f.y && f.x.max > f.x.min && f.y.max > f.y.min)) err(where, 'a plot needs x and y axes with max above min');
+  if (f.type === 'diagram' && !(Array.isArray(f.view) && f.view[2] > f.view[0] && f.view[3] > f.view[1])) err(where, 'a diagram needs a view [xmin, ymin, xmax, ymax]');
+  for (const it of f.items || []) {
+    if (!ITEM_KINDS.some(k => k in it)) err(where, 'figure item of unknown kind: ' + JSON.stringify(it).slice(0, 60));
+    (function walk(x) { if (typeof x === 'string' && x.startsWith('=')) { if (tryEvaluate(x.slice(1), params) === null) err(where, `figure expression "${x}" does not evaluate`); } else if (Array.isArray(x)) x.forEach(walk); })(Object.values(it));
+    if (it.curve && tryEvaluate(it.curve, { ...params, x: (f.x ? (f.x.min + f.x.max) / 2 : 1) }) === null) err(where, `curve "${it.curve}" does not evaluate`);
+  }
+}
+const sampleValue = (fd, rows) => {
+  const xs = [], ys = [];
+  for (const r of rows) { const x = parseFloat(r[fd.x ?? 0]), y = parseFloat(r[fd.y ?? 1]); if (Number.isFinite(x) && Number.isFinite(y)) { xs.push(x); ys.push(y); } }
+  if (xs.length < 2) return null;
+  if (fd.fn === 'mean') return ys.reduce((a, b) => a + b, 0) / ys.length;
+  if (fd.fn === 'ratio') return ys.reduce((a, y, i) => a + y / xs[i], 0) / ys.length;
+  if (fd.fn === 'slope0') return proportionalFit(xs, ys).k;
+  if (fd.fn === 'intercept') return linearFit(xs, ys).c;
+  return linearFit(xs, ys).m;
+};
+
 // ---------- problems (shared by packs and placement) ----------
-function checkProblem(where, p, outcomes) {
+function checkProblem(where, p, outcomes, pk) {
+  if (p.type === 'multi') {
+    p.parts.forEach((q, i) => { if (q.id !== p.id + 'abcd'[i]) err(where, `part ${i + 1} should have id ${p.id + 'abcd'[i]}`); checkProblem(`${where} ${q.id}`, q, outcomes, pk); });
+    checkFigure(where, p.figure);
+    return;
+  }
+  checkFigure(where, p.figure);
+  for (const o of p.options || []) checkFigure(where, o.figure);
   if (p.topic && graph && !nodeIds.has(p.topic)) err(where, `unknown topic "${p.topic}"`);
   if (outcomes && !outcomes.includes(p.outcome)) err(where, `unknown outcome "${p.outcome}"`);
-  if (p.type === 'numeric') {
+  if (p.type === 'numeric' && p.answer.fromData) {
+    const fd = p.answer.fromData, rows = pk && pk.investigation && pk.investigation.sample;
+    if (!['mean', 'ratio', 'slope', 'slope0', 'intercept'].includes(fd.fn)) err(where, `fromData fn "${fd.fn}" is not one of mean, ratio, slope, slope0, intercept`);
+    if (!rows) err(where, 'a fromData answer needs investigation.sample rows');
+    else { const v = sampleValue(fd, rows); if (v === null || Math.abs(v - p.answer.value) > Math.max(Math.abs(v) * 0.01, 1e-9)) err(where, `answer ${p.answer.value} should be the sample data's value ${v}`); }
+  }
+  if (p.type === 'vector') {
+    const g = p.grid, o = p.origin || [0, 0], tx = o[0] + p.answer.x, ty = o[1] + p.answer.y;
+    if (tx < g.min[0] || tx > g.max[0] || ty < g.min[1] || ty > g.max[1]) err(where, 'the correct arrow tip lies outside the grid');
+  }
+  if (p.type === 'numeric' && !(p.answer.fromData && !p.check)) {
     const v = tryEvaluate(p.check);
     if (v === null) err(where, `check "${p.check}" does not evaluate`);
     else if (Math.abs(v - p.answer.value) > Math.max(Math.abs(p.answer.value) * 0.005, 1e-12)) err(where, `answer ${p.answer.value} disagrees with check ${p.check} = ${v}`);
@@ -52,7 +93,8 @@ function checkProblem(where, p, outcomes) {
   if (p.type === 'choice') { const c = p.options.filter(o => o.correct).length; if (c !== 1) err(where, `choice needs exactly one correct option (has ${c})`); }
   if (p.type === 'spot' && (p.wrong < 0 || p.wrong >= p.lines.length)) err(where, 'spot: "wrong" is out of range');
   if (p.type === 'sketch') { for (const s of p.shapes) if (!SHAPES[s]) err(where, `unknown shape ${s}`); if (!p.shapes.includes(p.answer)) err(where, 'sketch answer not among shapes'); }
-  if (outcomes && p.hints && p.hints.length < 4 && ['numeric', 'estimate', 'explain'].includes(p.type)) warn(where, 'fewer than 4 hint rungs');
+  if (pk && pk.version === 2) { if (!p.hints || p.hints.length !== 4) err(where, 'needs exactly 4 hints (the fourth is the full solution)'); }
+  else if (outcomes && p.hints && p.hints.length < 4 && ['numeric', 'estimate', 'explain'].includes(p.type)) warn(where, 'fewer than 4 hint rungs');
   if (/\$[^$]*$/.test(p.prompt.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g, ''))) err(where, 'unbalanced $ in prompt');
 }
 
@@ -101,16 +143,67 @@ if (has('content/weeks')) {
       if (quotes.length) err(where, 'a backslash before a quote mark in ' + quotes.slice(0, 3).join(', ') + ' (it shows on screen; use “ ” instead)');
       for (const id of [...pk.covers, ...pk.prerequisites]) if (graph && !nodeIds.has(id)) err(where, `unknown graph node "${id}"`);
       const outs = pk.outcomes.map(o => o.id);
-      for (const p of [...pk.problems, ...pk.exit, ...(pk.problemSet || [])]) {
-        if (allIds.has(p.id)) err(where, 'duplicate problem id ' + p.id); allIds.add(p.id);
+      const turns = pk.workedExamples.map(w => w.yourTurn && w.yourTurn.problem).filter(Boolean);
+      const unitIds = new Set(((pk.unitSet || {}).problems || []).map(p => p.id));
+      for (const p of [...pk.problems, ...pk.exit, ...(pk.problemSet || []), ...((pk.unitSet || {}).problems || []), ...turns]) {
+        for (const id of p.type === 'multi' ? [p.id, ...p.parts.map(q => q.id)] : [p.id]) { if (allIds.has(id)) err(where, 'duplicate problem id ' + id); allIds.add(id); }
         if (!p.id.startsWith(pk.id + '-')) err(where, `problem id ${p.id} should start with ${pk.id}-`);
-        checkProblem(`${where} ${p.id}`, p, outs);
+        // A unit set connects the whole unit, so its problems may test outcomes of earlier weeks ("unit").
+        checkProblem(`${where} ${p.id}`, p, unitIds.has(p.id) ? [...outs, 'unit'] : outs, pk);
       }
+      checkFigure(where + ' hook', pk.hook.figure);
+      for (const [i, w] of pk.workedExamples.entries()) { checkFigure(`${where} worked ${i + 1}`, w.figure); for (const st of w.steps) if (typeof st !== 'string') checkFigure(`${where} worked ${i + 1}`, st.figure); }
+      if (pk.version === 2) checkV2(where, pk);
       if (!pk.exit.every(p => p.id.includes('-e'))) err(where, 'exit problem ids should use -eN');
       const types = new Set(pk.problems.map(p => p.type));
       if (types.size < 3) warn(where, 'practice problems use fewer than 3 types');
       for (const o of outs) if (![...pk.problems, ...pk.exit].some(p => p.outcome === o)) warn(where, `outcome ${o} has no problem`);
     }
+  }
+}
+
+// ---------- the deeper week standard (version 2; CONTENT_GUIDE.md) ----------
+function checkV2(where, pk) {
+  const wordsIn = t => String(t || '').replace(/\$[^$]*\$/g, ' x ').split(/\s+/).filter(Boolean).length;
+  const ch = pk.chapter || [];
+  if (!ch.length) { err(where, 'version 2 needs a chapter'); return; }
+  const wc = ch.reduce((n, c) => n + wordsIn(c.text) + wordsIn(c.after), 0), figs = ch.filter(c => c.figure).length + ch.filter(c => c.explore).length;
+  if (wc < 400 || wc > 700) err(where, `the chapter has ${wc} words (400–700)`);
+  if (figs < 3 || figs > 5) err(where, `the chapter has ${figs} figures (3–5)`);
+  for (const [i, c] of ch.entries()) { checkFigure(`${where} chapter ${i + 1}`, c.figure); if (c.explore) checkFigure(`${where} chapter ${i + 1}`, c.explore.figure, Object.fromEntries(c.explore.params.map(q => [q.id, q.value]))); }
+  const we = pk.workedExamples;
+  if (we.filter(w => !w.yourTurn).length < 3) err(where, 'needs three worked examples, plus one that ends with "your turn"');
+  if (we.filter(w => w.yourTurn).length !== 1) err(where, 'exactly one worked example should end with "your turn"');
+  for (const [i, w] of we.entries()) {
+    if (w.steps.some(st => typeof st === 'string')) err(where, `worked example ${i + 1}: steps need a kind (plan, draw, choose, solve, check)`);
+    else { const kinds = new Set(w.steps.map(st => st.kind)); if (!kinds.has('plan') || !kinds.has('check')) warn(where, `worked example ${i + 1} should start with a plan and end with a check`); }
+    if (w.yourTurn && (w.yourTurn.after >= w.steps.length)) err(where, `worked example ${i + 1}: "your turn" must leave steps to show afterwards`);
+  }
+  const main = pk.problems.filter(p => !p.challenge);
+  if (main.length < 18 || main.length > 24) err(where, `${main.length} practice problems (about 20: 18–24, challenges not counted)`);
+  for (const d of [1, 2, 3, 4]) {
+    const n = main.filter(p => p.day === d).length, c = pk.problems.filter(p => p.day === d && p.challenge).length;
+    if (n < 4 || n > 6) err(where, `Day ${d} has ${n} practice problems (5–6)`);
+    if (c !== 1) warn(where, `Day ${d} has ${c} challenge problems (one)`);
+  }
+  if (pk.problems.some(p => !p.day)) err(where, 'every practice problem needs a day (1–4)');
+  // The mix (C4): reported against the targets, warned when far off.
+  const flat = l => l.flatMap(p => p.type === 'multi' ? p.parts.map(q => ({ ...q, figure: q.figure || p.figure, table: q.table || p.table })) : [p]);
+  const all = flat(main), n = all.length;
+  const cat = p => (p.figure && p.figure.type === 'plot') || p.table || (p.answer && p.answer.fromData) ? 'graphs and data' : p.type === 'numeric' ? (p.difficulty >= 2 ? 'multi-step' : 'one-step') : p.type === 'explain' ? 'explanations' : ['estimate', 'spot', 'order'].includes(p.type) ? 'estimates, spot, order' : 'concept';
+  const target = { 'one-step': 30, 'multi-step': 20, 'graphs and data': 15, concept: 15, explanations: 10, 'estimates, spot, order': 10 };
+  const got = {}; for (const p of all) got[cat(p)] = (got[cat(p)] || 0) + 1;
+  if (!pk.focus) for (const [k, t] of Object.entries(target)) { const pc = Math.round(100 * (got[k] || 0) / n); if (Math.abs(pc - t) > 12) warn(where, `mix: ${k} is ${pc}% (target about ${t}%)`); }
+  const lv = [1, 2, 3].map(d => Math.round(100 * all.filter(p => p.difficulty === d).length / n));
+  if (lv[2] < 12 || lv[0] > 55) warn(where, `difficulty ${lv.join('/')}% (target about 40/40/20)`);
+  // Every outcome tested in the exit check.
+  for (const o of pk.outcomes) if (!flat(pk.exit).some(p => p.outcome === o.id)) err(where, `outcome ${o.id} has no exit question`);
+  if (pk.unitSet) { const u = pk.unitSet.problems; if (u.length < 6 || u.length > 8) warn(where, `the unit set has ${u.length} problems (6–8)`); if (!u.every(p => /-u\d+$/.test(p.id))) err(where, 'unit set ids should end -uN'); }
+  // No trigonometry in Grade 9 and below: NCERT's maths teaches it in Class 10.
+  const yi = years.findIndex(x => x.id === pk.year), g9 = years.findIndex(x => x.id === 'g9');
+  if (yi >= 0 && yi <= g9) {
+    const hits = []; (function walk(x, at) { if (typeof x === 'string') { if (!x.startsWith('=') && /\\(sin|cos|tan)\b|\b(sin|cos|tan)\s*[(θ]|\b(sine|cosine)\b/i.test(x)) hits.push(at); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (k !== 'figure' && k !== 'explore') walk(v, at ? at + '.' + k : k); })(pk, '');
+    if (hits.length) err(where, 'trigonometry before Class 10 in ' + hits.slice(0, 3).join(', '));
   }
 }
 

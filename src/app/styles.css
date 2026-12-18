@@ -269,3 +269,52 @@ body:has(#puTutor) .back-to-top{display:none!important}
 /* Phase 3: maths waiting for KaTeX (hosted site) shows its source quietly for a moment */
 .pu-tex-wait { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; color: var(--muted); }
 .pu-tex-display { display: block; text-align: center; margin: .6em 0; }
+
+/* Phase 4: figures (shared by every subject), explorable figures, deeper weeks */
+:root { --pu-f1: #3a5bd9; --pu-f2: #c2410c; --pu-f3: #0f7f4f; --pu-f4: #a2269f; --pu-fig-grid: #e3e6f0; --pu-fig-axis: #5c6a7d; }
+:root[data-theme="dark"] { --pu-f1: #8fa8ff; --pu-f2: #ffa36b; --pu-f3: #5fd39b; --pu-f4: #e58be2; --pu-fig-grid: #2a3048; --pu-fig-axis: #a2adc6; }
+.pu-fig { margin: 14px auto; max-width: 520px; text-align: center; }
+.pu-fig.wide { max-width: 680px; }
+.pu-fig-svg { width: 100%; height: auto; display: block; overflow: visible; font-family: inherit; color: var(--ink); }
+.pu-fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.pu-fig-grid { stroke: var(--pu-fig-grid); stroke-width: 1; }
+.pu-fig-axis { stroke: var(--pu-fig-axis); stroke-width: 1.6; }
+.pu-fig-tick { font-size: 11px; fill: var(--muted); }
+.pu-fig-label { font-size: 12px; fill: var(--ink); font-weight: 600; }
+.pu-fig-text { font-size: 12.5px; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3.2px; stroke-linejoin: round; }
+.pu-fig-bold { font-weight: 700; }
+.pu-stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pu-nofill { fill: none; }
+.pu-dash { stroke-dasharray: 6 5; }
+.pu-c1 { stroke: var(--pu-f1); color: var(--pu-f1); } .pu-c2 { stroke: var(--pu-f2); color: var(--pu-f2); }
+.pu-c3 { stroke: var(--pu-f3); color: var(--pu-f3); } .pu-c4 { stroke: var(--pu-f4); color: var(--pu-f4); }
+.pu-fill-solid { fill: currentColor; stroke: none; }
+.pu-fill-soft { fill: currentColor; fill-opacity: .16; }
+.pu-t1 { fill: var(--pu-f1); } .pu-t2 { fill: var(--pu-f2); } .pu-t3 { fill: var(--pu-f3); } .pu-t4 { fill: var(--pu-f4); }
+.pu-explore { border: 1px solid var(--stroke); border-radius: 14px; padding: 12px 14px; margin: 14px 0; background: var(--surface-tint, transparent); }
+.pu-xcontrols { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.pu-xslider { display: grid; gap: 4px; font-size: 14px; } .pu-xslider input { width: 100%; }
+.pu-xreadouts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; font-size: 14.5px; }
+.pu-chapter h3 { margin-top: 18px; }
+.pu-wsteps { list-style: none; padding: 0; margin: 8px 0; }
+.pu-wsteps li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--stroke); }
+.pu-wkind { font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); padding-top: 2px; }
+:root[data-theme="dark"] .pu-wkind { color: #c9c0ff; }
+@media (max-width: 560px) { .pu-wsteps li { grid-template-columns: 1fr; gap: 2px; } }
+.pu-yourturn { border: 2px dashed var(--stroke); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.pu-ptable { border-collapse: collapse; margin: 8px 0 12px; font-size: 14.5px; }
+.pu-ptable th, .pu-ptable td { border: 1px solid var(--stroke); padding: 5px 10px; text-align: center; }
+.pu-ptable th { background: var(--surface-tint, transparent); font-weight: 700; }
+.pu-opts.pu-figopts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.pu-opt .pu-fig { margin: 0 auto 4px; max-width: 220px; }
+.pu-multi { border: 1px solid var(--stroke); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.pu-multi > .pu-prompt { margin-bottom: 6px; }
+.pu-multi .pu-prob { margin-left: 0; }
+.pu-challenge { border-left: 4px solid var(--gold, #d9a400); padding-left: 12px; margin-top: 18px; }
+.pu-vec { max-width: 384px; margin: 4px auto 8px; touch-action: none; }
+.pu-vec svg { width: 100%; height: auto; display: block; }
+.pu-vec-handle { cursor: grab; }
+.pu-vec-handle:focus { outline: none; }
+.pu-vec-handle:focus .pu-vec-ring { stroke: var(--focus, #2563eb); stroke-width: 3; }
+.pu-vec-read { text-align: center; font-size: 14.5px; margin-top: 4px; }
+.pu-datanote { font-size: 13.5px; }

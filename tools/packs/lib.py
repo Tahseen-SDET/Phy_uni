@@ -16,15 +16,15 @@ def E(diff, out, prompt, value, unit, factor, hints, solution, topic=None):
 def C(diff, out, prompt, options, hints, solution, topic=None):
     """options: list of (text, feedback[, misconception]); the FIRST option is correct (the app shuffles nothing, so order them as you want shown and mark with '*' prefix instead if not first)."""
     opts = []
-    starred = any(o[0].startswith('*') for o in options)
-    for i, o in enumerate(options):
-        text = o[0]
-        correct = text.startswith('*') if starred else i == 0
-        if starred and text.startswith('*'): text = text[1:]
-        d = dict(text=text)
-        if correct: d['correct'] = True
-        if len(o) > 1 and o[1]: d['feedback'] = o[1]
-        if len(o) > 2 and o[2]: d['misconception'] = o[2]
+    # Options may also be dicts: dict(text=..., figure=..., feedback=..., misconception=...).
+    norm = [o if isinstance(o, dict) else dict(text=o[0], **({"feedback": o[1]} if len(o) > 1 and o[1] else {}), **({"misconception": o[2]} if len(o) > 2 and o[2] else {})) for o in options]
+    starred = any(o['text'].startswith('*') for o in norm)
+    for i, o in enumerate(norm):
+        d = dict(o)
+        correct = d['text'].startswith('*') if starred else i == 0
+        if starred and d['text'].startswith('*'): d['text'] = d['text'][1:]
+        d.pop('correct', None)
+        if correct: d = dict(text=d['text'], correct=True, **{k: v for k, v in d.items() if k != 'text'})
         opts.append(d)
     return dict(type="choice", difficulty=diff, outcome=out, prompt=prompt, options=opts, hints=hints, solution=solution, _topic=topic)
 
@@ -74,3 +74,107 @@ def J(situation, a, b, better, why, mis=None):
     d = dict(situation=situation, a=a, b=b, better=better, why=why)
     if mis: d['misconception'] = mis
     return d
+
+# ---------- version 2: the deeper week standard (CONTENT_GUIDE.md, "Deeper weeks") ----------
+# Figures are specs the app draws (src/app/engine/figure.js); see the guide for the item kinds.
+def PLOT(x, y, items, alt, caption=None, w=None, h=None, wide=False):
+    """x, y: (min, max, label) or (min, max, label, step)."""
+    ax = lambda a: dict(min=a[0], max=a[1], label=a[2], **({"step": a[3]} if len(a) > 3 else {}))
+    d = dict(type="plot", x=ax(x), y=ax(y), items=items, alt=alt)
+    if caption: d["caption"] = caption
+    if w: d["w"] = w
+    if h: d["h"] = h
+    if wide: d["wide"] = True
+    return d
+
+def DIAG(view, items, alt, caption=None, w=None, h=None, wide=False, stretch=False):
+    """stretch=True: a strip diagram (road, track, bars), with across and up scaled separately to fill the box."""
+    d = dict(type="diagram", view=list(view), items=items, alt=alt)
+    if stretch: d["stretch"] = True
+    if caption: d["caption"] = caption
+    if w: d["w"] = w
+    if h: d["h"] = h
+    if wide: d["wide"] = True
+    return d
+
+def EXPLORE(params, figure, readout=(), title=None, text=None):
+    """params: (id, label, min, max, step, value, unit); readout: (label, expression, unit)."""
+    d = dict(params=[dict(id=a, label=b, min=c, max=e, step=f, value=g, **({"unit": u} if u else {})) for a, b, c, e, f, g, u in params], figure=figure)
+    if readout: d["readout"] = [dict(label=a, expr=b, **({"unit": c} if c else {})) for a, b, c in readout]
+    if title: d["title"] = title
+    if text: d["text"] = text
+    return d
+
+def SEC(heading, text, figure=None, explore=None, after=None):
+    d = dict(heading=heading, text=text)
+    if figure: d["figure"] = figure
+    if explore: d["explore"] = explore
+    if after: d["after"] = after
+    return d
+
+def STEP(kind, text, figure=None):
+    d = dict(kind=kind, text=text)
+    if figure: d["figure"] = figure
+    return d
+
+def WX(title, situation, steps, answer, slip=None, figure=None, your_turn=None):
+    """your_turn = (after, problem): steps[:after] are shown, then the learner solves `problem`, then the rest."""
+    d = dict(title=title, situation=situation, steps=steps, answer=answer)
+    if slip: d["commonSlip"] = slip
+    if figure: d["figure"] = figure
+    if your_turn: d["_turn"] = your_turn
+    return d
+
+def TABLE(columns, rows, caption=None):
+    d = dict(columns=[list(c) if isinstance(c, (list, tuple)) else c for c in columns], rows=rows)
+    if caption: d["caption"] = caption
+    return d
+
+def D(day, prob, ch=False, **extra):
+    """Put a problem on a day (1-4); ch=True makes it that day's optional challenge. extra: figure, table, ..."""
+    p = dict(prob); p["day"] = day
+    if ch: p["challenge"] = True
+    for k, v in extra.items():
+        if v is not None: p[k] = v
+    return p
+
+def F(prob, **extra):
+    """Add fields (figure, table, ...) to a problem without a day (exit, unit set, your turn)."""
+    p = dict(prob)
+    for k, v in extra.items():
+        if v is not None: p[k] = v
+    return p
+
+def V(diff, out, prompt, grid, x, y, hints, solution, given=None, origin=None, wrongs=None, tol=0.01, alt=None, topic=None):
+    """Draw an arrow by dragging its tip. grid: dict(min=[x, y], max=[x, y], step, unit, names=[right, left, up, down]).
+    x, y: the correct arrow's sideways and up-down parts in grid units. wrongs: [(x, y, feedback)]."""
+    d = dict(type="vector", difficulty=diff, outcome=out, prompt=prompt, grid=grid, answer=dict(x=x, y=y, tol=tol), hints=hints, solution=solution, _topic=topic)
+    if given: d["given"] = given
+    if origin: d["origin"] = origin
+    if wrongs: d["wrongs"] = [dict(x=a, y=b, feedback=c) for a, b, c in wrongs]
+    if alt: d["alt"] = alt
+    return d
+
+def M(prompt, parts, figure=None, table=None):
+    """A multi-part problem: one context, then 2-4 parts (ordinary problems)."""
+    d = dict(type="multi", prompt=prompt, parts=parts)
+    if figure: d["figure"] = figure
+    if table: d["table"] = table
+    return d
+
+def DATA(diff, out, prompt, fn, x, y, value, unit, hints, solution, tol=0.05, topic=None):
+    """A Day 4 problem answered from the learner's own investigation data (fn: mean, ratio, slope, slope0, intercept).
+    value: the answer for the pack's sample data (the validator recomputes it). solution may use {value}."""
+    return dict(type="numeric", difficulty=diff, outcome=out, prompt=prompt, answer=dict(value=value, unit=unit, tolerance=tol, fromData=dict(fn=fn, x=x, y=y)), hints=hints, solution=solution, _topic=topic)
+
+def pack2(week, *, sim=None, covers, prereq, outcomes, hook, reveal, hook_figure=None, core, chapter, points, eqs=(), mis, worked, problems, exit, prediction, inv, sample, vocab, judge, puzzle, unit_set=None, focus=None, year="g9"):
+    p = pack(week, sim=sim, covers=covers, prereq=prereq, outcomes=outcomes, hook=hook, reveal=reveal, core=core, steps=points, eqs=eqs, mis=mis,
+             worked=[], problems=problems, exit=exit, prediction=prediction, inv=inv, vocab=vocab, judge=judge, puzzle=puzzle, year=year)
+    p["version"] = 2
+    p["chapter"] = chapter
+    p["workedExamples"] = worked
+    if hook_figure: p["hook"]["figure"] = hook_figure
+    p["investigation"] = dict(inv, sample=sample)
+    if unit_set: p["unitSet"] = dict(unit_set)
+    if focus: p["focus"] = focus
+    return p

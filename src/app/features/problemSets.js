@@ -2,7 +2,7 @@
 // marked from the learner's attempts, flagged if late, and counted towards the unit grade and credits.
 import { esc, pct } from '../core/dom.js';
 import * as store from '../core/store.js';
-import { pack } from '../core/content.js';
+import { pack, flatParts } from '../core/content.js';
 import { problemList } from '../engine/problems.js';
 
 export const PS_YEARS = ['ug1', 'ug2', 'ug3', 'msc1', 'msc2', 'phd1', 'phd2', 'phd3'];
@@ -14,11 +14,11 @@ const SET_SIZE = 6;
 export function setProblems(p) {
   if (Array.isArray(p.problemSet) && p.problemSet.length) return p.problemSet;
   const byDifficulty = list => list.slice().sort((a, b) => (b.difficulty || 1) - (a.difficulty || 1));
-  const here = byDifficulty((p.problems || []).filter(x => x.type !== 'explain')).slice(0, SET_SIZE - 2);
+  const here = byDifficulty(flatParts(p.problems).filter(x => x.type !== 'explain')).slice(0, SET_SIZE - 2);
   const prev = p.week > 1 ? pack(p.year, p.week - 1) : null;
-  const back = prev ? byDifficulty((prev.problems || []).filter(x => x.type !== 'explain')).slice(0, 2) : [];
+  const back = prev ? byDifficulty(flatParts(prev.problems).filter(x => x.type !== 'explain')).slice(0, 2) : [];
   const out = [...here, ...back];
-  for (const x of byDifficulty(p.problems || [])) if (out.length < SET_SIZE && !out.includes(x)) out.push(x);
+  for (const x of byDifficulty(flatParts(p.problems))) if (out.length < SET_SIZE && !out.includes(x)) out.push(x);
   return out.slice(0, SET_SIZE);
 }
 

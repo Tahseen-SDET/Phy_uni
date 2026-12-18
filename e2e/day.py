@@ -48,13 +48,18 @@ with sync_playwright() as pw:
     pg.click('[data-pu-prob] .pu-num >> nth=0') if pg.locator('#puStage-practise .pu-num').count() else pg.click('#puStage-practise [data-pu-opt="0"] >> nth=0')
     pg.wait_for_timeout(150)
     check(pg.evaluate("document.getElementById('puStage-hook').open") and not pg.evaluate("document.getElementById('puStage-learn').open"), 'a step the learner reopened stays open; the other finished step folds')
-    # answer the two practice problems (right or wrong both count as attempts), without a page redraw
-    pg.evaluate("""(()=>{for(const c of document.querySelectorAll('#puStage-practise [data-pu-prob]')){const i=PU.problems.instance(c.dataset.puProb),p=i.problem;
+    # answer every practice problem of the day (right or wrong both count as attempts), without a page redraw
+    pg.evaluate("document.getElementById('puStage-practise').dataset.marker='same'")
+    pg.evaluate("""(()=>{for(const c of document.querySelectorAll('#puStage-practise [data-pu-prob]')){const iid=c.dataset.puProb,i=PU.problems.instance(iid),p=i.problem,o=p.origin||[0,0];
       if(p.type==='choice'){c.querySelector('[data-pu-opt="0"]').click();}
-      else if(p.type==='numeric'||p.type==='estimate'){const n=c.querySelector('.pu-num');n.value='1 m';n.dispatchEvent(new Event('input',{bubbles:true}));}
-      document.querySelector(`[data-pu-prob="${CSS.escape(c.dataset.puProb)}"] [data-pu-check="unsure"]`).click();}})()""")
+      else if(p.type==='numeric'||p.type==='estimate'){const n=c.querySelector('.pu-num');n.value='1 '+(p.answer.unit||'');n.dispatchEvent(new Event('input',{bubbles:true}));}
+      else if(p.type==='vector'){i.vec=[o[0]+1,o[1]+1];}
+      else if(p.type==='order'){i.order=p.items.map((_,j)=>j);}
+      else if(p.type==='spot'){c.querySelector('[data-pu-line="0"]').click();}
+      else if(p.type==='sketch'){c.querySelector('[data-pu-shape]').click();}
+      const b=document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"] [data-pu-check="unsure"]`); if(b) b.click();}})()""")
     pg.wait_for_timeout(300)
-    check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=2'), 'trying both practice problems ticks Practise without redrawing the page')
+    check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=2') and pg.evaluate("document.getElementById('puStage-practise').dataset.marker") == 'same', 'trying every practice problem of the day ticks Practise without redrawing the page')
     check(pg.locator('#puFinish [data-mark]').count() == 0 and 'reflection' in pg.inner_text('#puFinish'), 'before the reflection, the finish box lists what is left instead of a complete button')
     # a stale complete button is refused until the work is done (J1)
     pg.evaluate("""(()=>{const x=document.createElement('button');x.dataset.mark=key();x.id='fakeMark';document.getElementById('view-class').appendChild(x)})()""")
@@ -116,7 +121,7 @@ with sync_playwright() as pw:
     check('80%' not in pg.inner_text('#puFinish') and 'exit questions' in pg.inner_text('#puFinish'), 'Day 5 lists the exit check among the work to do')
 
     # ---- textbook tabs come from the pack (U2) ----
-    pk = pg.evaluate("(()=>{const p=PU.pack('g9',1);return {core:p.coreIdea.slice(0,30),steps:p.explanation.length,eqs:(p.keyEquations||[]).length,mis:p.misconceptions.length,vocab:p.vocabulary.length,worked:p.workedExamples.map(w=>w.title)}})()")
+    pk = pg.evaluate("(()=>{const p=PU.pack('g9',1);return {core:p.coreIdea.slice(0,30),steps:(p.chapter||p.explanation).length,eqs:(p.keyEquations||[]).length,mis:p.misconceptions.length,vocab:p.vocabulary.length,worked:p.workedExamples.map(w=>w.title)}})()")
     pg.evaluate("jump(1,1,'book')"); pg.wait_for_timeout(150)
     def tab(t): pg.click(f'[data-booktab="{t}"]'); pg.wait_for_timeout(350); return pg.inner_text('#view-book')
     txt = tab('listen')

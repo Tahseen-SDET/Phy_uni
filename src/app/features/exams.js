@@ -1,6 +1,6 @@
 // "Exams & Review": spaced-review warm-ups, term exams every 9 weeks and a year-end final.
 import { esc, toast } from '../core/dom.js';
-import { allPacks, pack } from '../core/content.js';
+import { allPacks, pack, flatParts, problemIndex } from '../core/content.js';
 import * as store from '../core/store.js';
 import { renderProblem, instance, grade, logExamAnswer, resetInstances } from '../engine/problems.js';
 import { seededShuffle, DAY } from '../engine/mastery.js';
@@ -13,11 +13,15 @@ let sitting = null; // { id, year, term, problems, startedAt, timed, endsAt }
 const termWeeks = t => t === 5 ? [1, 36] : [(t - 1) * 9 + 1, t * 9];
 const termLabel = t => t === 5 ? 'Year-end final' : `Term ${t} exam`;
 function packsIn(year, [a, b]) { return allPacks().filter(p => p.year === year && p.week >= a && p.week <= b && pack(p.year, p.week)); }
+// What an exam may ask: practice and exit problems, multi-part ones split into parts that carry their shared
+// text. Not optional challenges, not "Explain" (no automatic mark), and not answers worked out from the
+// learner's own Day 4 measurements, which are not in front of them in an exam.
+const examPool = packs => flatParts(packs.flatMap(p => [...p.problems.filter(x => !x.challenge), ...p.exit])).filter(p => p.type !== 'explain' && !(p.answer && p.answer.fromData));
 
 export function composeExam(year, term, n) {
   const range = termWeeks(term);
-  const inTerm = packsIn(year, range).flatMap(p => [...p.problems, ...p.exit]).filter(p => p.type !== 'explain');
-  const earlier = term > 1 && term < 5 ? packsIn(year, [1, range[0] - 1]).flatMap(p => [...p.problems, ...p.exit]).filter(p => p.type !== 'explain') : [];
+  const inTerm = examPool(packsIn(year, range));
+  const earlier = term > 1 && term < 5 ? examPool(packsIn(year, [1, range[0] - 1])) : [];
   const size = term === 5 ? 30 : 24;
   const seed = `${year}:${term}:${n}`;
   const fromEarlier = Math.min(earlier.length, Math.round(size * 0.2));
@@ -98,9 +102,8 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-ex-abandon')) { if (confirm('Leave without submitting? This sitting will not count.')) { clearInterval(clock); sitting = null; draw(); } return; }
   if (b.hasAttribute('data-ex-back')) { lastResult = null; resetWarmupSeed(); draw(); return; }
   if (b.dataset.exReview) {
-    const r = store.get().exams[b.dataset.exReview]; const idx = window.PU.content().weeks;
-    const all = Object.values(idx).flatMap(p => [...p.problems, ...p.exit]);
+    const r = store.get().exams[b.dataset.exReview]; const idx = problemIndex();
     const el = document.getElementById('exReview');
-    el.innerHTML = `<div class="card pad section"><h3>Your answers</h3>${r.answers.map((a, i) => { const p = all.find(x => x.id === a.pid); return p ? `<div class="pu-exrev"><p><strong>Q${i + 1}</strong> ${a.correct ? '<span class="pill good">correct</span>' : '<span class="pill warn">wrong</span>'}</p>${renderProblem(p, { mode: 'practice', iidPrefix: 'exrev', ctx: {} })}</div>` : ''; }).join('')}<p class="small muted">Wrong answers can be retried here as practice; they count towards mastery but not towards the exam mark.</p></div>`;
+    el.innerHTML = `<div class="card pad section"><h3>Your answers</h3>${r.answers.map((a, i) => { const p = idx[a.pid] && idx[a.pid].problem; return p ? `<div class="pu-exrev"><p><strong>Q${i + 1}</strong> ${a.correct ? '<span class="pill good">correct</span>' : '<span class="pill warn">wrong</span>'}</p>${renderProblem(p, { mode: 'practice', iidPrefix: 'exrev', ctx: {} })}</div>` : ''; }).join('')}<p class="small muted">Wrong answers can be retried here as practice; they count towards mastery but not towards the exam mark.</p></div>`;
   }
 });

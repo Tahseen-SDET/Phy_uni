@@ -195,7 +195,8 @@ describe('save migrations and backups', () => {
   it('fills missing v4 fields', () => {
     const m = migrateV4({ attempts: [{ pid: 'x' }], settings: { showDrafts: false } });
     expect(m.attempts.length).toBe(1); expect(m.settings.showDrafts).toBe(false); expect(m.settings.parentOverride).toBe(false); expect(m.reviewQueue).toEqual({});
-    expect(migrateV4(null)).toEqual({ ...emptyV4(), createdAt: migrateV4(null).createdAt });
+    const e = migrateV4(null);   // one call: two calls a millisecond apart would get different createdAt times
+    expect(e).toEqual({ ...emptyV4(), createdAt: e.createdAt });
   });
   it('accepts v3.6 (version 2) and v4 (version 3) backups only', () => {
     const base = { app: 'Physics Universe Academy', year: 'g9', done: {}, notes: {}, ratings: {} };
