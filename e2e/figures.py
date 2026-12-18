@@ -49,34 +49,42 @@ EXPLORE = "(box) => {" + BOXES + "return issuesOf(box.querySelector('.pu-xfig sv
 SET = """([box, vals]) => { for (const [id, v] of Object.entries(vals)) { const s = box.querySelector(`[data-pu-xparam="${id}"]`); s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); } }"""
 WORKED = """(w) => { const p = PU.pack('g9', w); PU.store.update(x => { x.worked[p.id] = x.worked[p.id] || {}; p.workedExamples.forEach((e, i) => { x.worked[p.id][i] = e.steps.length; }); }); draw(); }"""
 
+# Learners' devices draw text in their own fonts (Roboto, Segoe UI, San Francisco), not the font this machine
+# has, so the check runs twice: in the page's own font, then in a wide one (DejaVu Sans, as on Linux).
+FONTS = [None, "'DejaVu Sans', Verdana, sans-serif"]
 fails = []; figs = states = 0
 with sync_playwright() as pw:
-    b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900})
-    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(APP); pg.wait_for_timeout(1000)
-    if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
-    pg.evaluate("setYear('g9')")
-    weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).filter(w => { const p = PU.pack('g9', w); return p && p.version === 2; })")
-    for w in weeks:
-        for d in (1, 2, 3, 4, 5):
-            pg.evaluate(f"jump({w},{d},'class')"); pg.wait_for_timeout(200)
-            if d == 1 and pg.locator('#puHookText').count():
-                pg.fill('#puHookText', 'My first idea is that it depends on the speed.'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(120)
-            if d == 2: pg.evaluate(WORKED, w); pg.wait_for_timeout(150)
-            pg.evaluate("document.querySelectorAll('details').forEach(x => x.open = true)"); pg.wait_for_timeout(120)
-            figs += pg.locator('#view-class .pu-fig-svg').count()
-            for r in pg.evaluate(PAGE):
-                fails.append(f"week {w} day {d}, {r['where']} [{r['alt']}]: " + '; '.join(r['issues']))
-            for k in range(pg.locator('#view-class [data-pu-explore]').count()):
-                box = pg.locator('#view-class [data-pu-explore]').nth(k).element_handle()
-                params = pg.evaluate("b => [...b.querySelectorAll('[data-pu-xparam]')].map(s => [s.dataset.puXparam, +s.min, +s.max, +s.value])", box)
-                combos = [{}] + [{p[0]: v} for p in params for v in (p[1], p[2])] + [{p[0]: p[1] for p in params}, {p[0]: p[2] for p in params}]
-                for c in combos:
-                    vals = {p[0]: p[3] for p in params}; vals.update(c)
-                    pg.evaluate(SET, [box, vals]); pg.wait_for_timeout(30); states += 1
-                    for i in pg.evaluate(EXPLORE, box): fails.append(f"week {w} day {d}, explorable {k + 1} at {vals}: {i}")
-                pg.evaluate(SET, [box, {p[0]: p[3] for p in params}])
+    b = pw.chromium.launch()
+    errs = []
+    for font in FONTS:
+      pg = b.new_page(viewport={'width': 1280, 'height': 900}); pg.on('pageerror', lambda e: errs.append(str(e)))
+      pg.goto(APP); pg.wait_for_timeout(1000)
+      if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
+      pg.evaluate("setYear('g9')")
+      if font: pg.add_style_tag(content=f".pu-fig-svg {{ font-family: {font} !important; }}")
+      tag = ' (wide font)' if font else ''
+      weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).filter(w => { const p = PU.pack('g9', w); return p && p.version === 2; })")
+      for w in weeks:
+          for d in (1, 2, 3, 4, 5):
+              pg.evaluate(f"jump({w},{d},'class')"); pg.wait_for_timeout(200)
+              if d == 1 and pg.locator('#puHookText').count():
+                  pg.fill('#puHookText', 'My first idea is that it depends on the speed.'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(120)
+              if d == 2: pg.evaluate(WORKED, w); pg.wait_for_timeout(150)
+              pg.evaluate("document.querySelectorAll('details').forEach(x => x.open = true)"); pg.wait_for_timeout(120)
+              figs += pg.locator('#view-class .pu-fig-svg').count()
+              for r in pg.evaluate(PAGE):
+                  fails.append(f"week {w} day {d}{tag}, {r['where']} [{r['alt']}]: " + '; '.join(r['issues']))
+              for k in range(pg.locator('#view-class [data-pu-explore]').count()):
+                  box = pg.locator('#view-class [data-pu-explore]').nth(k).element_handle()
+                  params = pg.evaluate("b => [...b.querySelectorAll('[data-pu-xparam]')].map(s => [s.dataset.puXparam, +s.min, +s.max, +s.value])", box)
+                  combos = [{}] + [{p[0]: v} for p in params for v in (p[1], p[2])] + [{p[0]: p[1] for p in params}, {p[0]: p[2] for p in params}]
+                  for c in combos:
+                      vals = {p[0]: p[3] for p in params}; vals.update(c)
+                      pg.evaluate(SET, [box, vals]); pg.wait_for_timeout(30); states += 1
+                      for i in pg.evaluate(EXPLORE, box): fails.append(f"week {w} day {d}{tag}, explorable {k + 1} at {vals}: {i}")
+                  pg.evaluate(SET, [box, {p[0]: p[3] for p in params}])
+      pg.close()
     b.close()
 for f in fails: print('FAIL ' + f)
-print(f"{len(weeks)} deeper weeks: {figs} figures and {states} explorable states checked; {len(fails)} problems; page errors: {errs[:2]}")
+print(f"{len(weeks)} deeper weeks: {figs // len(FONTS)} figures and {states // len(FONTS)} explorable states, each checked in the page font and a wide font; {len(fails)} problems; page errors: {errs[:2]}")
 sys.exit(1 if fails or errs else 0)

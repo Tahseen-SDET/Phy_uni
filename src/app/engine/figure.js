@@ -131,7 +131,12 @@ function labelAt(it, pts, F, P, def = 'end') {
   if (it.side === 'right') n = [-n[0], -n[1]];
   let x, y, anchor;
   if (at === 'end') { x = p[0] + d[0] * 9; y = p[1] + d[1] * 9; const o = Math.abs(d[0]) > 0.6 ? d : n; anchor = Math.abs(o[0]) > 0.6 ? (o[0] > 0 ? 'start' : 'end') : 'middle'; y += Math.abs(d[0]) > 0.6 ? 4 : (d[1] > 0 ? 12 : -2); }
-  else { x = p[0] + n[0] * 10; y = p[1] + n[1] * 10; anchor = Math.abs(n[0]) > 0.6 ? (n[0] > 0 ? 'start' : 'end') : 'middle'; y += Math.abs(n[0]) > 0.6 ? 4 : (n[1] > 0 ? 11 : -1); }
+  else {
+    // Beside a sloping line, the corner of the text nearest the line needs more room than on a level or
+    // upright one, whatever the font: up to 16 px out at 45°, 10 px for level and upright lines.
+    const off = 10 + 12 * Math.abs(n[0] * n[1]);
+    x = p[0] + n[0] * off; y = p[1] + n[1] * off; anchor = Math.abs(n[0]) > 0.6 ? (n[0] > 0 ? 'start' : 'end') : 'middle'; y += Math.abs(n[0]) > 0.6 ? 4 : (n[1] > 0 ? 11 : -1);
+  }
   return label(text, x, y, it, it.anchor || anchor);
 }
 const pathOf = (pts, F) => pts.map((p, i) => `${i ? 'L' : 'M'}${r2(F.X(p[0]))} ${r2(F.Y(p[1]))}`).join(' ');
