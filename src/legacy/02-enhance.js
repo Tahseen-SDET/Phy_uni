@@ -39,7 +39,7 @@ function quizFor(c){const own=(deepPack(c).terms||[]).slice(),r=qRand(qHash(stat
   for(const o of sh(own.filter(x=>x[0]!==t[0])).concat(sh(glob))){if(dist.length>=2)break;if(seen.has(o[0])||o[1]===t[1])continue;seen.add(o[0]);dist.push(o)}
   const opts=sh([t].concat(dist)),ix=byTerm?1:0;
   return {q:byTerm?'Which description best matches “'+t[0]+'”?':'Which term is described here: “'+t[1]+'”?',opts:opts.map(o=>o[ix]),ans:opts.indexOf(t)}})}
-function addQuickCheck(v){if(v.querySelector('#quickCheck'))return;const items=quizFor(currentWeek());if(items.length<2)return;
+function addQuickCheck(v){if(v.querySelector('#quickCheck'))return;if(window.PU&&PU.weekHasPack&&PU.weekHasPack())return;const items=quizFor(currentWeek());if(items.length<2)return;
  const k=state.year+':'+state.week,sv=XS.quiz[k];QC={key:k,items,got:0,done:0};
  const sec=document.createElement('section');sec.id='quickCheck';sec.className='card pad section';
  sec.innerHTML='<div class="eyebrow">QUICK CHECK · KEY TERMS</div><h2>Check your understanding</h2><p class="muted small">Choose the best match and get instant feedback. This checks key vocabulary for this chapter\'s model, not full understanding, so still explain your reasoning in your notebook.</p>'+items.map((it,i)=>'<div class="qc-q"><strong>'+(i+1)+'. '+esc(it.q)+'</strong><div class="qc-opts">'+it.opts.map((o,j)=>'<button type="button" class="qc-opt" data-qc="'+i+':'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="qc-fb" aria-live="polite"></div></div>').join('')+'<div class="qc-total small muted">'+(sv?'Last score: '+sv.score+'/'+sv.total:'')+'</div>';

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { build } from 'esbuild';
+import zlib from 'node:zlib';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const r = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -15,7 +16,18 @@ const pkg = JSON.parse(r('package.json'));
 
 // ---------- 1. Legacy data tables (content/legacy/*.json) as script constants ----------
 const order = JSON.parse(r('content/legacy/_order.json'));
-const dataJs = order.map(n => `const ${n}=${r(`content/legacy/${n}.json`)};`).join('\n');
+const legacyTables = order.map(n => [n, r(`content/legacy/${n}.json`).trim()]);
+const dataJs = legacyTables.map(([n, j]) => `const ${n}=${j};`).join('\n');
+// Hosted site (plan P1): tables that only the template pages use (other years' classes, the textbook for weeks
+// without a pack, the Animation Lab and the Atlas) are a separate file, fetched after start-up. Until it
+// arrives they are empty, and those pages wait for it (main.js). Week packs, the home page and the year
+// view never read them.
+const TEMPLATE_TABLES = ['TOPIC_FOCUS', 'VISUAL_TEXT', 'LESSONS', 'DEEP_LIBRARY', 'ATLAS', 'EXTRA_EXAMPLES', 'TOPIC_EXAMPLE_BANK',
+  'SCIENCE_GUIDE', 'VISUAL_META', 'EARLY_EXAMPLES', 'EARLY_TERMS', 'WEEK_VISUAL', 'CLASS_ANIMATION_GUIDE',
+  'RESEARCH_ANIMATION_GUIDE', 'RESEARCH_LENSES', 'SIM_STEPS'];
+for (const t of TEMPLATE_TABLES) if (!order.includes(t)) throw new Error('Unknown template table ' + t);
+const dataJsSite = legacyTables.map(([n, j]) => TEMPLATE_TABLES.includes(n) ? `var ${n}=${j.startsWith('[') ? '[]' : '{}'};` : `const ${n}=${j};`).join('\n');
+const templatesJson = JSON.stringify(Object.fromEntries(legacyTables.filter(([n]) => TEMPLATE_TABLES.includes(n)).map(([n, j]) => [n, JSON.parse(j)])));
 
 // ---------- 2. Legacy code parts, in order ----------
 const legacyParts = fs.readdirSync(path.join(ROOT, 'src/legacy'))
@@ -56,23 +68,33 @@ function collectContent() {
 }
 const safeJson = v => JSON.stringify(v).replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 
-// ---------- 4. KaTeX stylesheet with fonts inlined (woff2 only) ----------
-function katexCss() {
+// ---------- 4. KaTeX stylesheet (woff2 only) ----------
+// Single file: fonts inlined. Hosted site (plan P2): fonts are separate, content-hashed files; a browser only
+// downloads a font when maths on the page uses it, and the service worker keeps it for offline use.
+const hash = data => crypto.createHash('sha256').update(data).digest('hex').slice(0, 10);
+const siteAssets = {};            // served path -> Buffer or string
+function katexCss(mode) {
   const dir = path.join(ROOT, 'node_modules/katex/dist');
   let css = fs.readFileSync(path.join(dir, 'katex.min.css'), 'utf8');
   // Drop rarely used families (calligraphic, fraktur, sans, script, typewriter) to keep the single file small.
   css = css.replace(/@font-face\{font-display:block;font-family:KaTeX_(Caligraphic|Fraktur|SansSerif|Script|Typewriter);[^}]*\}/g, '');
-  css = css.replace(/src:url\((fonts\/[^)]+\.woff2)\) format\("woff2"\)(,url\([^)]+\) format\("woff"\))?(,url\([^)]+\) format\("truetype"\))?/g,
-    (_, f) => `src:url(data:font/woff2;base64,${fs.readFileSync(path.join(dir, f)).toString('base64')}) format("woff2")`);
-  return css;
+  return css.replace(/src:url\((fonts\/[^)]+\.woff2)\) format\("woff2"\)(,url\([^)]+\) format\("woff"\))?(,url\([^)]+\) format\("truetype"\))?/g, (_, f) => {
+    const data = fs.readFileSync(path.join(dir, f));
+    if (mode === 'inline') return `src:url(data:font/woff2;base64,${data.toString('base64')}) format("woff2")`;
+    const name = `assets/${path.basename(f, '.woff2')}.${hash(data)}.woff2`;
+    siteAssets[name] = data;
+    return `src:url(${name}) format("woff2")`;
+  });
 }
 
-// ---------- 5. Bundle the v4 app modules ----------
-async function appBundle() {
+// ---------- 5. Bundle the v4 app modules (minified) ----------
+// Hosted site: KaTeX is left out of the bundle (src/app/core/katex-lazy.js stands in) and served as its own file.
+const lazyKatex = { name: 'lazy-katex', setup(b) { b.onResolve({ filter: /^katex$/ }, () => ({ path: path.join(ROOT, 'src/app/core/katex-lazy.js') })); } };
+async function appBundle(site) {
   if (noApp || !exists('src/app/main.js')) return '';
   const res = await build({
     entryPoints: [path.join(ROOT, 'src/app/main.js')], bundle: true, format: 'iife', write: false,
-    target: ['es2019'], minify: false, legalComments: 'none', charset: 'utf8'
+    target: ['es2019'], minify: true, legalComments: 'none', charset: 'utf8', plugins: site ? [lazyKatex] : []
   });
   return res.outputFiles[0].text;
 }
@@ -80,17 +102,19 @@ async function appBundle() {
 const head = r('src/legacy/head.html')
   .replace(/<title>[^<]*<\/title>/, `<title>Pocket Uni · Physics Universe Academy v${pkg.version}</title>`);
 const body = r('src/legacy/body.html');
-const css = r('src/legacy/legacy.css') + (noApp ? '' : '\n' + (exists('src/app/styles.css') ? r('src/app/styles.css') : '') + '\n' + katexCss());
-const app = await appBundle();
+const baseCss = r('src/legacy/legacy.css') + (noApp ? '' : '\n' + (exists('src/app/styles.css') ? r('src/app/styles.css') : ''));
+const css = baseCss + (noApp ? '' : '\n' + katexCss('inline'));
+const app = await appBundle(false);
 const content = noApp ? null : collectContent();
 
-function page(c) {
+// opts (hosted site): its own CSS, legacy data, app bundle, and the KaTeX file to load alongside the page.
+function page(c, opts = {}) {
   return [
   head.trimEnd(),
-  '<style>', css, '</style></head><body>' + body.trimEnd(),
+  '<style>', opts.css || css, '</style>' + (opts.katex ? `<meta name="pu-katex" content="${opts.katex}">` : '') + '</head><body>' + (opts.early || '') + body.trimEnd(),
   c ? `<script type="application/json" id="pu-content">${safeJson(c)}</script>` : '',
-  '<script>', dataJs, legacyJs, '</script>',
-  app ? `<script>${app}</script>` : '',
+  '<script>', opts.dataJs || dataJs, legacyJs, '</script>',
+  (opts.app || app) ? `<script>${opts.app || app}</script>` : '',
   '<script>', bootJs, '</script>',
   '</body></html>'
   ].filter(Boolean).join('\n');
@@ -99,7 +123,7 @@ const html = page(content);
 
 // Hosted site (plan 0.3): embed only a small index of the week packs; each year's packs are a separate
 // file, loaded when first needed and then kept offline by the service worker. Names carry a content hash.
-function siteContent() {
+async function siteContent() {
   if (!content) return { html, files: {} };
   const byYear = {};
   for (const p of Object.values(content.weeks)) (byYear[p.year] = byYear[p.year] || []).push(p);
@@ -111,19 +135,40 @@ function siteContent() {
     files[name] = json; weekFiles[year] = name;
   }
   const weekIndex = Object.values(content.weeks).map(p => ({ id: p.id, year: p.year, week: p.week, title: p.title, covers: p.covers || [], status: (p.review && p.review.status) || 'draft' }));
-  return { html: page({ ...content, weeks: {}, weekIndex, weekFiles }), files };
+  const templatesFile = `content/templates.${hash(templatesJson)}.json`;
+  files[templatesFile] = templatesJson;
+  const katexJs = fs.readFileSync(path.join(ROOT, 'node_modules/katex/dist/katex.min.js'), 'utf8');
+  const katexFile = `assets/katex.${hash(katexJs)}.js`;
+  siteAssets[katexFile] = katexJs;
+  // Start downloading the learner's own year as soon as the page begins to arrive, not after the app has started.
+  const early = `<script>(function(){try{var F=${JSON.stringify(weekFiles)},P=JSON.parse(localStorage.getItem('pu-profiles-v1')||'null'),a=(P&&P.active)||'main',`
+    + `s=JSON.parse(localStorage.getItem(a==='main'?'pu-academy-v2':'pu-academy-v2:'+a)||'{}'),f=s&&F[s.year];`
+    + `if(f){window.__puEarly={year:s.year,file:f,res:fetch(f,{priority:'low'})};window.__puEarly.res.catch(function(){})}}catch(e){}})()</script>`;
+  const opts = { css: baseCss + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, early };
+  return { html: page({ ...content, weeks: {}, weekIndex, weekFiles, templatesFile }, opts), files };
 }
 
 fs.mkdirSync(path.join(ROOT, 'dist/site'), { recursive: true });
 const outName = noApp ? 'dist/legacy-parity.html' : 'dist/Pocket_Uni.html';
 fs.writeFileSync(path.join(ROOT, outName), html);
 if (!noApp) {
-  const site = siteContent();
-  fs.rmSync(path.join(ROOT, 'dist/site/content'), { recursive: true, force: true });
-  fs.mkdirSync(path.join(ROOT, 'dist/site/content'), { recursive: true });
+  const site = await siteContent();
+  for (const d of ['content', 'assets']) {
+    fs.rmSync(path.join(ROOT, 'dist/site', d), { recursive: true, force: true });
+    fs.mkdirSync(path.join(ROOT, 'dist/site', d), { recursive: true });
+  }
   for (const [name, json] of Object.entries(site.files)) fs.writeFileSync(path.join(ROOT, 'dist/site', name), json);
+  for (const [name, data] of Object.entries(siteAssets)) fs.writeFileSync(path.join(ROOT, 'dist/site', name), data);
   fs.writeFileSync(path.join(ROOT, 'dist/site/index.html'), site.html);
-  console.log(`Site: index.html ${(Buffer.byteLength(site.html) / 1024).toFixed(0)} KB + ${Object.keys(site.files).length} year file(s)`);
+  // Speed budgets (plans P1 and P6): what a phone must download and run before the app can start.
+  const startJs = [...site.html.matchAll(/<script>([\s\S]*?)<\/script>/g)].reduce((n, m) => n + Buffer.byteLength(m[1]), 0);
+  const pageGz = zlib.gzipSync(site.html, { level: 6 }).length;
+  const BUDGET = { startJs: 600 * 1024, pageGz: 400 * 1024 };
+  console.log(`Site: index.html ${(Buffer.byteLength(site.html) / 1024).toFixed(0)} KB (${(pageGz / 1024).toFixed(0)} KB compressed; start-up JavaScript ${(startJs / 1024).toFixed(0)} KB) + ${Object.keys(site.files).length} content file(s) + ${Object.keys(siteAssets).length} asset(s)`);
+  const over = [];
+  if (startJs > BUDGET.startJs) over.push(`start-up JavaScript ${(startJs / 1024).toFixed(0)} KB is over the ${BUDGET.startJs / 1024} KB budget`);
+  if (pageGz > BUDGET.pageGz) over.push(`the compressed page ${(pageGz / 1024).toFixed(0)} KB is over the ${BUDGET.pageGz / 1024} KB budget`);
+  if (over.length) { console.error('Speed budget: ' + over.join('; ')); process.exitCode = 1; }
   for (const f of fs.readdirSync(path.join(ROOT, 'public'))) {
     let data = fs.readFileSync(path.join(ROOT, 'public', f));
     if (f === 'sw.js') data = Buffer.from(String(data).replace('__VERSION__', pkg.version + '-' + Date.now().toString(36)));

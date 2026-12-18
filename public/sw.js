@@ -10,6 +10,17 @@ self.addEventListener('fetch', e => {
   // The Python lab (./python/) has its own offline worker; leave its pages and files alone.
   if (url.pathname.startsWith(new URL('./python/', self.registration.scope).pathname)) return;
   // Network first for the page (so updates arrive), cache first for everything else.
-  if (req.mode === 'navigate') { e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; }).catch(() => caches.match('./index.html'))); return; }
+  if (req.mode === 'navigate') {
+    // Network first, so updates arrive. On a slow or flaky connection the saved copy opens after 4 s
+    // instead of waiting; the download carries on and is used next time.
+    const net = fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return r; });
+    e.waitUntil(net.then(() => {}, () => {}));
+    e.respondWith(caches.match('./index.html').then(saved => {
+      if (!saved) return net;
+      // A server error also opens the saved copy.
+      return Promise.race([net.then(r => r.ok ? r : saved, () => saved), new Promise(res => setTimeout(() => res(saved), 4000))]);
+    }));
+    return;
+  }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r; })));
 });

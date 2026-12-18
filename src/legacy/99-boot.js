@@ -2,3 +2,4 @@
 setupModernUI();
 installScrollAndHelp();
 draw();
+try{performance.mark('pu:ready')}catch(e){}

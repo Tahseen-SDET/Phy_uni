@@ -1,6 +1,6 @@
 // Pocket Uni v4 entry point. Runs after the legacy v3.6 app code and before the first draw().
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
-import { loadContent, content, pack, ensureYears } from './core/content.js';
+import { loadContent, content, pack, ensureYears, templatesReady, ensureTemplates, visibleIndexed } from './core/content.js';
 import * as store from './core/store.js';
 import { tex } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
@@ -32,7 +32,10 @@ const PU = window.PU = {
   problems: { instance: problemInstance },
   tutor, family, sync, problemSets,
   simReadout: readoutFor,
-  simCaption: captionFor
+  simCaption: captionFor,
+  ensureTemplates, templatesReady,
+  // This week has a pack (loaded or still downloading), so the template quick check is not built.
+  weekHasPack: () => !!visibleIndexed(state.year, state.week)
 };
 
 // The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.
@@ -106,8 +109,28 @@ function after(view) {
   } catch (e) { console.error('Pocket Uni enhancement failed on', view, e); }
 }
 
+// Pages built from the template tables (hosted site: a separate file, see core/content.js).
+function needsTemplates(view) {
+  if (view === 'lab' || view === 'atlas') return true;
+  return (view === 'class' || view === 'book') && !visibleIndexed(state.year, state.week);
+}
+function waitForTemplates() {
+  progressHeader();
+  cancelAnimationFrame(raf);
+  const view = state.view, v = document.getElementById('view-' + view);
+  v.innerHTML = '<div class="card pad section pu-wait" role="status"><p><strong>Opening this page…</strong></p><p class="small muted">Its lessons are still downloading. This only happens once; after that they work offline too.</p></div>';
+  ensureTemplates().then(ok => {
+    // If the learner has moved to a page that does not need the tables, leave that page alone.
+    if (state.view !== view || !needsTemplates(view)) return;
+    if (ok) { draw(); return; }
+    v.innerHTML = '<div class="card pad section" role="alert"><p><strong>This page could not be downloaded.</strong></p><p class="small muted">Check the internet connection, then try again.</p><button class="btn" data-pu-retry-templates>Try again</button></div>';
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-pu-retry-templates]')) draw(); });
+
 const legacyDraw = window.draw;
 window.draw = function () {
+  if (!templatesReady() && needsTemplates(state.view)) { waitForTemplates(); return; }
   if (PU.views[state.view]) {
     progressHeader();
     cancelAnimationFrame(raf);
@@ -141,4 +164,16 @@ Promise.all([store.initStore(PROFILES.active), ensureYears(startupYears())]).the
   ensureYears(Object.keys(store.get().reviewQueue || {}).map(pid => pid.split('-')[0])).then(r => { if (r.length && state.view === 'class') draw(); });
   if (document.readyState !== 'loading') draw();
   maybeFirstRun();
+  // Fetch the template tables once the start is over, so other years, the Lab and the Atlas open at once
+  // and work offline later (hosted site only).
+  // The maths library comes a moment earlier: the next page the learner opens probably has equations.
+  const later = window.requestIdleCallback || (f => setTimeout(f, 1500));
+  if (window.__puLoadKatex) {
+    setTimeout(() => later(() => window.__puLoadKatex(), { timeout: 2000 }), 300);
+    // Its main fonts too, a little later, so maths looks right offline even before the first lesson with
+    // equations has been opened (the service worker keeps them).
+    const fonts = ['16px KaTeX_Main', 'bold 16px KaTeX_Main', 'italic 16px KaTeX_Main', 'italic 16px KaTeX_Math', '16px KaTeX_Size1', '16px KaTeX_Size2', '16px KaTeX_AMS'];
+    setTimeout(() => later(() => fonts.forEach(f => document.fonts && document.fonts.load(f).catch(() => {})), { timeout: 6000 }), 2500);
+  }
+  if (!templatesReady()) setTimeout(() => later(() => ensureTemplates(), { timeout: 4000 }), 1200);
 });

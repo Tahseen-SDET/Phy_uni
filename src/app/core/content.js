@@ -21,7 +21,10 @@ export const yearReady = year => !C.weekFiles[year] || loaded.has(year);
 export function ensureYear(year) {
   if (yearReady(year)) return Promise.resolve(true);
   if (loading[year]) return loading[year];
-  loading[year] = fetch(C.weekFiles[year])
+  // The page may already have started this download (see the early script in tools/build.mjs).
+  const early = window.__puEarly;
+  const res = early && early.year === year && early.file === C.weekFiles[year] && !early.used ? (early.used = true, early.res) : fetch(C.weekFiles[year]);
+  loading[year] = res
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(packs => { for (const p of packs) C.weeks[`${p.year}:${p.week}`] = p; loaded.add(year); PROBLEM_INDEX = null; return true; })
     .catch(e => { console.warn('Could not load week packs for', year, e); return false; })
@@ -31,9 +34,31 @@ export function ensureYear(year) {
 export const yearLoading = year => !!loading[year];
 // Year files already fetched. On a first visit they arrive before the offline service worker takes over,
 // so they are fetched once more through it to be kept for offline use.
-export const loadedFiles = () => [...loaded].map(y => C.weekFiles[y]).filter(Boolean);
-if (typeof navigator !== 'undefined' && navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', () => { for (const f of loadedFiles()) fetch(f).catch(() => {}); });
+export const loadedFiles = () => [...loaded].map(y => C.weekFiles[y]).filter(Boolean).concat(templatesLoaded && C.templatesFile ? [C.templatesFile] : []);
+// The maths library and fonts loaded before the worker took over are fetched again the same way.
+if (typeof navigator !== 'undefined' && navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', () => {
+  const urls = new Set(loadedFiles());
+  const k = document.getElementById('pu-katex'); if (k) urls.add(k.getAttribute('src'));
+  try { for (const e of performance.getEntriesByType('resource')) if (/\/assets\//.test(e.name)) urls.add(e.name); } catch (e) {}
+  for (const f of urls) fetch(f).catch(() => {});
+});
 export function ensureYears(years) { return Promise.all([...new Set(years.filter(Boolean))].map(ensureYear)); }
+
+// ---------- template tables (hosted site only; plan P1) ----------
+// Tables that only the template pages read come as one file, fetched after start-up and kept offline by the
+// service worker. Until it arrives they are empty globals; pages that read them wait (see main.js).
+let templatesLoaded = false, templatesLoading = null;
+export const templatesReady = () => !C.templatesFile || templatesLoaded;
+export function ensureTemplates() {
+  if (templatesReady()) return Promise.resolve(true);
+  if (templatesLoading) return templatesLoading;
+  templatesLoading = fetch(C.templatesFile)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(t => { for (const [k, v] of Object.entries(t)) window[k] = v; templatesLoaded = true; return true; })
+    .catch(e => { console.warn('Could not load the template tables', e); return false; })
+    .finally(() => { templatesLoading = null; });
+  return templatesLoading;
+}
 
 // ---------- packs ----------
 const showDrafts = () => store.isReady() ? store.get().settings.showDrafts !== false : true;

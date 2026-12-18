@@ -7,7 +7,7 @@ A physics school and university in one offline web app, from Nursery to PhD. Ver
 ```
 npm install          # once
 npm run check        # validate content, run unit tests, build
-npm run e2e          # browser smoke test (needs Python + Playwright)
+npm run e2e          # browser tests (needs Python + Playwright; the last one needs the Python lab, see below)
 ```
 
 The build writes two things to `dist/`:
@@ -63,25 +63,39 @@ public/         offline files for the hosted build
 
 The legacy app still draws every page. `src/app/main.js` loads first-class v4 content and learner data, wraps the legacy `draw()` to add four new views (Exams & Review, Data & Labs, Research & Thesis, Transcript), and enhances legacy pages after each render. `renderClass()` and `renderBook()` hand over to the week-pack pages whenever a pack exists for that week.
 
+## Speed (hosted site)
+
+The hosted site keeps start-up small. The single file still carries everything inline.
+
+- **Template tables.** The 16 legacy tables that only template weeks, the lab and the atlas use are in `content/templates.<hash>.json`. They load in the background about a second after start; a page that needs them sooner shows "Opening this page…" and opens when they arrive. The list is `TEMPLATE_TABLES` in `tools/build.mjs`. Before adding a table to it, check that every page that does not need templates still works without it (`e2e/allviews.py dist/site`).
+- **Maths.** KaTeX (`assets/katex.<hash>.js`) and its fonts (`assets/KaTeX_*.woff2`) are separate cached files. Until KaTeX arrives, about a third of a second after start, maths shows as its source text (`src/app/core/katex-lazy.js`). The main maths fonts are fetched a little later, so maths looks right offline after one visit.
+- **Week packs.** A small script at the top of the page asks for the learner's own year at low priority before the app code runs.
+- **Offline and slow networks.** The service worker serves the saved page if the network takes longer than 4 seconds.
+- **Animations** pause while they are off screen or the tab is hidden.
+
+Budgets: `npm run build` fails if the hosted page's start-up JavaScript is over 600 KB or the compressed page is over 400 KB. `python3 e2e/perf.py dist/site --budget` fails if, on a mid-range phone (4× slower CPU, fast 4G), a first visit is not ready within 3 s or has not loaded the Grade 9 weeks within 4 s, a returning visit is not ready within 1.5 s, or a class day takes over 1 s to open. Without `--budget` it prints the timings for a desktop, a mid-range phone and a slow phone (6× slower CPU, 3G).
+
 ## Tests
 
 | Command | Checks |
 | --- | --- |
 | `npm run validate` | Schema, recomputes every numeric answer from its `check` expression, units, graph loops, ids, syllabus titles |
-| `npm test` | 28 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations |
+| `npm test` | 50 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations |
 | `python3 e2e/smoke.py dist/Pocket_Uni.html` | 33 end-to-end checks across every v4 feature, desktop and phone |
 | `python3 e2e/migration.py dist/Pocket_Uni.html` | Upgrade safety: a save made by the real v3.6 app is kept as a safety copy before conversion and restores through Import; a backup exported by the real v3.6 app imports with nothing lost |
 | `python3 e2e/phone.py dist/site` | Phone check of the hosted build, emulating an Android phone and an iPhone: fits the screen, installs to the home screen, starts offline, and records with the motion sensor (including the motion-permission prompt) |
 | `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers all 432 Grade 9 problems through the UI and confirms each is accepted |
-| `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors |
+| `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors. With `dist/site`, also checks that a page needing the template tables waits for them and then opens |
+| `python3 e2e/a11y.py dist/Pocket_Uni.html` | Accessibility (axe, WCAG 2.1 A and AA): 15 screens, including all five Grade 9 class days and the book tabs, in light and dark themes |
+| `python3 e2e/perf.py dist/site --budget` | Speed budgets on a mid-range phone (see Speed above) |
 | `python3 e2e/tutor.py dist/Pocket_Uni.html` | AI tutor against a stand-in API: PIN and key, what the tutor is told, answer-leak guard, limits, errors, offline, parent view |
 | `python3 e2e/sync.py dist/site` | Drive sync between two devices against a stand-in Google Drive: merging, the different-learner guard, parent view, expired sign-in |
 | `python3 e2e/psets.py dist/Pocket_Uni.html` | BSc problem sets: due date, marking, late flag, transcript |
 | `python3 e2e/viva.py dist/Pocket_Uni.html` | Recorded viva with a fake microphone: record, play back, self-mark, delete, refused microphone |
 | `python3 e2e/lab.py dist/site` | Python lab: opens the starter notebook, works offline, leaves the app's offline support intact (`RUN_KERNEL=1` also runs the Python, as CI does) |
+| `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text, except the home page and settings, which have differed since the Grade 9 audit fixes (the other 32 views match) |
 
 The Python lab is built separately: `pip install jupyterlite-core==0.8.8 jupyterlite-pyodide-kernel==0.8.8 jupyter-server`, then `npm run lab` (after `npm run build`). CI does this on every push.
-| `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text |
 
 On Windows, type `python` where these docs say `python3` (for example `python tools/packs/build_packs.py`).
 

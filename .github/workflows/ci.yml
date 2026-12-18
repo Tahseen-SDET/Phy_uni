@@ -31,6 +31,10 @@ jobs:
       - run: python e2e/psets.py dist/Pocket_Uni.html
       - run: python e2e/day.py dist/Pocket_Uni.html
       - run: python e2e/viva.py dist/Pocket_Uni.html
+      # Plan P6: accessibility (axe, WCAG 2.1 A and AA) and speed budgets can't quietly get worse.
+      - run: python e2e/a11y.py dist/Pocket_Uni.html
+      - run: python e2e/allviews.py dist/site
+      - run: python e2e/perf.py dist/site --budget --profiles mid --runs 3
       - name: Build the Python lab (JupyterLite)
         run: pip install jupyterlite-core==0.8.8 jupyterlite-pyodide-kernel==0.8.8 jupyter-server && bash tools/build_lab.sh
       - run: python e2e/lab.py dist/site
