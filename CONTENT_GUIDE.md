@@ -4,7 +4,7 @@ Every week of the syllabus can have a **week pack**: its own lesson, problems, i
 
 ## Status of the Grade 9 packs
 
-All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Eight main-path weeks are written to the deeper standard: C1–C7 and A3. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
@@ -47,7 +47,7 @@ You can also edit the JSON files directly; if you do, stop using `build_packs.py
 - A pack keeps its id for ever, so learners' answers stay with it: C1 is still `g9-w01`, because it was first written as week 1. The unit files still use those first week numbers.
 - A week that left the main path is an Extra week, numbered 100 + its first week number, and marked `"extra": true`.
 - A pack written for a new slot (stages 4c–4e: T1, A1, T2, T3, A6, C12, C13, A7, A8, C16) will take the slot's code as its id, such as `g9-t1`; the builder and validator get that support with the first such week.
-- Saved progress keyed by week number moved once when the order changed (`reorderLegacy` and `reorderV4` in `src/app/core/migrate.js`); any further change to the order needs another such step.
+- Saved progress keyed by week number moves with the order (`reorderLegacy` and `reorderV4` in `src/app/core/migrate.js`). Each change of order is a step in the file's `steps` list, with a map from old week to new; a save is stamped with the order it was written in (`g9Order`) and moved through every later step. The order is now 3: stage 4b brought in the new 36 weeks, and stage 4c moved A3 to after C6, so that frames and pseudo force build on Newton's second law. A further change only needs one more step.
 
 ## Writing a new year
 
@@ -99,7 +99,7 @@ Reflect is the same every day: one written reflection (the day's only Save butto
 | sketch | picks a graph shape | `shapes`, `answer`, `axes` |
 | explain | writes, then self-marks against a rubric | `model`, `rubric` |
 
-All problems take 2–4 `hints`; the last rung should be the full solution. Version-2 packs need exactly four. Version 2 adds `vector` (draw an arrow) and `multi` (a context with parts): see Deeper weeks below.
+All problems take 2–4 `hints`; the last rung should be the full solution. Version-2 packs need exactly four. Version 2 adds `vector` (draw an arrow), `fbd` (draw a free-body diagram) and `multi` (a context with parts): see Deeper weeks below.
 
 ## Deeper weeks (pack version 2)
 
@@ -160,6 +160,7 @@ An **explorable figure**, `EXPLORE(params, figure, readout=…)`, adds sliders: 
 | Multi-part problems | `M(context, [part, part, …], figure=…, table=…)`: 2–4 parts, each an ordinary problem with its own hints; ids end `-p12a`, `-p12b` |
 | Drawing an arrow | `V(diff, outcome, prompt, grid, x, y, hints, solution, given=…, wrongs=…)`: the learner drags the arrow's tip (or uses the arrow keys); `x`, `y` are its parts in grid squares; `wrongs` give feedback for expected mistakes |
 | Answers from the learner's data | `DATA(...)`, above |
+| Free-body diagrams | `FBD(diff, outcome, prompt, object, forces, distractors, hints, solution, sizes=…, surface=…)`: the learner adds each force acting on the object, picks its direction and a size from 1 to 5, and leaves out the distractors. `forces` are `(id, label, dir, size)` with `dir` up, down, left or right; `distractors` are `(id, label, why[, misconception])`, such as a third-law partner that acts on something else or a “force of motion”; `sizes` are relations the learner's sizes must keep, such as `("normal", "=", "weight")` or `("pull", ">", "friction")`; `surface` draws a `"floor"` or a `"rope"`. Feedback names the first problem: a distractor, a missing force, a wrong direction, then the sizes |
 
 ## Problem sets (BSc and above)
 

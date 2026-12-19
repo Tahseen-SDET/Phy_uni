@@ -12,102 +12,674 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
     "dyn.circular"
   ],
   "prerequisites": [
-    "dyn.newton2",
-    "kin.speed"
+    "kin.speed",
+    "kin.vectors"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can explain why an object moving in a circle at constant speed is accelerating."
+      "text": "I can explain why an object moving round a circle at a steady speed is accelerating."
     },
     {
       "id": "o2",
-      "text": "I can calculate centripetal acceleration and force using $v^2/r$."
+      "text": "I can use $v = 2\\pi r/T$ to find the speed, the radius or the time for one turn."
     },
     {
       "id": "o3",
-      "text": "I can identify which real force provides the centripetal force."
+      "text": "I can say which way an object moves at any point on a circle, and which way it must be pulled."
     },
     {
       "id": "o4",
-      "text": "I can explain what happens when the centripetal force is removed."
+      "text": "I can predict the path an object takes when the pull towards the centre stops."
     }
   ],
   "hook": {
-    "question": "You whirl a ball on a string in a horizontal circle, then let go. Which way does the ball fly: straight outward along the string, or off along the edge of the circle? Sketch your prediction.",
-    "reveal": "It flies off in a straight line along the tangent: the direction it was moving at the moment you let go. There is no outward force; the string was pulling it inward all along."
+    "question": "You whirl a ball on a string in a flat circle above your head, then let go. Which way does the ball fly: straight outwards along the line of the string, or off along the edge of the circle? Sketch your prediction.",
+    "reveal": "It flies off in a straight line along the edge of the circle: the direction it was moving at the moment you let go. Nothing throws it outwards. The string was pulling it towards the centre all along, and once that pull stops, it simply carries on straight."
   },
-  "coreIdea": "An object moving in a circle at constant speed keeps changing direction, so its velocity keeps changing: it is accelerating. The acceleration points towards the centre of the circle and has size $a = v^2/r$.\n\nBy Newton's second law, this needs a resultant force towards the centre, the **centripetal force**, $F = mv^2/r$. It is not a new kind of force: tension, friction, gravity or a normal force supplies it. Take that force away and the object carries on in a straight line, as Newton's first law says.",
+  "coreIdea": "When an object goes round a circle at a steady speed, its direction keeps changing, so its velocity keeps changing: it is **accelerating**. This is **uniform circular motion**. Its speed is the distance round the circle divided by the time for one turn, $v = 2\\pi r/T$. At every moment it moves along the **tangent** to the circle, and something must pull it towards the centre to keep bending its path.",
   "explanation": [
-    "The velocity is always along the tangent to the circle. As the object goes round, the direction of the velocity turns, so the velocity changes.",
-    "The change in velocity always points towards the centre, so the acceleration does too: $a = v^2/r$.",
-    "By $F = ma$, a resultant force $F = mv^2/r$ must point towards the centre.",
-    "Identify which real force supplies it: the string's tension for a whirled ball, friction for a car on a bend, gravity for a satellite.",
-    "If that force is removed, nothing pulls the object inward, so it moves off along the tangent. The 'outward pull' you feel in a turning car is your own inertia, with the door pushing you inward."
+    "Uniform circular motion: a steady speed round a circle.",
+    "The direction keeps changing, so the velocity changes: the object is accelerating.",
+    "Speed round a circle: $v = 2\\pi r/T$, where $T$ is the time for one turn.",
+    "At each point, the object moves along the tangent to the circle.",
+    "A pull towards the centre keeps it on the circle; without it, it goes straight on along the tangent."
   ],
   "keyEquations": [
     {
-      "tex": "a = \\dfrac{v^2}{r}",
-      "meaning": "Centripetal acceleration, towards the centre."
-    },
-    {
-      "tex": "F = \\dfrac{mv^2}{r}",
-      "meaning": "Resultant force needed towards the centre."
-    },
-    {
       "tex": "v = \\dfrac{2\\pi r}{T}",
-      "meaning": "Speed from the period $T$ of one revolution."
+      "meaning": "Speed round a circle: circumference over the period."
+    },
+    {
+      "tex": "T = \\dfrac{1}{f}",
+      "meaning": "The period is one over the number of turns each second."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "An outward 'centrifugal force' pushes things away from the centre.",
-      "whyWrong": "Seen from the ground, there is no outward force. Objects tend to keep moving in a straight line; the only force is the inward one that bends their path. The outward 'push' you feel in a turning car is the door pushing you inward."
+      "claim": "An object moving at a steady speed has no acceleration.",
+      "whyWrong": "A change of direction is a change of velocity. Something going round a circle at a steady speed is accelerating all the time."
     },
     {
       "id": "m2",
-      "claim": "Centripetal force is an extra force to add to a free-body diagram.",
-      "whyWrong": "It is the name for the resultant inward force, and it is always provided by real forces you have already drawn: tension, friction, gravity or a normal force."
+      "claim": "Something going round a circle is thrown outwards, straight away from the centre.",
+      "whyWrong": "Nothing pushes it outwards. It tends to go straight on, and only an inward pull keeps it on the circle. Released, it moves off along the tangent, not straight out."
     },
     {
       "id": "m3",
-      "claim": "An object moving at constant speed has no acceleration.",
-      "whyWrong": "If its direction changes, its velocity changes, so it accelerates. Circular motion at constant speed is accelerated motion."
+      "claim": "Speed and velocity mean the same thing.",
+      "whyWrong": "Velocity is speed in a given direction. Two objects with the same speed can have different velocities if they move different ways."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Motion in a circle",
+      "text": "A stone whirled on a thread, the tip of a fan blade, a satellite round Earth, an athlete on a curved track: all move in circles. When the speed stays the same all the way round, we call it **uniform circular motion**. The speed is steady, but the direction is not: at each point, the object moves along the **tangent**, the line that just touches the circle there. Going round, that direction turns all the time. So two points on the circle can have the same speed but quite different velocities: on opposite sides, the object moves in exactly opposite directions.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.4,
+          -3.4,
+          3.4,
+          3.4
+        ],
+        "items": [
+          {
+            "circle": [
+              0,
+              0,
+              2
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              0,
+              0
+            ],
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1.6
+              ]
+            ],
+            "c": 1,
+            "label": "velocity",
+            "at": "end",
+            "dx": 8
+          },
+          {
+            "arrow": [
+              [
+                0,
+                2
+              ],
+              [
+                -1.6,
+                2
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                -2,
+                0
+              ],
+              [
+                -2,
+                -1.6
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                0,
+                -2
+              ],
+              [
+                1.6,
+                -2
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A circle with four arrows on it, each touching the circle and pointing anticlockwise: up on the right, left at the top, down on the left, right at the bottom.",
+        "caption": "Same speed all round, but the direction of the velocity keeps turning.",
+        "w": 240,
+        "h": 240
+      }
+    },
+    {
+      "heading": "Speed round a circle",
+      "text": "In one complete turn, the object travels the distance round the circle, its **circumference**, $2\\pi r$. If one turn takes a time $T$, called the **period**, the speed is distance divided by time: $v = 2\\pi r/T$. A bigger circle in the same time means a faster speed; the same circle in a shorter time does too. Try it below.",
+      "explore": {
+        "params": [
+          {
+            "id": "r",
+            "label": "Radius",
+            "min": 0.5,
+            "max": 2.5,
+            "step": 0.5,
+            "value": 1.5,
+            "unit": "m"
+          },
+          {
+            "id": "T",
+            "label": "Time for one turn",
+            "min": 2,
+            "max": 6,
+            "step": 1,
+            "value": 3,
+            "unit": "s"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -3.4,
+            -3.2,
+            4.2,
+            4.2
+          ],
+          "items": [
+            {
+              "circle": [
+                0,
+                0,
+                "=r"
+              ],
+              "c": 4
+            },
+            {
+              "dot": [
+                0,
+                0
+              ],
+              "c": 4
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=r",
+                  0
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "text": "r",
+              "at": [
+                "=r/2",
+                0.35
+              ],
+              "c": 4
+            },
+            {
+              "dot": [
+                "=r",
+                0
+              ],
+              "c": 1
+            },
+            {
+              "arrow": [
+                [
+                  "=r",
+                  0
+                ],
+                [
+                  "=r",
+                  "=0.4*2*pi*r/T"
+                ]
+              ],
+              "c": 1,
+              "label": "v",
+              "at": "end",
+              "dx": 10
+            }
+          ],
+          "alt": "A circle whose radius follows the radius slider, with a dot on its right-hand edge and an upward velocity arrow whose length follows the speed.",
+          "w": 240,
+          "h": 240
+        },
+        "readout": [
+          {
+            "label": "Distance round",
+            "expr": "2*pi*r",
+            "unit": "m"
+          },
+          {
+            "label": "Speed",
+            "expr": "2*pi*r/T",
+            "unit": "m/s"
+          }
+        ],
+        "title": "Speed from radius and period",
+        "text": "Double the radius: the speed doubles. Halve the time for one turn: it doubles too."
+      }
+    },
+    {
+      "heading": "Turning means accelerating",
+      "text": "Velocity is speed in a given direction, so a change of direction is a change of velocity, even at a steady speed. Imagine an athlete running round a track with eight straight sides. She changes direction eight times each lap. Give the track more and more sides and each turn gets smaller, until the track is a circle and she changes direction at every moment. An object in uniform circular motion is accelerating all the time.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.2,
+          -3.0,
+          3.2,
+          3.0
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                2.033,
+                0.842
+              ],
+              [
+                0.842,
+                2.033
+              ],
+              [
+                -0.842,
+                2.033
+              ],
+              [
+                -2.033,
+                0.842
+              ],
+              [
+                -2.033,
+                -0.842
+              ],
+              [
+                -0.842,
+                -2.033
+              ],
+              [
+                0.842,
+                -2.033
+              ],
+              [
+                2.033,
+                -0.842
+              ],
+              [
+                2.033,
+                0.842
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                2.033,
+                0.892
+              ],
+              [
+                1.438,
+                1.438
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                -0.842,
+                2.033
+              ],
+              [
+                -1.438,
+                1.438
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                -2.033,
+                -0.842
+              ],
+              [
+                -1.438,
+                -1.438
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                0.842,
+                -2.033
+              ],
+              [
+                1.438,
+                -1.438
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "text": "8 turns a lap",
+            "at": [
+              0,
+              0
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "An eight-sided track with arrows along four of its sides, each pointing a different way round the track.",
+        "caption": "An eight-sided track turns eight times a lap; a circle turns all the time.",
+        "w": 240,
+        "h": 220
+      }
+    },
+    {
+      "heading": "The pull towards the centre",
+      "text": "If nothing acts on a moving object, it carries on in a straight line. To bend its path into a circle, something must keep pulling it towards the centre: the thread for a whirled stone, Earth's gravity for the Moon, the road's grip on the tyres for a car on a bend. Take the pull away and the object flies off along the tangent, in a straight line. That is why sparks from a grinding wheel fly off along the edge of the wheel.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -4.6,
+          -2.8,
+          3.0,
+          3.2
+        ],
+        "items": [
+          {
+            "circle": [
+              0,
+              0,
+              2
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              0,
+              2
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                0.8
+              ]
+            ],
+            "c": 2,
+            "label": "pull",
+            "at": "end",
+            "dx": 10
+          },
+          {
+            "arrow": [
+              [
+                0,
+                2
+              ],
+              [
+                -4.2,
+                2
+              ]
+            ],
+            "c": 1,
+            "label": "path after the thread breaks",
+            "at": "end",
+            "dy": -12,
+            "dash": true
+          }
+        ],
+        "alt": "A circle with a thread from the centre to a stone at the top. A short arrow from the stone points down to the centre, labelled pull; a long dashed arrow from the stone points left along the top edge.",
+        "caption": "While the thread pulls, the stone goes round. Cut it, and the stone goes straight on along the tangent.",
+        "w": 300,
+        "h": 240
+      }
+    },
+    {
+      "heading": "No outward force",
+      "text": "In a car turning sharply left, you feel thrown to the right, against the door. Nothing pushes you outwards. Your body tends to carry on in a straight line, while the car turns beneath you, so the door moves into you. The door then pushes you towards the centre of the turn, and you go round with the car. Water flung from a spinning wet umbrella behaves the same way: each drop leaves along the tangent, in the direction it was moving when it broke free, not straight out from the handle."
     }
   ],
   "workedExamples": [
     {
-      "title": "A car on a roundabout",
-      "situation": "An 800 kg car goes round a roundabout of radius 25 m at 15 m/s. Find its acceleration and the friction force needed.",
+      "title": "The tip of a fan blade",
+      "situation": "A ceiling fan's blades are 0.60 m long, and the fan turns 5 times each second. How fast does the tip of a blade move?",
       "steps": [
-        "$a = v^2/r = 225/25 = 9$ m/s².",
-        "$F = ma = 800 \\times 9 = 7200$ N, supplied by friction on the tyres."
+        {
+          "kind": "plan",
+          "text": "Find the time for one turn, then use $v = 2\\pi r/T$."
+        },
+        {
+          "kind": "choose",
+          "text": "Five turns a second, so one turn takes $T = 1/5 = 0.20$ s. The tip moves on a circle of radius $r = 0.60$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = 2\\pi \\times 0.60/0.20 \\approx 18.8$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "About 68 km/h: that is why you must never touch a turning fan."
+        }
       ],
-      "answer": "9 m/s² towards the centre; 7200 N"
+      "answer": "About 19 m/s",
+      "commonSlip": "Using 5 s as the period: 5 is the number of turns each second, not the time for one turn."
     },
     {
-      "title": "A ball on a string",
-      "situation": "A 0.2 kg ball on a 0.8 m string makes 2 revolutions every second. Find its speed and the tension (ignore gravity).",
+      "title": "Which way will it fly?",
+      "situation": "A girl whirls a stone anticlockwise on a thread, in a flat circle seen from above. The thread breaks when the stone is at the top of the circle. Which way does the stone move?",
       "steps": [
-        "$v = 2\\pi r f = 2\\pi \\times 0.8 \\times 2 \\approx 10.05$ m/s.",
-        "$T = mv^2/r = 0.2 \\times 101/0.8 \\approx 25$ N."
+        {
+          "kind": "plan",
+          "text": "Find which way the stone was moving at that moment."
+        },
+        {
+          "kind": "draw",
+          "text": "Going anticlockwise, at the top of the circle the stone is moving to the left.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -4.4,
+              -2.6,
+              3.0,
+              3.0
+            ],
+            "items": [
+              {
+                "circle": [
+                  0,
+                  0,
+                  2
+                ],
+                "c": 4
+              },
+              {
+                "arc": [
+                  [
+                    0,
+                    0
+                  ],
+                  300,
+                  350,
+                  2.5
+                ],
+                "c": 3
+              },
+              {
+                "text": "anticlockwise",
+                "at": [
+                  0,
+                  -0.3
+                ],
+                "c": 3
+              },
+              {
+                "dot": [
+                  0,
+                  2
+                ],
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    -3.8,
+                    2
+                  ]
+                ],
+                "c": 1,
+                "label": "moves off this way",
+                "at": "end",
+                "dy": -12,
+                "dash": true
+              }
+            ],
+            "alt": "A circle seen from above with an arc marked anticlockwise. A stone at the top has a dashed arrow pointing left along the top edge.",
+            "w": 280,
+            "h": 210
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Once the thread breaks, nothing pulls the stone towards the centre."
+        },
+        {
+          "kind": "solve",
+          "text": "It carries on in a straight line to the left, along the tangent at the top of the circle."
+        },
+        {
+          "kind": "check",
+          "text": "It does not fly upwards, straight out from the centre: nothing pushes it that way."
+        }
       ],
-      "answer": "About 10 m/s and 25 N",
-      "commonSlip": "Using $v = 2$ m/s (the number of revolutions per second) instead of the speed."
+      "answer": "To the left, along the tangent",
+      "commonSlip": "Saying it flies straight outwards, away from the centre."
     },
     {
-      "title": "Top speed on a bend",
-      "situation": "The tyres of a 1000 kg car can provide at most 6000 N of sideways friction. What is the fastest it can take a bend of radius 50 m?",
+      "title": "A steady speed, a changing velocity",
+      "situation": "A car goes round a roundabout at a steady 10 m/s. At the north side of the circle it is moving east; half a turn later, at the south side, it is moving west. By how much has its velocity changed?",
       "steps": [
-        "$mv^2/r \\le 6000$, so $v^2 \\le 6000 \\times 50/1000 = 300$.",
-        "$v \\le \\sqrt{300} \\approx 17.3$ m/s."
+        {
+          "kind": "plan",
+          "text": "Velocity has a direction, so take east as positive."
+        },
+        {
+          "kind": "choose",
+          "text": "First velocity: $+10$ m/s. Half a turn later: $-10$ m/s."
+        },
+        {
+          "kind": "solve",
+          "text": "Change in velocity $= -10 - (+10) = -20$ m/s: 20 m/s, towards the west."
+        },
+        {
+          "kind": "check",
+          "text": "The speed never changed, but the velocity changed by 20 m/s, so the car was accelerating all the way round."
+        }
       ],
-      "answer": "About 17 m/s (62 km/h)"
+      "answer": "20 m/s, towards the west",
+      "commonSlip": "Saying the velocity has not changed, because the speed is still 10 m/s."
+    },
+    {
+      "title": "The Moon's speed",
+      "situation": "The Moon goes round Earth on a nearly circular path of radius 384 000 km, once every 27.3 days. How fast does it move, in m/s?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Convert to metres and seconds, then use $v = 2\\pi r/T$."
+        },
+        {
+          "kind": "choose",
+          "text": "$r = 384\\,000 \\times 1000 = 3.84 \\times 10^8$ m."
+        },
+        {
+          "kind": "choose",
+          "text": "$T = 27.3 \\times 24 \\times 3600 \\approx 2.36 \\times 10^6$ s."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = 2\\pi \\times 3.84 \\times 10^8 / 2.36 \\times 10^6 \\approx 1020$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "About 1 km/s: fast, but the Moon's circle is enormous, so a lap still takes almost a month."
+        }
+      ],
+      "answer": "About 1020 m/s",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w08-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.circular",
+          "outcome": "o2",
+          "prompt": "Finish the calculation: how fast does the Moon move, in m/s?",
+          "answer": {
+            "value": 1023,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "2*pi*3.84e8/(27.3*24*3600)",
+          "hints": [
+            "$r = 3.84 \\times 10^8$ m.",
+            "$T = 27.3 \\times 24 \\times 3600 \\approx 2.36 \\times 10^6$ s.",
+            "$v = 2\\pi r/T$.",
+            "$v \\approx 1020$ m/s."
+          ],
+          "solution": "$v = 2\\pi \\times 3.84 \\times 10^8 / (2.36 \\times 10^6) \\approx 1020$ m/s."
+        }
+      }
     }
   ],
   "problems": [
@@ -117,41 +689,148 @@
       "difficulty": 1,
       "topic": "dyn.circular",
       "outcome": "o1",
-      "prompt": "A satellite moves round Earth in a circle at constant speed. Which way does its acceleration point?",
+      "prompt": "A toy train goes round a circular track at a steady speed. Which is true?",
+      "options": [
+        {
+          "text": "It is accelerating, because its direction keeps changing",
+          "correct": true,
+          "feedback": "Yes: a change of direction is a change of velocity."
+        },
+        {
+          "text": "It is not accelerating, because its speed stays the same",
+          "feedback": "Its direction changes, so its velocity changes.",
+          "misconception": "An object moving at a steady speed has no acceleration."
+        },
+        {
+          "text": "It is accelerating only when it speeds up or slows down",
+          "feedback": "A change of direction counts too.",
+          "misconception": "An object moving at a steady speed has no acceleration."
+        },
+        {
+          "text": "It is accelerating forwards, along the track",
+          "feedback": "That would make it go faster."
+        }
+      ],
+      "hints": [
+        "Is the train's speed changing?",
+        "No. Is its direction changing?",
+        "Yes: so is its velocity changing?",
+        "Yes: it is accelerating."
+      ],
+      "solution": "Its direction keeps changing, so its velocity changes: it is accelerating.",
+      "day": 1
+    },
+    {
+      "id": "g9-w08-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o3",
+      "prompt": "A stone is whirled round on a thread at a steady speed. Which way must the thread pull the stone?",
       "options": [
         {
           "text": "Towards the centre of the circle",
           "correct": true,
-          "feedback": "Yes: the change in velocity always points inward."
+          "feedback": "Yes: the pull bends the stone's path into a circle."
         },
         {
-          "text": "Nowhere: it is zero because the speed is constant",
-          "feedback": "Its direction is changing, so it is accelerating.",
-          "misconception": "An object moving at constant speed has no acceleration."
+          "text": "Away from the centre, outwards",
+          "feedback": "The thread can only pull towards your hand.",
+          "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
         },
         {
-          "text": "Outwards, away from Earth",
-          "feedback": "There is no outward force.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+          "text": "Forwards, along the stone's path",
+          "feedback": "That would speed the stone up."
         },
         {
-          "text": "Forwards along its path",
-          "feedback": "That would speed it up."
+          "text": "Backwards, against the stone's motion",
+          "feedback": "That would slow it down."
         }
       ],
       "hints": [
-        "Is the velocity changing?",
-        "Which way must the velocity be nudged to keep turning?"
+        "Where is your hand?",
+        "At the centre of the circle.",
+        "Which way can a thread pull?",
+        "Along itself, towards your hand: towards the centre."
       ],
-      "solution": "Towards the centre."
+      "solution": "The thread pulls the stone towards the centre.",
+      "day": 1
     },
     {
-      "id": "g9-w08-p2",
+      "id": "g9-w08-p3",
       "type": "numeric",
       "difficulty": 1,
       "topic": "dyn.circular",
       "outcome": "o2",
-      "prompt": "A runner goes round a bend of radius 32 m at 8 m/s. What is her centripetal acceleration?",
+      "prompt": "The tip of a clock's second hand is 0.10 m from the centre. How far does it travel in one turn?",
+      "answer": {
+        "value": 0.628,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*0.1",
+      "hints": [
+        "In one turn, the tip goes once round a circle.",
+        "The distance round a circle is $2\\pi r$.",
+        "$2\\pi \\times 0.10$.",
+        "About 0.63 m."
+      ],
+      "solution": "$2\\pi \\times 0.10 \\approx 0.63$ m.",
+      "day": 1
+    },
+    {
+      "id": "g9-w08-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A runner goes once round a circular track of radius 50 m in 40 s. What is her average speed?",
+      "answer": {
+        "value": 7.85,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*50/40",
+      "hints": [
+        "Find the distance round the track.",
+        "$2\\pi \\times 50 \\approx 314$ m.",
+        "Speed = distance ÷ time.",
+        "$314/40 \\approx 7.9$ m/s."
+      ],
+      "solution": "$v = 2\\pi \\times 50/40 \\approx 7.9$ m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-w08-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o1",
+      "prompt": "Riya explains why the Moon stays in orbit round Earth. Which line is wrong?",
+      "lines": [
+        "The Moon moves round Earth at a nearly steady speed.",
+        "Its direction changes all the time, so it is accelerating.",
+        "Earth's gravity pulls it towards Earth's centre.",
+        "An outward force balances that pull, so it doesn't fall."
+      ],
+      "wrong": 3,
+      "feedback": "There is no outward force. Gravity is the only pull, and it keeps bending the Moon's path into a circle: without it, the Moon would go off in a straight line.",
+      "hints": [
+        "Which line describes a force that isn't there?",
+        "What would happen if the pull towards Earth were balanced?",
+        "With no resultant pull, the Moon would go straight on.",
+        "Line 4: nothing pushes outwards; gravity alone bends its path."
+      ],
+      "solution": "Line 4: no outward force acts; gravity alone keeps bending the Moon's path.",
+      "day": 1
+    },
+    {
+      "id": "g9-w08-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o1",
+      "prompt": "An object moving at speed $v$ round a circle of radius $r$ has an acceleration of $v^2/r$, towards the centre. A runner goes round a bend of radius 32 m at 8.0 m/s. What is her acceleration?",
       "answer": {
         "value": 2,
         "unit": "m/s^2",
@@ -159,128 +838,89 @@
       },
       "check": "8^2/32",
       "hints": [
-        "$a = v^2/r$.",
+        "Use $a = v^2/r$.",
+        "$v^2 = 8.0^2 = 64$.",
         "$64/32$.",
-        "2 m/s².",
-        "a = 64/32 = 2 m/s²."
+        "2.0 m/s², towards the centre of the bend."
       ],
-      "solution": "a = 64/32 = 2 m/s²."
-    },
-    {
-      "id": "g9-w08-p3",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.circular",
-      "outcome": "o2",
-      "prompt": "A 0.5 kg ball moves in a horizontal circle of radius 1.2 m at 6 m/s. Ignoring gravity, what is the tension in the string?",
-      "answer": {
-        "value": 15,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "0.5*6^2/1.2",
-      "hints": [
-        "$F = mv^2/r$.",
-        "The tension provides it.",
-        "$0.5 \\times 36/1.2$.",
-        "15 N."
-      ],
-      "solution": "T = 0.5 × 36/1.2 = 15 N."
-    },
-    {
-      "id": "g9-w08-p4",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "dyn.circular",
-      "outcome": "o3",
-      "prompt": "What provides the centripetal force for a car turning on a flat road?",
-      "options": [
-        {
-          "text": "Friction between the tyres and the road",
-          "correct": true,
-          "feedback": "Yes: sideways friction on the tyres pushes the car towards the centre."
-        },
-        {
-          "text": "The engine",
-          "feedback": "The engine drives the car forward, not sideways."
-        },
-        {
-          "text": "Centrifugal force",
-          "feedback": "That points outward, and doesn't exist in the ground's frame.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
-        },
-        {
-          "text": "The car's weight",
-          "feedback": "Weight acts straight down."
-        }
-      ],
-      "hints": [
-        "Which real force can push the car sideways towards the centre?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Friction on the tyres."
-    },
-    {
-      "id": "g9-w08-p5",
-      "type": "choice",
-      "difficulty": 2,
-      "topic": "dyn.circular",
-      "outcome": "o4",
-      "prompt": "A stone is whirled in a horizontal circle on a string, which suddenly breaks. Seen from above, what path does the stone take?",
-      "options": [
-        {
-          "text": "A straight line along the tangent at the point of release",
-          "correct": true,
-          "feedback": "Yes: with no inward force, it keeps the velocity it had."
-        },
-        {
-          "text": "Straight outwards along the line of the string",
-          "feedback": "There is no outward force to push it that way.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
-        },
-        {
-          "text": "A wider circle",
-          "feedback": "Circles need an inward force."
-        },
-        {
-          "text": "A spiral inwards",
-          "feedback": "Nothing pulls it inwards any more."
-        }
-      ],
-      "hints": [
-        "Which way is the stone moving at the instant the string breaks?",
-        "Newton's first law: what happens with no resultant force?"
-      ],
-      "solution": "Along the tangent, in a straight line."
-    },
-    {
-      "id": "g9-w08-p6",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.circular",
-      "outcome": "o2",
-      "prompt": "A 1000 kg car goes round a bend of radius 40 m at 12 m/s. What friction force is needed?",
-      "answer": {
-        "value": 3600,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "1000*12^2/40",
-      "hints": [
-        "$F = mv^2/r$.",
-        "$1000 \\times 144/40$.",
-        "3600 N.",
-        "F = 1000 × 144/40 = 3600 N."
-      ],
-      "solution": "F = 1000 × 144/40 = 3600 N."
+      "solution": "$a = 64/32 = 2.0$ m/s², towards the centre.",
+      "day": 1,
+      "tier": "advanced"
     },
     {
       "id": "g9-w08-p7",
       "type": "numeric",
       "difficulty": 3,
       "topic": "dyn.circular",
+      "outcome": "o1",
+      "prompt": "A car goes round a circle of radius 20 m at a steady 10 m/s. Half a turn takes it from moving east to moving west. What is the size of its average acceleration over that half turn?",
+      "answer": {
+        "value": 3.18,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "20/(pi*20/10)",
+      "hints": [
+        "Find the change in velocity over half a turn.",
+        "From $+10$ to $-10$ m/s: a change of 20 m/s.",
+        "Find the time for half a turn: $\\pi r/v = \\pi \\times 20/10 \\approx 6.28$ s.",
+        "Average acceleration $= 20/6.28 \\approx 3.2$ m/s²."
+      ],
+      "solution": "$\\Delta v = 20$ m/s in $\\pi \\times 20/10 \\approx 6.28$ s, so the average acceleration is about 3.2 m/s².",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w08-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.circular",
       "outcome": "o2",
-      "prompt": "A washing-machine drum of radius 0.25 m spins 20 times per second. How fast does a point on the drum move?",
+      "prompt": "A child sits 3.0 m from the centre of a merry-go-round that turns once every 6.0 s. How fast does she move?",
+      "answer": {
+        "value": 3.14,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*3/6",
+      "hints": [
+        "Use $v = 2\\pi r/T$.",
+        "$r = 3.0$ m and $T = 6.0$ s.",
+        "$2\\pi \\times 3.0/6.0$.",
+        "About 3.1 m/s."
+      ],
+      "solution": "$v = 2\\pi \\times 3.0/6.0 \\approx 3.1$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w08-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A stone on a 0.50 m thread moves round a circle at 3.14 m/s. How long does one turn take?",
+      "answer": {
+        "value": 1,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*0.5/3.14",
+      "hints": [
+        "Rearrange $v = 2\\pi r/T$ for $T$.",
+        "$T = 2\\pi r/v$.",
+        "$2\\pi \\times 0.50/3.14$.",
+        "1.0 s."
+      ],
+      "solution": "$T = 2\\pi \\times 0.50/3.14 = 1.0$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w08-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "The drum of a washing machine has a radius of 0.25 m and spins 20 times each second. How fast does a point on the drum move?",
       "answer": {
         "value": 31.4,
         "unit": "m/s",
@@ -288,111 +928,605 @@
       },
       "check": "2*pi*0.25*20",
       "hints": [
-        "Distance in one revolution: $2\\pi r$.",
-        "Revolutions per second: 20.",
-        "$v = 2\\pi \\times 0.25 \\times 20$.",
-        "About 31.4 m/s."
+        "Find the time for one turn first.",
+        "$T = 1/20 = 0.050$ s.",
+        "$v = 2\\pi r/T = 2\\pi \\times 0.25/0.050$.",
+        "About 31 m/s."
       ],
-      "solution": "v = 2π × 0.25 × 20 ≈ 31.4 m/s."
+      "solution": "$T = 0.050$ s, so $v = 2\\pi \\times 0.25/0.050 \\approx 31$ m/s.",
+      "day": 2
     },
     {
-      "id": "g9-w08-p8",
+      "id": "g9-w08-p11",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A car goes round a circular test track at 20 m/s, and one lap takes 31.4 s. What is the radius of the track?",
+      "answer": {
+        "value": 100,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "20*31.4/(2*pi)",
+      "hints": [
+        "Rearrange $v = 2\\pi r/T$ for $r$.",
+        "$r = vT/2\\pi$.",
+        "$20 \\times 31.4/(2\\pi)$.",
+        "100 m."
+      ],
+      "solution": "$r = vT/(2\\pi) = 20 \\times 31.4/(2\\pi) = 100$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-w08-p12",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "Two children sit on the same merry-go-round: Anu near the edge and Bilal halfway to the centre. How do their speeds compare?",
+      "options": [
+        {
+          "text": "Anu moves twice as fast as Bilal",
+          "correct": true,
+          "feedback": "Yes: the same time per turn, but twice the radius, so twice the distance."
+        },
+        {
+          "text": "They move at the same speed, as they turn together",
+          "feedback": "They take the same time per turn, but Anu goes further.",
+          "misconception": "Speed and velocity mean the same thing."
+        },
+        {
+          "text": "Bilal moves faster, as he is nearer the middle",
+          "feedback": "His circle is smaller, so he covers less distance."
+        },
+        {
+          "text": "Anu moves four times as fast as Bilal",
+          "feedback": "Speed is proportional to the radius, not to its square."
+        }
+      ],
+      "hints": [
+        "Do they take the same time for one turn?",
+        "Yes: they turn together.",
+        "Who travels further each turn?",
+        "Anu, with twice the radius: twice the distance, so twice the speed."
+      ],
+      "solution": "Same period, twice the radius: Anu moves twice as fast.",
+      "day": 2
+    },
+    {
+      "id": "g9-w08-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "To keep an object of mass $m$ moving at speed $v$ round a circle of radius $r$, the pull towards the centre must be $mv^2/r$. A 0.50 kg ball moves in a flat circle of radius 1.2 m at 6.0 m/s. How hard must the string pull it?",
+      "answer": {
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.5*6^2/1.2",
+      "hints": [
+        "Use pull $= mv^2/r$.",
+        "$v^2 = 36$.",
+        "$0.50 \\times 36/1.2$.",
+        "15 N, towards the centre."
+      ],
+      "solution": "Pull $= 0.50 \\times 36/1.2 = 15$ N.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w08-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "Earth goes round the Sun on a nearly circular path of radius $1.5 \\times 10^{11}$ m, once a year (365 days). How fast does it move, in km/s?",
+      "answer": {
+        "value": 29.9,
+        "unit": "km/s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*1.5e11/(365*24*3600)/1000",
+      "hints": [
+        "Find the time for one turn in seconds.",
+        "$T = 365 \\times 24 \\times 3600 \\approx 3.15 \\times 10^7$ s.",
+        "$v = 2\\pi r/T$.",
+        "About $3.0 \\times 10^4$ m/s, or 30 km/s."
+      ],
+      "solution": "$v = 2\\pi \\times 1.5 \\times 10^{11}/(3.15 \\times 10^7) \\approx 30$ km/s.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w08-p15",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o3",
+      "prompt": "In the model, compare the teal arrow (the planet's motion) with the orange arrow (the star's pull). How do their directions compare?",
+      "options": [
+        {
+          "text": "At right angles: along the tangent, and to the centre",
+          "correct": true,
+          "feedback": "Yes: the motion follows the tangent, and the pull points to the centre."
+        },
+        {
+          "text": "The same way: both point along the planet's path",
+          "feedback": "The pull points to the star, not along the path."
+        },
+        {
+          "text": "Opposite ways: one points in and one points out",
+          "feedback": "The motion is along the edge of the circle, not outwards.",
+          "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
+        },
+        {
+          "text": "They point all sorts of ways as the planet goes round",
+          "feedback": "Watch for longer: the angle between them stays the same."
+        }
+      ],
+      "hints": [
+        "Watch the teal arrow: which way does it point compared with the circle?",
+        "Along the edge of the circle: the tangent.",
+        "Which way does the orange arrow point?",
+        "To the star at the centre: at right angles to the motion."
+      ],
+      "solution": "The motion is along the tangent and the pull towards the centre: always at right angles.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w08-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "Set the orbit radius to 1.4×. The pill shows the planet's speed as a multiple of its speed at radius 1. Using $v = 2\\pi r/T$, work out how many times as long one orbit takes as at radius 1, then check it with the other pill.",
+      "answer": {
+        "value": 1.66,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1.4/sqrt(1/1.4)",
+      "hints": [
+        "Rearrange $v = 2\\pi r/T$ for $T$: $T = 2\\pi r/v$.",
+        "Compared with radius 1, $T$ goes up in proportion to $r/v$.",
+        "The radius is 1.4 times as big and the speed is 0.85 times as big.",
+        "$1.4/0.85 \\approx 1.66$ times as long, as the pill shows."
+      ],
+      "solution": "$T \\propto r/v = 1.4/0.85 \\approx 1.66$: one orbit takes about 1.66 times as long.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w08-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o4",
+      "prompt": "An athlete swings a hammer round in a circle and lets go. Seen from above, which path does the hammer take?",
+      "options": [
+        {
+          "text": "A straight line along the tangent where it was released",
+          "correct": true,
+          "feedback": "Yes: with no pull towards the centre, it keeps the velocity it had."
+        },
+        {
+          "text": "A straight line outwards, away from the centre",
+          "feedback": "Nothing pushes it outwards.",
+          "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
+        },
+        {
+          "text": "A curve that keeps bending round, then straightens out",
+          "feedback": "Without the pull, nothing bends its path at all."
+        },
+        {
+          "text": "A spiral, getting closer to the athlete",
+          "feedback": "Nothing pulls it inwards any more."
+        }
+      ],
+      "hints": [
+        "Which way is the hammer moving at the instant she lets go?",
+        "Along the tangent.",
+        "Once she lets go, does anything pull it towards the centre?",
+        "No: so it goes straight on along the tangent."
+      ],
+      "solution": "Along the tangent, in a straight line (seen from above).",
+      "day": 3
+    },
+    {
+      "id": "g9-w08-p18",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o3",
+      "prompt": "What pulls a car towards the centre of the circle when it goes round a bend on a flat road?",
+      "options": [
+        {
+          "text": "The grip of the road on its tyres",
+          "correct": true,
+          "feedback": "Yes: sideways friction from the road pushes the car towards the centre."
+        },
+        {
+          "text": "The engine, pulling the car round",
+          "feedback": "The engine drives the car forwards, not sideways."
+        },
+        {
+          "text": "Its weight, pulling it towards the centre",
+          "feedback": "Weight acts straight down."
+        },
+        {
+          "text": "An outward force, balancing the turn",
+          "feedback": "Nothing pushes outwards.",
+          "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
+        }
+      ],
+      "hints": [
+        "Which things touch the car?",
+        "Only the road.",
+        "Which way can the road push the tyres, apart from up?",
+        "Sideways: the road's grip pulls the car round the bend."
+      ],
+      "solution": "The road's grip (friction) on the tyres.",
+      "day": 3
+    },
+    {
+      "id": "g9-w08-p19",
       "type": "explain",
       "difficulty": 2,
       "topic": "dyn.circular",
       "outcome": "o4",
       "prompt": "Explain why passengers in a car turning left feel pushed to the right, against the door.",
-      "model": "As the car turns left, the passengers' bodies tend to keep moving in a straight line (inertia, Newton's first law). The car turns left beneath them, so the right-hand door comes towards them. The door then pushes them to the left, providing the centripetal force that makes them follow the turn. There is no actual force pushing them right; what they feel is the door pushing inward.",
+      "model": "As the car turns left, the passengers' bodies tend to carry on in a straight line. The car turns beneath them, so the right-hand door moves into them. The door then pushes them to the left, towards the centre of the turn, so they go round with the car. Nothing actually pushes them to the right; what they feel is the door pushing them inwards.",
       "rubric": [
-        "Bodies tend to keep moving in a straight line (inertia).",
-        "The car turns beneath them, so the door moves into them.",
-        "The door pushes them towards the centre, providing the centripetal force.",
-        "No real outward force acts on them."
+        "Says their bodies tend to carry on in a straight line.",
+        "Says the car turns beneath them, so the door moves into them.",
+        "Says the door pushes them towards the centre of the turn.",
+        "Says no real force pushes them outwards."
       ],
       "hints": [
-        "Without any force, what path would a passenger follow?",
-        "What does the car do relative to that path?",
-        "Which object pushes the passenger, and in which direction?",
-        "So the felt 'push outward' is really the door pushing inward."
+        "With nothing acting on them, what path would the passengers take?",
+        "What does the car do compared with that path?",
+        "Which way does the door push them?",
+        "Does anything really push them to the right?"
       ],
-      "solution": "Inertia carries them straight; the door pushes them inward round the bend."
+      "solution": "They tend to go straight on; the door pushes them inwards. No outward force acts.",
+      "day": 3
+    },
+    {
+      "id": "g9-w08-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "The tyres of a 1000 kg car can grip the road with a sideways force of at most 6000 N. The pull needed to go round a bend of radius 50 m is $mv^2/r$. What is the fastest the car can take the bend?",
+      "answer": {
+        "value": 17.3,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(6000*50/1000)",
+      "hints": [
+        "Set the pull needed equal to the most the tyres can give: $mv^2/r = 6000$.",
+        "$v^2 = 6000 \\times 50/1000 = 300$.",
+        "$v = \\sqrt{300}$.",
+        "About 17 m/s."
+      ],
+      "solution": "$v^2 = 6000 \\times 50/1000 = 300$, so $v \\approx 17$ m/s (about 62 km/h).",
+      "day": 3,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w08-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "Two points on a turning wheel are 0.10 m and 0.30 m from the centre. The outer point moves at 6.0 m/s. How fast does the inner point move?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "6*0.1/0.3",
+      "hints": [
+        "Both points take the same time for one turn.",
+        "So speed is proportional to the radius.",
+        "The inner radius is a third of the outer one.",
+        "$6.0/3 = 2.0$ m/s."
+      ],
+      "solution": "Same period, so $v \\propto r$: $6.0 \\times 0.10/0.30 = 2.0$ m/s.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w08-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "Use your own table: plot the circumference (up) against the radius (across) and find the gradient of the best straight line through the origin. What is it?",
+      "answer": {
+        "value": 6.28,
+        "unit": "",
+        "tolerance": 0.03,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot circumference on the vertical axis and radius on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = circumference ÷ radius, from the line.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}, close to $2\\pi \\approx 6.28$: the distance round a circle is $2\\pi r$.",
+      "day": 4
+    },
+    {
+      "id": "g9-w08-p23",
+      "type": "multi",
+      "prompt": "A student timed a toy train going round a circular track of radius 0.80 m. She timed 10 laps three times.",
+      "table": {
+        "columns": [
+          [
+            "Trial",
+            ""
+          ],
+          [
+            "Time for 10 laps",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            31.2
+          ],
+          [
+            2,
+            31.6
+          ],
+          [
+            3,
+            31.4
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-w08-p23a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "dyn.circular",
+          "outcome": "o2",
+          "prompt": "What is the mean time for one lap?",
+          "answer": {
+            "value": 3.14,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "(31.2+31.6+31.4)/3/10",
+          "hints": [
+            "Find the mean time for 10 laps first.",
+            "$(31.2 + 31.6 + 31.4)/3 = 31.4$ s.",
+            "Divide by 10 for one lap.",
+            "3.14 s."
+          ],
+          "solution": "Mean of 10 laps $= 31.4$ s, so one lap takes 3.14 s."
+        },
+        {
+          "id": "g9-w08-p23b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.circular",
+          "outcome": "o2",
+          "prompt": "What is the train's speed?",
+          "answer": {
+            "value": 1.6,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "2*pi*0.8/3.14",
+          "hints": [
+            "Use $v = 2\\pi r/T$.",
+            "$r = 0.80$ m and $T = 3.14$ s.",
+            "$2\\pi \\times 0.80/3.14$.",
+            "1.6 m/s."
+          ],
+          "solution": "$v = 2\\pi \\times 0.80/3.14 = 1.6$ m/s."
+        }
+      ]
+    },
+    {
+      "id": "g9-w08-p24",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "Earth spins once a day, and its radius is about 6400 km. Estimate how fast a point on the equator moves, in m/s.",
+      "answer": {
+        "value": 470,
+        "unit": "m/s",
+        "factor": 3
+      },
+      "hints": [
+        "Round the numbers: $r \\approx 6 \\times 10^6$ m, and a day $\\approx 9 \\times 10^4$ s.",
+        "The distance round is about $6 \\times 6 \\times 10^6 \\approx 4 \\times 10^7$ m.",
+        "Speed $\\approx 4 \\times 10^7 / 9 \\times 10^4$.",
+        "About 400–500 m/s."
+      ],
+      "solution": "$v \\approx 2\\pi \\times 6.4 \\times 10^6 / 86\\,400 \\approx 470$ m/s: faster than a passenger jet.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w08-p25",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A coin sits 0.12 m from the centre of a turntable that takes 1.8 s for each turn. How fast does the coin move?",
+      "answer": {
+        "value": 0.419,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*0.12/1.8",
+      "hints": [
+        "Use $v = 2\\pi r/T$.",
+        "$r = 0.12$ m and $T = 1.8$ s.",
+        "$2\\pi \\times 0.12/1.8$.",
+        "About 0.42 m/s."
+      ],
+      "solution": "$v = 2\\pi \\times 0.12/1.8 \\approx 0.42$ m/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-w08-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "To find the time for one turn of a toy on a track, why is it better to time 10 turns and divide by 10 than to time just one turn?",
+      "model": "Starting and stopping a stopwatch by hand adds an error of a few tenths of a second, about the same however long you time for. Over one short turn, that is a large fraction of the time. Over 10 turns, the same error is spread across 10 turns, so the error in the time for one turn is ten times smaller.",
+      "rubric": [
+        "Says hand timing has a reaction-time error.",
+        "Says that error is about the same size however long you time.",
+        "Says over 10 turns it is a smaller fraction of the total.",
+        "Concludes the time for one turn is ten times more precise."
+      ],
+      "hints": [
+        "What error comes from starting and stopping a stopwatch by hand?",
+        "Does that error grow if you time for longer?",
+        "What fraction of 10 turns is it, compared with one turn?",
+        "What happens when you divide by 10?"
+      ],
+      "solution": "The reaction-time error stays the same, so spread over 10 turns it is ten times smaller per turn.",
+      "day": 4
+    },
+    {
+      "id": "g9-w08-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A bicycle wheel has a radius of 0.35 m. How many complete turns does it make while the bicycle travels 1.0 km?",
+      "answer": {
+        "value": 455,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1000/(2*pi*0.35)",
+      "hints": [
+        "Each turn moves the bicycle forward by the wheel's circumference.",
+        "$2\\pi \\times 0.35 \\approx 2.2$ m.",
+        "Number of turns = distance ÷ circumference.",
+        "$1000/2.2 \\approx 455$."
+      ],
+      "solution": "Circumference $\\approx 2.2$ m, so $1000/2.2 \\approx 455$ turns.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
     {
       "id": "g9-w08-e1",
-      "type": "numeric",
-      "difficulty": 1,
+      "type": "choice",
+      "difficulty": 2,
       "topic": "dyn.circular",
-      "outcome": "o2",
-      "prompt": "An object moves in a circle of radius 20 m at 10 m/s. What is its centripetal acceleration?",
-      "answer": {
-        "value": 5,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "10^2/20",
-      "hints": [
-        "$a = v^2/r$.",
-        "$100/20$.",
-        "5 m/s².",
-        "a = 100/20 = 5 m/s²."
+      "outcome": "o1",
+      "prompt": "A cyclist rides round a circular track at a steady 8 m/s. Why do we say she is accelerating?",
+      "options": [
+        {
+          "text": "Her direction keeps changing, so her velocity does",
+          "correct": true,
+          "feedback": "Yes: velocity includes direction."
+        },
+        {
+          "text": "She must be speeding up to stay on the track",
+          "feedback": "Her speed is steady.",
+          "misconception": "An object moving at a steady speed has no acceleration."
+        },
+        {
+          "text": "We don't: her speed is steady, so she isn't",
+          "feedback": "A change of direction is a change of velocity.",
+          "misconception": "An object moving at a steady speed has no acceleration."
+        },
+        {
+          "text": "An outward force acts on her as she turns",
+          "feedback": "Nothing pushes her outwards.",
+          "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
+        }
       ],
-      "solution": "a = 100/20 = 5 m/s²."
+      "hints": [
+        "What is velocity?",
+        "Speed in a given direction.",
+        "Is her direction changing?",
+        "Yes: so her velocity changes, and she is accelerating."
+      ],
+      "solution": "Her direction keeps changing, so her velocity changes: she is accelerating."
     },
     {
       "id": "g9-w08-e2",
       "type": "numeric",
-      "difficulty": 2,
+      "difficulty": 1,
       "topic": "dyn.circular",
       "outcome": "o2",
-      "prompt": "A 2 kg mass on a 0.5 m string moves in a horizontal circle at 3 m/s. What is the tension? Ignore gravity.",
+      "prompt": "A ball on a string goes round a circle of radius 0.80 m once every 0.50 s. How fast does it move?",
       "answer": {
-        "value": 36,
-        "unit": "N",
+        "value": 10.05,
+        "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "2*3^2/0.5",
+      "check": "2*pi*0.8/0.5",
       "hints": [
-        "$T = mv^2/r$.",
-        "$2 \\times 9/0.5$.",
-        "36 N.",
-        "T = 2 × 9/0.5 = 36 N."
+        "Use $v = 2\\pi r/T$.",
+        "$r = 0.80$ m and $T = 0.50$ s.",
+        "$2\\pi \\times 0.80/0.50$.",
+        "About 10 m/s."
       ],
-      "solution": "T = 2 × 9/0.5 = 36 N."
+      "solution": "$v = 2\\pi \\times 0.80/0.50 \\approx 10$ m/s."
     },
     {
       "id": "g9-w08-e3",
       "type": "choice",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "dyn.circular",
       "outcome": "o3",
-      "prompt": "What provides the centripetal force that keeps the Moon in orbit around Earth?",
+      "prompt": "A satellite moves anticlockwise round Earth. At the instant it is directly to the right of Earth, which way is it moving, and which way is it pulled?",
       "options": [
         {
-          "text": "Earth's gravitational pull on the Moon",
+          "text": "Moving straight up the page, pulled left to Earth",
           "correct": true,
-          "feedback": "Yes: gravity points towards Earth, the centre of the orbit."
+          "feedback": "Yes: motion along the tangent, pull towards the centre."
         },
         {
-          "text": "The Moon's speed",
-          "feedback": "Speed is not a force."
+          "text": "Moving left towards Earth, pulled to the left too",
+          "feedback": "It moves along the edge of the circle, not towards the centre."
         },
         {
-          "text": "A centrifugal force",
-          "feedback": "There is no outward force in Earth's frame.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+          "text": "Moving straight up the page, pulled to the right",
+          "feedback": "Earth's gravity pulls it towards Earth, on its left.",
+          "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
         },
         {
-          "text": "Sunlight pushing on the Moon",
-          "feedback": "That force is far too small and points the wrong way."
+          "text": "Moving down the page, pulled left towards Earth",
+          "feedback": "Going anticlockwise, on the right-hand side it moves up."
         }
       ],
       "hints": [
-        "Which force points from the Moon towards Earth?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Draw the circle with Earth at the centre and the satellite on the right.",
+        "Anticlockwise on the right-hand side means moving up the page.",
+        "Which way is Earth from the satellite?",
+        "To its left: that is the way it is pulled."
       ],
-      "solution": "Gravity."
+      "solution": "It moves up the page (along the tangent) and is pulled left, towards Earth."
     },
     {
       "id": "g9-w08-e4",
@@ -400,108 +1534,399 @@
       "difficulty": 2,
       "topic": "dyn.circular",
       "outcome": "o4",
-      "prompt": "A car's tyres lose all grip on an icy bend. What does the car do?",
+      "prompt": "A child on a spinning roundabout lets go of a ball when she is on the side nearest the swings. What path does the ball take, seen from above?",
       "options": [
         {
-          "text": "Carries on in a straight line along the tangent",
+          "text": "Straight on, along the way she was moving",
           "correct": true,
-          "feedback": "Yes: with no friction, nothing turns it."
+          "feedback": "Yes: it keeps the velocity it had when released, along the tangent."
         },
         {
-          "text": "Slides straight outwards along the radius",
-          "feedback": "There is no outward force.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+          "text": "Straight out, directly away from the middle",
+          "feedback": "Nothing pushes it outwards.",
+          "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
         },
         {
-          "text": "Spirals in towards the centre",
-          "feedback": "Nothing pulls it inward."
+          "text": "Round in a circle, following the roundabout",
+          "feedback": "Only a pull towards the centre could keep it on a circle."
         },
         {
-          "text": "Stops immediately",
-          "feedback": "Nothing stops it either."
+          "text": "Back towards the middle of the roundabout",
+          "feedback": "Nothing pulls it inwards once it is released."
         }
       ],
       "hints": [
-        "Without friction, what forces act sideways on the car?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Which way is the ball moving when she lets go?",
+        "Along her path: the tangent.",
+        "Once released, does anything pull it towards the centre?",
+        "No: it goes straight on along the tangent."
       ],
-      "solution": "It continues in a straight line."
+      "solution": "Straight on along the tangent: the direction it was moving when released."
     }
   ],
   "prediction": {
     "control": "radius",
-    "setup": "Gravity from the central body supplies the centripetal force. You will make the orbit bigger.",
-    "explain": "Further out, gravity is weaker, so it can only bend the path of a slower planet into a circle: the orbital speed falls. The path is also longer, so one orbit takes more time.",
-    "look": "A planet circles a star. The orange arrow is the star's gravity, always pulling towards the centre; the teal arrow shows the planet's motion along its path. Watch how fast the planet travels.",
+    "setup": "The pull towards the centre comes from the star's gravity, which is weaker further out. You will make the orbit bigger, from 0.8× to 1.25×.",
+    "explain": "Further out, gravity is weaker, so it can only bend the path of a slower planet into a circle: the speed falls. The path is longer too, and $T = 2\\pi r/v$, so one orbit takes much longer.",
+    "look": "A planet circles a star. The orange arrow is the star's pull, always towards the centre; the teal arrow shows the planet's motion, along the tangent. Watch how fast the planet travels.",
     "output": "speed",
-    "caption": "Gravity pulls towards the centre and bends the planet's path into a circle: it is the centripetal force.",
+    "caption": "The star's pull points to the centre; the planet moves along the tangent, at right angles to it.",
     "from": 0.8,
     "to": 1.25
   },
   "investigation": {
-    "question": "How does the force needed to keep a bung moving in a circle depend on its speed?",
-    "independent": "Speed of the bung (m/s): $2\\pi r/T$ with a fixed radius",
-    "dependent": "Centripetal force (N): the weight hanging below the tube",
+    "question": "How does the distance round a circle depend on its radius?",
+    "independent": "Radius of each round object (m): six objects, such as a coin, a can, a mug, a plate, a bucket, a wheel",
+    "dependent": "Circumference: the distance round it (m), measured with a string",
     "controlled": [
-      "Same radius (keep a paper-clip marker just below the tube)",
-      "Same bung",
-      "Horizontal circle"
+      "The same string and metre rule for every object",
+      "The string wrapped once, flat and tight, with no overlap",
+      "Each diameter measured across the widest part"
     ],
     "method": [
-      "Thread a string through a smooth tube (an old pen barrel). Tie a rubber bung on top and hang washers below.",
-      "Whirl the bung in a horizontal circle so the marker stays just below the tube: the hanging weight then provides the centripetal force.",
-      "Time 10 revolutions and work out the speed.",
-      "Repeat with different numbers of washers."
+      "Measure the diameter of the first object across its widest part, and halve it to get the radius.",
+      "Wrap a string once round it, flat and tight, and mark where it meets its end.",
+      "Straighten the string along a metre rule and measure up to the mark.",
+      "Repeat for the other objects, from the smallest to the largest.",
+      "Record the radius and circumference in metres."
     ],
-    "safety": "Wear eye protection and whirl the bung above head height in a clear space. Check the knot before every run.",
+    "safety": "Take care with sharp edges on cans and lids.",
     "columns": [
       {
-        "name": "Speed",
-        "unit": "m/s"
+        "name": "Radius",
+        "unit": "m"
       },
       {
-        "name": "Centripetal force",
-        "unit": "N"
+        "name": "Circumference",
+        "unit": "m"
       }
     ],
-    "analysis": "Fit a power law. For $F = mv^2/r$ with a fixed radius, the exponent should be close to 2."
+    "analysis": "Plot circumference against radius. A straight line through the origin means the circumference is proportional to the radius. Its gradient should be close to $2\\pi \\approx 6.28$, which is why $v = 2\\pi r/T$ for one turn.",
+    "sample": [
+      [
+        0.035,
+        0.221
+      ],
+      [
+        0.05,
+        0.312
+      ],
+      [
+        0.08,
+        0.505
+      ],
+      [
+        0.11,
+        0.688
+      ],
+      [
+        0.15,
+        0.944
+      ],
+      [
+        0.2,
+        1.255
+      ]
+    ]
   },
   "vocabulary": [
     [
-      "Centripetal force",
-      "The resultant force towards the centre needed for circular motion, $mv^2/r$."
-    ],
-    [
-      "Centripetal acceleration",
-      "The acceleration of an object moving in a circle, $v^2/r$, towards the centre."
-    ],
-    [
-      "Tangent",
-      "A straight line that touches the circle at one point; the velocity points along it."
+      "Uniform circular motion",
+      "Motion round a circle at a steady speed."
     ],
     [
       "Period",
-      "The time for one complete revolution."
+      "The time for one complete turn, T, in seconds."
     ],
     [
-      "Uniform circular motion",
-      "Moving in a circle at constant speed."
+      "Circumference",
+      "The distance round a circle, $2\\pi r$."
     ],
     [
-      "Inertia",
-      "The tendency of an object to keep moving in a straight line at constant speed."
+      "Tangent",
+      "The straight line that just touches a circle at one point; the direction of motion there."
+    ],
+    [
+      "Centripetal",
+      "Towards the centre: the direction of the pull that keeps an object on a circle."
+    ],
+    [
+      "Velocity",
+      "Speed in a given direction; it changes if either changes."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why mud flies off a spinning bicycle wheel.",
-    "a": "Asha: \"Centrifugal force throws the mud outwards.\"",
-    "b": "Ben: \"The tyre can only hold the mud with a limited force. When the force needed, $mv^2/r$, is bigger than that, the mud leaves and carries on in a straight line along the tangent.\"",
+    "situation": "Sparks fly off a spinning grinding wheel. Two students explain the direction they take.",
+    "a": "Asha: “Each spark is thrown straight outwards, away from the middle of the wheel, by the spinning.”",
+    "b": "Ben: “Each spark flies off along the edge of the wheel, in the direction it was moving when it broke away.”",
     "better": "b",
-    "why": "Ben is right. Nothing pushes the mud outwards; once the sticking force can't supply enough centripetal force, the mud simply continues in a straight line, which carries it away from the wheel.",
-    "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+    "why": "Ben is right. While a bit of metal is part of the wheel, the wheel pulls it round. Once it breaks free, nothing pulls it towards the centre, so it carries on in a straight line along the tangent.",
+    "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
   },
   "puzzle": {
-    "question": "A space station is a ring of radius 100 m. How fast must its rim move so that astronauts are pressed against the floor as hard as by gravity on Earth (9.8 m/s²)? How long does one rotation take?",
-    "approach": "Set $v^2/r = 9.8$: $v = \\sqrt{9.8 \\times 100} \\approx 31$ m/s. One rotation takes $T = 2\\pi r/v \\approx 20$ s. Faster spins in a smaller station cause dizziness because your head and feet move at noticeably different speeds; that's why designers prefer large, slowly turning rings."
-  }
+    "question": "The Moon is always falling towards Earth, pulled by gravity. So why doesn't it ever hit us?",
+    "approach": "It is moving sideways very fast, about 1 km/s. In each second it falls a little towards Earth, but it also moves sideways far enough that Earth's surface curves away beneath it by the same amount. So it keeps falling round Earth instead of into it. Without gravity it would fly off along the tangent; without its sideways speed it would fall straight down. Together they make a nearly circular orbit."
+  },
+  "unitSet": {
+    "title": "Unit 3 review: measurement, vectors and circular motion",
+    "intro": "Mixed problems from the unit: measuring carefully, adding vectors, and motion round a circle. Several need ideas from more than one week.",
+    "problems": [
+      {
+        "id": "g9-w08-u1",
+        "type": "numeric",
+        "difficulty": 1,
+        "topic": "meth.vector-diagrams",
+        "outcome": "unit",
+        "prompt": "A boat heads east across a river at 8.0 m/s relative to the water, while the river flows north at 6.0 m/s. How fast does the boat move relative to the bank?",
+        "answer": {
+          "value": 10,
+          "unit": "m/s",
+          "tolerance": 0.02
+        },
+        "check": "sqrt(8^2+6^2)",
+        "hints": [
+          "The two velocities are at right angles.",
+          "Add them tip to tail: they make a right-angled triangle.",
+          "Use Pythagoras: $\\sqrt{8.0^2 + 6.0^2}$.",
+          "10 m/s."
+        ],
+        "solution": "$\\sqrt{8.0^2 + 6.0^2} = 10$ m/s."
+      },
+      {
+        "id": "g9-w08-u2",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "kin.vectors",
+        "outcome": "unit",
+        "prompt": "A runner goes half a lap round a circular track of radius 50 m. What is the size of her displacement?",
+        "answer": {
+          "value": 100,
+          "unit": "m",
+          "tolerance": 0.02
+        },
+        "check": "2*50",
+        "hints": [
+          "Displacement is the straight line from start to finish.",
+          "Half a lap takes her to the opposite side of the circle.",
+          "That is a diameter away.",
+          "$2 \\times 50 = 100$ m."
+        ],
+        "solution": "Half a lap ends on the opposite side: a diameter, 100 m."
+      },
+      {
+        "id": "g9-w08-u3",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "dyn.circular",
+        "outcome": "unit",
+        "prompt": "A car goes round a roundabout at a steady speed. Which statement is true?",
+        "options": [
+          {
+            "text": "Its speed is constant, but its velocity is not",
+            "correct": true,
+            "feedback": "Yes: the direction changes, so the velocity does."
+          },
+          {
+            "text": "Its velocity is constant, but its speed is not",
+            "feedback": "The speed is steady; the direction changes."
+          },
+          {
+            "text": "Both its speed and velocity are constant",
+            "feedback": "The direction changes, so the velocity can't be constant.",
+            "misconception": "An object moving at a steady speed has no acceleration."
+          },
+          {
+            "text": "Neither its speed nor its velocity is constant",
+            "feedback": "The speed is steady."
+          }
+        ],
+        "hints": [
+          "Is the speed changing?",
+          "No.",
+          "Is the direction changing?",
+          "Yes, so the velocity changes."
+        ],
+        "solution": "Constant speed, changing velocity."
+      },
+      {
+        "id": "g9-w08-u4",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "meth.errors",
+        "outcome": "unit",
+        "prompt": "To find the period of a slowly turning fan, a student times 20 turns rather than one. Why?",
+        "options": [
+          {
+            "text": "It makes reaction-time error a much smaller part of each turn's time",
+            "correct": true,
+            "feedback": "Yes: the same error is shared across 20 turns."
+          },
+          {
+            "text": "Timing 20 turns removes all error from the measurement",
+            "feedback": "Some error always remains; it is just smaller."
+          },
+          {
+            "text": "The fan speeds up, so a longer time averages it out",
+            "feedback": "The question is about a steady fan."
+          },
+          {
+            "text": "It makes no real difference to how precise the period is",
+            "feedback": "It makes the period about 20 times more precise."
+          }
+        ],
+        "hints": [
+          "What error does a hand-held stopwatch add?",
+          "A reaction-time error of a fraction of a second.",
+          "Is it bigger for a longer timing?",
+          "No: so shared over 20 turns, it is much smaller per turn."
+        ],
+        "solution": "The reaction-time error is shared over 20 turns, so it is a much smaller part of each."
+      },
+      {
+        "id": "g9-w08-u5",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "dyn.circular",
+        "outcome": "unit",
+        "prompt": "A satellite goes round Earth on a circle of radius 7000 km, once every 100 minutes. How fast does it move, in m/s?",
+        "answer": {
+          "value": 7330,
+          "unit": "m/s",
+          "tolerance": 0.02
+        },
+        "check": "2*pi*7.0e6/6000",
+        "hints": [
+          "Convert to metres and seconds.",
+          "$r = 7.0 \\times 10^6$ m and $T = 6000$ s.",
+          "$v = 2\\pi r/T$.",
+          "About 7300 m/s."
+        ],
+        "solution": "$v = 2\\pi \\times 7.0 \\times 10^6/6000 \\approx 7300$ m/s."
+      },
+      {
+        "id": "g9-w08-u6",
+        "type": "numeric",
+        "difficulty": 3,
+        "topic": "meth.vector-diagrams",
+        "outcome": "unit",
+        "prompt": "A plane flies north at 200 m/s relative to the air, in a wind blowing east at 50 m/s. How far from its start is it after 10 minutes?",
+        "answer": {
+          "value": 123700,
+          "unit": "m",
+          "tolerance": 0.02
+        },
+        "check": "sqrt(200^2+50^2)*600",
+        "hints": [
+          "Find the plane's speed relative to the ground first.",
+          "$\\sqrt{200^2 + 50^2} \\approx 206$ m/s.",
+          "Ten minutes is 600 s.",
+          "$206 \\times 600 \\approx 1.24 \\times 10^5$ m."
+        ],
+        "solution": "Ground speed $\\sqrt{200^2 + 50^2} \\approx 206$ m/s, so in 600 s it goes about $1.24 \\times 10^5$ m (124 km)."
+      },
+      {
+        "id": "g9-w08-u7",
+        "type": "choice",
+        "difficulty": 3,
+        "topic": "dyn.circular",
+        "outcome": "unit",
+        "prompt": "A stone on a thread goes round anticlockwise, seen from above. When it is at the bottom of the circle, the thread breaks. Which way does it go?",
+        "options": [
+          {
+            "text": "To the right, along the tangent at the bottom",
+            "correct": true,
+            "feedback": "Yes: anticlockwise, at the bottom it moves right."
+          },
+          {
+            "text": "Straight down, away from the centre",
+            "feedback": "Nothing pushes it outwards.",
+            "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
+          },
+          {
+            "text": "To the left, along the tangent at the bottom",
+            "feedback": "Going anticlockwise, at the bottom it moves to the right."
+          },
+          {
+            "text": "Straight up, back towards the centre",
+            "feedback": "Nothing pulls it inwards once the thread breaks."
+          }
+        ],
+        "hints": [
+          "Which way is the stone moving at the bottom of an anticlockwise circle?",
+          "To the right.",
+          "Once the thread breaks, does anything pull it in?",
+          "No: it goes straight on to the right."
+        ],
+        "solution": "To the right, along the tangent."
+      }
+    ]
+  },
+  "toolkit": {
+    "skill": "Estimating",
+    "text": "Before a calculation, estimate the answer with one-figure numbers: $\\pi \\approx 3$, a day $\\approx 9 \\times 10^4$ s, a year $\\approx 3 \\times 10^7$ s. Then check your calculated answer is close. An estimate catches slips such as a period entered as turns per second, or kilometres left unconverted."
+  },
+  "additional": [
+    {
+      "title": "Angular speed",
+      "from": "IGCSE 1.5 (Extended)",
+      "body": "Points on a turning wheel all turn through the same angle each second, even though the outer ones move faster. The angle turned each second is the **angular speed**. One full turn is $360°$, so a wheel that turns once every $T$ seconds has an angular speed of $360°/T$ each second. A point at radius $r$ then moves at $v = 2\\pi r/T$: the same angular speed gives a bigger speed further out.",
+      "problems": [
+        {
+          "id": "g9-w08-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "dyn.circular",
+          "outcome": "o2",
+          "prompt": "A wheel turns once every 2.0 s. Through how many degrees does it turn each second?",
+          "answer": {
+            "value": 180,
+            "unit": "°",
+            "tolerance": 0.02
+          },
+          "check": "360/2",
+          "hints": [
+            "One full turn is 360°.",
+            "It takes 2.0 s.",
+            "Divide 360° by 2.0.",
+            "180° each second."
+          ],
+          "solution": "$360°/2.0 = 180°$ each second."
+        },
+        {
+          "id": "g9-w08-a2",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "dyn.circular",
+          "outcome": "o2",
+          "prompt": "Two points are on the same turning wheel, one twice as far from the centre as the other. Which statement is true?",
+          "options": [
+            {
+              "text": "They have the same angular speed, but the outer point is faster",
+              "correct": true,
+              "feedback": "Yes: they turn together, but the outer point covers more distance."
+            },
+            {
+              "text": "They have the same speed, but the outer point turns faster",
+              "feedback": "They turn together, so their angular speeds are equal."
+            },
+            {
+              "text": "The inner point has the bigger angular speed and speed",
+              "feedback": "The inner point covers less distance in the same time."
+            },
+            {
+              "text": "Both their angular speeds and speeds are the same",
+              "feedback": "The outer point moves round a bigger circle in the same time."
+            }
+          ],
+          "hints": [
+            "Do the two points turn through the same angle each second?",
+            "Yes: they are on the same wheel.",
+            "Which covers more distance each turn?",
+            "The outer one, so it has the bigger speed."
+          ],
+          "solution": "Same angular speed; the outer point moves twice as fast."
+        }
+      ]
+    }
+  ]
 }

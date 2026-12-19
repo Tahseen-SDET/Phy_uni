@@ -12,100 +12,596 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
-    "dyn.newton2",
+    "dyn.balanced",
     "dyn.newton1"
   ],
   "prerequisites": [
-    "dyn.balanced",
-    "kin.accel",
-    "dyn.mass-weight"
+    "dyn.force",
+    "kin.vectors"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can state Newton's first law and use it to explain motion at constant velocity."
+      "text": "I can find the resultant of forces acting along one line, and say whether the forces are balanced."
     },
     {
       "id": "o2",
-      "text": "I can use $F = ma$ to calculate force, mass or acceleration."
+      "text": "I can state Newton's first law and use it to explain motion at rest or at a constant velocity."
     },
     {
       "id": "o3",
-      "text": "I can find the resultant force before using $F = ma$."
+      "text": "I can explain inertia, and why an object with more mass has more inertia."
     },
     {
       "id": "o4",
-      "text": "I can explain inertia: why more mass resists changes in motion."
+      "text": "I can draw the forces on an object that is at rest or moving steadily, and show that they balance."
     }
   ],
   "hook": {
     "question": "A spacecraft far from any star switches its engines off. Does it slow down, stop, or keep going? Write your answer and your reason.",
-    "reveal": "It keeps going in a straight line at constant speed, unless a force acts on it. On Earth, things slow down because friction and air resistance act, not because motion naturally runs out."
+    "reveal": "It keeps going in a straight line at a constant speed. Nothing out there pushes against it, so nothing changes its motion. On Earth, things slow down because friction and air resistance act on them, not because motion naturally runs out."
   },
-  "coreIdea": "**Newton's first law:** an object stays at rest, or keeps moving at constant velocity, unless a resultant force acts on it. Forces are not needed to keep things moving; they are needed to *change* motion.\n\n**Newton's second law:** the resultant force equals mass times acceleration, $F_{\\text{net}} = ma$. One newton is the force that gives a 1 kg mass an acceleration of 1 m/s². Mass measures **inertia**: the more mass, the harder it is to change the object's velocity.",
+  "coreIdea": "A **force** is a push or a pull. When the forces on an object add up to zero, they are **balanced**, and the object's motion does not change: it stays at rest, or keeps moving at the same speed in the same direction. That is **Newton's first law**. An object's resistance to any change in its motion is its **inertia**, and its mass measures it.",
   "explanation": [
-    "Identify every force on the object and choose a positive direction.",
-    "Add the forces with their signs to find the resultant force $F_{\\text{net}}$.",
-    "If $F_{\\text{net}} = 0$, the velocity does not change: the object is at rest or moving steadily in a straight line (first law).",
-    "If $F_{\\text{net}} \\ne 0$, the object accelerates in the direction of the resultant: $a = F_{\\text{net}}/m$ (second law).",
-    "For the same resultant force, doubling the mass halves the acceleration. For the same mass, doubling the force doubles the acceleration."
+    "A force is a push or a pull, measured in newtons.",
+    "Along one line, add forces with signs: the total is the resultant force.",
+    "Balanced forces (resultant zero) do not change an object's motion.",
+    "Newton's first law: an object stays at rest or at a constant velocity unless a resultant force acts.",
+    "Inertia is resistance to a change in motion; more mass means more inertia."
   ],
   "keyEquations": [
     {
-      "tex": "F_{\\text{net}} = ma",
-      "meaning": "Resultant force in N, mass in kg, acceleration in m/s²."
+      "tex": "F_{\\text{net}} = F_1 + F_2 + \\dots",
+      "meaning": "The resultant force: add the forces along a line, with signs for direction."
     },
     {
-      "tex": "a = \\dfrac{F_{\\text{net}}}{m}",
-      "meaning": "The same law, rearranged."
+      "tex": "F_{\\text{net}} = 0 \\;\\Rightarrow\\; \\text{velocity stays the same}",
+      "meaning": "Newton's first law."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
       "claim": "A moving object needs a force to keep it moving.",
-      "whyWrong": "At constant velocity the resultant force is zero. A car's engine force is only needed to balance friction and air resistance; in space, a probe coasts for years with its engines off."
+      "whyWrong": "At a constant velocity the resultant force is zero. A car's engine force only balances friction and air resistance; in space, a probe coasts for years with its engines off."
     },
     {
       "id": "m2",
-      "claim": "Heavier objects always accelerate less.",
-      "whyWrong": "Acceleration depends on the resultant force as well as the mass. A truck with a big engine can out-accelerate a small car. In free fall, a heavier object has a proportionally bigger weight, so its acceleration is the same."
+      "claim": "If an object isn't moving, no forces act on it.",
+      "whyWrong": "Forces can be balanced. A book on a table has its weight pulling it down and the table pushing it up: two forces, with a resultant of zero."
     },
     {
       "id": "m3",
-      "claim": "If an object isn't moving, no forces act on it.",
-      "whyWrong": "Forces can be balanced. A book on a table has its weight pulling down and the table pushing up: two forces, resultant zero."
+      "claim": "Inertia is a force that keeps things moving.",
+      "whyWrong": "Inertia is not a force: it is a property of the object, its resistance to any change in motion. Mass measures it. You can't draw inertia as an arrow."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Forces are pushes and pulls",
+      "text": "A **force** is a push or a pull. A force can start something moving, speed it up, slow it down, turn it, or change its shape. We measure forces in **newtons** (N), using a spring balance, and draw them as arrows: the length shows the size and the arrow points the way the force acts. Some forces need contact, such as a push, friction or the tension in a rope. Others act at a distance, such as gravity and magnetism.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.4,
+          -1.4,
+          4.6,
+          1.4
+        ],
+        "items": [
+          {
+            "box": [
+              -1.1,
+              -0.7,
+              2.2,
+              1.4
+            ],
+            "c": 4,
+            "fill": true,
+            "label": "box"
+          },
+          {
+            "arrow": [
+              [
+                1.1,
+                0
+              ],
+              [
+                3.8,
+                0
+              ]
+            ],
+            "c": 1,
+            "label": "push 5 N",
+            "at": "mid",
+            "dy": -10
+          }
+        ],
+        "alt": "A box with one arrow pushing it to the right, labelled push 5 N.",
+        "caption": "A force is drawn as an arrow from the object, pointing the way it acts.",
+        "w": 300,
+        "h": 120
+      }
+    },
+    {
+      "heading": "Balanced and unbalanced forces",
+      "text": "Usually several forces act at once. Along one line, give one direction a plus sign and the other a minus sign, then add: the total is the **resultant force**. If the resultant is zero, the forces are **balanced**. In a tug of war where both teams pull with 400 N, the rope does not move. If one side pulls harder, the forces are **unbalanced**, and the rope moves towards the stronger team. Try it below with a push and friction.",
+      "explore": {
+        "params": [
+          {
+            "id": "p",
+            "label": "Push",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 6,
+            "unit": "N"
+          },
+          {
+            "id": "f",
+            "label": "Friction",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": "N"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -4.6,
+            -1.8,
+            4.6,
+            1.6
+          ],
+          "items": [
+            {
+              "box": [
+                -0.8,
+                -0.55,
+                1.6,
+                1.1
+              ],
+              "c": 4,
+              "fill": true,
+              "label": "box"
+            },
+            {
+              "arrow": [
+                [
+                  0.8,
+                  0.25
+                ],
+                [
+                  "=0.8+0.33*p",
+                  0.25
+                ]
+              ],
+              "c": 1,
+              "label": "push {p} N",
+              "at": "mid",
+              "dy": -12
+            },
+            {
+              "arrow": [
+                [
+                  -0.8,
+                  -0.25
+                ],
+                [
+                  "=-0.8-0.33*f",
+                  -0.25
+                ]
+              ],
+              "c": 2,
+              "label": "friction {f} N",
+              "at": "mid",
+              "dy": 24
+            }
+          ],
+          "alt": "A box with a push arrow to the right and a friction arrow to the left; their lengths follow the sliders.",
+          "w": 320,
+          "h": 150
+        },
+        "readout": [
+          {
+            "label": "Resultant force, right positive",
+            "expr": "p-f",
+            "unit": "N"
+          }
+        ],
+        "title": "Balance the forces",
+        "text": "Make the resultant zero: then the forces are balanced and the box's motion does not change."
+      }
+    },
+    {
+      "heading": "Newton's first law",
+      "text": "Galileo rolled balls down one ramp and up another. On smooth ramps, a ball rose almost to the height it started from. Making the second ramp less steep only made the ball roll further. On a flat, perfectly smooth track, it would roll for ever. Newton turned this into his **first law**: an object stays at rest, or keeps moving at a constant velocity, unless a resultant force acts on it. Forces are not needed to keep things moving; they are needed to *change* how they move.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.8,
+          12.6,
+          4.2
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                9,
+                0
+              ],
+              [
+                12,
+                3
+              ]
+            ],
+            "c": 4,
+            "w": 2,
+            "dash": true
+          },
+          {
+            "dot": [
+              0.15,
+              3.3
+            ],
+            "c": 1
+          },
+          {
+            "text": "start",
+            "at": [
+              0.9,
+              3.75
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "flat and smooth: it never stops",
+            "at": [
+              6,
+              1.5
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A ball at the top of a ramp on the left. The ramp leads to a long flat track; a dashed ramp rises at the far right.",
+        "stretch": true,
+        "caption": "Galileo's ramps: the flatter the second ramp, the further the ball rolls.",
+        "w": 340,
+        "h": 140
+      }
+    },
+    {
+      "heading": "Why do things seem to stop?",
+      "text": "On Earth, a ball rolling across the floor slows and stops. That is not because its motion runs out: friction from the floor and air resistance act against it, giving a resultant force backwards. Make those forces smaller, as on smooth ice, and the puck slides much further. In space, a probe with its engines off coasts for years. A car's engine is not needed to keep it moving, only to balance friction and air resistance."
+    },
+    {
+      "heading": "Inertia",
+      "text": "Put a card on a glass and a coin on the card, then flick the card away quickly. The coin drops into the glass: it stays where it was, because no sideways force acted on it for long enough to move it. This resistance to any change in motion is called **inertia**. The more mass an object has, the more inertia it has: an empty shopping trolley is easy to start and stop, a loaded one is not. Inertia is also why passengers lurch forwards when a bus brakes.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.2,
+          -2.6,
+          3.6,
+          1.6
+        ],
+        "items": [
+          {
+            "box": [
+              -1.0,
+              -2.4,
+              2.0,
+              2.2
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              -1.4,
+              -0.2,
+              2.8,
+              0.2
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "dot": [
+              0,
+              0.25
+            ],
+            "c": 1,
+            "label": "coin",
+            "dx": 14,
+            "dy": -10
+          },
+          {
+            "arrow": [
+              [
+                -3.0,
+                -0.1
+              ],
+              [
+                -1.6,
+                -0.1
+              ]
+            ],
+            "c": 3,
+            "label": "flick",
+            "at": "start",
+            "dy": -12
+          }
+        ],
+        "alt": "A glass with a card across its top and a coin resting on the card. An arrow from the left shows the card being flicked away.",
+        "caption": "Flick the card: the coin's inertia keeps it in place, so it falls into the glass.",
+        "w": 260,
+        "h": 160
+      }
     }
   ],
   "workedExamples": [
     {
-      "title": "Accelerating a car",
-      "situation": "A 1200 kg car has a resultant forward force of 3000 N. What is its acceleration?",
+      "title": "A car at a steady speed",
+      "situation": "A car drives along a straight, level road at a steady 25 m/s. The engine's driving force is 800 N. What is the total resistive force from friction and air resistance?",
       "steps": [
-        "$a = F_{\\text{net}}/m = 3000/1200$.",
-        "$= 2.5$ m/s²."
+        {
+          "kind": "plan",
+          "text": "The speed and direction are not changing, so by the first law the forces along the road must balance."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw the forces along the road, with forward as positive.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -4.4,
+              -1.2,
+              4.4,
+              1.4
+            ],
+            "items": [
+              {
+                "box": [
+                  -1.2,
+                  -0.6,
+                  2.4,
+                  1.2
+                ],
+                "c": 4,
+                "fill": true,
+                "label": "car"
+              },
+              {
+                "arrow": [
+                  [
+                    1.2,
+                    0
+                  ],
+                  [
+                    3.6,
+                    0
+                  ]
+                ],
+                "c": 1,
+                "label": "800 N",
+                "at": "end",
+                "dy": -12
+              },
+              {
+                "arrow": [
+                  [
+                    -1.2,
+                    0
+                  ],
+                  [
+                    -3.6,
+                    0
+                  ]
+                ],
+                "c": 2,
+                "label": "?",
+                "at": "end",
+                "dy": -12
+              }
+            ],
+            "alt": "A car with a forward arrow labelled 800 N and a backward arrow labelled with a question mark.",
+            "w": 300,
+            "h": 110
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Balanced along the road: driving force − resistive force = 0."
+        },
+        {
+          "kind": "solve",
+          "text": "Resistive force = 800 N, pointing backwards."
+        },
+        {
+          "kind": "check",
+          "text": "If the resistance were less than 800 N, the car would speed up; if more, it would slow down. A steady speed needs exactly 800 N."
+        }
       ],
-      "answer": "2.5 m/s²"
+      "answer": "800 N backwards",
+      "commonSlip": "Saying the resistive force must be less than 800 N “so the car can keep moving”."
     },
     {
-      "title": "Hitting a tennis ball",
-      "situation": "A racket gives a 0.15 kg ball an acceleration of 40 m/s² (on average). What force does it exert?",
+      "title": "Balanced or not?",
+      "situation": "A box on a floor is pushed to the right with 40 N while friction acts on it with 25 N. Its weight is 200 N and the floor pushes up on it with 200 N. Are the forces balanced? What happens to the box?",
       "steps": [
-        "$F = ma = 0.15 \\times 40$.",
-        "$= 6$ N."
+        {
+          "kind": "plan",
+          "text": "Check the up-down forces and the left-right forces separately."
+        },
+        {
+          "kind": "choose",
+          "text": "Up and down: $+200 - 200 = 0$. Left and right, with right positive: $+40 - 25$."
+        },
+        {
+          "kind": "solve",
+          "text": "The resultant is 15 N to the right. The forces are unbalanced."
+        },
+        {
+          "kind": "check",
+          "text": "With an unbalanced force to the right, the box's velocity changes: it speeds up to the right. Its up-down motion does not change, because those forces balance."
+        }
       ],
-      "answer": "6 N"
+      "answer": "Unbalanced: a resultant of 15 N to the right, so the box speeds up",
+      "commonSlip": "Deciding from the biggest single force (the weight) instead of adding along each line."
     },
     {
-      "title": "Cyclist against drag",
-      "situation": "A cyclist and bike have a total mass of 80 kg. The pedals give a forward force of 200 N, and drag is 120 N. What is the acceleration?",
+      "title": "A cyclist on a smoother road",
+      "situation": "A cyclist pedals with a forward force of 150 N and moves at a steady 8 m/s. She rides onto a smoother road where the resistive forces are halved, but keeps pedalling with 150 N. What happens?",
       "steps": [
-        "Resultant: $200 - 120 = 80$ N forward.",
-        "$a = 80/80 = 1$ m/s²."
+        {
+          "kind": "plan",
+          "text": "Use the steady speed to find the resistance first, then look at the new resultant."
+        },
+        {
+          "kind": "choose",
+          "text": "Steady speed means balanced forces, so the resistance at first is 150 N."
+        },
+        {
+          "kind": "solve",
+          "text": "On the smoother road the resistance is 75 N. The resultant is $150 - 75 = 75$ N forwards."
+        },
+        {
+          "kind": "check",
+          "text": "An unbalanced forward force changes her velocity: she speeds up, until the resistance (which grows with speed) balances her 150 N again."
+        }
       ],
-      "answer": "1 m/s²",
-      "commonSlip": "Using 200 N and forgetting the drag."
+      "answer": "She speeds up, because there is now a resultant forward force of 75 N"
+    },
+    {
+      "title": "A steady parachutist",
+      "situation": "A parachutist with her parachute open falls at a steady 5 m/s. Her weight is 700 N. How big is the air resistance on her?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "A steady speed in a straight line means the forces on her are balanced."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw her weight down and the air resistance up.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -2.6,
+              -2.8,
+              2.6,
+              2.8
+            ],
+            "items": [
+              {
+                "box": [
+                  -0.6,
+                  -0.6,
+                  1.2,
+                  1.2
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0.6
+                  ],
+                  [
+                    0,
+                    2.3
+                  ]
+                ],
+                "c": 2,
+                "label": "air resistance",
+                "at": "end",
+                "dx": 10
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    -0.6
+                  ],
+                  [
+                    0,
+                    -2.3
+                  ]
+                ],
+                "c": 1,
+                "label": "weight 700 N",
+                "at": "end",
+                "dx": 10
+              }
+            ],
+            "alt": "A small box for the parachutist with an arrow up labelled air resistance and an arrow down labelled weight 700 N.",
+            "w": 200,
+            "h": 200
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Balanced: air resistance − weight = 0, with up positive."
+        },
+        {
+          "kind": "solve",
+          "text": "Air resistance = 700 N upwards."
+        },
+        {
+          "kind": "check",
+          "text": "Falling steadily is not the same as no forces: the two forces are both large, but they balance."
+        }
+      ],
+      "answer": "700 N upwards",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w05-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "dyn.newton1",
+          "outcome": "o2",
+          "prompt": "Finish the reasoning: how big is the air resistance on the parachutist?",
+          "answer": {
+            "value": 700,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "700",
+          "hints": [
+            "She falls at a steady speed in a straight line.",
+            "So the forces on her are balanced.",
+            "The upward air resistance must equal her downward weight.",
+            "Air resistance $= 700$ N, upwards."
+          ],
+          "solution": "Steady speed means balanced forces: air resistance = weight = 700 N."
+        }
+      }
     }
   ],
   "problems": [
@@ -113,22 +609,221 @@
       "id": "g9-w05-p1",
       "type": "choice",
       "difficulty": 1,
-      "topic": "dyn.newton2",
+      "topic": "dyn.balanced",
       "outcome": "o1",
+      "prompt": "Which pair of forces is balanced?",
+      "options": [
+        {
+          "text": "30 N to the left and 30 N to the right",
+          "correct": true,
+          "feedback": "Yes: equal in size and opposite in direction, so the resultant is zero."
+        },
+        {
+          "text": "30 N to the left and 30 N to the left",
+          "feedback": "These add to 60 N to the left."
+        },
+        {
+          "text": "30 N to the left and 20 N to the right",
+          "feedback": "These leave 10 N to the left."
+        },
+        {
+          "text": "30 N upwards and 30 N to the right",
+          "feedback": "They act along different lines, so they cannot cancel."
+        }
+      ],
+      "hints": [
+        "Balanced forces add to zero.",
+        "For two forces to cancel, they must be equal in size.",
+        "They must also point in exactly opposite directions.",
+        "Only 30 N left with 30 N right adds to zero."
+      ],
+      "solution": "30 N left and 30 N right: equal and opposite, so the resultant is zero.",
+      "day": 1
+    },
+    {
+      "id": "g9-w05-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "Two children pull on a box: one with 30 N to the right and the other with 45 N to the left. What is the size of the resultant force?",
+      "answer": {
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "45-30",
+      "hints": [
+        "Give each direction a sign: right is $+$, left is $-$.",
+        "$+30$ N and $-45$ N.",
+        "Add them: $30 + (-45)$.",
+        "$-15$ N: a resultant of 15 N to the left."
+      ],
+      "solution": "$(+30) + (-45) = -15$ N, so the resultant is 15 N to the left.",
+      "day": 1
+    },
+    {
+      "id": "g9-w05-p3",
+      "type": "fbd",
+      "difficulty": 1,
+      "topic": "dyn.balanced",
+      "outcome": "o4",
+      "prompt": "A book rests on a table. Draw the forces acting on the book.",
+      "object": "book",
+      "forces": [
+        {
+          "id": "weight",
+          "label": "Weight",
+          "dir": "down",
+          "size": 3
+        },
+        {
+          "id": "normal",
+          "label": "Push of the table",
+          "dir": "up",
+          "size": 3
+        }
+      ],
+      "distractors": [
+        {
+          "id": "motion",
+          "label": "Force of motion",
+          "why": "There is no “force of motion”. Nothing is needed to keep an object moving at a steady velocity; forces are only needed to change its motion.",
+          "misconception": "A moving object needs a force to keep it moving."
+        },
+        {
+          "id": "book-push",
+          "label": "Push of the book on the table",
+          "why": "That force acts on the table, not on the book. A free-body diagram shows only the forces acting on the book."
+        }
+      ],
+      "hints": [
+        "Which things touch the book? And what pulls everything down?",
+        "Gravity pulls the book down: its weight.",
+        "The table touches the book and pushes it up.",
+        "Weight down and the table's push up, equal in size, because the book stays at rest."
+      ],
+      "solution": "Two forces: the weight down and the table's push up, the same size, so they balance.",
+      "sizes": [
+        [
+          "normal",
+          "=",
+          "weight"
+        ]
+      ],
+      "surface": "floor",
+      "day": 1
+    },
+    {
+      "id": "g9-w05-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "A crane holds a steel beam still in the air. The cable pulls up on the beam with 5000 N. What is the beam's weight?",
+      "answer": {
+        "value": 5000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "5000",
+      "hints": [
+        "The beam is not moving. What does that say about the forces on it?",
+        "The forces on it are balanced.",
+        "Only two forces act: the cable's pull up and the weight down.",
+        "The weight balances the pull: 5000 N downwards."
+      ],
+      "solution": "At rest, so the forces balance: the weight is 5000 N downwards.",
+      "day": 1
+    },
+    {
+      "id": "g9-w05-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "Three forces act on a crate along a line: 120 N to the right, 80 N to the right and 150 N to the left. What is the resultant force?",
+      "answer": {
+        "value": 50,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "120+80-150",
+      "hints": [
+        "Choose right as positive.",
+        "$+120$, $+80$ and $-150$.",
+        "Add all three with their signs.",
+        "$120 + 80 - 150 = +50$ N, so 50 N to the right."
+      ],
+      "solution": "$120 + 80 - 150 = 50$ N to the right.",
+      "day": 1
+    },
+    {
+      "id": "g9-w05-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "A boat's engine pushes it forwards with 900 N. Drag from the water is 650 N and the wind pushes it back with 180 N. By how much must the skipper reduce the engine force so that the boat moves at a steady speed?",
+      "answer": {
+        "value": 70,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "900-650-180",
+      "hints": [
+        "A steady speed needs balanced forces.",
+        "The backward forces total $650 + 180 = 830$ N.",
+        "The engine force must be 830 N for balance.",
+        "$900 - 830 = 70$ N less."
+      ],
+      "solution": "Backward forces: $650 + 180 = 830$ N. For balance the engine must give 830 N, so reduce it by $900 - 830 = 70$ N.",
+      "day": 1,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w05-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "In a tug of war, six children each pull to the left with 150 N. Four adults pull to the right. How hard must each adult pull so that the rope does not move?",
+      "answer": {
+        "value": 225,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6*150/4",
+      "hints": [
+        "The rope stays still when the forces balance.",
+        "The children's total pull is $6 \\times 150 = 900$ N.",
+        "The four adults must pull 900 N in total.",
+        "Each adult: $900 \\div 4 = 225$ N."
+      ],
+      "solution": "Children: $6 \\times 150 = 900$ N. The adults must match that, so each pulls $900 \\div 4 = 225$ N.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w05-p8",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.newton1",
+      "outcome": "o2",
       "prompt": "A hockey puck slides across smooth ice at a constant velocity. Which is true?",
       "options": [
         {
           "text": "The resultant force on it is zero",
           "correct": true,
-          "feedback": "Yes: constant velocity means no resultant force (first law)."
+          "feedback": "Yes: a constant velocity means no resultant force (the first law)."
         },
         {
           "text": "A forward force must keep it moving",
-          "feedback": "No forward force is needed to keep it moving: only to change its motion.",
+          "feedback": "No forward force is needed to keep it moving, only to change its motion.",
           "misconception": "A moving object needs a force to keep it moving."
         },
         {
-          "text": "No forces act on it at all",
+          "text": "No forces at all act on it",
           "feedback": "Its weight and the ice pushing up still act; they balance."
         },
         {
@@ -137,164 +832,662 @@
         }
       ],
       "hints": [
-        "What does Newton's first law say about constant velocity?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What does the first law say about an object moving at a constant velocity?",
+        "Constant velocity: no change in speed or direction.",
+        "No change in motion means no resultant force.",
+        "The forces on the puck balance: the resultant is zero."
       ],
-      "solution": "Constant velocity means the resultant force is zero."
+      "solution": "A constant velocity means the resultant force is zero.",
+      "day": 2
     },
     {
-      "id": "g9-w05-p2",
+      "id": "g9-w05-p9",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.newton2",
+      "topic": "dyn.newton1",
       "outcome": "o2",
-      "prompt": "The resultant force on a 4 kg trolley is 10 N. What is its acceleration?",
+      "prompt": "A plane flies level at a steady speed. Its engines give a thrust of 60 kN. What is the drag on the plane?",
       "answer": {
-        "value": 2.5,
-        "unit": "m/s^2",
+        "value": 60,
+        "unit": "kN",
         "tolerance": 0.02
       },
-      "check": "10/4",
+      "check": "60",
       "hints": [
-        "Which equation links force, mass and acceleration?",
-        "$a = F_{\\text{net}}/m$.",
-        "$10/4$.",
-        "2.5 m/s²."
+        "Is the plane's velocity changing?",
+        "No: a steady speed in a straight line.",
+        "So the forces along its path are balanced.",
+        "Drag = thrust = 60 kN, backwards."
       ],
-      "solution": "a = 10/4 = 2.5 m/s²."
+      "solution": "Steady velocity: the drag balances the thrust, 60 kN backwards.",
+      "day": 2
     },
     {
-      "id": "g9-w05-p3",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "dyn.newton2",
+      "id": "g9-w05-p10",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "dyn.newton1",
       "outcome": "o2",
-      "prompt": "What resultant force gives a 1500 kg car an acceleration of 2 m/s²?",
+      "prompt": "A football rolls across a field after it is kicked, and slows to a stop. Which line of Kabir's explanation is wrong?",
+      "lines": [
+        "After it leaves my foot, nothing pushes the ball forwards.",
+        "Friction and air resistance act against its motion.",
+        "Together they make a resultant force backwards.",
+        "So the ball's force of motion runs out, and it stops."
+      ],
+      "wrong": 3,
+      "feedback": "There is no “force of motion” to run out. The backward resultant force from friction and air resistance slows the ball down.",
+      "hints": [
+        "Which line talks about a force that does not exist?",
+        "Is there a force that keeps a ball moving?",
+        "By the first law, a moving ball needs no force to keep moving.",
+        "Line 4: the backward resultant force slows it; no force of motion runs out."
+      ],
+      "solution": "Line 4: there is no force of motion; the backward resultant force slows the ball.",
+      "day": 2
+    },
+    {
+      "id": "g9-w05-p11",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.newton1",
+      "outcome": "o2",
+      "prompt": "Explain why a car with its engine switched off slows down on a level road, but a space probe far from any star keeps moving with its engines off.",
+      "model": "The car has friction and air resistance acting backwards on it. With the engine off, nothing balances them, so there is a resultant force backwards and the car slows down. The space probe has no friction or air resistance, so no resultant force acts on it, and by Newton's first law it keeps moving at a constant velocity.",
+      "rubric": [
+        "Names friction and air resistance acting on the car.",
+        "Says the car has an unbalanced (resultant) backward force, so it slows.",
+        "Says no resultant force acts on the probe.",
+        "Uses the first law: no resultant force, constant velocity."
+      ],
+      "hints": [
+        "What forces act on the car when the engine is off?",
+        "Is anything balancing them?",
+        "What forces act on the probe?",
+        "With no resultant force, what does the first law say happens?"
+      ],
+      "solution": "The car has an unbalanced backward force; the probe has none, so by the first law it keeps going.",
+      "day": 2
+    },
+    {
+      "id": "g9-w05-p12",
+      "type": "fbd",
+      "difficulty": 2,
+      "topic": "dyn.balanced",
+      "outcome": "o4",
+      "prompt": "A car moves at a steady speed along a straight, level road. Draw the forces acting on the car, with sizes that show how they compare.",
+      "object": "car",
+      "forces": [
+        {
+          "id": "weight",
+          "label": "Weight",
+          "dir": "down",
+          "size": 3
+        },
+        {
+          "id": "normal",
+          "label": "Push of the road",
+          "dir": "up",
+          "size": 3
+        },
+        {
+          "id": "drive",
+          "label": "Driving force",
+          "dir": "right",
+          "size": 3
+        },
+        {
+          "id": "resist",
+          "label": "Resistive force",
+          "dir": "left",
+          "size": 3
+        }
+      ],
+      "distractors": [
+        {
+          "id": "motion",
+          "label": "Force of motion",
+          "why": "There is no “force of motion”. Nothing is needed to keep an object moving at a steady velocity; forces are only needed to change its motion.",
+          "misconception": "A moving object needs a force to keep it moving."
+        }
+      ],
+      "hints": [
+        "What pulls the car down, and what holds it up?",
+        "Along the road, something drives it forwards and something resists.",
+        "The car moves at a steady speed. What does that say about the forces along the road?",
+        "Weight down and the road's push up, equal; driving force and resistance, equal and opposite."
+      ],
+      "solution": "Four forces: weight and the road's push balance; the driving force and the resistance balance, because the velocity is steady.",
+      "sizes": [
+        [
+          "normal",
+          "=",
+          "weight"
+        ],
+        [
+          "drive",
+          "=",
+          "resist"
+        ]
+      ],
+      "surface": "floor",
+      "day": 2
+    },
+    {
+      "id": "g9-w05-p13",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.newton1",
+      "outcome": "o2",
+      "prompt": "A parachutist opens her parachute and slows from 50 m/s to 5 m/s, then falls at a steady 5 m/s. Which is true while she falls steadily?",
+      "options": [
+        {
+          "text": "The air resistance on her equals her weight",
+          "correct": true,
+          "feedback": "Yes: a steady speed means the forces balance."
+        },
+        {
+          "text": "The air resistance on her is bigger than her weight",
+          "feedback": "That was true while she was slowing down, not now."
+        },
+        {
+          "text": "Her weight is bigger than the air resistance",
+          "feedback": "Then she would be speeding up."
+        },
+        {
+          "text": "No forces act on her now that her speed is steady",
+          "feedback": "Both her weight and the air resistance still act; they balance.",
+          "misconception": "If an object isn't moving, no forces act on it."
+        }
+      ],
+      "hints": [
+        "Is her velocity changing while she falls steadily?",
+        "No: steady speed, straight down.",
+        "So the resultant force is zero.",
+        "Air resistance balances her weight."
+      ],
+      "solution": "Falling steadily: the forces balance, so the air resistance equals her weight.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w05-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.newton1",
+      "outcome": "o2",
+      "prompt": "Air resistance on a cyclist is about $0.2v^2$ newtons, where $v$ is her speed in m/s. What forward force must she provide to ride at a steady 6 m/s on a level road, ignoring other resistance?",
       "answer": {
-        "value": 3000,
+        "value": 7.2,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "1500*2",
+      "check": "0.2*6^2",
       "hints": [
-        "Use $F = ma$.",
-        "$1500 \\times 2$.",
-        "3000 N.",
-        "F = 1500 × 2 = 3000 N."
+        "At a steady speed, the forces balance.",
+        "So her forward force equals the air resistance.",
+        "Air resistance $= 0.2 \\times 6^2$.",
+        "$0.2 \\times 36 = 7.2$ N."
       ],
-      "solution": "F = 1500 × 2 = 3000 N."
+      "solution": "Steady speed: forward force = air resistance $= 0.2 \\times 6^2 = 7.2$ N.",
+      "day": 2,
+      "challenge": true
     },
     {
-      "id": "g9-w05-p4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.newton2",
+      "id": "g9-w05-p15",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.newton1",
       "outcome": "o3",
-      "prompt": "A 60 kg skier slides downhill. The forward part of her weight along the slope is 180 N; friction and air resistance together are 60 N. What is her acceleration?",
-      "answer": {
-        "value": 2,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "(180-60)/60",
-      "hints": [
-        "Find the resultant force first.",
-        "Forward 180 N, backward 60 N: resultant 120 N.",
-        "$a = 120/60$.",
-        "2 m/s²."
+      "prompt": "Which of these has the most inertia?",
+      "options": [
+        {
+          "text": "A loaded lorry",
+          "correct": true,
+          "feedback": "Yes: it has by far the most mass, so it is hardest to start, stop or turn."
+        },
+        {
+          "text": "A bicycle",
+          "feedback": "A bicycle has much less mass than a lorry."
+        },
+        {
+          "text": "A cricket ball",
+          "feedback": "A cricket ball has very little mass."
+        },
+        {
+          "text": "A racing car",
+          "feedback": "A racing car has less mass than a loaded lorry."
+        }
       ],
-      "solution": "Resultant = 180 − 60 = 120 N, so a = 120/60 = 2 m/s²."
+      "hints": [
+        "What measures inertia?",
+        "The more mass, the more inertia.",
+        "Which of these has the greatest mass?",
+        "The loaded lorry."
+      ],
+      "solution": "Mass measures inertia, so the loaded lorry has the most.",
+      "day": 3
     },
     {
-      "id": "g9-w05-p5",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "A resultant force of 24 N gives an object an acceleration of 0.8 m/s². What is its mass?",
-      "answer": {
-        "value": 30,
-        "unit": "kg",
-        "tolerance": 0.02
-      },
-      "check": "24/0.8",
-      "hints": [
-        "Rearrange $F = ma$ for $m$.",
-        "$m = F/a$.",
-        "$24/0.8$.",
-        "30 kg."
-      ],
-      "solution": "m = 24/0.8 = 30 kg."
-    },
-    {
-      "id": "g9-w05-p6",
-      "type": "sketch",
-      "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "The resultant force on a trolley is fixed. Which graph shows how its acceleration depends on its mass?",
-      "axes": "acceleration (up) against mass (across)",
-      "shapes": [
-        "falling-curve",
-        "falling-line",
-        "flat",
-        "rising-line"
-      ],
-      "answer": "falling-curve",
-      "feedback": "Correct. $a = F/m$: doubling the mass halves the acceleration, an inverse proportion that never reaches zero.",
-      "shapeFeedback": {
-        "falling-line": "A straight falling line would reach zero acceleration at some finite mass. But $a = F/m$ never reaches zero.",
-        "flat": "Mass does change the acceleration.",
-        "rising-line": "More mass gives less acceleration, not more."
-      },
-      "hints": [
-        "If you double the mass, what happens to the acceleration?",
-        "Halving each time you double gives an inverse curve."
-      ],
-      "solution": "Inverse proportion: a falling curve."
-    },
-    {
-      "id": "g9-w05-p7",
-      "type": "spot",
-      "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o3",
-      "prompt": "Which line of this working is wrong? \"A 2 kg box is pushed with 10 N, and friction on it is 4 N.\"",
-      "lines": [
-        "The forces along the floor are 10 N forward and 4 N backward.",
-        "Newton's second law gives $a = F/m$.",
-        "$a = 10/2 = 5$ m/s².",
-        "So the box speeds up by 5 m/s every second."
-      ],
-      "wrong": 2,
-      "feedback": "The second law uses the resultant force: $a = (10 - 4)/2 = 3$ m/s². Using only the push ignores friction.",
-      "hints": [
-        "Which force goes into $F = ma$?",
-        "Is 10 N the resultant force?"
-      ],
-      "solution": "Line 3 should use the resultant 6 N: a = 3 m/s²."
-    },
-    {
-      "id": "g9-w05-p8",
+      "id": "g9-w05-p16",
       "type": "explain",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o4",
-      "prompt": "Explain, using Newton's first law, why passengers lurch forward when a bus brakes suddenly.",
-      "model": "Before braking, the passengers move forward at the bus's speed. When the bus brakes, the brakes act on the bus, not on the passengers. By Newton's first law (inertia), their bodies keep moving forward at the same velocity until a force acts on them, so they move forward relative to the slowing bus. A seat belt, or friction from the seat and floor, then supplies the backward force that slows them.",
+      "topic": "dyn.newton1",
+      "outcome": "o3",
+      "prompt": "Explain, using inertia, why passengers lurch forwards when a bus brakes suddenly.",
+      "model": "Before braking, the passengers move forward at the bus's speed. When the bus brakes, the brakes act on the bus, not on the passengers. Because of their inertia, the passengers keep moving forward at the same speed until a force acts on them, so they move forward compared with the slowing bus. A seat belt, or friction from the seat and floor, then slows them down.",
       "rubric": [
-        "Passengers are moving at the bus's speed before braking.",
-        "The braking force acts on the bus, not directly on the passengers.",
-        "By the first law (inertia) they keep moving until a force acts.",
-        "Seat belts or friction provide the force that slows them."
+        "Says the passengers are moving at the bus's speed before it brakes.",
+        "Says the braking force acts on the bus, not directly on the passengers.",
+        "Uses inertia: they keep moving until a force acts on them.",
+        "Names what slows them: a seat belt, or friction from the seat or floor."
       ],
       "hints": [
         "What velocity do the passengers have before braking?",
         "Which object do the brakes push on?",
-        "What does the first law say an object does with no resultant force?",
+        "What does inertia mean for a moving body with no force on it?",
         "Something must push back on the passengers to slow them."
       ],
-      "solution": "Inertia: their bodies keep moving forward until a force slows them."
+      "solution": "Their inertia keeps them moving forward until a seat belt or friction slows them.",
+      "day": 3
+    },
+    {
+      "id": "g9-w05-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.newton1",
+      "outcome": "o3",
+      "prompt": "A coin rests on a card on top of a glass. You flick the card away quickly. What happens to the coin?",
+      "options": [
+        {
+          "text": "It drops into the glass, because its inertia keeps it in place",
+          "correct": true,
+          "feedback": "Yes: the card moves too quickly for friction to drag the coin along."
+        },
+        {
+          "text": "It flies off sideways with the card, in the same direction",
+          "feedback": "Only if the card were pulled slowly, so that friction had time to move the coin."
+        },
+        {
+          "text": "It flies off in the opposite direction to the card",
+          "feedback": "Nothing pushes the coin backwards."
+        },
+        {
+          "text": "It floats in the air for a moment, then falls",
+          "feedback": "Gravity acts on the coin all the time."
+        }
+      ],
+      "hints": [
+        "Which force could move the coin sideways?",
+        "Only friction from the card, for a very short time.",
+        "With almost no sideways force, what does the coin's inertia do?",
+        "It stays where it is, then falls into the glass."
+      ],
+      "solution": "Its inertia keeps it in place while the card shoots away, so it drops into the glass.",
+      "day": 3
+    },
+    {
+      "id": "g9-w05-p18",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "In the model, set the push to 6 N and the friction to 6 N. What does the model show, and why?",
+      "options": [
+        {
+          "text": "An acceleration of zero: the push and friction are balanced",
+          "correct": true,
+          "feedback": "Yes: equal and opposite forces give a resultant of zero."
+        },
+        {
+          "text": "An acceleration forwards: there is still a push on the cart",
+          "feedback": "A push only speeds the cart up if it is bigger than the friction."
+        },
+        {
+          "text": "An acceleration backwards: friction wins when they are equal",
+          "feedback": "Equal forces cancel; neither wins."
+        },
+        {
+          "text": "The cart moves faster and faster until the push runs out",
+          "feedback": "The push does not run out, and here it is balanced by friction."
+        }
+      ],
+      "hints": [
+        "Read the net force and the acceleration in the model.",
+        "The net force reads 0.0 N.",
+        "Equal and opposite forces add to zero.",
+        "Balanced forces: no resultant, so no acceleration."
+      ],
+      "solution": "The model shows a net force of 0 N and a = 0: the forces are balanced.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w05-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.newton1",
+      "outcome": "o2",
+      "prompt": "Now set the push to 8 N and keep the friction at 6 N. Which statement fits Newton's first law?",
+      "options": [
+        {
+          "text": "The forces are unbalanced, so the cart's velocity changes",
+          "correct": true,
+          "feedback": "Yes: a resultant of 2 N forwards changes the cart's motion."
+        },
+        {
+          "text": "The forces are balanced, so the cart keeps a steady speed",
+          "feedback": "8 N and 6 N do not cancel."
+        },
+        {
+          "text": "The cart needs the push to keep it moving at all",
+          "feedback": "No force is needed to keep moving; the push here speeds it up.",
+          "misconception": "A moving object needs a force to keep it moving."
+        },
+        {
+          "text": "The cart stays still, because friction holds it back",
+          "feedback": "Friction can only match up to 6 N here; the push is 8 N."
+        }
+      ],
+      "hints": [
+        "What net force does the model show now?",
+        "8 N forwards and 6 N backwards leave 2 N forwards.",
+        "Is that a resultant force?",
+        "Yes: unbalanced, so by the first law the velocity changes."
+      ],
+      "solution": "A resultant of 2 N forwards: the forces are unbalanced, so the cart speeds up.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w05-p20",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "dyn.newton1",
+      "outcome": "o3",
+      "prompt": "In orbit, an astronaut gently pushes a 100 kg crate and a 10 kg toolbox, each with the same force. Both seem weightless. Which is harder to start moving, and why?",
+      "options": [
+        {
+          "text": "The crate: more mass means more inertia, even without weight",
+          "correct": true,
+          "feedback": "Yes: inertia depends on mass, which does not change in orbit."
+        },
+        {
+          "text": "Neither: weightless objects have no inertia",
+          "feedback": "Weightlessness removes the feeling of weight, not the object's mass.",
+          "misconception": "Inertia is a force that keeps things moving."
+        },
+        {
+          "text": "The toolbox: smaller objects are harder to push",
+          "feedback": "Size does not matter; mass does."
+        },
+        {
+          "text": "Both equally, because gravity does not act on them",
+          "feedback": "Gravity still acts in orbit, and the masses are still different."
+        }
+      ],
+      "hints": [
+        "What property of an object does inertia depend on?",
+        "Mass, not weight.",
+        "Does an object's mass change in orbit?",
+        "No: the 100 kg crate still has ten times the inertia."
+      ],
+      "solution": "Inertia depends on mass, which is the same in orbit, so the 100 kg crate is harder to start moving.",
+      "day": 3,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w05-p21",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "dyn.newton1",
+      "outcome": "o3",
+      "prompt": "A magician pulls a tablecloth quickly from under a set of dishes, and the dishes stay on the table. Which explanation is best?",
+      "options": [
+        {
+          "text": "The pull is so quick that friction acts too briefly to move the dishes far",
+          "correct": true,
+          "feedback": "Yes: the dishes' inertia keeps them nearly still while the cloth slides away."
+        },
+        {
+          "text": "The dishes are too heavy for any force to move them at all",
+          "feedback": "A gentle, slow pull would drag them along."
+        },
+        {
+          "text": "The tablecloth pushes the dishes upwards as it leaves",
+          "feedback": "There is no upward force from the cloth."
+        },
+        {
+          "text": "Moving cloth has no friction, so nothing acts on the dishes",
+          "feedback": "Sliding cloth still exerts friction, just very briefly."
+        }
+      ],
+      "hints": [
+        "What force could drag the dishes along?",
+        "Friction from the cloth.",
+        "How long does that force act on a quick pull?",
+        "Only briefly, so the dishes' inertia keeps them almost in place."
+      ],
+      "solution": "Friction acts only very briefly, so the dishes' inertia keeps them nearly still.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w05-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "Use your own table: plot the balance reading (up) against the mass (across) and find the gradient of the best straight line through the origin. It tells you the pull needed to hold up each kilogram. What is it?",
+      "answer": {
+        "value": 9.81,
+        "unit": "N/kg",
+        "tolerance": 0.03,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot reading on the vertical axis and mass on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = reading ÷ mass, from the line.",
+        "The gradient is {value} N/kg."
+      ],
+      "solution": "From the data, the gradient is {value} N/kg: each kilogram needs about 9.8 N to hold it still. Next week names this pull: it balances the weight.",
+      "day": 4
+    },
+    {
+      "id": "g9-w05-p23",
+      "type": "multi",
+      "prompt": "A student hung masses from a spring balance and read the balance once each mass was still.",
+      "table": {
+        "columns": [
+          [
+            "Mass",
+            "kg"
+          ],
+          [
+            "Reading",
+            "N"
+          ]
+        ],
+        "rows": [
+          [
+            0.1,
+            0.98
+          ],
+          [
+            0.2,
+            1.96
+          ],
+          [
+            0.3,
+            2.94
+          ],
+          [
+            0.4,
+            4.6
+          ],
+          [
+            0.5,
+            4.9
+          ],
+          [
+            0.6,
+            5.9
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-w05-p23a",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "dyn.balanced",
+          "outcome": "o1",
+          "prompt": "Which reading looks like a mistake (an anomaly)?",
+          "options": [
+            {
+              "text": "The 0.4 kg reading of 4.6 N",
+              "correct": true,
+              "feedback": "Yes: the others rise by about 0.98 N per 0.1 kg; 0.4 kg should read about 3.9 N."
+            },
+            {
+              "text": "The 0.1 kg reading of 0.98 N",
+              "feedback": "That fits the pattern of about 0.98 N for every 0.1 kg."
+            },
+            {
+              "text": "The 0.6 kg reading of 5.9 N",
+              "feedback": "That fits: 0.6 kg should read about 5.9 N."
+            },
+            {
+              "text": "None: every reading fits the pattern well",
+              "feedback": "One reading is well off the pattern."
+            }
+          ],
+          "hints": [
+            "Work out the reading for each 0.1 kg.",
+            "Each 0.1 kg adds about 0.98 N.",
+            "Which reading breaks that pattern?",
+            "0.4 kg should read about 3.9 N, not 4.6 N."
+          ],
+          "solution": "0.4 kg reads 4.6 N, when the pattern gives about 3.9 N: an anomaly to repeat."
+        },
+        {
+          "id": "g9-w05-p23b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.balanced",
+          "outcome": "o1",
+          "prompt": "Ignoring the anomaly, what pull holds up the 0.5 kg mass, from the table?",
+          "answer": {
+            "value": 4.9,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "4.9",
+          "hints": [
+            "Find the 0.5 kg row.",
+            "Its reading is the pull of the balance.",
+            "While the mass is still, that pull balances its weight.",
+            "4.9 N."
+          ],
+          "solution": "The 0.5 kg row reads 4.9 N: the pull that balances it."
+        }
+      ]
+    },
+    {
+      "id": "g9-w05-p24",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "A student hangs a 250 g mass on a spring balance. To use the table's units, what is that mass in kilograms?",
+      "answer": {
+        "value": 0.25,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "250/1000",
+      "hints": [
+        "The table uses kilograms.",
+        "1 kg = 1000 g.",
+        "Divide the mass in grams by 1000.",
+        "$250 \\div 1000 = 0.25$ kg."
+      ],
+      "solution": "$250 \\div 1000 = 0.25$ kg.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w05-p25",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "Estimate the upward force you need to hold a full 1-litre bottle of water still.",
+      "answer": {
+        "value": 10,
+        "unit": "N",
+        "factor": 2
+      },
+      "hints": [
+        "A litre of water has a mass of about 1 kg.",
+        "Each kilogram needs about 9.8 N to hold it still.",
+        "Round to a simple number.",
+        "About 10 N."
+      ],
+      "solution": "About 1 kg of water needs about 10 N to hold it still.",
+      "day": 4
+    },
+    {
+      "id": "g9-w05-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.newton1",
+      "outcome": "o2",
+      "prompt": "Why must the mass hang still before you read the balance? Use the idea of balanced forces.",
+      "model": "Only when the mass is still (or moving steadily) are the forces on it balanced, so the balance's pull equals the pull of gravity on the mass. While the mass is bouncing, the forces are unbalanced: the reading swings above and below that value, so it does not measure the pull of gravity.",
+      "rubric": [
+        "Says the forces are balanced only when the mass is still or moving steadily.",
+        "Says the balance's pull then equals the pull of gravity on the mass.",
+        "Says that while it bounces the forces are unbalanced.",
+        "Concludes that a moving reading does not give the right value."
+      ],
+      "hints": [
+        "When are the forces on a hanging mass balanced?",
+        "What does the balance's pull equal then?",
+        "What happens to the reading while the mass bounces?",
+        "Only a still reading balances gravity exactly."
+      ],
+      "solution": "Only a still mass has balanced forces, so only then does the reading equal the pull of gravity.",
+      "day": 4
+    },
+    {
+      "id": "g9-w05-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "A plant pot with a mass of 2.0 kg hangs still from two equal vertical strings. Each kilogram needs 9.8 N to hold it up. What does each string pull with?",
+      "answer": {
+        "value": 9.8,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "2.0*9.8/2",
+      "hints": [
+        "The pot is still, so the upward pulls balance the downward pull of gravity.",
+        "Gravity's pull is $2.0 \\times 9.8 = 19.6$ N.",
+        "The two strings share it equally.",
+        "Each pulls $19.6 \\div 2 = 9.8$ N."
+      ],
+      "solution": "Total upward pull $= 2.0 \\times 9.8 = 19.6$ N, shared by two strings: 9.8 N each.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
@@ -302,173 +1495,315 @@
       "id": "g9-w05-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "A resultant force of 45 N acts on a 9 kg mass. What is its acceleration?",
+      "topic": "dyn.balanced",
+      "outcome": "o1",
+      "prompt": "Two forces act on a trolley: 25 N to the left and 40 N to the right. What is the size of the resultant force?",
       "answer": {
-        "value": 5,
-        "unit": "m/s^2",
+        "value": 15,
+        "unit": "N",
         "tolerance": 0.02
       },
-      "check": "45/9",
+      "check": "40-25",
       "hints": [
-        "$a = F/m$.",
-        "$45/9$.",
-        "5 m/s².",
-        "a = 45/9 = 5 m/s²."
+        "Give each direction a sign.",
+        "$+40$ N and $-25$ N.",
+        "Add them.",
+        "15 N to the right."
       ],
-      "solution": "a = 45/9 = 5 m/s²."
+      "solution": "$40 - 25 = 15$ N to the right."
     },
     {
       "id": "g9-w05-e2",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o3",
-      "prompt": "A 0.5 kg model rocket has a thrust of 12 N upwards and a weight of 4.9 N. What is its upward acceleration?",
-      "answer": {
-        "value": 14.2,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "(12-4.9)/0.5",
-      "hints": [
-        "Find the resultant first.",
-        "Up 12 N, down 4.9 N.",
-        "Resultant 7.1 N; divide by 0.5 kg.",
-        "14.2 m/s²."
+      "topic": "dyn.newton1",
+      "outcome": "o2",
+      "prompt": "A submarine moves through the sea at a steady 8 m/s in a straight line. Its propeller pushes it forwards with 20 000 N. What is the drag from the water?",
+      "options": [
+        {
+          "text": "20 000 N, backwards",
+          "correct": true,
+          "feedback": "Yes: steady velocity means the forces balance."
+        },
+        {
+          "text": "Less than 20 000 N, so it can keep going",
+          "feedback": "Then it would speed up.",
+          "misconception": "A moving object needs a force to keep it moving."
+        },
+        {
+          "text": "More than 20 000 N, to stop it speeding up",
+          "feedback": "Then it would slow down."
+        },
+        {
+          "text": "Zero, because water moves out of its way",
+          "feedback": "Water always pushes back on a moving submarine."
+        }
       ],
-      "solution": "a = (12 − 4.9)/0.5 = 14.2 m/s²."
+      "hints": [
+        "Is the submarine's velocity changing?",
+        "No: steady speed in a straight line.",
+        "So the forces along its path balance.",
+        "Drag = 20 000 N."
+      ],
+      "solution": "Steady velocity: the drag balances the push, 20 000 N."
     },
     {
       "id": "g9-w05-e3",
       "type": "choice",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o1",
-      "prompt": "A car travels at a steady 25 m/s along a straight road. The engine's driving force is 800 N. What is the total resistive force?",
+      "topic": "dyn.newton1",
+      "outcome": "o3",
+      "prompt": "With the same brakes, a loaded lorry takes much longer to stop than the same lorry empty. Why?",
       "options": [
         {
-          "text": "800 N",
+          "text": "It has more mass, so more inertia: it resists a change in motion more",
           "correct": true,
-          "feedback": "Yes: constant velocity means the forces balance."
+          "feedback": "Yes: more mass means more inertia."
         },
         {
-          "text": "Less than 800 N",
-          "feedback": "Then there would be a resultant forward force and the car would speed up.",
+          "text": "It has a bigger force of motion pushing it on",
+          "feedback": "There is no force of motion.",
           "misconception": "A moving object needs a force to keep it moving."
         },
         {
-          "text": "More than 800 N",
-          "feedback": "Then the car would slow down."
+          "text": "Its load has a force called inertia pushing forwards",
+          "feedback": "Inertia is not a force.",
+          "misconception": "Inertia is a force that keeps things moving."
         },
         {
-          "text": "Zero",
-          "feedback": "Air resistance and friction act on any moving car."
+          "text": "A loaded lorry always travels much faster than an empty one",
+          "feedback": "The question is about the same speed and brakes."
         }
       ],
       "hints": [
-        "Is the car accelerating?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What measures an object's resistance to a change in motion?",
+        "Its inertia, which depends on mass.",
+        "Which lorry has more mass?",
+        "The loaded one: more inertia, so it is harder to stop."
       ],
-      "solution": "Steady velocity: the resistive force balances the driving force, 800 N."
+      "solution": "More mass means more inertia, so the same brakes take longer to stop it."
     },
     {
       "id": "g9-w05-e4",
-      "type": "numeric",
+      "type": "fbd",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "A force gives a 2 kg mass an acceleration of 6 m/s². The same force acts on a 3 kg mass. What is its acceleration?",
-      "answer": {
-        "value": 4,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "2*6/3",
-      "hints": [
-        "First find the force.",
-        "$F = 2 \\times 6 = 12$ N.",
-        "Then $a = 12/3$.",
-        "4 m/s²."
+      "topic": "dyn.balanced",
+      "outcome": "o4",
+      "prompt": "A lamp hangs still from a cord. Draw the forces acting on the lamp.",
+      "object": "lamp",
+      "forces": [
+        {
+          "id": "weight",
+          "label": "Weight",
+          "dir": "down",
+          "size": 3
+        },
+        {
+          "id": "tension",
+          "label": "Tension in the cord",
+          "dir": "up",
+          "size": 3
+        }
       ],
-      "solution": "F = 12 N, so a = 12/3 = 4 m/s²."
+      "distractors": [
+        {
+          "id": "cord-pull",
+          "label": "Pull of the lamp on the cord",
+          "why": "That force acts on the cord, not on the lamp. Draw only the forces acting on the lamp."
+        },
+        {
+          "id": "motion",
+          "label": "Force of motion",
+          "why": "There is no “force of motion”. Nothing is needed to keep an object moving at a steady velocity; forces are only needed to change its motion.",
+          "misconception": "A moving object needs a force to keep it moving."
+        }
+      ],
+      "hints": [
+        "What pulls the lamp down? What holds it up?",
+        "Gravity pulls it down: its weight.",
+        "The cord pulls it up: the tension.",
+        "The lamp is still, so the tension equals the weight."
+      ],
+      "solution": "Weight down and tension up, equal in size: the lamp is at rest, so the forces balance.",
+      "sizes": [
+        [
+          "tension",
+          "=",
+          "weight"
+        ]
+      ],
+      "surface": "rope"
     }
   ],
   "prediction": {
     "control": "mass",
-    "setup": "Push and friction stay fixed. You will increase the mass of the cart.",
-    "explain": "The resultant force is unchanged, so a bigger mass gives a smaller acceleration: $a = F_{\\text{net}}/m$. Doubling the mass from 2 kg to 4 kg halves the acceleration, from 2 m/s² to 1 m/s².",
-    "look": "The pills at the top show the net force on the cart and its acceleration. Watch the acceleration pill as the mass changes.",
-    "caption": "Same resultant force, more mass, less acceleration: a = F ÷ m.",
+    "setup": "The push stays at 7 N and the friction at 3 N. You will increase the mass of the cart from 2 kg to 4 kg.",
+    "explain": "The forces on the cart do not change, but a cart with more mass has more inertia: it is harder to speed up. So its acceleration falls, from 2 m/s² to 1 m/s². Next week, $F = ma$ puts numbers on exactly this.",
+    "look": "The pills at the top show the net force on the cart and its acceleration. Watch the acceleration as the mass changes.",
+    "caption": "Same forces, more mass: more inertia, so the cart speeds up more slowly.",
     "from": 2,
     "to": 4
   },
   "investigation": {
-    "question": "For a constant pulling force, how does a trolley's acceleration depend on its mass?",
-    "independent": "Total mass of the trolley (kg)",
-    "dependent": "Acceleration (m/s²), from $a = 2s/t^2$ over a fixed distance from rest",
+    "question": "How big is the upward pull needed to hold a hanging mass still?",
+    "independent": "Mass hung on the spring balance (kg): 0.1 to 0.6 kg",
+    "dependent": "Reading on the spring balance once the mass is still (N)",
     "controlled": [
-      "Same pulling force (a hanging weight over a pulley, or an elastic band stretched to the same length)",
-      "Same distance and track",
-      "Released from rest"
+      "The same spring balance, zeroed before you start",
+      "The balance held still and vertical",
+      "Read only when the mass has stopped bouncing"
     ],
     "method": [
-      "Mark a 1 m run on a smooth table or floor.",
-      "Pull the trolley with a constant force from rest and time the 1 m run. Repeat 3 times.",
-      "Calculate $a = 2s/t^2$ with $s = 1$ m.",
-      "Add masses to the trolley and repeat for at least 5 masses."
+      "Check that the spring balance reads zero with nothing on it.",
+      "Hang a 0.1 kg mass on the hook and wait until it is still.",
+      "Read the balance at eye level and record it.",
+      "Repeat with 0.2, 0.3, 0.4, 0.5 and 0.6 kg.",
+      "Repeat any reading that does not fit the pattern."
     ],
-    "safety": "Keep hanging masses low over a soft landing. Stop the trolley before it reaches the table edge.",
+    "safety": "Hold the balance over a table so that a mass cannot fall on your feet if it slips off the hook.",
     "columns": [
       {
         "name": "Mass",
         "unit": "kg"
       },
       {
-        "name": "Acceleration",
-        "unit": "m/s^2"
+        "name": "Reading",
+        "unit": "N"
       }
     ],
-    "analysis": "Fit a power law. For a constant force, $a \\propto 1/m$, so the exponent should be close to $-1$. The constant $A$ in the fit estimates the resultant force in newtons.",
-    "sensorLab": "stopwatch"
+    "analysis": "Plot the reading against the mass. While a mass hangs still, the forces on it are balanced, so the balance's upward pull equals the downward pull of gravity. A straight line through the origin means each kilogram needs the same pull: its gradient, in N/kg.",
+    "sample": [
+      [
+        0.1,
+        0.99
+      ],
+      [
+        0.2,
+        1.95
+      ],
+      [
+        0.3,
+        2.95
+      ],
+      [
+        0.4,
+        3.93
+      ],
+      [
+        0.5,
+        4.9
+      ],
+      [
+        0.6,
+        5.89
+      ]
+    ]
   },
   "vocabulary": [
     [
+      "Force",
+      "A push or a pull, measured in newtons (N)."
+    ],
+    [
       "Resultant force",
-      "The single force with the same effect as all the forces on an object combined."
+      "The single force with the same effect as all the forces on an object together."
     ],
     [
-      "Newton (N)",
-      "The force that gives 1 kg an acceleration of 1 m/s²."
-    ],
-    [
-      "Inertia",
-      "An object's tendency to keep its velocity; mass is the measure of inertia."
+      "Balanced forces",
+      "Forces whose resultant is zero; they do not change an object's motion."
     ],
     [
       "Newton's first law",
-      "An object stays at rest or moves at constant velocity unless a resultant force acts."
+      "An object stays at rest, or moves at a constant velocity, unless a resultant force acts on it."
     ],
     [
-      "Newton's second law",
-      "Resultant force = mass × acceleration."
+      "Inertia",
+      "An object's resistance to any change in its motion; mass measures it."
     ],
     [
       "Equilibrium",
-      "The state when the resultant force on an object is zero."
+      "The state of an object when the resultant force on it is zero."
     ]
   ],
   "judge": {
     "situation": "Two students explain why a car on a motorway needs its engine running to keep a steady 30 m/s.",
-    "a": "Asha: \"The engine force balances air resistance and friction. With a resultant force of zero, the car's velocity stays constant.\"",
-    "b": "Ben: \"The engine force keeps the car moving. Without a forward force, motion stops.\"",
+    "a": "Asha: “The engine force balances air resistance and friction. With a resultant force of zero, the car's velocity stays constant.”",
+    "b": "Ben: “The engine force keeps the car moving. Without a forward force, all motion stops.”",
     "better": "a",
     "why": "Asha is right. With the engine off, the car slows because air resistance and friction are then unbalanced, not because motion needs a force. In space, with no resistance, a craft coasts without an engine.",
     "misconception": "A moving object needs a force to keep it moving."
   },
   "puzzle": {
-    "question": "Astronauts on the International Space Station can't use bathroom scales. How could they measure their mass using only a device that pushes with a known force and a stopwatch?",
-    "approach": "Push the astronaut with a known force $F$ from rest, measure how far they move in a measured time to get $a = 2s/t^2$, then $m = F/a$. The real device on the station uses a spring instead: the astronaut bounces on it, and the period of oscillation, $T = 2\\pi\\sqrt{m/k}$, gives the mass. Both methods measure inertia, not weight."
-  }
+    "question": "A ball rolls down a smooth ramp and up a second, identical ramp opposite. If you make the second ramp less and less steep, what happens to how far the ball rolls? What would happen if the second ramp were flat and perfectly smooth?",
+    "approach": "On smooth ramps the ball rises to almost the same height it started from, so a gentler second ramp means it must roll further along before it gets that high. If the second ramp were flat and perfectly smooth, the ball could never regain its starting height, and nothing would slow it down: it would roll on for ever at a steady speed. This is Galileo's thought experiment, and Newton's first law in action. Real balls stop because of friction and air resistance."
+  },
+  "focus": "concepts and free-body diagrams",
+  "toolkit": {
+    "skill": "Units and conversions",
+    "text": "Physics uses SI units: kilograms for mass, newtons for force, metres and seconds. Convert before you calculate: grams to kilograms by dividing by 1000, and centimetres to metres by dividing by 100. Today, record each hanging mass in kilograms, not grams, so that the gradient comes out in N/kg."
+  },
+  "additional": [
+    {
+      "title": "Contact and non-contact forces; the dyne",
+      "from": "ICSE 9 Laws of Motion",
+      "body": "Forces fall into two groups. **Contact forces** act only when objects touch: a push or pull, friction, the normal force of a surface, tension in a rope, air resistance. **Non-contact forces** act across a gap: gravity, magnetic forces and electrostatic forces.\n\nICSE also uses the **dyne**, the unit of force in the older cgs system (centimetre, gram, second). One dyne is the force that gives a 1 g mass an acceleration of 1 cm/s². A newton is much bigger: $1 \\text{ N} = 10^5$ dyne.",
+      "problems": [
+        {
+          "id": "g9-w05-a1",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "dyn.balanced",
+          "outcome": "o1",
+          "prompt": "Which of these is a non-contact force?",
+          "options": [
+            {
+              "text": "The pull of a magnet on a steel pin across a small gap",
+              "correct": true,
+              "feedback": "Yes: magnetic forces act across a gap."
+            },
+            {
+              "text": "The friction of the floor on a sliding box",
+              "feedback": "Friction needs the surfaces to touch."
+            },
+            {
+              "text": "The push of the floor up on your feet",
+              "feedback": "The normal force needs contact."
+            },
+            {
+              "text": "The tension in a rope pulling a cart along",
+              "feedback": "Tension needs the rope attached."
+            }
+          ],
+          "hints": [
+            "A non-contact force acts without touching.",
+            "Which of these acts across a gap?",
+            "Friction, normal forces and tension all need contact.",
+            "The magnet's pull on the pin."
+          ],
+          "solution": "Magnetic force acts across the gap; the others need contact."
+        },
+        {
+          "id": "g9-w05-a2",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "dyn.balanced",
+          "outcome": "o1",
+          "prompt": "A force of 0.2 N acts on a toy. How big is that force in dynes?",
+          "answer": {
+            "value": 20000,
+            "unit": "dyne",
+            "tolerance": 0.02
+          },
+          "check": "0.2*1e5",
+          "hints": [
+            "$1 \\text{ N} = 10^5$ dyne.",
+            "Multiply the force in newtons by $10^5$.",
+            "$0.2 \\times 100\\,000$.",
+            "$20\\,000$ dyne."
+          ],
+          "solution": "$0.2 \\times 10^5 = 2 \\times 10^4$ dyne."
+        }
+      ]
+    }
+  ]
 }

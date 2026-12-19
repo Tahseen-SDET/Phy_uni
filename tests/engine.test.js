@@ -39,6 +39,12 @@ describe('units', () => {
     expect(convert(25, '°C', 'K')).toBeCloseTo(298.15);
     expect(convert(1, 'kg', 'm')).toBeNull();
   });
+  it('knows the older force units ICSE uses', () => {
+    expect(convert(1, 'kgf', 'N')).toBeCloseTo(9.8);
+    expect(convert(500, 'gf', 'N')).toBeCloseTo(4.9);
+    expect(convert(1, 'N', 'dyne')).toBeCloseTo(1e5);
+    expect(checkNumeric({ answer: { value: 2, unit: 'kgf' } }, '19.6 N').correct).toBe(true);
+  });
   it('splits a number from its unit', () => {
     expect(splitQuantity('3.6e1 m')).toEqual({ value: 36, unit: 'm' });
     expect(splitQuantity('2,500 J')).toEqual({ value: 2500, unit: 'J' });

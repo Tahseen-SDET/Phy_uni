@@ -104,7 +104,7 @@ with sync_playwright() as pw:
     check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=1'), 'testing the prediction ticks the Learn step')
 
     # ---- every week's Day 3 prediction runs and gives the intended answer ----
-    expected = {NEW[o]: v for o, v in {6: 'same', 18: 'same', 23: 'same', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 24: 'down', 34: 'down', 36: 'down', 32: 'up', 27: 'up'}.items()}
+    expected = {NEW[o]: v for o, v in {5: 'down', 6: 'up', 7: 'down', 8: 'down', 18: 'same', 23: 'same', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 24: 'down', 34: 'down', 36: 'down', 32: 'up', 27: 'up'}.items()}
     got = {3: 'down'}; broken = []; questions = {q}   # C1 (week 3) was tested above
     for w in [x for x in PACKED if x != 3]:
         pg.evaluate(f"jump({w},3,'class')"); pg.wait_for_timeout(120)
