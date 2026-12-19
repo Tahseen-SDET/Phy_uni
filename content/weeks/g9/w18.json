@@ -1,10 +1,11 @@
 {
-  "id": "g9-w18",
+  "id": "g9-w11",
   "year": "g9",
   "week": 18,
-  "title": "Pascal's and Archimedes' laws",
-  "unit": "Fluids",
-  "sim": "buoyancy",
+  "title": "Kinetic and potential energy",
+  "unit": "Work and energy",
+  "code": "C9",
+  "sim": "energy",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -12,469 +13,466 @@
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
   "covers": [
-    "fl.hydrostatic",
-    "fl.pascal",
-    "fl.buoyancy"
+    "en.potential",
+    "en.elastic"
   ],
   "prerequisites": [
-    "fl.pressure",
-    "fl.density",
-    "dyn.balanced"
+    "en.work",
+    "dyn.mass-weight"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can calculate the pressure in a liquid with $p = \\rho g h$."
+      "text": "I can calculate changes in gravitational potential energy, $\\Delta E_p = mg\\Delta h$."
     },
     {
       "id": "o2",
-      "text": "I can explain how a hydraulic system multiplies force (Pascal's principle)."
+      "text": "I can use Hooke's law $F = kx$ and calculate elastic energy $E_e = \\tfrac12 kx^2$."
     },
     {
       "id": "o3",
-      "text": "I can use Archimedes' principle: upthrust equals the weight of fluid displaced."
+      "text": "I can explain why only the change in height matters for gravitational potential energy."
     },
     {
       "id": "o4",
-      "text": "I can predict whether an object floats or sinks from its density."
+      "text": "I can explain how energy is stored and released by springs, bows and reservoirs."
     }
   ],
   "hook": {
-    "question": "A steel ship weighs thousands of tonnes and floats. A steel nail sinks. What's the difference?",
-    "reveal": "The ship's hollow shape displaces a huge volume of water. Upthrust equals the weight of the water displaced, and the ship sinks only until it has pushed aside its own weight of water."
+    "question": "You lift a book from the floor to a shelf: once by a direct route, and once by a long, winding route. Does the route change the energy stored? Decide before reading on.",
+    "reveal": "No. Gravitational potential energy depends only on the change in height, $mg\\Delta h$, not on the path. Gravity is a 'conservative' force: whatever route you take, the same energy is stored."
   },
-  "coreIdea": "Pressure in a liquid increases with depth: $p = \\rho g h$. It depends only on depth and the liquid's density, not on the shape of the container, and it pushes equally in all directions.\n\n**Pascal's principle:** pressure applied to an enclosed liquid is passed on equally throughout it. In a hydraulic jack, a small force on a small piston creates a pressure that pushes on a large piston with a large force: $F_1/A_1 = F_2/A_2$.\n\n**Archimedes' principle:** an object in a fluid feels an upward force, the **upthrust**, equal to the weight of the fluid it displaces. An object floats if it can displace its own weight of fluid before it is completely submerged, which happens when its average density is less than the fluid's.",
+  "coreIdea": "**Gravitational potential energy (GPE)** is the energy stored when an object is raised against gravity. Near Earth's surface, the change is $\\Delta E_p = mg\\Delta h$. Only changes matter, so you can choose any convenient zero level, such as the floor or the ground.\n\n**Elastic potential energy** is stored when a spring or elastic object is stretched or squashed. Within the limit of proportionality, **Hooke's law** says the force is proportional to the extension, $F = kx$, where $k$ is the spring constant. The energy stored is the area under the force–extension graph: $E_e = \\tfrac12 kx^2$.",
   "explanation": [
-    "Liquid pressure: $p = \\rho g h$, with $h$ the depth below the surface. Add atmospheric pressure (about 100 000 Pa) for the total pressure.",
-    "Hydraulics: the pressure is the same at both pistons, so $F_2 = F_1 \\times A_2/A_1$. The big piston moves a shorter distance, so energy is conserved.",
-    "Upthrust $= \\rho_{\\text{fluid}} \\times g \\times V_{\\text{displaced}}$.",
-    "If upthrust (when fully submerged) is bigger than the weight, the object rises and floats; if smaller, it sinks.",
-    "A floating object displaces exactly its own weight of fluid. Fraction submerged $= \\rho_{\\text{object}}/\\rho_{\\text{fluid}}$."
+    "Lifting at a steady speed, you do work equal to weight × height: $W = mg\\Delta h$. That work is stored as GPE.",
+    "Choose a zero level. Only differences in GPE are physically meaningful, so the choice never changes an answer.",
+    "For a spring, measure the extension $x$ from its natural length. Hooke's law: $F = kx$.",
+    "The energy stored is the area under the force–extension graph: a triangle with area $\\tfrac12 \\times x \\times kx = \\tfrac12 kx^2$.",
+    "Beyond the limit of proportionality the graph curves and the spring may be permanently stretched; the simple formulas no longer apply."
   ],
   "keyEquations": [
     {
-      "tex": "p = \\rho g h",
-      "meaning": "Pressure due to a liquid at depth $h$."
+      "tex": "\\Delta E_p = mg\\Delta h",
+      "meaning": "Change in gravitational potential energy."
     },
     {
-      "tex": "\\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2}",
-      "meaning": "Hydraulic system."
+      "tex": "F = kx",
+      "meaning": "Hooke's law."
     },
     {
-      "tex": "F_{\\text{up}} = \\rho_{\\text{fluid}}\\, g\\, V_{\\text{displaced}}",
-      "meaning": "Archimedes' principle."
+      "tex": "E_e = \\tfrac12 kx^2",
+      "meaning": "Elastic potential energy."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Heavy objects sink and light objects float.",
-      "whyWrong": "What matters is average density compared with the fluid. A ship weighing 100 000 tonnes floats; a 1 g pebble sinks."
+      "claim": "Gravitational potential energy depends on the route taken.",
+      "whyWrong": "Only the change in height matters: $mg\\Delta h$. A ramp needs less force than stairs but over a longer distance, so the work is the same."
     },
     {
       "id": "m2",
-      "claim": "The pressure at the bottom of a container depends on its width or shape.",
-      "whyWrong": "It depends only on depth and density: $p = \\rho g h$. A narrow tube and a wide tank filled to the same depth have the same pressure at the bottom."
+      "claim": "Stretching a spring twice as far stores twice the energy.",
+      "whyWrong": "$E_e = \\tfrac12 kx^2$: twice the extension stores four times the energy, because the force doubles as well as the distance."
     },
     {
       "id": "m3",
-      "claim": "Upthrust on a submerged object grows the deeper it goes.",
-      "whyWrong": "Once fully submerged, it displaces the same volume at any depth, so the upthrust stays the same (water barely compresses)."
+      "claim": "An object on the ground always has zero potential energy.",
+      "whyWrong": "Zero is a choice. A ball on a table has GPE relative to the floor; the floor itself has GPE relative to the basement. Only changes matter."
     }
   ],
   "workedExamples": [
     {
-      "title": "Diving to 10 m",
-      "situation": "What is the extra pressure from the water at a depth of 10 m in fresh water? Take g = 9.8 m/s².",
+      "title": "Lifting a suitcase",
+      "situation": "You lift a 12 kg suitcase 1.5 m onto a rack. How much GPE does it gain? Take g = 9.8 m/s².",
       "steps": [
-        "$p = \\rho g h = 1000 \\times 9.8 \\times 10$.",
-        "= 98 000 Pa."
+        "$\\Delta E_p = mg\\Delta h = 12 \\times 9.8 \\times 1.5$.",
+        "$\\approx 176$ J."
       ],
-      "answer": "About 98 000 Pa: roughly one extra atmosphere"
+      "answer": "About 176 J"
     },
     {
-      "title": "A hydraulic jack",
-      "situation": "A force of 200 N pushes a piston of area 2 cm². The output piston has an area of 100 cm². What force can it lift?",
+      "title": "Stretching a spring",
+      "situation": "A spring with $k = 200$ N/m is stretched by 0.15 m. Find the force and the energy stored.",
       "steps": [
-        "$F_2 = F_1 \\times A_2/A_1 = 200 \\times 100/2$.",
-        "= 10 000 N."
+        "$F = kx = 200 \\times 0.15 = 30$ N.",
+        "$E_e = \\tfrac12 kx^2 = \\tfrac12 \\times 200 \\times 0.0225 = 2.25$ J."
       ],
-      "answer": "10 000 N"
+      "answer": "30 N; 2.25 J",
+      "commonSlip": "Using $E = Fx = 4.5$ J, which is twice too big; the force grows from zero."
     },
     {
-      "title": "A stone under water",
-      "situation": "A stone of volume 0.002 m³ weighs 52 N. What is the upthrust when it is fully submerged in water, and what does it seem to weigh?",
+      "title": "A catapult",
+      "situation": "A catapult with $k = 400$ N/m is pulled back 0.2 m and launches a 0.05 kg stone. Ignoring losses, how fast does the stone leave?",
       "steps": [
-        "Upthrust: $1000 \\times 9.8 \\times 0.002 = 19.6$ N.",
-        "Apparent weight: 52 − 19.6 = 32.4 N."
+        "$E_e = \\tfrac12 \\times 400 \\times 0.04 = 8$ J.",
+        "$\\tfrac12 \\times 0.05 \\times v^2 = 8$, so $v^2 = 320$.",
+        "v ≈ 17.9 m/s."
       ],
-      "answer": "Upthrust 19.6 N; it seems to weigh 32.4 N"
+      "answer": "About 18 m/s"
     }
   ],
   "problems": [
     {
-      "id": "g9-w18-p1",
+      "id": "g9-w11-p1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "fl.hydrostatic",
+      "topic": "en.potential",
       "outcome": "o1",
-      "prompt": "What is the pressure due to the water at a depth of 5 m in fresh water (density 1000 kg/m³)? Take g = 9.8 m/s².",
+      "prompt": "You lift a 2 kg book 1.5 m onto a shelf. How much GPE does it gain? Take g = 9.8 m/s².",
       "answer": {
-        "value": 49000,
-        "unit": "Pa",
+        "value": 29.4,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "1000*9.8*5",
+      "check": "2*9.8*1.5",
       "hints": [
-        "$p = \\rho g h$.",
-        "$1000 \\times 9.8 \\times 5$.",
-        "49 000 Pa.",
-        "p = 49 000 Pa."
+        "$\\Delta E_p = mg\\Delta h$.",
+        "$2 \\times 9.8 \\times 1.5$.",
+        "29.4 J.",
+        "29.4 J."
       ],
-      "solution": "p = 49 000 Pa."
+      "solution": "29.4 J."
     },
     {
-      "id": "g9-w18-p2",
+      "id": "g9-w11-p2",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "fl.hydrostatic",
+      "topic": "en.potential",
       "outcome": "o1",
-      "prompt": "Sea water has a density of 1030 kg/m³. What is the pressure due to the water at a depth of 200 m? Take g = 9.8 m/s².",
+      "prompt": "A 65 kg hiker climbs 400 m vertically. How much GPE does she gain? Take g = 9.8 m/s².",
       "answer": {
-        "value": 2018800,
-        "unit": "Pa",
+        "value": 254800,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "1030*9.8*200",
+      "check": "65*9.8*400",
       "hints": [
-        "$p = \\rho g h$.",
-        "$1030 \\times 9.8 \\times 200$.",
-        "About 2.02 million Pa.",
-        "$p \\approx 2.0 \\times 10^6$ Pa: about 20 atmospheres."
+        "$\\Delta E_p = mg\\Delta h$.",
+        "$65 \\times 9.8 \\times 400$.",
+        "254 800 J, about 255 kJ.",
+        "≈ 255 kJ."
       ],
-      "solution": "$p \\approx 2.0 \\times 10^6$ Pa: about 20 atmospheres."
+      "solution": "≈ 255 kJ."
     },
     {
-      "id": "g9-w18-p3",
-      "type": "numeric",
+      "id": "g9-w11-p3",
+      "type": "choice",
       "difficulty": 1,
-      "topic": "fl.hydrostatic",
-      "outcome": "o2",
-      "prompt": "In a hydraulic lift, a 50 N force pushes a 5 cm² piston. The output piston has an area of 500 cm². What force does it exert?",
-      "answer": {
-        "value": 5000,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "50*500/5",
-      "hints": [
-        "$F_2 = F_1 \\times A_2/A_1$.",
-        "$50 \\times 500/5$.",
-        "5000 N.",
-        "F = 5000 N."
-      ],
-      "solution": "F = 5000 N."
-    },
-    {
-      "id": "g9-w18-p4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "fl.hydrostatic",
+      "topic": "en.potential",
       "outcome": "o3",
-      "prompt": "A log of volume 0.5 m³ is held completely under fresh water. What is the upthrust on it? Take g = 9.8 m/s².",
+      "prompt": "A boy climbs to the next floor (3 m up) once by the stairs and once by a long ramp. How does his gain in GPE compare?",
+      "options": [
+        {
+          "text": "It is the same both ways",
+          "correct": true,
+          "feedback": "Yes: only the change in height matters."
+        },
+        {
+          "text": "It is bigger on the ramp, because it is longer",
+          "feedback": "The ramp needs less force over a longer distance.",
+          "misconception": "Gravitational potential energy depends on the route taken."
+        },
+        {
+          "text": "It is bigger on the stairs, because they are steeper",
+          "feedback": "Steepness doesn't matter, only height."
+        },
+        {
+          "text": "It depends on how fast he climbs",
+          "feedback": "Speed changes power, not GPE."
+        }
+      ],
+      "hints": [
+        "What does $mg\\Delta h$ depend on?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "The same: Δh is 3 m either way."
+    },
+    {
+      "id": "g9-w11-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A spring with $k = 50$ N/m is stretched by 0.08 m. What force is needed?",
       "answer": {
-        "value": 4900,
+        "value": 4,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "1000*9.8*0.5",
+      "check": "50*0.08",
       "hints": [
-        "Upthrust $= \\rho g V$.",
-        "$1000 \\times 9.8 \\times 0.5$.",
-        "4900 N.",
-        "Upthrust = 4900 N."
+        "$F = kx$.",
+        "$50 \\times 0.08$.",
+        "4 N.",
+        "F = 4 N."
       ],
-      "solution": "Upthrust = 4900 N."
+      "solution": "F = 4 N."
     },
     {
-      "id": "g9-w18-p5",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "fl.hydrostatic",
-      "outcome": "o4",
-      "prompt": "A block of density 0.6 g/cm³ is placed in water. What happens?",
-      "options": [
-        {
-          "text": "It floats, with 60% of its volume under the surface",
-          "correct": true,
-          "feedback": "Yes: fraction submerged = 0.6/1.0."
-        },
-        {
-          "text": "It sinks",
-          "feedback": "It's less dense than water."
-        },
-        {
-          "text": "It floats with 40% under the surface",
-          "feedback": "That's the fraction above the surface."
-        },
-        {
-          "text": "It floats entirely on top",
-          "feedback": "Some of it must be submerged to displace its weight."
-        }
-      ],
-      "hints": [
-        "Fraction submerged $= \\rho_{\\text{object}}/\\rho_{\\text{fluid}}$.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Floats, 60% submerged."
-    },
-    {
-      "id": "g9-w18-p6",
-      "type": "choice",
+      "id": "g9-w11-p5",
+      "type": "numeric",
       "difficulty": 2,
-      "topic": "fl.hydrostatic",
-      "outcome": "o1",
-      "prompt": "Three vases of different widths are filled with water to the same depth of 30 cm. How do the pressures at their bottoms compare?",
-      "options": [
-        {
-          "text": "They are all the same",
-          "correct": true,
-          "feedback": "Yes: pressure depends only on depth and density."
-        },
-        {
-          "text": "The widest vase has the highest pressure",
-          "feedback": "More water, but spread over more area.",
-          "misconception": "The pressure at the bottom of a container depends on its width or shape."
-        },
-        {
-          "text": "The narrowest vase has the highest pressure",
-          "feedback": "Width doesn't matter."
-        },
-        {
-          "text": "It depends on the vases' material",
-          "feedback": "Only the water matters."
-        }
-      ],
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A spring with $k = 300$ N/m is compressed by 0.1 m. How much energy does it store?",
+      "answer": {
+        "value": 1.5,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*300*0.1^2",
       "hints": [
-        "What does $p = \\rho g h$ depend on?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "$E_e = \\tfrac12 kx^2$.",
+        "$\\tfrac12 \\times 300 \\times 0.01$.",
+        "1.5 J.",
+        "Ee = 1.5 J."
       ],
-      "solution": "All the same."
+      "solution": "Ee = 1.5 J."
     },
     {
-      "id": "g9-w18-p7",
+      "id": "g9-w11-p6",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "Which graph shows force against extension for a spring obeying Hooke's law?",
+      "axes": "force (up) against extension (across)",
+      "shapes": [
+        "through-origin",
+        "rising-curve-up",
+        "flat",
+        "step"
+      ],
+      "answer": "through-origin",
+      "feedback": "Correct: force is proportional to extension, a straight line through the origin with gradient k.",
+      "shapeFeedback": {
+        "rising-curve-up": "That curve means each extra centimetre needs more extra force: not proportional.",
+        "flat": "The force does change with extension.",
+        "step": "Springs stretch smoothly."
+      },
+      "hints": [
+        "Hooke's law: $F = kx$. What does a proportional graph look like?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "A straight line through the origin."
+    },
+    {
+      "id": "g9-w11-p7",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "fl.hydrostatic",
-      "outcome": "o3",
-      "prompt": "A 3.0 kg object weighs 18 N when fully submerged in water. What is its volume? Take g = 9.8 m/s².",
+      "topic": "en.potential",
+      "outcome": "o4",
+      "prompt": "A toy launcher has a spring with $k = 600$ N/m compressed by 0.05 m. It fires a 0.02 kg ball straight up. Ignoring losses, how high does the ball rise? Take g = 9.8 m/s².",
       "answer": {
-        "value": 0.0011633,
-        "unit": "m^3",
+        "value": 3.83,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "(3*9.8-18)/(1000*9.8)",
+      "check": "0.5*600*0.05^2/(0.02*9.8)",
       "hints": [
-        "Its true weight is $3 \\times 9.8 = 29.4$ N.",
-        "Upthrust = 29.4 − 18 = 11.4 N.",
-        "Upthrust $= \\rho g V$, so $V = 11.4/(1000 \\times 9.8)$.",
-        "$V \\approx 1.16 \\times 10^{-3}$ m³."
+        "Elastic energy becomes GPE at the top.",
+        "$E_e = \\tfrac12 \\times 600 \\times 0.0025 = 0.75$ J.",
+        "$mgh = 0.75$, so $h = 0.75/(0.02 \\times 9.8)$.",
+        "About 3.8 m."
       ],
-      "solution": "$V \\approx 1.16 \\times 10^{-3}$ m³ (1.16 litres)."
+      "solution": "h = 0.75/0.196 ≈ 3.8 m."
     },
     {
-      "id": "g9-w18-p8",
+      "id": "g9-w11-p8",
       "type": "explain",
       "difficulty": 2,
-      "topic": "fl.hydrostatic",
-      "outcome": "o3",
-      "prompt": "Explain how a submarine can float, sink and hover at a steady depth.",
-      "model": "A submarine has ballast tanks. To dive, it lets sea water into the tanks: its average density becomes greater than the sea's, its weight exceeds the upthrust, and it sinks. To rise, compressed air blows water out of the tanks, lowering its average density so the upthrust exceeds its weight. To hover, it adjusts the water in the tanks until its weight exactly equals the upthrust.",
+      "topic": "en.potential",
+      "outcome": "o4",
+      "prompt": "Explain how a pumped-storage hydroelectric plant stores energy and gives it back.",
+      "model": "When there is spare electricity, pumps lift water from a low reservoir to a high one, increasing its gravitational potential energy ($mg\\Delta h$). When demand is high, the water flows back down through turbines: its GPE becomes kinetic energy and then electrical energy from the generators. Some energy is lost to friction and heating each way, so less comes out than went in, but the energy can be stored for hours and released within minutes.",
       "rubric": [
-        "Ballast tanks are filled with water to sink: weight greater than upthrust.",
-        "Water is blown out with compressed air to rise.",
-        "Changing the water in the tanks changes the submarine's average density.",
-        "Hovering means weight equals upthrust."
+        "Spare electricity pumps water up to a higher reservoir.",
+        "This increases the water's GPE.",
+        "Water flowing down turns turbines and generators.",
+        "Some energy is dissipated, so less comes back out."
       ],
       "hints": [
-        "What can a submarine change about itself?",
-        "How does that change its weight or average density?",
-        "Compare weight and upthrust for sinking and rising.",
-        "What must be true to hover?"
+        "What does the plant do with spare electricity?",
+        "What energy store increases?",
+        "What happens when electricity is needed?",
+        "Is the process 100% efficient?"
       ],
-      "solution": "It changes its weight with ballast water until it matches the upthrust."
+      "solution": "Water is pumped up (storing GPE) and released through turbines later."
     }
   ],
   "exit": [
     {
-      "id": "g9-w18-e1",
+      "id": "g9-w11-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "fl.hydrostatic",
+      "topic": "en.potential",
       "outcome": "o1",
-      "prompt": "What is the pressure due to fresh water at a depth of 2 m? Take g = 9.8 m/s².",
+      "prompt": "A 0.5 kg ball is raised 4 m. How much GPE does it gain? Take g = 9.8 m/s².",
       "answer": {
-        "value": 19600,
-        "unit": "Pa",
+        "value": 19.6,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "1000*9.8*2",
+      "check": "0.5*9.8*4",
       "hints": [
-        "$\\rho g h$.",
-        "$1000 \\times 9.8 \\times 2$.",
-        "19 600 Pa.",
-        "19 600 Pa."
+        "$mg\\Delta h$.",
+        "$0.5 \\times 9.8 \\times 4$.",
+        "19.6 J.",
+        "19.6 J."
       ],
-      "solution": "19 600 Pa."
+      "solution": "19.6 J."
     },
     {
-      "id": "g9-w18-e2",
+      "id": "g9-w11-e2",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "fl.hydrostatic",
+      "topic": "en.potential",
       "outcome": "o2",
-      "prompt": "A hydraulic press has a 10 cm² input piston pushed with 100 N, and a 400 cm² output piston. What is the output force?",
+      "prompt": "A spring with $k = 80$ N/m is stretched by 0.25 m. How much energy does it store?",
       "answer": {
-        "value": 4000,
-        "unit": "N",
+        "value": 2.5,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "100*400/10",
+      "check": "0.5*80*0.25^2",
       "hints": [
-        "$F_2 = F_1 A_2/A_1$.",
-        "100 × 40.",
-        "4000 N.",
-        "4000 N."
+        "$\\tfrac12 kx^2$.",
+        "$\\tfrac12 \\times 80 \\times 0.0625$.",
+        "2.5 J.",
+        "Ee = 2.5 J."
       ],
-      "solution": "4000 N."
+      "solution": "Ee = 2.5 J."
     },
     {
-      "id": "g9-w18-e3",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "fl.hydrostatic",
-      "outcome": "o3",
-      "prompt": "An object displaces 0.003 m³ of fresh water. What is the upthrust on it? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 29.4,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "1000*9.8*0.003",
-      "hints": [
-        "$\\rho g V$.",
-        "$1000 \\times 9.8 \\times 0.003$.",
-        "29.4 N.",
-        "29.4 N."
-      ],
-      "solution": "29.4 N."
-    },
-    {
-      "id": "g9-w18-e4",
+      "id": "g9-w11-e3",
       "type": "choice",
-      "difficulty": 1,
-      "topic": "fl.hydrostatic",
-      "outcome": "o4",
-      "prompt": "Which of these floats in water (1.0 g/cm³)?",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A spring's extension is doubled (still within the limit of proportionality). What happens to the energy stored?",
       "options": [
         {
-          "text": "Ice (0.92 g/cm³)",
+          "text": "It becomes four times as big",
           "correct": true,
-          "feedback": "Yes: less dense than water."
+          "feedback": "Yes: $E_e \\propto x^2$."
         },
         {
-          "text": "Aluminium (2.7 g/cm³)",
-          "feedback": "Denser than water."
+          "text": "It doubles",
+          "feedback": "The force doubles too, so the area under the graph quadruples.",
+          "misconception": "Stretching a spring twice as far stores twice the energy."
         },
         {
-          "text": "Glass (2.5 g/cm³)",
-          "feedback": "Denser than water."
+          "text": "It stays the same",
+          "feedback": "More stretch stores more energy."
         },
         {
-          "text": "Brick (1.9 g/cm³)",
-          "feedback": "Denser than water."
+          "text": "It halves",
+          "feedback": "It increases."
         }
       ],
       "hints": [
-        "Compare each density with water's.",
+        "$E_e = \\tfrac12 kx^2$.",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Ice."
+      "solution": "Four times as big."
+    },
+    {
+      "id": "g9-w11-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o1",
+      "prompt": "A 1200 kg lift goes from 6 m above the ground to 30 m above the ground. How much GPE does it gain? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 282240,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "1200*9.8*(30-6)",
+      "hints": [
+        "Only the change in height matters: 24 m.",
+        "$1200 \\times 9.8 \\times 24$.",
+        "282 240 J.",
+        "≈ 282 kJ."
+      ],
+      "solution": "≈ 282 kJ."
     }
   ],
   "prediction": {
-    "control": "fluid",
-    "setup": "The block's density stays at 0.7 g/cm³. You will make the liquid denser, from 1.0 to 1.4 g/cm³.",
-    "explain": "While the block floats, the upthrust always equals its weight (Archimedes' principle), so it stays the same: about 6.9 N for a 1-litre block. What changes is how much liquid the block has to push aside to get that upthrust: in a denser liquid it needs less, so it floats higher.",
-    "look": "A wooden block (density 0.7 g/cm³) floats in a liquid. The orange arrow is its weight and the teal arrow is the upthrust; the reading under the model gives the upthrust on a 1-litre block.",
-    "output": "upthrust",
-    "caption": "Archimedes: upthrust equals the weight of liquid pushed aside. A floating object: upthrust = weight.",
-    "from": 1.0,
-    "to": 1.4
+    "control": "height",
+    "setup": "Energy loss stays fixed. You will raise the starting height from 2 m to 4 m.",
+    "explain": "The potential energy at the start is $mgh$, so it is proportional to the height: from 2 m to 4 m it doubles, from about 20 J to 39 J for each kilogram. More stored energy means more kinetic energy at the bottom.",
+    "look": "The orange bar shows the ball's gravitational potential energy: it is largest at the top of the track. The reading under the model shows the potential energy at the start for each kilogram.",
+    "output": "pe",
+    "caption": "Gravitational potential energy (mgh) is largest at the top and turns into kinetic energy on the way down.",
+    "from": 2,
+    "to": 4
   },
   "investigation": {
-    "question": "How does the upthrust on an object depend on how much of it is under water?",
-    "independent": "Volume under water (cm³)",
-    "dependent": "Upthrust (N): the drop in the newton-meter reading",
+    "question": "How does the extension of a spring depend on the load hanging from it?",
+    "independent": "Load (N): weight of the hanging masses",
+    "dependent": "Extension (m) from the spring's natural length",
     "controlled": [
-      "Same object",
-      "Same water",
-      "Object not touching the sides or bottom"
+      "Same spring",
+      "Read the ruler at eye level",
+      "Don't exceed the spring's limit"
     ],
     "method": [
-      "Hang a heavy object (such as a full, sealed drinks can) from a newton-meter or luggage scale and note its weight in air.",
-      "Mark the can every centimetre of height and work out the volume below each mark.",
-      "Lower it into a bucket of water mark by mark, noting the reading each time.",
-      "Upthrust = weight in air − reading in water."
+      "Hang a spring from a clamp beside a ruler and note the position of its bottom.",
+      "Add masses one at a time (for example 50 g, about 0.49 N each) and record the new position.",
+      "Extension = new position − starting position.",
+      "Remove the masses at the end and check the spring returns to its original length."
     ],
-    "safety": "Mop up splashes straight away. Keep electrical items away from the water.",
+    "safety": "Put a soft pad beneath the masses and keep feet clear. Wear eye protection with springs under tension.",
     "columns": [
       {
-        "name": "Volume submerged",
-        "unit": "cm^3"
+        "name": "Load",
+        "unit": "N"
       },
       {
-        "name": "Upthrust",
-        "unit": "N"
+        "name": "Extension",
+        "unit": "m"
       }
     ],
-    "analysis": "Fit a straight line through the origin. Archimedes' principle predicts a gradient of $\\rho g$ = 0.0098 N per cm³ for water. Is your gradient close?"
+    "analysis": "Fit a straight line through the origin. The gradient is $1/k$, so $k = 1/\\text{gradient}$. Then work out the energy stored at your largest load: $\\tfrac12 kx^2$."
   },
   "vocabulary": [
     [
-      "Upthrust",
-      "The upward force a fluid exerts on an object in it."
+      "Gravitational potential energy",
+      "Energy stored by raising an object against gravity: $mg\\Delta h$."
     ],
     [
-      "Archimedes' principle",
-      "Upthrust equals the weight of fluid displaced."
+      "Elastic potential energy",
+      "Energy stored in a stretched or squashed elastic object: $\\tfrac12 kx^2$."
     ],
     [
-      "Pascal's principle",
-      "Pressure applied to an enclosed fluid is passed on equally throughout it."
+      "Spring constant (k)",
+      "The force per metre of extension, in N/m: a measure of stiffness."
     ],
     [
-      "Hydraulic system",
-      "A machine that uses liquid pressure to multiply force."
+      "Hooke's law",
+      "Force is proportional to extension, $F = kx$, up to the limit of proportionality."
     ],
     [
-      "Hydrostatic pressure",
-      "Pressure in a still fluid due to its weight: $\\rho g h$."
+      "Limit of proportionality",
+      "The point beyond which extension is no longer proportional to force."
     ],
     [
-      "Displaced fluid",
-      "The fluid pushed out of the way by an object."
+      "Zero level",
+      "The height chosen as zero GPE; only changes in GPE matter."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why it's easier to lift a friend in a swimming pool.",
-    "a": "Asha: \"The water pushes up on my friend with an upthrust equal to the weight of the water they displace, so I only have to lift the difference.\"",
-    "b": "Ben: \"My friend's weight is smaller under water, because gravity is weaker there.\"",
-    "better": "a",
-    "why": "Asha is right. Gravity, and so your friend's weight, is the same; the upthrust from the water supports most of it."
+    "situation": "Two students compare stretching a spring by 2 cm and by 4 cm.",
+    "a": "Asha: \"Stretching it 4 cm stores twice the energy, because it's twice as far.\"",
+    "b": "Ben: \"It stores four times the energy. At 4 cm the force is also twice as big, so the area under the force–extension graph is four times larger.\"",
+    "better": "b",
+    "why": "Ben is right: $E_e = \\tfrac12 kx^2$, so doubling $x$ quadruples the energy.",
+    "misconception": "Stretching a spring twice as far stores twice the energy."
   },
   "puzzle": {
-    "question": "An ice cube floats in a glass filled to the brim with water. When it melts, does the glass overflow? What if the ice cube had a small stone frozen inside it?",
-    "approach": "Floating ice displaces exactly its own weight of water. When it melts, it becomes exactly that much water, which fills the space it displaced, so the level stays the same: no overflow. With a stone inside, the floating ice displaced water equal to the weight of ice plus stone. After melting, the stone sinks and displaces only its own volume, which is less water than its weight's worth (it's denser than water), so the level falls slightly."
+    "question": "A compound bow uses pulleys so that the pull feels lighter near full draw. For the same maximum pulling force, does it store more or less energy than a simple bow? Use the force–draw graph to decide.",
+    "approach": "Energy stored is the area under the force–draw graph. A simple bow's force rises in a straight line, so its area is a triangle, $\\tfrac12 F_{\\max} d$. A compound bow's force climbs quickly to a high plateau and then drops near full draw, so its graph encloses more area for the same maximum force. It stores more energy, and the archer can hold it at full draw with less effort."
   }
 }

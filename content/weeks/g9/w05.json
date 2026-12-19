@@ -1,9 +1,10 @@
 {
-  "id": "g9-w05",
+  "id": "g9-w03",
   "year": "g9",
   "week": 5,
-  "title": "Force and mass",
-  "unit": "Newtonian dynamics",
+  "title": "Motion graphs",
+  "unit": "Describing motion",
+  "code": "C3",
   "sim": "motion",
   "review": {
     "status": "draft",
@@ -11,463 +12,3203 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
-    "dyn.newton2",
-    "dyn.newton1"
+    "kin.graphs"
   ],
   "prerequisites": [
-    "dyn.balanced",
     "kin.accel",
-    "dyn.mass-weight"
+    "math.gradient"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can state Newton's first law and use it to explain motion at constant velocity."
+      "text": "I can read positions, velocities and times from motion graphs."
     },
     {
       "id": "o2",
-      "text": "I can use $F = ma$ to calculate force, mass or acceleration."
+      "text": "I can find a velocity from the gradient of a distance–time graph, using a tangent where the graph curves."
     },
     {
       "id": "o3",
-      "text": "I can find the resultant force before using $F = ma$."
+      "text": "I can find an acceleration from the gradient of a velocity–time graph."
     },
     {
       "id": "o4",
-      "text": "I can explain inertia: why more mass resists changes in motion."
+      "text": "I can find a displacement from the area under a velocity–time graph."
+    },
+    {
+      "id": "o5",
+      "text": "I can match a journey described in words to its graphs."
     }
   ],
   "hook": {
-    "question": "A spacecraft far from any star switches its engines off. Does it slow down, stop, or keep going? Write your answer and your reason.",
-    "reveal": "It keeps going in a straight line at constant speed, unless a force acts on it. On Earth, things slow down because friction and air resistance act, not because motion naturally runs out."
+    "question": "A bus pulls away from a stop, cruises for a while, then slows to the next stop. Sketch its velocity–time graph before reading on. Which feature of your sketch tells you how far it travelled?",
+    "reveal": "The graph rises while the bus speeds up, is flat while it cruises, and falls to zero as it stops. The **area** under the graph is the distance it travelled, and the **gradient** of each part is the acceleration. By the end of the week you will read both off a graph at a glance.",
+    "figure": {
+      "type": "plot",
+      "x": {
+        "min": 0,
+        "max": 60,
+        "label": "time t (s)"
+      },
+      "y": {
+        "min": 0,
+        "max": 14,
+        "label": "velocity v (m/s)"
+      },
+      "items": [
+        {
+          "area": [
+            [
+              0,
+              0
+            ],
+            [
+              15,
+              12
+            ],
+            [
+              45,
+              12
+            ],
+            [
+              55,
+              0
+            ]
+          ],
+          "c": 3,
+          "label": "area = distance",
+          "at": [
+            30,
+            3.6
+          ]
+        },
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              15,
+              12
+            ],
+            [
+              45,
+              12
+            ],
+            [
+              55,
+              0
+            ]
+          ],
+          "c": 1
+        },
+        {
+          "text": "pulls away",
+          "at": [
+            11.6,
+            8.3
+          ],
+          "anchor": "start",
+          "size": 11
+        },
+        {
+          "text": "cruises",
+          "at": [
+            30,
+            13.2
+          ],
+          "size": 11
+        },
+        {
+          "text": "slows",
+          "at": [
+            46.6,
+            8.3
+          ],
+          "anchor": "end",
+          "size": 11
+        }
+      ],
+      "alt": "The bus's velocity–time graph: rising from zero to 12 m/s in 15 s, flat at 12 m/s until 45 s, then falling to zero at 55 s, with the area under it shaded.",
+      "caption": "The bus's velocity–time graph. The shaded area is the distance between the stops.",
+      "w": 320,
+      "h": 200
+    }
   },
-  "coreIdea": "**Newton's first law:** an object stays at rest, or keeps moving at constant velocity, unless a resultant force acts on it. Forces are not needed to keep things moving; they are needed to *change* motion.\n\n**Newton's second law:** the resultant force equals mass times acceleration, $F_{\\text{net}} = ma$. One newton is the force that gives a 1 kg mass an acceleration of 1 m/s². Mass measures **inertia**: the more mass, the harder it is to change the object's velocity.",
+  "coreIdea": "On a distance–time graph the gradient is the velocity; where the graph curves, the gradient of a tangent gives the velocity at that instant. On a velocity–time graph the gradient is the acceleration and the area underneath is the displacement. Always read the axes first: a motion graph is not a picture of the road.",
   "explanation": [
-    "Identify every force on the object and choose a positive direction.",
-    "Add the forces with their signs to find the resultant force $F_{\\text{net}}$.",
-    "If $F_{\\text{net}} = 0$, the velocity does not change: the object is at rest or moving steadily in a straight line (first law).",
-    "If $F_{\\text{net}} \\ne 0$, the object accelerates in the direction of the resultant: $a = F_{\\text{net}}/m$ (second law).",
-    "For the same resultant force, doubling the mass halves the acceleration. For the same mass, doubling the force doubles the acceleration."
+    "Read the axes first: the same shape means different things on different graphs.",
+    "Distance–time: gradient = velocity; flat = at rest; for a curve, use the gradient of a tangent.",
+    "Velocity–time: gradient = acceleration; flat = constant velocity.",
+    "Velocity–time: area under the line = displacement; area below the axis counts as negative.",
+    "A velocity–time line below the axis means the object is moving backwards."
   ],
   "keyEquations": [
     {
-      "tex": "F_{\\text{net}} = ma",
-      "meaning": "Resultant force in N, mass in kg, acceleration in m/s²."
+      "tex": "v = \\dfrac{\\Delta s}{\\Delta t}",
+      "meaning": "Gradient of a distance–time graph: the velocity."
     },
     {
-      "tex": "a = \\dfrac{F_{\\text{net}}}{m}",
-      "meaning": "The same law, rearranged."
+      "tex": "a = \\dfrac{\\Delta v}{\\Delta t}",
+      "meaning": "Gradient of a velocity–time graph: the acceleration."
+    },
+    {
+      "tex": "s = \\text{area under the } v\\text{–}t \\text{ graph}",
+      "meaning": "Displacement from a velocity–time graph."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "A moving object needs a force to keep it moving.",
-      "whyWrong": "At constant velocity the resultant force is zero. A car's engine force is only needed to balance friction and air resistance; in space, a probe coasts for years with its engines off."
+      "claim": "A steeper line on any motion graph means the object is going faster.",
+      "whyWrong": "It depends on the graph. On a distance–time graph, steeper means faster. On a velocity–time graph, steeper means a bigger acceleration: the speed is changing faster, but the object may still be slow."
     },
     {
       "id": "m2",
-      "claim": "Heavier objects always accelerate less.",
-      "whyWrong": "Acceleration depends on the resultant force as well as the mass. A truck with a big engine can out-accelerate a small car. In free fall, a heavier object has a proportionally bigger weight, so its acceleration is the same."
+      "claim": "If a velocity–time graph slopes downwards, the object is moving backwards.",
+      "whyWrong": "A falling line above the time axis means the velocity is still positive but getting smaller: the object is slowing down while still moving forwards. It only moves backwards when the line goes below the axis."
     },
     {
       "id": "m3",
-      "claim": "If an object isn't moving, no forces act on it.",
-      "whyWrong": "Forces can be balanced. A book on a table has its weight pulling down and the table pushing up: two forces, resultant zero."
+      "claim": "A horizontal line on a velocity–time graph means the object is not moving.",
+      "whyWrong": "It means the velocity is constant. The object is at rest only if that line lies on the time axis, at $v = 0$. A horizontal line on a distance–time graph does mean at rest."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Read the axes first",
+      "text": "A motion graph shows how one quantity changes with time. On a **distance–time graph**, the line goes up as the object gets further from the start. On a **velocity–time graph**, the line goes up as the object goes faster. The same shape means different things on the two graphs, so read the labels on the axes before anything else. A graph that rises, levels off and falls is not a hill.\n\nFor motion along a straight line without turning back, the distance from the start equals the displacement, so these graphs are often called displacement–time graphs too."
+    },
+    {
+      "heading": "Distance–time graphs",
+      "text": "A straight, sloping line means the distance grows by the same amount every second: a constant velocity. The steeper the line, the faster the motion, and its **gradient**, the rise divided by the run, is the velocity. A horizontal line means the distance isn't changing: the object is at rest. In the graph, the cyclist's line is steeper than the walker's.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 300,
+          "label": "distance s (m)"
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                90
+              ]
+            ],
+            "c": 1,
+            "label": "walker",
+            "at": [
+              52,
+              52
+            ]
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                50,
+                300
+              ]
+            ],
+            "c": 2,
+            "label": "cyclist",
+            "at": [
+              32.5,
+              212
+            ],
+            "anchor": "end"
+          },
+          {
+            "rise": [
+              [
+                20,
+                120
+              ],
+              [
+                50,
+                300
+              ]
+            ],
+            "run": "30 s",
+            "riseLabel": "180 m",
+            "c": 2
+          }
+        ],
+        "alt": "Distance–time graph: the walker's line rises gently to 90 m at 60 s; the cyclist's line rises steeply to 300 m at 50 s, with a gradient triangle of 180 m over 30 s from 20 s to 50 s.",
+        "caption": "Cyclist's velocity = 180 m ÷ 30 s = 6 m/s; walker's = 90 m ÷ 60 s = 1.5 m/s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "heading": "Curves and tangents",
+      "text": "When an object speeds up, its distance–time graph curves upwards, getting steeper and steeper. To find the velocity at one instant, draw a **tangent**: a straight line that just touches the curve at that point, with the same slope. Its gradient is the velocity at that moment. Here the tangent at 4 s rises 16 m over 4 s, so the car is moving at 4 m/s then. Make the triangle on the tangent as big as you can: small triangles give large reading errors.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 8,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 32,
+          "label": "distance s (m)",
+          "step": 8
+        },
+        "items": [
+          {
+            "curve": "0.5*x^2",
+            "c": 1,
+            "label": "car speeding up",
+            "at": [
+              5.6,
+              24
+            ],
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                6,
+                16
+              ]
+            ],
+            "c": 2,
+            "label": "tangent",
+            "at": "end"
+          },
+          {
+            "dot": [
+              4,
+              8
+            ],
+            "c": 2
+          },
+          {
+            "rise": [
+              [
+                2,
+                0
+              ],
+              [
+                6,
+                16
+              ]
+            ],
+            "run": "4 s",
+            "riseLabel": "16 m",
+            "c": 2
+          }
+        ],
+        "alt": "A curved distance–time graph for a car speeding up, with a tangent touching it at 4 s. A dashed triangle under the tangent shows a run of 4 s and a rise of 16 m.",
+        "caption": "Velocity at 4 s = gradient of the tangent = 16 ÷ 4 = 4 m/s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "heading": "Velocity–time graphs",
+      "text": "On a velocity–time graph, a rising straight line means a steady acceleration, a flat line means a constant velocity, and a falling line means slowing down. The **gradient** is the acceleration. The **area** under the line is the displacement, as you saw last week. For the scooter below, it speeds up at $10 \\div 4 = 2.5$ m/s², cruises, then slows at $10 \\div 2 = 5$ m/s², and travels $20 + 40 + 10 = 70$ m.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 11,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "c": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "text": "20 m",
+            "at": [
+              2.8,
+              3
+            ]
+          },
+          {
+            "text": "40 m",
+            "at": [
+              6,
+              4.5
+            ]
+          },
+          {
+            "text": "10 m",
+            "at": [
+              8.75,
+              1.3
+            ]
+          }
+        ],
+        "alt": "A velocity–time graph for a scooter: rising from 0 to 10 m/s over 4 s, flat until 8 s, then falling to 0 at 10 s. The area under it is split into a triangle of 20 m, a rectangle of 40 m and a triangle of 10 m.",
+        "caption": "Gradients give the accelerations; the areas add up to the distance.",
+        "w": 340,
+        "h": 200
+      }
+    },
+    {
+      "heading": "Moving backwards",
+      "text": "A velocity–time line that slopes down but stays above the axis is still moving forwards, just more slowly. Only when the line crosses below the time axis does the velocity become negative: the object has turned round. Area below the axis counts as negative displacement, so the total displacement is the area above minus the area below. On the distance–time graph, turning round shows as the line coming back down."
+    },
+    {
+      "heading": "Build a journey",
+      "text": "Use the sliders to design a trip: how fast it goes, and how long it spends speeding up, cruising and braking. Watch how the area, and so the distance, changes. A short, fast trip and a long, slow one can cover the same distance, because only the area matters, not its shape.",
+      "explore": {
+        "params": [
+          {
+            "id": "V",
+            "label": "Top speed",
+            "min": 2,
+            "max": 20,
+            "step": 1,
+            "value": 10,
+            "unit": "m/s"
+          },
+          {
+            "id": "t1",
+            "label": "Time speeding up",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 4,
+            "unit": "s"
+          },
+          {
+            "id": "t2",
+            "label": "Time cruising",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": "s"
+          },
+          {
+            "id": "t3",
+            "label": "Time braking",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 2,
+            "unit": "s"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 26,
+            "label": "time t (s)"
+          },
+          "y": {
+            "min": 0,
+            "max": 22,
+            "label": "velocity v (m/s)"
+          },
+          "items": [
+            {
+              "area": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=t1",
+                  "=V"
+                ],
+                [
+                  "=t1+t2",
+                  "=V"
+                ],
+                [
+                  "=t1+t2+t3",
+                  0
+                ]
+              ],
+              "c": 3
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=t1",
+                  "=V"
+                ],
+                [
+                  "=t1+t2",
+                  "=V"
+                ],
+                [
+                  "=t1+t2+t3",
+                  0
+                ]
+              ],
+              "c": 1
+            }
+          ],
+          "alt": "A velocity–time graph shaped like a trapezium whose height and lengths change with the sliders.",
+          "w": 320,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Distance (the area):",
+            "expr": "0.5*V*t1+V*t2+0.5*V*t3",
+            "unit": "m"
+          },
+          {
+            "label": "Speeding up at",
+            "expr": "V/t1",
+            "unit": "m/s²"
+          },
+          {
+            "label": "Braking at",
+            "expr": "V/t3",
+            "unit": "m/s²"
+          }
+        ],
+        "title": "Design a trip"
+      }
     }
   ],
   "workedExamples": [
     {
-      "title": "Accelerating a car",
-      "situation": "A 1200 kg car has a resultant forward force of 3000 N. What is its acceleration?",
+      "title": "Reading a walk",
+      "situation": "The graph shows Anu's walk to a friend's house. Find her speed on each part, and her average speed for the whole walk.",
       "steps": [
-        "$a = F_{\\text{net}}/m = 3000/1200$.",
-        "$= 2.5$ m/s²."
+        {
+          "kind": "plan",
+          "text": "Split the graph into its three straight parts. The gradient of each part is the speed on that part."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark the three parts and read where each starts and ends.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 240,
+              "label": "time t (s)",
+              "step": 40
+            },
+            "y": {
+              "min": 0,
+              "max": 320,
+              "label": "distance s (m)",
+              "step": 50
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    100,
+                    150
+                  ],
+                  [
+                    160,
+                    150
+                  ],
+                  [
+                    220,
+                    300
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "dot": [
+                  100,
+                  150
+                ],
+                "c": 2
+              },
+              {
+                "dot": [
+                  160,
+                  150
+                ],
+                "c": 2
+              },
+              {
+                "dot": [
+                  220,
+                  300
+                ],
+                "c": 2
+              },
+              {
+                "text": "A",
+                "at": [
+                  50,
+                  105
+                ]
+              },
+              {
+                "text": "B",
+                "at": [
+                  130,
+                  170
+                ]
+              },
+              {
+                "text": "C",
+                "at": [
+                  178,
+                  250
+                ]
+              }
+            ],
+            "alt": "A distance–time graph: rising from 0 to 150 m in 100 s, flat at 150 m until 160 s, then rising to 300 m at 220 s.",
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Speed = gradient = rise ÷ run. Average speed = total distance ÷ total time."
+        },
+        {
+          "kind": "solve",
+          "text": "Part A: $150 \\div 100 = 1.5$ m/s. Part B: flat, so 0 (she stopped). Part C: $(300 - 150) \\div (220 - 160) = 150 \\div 60 = 2.5$ m/s. Average: $300 \\div 220 \\approx 1.36$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "Part C is steeper than part A and has the higher speed, as it should. The average, 1.36 m/s, is below both walking speeds because of the stop."
+        }
       ],
-      "answer": "2.5 m/s²"
+      "answer": "1.5 m/s, then at rest, then 2.5 m/s; about 1.36 m/s on average",
+      "commonSlip": "Dividing the distance read at a point by the time at that point for part C ($300 \\div 220$) instead of using the change in distance over the change in time."
     },
     {
-      "title": "Hitting a tennis ball",
-      "situation": "A racket gives a 0.15 kg ball an acceleration of 40 m/s² (on average). What force does it exert?",
+      "title": "Speed from a tangent",
+      "situation": "A car speeds up from rest; its distance–time graph is the curve shown. How fast is it going at 4 s?",
       "steps": [
-        "$F = ma = 0.15 \\times 40$.",
-        "$= 6$ N."
+        {
+          "kind": "plan",
+          "text": "The graph curves, so the velocity changes. The velocity at 4 s is the gradient of the tangent at 4 s."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw a straight line that touches the curve at 4 s and has the same slope there, then make a big triangle on it.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 8,
+              "label": "time t (s)"
+            },
+            "y": {
+              "min": 0,
+              "max": 32,
+              "label": "distance s (m)",
+              "step": 8
+            },
+            "items": [
+              {
+                "curve": "0.5*x^2",
+                "c": 1
+              },
+              {
+                "line": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    16
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "dot": [
+                  4,
+                  8
+                ],
+                "c": 2
+              },
+              {
+                "rise": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    16
+                  ]
+                ],
+                "run": "4 s",
+                "riseLabel": "16 m",
+                "c": 2
+              }
+            ],
+            "alt": "A curved distance–time graph with a tangent at 4 s passing through 2 s at 0 m and 6 s at 16 m.",
+            "w": 300,
+            "h": 200
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Gradient of the tangent = rise ÷ run, read from two points far apart on the tangent."
+        },
+        {
+          "kind": "solve",
+          "text": "The tangent passes through (2 s, 0 m) and (6 s, 16 m): gradient $= 16 \\div 4 = 4$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "This car accelerates at 1 m/s², so after 4 s it should be moving at $v = 0 + 1 \\times 4 = 4$ m/s. It agrees."
+        }
       ],
-      "answer": "6 N"
+      "answer": "4 m/s",
+      "commonSlip": "Dividing the distance at 4 s by the time ($8 \\div 4 = 2$ m/s). That is the average speed over the first 4 s, not the speed at 4 s."
     },
     {
-      "title": "Cyclist against drag",
-      "situation": "A cyclist and bike have a total mass of 80 kg. The pedals give a forward force of 200 N, and drag is 120 N. What is the acceleration?",
+      "title": "A train between stations",
+      "situation": "The velocity–time graph shows a train between two stations. Find its acceleration, its deceleration and the distance between the stations.",
       "steps": [
-        "Resultant: $200 - 120 = 80$ N forward.",
-        "$a = 80/80 = 1$ m/s²."
+        {
+          "kind": "plan",
+          "text": "Gradients give the acceleration and deceleration. The area gives the distance."
+        },
+        {
+          "kind": "draw",
+          "text": "Split the area into triangle A, rectangle B and triangle C.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 120,
+              "label": "time t (s)",
+              "step": 20
+            },
+            "y": {
+              "min": 0,
+              "max": 24,
+              "label": "velocity v (m/s)",
+              "step": 4
+            },
+            "items": [
+              {
+                "area": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    20,
+                    20
+                  ],
+                  [
+                    80,
+                    20
+                  ],
+                  [
+                    120,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    20,
+                    20
+                  ],
+                  [
+                    80,
+                    20
+                  ],
+                  [
+                    120,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "line": [
+                  [
+                    20,
+                    0
+                  ],
+                  [
+                    20,
+                    20
+                  ]
+                ],
+                "c": 3,
+                "w": 1.5,
+                "dash": true
+              },
+              {
+                "line": [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    80,
+                    20
+                  ]
+                ],
+                "c": 3,
+                "w": 1.5,
+                "dash": true
+              },
+              {
+                "text": "A",
+                "at": [
+                  14,
+                  5
+                ]
+              },
+              {
+                "text": "B",
+                "at": [
+                  50,
+                  9
+                ]
+              },
+              {
+                "text": "C",
+                "at": [
+                  93,
+                  6
+                ]
+              }
+            ],
+            "alt": "A velocity–time graph: rising to 20 m/s in 20 s, steady until 80 s, then falling to zero at 120 s, with the area split into triangle A, rectangle B and triangle C.",
+            "w": 320,
+            "h": 200
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Acceleration $= \\Delta v / \\Delta t$ for each sloping part; distance = sum of the three areas."
+        },
+        {
+          "kind": "solve",
+          "text": "Speeding up: $20 \\div 20 = 1$ m/s². Slowing: $20 \\div 40 = 0.5$ m/s² of deceleration. Distance $=$ A $+$ B $+$ C $= \\tfrac12 \\times 20 \\times 20 + 60 \\times 20 + \\tfrac12 \\times 40 \\times 20 = 200 + 1200 + 400 = 1800$ m."
+        },
+        {
+          "kind": "check",
+          "text": "The flat part is longest and covers most of the distance, as you'd expect. 1.8 km between stations is reasonable for a metro."
+        }
       ],
-      "answer": "1 m/s²",
-      "commonSlip": "Using 200 N and forgetting the drag."
+      "answer": "1 m/s², 0.5 m/s² of deceleration, and 1800 m",
+      "commonSlip": "Using the whole time and the top speed ($120 \\times 20 = 2400$ m), which counts the sloping parts as if the train were already at full speed."
+    },
+    {
+      "title": "Average speed of a cyclist",
+      "situation": "A cyclist starts from rest, reaches 8 m/s after 4 s, then rides steadily for 6 s more. What is her average speed over the 10 s?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Average speed = total distance ÷ total time. The distance is the area under the velocity–time graph."
+        },
+        {
+          "kind": "draw",
+          "text": "The graph is a triangle followed by a rectangle.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "time t (s)"
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "velocity v (m/s)",
+              "step": 2
+            },
+            "items": [
+              {
+                "area": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    8
+                  ],
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    8
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A velocity–time graph rising from 0 to 8 m/s over 4 s, then flat at 8 m/s until 10 s, with the area underneath shaded.",
+            "w": 280,
+            "h": 190
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Area of the triangle plus area of the rectangle."
+        },
+        {
+          "kind": "solve",
+          "text": "Distance $= \\tfrac12 \\times 4 \\times 8 + 6 \\times 8 = 16 + 48 = 64$ m. Average speed $= 64 \\div 10 = 6.4$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "6.4 m/s is between her starting speed (0) and top speed (8 m/s), and nearer the top speed because she spent most of the time cruising."
+        }
+      ],
+      "answer": "6.4 m/s",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w03-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.graphs",
+          "outcome": "o4",
+          "prompt": "Finish it: how far does she travel in the 10 s?",
+          "answer": {
+            "value": 64,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "0.5*4*8+6*8",
+          "hints": [
+            "Area of the triangle: $\\tfrac12 \\times$ base $\\times$ height.",
+            "Triangle: $\\tfrac12 \\times 4 \\times 8 = 16$ m.",
+            "Rectangle: $6 \\times 8 = 48$ m.",
+            "Total $= 16 + 48 = 64$ m."
+          ],
+          "solution": "$16 + 48 = 64$ m."
+        }
+      }
     }
   ],
   "problems": [
     {
-      "id": "g9-w05-p1",
-      "type": "choice",
+      "id": "g9-w03-p1",
+      "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.newton2",
+      "topic": "kin.graphs",
       "outcome": "o1",
-      "prompt": "A hockey puck slides across smooth ice at a constant velocity. Which is true?",
+      "prompt": "The graph shows Anu's walk. How far from home is she at 130 s?",
+      "answer": {
+        "value": 150,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "150",
+      "hints": [
+        "Find 130 s on the time axis.",
+        "Go straight up to the line.",
+        "Read across to the distance axis.",
+        "At 130 s she is resting at 150 m."
+      ],
+      "solution": "At 130 s the line is flat at 150 m.",
+      "day": 1,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 240,
+          "label": "time t (s)",
+          "step": 40
+        },
+        "y": {
+          "min": 0,
+          "max": 320,
+          "label": "distance s (m)",
+          "step": 50
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                150
+              ],
+              [
+                160,
+                150
+              ],
+              [
+                220,
+                300
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A distance–time graph: rising from 0 to 150 m in 100 s, flat at 150 m until 160 s, then rising to 300 m at 220 s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "What is the cyclist's speed?",
+      "answer": {
+        "value": 8,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "400/50",
+      "hints": [
+        "Speed is the gradient of a distance–time graph.",
+        "Pick two points far apart: (0 s, 0 m) and (50 s, 400 m).",
+        "Gradient $= 400 \\div 50$.",
+        "$= 8$ m/s."
+      ],
+      "solution": "Gradient $= 400 \\div 50 = 8$ m/s.",
+      "day": 1,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "label": "time t (s)",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 500,
+          "label": "distance s (m)",
+          "step": 100
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                480
+              ]
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A distance–time graph: a straight line from 0 m at 0 s to 480 m at 60 s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-p3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o5",
+      "prompt": "Which distance–time graph shows a car that waits at the lights, then moves away at a steady speed?",
       "options": [
         {
-          "text": "The resultant force on it is zero",
+          "text": "Flat, then rising in a straight line",
           "correct": true,
-          "feedback": "Yes: constant velocity means no resultant force (first law)."
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    10,
+                    9
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "Flat, then a straight rising line.",
+            "w": 160,
+            "h": 120
+          }
         },
         {
-          "text": "A forward force must keep it moving",
-          "feedback": "No forward force is needed to keep it moving: only to change its motion.",
-          "misconception": "A moving object needs a force to keep it moving."
+          "text": "Rising in a straight line, then flat",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A rising line, then flat.",
+            "w": 160,
+            "h": 120
+          }
         },
         {
-          "text": "No forces act on it at all",
-          "feedback": "Its weight and the ice pushing up still act; they balance."
+          "text": "Rising in a curve that gets steeper",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    1.6
+                  ],
+                  [
+                    6,
+                    3.6
+                  ],
+                  [
+                    8,
+                    5.8
+                  ],
+                  [
+                    10,
+                    9
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A curve getting steeper.",
+            "w": 160,
+            "h": 120
+          }
         },
         {
-          "text": "Friction is bigger than the forward force",
-          "feedback": "Then it would be slowing down."
+          "text": "Falling in a straight line",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    9
+                  ],
+                  [
+                    10,
+                    1
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A falling straight line.",
+            "w": 160,
+            "h": 120
+          }
         }
       ],
       "hints": [
-        "What does Newton's first law say about constant velocity?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What does a flat distance–time line mean?",
+        "Waiting means the distance isn't changing: flat.",
+        "A steady speed means a straight sloping line.",
+        "Flat first (waiting), then a straight rising line (steady speed)."
       ],
-      "solution": "Constant velocity means the resultant force is zero."
+      "solution": "Waiting = flat; steady speed = straight rising line.",
+      "day": 1
     },
     {
-      "id": "g9-w05-p2",
-      "type": "numeric",
+      "id": "g9-w03-p4",
+      "type": "choice",
       "difficulty": 1,
-      "topic": "dyn.newton2",
+      "topic": "kin.graphs",
       "outcome": "o2",
-      "prompt": "The resultant force on a 4 kg trolley is 10 N. What is its acceleration?",
+      "prompt": "On a distance–time graph, what does a horizontal line show?",
+      "options": [
+        {
+          "text": "The object is at rest",
+          "correct": true,
+          "feedback": "Yes: its distance isn't changing."
+        },
+        {
+          "text": "The object moves at a constant speed",
+          "feedback": "That is a straight sloping line.",
+          "misconception": "A horizontal line on a velocity–time graph means the object is not moving."
+        },
+        {
+          "text": "The object is speeding up",
+          "feedback": "That is a curve getting steeper."
+        },
+        {
+          "text": "The object is moving backwards",
+          "feedback": "That is a line going down."
+        }
+      ],
+      "hints": [
+        "What is the gradient of a horizontal line?",
+        "Zero.",
+        "The gradient of a distance–time graph is the velocity.",
+        "Zero velocity: at rest."
+      ],
+      "solution": "Horizontal means zero gradient: zero velocity, so at rest.",
+      "day": 1
+    },
+    {
+      "id": "g9-w03-p5",
+      "type": "multi",
+      "prompt": "The graph shows a school bus's trip.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 500,
+          "label": "time t (s)",
+          "step": 100
+        },
+        "y": {
+          "min": 0,
+          "max": 4000,
+          "label": "distance s (m)",
+          "step": 500
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                200,
+                2000
+              ],
+              [
+                300,
+                2000
+              ],
+              [
+                500,
+                3500
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A distance–time graph: rising to 2000 m at 200 s, flat until 300 s, then rising to 3500 m at 500 s.",
+        "w": 300,
+        "h": 200
+      },
+      "day": 1,
+      "parts": [
+        {
+          "id": "g9-w03-p5a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.graphs",
+          "outcome": "o2",
+          "prompt": "What is the bus's speed during the first 200 s?",
+          "answer": {
+            "value": 10,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "2000/200",
+          "hints": [
+            "Use the gradient of the first part.",
+            "From (0 s, 0 m) to (200 s, 2000 m).",
+            "$2000 \\div 200$.",
+            "10 m/s."
+          ],
+          "solution": "Gradient $= 2000 \\div 200 = 10$ m/s."
+        },
+        {
+          "id": "g9-w03-p5b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.graphs",
+          "outcome": "o1",
+          "prompt": "What is its average speed for the whole 500 s trip?",
+          "answer": {
+            "value": 7,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "3500/500",
+          "hints": [
+            "Average speed = total distance ÷ total time.",
+            "Read the final distance: 3500 m at 500 s.",
+            "$3500 \\div 500$.",
+            "7 m/s."
+          ],
+          "solution": "Average speed $= 3500 \\div 500 = 7$ m/s."
+        }
+      ]
+    },
+    {
+      "id": "g9-w03-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "Use the tangent drawn at 3 s to find how fast the ball is moving then.",
       "answer": {
-        "value": 2.5,
-        "unit": "m/s^2",
+        "value": 6,
+        "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "10/4",
+      "check": "(18-0)/(4.5-1.5)",
       "hints": [
-        "Which equation links force, mass and acceleration?",
-        "$a = F_{\\text{net}}/m$.",
-        "$10/4$.",
-        "2.5 m/s²."
+        "The velocity at 3 s is the gradient of the tangent there.",
+        "Read two points far apart on the tangent: (1.5 s, 0 m) and (4.5 s, 18 m).",
+        "Gradient $= 18 \\div 3$.",
+        "$= 6$ m/s."
       ],
-      "solution": "a = 10/4 = 2.5 m/s²."
+      "solution": "Gradient of the tangent $= 18 \\div 3 = 6$ m/s.",
+      "day": 1,
+      "challenge": true,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "label": "time t (s)",
+          "step": 0.5
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "label": "distance s (m)",
+          "step": 5
+        },
+        "items": [
+          {
+            "curve": "x^2",
+            "c": 1,
+            "label": "ball",
+            "at": [
+              3.9,
+              21
+            ],
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                1.5,
+                0
+              ],
+              [
+                4.5,
+                18
+              ]
+            ],
+            "c": 2,
+            "label": "tangent at 3 s",
+            "at": [
+              2.9,
+              12
+            ],
+            "anchor": "end"
+          },
+          {
+            "dot": [
+              3,
+              9
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A curved distance–time graph rising more and more steeply, with a straight tangent touching it at 3 s, passing through 1.5 s at 0 m and 4.5 s at 18 m.",
+        "w": 300,
+        "h": 200
+      }
     },
     {
-      "id": "g9-w05-p3",
+      "id": "g9-w03-p7",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "What resultant force gives a 1500 kg car an acceleration of 2 m/s²?",
-      "answer": {
-        "value": 3000,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "1500*2",
-      "hints": [
-        "Use $F = ma$.",
-        "$1500 \\times 2$.",
-        "3000 N.",
-        "F = 1500 × 2 = 3000 N."
-      ],
-      "solution": "F = 1500 × 2 = 3000 N."
-    },
-    {
-      "id": "g9-w05-p4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.newton2",
+      "topic": "kin.graphs",
       "outcome": "o3",
-      "prompt": "A 60 kg skier slides downhill. The forward part of her weight along the slope is 180 N; friction and air resistance together are 60 N. What is her acceleration?",
+      "prompt": "What is the acceleration shown by this graph?",
       "answer": {
         "value": 2,
         "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "(180-60)/60",
+      "check": "(14-4)/5",
       "hints": [
-        "Find the resultant force first.",
-        "Forward 180 N, backward 60 N: resultant 120 N.",
-        "$a = 120/60$.",
-        "2 m/s²."
+        "Acceleration is the gradient of a velocity–time graph.",
+        "From (0 s, 4 m/s) to (5 s, 14 m/s).",
+        "$(14 - 4) \\div 5$.",
+        "$= 2$ m/s²."
       ],
-      "solution": "Resultant = 180 − 60 = 120 N, so a = 120/60 = 2 m/s²."
+      "solution": "Gradient $= 10 \\div 5 = 2$ m/s².",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 6,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                14
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: a straight line from 4 m/s at 0 s to 14 m/s at 5 s.",
+        "w": 300,
+        "h": 200
+      }
     },
     {
-      "id": "g9-w05-p5",
+      "id": "g9-w03-p8",
       "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "A resultant force of 24 N gives an object an acceleration of 0.8 m/s². What is its mass?",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "How far does the runner travel in these 10 s?",
       "answer": {
-        "value": 30,
-        "unit": "kg",
+        "value": 60,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "24/0.8",
+      "check": "6*10",
       "hints": [
-        "Rearrange $F = ma$ for $m$.",
-        "$m = F/a$.",
-        "$24/0.8$.",
-        "30 kg."
+        "Displacement is the area under a velocity–time graph.",
+        "The shape is a rectangle: 10 s wide, 6 m/s high.",
+        "Area $= 10 \\times 6$.",
+        "$= 60$ m."
       ],
-      "solution": "m = 24/0.8 = 30 kg."
+      "solution": "Area $= 10 \\times 6 = 60$ m.",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "label": "time t (s)",
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 8,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                10,
+                6
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "c": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                6
+              ],
+              [
+                10,
+                6
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: flat at 6 m/s from 0 to 10 s, with the rectangle under it shaded.",
+        "w": 300,
+        "h": 200
+      }
     },
     {
-      "id": "g9-w05-p6",
+      "id": "g9-w03-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "How far does the motorbike travel in these 9 s?",
+      "answer": {
+        "value": 84,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*4*12+5*12",
+      "hints": [
+        "Find the area under the graph.",
+        "A triangle (0–4 s) and a rectangle (4–9 s).",
+        "Triangle $= \\tfrac12 \\times 4 \\times 12 = 24$ m; rectangle $= 5 \\times 12 = 60$ m.",
+        "Total $= 84$ m."
+      ],
+      "solution": "Area $= 24 + 60 = 84$ m.",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "label": "time t (s)",
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                9,
+                12
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: rising from 0 to 12 m/s in 4 s, then flat until 9 s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "On a velocity–time graph, a straight line slopes downwards but stays above the time axis. What is the object doing?",
+      "options": [
+        {
+          "text": "Slowing down while still moving forwards",
+          "correct": true,
+          "feedback": "Yes: the velocity is positive but getting smaller."
+        },
+        {
+          "text": "Moving backwards, because the line slopes down",
+          "feedback": "It moves backwards only when the line goes below the axis.",
+          "misconception": "If a velocity–time graph slopes downwards, the object is moving backwards."
+        },
+        {
+          "text": "Going down a hill, as the line slopes downhill",
+          "feedback": "The graph shows velocity, not height."
+        },
+        {
+          "text": "Stopped, because its velocity is decreasing",
+          "feedback": "Decreasing is not zero: while the line is above the axis, it is still moving forwards."
+        }
+      ],
+      "hints": [
+        "Is the velocity positive or negative above the axis?",
+        "Positive: still moving forwards.",
+        "What does a falling line mean for the size of the velocity?",
+        "Smaller and smaller: slowing down while still moving forwards."
+      ],
+      "solution": "Above the axis the velocity is still positive; a falling line means it is decreasing: slowing down.",
+      "day": 2
+    },
+    {
+      "id": "g9-w03-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "A car brakes as shown. What is its acceleration?",
+      "answer": {
+        "value": -3,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "(0-18)/6",
+      "hints": [
+        "Use the gradient: change in velocity ÷ change in time.",
+        "From 18 m/s at 0 s to 0 at 6 s.",
+        "$(0 - 18) \\div 6$.",
+        "$= -3$ m/s²: a deceleration of 3 m/s²."
+      ],
+      "solution": "Gradient $= -18 \\div 6 = -3$ m/s².",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 8,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                18
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A velocity–time graph: a straight line falling from 18 m/s at 0 s to zero at 6 s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "A car speeds up from rest at a steady rate, reaching 20 m/s after 10 s, then keeps going at 20 m/s. At what time has it travelled 200 m?",
+      "answer": {
+        "value": 15,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "10+(200-0.5*10*20)/20",
+      "hints": [
+        "First find how far it goes while speeding up: the area of the triangle.",
+        "$\\tfrac12 \\times 10 \\times 20 = 100$ m in the first 10 s.",
+        "It still needs $200 - 100 = 100$ m at 20 m/s.",
+        "That takes $100 \\div 20 = 5$ s more, so $t = 15$ s."
+      ],
+      "solution": "100 m in the first 10 s; the other 100 m takes 5 s at 20 m/s: 15 s.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w03-p13",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "kin.graphs",
+      "outcome": "o5",
+      "prompt": "A ball is thrown straight up and caught again. Taking up as positive, which is its velocity–time graph?",
+      "options": [
+        {
+          "text": "A straight line from positive, through zero, to negative",
+          "correct": true,
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": -10,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    10,
+                    -8
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A straight line from high positive down through zero to negative.",
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "text": "Rising to a peak at the top, then falling: a hump",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": -10,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    -6
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    10,
+                    -6
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A line that rises then falls.",
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "text": "Falling to zero at the top, then rising: a V shape",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A line falling to zero then rising again.",
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "text": "A flat line, because gravity stays the same all the way up and down",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A horizontal line.",
+            "w": 160,
+            "h": 120
+          }
+        }
+      ],
+      "hints": [
+        "What is its velocity just after the throw? At the top? Just before the catch?",
+        "Large and upwards (positive); zero at the top; large and downwards (negative).",
+        "Gravity changes the velocity at a steady rate the whole time, so the line is straight.",
+        "A straight line from positive through zero to negative."
+      ],
+      "solution": "Gravity reduces the velocity steadily: from positive, through zero at the top, to negative.",
+      "day": 3
+    },
+    {
+      "id": "g9-w03-p14",
       "type": "sketch",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "The resultant force on a trolley is fixed. Which graph shows how its acceleration depends on its mass?",
-      "axes": "acceleration (up) against mass (across)",
+      "topic": "kin.graphs",
+      "outcome": "o5",
+      "prompt": "A car pulls away from rest with a steady acceleration. Which shape is its distance–time graph?",
+      "axes": "distance (up) against time (across)",
       "shapes": [
-        "falling-curve",
-        "falling-line",
-        "flat",
-        "rising-line"
+        "rising-curve-up",
+        "rising-line",
+        "rising-curve-down",
+        "flat"
       ],
-      "answer": "falling-curve",
-      "feedback": "Correct. $a = F/m$: doubling the mass halves the acceleration, an inverse proportion that never reaches zero.",
+      "answer": "rising-curve-up",
+      "feedback": "Right: it goes further each second, so the graph gets steeper and steeper.",
       "shapeFeedback": {
-        "falling-line": "A straight falling line would reach zero acceleration at some finite mass. But $a = F/m$ never reaches zero.",
-        "flat": "Mass does change the acceleration.",
-        "rising-line": "More mass gives less acceleration, not more."
+        "rising-line": "A straight line means a steady speed. This car is speeding up.",
+        "rising-curve-down": "That gets less steep: the car would be slowing down.",
+        "flat": "Flat means at rest the whole time."
       },
       "hints": [
-        "If you double the mass, what happens to the acceleration?",
-        "Halving each time you double gives an inverse curve."
+        "What happens to the speed as time goes on?",
+        "It increases, so the gradient of the distance–time graph increases.",
+        "A gradient that increases gives a curve that gets steeper.",
+        "A rising curve that gets steeper and steeper."
       ],
-      "solution": "Inverse proportion: a falling curve."
+      "solution": "Speeding up means the gradient increases: a rising curve that gets steeper.",
+      "day": 3
     },
     {
-      "id": "g9-w05-p7",
+      "id": "g9-w03-p15",
       "type": "spot",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o3",
-      "prompt": "Which line of this working is wrong? \"A 2 kg box is pushed with 10 N, and friction on it is 4 N.\"",
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "Kiran finds the speed at 4 s from this distance–time graph, which curves upwards. Which line of his working is wrong?",
       "lines": [
-        "The forces along the floor are 10 N forward and 4 N backward.",
-        "Newton's second law gives $a = F/m$.",
-        "$a = 10/2 = 5$ m/s².",
-        "So the box speeds up by 5 m/s every second."
+        "The graph curves, so the speed is changing.",
+        "At 4 s the distance is 16 m.",
+        "Speed at 4 s $= 16 \\div 4 = 4$ m/s.",
+        "So the car is doing 4 m/s at 4 s."
       ],
       "wrong": 2,
-      "feedback": "The second law uses the resultant force: $a = (10 - 4)/2 = 3$ m/s². Using only the push ignores friction.",
+      "feedback": "Line 3 divides the distance by the time, which gives the average speed for the first 4 s. The speed at 4 s is the gradient of the tangent there.",
       "hints": [
-        "Which force goes into $F = ma$?",
-        "Is 10 N the resultant force?"
+        "Which line calculates the speed?",
+        "Distance ÷ time over the first 4 s is an average.",
+        "On a curve, the speed at an instant needs a tangent.",
+        "Line 3 is wrong: use the gradient of the tangent at 4 s, not $16 \\div 4$."
       ],
-      "solution": "Line 3 should use the resultant 6 N: a = 3 m/s²."
+      "solution": "Line 3 gives the average speed; the speed at 4 s is the gradient of the tangent.",
+      "day": 3,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 6,
+          "label": "time t (s)",
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 36,
+          "label": "distance s (m)",
+          "step": 6
+        },
+        "items": [
+          {
+            "curve": "x^2",
+            "c": 1
+          }
+        ],
+        "alt": "A curved distance–time graph rising more and more steeply, reaching 16 m at 4 s.",
+        "w": 300,
+        "h": 200
+      }
     },
     {
-      "id": "g9-w05-p8",
+      "id": "g9-w03-p16",
       "type": "explain",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o4",
-      "prompt": "Explain, using Newton's first law, why passengers lurch forward when a bus brakes suddenly.",
-      "model": "Before braking, the passengers move forward at the bus's speed. When the bus brakes, the brakes act on the bus, not on the passengers. By Newton's first law (inertia), their bodies keep moving forward at the same velocity until a force acts on them, so they move forward relative to the slowing bus. A seat belt, or friction from the seat and floor, then supplies the backward force that slows them.",
+      "topic": "kin.graphs",
+      "outcome": "o5",
+      "prompt": "How can you tell from a velocity–time graph alone whether an object ever moves backwards? Explain.",
+      "model": "Look at whether any part of the line lies below the time axis. Above the axis the velocity is positive, so the object moves forwards, even if the line is falling. Below the axis the velocity is negative, so the object is moving backwards. A falling line above the axis only means it is slowing down.",
       "rubric": [
-        "Passengers are moving at the bus's speed before braking.",
-        "The braking force acts on the bus, not directly on the passengers.",
-        "By the first law (inertia) they keep moving until a force acts.",
-        "Seat belts or friction provide the force that slows them."
+        "Says to look for parts of the line below the time axis.",
+        "Explains that negative velocity means moving backwards.",
+        "Notes that a falling line above the axis is slowing down, not reversing.",
+        "Uses the sign of the velocity correctly."
       ],
       "hints": [
-        "What velocity do the passengers have before braking?",
-        "Which object do the brakes push on?",
-        "What does the first law say an object does with no resultant force?",
-        "Something must push back on the passengers to slow them."
+        "What does the sign of the velocity tell you?",
+        "Positive means forwards; negative means backwards.",
+        "Where on the graph is the velocity negative?",
+        "Below the time axis. A falling line above the axis is just slowing down."
       ],
-      "solution": "Inertia: their bodies keep moving forward until a force slows them."
+      "solution": "Any part below the time axis means negative velocity: moving backwards.",
+      "day": 3
+    },
+    {
+      "id": "g9-w03-p17",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "A toy car moves as shown. What is its displacement from the start after 9 s?",
+      "answer": {
+        "value": 6,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "2*5-1*4",
+      "hints": [
+        "Displacement is the area, with area below the axis counted as negative.",
+        "Above: $2 \\times 5 = 10$ m (forwards).",
+        "Below: $1 \\times 4 = 4$ m (backwards), so $-4$ m.",
+        "Displacement $= 10 - 4 = 6$ m forwards."
+      ],
+      "solution": "$10 - 4 = 6$ m forwards (it travelled 14 m in all).",
+      "day": 3,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "label": "time t (s)",
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 3,
+          "label": "velocity v (m/s)",
+          "step": 1
+        },
+        "items": [
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "c": 3
+          },
+          {
+            "area": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                -1
+              ],
+              [
+                9,
+                -1
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                5,
+                -1
+              ],
+              [
+                9,
+                -1
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: flat at 2 m/s from 0 to 5 s, then flat at −1 m/s from 5 to 9 s, with the areas above and below the axis shaded.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-p18",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "kin.graphs",
+      "outcome": "o5",
+      "prompt": "The velocity–time graph shows a car at a steady positive velocity, then stopped. Which is its distance–time graph?",
+      "options": [
+        {
+          "text": "A straight rising line, then flat",
+          "correct": true,
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A straight rising line, then flat.",
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "text": "Flat, then falling to zero",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    7
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    10,
+                    1
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "Flat, then a falling line.",
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "text": "A curve, then flat",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    1.5
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A curve rising more steeply, then flat.",
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "text": "Flat, then rising",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "s",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    10,
+                    9
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "Flat, then rising.",
+            "w": 160,
+            "h": 120
+          }
+        }
+      ],
+      "hints": [
+        "A steady velocity gives what kind of distance–time line?",
+        "A straight sloping line.",
+        "Stopped means the distance stays the same.",
+        "A straight rising line, then flat."
+      ],
+      "solution": "Steady velocity: straight rising line; stopped: flat.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w03-p19",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "Use your own floor-section table: what is the car's speed along the floor, from the gradient of the best straight line?",
+      "answer": {
+        "value": 0.74,
+        "unit": "m/s",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot distance along the floor (up) against time (across).",
+        "Draw the best straight line through your points, or use the data notebook's straight-line fit.",
+        "Speed = gradient = rise ÷ run.",
+        "The gradient of your best line is {value} m/s."
+      ],
+      "solution": "From the data, the car's speed along the floor is {value} m/s: the gradient of the best straight line.",
+      "day": 4
+    },
+    {
+      "id": "g9-w03-p20",
+      "type": "multi",
+      "prompt": "A student filmed a toy car rolling down a ramp from rest and read these positions from the video.",
+      "table": {
+        "columns": [
+          [
+            "Time",
+            "s"
+          ],
+          [
+            "Distance",
+            "m"
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0.07
+          ],
+          [
+            1.0,
+            0.28
+          ],
+          [
+            1.5,
+            0.64
+          ],
+          [
+            2.0,
+            1.14
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-w03-p20a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "kin.graphs",
+          "outcome": "o1",
+          "prompt": "How far did the car travel between 1.0 s and 1.5 s?",
+          "answer": {
+            "value": 0.36,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "0.64-0.28",
+          "hints": [
+            "Read the distances at 1.0 s and 1.5 s from the table.",
+            "0.28 m and 0.64 m.",
+            "Subtract.",
+            "$0.64 - 0.28 = 0.36$ m."
+          ],
+          "solution": "$0.64 - 0.28 = 0.36$ m."
+        },
+        {
+          "id": "g9-w03-p20b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "kin.graphs",
+          "outcome": "o5",
+          "prompt": "Is the car speeding up, moving steadily or slowing down on the ramp?",
+          "options": [
+            {
+              "text": "Speeding up",
+              "correct": true,
+              "feedback": "Yes: each half-second it covers more distance than the one before."
+            },
+            {
+              "text": "Moving steadily",
+              "feedback": "Equal times would then give equal distances."
+            },
+            {
+              "text": "Slowing down",
+              "feedback": "The distances in each half-second are growing, not shrinking."
+            }
+          ],
+          "hints": [
+            "Work out the distance covered in each half-second.",
+            "0.07, 0.21, 0.36 and 0.50 m.",
+            "Are these growing or shrinking?",
+            "Growing, so the car is speeding up."
+          ],
+          "solution": "The distance per half-second grows (0.07, 0.21, 0.36, 0.50 m): speeding up."
+        }
+      ]
+    },
+    {
+      "id": "g9-w03-p21",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "Estimate how far the sprinter runs in the first 4 s by estimating the area under her velocity–time graph.",
+      "answer": {
+        "value": 26,
+        "unit": "m",
+        "factor": 1.3
+      },
+      "hints": [
+        "The area under the curve is the distance.",
+        "It is a little less than a 4 s × 9 m/s rectangle, but more than the triangle.",
+        "Count squares, or treat it as a triangle up to 2 s and a nearly flat part after.",
+        "Roughly $\\tfrac12 \\times 2 \\times 8 + 2 \\times 9 \\approx 26$ m."
+      ],
+      "solution": "About 26 m: count the squares under the curve.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "curve": "10*(1-exp(-0.7*x))",
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph for a sprinter: rising steeply at first, then levelling off towards about 10 m/s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-p22",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "On the floor, the toy car's distance–time graph is nearly straight, but it curves over slightly at the end. Explain what this shows about the car.",
+      "model": "A straight distance–time line means a steady speed, so on the floor the car moves at an almost constant speed. The line curving over means its gradient is getting smaller, so the car is slowly losing speed. Friction and air resistance act against its motion and gradually slow it down.",
+      "rubric": [
+        "Links the nearly straight line to a nearly constant speed.",
+        "Says that the gradient decreasing means the speed decreasing.",
+        "Names friction or air resistance as the cause.",
+        "Uses the idea that gradient = speed on a distance–time graph."
+      ],
+      "hints": [
+        "What does the gradient of a distance–time graph tell you?",
+        "What happens to the gradient where the line curves over?",
+        "What could slow the car on a flat floor?",
+        "Nearly constant speed, slowly decreasing because friction and air resistance act on it."
+      ],
+      "solution": "Nearly constant speed, slowly falling because of friction and air resistance.",
+      "day": 4
+    },
+    {
+      "id": "g9-w03-p23",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "Put these in order of the steepness of their velocity–time graphs, steepest first.",
+      "items": [
+        "A stone falling freely (about 9.8 m/s²)",
+        "A sprinter at the start of a race (about 4 m/s²)",
+        "A car pulling away (about 2 m/s²)",
+        "A metro train leaving a station (about 1 m/s²)",
+        "A cruise ship speeding up (about 0.05 m/s²)"
+      ],
+      "hints": [
+        "The steepness of a velocity–time graph is the acceleration.",
+        "Put the accelerations in order of size.",
+        "The largest acceleration is the stone's.",
+        "9.8, 4, 2, 1, then 0.05 m/s²."
+      ],
+      "solution": "In order of acceleration: falling stone, sprinter, car, metro train, cruise ship.",
+      "day": 4
+    },
+    {
+      "id": "g9-w03-p24",
+      "type": "multi",
+      "prompt": "Runner A starts at time 0 and runs at a steady 4 m/s. Runner B starts from the same line 10 s later and runs at a steady 6 m/s.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 40,
+          "label": "time t (s)",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "label": "distance s (m)",
+          "step": 40
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                40,
+                160
+              ]
+            ],
+            "c": 1,
+            "label": "A",
+            "at": "end"
+          },
+          {
+            "line": [
+              [
+                10,
+                0
+              ],
+              [
+                40,
+                180
+              ]
+            ],
+            "c": 2,
+            "label": "B",
+            "at": "end",
+            "side": "right"
+          }
+        ],
+        "alt": "A distance–time graph with two straight lines: A from 0 m at 0 s to 160 m at 40 s, and B from 0 m at 10 s to 180 m at 40 s; they cross.",
+        "w": 300,
+        "h": 200
+      },
+      "day": 4,
+      "challenge": true,
+      "parts": [
+        {
+          "id": "g9-w03-p24a",
+          "type": "numeric",
+          "difficulty": 3,
+          "topic": "kin.graphs",
+          "outcome": "o2",
+          "prompt": "At what time does B catch up with A?",
+          "answer": {
+            "value": 30,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "6*10/(6-4)",
+          "hints": [
+            "Both have run the same distance when B catches up.",
+            "A: $s = 4t$. B: $s = 6(t - 10)$.",
+            "Set them equal: $4t = 6t - 60$.",
+            "$2t = 60$, so $t = 30$ s."
+          ],
+          "solution": "$4t = 6(t - 10)$ gives $t = 30$ s."
+        },
+        {
+          "id": "g9-w03-p24b",
+          "type": "numeric",
+          "difficulty": 3,
+          "topic": "kin.graphs",
+          "outcome": "o1",
+          "prompt": "How far from the start line are they then?",
+          "answer": {
+            "value": 120,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "4*30",
+          "hints": [
+            "Use A's distance at that time.",
+            "$s = 4 \\times 30$.",
+            "Check with B: $6 \\times (30 - 10)$.",
+            "Both give 120 m."
+          ],
+          "solution": "$4 \\times 30 = 120$ m."
+        }
+      ]
     }
   ],
   "exit": [
     {
-      "id": "g9-w05-e1",
+      "id": "g9-w03-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "A resultant force of 45 N acts on a 9 kg mass. What is its acceleration?",
+      "topic": "kin.graphs",
+      "outcome": "o1",
+      "prompt": "What is the car's velocity at 3 s?",
       "answer": {
-        "value": 5,
-        "unit": "m/s^2",
+        "value": 9,
+        "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "45/9",
+      "check": "3*3",
       "hints": [
-        "$a = F/m$.",
-        "$45/9$.",
-        "5 m/s².",
-        "a = 45/9 = 5 m/s²."
+        "Find 3 s on the time axis.",
+        "Go up to the line.",
+        "Read across to the velocity axis.",
+        "9 m/s."
       ],
-      "solution": "a = 45/9 = 5 m/s²."
+      "solution": "At 3 s the line is at 9 m/s.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "label": "velocity v (m/s)",
+          "step": 3
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                5,
+                15
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: a straight line from 0 at 0 s to 15 m/s at 5 s.",
+        "w": 300,
+        "h": 200
+      }
     },
     {
-      "id": "g9-w05-e2",
+      "id": "g9-w03-e2",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o3",
-      "prompt": "A 0.5 kg model rocket has a thrust of 12 N upwards and a weight of 4.9 N. What is its upward acceleration?",
+      "topic": "kin.graphs",
+      "outcome": "o2",
+      "prompt": "What is the jogger's speed?",
       "answer": {
-        "value": 14.2,
+        "value": 2.5,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "(250-50)/80",
+      "hints": [
+        "Speed is the gradient of the distance–time graph.",
+        "Read two points far apart: (0 s, 50 m) and (80 s, 250 m).",
+        "Gradient $= (250 - 50) \\div 80$.",
+        "$= 200 \\div 80 = 2.5$ m/s."
+      ],
+      "solution": "Gradient $= 200 \\div 80 = 2.5$ m/s.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 100,
+          "label": "time t (s)",
+          "step": 20
+        },
+        "y": {
+          "min": 0,
+          "max": 300,
+          "label": "distance s (m)",
+          "step": 50
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                50
+              ],
+              [
+                80,
+                250
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A distance–time graph: a straight line from 50 m at 0 s to 250 m at 80 s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "What is the scooter's acceleration in the first 4 s?",
+      "answer": {
+        "value": 3,
         "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "(12-4.9)/0.5",
+      "check": "12/4",
       "hints": [
-        "Find the resultant first.",
-        "Up 12 N, down 4.9 N.",
-        "Resultant 7.1 N; divide by 0.5 kg.",
-        "14.2 m/s²."
+        "Acceleration is the gradient of the velocity–time graph.",
+        "From 0 to 12 m/s in 4 s.",
+        "$12 \\div 4$.",
+        "3 m/s²."
       ],
-      "solution": "a = (12 − 4.9)/0.5 = 14.2 m/s²."
+      "solution": "Gradient $= 12 \\div 4 = 3$ m/s².",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                10,
+                12
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: rising from 0 to 12 m/s in 4 s, then flat until 10 s.",
+        "w": 300,
+        "h": 200
+      }
     },
     {
-      "id": "g9-w05-e3",
+      "id": "g9-w03-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "How far does the lift rise?",
+      "answer": {
+        "value": 36,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*2*3+10*3+0.5*2*3",
+      "hints": [
+        "The distance is the area under the velocity–time graph.",
+        "Two triangles and a rectangle.",
+        "$\\tfrac12 \\times 2 \\times 3 + 10 \\times 3 + \\tfrac12 \\times 2 \\times 3$.",
+        "$3 + 30 + 3 = 36$ m."
+      ],
+      "solution": "Area $= 3 + 30 + 3 = 36$ m.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 15,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "label": "velocity v (m/s)",
+          "step": 1
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                14,
+                0
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph for a lift: rising to 3 m/s in 2 s, flat until 12 s, then falling to zero at 14 s.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w03-e5",
       "type": "choice",
       "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o1",
-      "prompt": "A car travels at a steady 25 m/s along a straight road. The engine's driving force is 800 N. What is the total resistive force?",
+      "topic": "kin.graphs",
+      "outcome": "o5",
+      "prompt": "A car slows down steadily and stops. Which is its velocity–time graph?",
       "options": [
         {
-          "text": "800 N",
+          "text": "A straight line falling to zero",
           "correct": true,
-          "feedback": "Yes: constant velocity means the forces balance."
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A straight line falling to zero, then flat on the axis.",
+            "w": 160,
+            "h": 120
+          }
         },
         {
-          "text": "Less than 800 N",
-          "feedback": "Then there would be a resultant forward force and the car would speed up.",
-          "misconception": "A moving object needs a force to keep it moving."
+          "text": "A curve falling quickly, then levelling at zero",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    1,
+                    4.5
+                  ],
+                  [
+                    3,
+                    1.5
+                  ],
+                  [
+                    6,
+                    0.3
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A curve dropping quickly then levelling out at zero.",
+            "w": 160,
+            "h": 120
+          }
         },
         {
-          "text": "More than 800 N",
-          "feedback": "Then the car would slow down."
+          "text": "A straight line rising from low to high",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A straight rising line.",
+            "w": 160,
+            "h": 120
+          }
         },
         {
-          "text": "Zero",
-          "feedback": "Air resistance and friction act on any moving car."
+          "text": "A flat line at a steady speed",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 10,
+              "label": "t",
+              "ticks": false,
+              "grid": false
+            },
+            "y": {
+              "min": 0,
+              "max": 10,
+              "label": "v",
+              "ticks": false,
+              "grid": false
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    6
+                  ],
+                  [
+                    10,
+                    6
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A horizontal line.",
+            "w": 160,
+            "h": 120
+          }
         }
       ],
       "hints": [
-        "Is the car accelerating?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Slowing down steadily means a constant (negative) acceleration.",
+        "A constant acceleration gives a straight line on a velocity–time graph.",
+        "Which straight line goes down to zero?",
+        "A straight line falling to zero."
       ],
-      "solution": "Steady velocity: the resistive force balances the driving force, 800 N."
-    },
-    {
-      "id": "g9-w05-e4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.newton2",
-      "outcome": "o2",
-      "prompt": "A force gives a 2 kg mass an acceleration of 6 m/s². The same force acts on a 3 kg mass. What is its acceleration?",
-      "answer": {
-        "value": 4,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "2*6/3",
-      "hints": [
-        "First find the force.",
-        "$F = 2 \\times 6 = 12$ N.",
-        "Then $a = 12/3$.",
-        "4 m/s²."
-      ],
-      "solution": "F = 12 N, so a = 12/3 = 4 m/s²."
+      "solution": "Steady slowing = constant negative gradient: a straight line falling to zero."
     }
   ],
   "prediction": {
-    "control": "mass",
-    "setup": "Push and friction stay fixed. You will increase the mass of the cart.",
-    "explain": "The resultant force is unchanged, so a bigger mass gives a smaller acceleration: $a = F_{\\text{net}}/m$. Doubling the mass from 2 kg to 4 kg halves the acceleration, from 2 m/s² to 1 m/s².",
-    "look": "The pills at the top show the net force on the cart and its acceleration. Watch the acceleration pill as the mass changes.",
-    "caption": "Same resultant force, more mass, less acceleration: a = F ÷ m.",
-    "from": 2,
-    "to": 4
+    "control": "push",
+    "setup": "Picture the cart's velocity–time graph as it runs. You will increase the push while friction and mass stay the same.",
+    "explain": "A bigger push gives a bigger net force and so a bigger acceleration. On the velocity–time graph that shows as a steeper straight line, because gradient $= a$: here it rises from about 0.67 to 2.0 m/s².",
+    "look": "The cart speeds up steadily, so its velocity–time graph is a straight line. The reading under the model shows the gradient of that line, which equals the acceleration.",
+    "output": "vtgrad",
+    "caption": "Steady acceleration makes a straight velocity–time graph, and its gradient is the acceleration.",
+    "from": 5,
+    "to": 9
   },
   "investigation": {
-    "question": "For a constant pulling force, how does a trolley's acceleration depend on its mass?",
-    "independent": "Total mass of the trolley (kg)",
-    "dependent": "Acceleration (m/s²), from $a = 2s/t^2$ over a fixed distance from rest",
+    "question": "How does a toy car's position change as it rolls down a ramp and then along the floor?",
+    "independent": "Time since the car reached the floor (s)",
+    "dependent": "Distance along the floor (m)",
     "controlled": [
-      "Same pulling force (a hanging weight over a pulley, or an elastic band stretched to the same length)",
-      "Same distance and track",
-      "Released from rest"
+      "The same car and ramp",
+      "Released from rest at the same mark each time",
+      "The same floor surface"
     ],
     "method": [
-      "Mark a 1 m run on a smooth table or floor.",
-      "Pull the trolley with a constant force from rest and time the 1 m run. Repeat 3 times.",
-      "Calculate $a = 2s/t^2$ with $s = 1$ m.",
-      "Add masses to the trolley and repeat for at least 5 masses."
+      "Set up a gentle ramp onto a long, smooth floor. Mark the floor every 0.5 m from the foot of the ramp.",
+      "Film the run with your phone, side on, in slow motion if it can.",
+      "Watch the ramp part: the gaps between the car's positions grow, so it is speeding up.",
+      "For the floor part, step through the video and note the time at which the car passes each mark, starting the clock as it reaches the floor.",
+      "Enter time and distance along the floor in the data notebook."
     ],
-    "safety": "Keep hanging masses low over a soft landing. Stop the trolley before it reaches the table edge.",
+    "safety": "Keep the ramp low and the floor clear. Do not stand on the ramp.",
     "columns": [
       {
-        "name": "Mass",
-        "unit": "kg"
+        "name": "Time",
+        "unit": "s"
       },
       {
-        "name": "Acceleration",
-        "unit": "m/s^2"
+        "name": "Distance along the floor",
+        "unit": "m"
       }
     ],
-    "analysis": "Fit a power law. For a constant force, $a \\propto 1/m$, so the exponent should be close to $-1$. The constant $A$ in the fit estimates the resultant force in newtons.",
-    "sensorLab": "stopwatch"
+    "analysis": "Plot distance along the floor against time. If the points lie close to a straight line, the car moved at an almost steady speed, and the gradient of the best straight line is that speed. Does the line curve over at the end?",
+    "sensorLab": "stopwatch",
+    "sample": [
+      [
+        0,
+        0
+      ],
+      [
+        0.6,
+        0.5
+      ],
+      [
+        1.25,
+        1.0
+      ],
+      [
+        1.95,
+        1.5
+      ],
+      [
+        2.7,
+        2.0
+      ]
+    ]
   },
   "vocabulary": [
     [
-      "Resultant force",
-      "The single force with the same effect as all the forces on an object combined."
+      "Gradient",
+      "How steep a line is: the change in the vertical quantity divided by the change in the horizontal quantity."
     ],
     [
-      "Newton (N)",
-      "The force that gives 1 kg an acceleration of 1 m/s²."
+      "Area under a graph",
+      "For a velocity–time graph, the displacement over that time."
     ],
     [
-      "Inertia",
-      "An object's tendency to keep its velocity; mass is the measure of inertia."
+      "Distance–time graph",
+      "A graph of distance from the start against time; its gradient is the velocity."
     ],
     [
-      "Newton's first law",
-      "An object stays at rest or moves at constant velocity unless a resultant force acts."
+      "Velocity–time graph",
+      "A graph of velocity against time; its gradient is the acceleration."
     ],
     [
-      "Newton's second law",
-      "Resultant force = mass × acceleration."
+      "Tangent",
+      "A straight line that just touches a curve at one point, with the same slope as the curve there."
     ],
     [
-      "Equilibrium",
-      "The state when the resultant force on an object is zero."
+      "Constant velocity",
+      "Moving in a straight line at a steady speed: zero acceleration."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why a car on a motorway needs its engine running to keep a steady 30 m/s.",
-    "a": "Asha: \"The engine force balances air resistance and friction. With a resultant force of zero, the car's velocity stays constant.\"",
-    "b": "Ben: \"The engine force keeps the car moving. Without a forward force, motion stops.\"",
-    "better": "a",
-    "why": "Asha is right. With the engine off, the car slows because air resistance and friction are then unbalanced, not because motion needs a force. In space, with no resistance, a craft coasts without an engine.",
-    "misconception": "A moving object needs a force to keep it moving."
+    "situation": "Two students describe a velocity–time graph that rises, stays flat, then falls to zero.",
+    "a": "Asha: “The car drove up a hill, along the flat top, then down the other side.”",
+    "b": "Ben: “The car sped up, travelled at constant velocity, then slowed down and stopped.”",
+    "better": "b",
+    "why": "Ben is right. The graph shows velocity, not height. Reading a graph as a picture of the road is a very common mistake: always read the axis labels first.",
+    "misconception": "A velocity–time graph shows the shape of the road."
   },
   "puzzle": {
-    "question": "Astronauts on the International Space Station can't use bathroom scales. How could they measure their mass using only a device that pushes with a known force and a stopwatch?",
-    "approach": "Push the astronaut with a known force $F$ from rest, measure how far they move in a measured time to get $a = 2s/t^2$, then $m = F/a$. The real device on the station uses a spring instead: the astronaut bounces on it, and the period of oscillation, $T = 2\\pi\\sqrt{m/k}$, gives the mass. Both methods measure inertia, not weight."
-  }
+    "question": "A lift's velocity–time graph is a trapezium: it speeds up to 3 m/s in 2 s, moves steadily for 10 s, then slows to rest in 2 s. How high does it go? How would the graph change for a lift that must cover the same height in less time, with the same maximum acceleration?",
+    "approach": "The height is the area: $\\tfrac12 \\times 2 \\times 3 + 10 \\times 3 + \\tfrac12 \\times 2 \\times 3 = 36$ m. A faster lift reaches a higher top speed. With the same acceleration its sloping sides keep the same steepness but run for longer, so the trapezium is taller and narrower; the flat part gets shorter because the area must still be 36 m. A taller, narrower trapezium covers the same height in less time. Try it with the trip designer in the chapter."
+  },
+  "focus": "graphs and data"
 }

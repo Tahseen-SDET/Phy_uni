@@ -1,6 +1,7 @@
 // AI tutor (plan 4.1), using the family's own Anthropic API key from this device.
 // It sees the current problem, the learner's attempts and the course hints, guides with questions,
 // never hands over an unsolved answer, has a daily limit, and every conversation is kept for the parent.
+import { weekLabel } from '../core/yearplan.js';
 import { esc, rich, toast } from '../core/dom.js';
 import * as store from '../core/store.js';
 import * as family from '../core/family.js';
@@ -38,7 +39,7 @@ function yearInfo() {
 }
 function packTitle(inst) {
   const p = inst.ctx && inst.ctx.packId && packById(inst.ctx.packId);
-  return p ? `Week ${p.week}: ${p.title}` : '';
+  return p ? `${weekLabel(p)}: ${p.title}` : '';
 }
 function describeResponse(p, h) {
   if (p.type === 'choice') { const m = /option (\d+)/.exec(h.response); const o = m && p.options[+m[1]]; return o ? `chose "${o.text}"` : h.response; }

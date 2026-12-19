@@ -17,24 +17,38 @@ export function loadContent() {
 export const content = () => C;
 
 // ---------- loading a year's packs ----------
-export const yearReady = year => !C.weekFiles[year] || loaded.has(year);
-export function ensureYear(year) {
-  if (yearReady(year)) return Promise.resolve(true);
-  if (loading[year]) return loading[year];
+// A year's packs come as one file, or, for a year with its own order (Grade 9), one file per term plus one
+// for its Extra weeks: C.weekFiles[year] is then a list of { file, from, to } (week ranges).
+const partsOf = year => { const f = C.weekFiles[year]; return !f ? [] : typeof f === 'string' ? [{ file: f, from: 1, to: 999 }] : f; };
+const partFor = (year, week) => partsOf(year).find(p => week >= p.from && week <= p.to) || null;
+// Ready for one week (its part has arrived), or with no week given, for the whole year.
+export function yearReady(year, week) {
+  const parts = partsOf(year);
+  if (week !== undefined) { const p = partFor(year, week); return !p || loaded.has(p.file); }
+  return parts.every(p => loaded.has(p.file));
+}
+function loadPart(part) {
+  if (loaded.has(part.file)) return Promise.resolve(true);
+  if (loading[part.file]) return loading[part.file];
   // The page may already have started this download (see the early script in tools/build.mjs).
   const early = window.__puEarly;
-  const res = early && early.year === year && early.file === C.weekFiles[year] && !early.used ? (early.used = true, early.res) : fetch(C.weekFiles[year]);
-  loading[year] = res
+  const res = early && early.file === part.file && !early.used ? (early.used = true, early.res) : fetch(part.file);
+  loading[part.file] = res
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(packs => { for (const p of packs) C.weeks[`${p.year}:${p.week}`] = p; loaded.add(year); PROBLEM_INDEX = null; return true; })
-    .catch(e => { console.warn('Could not load week packs for', year, e); return false; })
-    .finally(() => { delete loading[year]; });
-  return loading[year];
+    .then(packs => { for (const p of packs) C.weeks[`${p.year}:${p.week}`] = p; loaded.add(part.file); PROBLEM_INDEX = null; return true; })
+    .catch(e => { console.warn('Could not load week packs from', part.file, e); return false; })
+    .finally(() => { delete loading[part.file]; });
+  return loading[part.file];
 }
-export const yearLoading = year => !!loading[year];
-// Year files already fetched. On a first visit they arrive before the offline service worker takes over,
+// The part that holds `week`, or with no week, every part of the year.
+export function ensureYear(year, week) {
+  if (week !== undefined) { const p = partFor(year, week); return p ? loadPart(p) : Promise.resolve(true); }
+  return Promise.all(partsOf(year).map(loadPart)).then(r => r.every(Boolean));
+}
+export const yearLoading = year => partsOf(year).some(p => !!loading[p.file]);
+// Week files already fetched. On a first visit they arrive before the offline service worker takes over,
 // so they are fetched once more through it to be kept for offline use.
-export const loadedFiles = () => [...loaded].map(y => C.weekFiles[y]).filter(Boolean).concat(templatesLoaded && C.templatesFile ? [C.templatesFile] : []);
+export const loadedFiles = () => [...loaded].concat(templatesLoaded && C.templatesFile ? [C.templatesFile] : []);
 // The maths library and fonts loaded before the worker took over are fetched again the same way.
 if (typeof navigator !== 'undefined' && navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', () => {
   const urls = new Set(loadedFiles());
@@ -42,7 +56,7 @@ if (typeof navigator !== 'undefined' && navigator.serviceWorker) navigator.servi
   try { for (const e of performance.getEntriesByType('resource')) if (/\/assets\//.test(e.name)) urls.add(e.name); } catch (e) {}
   for (const f of urls) fetch(f).catch(() => {});
 });
-export function ensureYears(years) { return Promise.all([...new Set(years.filter(Boolean))].map(ensureYear)); }
+export function ensureYears(years) { return Promise.all([...new Set(years.filter(Boolean))].map(y => ensureYear(y))); }
 
 // ---------- template tables (hosted site only; plan P1) ----------
 // Tables that only the template pages read come as one file, fetched after start-up and kept offline by the
@@ -70,8 +84,9 @@ export const visibleIndexed = (year, week) => { const e = indexed(year, week); r
 // A week pack is shown if it is published, or if it is a draft and the learner's settings allow drafts.
 // If the pack exists but its year has not loaded yet, loading starts and the page redraws when it arrives.
 export function pack(year, week) {
-  if (!yearReady(year)) {
-    if (visibleIndexed(year, week) && !loading[year]) ensureYear(year).then(ok => { if (ok && typeof draw === 'function') draw(); });
+  if (!yearReady(year, week)) {
+    const part = partFor(year, week);
+    if (visibleIndexed(year, week) && part && !loading[part.file]) ensureYear(year, week).then(ok => { if (ok && typeof draw === 'function') draw(); });
     return null;
   }
   const p = C.weeks[`${year}:${week}`];
@@ -81,7 +96,7 @@ export function pack(year, week) {
 export const packById = id => Object.values(C.weeks).find(p => p.id === id) || null;
 export const hasAnyPack = year => (C.weekIndex || []).some(p => p.year === year);
 export function coverage(year) {
-  const packs = (C.weekIndex || []).filter(p => p.year === year);
+  const packs = (C.weekIndex || []).filter(p => p.year === year && p.week <= 36);   // the main path, not Extra weeks
   return { total: 36, written: packs.length, published: packs.filter(p => p.status === 'published').length };
 }
 const byYearWeek = (a, b) => a.year === b.year ? a.week - b.week : a.year.localeCompare(b.year);
@@ -98,7 +113,7 @@ let PROBLEM_INDEX = null;
 export const standalonePart = (q, parent) => ({ ...q, prompt: `${parent.prompt}\n\n${q.prompt}`, figure: q.figure || parent.figure, table: q.table || parent.table });
 export const flatParts = list => (list || []).flatMap(x => x.type === 'multi' ? x.parts.map(q => standalonePart(q, x)) : [x]);
 // Every problem in a week pack, multi-part problems split into parts: practice, exit, unit set and "your turn".
-export const packProblems = p => flatParts([...(p.problems || []), ...(p.exit || []), ...((p.unitSet || {}).problems || []), ...(p.workedExamples || []).map(w => w.yourTurn && w.yourTurn.problem).filter(Boolean)]);
+export const packProblems = p => flatParts([...(p.problems || []), ...(p.exit || []), ...((p.unitSet || {}).problems || []), ...(p.workedExamples || []).map(w => w.yourTurn && w.yourTurn.problem).filter(Boolean), ...(p.additional || []).flatMap(a => a.problems || [])]);
 
 export function problemIndex() {
   if (PROBLEM_INDEX) return PROBLEM_INDEX;

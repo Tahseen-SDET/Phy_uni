@@ -87,6 +87,10 @@ function vecHtml(inst) {
 
 export const shapeSvg = id => `<svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true"><path d="M8 4 V52 H76" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="${SHAPES[id] || ''}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
 
+// Labels for the deeper standard's extras: a Core week's Advanced tier, Day 3 problems that use the model,
+// and Day 4 problems that practise the week's Toolkit skill.
+const flagPills = q => `${q.tier === 'advanced' ? '<span class="pill pu-tier" title="CBSE Science Advanced level">Advanced tier</span>' : ''}${q.usesModel ? '<span class="pill" title="Answer it with the animation above">🔬 Uses the model</span>' : ''}${q.toolkit ? '<span class="pill" title="Practises this week\'s Toolkit skill">🧰 Toolkit</span>' : ''}`;
+
 export function renderProblem(problem, opts = {}) {
   const mode = opts.mode || 'practice';
   const iid = (opts.iidPrefix || mode) + ':' + problem.id;
@@ -103,7 +107,7 @@ export function renderProblem(problem, opts = {}) {
   }
   INST.set(iid, inst);
   const exam = mode === 'exam';
-  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}</div>`;
+  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${flagPills(problem)}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}</div>`;
   const stem = `<div class="pu-prompt">${rich(problem.prompt)}</div>${problem.figure ? figureHtml(problem.figure) : ''}${problem.table ? tableHtml(problem.table) : ''}${dataNote(inst)}`;
   return `<div class="pu-prob ${inst.solved ? 'is-solved' : ''}" data-pu-prob="${esc(iid)}" data-type="${esc(problem.type)}" data-number="${esc(opts.number || '')}">${head}${stem}${inputHtml(inst)}${exam ? '' : actionsHtml(inst)}<div class="pu-feedback" aria-live="polite"></div>${exam ? '' : `<ol class="pu-hints">${(problem.hints || []).slice(0, inst.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol><div class="pu-solution" ${inst.solved || inst.solutionViewed ? '' : 'hidden'}>${solutionHtml(effective(problem, inst.ctx))}</div><div class="pu-bridge"></div>`}</div>`;
 }
@@ -390,7 +394,7 @@ setInterval(() => {
 
 // A multi-part problem: one context (words, figure or table), then its parts as ordinary problem cards.
 function multiHtml(p, opts, n) {
-  return `<div class="pu-multi" data-pu-multi="${esc(p.id)}"><div class="pu-prob-head"><span class="pill">Q${n} · ${p.parts.length} parts</span>${p.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}</div><div class="pu-prompt">${rich(p.prompt)}</div>${p.figure ? figureHtml(p.figure) : ''}${p.table ? tableHtml(p.table) : ''}${p.parts.map((q, i) => renderProblem(q, { ...opts, number: n + 'abcdef'[i] })).join('')}</div>`;
+  return `<div class="pu-multi" data-pu-multi="${esc(p.id)}"><div class="pu-prob-head"><span class="pill">Q${n} · ${p.parts.length} parts</span>${p.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${flagPills(p)}</div><div class="pu-prompt">${rich(p.prompt)}</div>${p.figure ? figureHtml(p.figure) : ''}${p.table ? tableHtml(p.table) : ''}${p.parts.map((q, i) => renderProblem(q, { ...opts, number: n + 'abcdef'[i] })).join('')}</div>`;
 }
 // Every answerable problem in a list (the parts of a multi-part problem count one by one).
 export function problemList(problems, opts = {}) {

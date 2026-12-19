@@ -1,5 +1,6 @@
 // Weekly problem sets for BSc and above (plan 2.6): due on the week's Friday (Day 5), submitted once,
 // marked from the learner's attempts, flagged if late, and counted towards the unit grade and credits.
+import { weekLabel } from '../core/yearplan.js';
 import { esc, pct } from '../core/dom.js';
 import * as store from '../core/store.js';
 import { pack, flatParts } from '../core/content.js';
@@ -15,7 +16,9 @@ export function setProblems(p) {
   if (Array.isArray(p.problemSet) && p.problemSet.length) return p.problemSet;
   const byDifficulty = list => list.slice().sort((a, b) => (b.difficulty || 1) - (a.difficulty || 1));
   const here = byDifficulty(flatParts(p.problems).filter(x => x.type !== 'explain')).slice(0, SET_SIZE - 2);
-  const prev = p.week > 1 ? pack(p.year, p.week - 1) : null;
+  // Two problems come from the nearest earlier written week (in Grade 9 the week before may still be being written).
+  let prev = null;
+  for (let w = p.week - 1; w >= 1 && p.week <= 36 && !prev; w--) prev = pack(p.year, w);
   const back = prev ? byDifficulty(flatParts(prev.problems).filter(x => x.type !== 'explain')).slice(0, 2) : [];
   const out = [...here, ...back];
   for (const x of byDifficulty(flatParts(p.problems))) if (out.length < SET_SIZE && !out.includes(x)) out.push(x);
@@ -58,7 +61,7 @@ export function problemSetHtml(p) {
   if (!hasProblemSets(p.year)) return '';
   const st = setStatus(p), sub = st.submitted;
   const overdue = !sub && Date.now() > st.due;
-  const head = `<div class="eyebrow">WEEKLY PROBLEM SET · DUE ${esc(fmtDue(st.due).toUpperCase())}</div><h2>Problem set: week ${p.week}</h2>`;
+  const head = `<div class="eyebrow">WEEKLY PROBLEM SET · DUE ${esc(fmtDue(st.due).toUpperCase())}</div><h2>Problem set: ${esc(weekLabel(p))}</h2>`;
   if (sub) {
     return `<div class="card pad section pu-pset" id="puPset">${head}<p>Submitted ${esc(new Date(sub.submittedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}${sub.late ? ' <span class="pill warn">Late</span>' : ' <span class="pill good">On time</span>'}. Mark: <strong>${pct(sub.score)}</strong> (${sub.answered} of ${sub.total} answered).</p><p class="small muted">The mark counts towards this unit's grade on your transcript. You can still practise these problems in the class pages; that does not change the mark.</p></div>`;
   }

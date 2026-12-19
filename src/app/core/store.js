@@ -1,7 +1,7 @@
 // v4 learner data: one record per learner profile, kept in IndexedDB (database "pocket-uni"),
 // with a localStorage fallback where IndexedDB is unavailable. Loaded once at start-up into memory;
 // every change is written back (debounced).
-import { migrateV4, emptyV4, V4_VERSION } from './migrate.js';
+import { migrateV4, emptyV4, V4_VERSION, G9_ORDER } from './migrate.js';
 
 const DB = 'pocket-uni', STORE = 'learners', BLOBS = 'files';
 let db = null, data = emptyV4(), profileId = 'main', ready = false, timer = null;
@@ -45,7 +45,11 @@ export async function initStore(pid) {
   if (raw && typeof raw === 'object' && (raw.schemaVersion || 0) < V4_VERSION) {
     await keepSafetyCopy('v4-data', { fromVersion: raw.schemaVersion || 0, data: raw });
   }
+  // Grade 9's new week order moves records keyed by week (see migrate.js); keep the data as it was first.
+  const reordered = !!raw && typeof raw === 'object' && raw.g9Order !== G9_ORDER;
+  if (reordered) await keepSafetyCopy('pre-reorder-v4', { fromVersion: raw.schemaVersion || 0, data: raw });
   data = migrateV4(raw);
+  if (reordered) await flush();
   ready = true;
   if (pending) { await flush(); try { localStorage.removeItem(pendingKey()); } catch (e) { /* ignore */ } }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* ignore */ }
@@ -84,7 +88,7 @@ export async function deleteProfileData(pid) {
 
 // Safety copies: before a save is migrated to a newer format, the untouched old save is kept,
 // so an upgrade can never lose progress. Only the first copy of each kind is kept.
-export const SAFETY_KINDS = ['v3.6-save', 'v4-data'];
+export const SAFETY_KINDS = ['v3.6-save', 'v4-data', 'pre-reorder', 'pre-reorder-v4'];
 export async function keepSafetyCopy(kind, copy) {
   const rec = { kind, at: new Date().toISOString(), ...copy };
   if (db) {

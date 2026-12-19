@@ -123,6 +123,10 @@ const html = page(content);
 
 // Hosted site (plan 0.3): embed only a small index of the week packs; each year's packs are a separate
 // file, loaded when first needed and then kept offline by the service worker. Names carry a content hash.
+// Years with their own week order (content/years/<year>-order.json): their terms decide the week files.
+const yearOrders = Object.fromEntries((fs.existsSync(path.join(ROOT, 'content/years')) ? fs.readdirSync(path.join(ROOT, 'content/years')) : [])
+  .filter(f => f.endsWith('-order.json')).map(f => { const o = JSON.parse(r('content/years/' + f)); return [o.year, o]; }));
+const partSizes = [];
 async function siteContent() {
   if (!content) return { html, files: {} };
   const byYear = {};
@@ -130,9 +134,22 @@ async function siteContent() {
   const files = {}, weekFiles = {};
   for (const [year, packs] of Object.entries(byYear)) {
     packs.sort((a, b) => a.week - b.week);
-    const json = JSON.stringify(packs);
-    const name = `content/weeks-${year}.${crypto.createHash('sha256').update(json).digest('hex').slice(0, 10)}.json`;
-    files[name] = json; weekFiles[year] = name;
+    const order = yearOrders[year];
+    if (!order) {
+      const json = JSON.stringify(packs);
+      const name = `content/weeks-${year}.${hash(json)}.json`;
+      files[name] = json; weekFiles[year] = name;
+      continue;
+    }
+    // A year with its own order loads a term at a time (plan, stage 4b), plus a file for its Extra weeks.
+    weekFiles[year] = [];
+    const parts = [...order.terms.map((r, i) => ['t' + (i + 1), r[0], r[1]]), ['extra', 101, 199]];
+    for (const [label, from, to] of parts) {
+      const json = JSON.stringify(packs.filter(p => p.week >= from && p.week <= to));
+      const name = `content/weeks-${year}-${label}.${hash(json)}.json`;
+      files[name] = json; weekFiles[year].push({ file: name, from, to });
+      partSizes.push([name, zlib.gzipSync(json, { level: 6 }).length]);
+    }
   }
   const weekIndex = Object.values(content.weeks).map(p => ({ id: p.id, year: p.year, week: p.week, title: p.title, covers: p.covers || [], status: (p.review && p.review.status) || 'draft' }));
   const templatesFile = `content/templates.${hash(templatesJson)}.json`;
@@ -143,6 +160,7 @@ async function siteContent() {
   // Start downloading the learner's own year as soon as the page begins to arrive, not after the app has started.
   const early = `<script>(function(){try{var F=${JSON.stringify(weekFiles)},P=JSON.parse(localStorage.getItem('pu-profiles-v1')||'null'),a=(P&&P.active)||'main',`
     + `s=JSON.parse(localStorage.getItem(a==='main'?'pu-academy-v2':'pu-academy-v2:'+a)||'{}'),f=s&&F[s.year];`
+    + `if(f&&typeof f!=='string'){var w=+s.week||1,q=null;for(var i=0;i<f.length;i++)if(w>=f[i].from&&w<=f[i].to)q=f[i];f=q&&q.file}`
     + `if(f){window.__puEarly={year:s.year,file:f,res:fetch(f,{priority:'low'})};window.__puEarly.res.catch(function(){})}}catch(e){}})()</script>`;
   const opts = { css: baseCss + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, early };
   return { html: page({ ...content, weeks: {}, weekIndex, weekFiles, templatesFile }, opts), files };
@@ -169,6 +187,9 @@ if (!noApp) {
   const over = [];
   if (startJs > BUDGET.startJs) over.push(`start-up JavaScript ${(startJs / 1024).toFixed(0)} KB is over the ${BUDGET.startJs / 1024} KB budget`);
   if (pageGz > BUDGET.pageGz) over.push(`the compressed page ${(pageGz / 1024).toFixed(0)} KB is over the ${BUDGET.pageGz / 1024} KB budget`);
+  // Each term's week file: 150 KB compressed (plan, stage 4b), so the first download stays small as weeks deepen.
+  for (const [name, gz] of partSizes) if (gz > 150 * 1024) over.push(`${name} is ${(gz / 1024).toFixed(0)} KB compressed, over the 150 KB a term's file may have`);
+  if (partSizes.length) console.log('Term files (compressed): ' + partSizes.map(([n, gz]) => `${n.replace(/^content\/weeks-|\.[0-9a-f]+\.json$/g, '')} ${(gz / 1024).toFixed(0)} KB`).join(', '));
   if (over.length) { console.error('Speed budget: ' + over.join('; ')); process.exitCode = 1; }
   for (const f of fs.readdirSync(path.join(ROOT, 'public'))) {
     let data = fs.readFileSync(path.join(ROOT, 'public', f));

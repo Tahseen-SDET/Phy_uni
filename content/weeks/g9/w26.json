@@ -1,10 +1,11 @@
 {
-  "id": "g9-w26",
+  "id": "g9-w34",
   "year": "g9",
   "week": 26,
-  "title": "Latent heat",
-  "unit": "Thermal physics",
-  "sim": "heat",
+  "title": "Errors and evaluating an experiment",
+  "unit": "Machines and turning forces",
+  "code": "T4",
+  "sim": "pendulum",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -12,487 +13,475 @@
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
   "covers": [
-    "th.latent"
+    "meth.errors"
   ],
   "prerequisites": [
-    "th.shc",
-    "th.particles"
+    "meth.measure"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can explain why the temperature stays constant while a substance melts or boils."
+      "text": "I can tell random errors from systematic errors."
     },
     {
       "id": "o2",
-      "text": "I can use $Q = mL$ for changes of state."
+      "text": "I can estimate uncertainty from repeated readings (half the range) and from an instrument's resolution."
     },
     {
       "id": "o3",
-      "text": "I can interpret a heating curve."
+      "text": "I can calculate percentage uncertainty and combine uncertainties for sums and products."
     },
     {
       "id": "o4",
-      "text": "I can explain why evaporation cools things down."
+      "text": "I can give a result to a sensible number of significant figures."
     }
   ],
   "hook": {
-    "question": "Ice at 0 °C or water at 0 °C: which is better for cooling a drink? Why?",
-    "reveal": "Ice. Each kilogram of ice absorbs 334 000 J just to melt, without its temperature rising at all. That's about 80 times the energy needed to warm the same water by 1 °C."
+    "question": "Three students time the same pendulum swing: 1.42 s, 1.47 s and 1.38 s. What is 'the' period, and how sure can you be?",
+    "reveal": "The mean is 1.42 s, with an uncertainty of about ±0.05 s (half the range). A measurement is only complete with its uncertainty: 1.42 ± 0.05 s."
   },
-  "coreIdea": "While a substance melts or boils, its temperature stays constant even though energy is still flowing in. The energy goes into separating the particles (breaking the bonds between them), not into making them move faster. This hidden energy is called **latent heat**.\n\nThe **specific latent heat** $L$ is the energy needed to change the state of 1 kg without changing its temperature: $Q = mL$. For water, the latent heat of fusion (melting) is 334 000 J/kg and the latent heat of vaporisation (boiling) is 2 260 000 J/kg. The same energy is released when the change is reversed: freezing and condensing give out latent heat.",
+  "coreIdea": "No measurement is perfect. **Random errors** make readings scatter unpredictably above and below the true value (for example, variation in your reaction time); repeating and averaging reduces their effect. **Systematic errors** push every reading the same way (a ruler with a worn end, a scale that doesn't read zero); repeating doesn't help, but checking and calibrating does.\n\nWe estimate the **uncertainty** from half the range of repeated readings, or from the instrument's resolution. **Percentage uncertainty** = (uncertainty ÷ value) × 100. When adding or subtracting quantities, add their absolute uncertainties; when multiplying or dividing, add their percentage uncertainties; when raising to a power, multiply the percentage uncertainty by the power.",
   "explanation": [
-    "On a heating curve, sloping parts show a temperature rise ($Q = mc\\Delta T$); flat parts show a change of state ($Q = mL$).",
-    "During melting or boiling, energy increases the particles' potential energy (pulling them apart), not their kinetic energy, so the temperature doesn't change.",
-    "Energy for a change of state: $Q = mL$.",
-    "For a full journey, add the steps: warm the solid, melt it, warm the liquid, boil it.",
-    "Evaporation happens at any temperature: the fastest particles escape from the surface, taking energy with them, so the liquid left behind cools."
+    "Take repeats. Mean = sum ÷ number of readings (leave out clear anomalies).",
+    "Uncertainty ≈ half the range: $\\tfrac12(\\text{max} - \\text{min})$.",
+    "Percentage uncertainty = (uncertainty ÷ value) × 100%.",
+    "Sums and differences: add absolute uncertainties. Products and quotients: add percentage uncertainties. Powers: multiply by the power.",
+    "Round the final answer so its last digit matches the size of the uncertainty: 2.50 ± 0.09, not 2.5038 ± 0.0875."
   ],
   "keyEquations": [
     {
-      "tex": "Q = mL",
-      "meaning": "Energy for a change of state."
+      "tex": "\\%\\ \\text{uncertainty} = \\dfrac{\\Delta x}{x} \\times 100\\%",
+      "meaning": "Percentage uncertainty."
     },
     {
-      "tex": "Q_{\\text{total}} = mc\\Delta T + mL",
-      "meaning": "Warming and changing state."
+      "tex": "\\Delta(A \\pm B) = \\Delta A + \\Delta B",
+      "meaning": "Sums and differences."
+    },
+    {
+      "tex": "\\%\\Delta\\!\\left(\\tfrac{A}{B}\\right) = \\%\\Delta A + \\%\\Delta B",
+      "meaning": "Products and quotients."
+    },
+    {
+      "tex": "\\%\\Delta(A^n) = n \\times \\%\\Delta A",
+      "meaning": "Powers."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "If you keep heating boiling water, its temperature keeps rising.",
-      "whyWrong": "While water boils at normal pressure it stays at 100 °C. Extra energy only makes it boil away faster."
+      "claim": "Repeating a measurement gets rid of all errors.",
+      "whyWrong": "Repeats reduce random error only. A systematic error, such as a wrongly zeroed balance, shifts every reading by the same amount, so the average is still wrong."
     },
     {
       "id": "m2",
-      "claim": "Melting ice warms up as it melts.",
-      "whyWrong": "A mixture of ice and water stays at 0 °C until all the ice has melted."
+      "claim": "An 'error' means someone made a mistake.",
+      "whyWrong": "In science, error and uncertainty mean the unavoidable limits of measurement. Even perfect technique gives a spread of readings."
     },
     {
       "id": "m3",
-      "claim": "Steam at 100 °C and water at 100 °C cause equally bad burns.",
-      "whyWrong": "Steam is far worse: when it condenses on skin it releases its latent heat of vaporisation (2.26 MJ/kg) before it even starts to cool."
+      "claim": "More decimal places means a more accurate answer.",
+      "whyWrong": "Digits beyond what the uncertainty supports are meaningless. A calculator's 3.17460317 m/s from measurements good to 2 significant figures should be written 3.2 m/s."
     }
   ],
   "workedExamples": [
     {
-      "title": "Melting ice",
-      "situation": "How much energy is needed to melt 0.2 kg of ice at 0 °C? (L = 334 000 J/kg)",
+      "title": "Mean and uncertainty",
+      "situation": "Pendulum timings: 1.42 s, 1.47 s and 1.38 s. Find the mean and uncertainty.",
       "steps": [
-        "$Q = mL = 0.2 \\times 334\\,000$.",
-        "= 66 800 J."
+        "Mean: (1.42 + 1.47 + 1.38)/3 = 1.423 s.",
+        "Range: 1.47 − 1.38 = 0.09 s, so uncertainty ≈ ±0.045 s ≈ ±0.05 s.",
+        "Result: 1.42 ± 0.05 s."
       ],
-      "answer": "66.8 kJ"
+      "answer": "1.42 ± 0.05 s"
     },
     {
-      "title": "Boiling a pan dry",
-      "situation": "How much energy is needed to boil away 0.5 kg of water already at 100 °C? (L = 2 260 000 J/kg)",
+      "title": "Percentage uncertainty",
+      "situation": "A pendulum's length is 0.80 ± 0.01 m. What is the percentage uncertainty?",
       "steps": [
-        "$Q = mL = 0.5 \\times 2\\,260\\,000$.",
-        "= 1 130 000 J."
+        "Percentage uncertainty = (uncertainty ÷ value) × 100.",
+        "(0.01/0.80) × 100 = 1.25%."
       ],
-      "answer": "1.13 MJ: about 7 times the 168 kJ needed to heat it from 20 °C to 100 °C"
+      "answer": "1.25%"
     },
     {
-      "title": "Ice to warm water",
-      "situation": "How much energy turns 0.1 kg of ice at 0 °C into water at 20 °C? The specific heat capacity of water is 4200 J/(kg °C).",
+      "title": "Combining uncertainties",
+      "situation": "A block has mass 200 ± 2 g and volume 80 ± 2 cm³. Find its density with its uncertainty.",
       "steps": [
-        "Melt: $0.1 \\times 334\\,000 = 33\\,400$ J.",
-        "Warm: $0.1 \\times 4200 \\times 20 = 8400$ J.",
-        "Total: 41 800 J."
+        "$\\rho = 200/80 = 2.5$ g/cm³.",
+        "Percentage uncertainties: 1% (mass) + 2.5% (volume) = 3.5%.",
+        "3.5% of 2.5 is about 0.09, so $\\rho = 2.50 \\pm 0.09$ g/cm³."
       ],
-      "answer": "41.8 kJ",
-      "commonSlip": "Forgetting the melting step."
+      "answer": "2.50 ± 0.09 g/cm³",
+      "commonSlip": "Adding the absolute uncertainties (2 g + 2 cm³), which have different units."
     }
   ],
   "problems": [
     {
-      "id": "g9-w26-p1",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "th.latent",
-      "outcome": "o2",
-      "prompt": "How much energy is needed to melt 0.5 kg of ice at 0 °C? (L = 334 000 J/kg)",
-      "answer": {
-        "value": 167000,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "0.5*334000",
-      "hints": [
-        "$Q = mL$.",
-        "$0.5 \\times 334\\,000$.",
-        "167 000 J.",
-        "Q = 167 kJ."
-      ],
-      "solution": "Q = 167 kJ."
-    },
-    {
-      "id": "g9-w26-p2",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "th.latent",
-      "outcome": "o2",
-      "prompt": "How much energy is needed to turn 0.2 kg of water at 100 °C into steam? (L = 2 260 000 J/kg)",
-      "answer": {
-        "value": 452000,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "0.2*2260000",
-      "hints": [
-        "$Q = mL$.",
-        "$0.2 \\times 2\\,260\\,000$.",
-        "452 000 J.",
-        "Q = 452 kJ."
-      ],
-      "solution": "Q = 452 kJ."
-    },
-    {
-      "id": "g9-w26-p3",
+      "id": "g9-w34-p1",
       "type": "choice",
       "difficulty": 1,
-      "topic": "th.latent",
+      "topic": "meth.errors",
       "outcome": "o1",
-      "prompt": "While a pan of water boils steadily on the stove, what happens to its temperature?",
+      "prompt": "The end of a ruler is worn, so every length you measure reads 2 mm too long. What kind of error is this?",
       "options": [
         {
-          "text": "It stays at 100 °C",
+          "text": "Systematic",
           "correct": true,
-          "feedback": "Yes: the energy goes into turning water into steam."
+          "feedback": "Yes: it shifts every reading the same way."
         },
         {
-          "text": "It keeps rising",
-          "feedback": "Not while it is boiling.",
-          "misconception": "If you keep heating boiling water, its temperature keeps rising."
+          "text": "Random",
+          "feedback": "Random errors scatter both ways.",
+          "misconception": "Repeating a measurement gets rid of all errors."
         },
         {
-          "text": "It slowly falls",
-          "feedback": "No: energy is still going in."
+          "text": "A resolution limit",
+          "feedback": "That's about the size of the smallest division."
         },
         {
-          "text": "It goes up and down",
-          "feedback": "No."
+          "text": "Human error",
+          "feedback": "It's built into the instrument."
         }
       ],
       "hints": [
-        "Where does the energy go during boiling?",
+        "Does it make readings scatter, or shift them all one way?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "It stays at 100 °C."
+      "solution": "Systematic."
     },
     {
-      "id": "g9-w26-p4",
-      "type": "choice",
+      "id": "g9-w34-p2",
+      "type": "numeric",
       "difficulty": 1,
-      "topic": "th.latent",
-      "outcome": "o3",
-      "prompt": "On a heating curve (temperature against time) for ice heated steadily until it boils, what do the flat sections show?",
-      "options": [
-        {
-          "text": "Changes of state (melting and boiling)",
-          "correct": true,
-          "feedback": "Yes: energy goes in, but the temperature doesn't change."
-        },
-        {
-          "text": "Times when the heater was switched off",
-          "feedback": "The heater stays on."
-        },
-        {
-          "text": "The substance cooling down",
-          "feedback": "Cooling would make the graph fall."
-        },
-        {
-          "text": "Faster heating",
-          "feedback": "Faster heating gives steeper slopes, not flat ones."
-        }
-      ],
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Repeated readings of a length are 5.2, 5.6, 5.4 and 5.0 cm. What is the uncertainty, taken as half the range?",
+      "answer": {
+        "value": 0.3,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "(5.6-5.0)/2",
       "hints": [
-        "When does energy go in without raising the temperature?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Range = largest − smallest.",
+        "5.6 − 5.0 = 0.6 cm.",
+        "Half of that.",
+        "0.3 cm."
       ],
-      "solution": "Changes of state."
+      "solution": "±0.3 cm."
     },
     {
-      "id": "g9-w26-p5",
+      "id": "g9-w34-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A length is measured as 25.0 ± 0.5 cm. What is the percentage uncertainty?",
+      "answer": {
+        "value": 2,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "0.5/25.0*100",
+      "hints": [
+        "(uncertainty ÷ value) × 100.",
+        "0.5/25.0 × 100.",
+        "2%.",
+        "2%."
+      ],
+      "solution": "2%."
+    },
+    {
+      "id": "g9-w34-p4",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "th.latent",
-      "outcome": "o2",
-      "prompt": "A 3 kW kettle keeps water boiling at 100 °C for 2 minutes. What mass of water boils away? (L = 2 260 000 J/kg)",
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "Two lengths, 12.0 ± 0.1 cm and 8.0 ± 0.1 cm, are added. What is the uncertainty in the total?",
       "answer": {
-        "value": 0.1593,
-        "unit": "kg",
+        "value": 0.2,
+        "unit": "cm",
         "tolerance": 0.02
       },
-      "check": "3000*120/2260000",
+      "check": "0.1+0.1",
       "hints": [
-        "Energy: $3000 \\times 120 = 360\\,000$ J.",
-        "$m = Q/L$.",
-        "$360\\,000/2\\,260\\,000$.",
-        "About 0.16 kg."
+        "For a sum, add the absolute uncertainties.",
+        "0.1 + 0.1.",
+        "0.2 cm.",
+        "20.0 ± 0.2 cm."
       ],
-      "solution": "m ≈ 0.16 kg."
+      "solution": "20.0 ± 0.2 cm."
     },
     {
-      "id": "g9-w26-p6",
+      "id": "g9-w34-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A speed is found from distance ÷ time. The distance has a 2% uncertainty and the time a 3% uncertainty. What is the percentage uncertainty in the speed?",
+      "answer": {
+        "value": 5,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "2+3",
+      "hints": [
+        "For a quotient, add the percentage uncertainties.",
+        "2% + 3%.",
+        "5%.",
+        "5%."
+      ],
+      "solution": "5%."
+    },
+    {
+      "id": "g9-w34-p6",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "th.latent",
-      "outcome": "o2",
-      "prompt": "How much energy turns 0.2 kg of ice at 0 °C into water at 30 °C? (L = 334 000 J/kg) The specific heat capacity of water is 4200 J/(kg °C).",
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A square has sides of 4.0 ± 0.1 cm. What is the percentage uncertainty in its area?",
       "answer": {
-        "value": 92000,
-        "unit": "J",
+        "value": 5,
+        "unit": "%",
         "tolerance": 0.02
       },
-      "check": "0.2*334000 + 0.2*4200*30",
+      "check": "2*0.1/4.0*100",
       "hints": [
-        "Two steps: melt, then warm.",
-        "Melt: $0.2 \\times 334\\,000 = 66\\,800$ J.",
-        "Warm: $0.2 \\times 4200 \\times 30 = 25\\,200$ J.",
-        "Total 92 000 J."
+        "Percentage uncertainty of the side: 0.1/4.0 = 2.5%.",
+        "Area = side², a power of 2.",
+        "Multiply by 2.",
+        "5%."
       ],
-      "solution": "92 kJ."
+      "solution": "5% (area = 16.0 ± 0.8 cm²)."
     },
     {
-      "id": "g9-w26-p7",
+      "id": "g9-w34-p7",
       "type": "choice",
-      "difficulty": 1,
-      "topic": "th.latent",
+      "difficulty": 2,
+      "topic": "meth.errors",
       "outcome": "o4",
-      "prompt": "Why does sweating cool you down?",
+      "prompt": "A calculator gives a speed of 3.17460317 m/s from a distance of 2.0 m and a time of 0.63 s. How should you write the answer?",
       "options": [
         {
-          "text": "Evaporating sweat takes latent heat from your skin",
+          "text": "3.2 m/s",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: the data have 2 significant figures."
         },
         {
-          "text": "Sweat is colder than your skin",
-          "feedback": "It comes out at body temperature."
+          "text": "3.17460317 m/s",
+          "feedback": "Those extra digits aren't supported by the data.",
+          "misconception": "More decimal places means a more accurate answer."
         },
         {
-          "text": "Sweat reflects sunlight",
-          "feedback": "No."
+          "text": "3 m/s",
+          "feedback": "That throws away a significant figure you do have."
         },
         {
-          "text": "Wet skin conducts heat to the air much faster",
-          "feedback": "Evaporation is the main effect."
+          "text": "3.1746 m/s",
+          "feedback": "Still too many digits."
         }
       ],
       "hints": [
-        "What does a liquid need in order to evaporate?",
+        "How many significant figures do the measurements have?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Evaporation absorbs latent heat."
+      "solution": "3.2 m/s."
     },
     {
-      "id": "g9-w26-p8",
+      "id": "g9-w34-p8",
       "type": "explain",
       "difficulty": 2,
-      "topic": "th.latent",
+      "topic": "meth.errors",
       "outcome": "o1",
-      "prompt": "Ice is heated steadily, yet while it melts its temperature stays at 0 °C. Explain this using the particle model.",
-      "model": "Temperature depends on the average kinetic energy of the particles. In a solid, the particles are held in place by strong bonds. While the ice melts, the energy supplied is used to break those bonds and move the particles further apart, increasing their potential energy rather than their kinetic energy. Because the average kinetic energy doesn't change, the temperature stays at 0 °C until all the ice has melted.",
+      "prompt": "Explain the difference between random and systematic errors, and say how you would reduce each kind.",
+      "model": "Random errors make readings scatter unpredictably above and below the true value, for example because your reaction time varies when starting and stopping a stopwatch. They are reduced by taking repeat readings and averaging, and by measuring larger quantities (timing 10 swings instead of 1). Systematic errors shift every reading in the same direction, for example a balance that doesn't read zero, or always starting the stopwatch late. Repeats don't reduce them; instead you check zero readings, calibrate instruments, or change the method.",
       "rubric": [
-        "Temperature relates to the particles' average kinetic energy.",
-        "Energy is used to break bonds between particles.",
-        "This increases potential energy, not kinetic energy.",
-        "So the temperature stays constant until melting is complete."
+        "Random errors scatter readings both ways unpredictably.",
+        "Reduce random errors by repeating, averaging and measuring larger amounts.",
+        "Systematic errors shift all readings one way.",
+        "Reduce systematic errors by checking zeros, calibrating or improving the method."
       ],
       "hints": [
-        "What does temperature measure?",
-        "What holds a solid together?",
-        "Where does the energy go during melting?",
-        "So what happens to the kinetic energy?"
+        "What does each kind of error do to a set of readings?",
+        "Give an example of each.",
+        "Which kind does averaging help with?",
+        "What helps with the other kind?"
       ],
-      "solution": "Energy breaks bonds instead of speeding particles up."
+      "solution": "Random: repeat and average. Systematic: calibrate and fix the method."
     }
   ],
   "exit": [
     {
-      "id": "g9-w26-e1",
+      "id": "g9-w34-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "th.latent",
+      "topic": "meth.errors",
       "outcome": "o2",
-      "prompt": "How much energy is needed to melt 2 kg of ice at 0 °C? (L = 334 000 J/kg)",
+      "prompt": "Repeated timings are 2.30, 2.36 and 2.33 s. What is the mean?",
       "answer": {
-        "value": 668000,
-        "unit": "J",
+        "value": 2.33,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "2*334000",
+      "check": "(2.30+2.36+2.33)/3",
       "hints": [
-        "$Q = mL$.",
-        "$2 \\times 334\\,000$.",
-        "668 000 J.",
-        "668 kJ."
+        "Add them up.",
+        "6.99 s.",
+        "Divide by 3.",
+        "2.33 s."
       ],
-      "solution": "668 kJ."
+      "solution": "2.33 s."
     },
     {
-      "id": "g9-w26-e2",
+      "id": "g9-w34-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A mass is measured as 50 ± 1 g. What is the percentage uncertainty?",
+      "answer": {
+        "value": 2,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "1/50*100",
+      "hints": [
+        "Percentage uncertainty = (uncertainty ÷ value) × 100.",
+        "1/50 × 100.",
+        "2%.",
+        "2%."
+      ],
+      "solution": "2%."
+    },
+    {
+      "id": "g9-w34-e3",
       "type": "choice",
       "difficulty": 1,
-      "topic": "th.latent",
+      "topic": "meth.errors",
       "outcome": "o1",
-      "prompt": "While a solid melts, what does the energy supplied do?",
+      "prompt": "Which of these reduces the effect of random error?",
       "options": [
         {
-          "text": "Breaks the bonds holding particles in the solid",
+          "text": "Taking repeat readings and averaging",
           "correct": true,
           "feedback": "Yes."
         },
         {
-          "text": "Makes the particles move faster",
-          "feedback": "That would raise the temperature.",
-          "misconception": "Melting ice warms up as it melts."
+          "text": "Checking the zero of the scale",
+          "feedback": "That deals with systematic error."
         },
         {
-          "text": "Makes the particles bigger",
-          "feedback": "Particles don't grow."
+          "text": "Using a different unit",
+          "feedback": "No."
         },
         {
-          "text": "Nothing: it is lost",
-          "feedback": "Energy is conserved."
+          "text": "Rounding to fewer significant figures",
+          "feedback": "That hides the scatter but doesn't reduce it."
         }
       ],
       "hints": [
-        "Why doesn't the temperature rise?",
+        "Random errors scatter both ways. What evens out scatter?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "It breaks bonds."
+      "solution": "Repeat and average."
     },
     {
-      "id": "g9-w26-e3",
+      "id": "g9-w34-e4",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "th.latent",
-      "outcome": "o2",
-      "prompt": "1 000 000 J of energy is supplied to water at 100 °C. What mass boils away? (L = 2 260 000 J/kg)",
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A resistance is found from R = V/I. V has a 4% uncertainty and I has a 1% uncertainty. What is the percentage uncertainty in R?",
       "answer": {
-        "value": 0.4425,
-        "unit": "kg",
+        "value": 5,
+        "unit": "%",
         "tolerance": 0.02
       },
-      "check": "1000000/2260000",
+      "check": "4+1",
       "hints": [
-        "$m = Q/L$.",
-        "1 000 000/2 260 000.",
-        "About 0.44 kg.",
-        "m ≈ 0.44 kg."
+        "A quotient: add percentage uncertainties.",
+        "4% + 1%.",
+        "5%.",
+        "5%."
       ],
-      "solution": "m ≈ 0.44 kg."
-    },
-    {
-      "id": "g9-w26-e4",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "th.latent",
-      "outcome": "o4",
-      "prompt": "Why does a wet T-shirt dry faster on a windy day?",
-      "options": [
-        {
-          "text": "The wind carries away water vapour, so more water can evaporate",
-          "correct": true,
-          "feedback": "Yes."
-        },
-        {
-          "text": "Wind is always warmer",
-          "feedback": "Not necessarily."
-        },
-        {
-          "text": "Wind pushes the water out of the fabric",
-          "feedback": "Evaporation, not pushing, dries it."
-        },
-        {
-          "text": "Wind adds latent heat",
-          "feedback": "Not directly."
-        }
-      ],
-      "hints": [
-        "What slows evaporation down?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Wind removes the vapour."
+      "solution": "5%."
     }
   ],
   "prediction": {
-    "control": "insulation",
-    "setup": "The temperatures stay fixed. You will change the amount of insulation.",
-    "explain": "Insulation slows the flow of heat. That's why an insulated cool box keeps ice frozen for longer: energy reaches the ice more slowly, so it takes longer to supply the latent heat needed to melt it.",
-    "look": "Heat flows through a wall from the warmer object to the cooler one. More insulation makes the wall a poorer conductor; the reading under the model shows the rate of heat flow.",
-    "caption": "Insulation slows the flow of heat, so ice in a cool box takes longer to get the energy it needs to melt.",
-    "from": 1,
-    "to": 5
+    "control": "length",
+    "setup": "Gravity stays fixed and your timing error stays at 0.1 s. You will lengthen the pendulum from 0.70 m to 1.25 m.",
+    "explain": "Longer pendulums have longer periods. That also helps your measurements: a reaction-time error of about 0.1 s is a smaller fraction of a long swing than of a short one, so the percentage uncertainty falls, here from about 6% to 4.5%. Timing 10 swings and dividing by 10 shrinks it further.",
+    "look": "A pendulum swings back and forth. Suppose you time one swing with a stopwatch and your reaction time adds an error of about 0.1 s. The reading under the model shows that error as a percentage of the period.",
+    "output": "pctErr",
+    "caption": "A 0.1 s timing error matters less for a long swing. Timing 10 swings shrinks it further.",
+    "from": 0.7,
+    "to": 1.25
   },
   "investigation": {
-    "question": "How does the time ice takes to melt depend on the mass of ice?",
-    "independent": "Mass of ice (g)",
-    "dependent": "Time until completely melted (min)",
+    "question": "How does the uncertainty in a pendulum's period depend on how many swings you time?",
+    "independent": "Number of swings timed",
+    "dependent": "Uncertainty in the period (s): half the range of five repeats, divided by the number of swings",
     "controlled": [
-      "Same cups and the same room",
-      "Ice from the same freezer",
-      "Cups away from sunlight and heaters"
+      "Same pendulum and length",
+      "Same person timing",
+      "Small swings, released the same way"
     ],
     "method": [
-      "Weigh different amounts of ice (for example 20, 40, 60, 80 and 100 g) into identical cups.",
-      "Start a timer and check every few minutes.",
-      "Record when the last ice in each cup has melted.",
-      "Note the room temperature."
+      "Set up a pendulum about 0.5 m long.",
+      "Time 1 swing, five times. Then time 2 swings five times, then 5, 10 and 20.",
+      "For each, find half the range of the five timings, then divide by the number of swings to get the uncertainty in one period.",
+      "Record the number of swings and the uncertainty in the period."
     ],
-    "safety": "Wipe up any spills. No hazards beyond a wet floor.",
+    "safety": "Keep swings small and the area clear.",
     "columns": [
       {
-        "name": "Mass of ice",
-        "unit": "g"
+        "name": "Number of swings",
+        "unit": ""
       },
       {
-        "name": "Melting time",
-        "unit": "min"
+        "name": "Uncertainty in period",
+        "unit": "s"
       }
     ],
-    "analysis": "Fit a straight line through the origin. If heat flows into each cup at roughly the same rate, the melting time should be proportional to the mass, because the energy needed is $mL$. Why might big lumps of ice melt more slowly than this predicts?"
+    "analysis": "Fit a power law. If your reaction-time error stays about the same whatever you time, the uncertainty in each period should fall as $1/n$: an exponent close to $-1$. This is why scientists time many swings.",
+    "sensorLab": "pendulum"
   },
   "vocabulary": [
     [
-      "Latent heat",
-      "Energy taken in or given out during a change of state, with no change in temperature."
+      "Uncertainty",
+      "The range within which the true value probably lies, written as ± a value."
     ],
     [
-      "Specific latent heat of fusion",
-      "Energy needed to melt 1 kg of a solid at its melting point."
+      "Random error",
+      "Unpredictable scatter of readings either side of the true value."
     ],
     [
-      "Specific latent heat of vaporisation",
-      "Energy needed to boil 1 kg of a liquid at its boiling point."
+      "Systematic error",
+      "An error that shifts every reading in the same direction."
     ],
     [
-      "Change of state",
-      "Melting, freezing, boiling, condensing or subliming."
+      "Zero error",
+      "A non-zero reading when the true value is zero."
     ],
     [
-      "Heating curve",
-      "A graph of temperature against time as a substance is heated; flat parts show changes of state."
+      "Percentage uncertainty",
+      "Uncertainty as a percentage of the measured value."
     ],
     [
-      "Evaporation",
-      "Particles escaping from the surface of a liquid, which cools what is left."
+      "Significant figures",
+      "The meaningful digits in a number, set by the precision of the measurement."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why steam at 100 °C causes worse burns than boiling water at 100 °C.",
-    "a": "Asha: \"When steam condenses on your skin, it releases its large latent heat of vaporisation as well as cooling down, so much more energy reaches your skin.\"",
-    "b": "Ben: \"Steam is hotter than boiling water.\"",
+    "situation": "Two students explain why timing 10 swings of a pendulum is better than timing just one.",
+    "a": "Asha: \"My reaction-time error (around 0.1 s) happens at the start and the stop whatever I time. Spreading it over 10 swings makes the uncertainty in each period about ten times smaller.\"",
+    "b": "Ben: \"Timing 10 swings removes reaction time completely.\"",
     "better": "a",
-    "why": "Asha is right. Both are at 100 °C; the extra 2.26 MJ per kilogram released when steam condenses is what makes steam burns so serious.",
-    "misconception": "Steam at 100 °C and water at 100 °C cause equally bad burns."
+    "why": "Asha is right. The reaction-time error is still there, but it becomes a much smaller fraction of a longer measured time.",
+    "misconception": "Repeating a measurement gets rid of all errors."
   },
   "puzzle": {
-    "question": "Clay water pots (matkas) keep drinking water noticeably cooler than the surrounding air in hot, dry weather. How do they work, and why do they work less well in humid weather?",
-    "approach": "The unglazed clay is porous, so water slowly seeps through to the outer surface and evaporates. Evaporation takes latent heat from the pot and the water inside, cooling them below the air temperature. In humid air, there's already a lot of water vapour, so evaporation is slower and the cooling effect is weaker."
+    "question": "Around 240 BC, Eratosthenes estimated Earth's circumference as 360/7.2 times the distance between two cities (about 800 km), using the Sun's angle of 7.2°. If his angle was uncertain by ±0.2° and his distance by ±50 km, what range of answers is possible? The true value is about 40 000 km.",
+    "approach": "His estimate: $800 \\times 360/7.2 = 40\\,000$ km. Percentage uncertainties: angle $0.2/7.2 \\approx 2.8\\%$, distance $50/800 \\approx 6.3\\%$, so about 9% in total, roughly ±3600 km. His answer could be anywhere from about 36 000 to 44 000 km, and the true value lies inside that range. A brilliant measurement with a stick and a shadow."
   }
 }

@@ -20,6 +20,21 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const years = J('content/legacy/SCHOOL_YEARS.json');
 const simControls = J('content/legacy/SIM_CONTROLS.json');
 const weekSim = J('content/legacy/WEEK_SIM.json');
+const toolkitSkills = has('content/toolkit.json') ? J('content/toolkit.json').skills.map(s => s.name) : [];
+const orders = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-order.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
+// Where a week sits in a year's outline: units of any length, plus the year's Extra weeks (numbered above 100).
+function weekAt(y, w) {
+  const x = (y.extras || []).find(e => e.week === w);
+  if (x) return { title: x.title, unit: x.unit, extra: true };
+  let n = w;
+  for (const u of y.units) { if (n <= u.weeks.length) return { title: u.weeks[n - 1], unit: u.title, extra: false, slot: (y.slots || []).find(s => s.week === w) || null }; n -= u.weeks.length; }
+  return null;
+}
+function unitSetWeek(order, w) {
+  const u = order.units.find(u => u.from <= w && w <= u.to);
+  const ws = order.slots.filter(s => s.week >= u.from && s.week <= u.to && !['toolkit', 'open'].includes(s.track)).map(s => s.week);
+  return ws.length ? Math.max(...ws) : null;
+}
 const graph = has('content/graph.json') ? J('content/graph.json') : null;
 const nodeIds = new Set(graph ? graph.nodes.map(n => n.id) : []);
 
@@ -117,14 +132,27 @@ if (has('content/weeks')) {
       let pk; try { pk = J(`content/weeks/${yr}/${f}`); } catch (e) { err(where, 'invalid JSON: ' + e.message); continue; }
       packCount++;
       if (!validatePack(pk)) { for (const e of validatePack.errors.slice(0, 8)) err(where, `${e.instancePath || '(root)'} ${e.message}`); continue; }
-      const expectId = `${pk.year}-w${String(pk.week).padStart(2, '0')}`;
-      if (pk.id !== expectId) err(where, `id should be ${expectId}`);
+      // A pack keeps the id it was first written with; in a year with its own order, its week is that order's slot.
+      const order = orders[pk.year], firstWeek = Number((/-w(\d+)$/.exec(pk.id) || [])[1]);
+      const expectWeek = order ? order.map[String(firstWeek)] : firstWeek;
+      if (!/^[a-z0-9]+-w\d{2}$/.test(pk.id) || !pk.id.startsWith(pk.year + '-')) err(where, `id should be ${pk.year}-wNN`);
+      else if (pk.week !== expectWeek) err(where, `week ${pk.week} should be ${expectWeek} (the ${order ? "year's order map" : 'week in its id'})`);
       if (f !== `w${String(pk.week).padStart(2, '0')}.json` || yr !== pk.year) err(where, 'file name or folder does not match year/week');
       const y = years.find(x => x.id === pk.year);
       if (!y) { err(where, 'unknown year ' + pk.year); continue; }
-      const u = y.units[Math.floor((pk.week - 1) / 4)], title = u.weeks[(pk.week - 1) % 4];
-      if (pk.title !== title) err(where, `title "${pk.title}" differs from the syllabus "${title}"`);
-      if (pk.unit !== u.title) err(where, `unit "${pk.unit}" differs from the syllabus "${u.title}"`);
+      const at = weekAt(y, pk.week);
+      if (!at) { err(where, `week ${pk.week} is not in the ${y.name} outline`); continue; }
+      if (pk.title !== at.title) err(where, `title "${pk.title}" differs from the syllabus "${at.title}"`);
+      if (pk.unit !== at.unit) err(where, `unit "${pk.unit}" differs from the syllabus "${at.unit}"`);
+      if (at.slot && pk.code !== at.slot.code) err(where, `code "${pk.code}" should be "${at.slot.code}"`);
+      if (at.extra !== !!pk.extra) err(where, at.extra ? 'an Extra week needs "extra": true' : 'only Extra weeks are marked "extra"');
+      if (order && at.slot && at.slot.track === 'open') err(where, 'an open week has no pack');
+      // Each unit ends in a mixed set, in its last week that is neither Toolkit nor open (CONTENT_GUIDE.md).
+      if (order && pk.version === 2 && !at.extra) {
+        const setWeek = unitSetWeek(order, pk.week);
+        if (setWeek === pk.week && !pk.unitSet) err(where, 'this week ends its unit, so it needs the unit\'s mixed set (unitSet)');
+        if (setWeek !== pk.week && pk.unitSet) err(where, `only week ${setWeek} carries this unit's mixed set`);
+      }
       const sim = pk.sim || weekSim[`${pk.year}:${pk.week}`];
       if (!simControls[sim]) err(where, `no animation "${sim}"`);
       else if (!simControls[sim].some(r => r[0] === pk.prediction.control)) err(where, `prediction control "${pk.prediction.control}" is not a control of the ${sim} animation`);
@@ -151,7 +179,8 @@ if (has('content/weeks')) {
       const outs = pk.outcomes.map(o => o.id);
       const turns = pk.workedExamples.map(w => w.yourTurn && w.yourTurn.problem).filter(Boolean);
       const unitIds = new Set(((pk.unitSet || {}).problems || []).map(p => p.id));
-      for (const p of [...pk.problems, ...pk.exit, ...(pk.problemSet || []), ...((pk.unitSet || {}).problems || []), ...turns]) {
+      const additionalProblems = (pk.additional || []).flatMap(a => a.problems || []);
+      for (const p of [...pk.problems, ...pk.exit, ...(pk.problemSet || []), ...((pk.unitSet || {}).problems || []), ...turns, ...additionalProblems]) {
         for (const id of p.type === 'multi' ? [p.id, ...p.parts.map(q => q.id)] : [p.id]) { if (allIds.has(id)) err(where, 'duplicate problem id ' + id); allIds.add(id); }
         if (!p.id.startsWith(pk.id + '-')) err(where, `problem id ${p.id} should start with ${pk.id}-`);
         // A unit set connects the whole unit, so its problems may test outcomes of earlier weeks ("unit").
@@ -160,12 +189,39 @@ if (has('content/weeks')) {
       checkFigure(where + ' hook', pk.hook.figure);
       for (const [i, w] of pk.workedExamples.entries()) { checkFigure(`${where} worked ${i + 1}`, w.figure); for (const st of w.steps) if (typeof st !== 'string') checkFigure(`${where} worked ${i + 1}`, st.figure); }
       if (pk.version === 2) checkV2(where, pk);
+      // The deeper standard's extras (stage 4b): on the main path of an ordered year, every deeper week has a Day 4
+      // Toolkit skill and two Day 3 problems that use the model; Core weeks also have an Advanced tier.
+      if (order && pk.version === 2 && at.slot) checkExtras(where, pk, at.slot);
+      else for (const q of pk.problems) if (q.tier || q.usesModel || q.toolkit) err(`${where} ${q.id}`, 'Advanced tier, model and Toolkit marks belong to deeper main-path weeks');
       if (!pk.exit.every(p => p.id.includes('-e'))) err(where, 'exit problem ids should use -eN');
       const types = new Set(pk.problems.map(p => p.type));
       if (types.size < 3) warn(where, 'practice problems use fewer than 3 types');
       for (const o of outs) if (![...pk.problems, ...pk.exit].some(p => p.outcome === o)) warn(where, `outcome ${o} has no problem`);
     }
   }
+}
+
+// ---------- the deeper standard's extras (CONTENT_GUIDE.md, "Advanced tier, Toolkit skill, model problems") ----------
+const toolkitSeen = [];
+function checkExtras(where, pk, slot) {
+  const flat = pk.problems.flatMap(q => q.type === 'multi' ? [q, ...q.parts] : [q]);
+  if (!pk.toolkit) err(where, 'a deeper main-path week needs a Day 4 Toolkit skill (toolkit)');
+  else {
+    if (!toolkitSkills.includes(pk.toolkit.skill)) err(where, `toolkit skill "${pk.toolkit.skill}" is not one of the skills in content/toolkit.json`);
+    toolkitSeen.push([pk.week, pk.toolkit.skill, where]);
+  }
+  const tools = pk.problems.filter(q => q.toolkit);
+  if (pk.toolkit && !tools.length) err(where, 'mark at least one Day 4 problem as practising the Toolkit skill (toolkit: true)');
+  if (tools.some(q => q.day !== 4)) err(where, 'Toolkit problems belong on Day 4');
+  const models = pk.problems.filter(q => q.usesModel);
+  if (models.filter(q => !q.challenge).length < 2) err(where, `Day 3 needs two problems that use the model (usesModel), not challenges; it has ${models.filter(q => !q.challenge).length}`);
+  if (models.some(q => q.day !== 3)) err(where, 'problems that use the model belong on Day 3');
+  const adv = pk.problems.filter(q => q.tier === 'advanced');
+  if (slot.track === 'core' && adv.length < 3) err(where, `a Core week needs an Advanced tier of at least 3 problems; it has ${adv.length}`);
+  if (slot.track !== 'core' && adv.length) err(where, 'only Core weeks have an Advanced tier (Advanced and Toolkit weeks are already at that level)');
+  if (adv.some(q => q.difficulty < 2 && q.type !== 'multi')) warn(where, 'an Advanced-tier problem has difficulty 1');
+  if (flat.some(q => q !== undefined && (q.tier || q.usesModel || q.toolkit) && !pk.problems.includes(q))) err(where, 'mark the whole multi-part problem, not one part');
+  for (const a of pk.additional || []) for (const q of a.problems || []) if (q.day || q.challenge) err(`${where} ${q.id}`, 'Additional-section problems are optional: no day or challenge');
 }
 
 // ---------- the deeper week standard (version 2; CONTENT_GUIDE.md) ----------
@@ -229,5 +285,7 @@ if (has('content/historic')) {
 
 for (const w of warnings) console.log('warning ·', w);
 for (const e of errors) console.log('ERROR   ·', e);
+// The Toolkit skill rotates: the next deeper week practises a different one.
+toolkitSeen.sort((a, b) => a[0] - b[0]).forEach((x, i, all) => { if (i && all[i - 1][1] === x[1] && all[i - 1][0] === x[0] - 1) warn(x[2], `practises the same Toolkit skill as week ${all[i - 1][0]}`); });
 console.log(`Checked ${packCount} week packs, ${allIds.size} problems, ${nodeIds.size} graph nodes: ${errors.length} errors, ${warnings.length} warnings.`);
 process.exit(errors.length ? 1 : 0);

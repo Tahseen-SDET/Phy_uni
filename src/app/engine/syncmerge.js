@@ -2,6 +2,7 @@
 // Rule of thumb: anything that only grows (completed days, attempts, predictions, tutor chats) is combined;
 // anything that is edited (notes, settings, current position) takes the value from the more recently changed copy.
 // A sync document: { format: 'pocket-uni-sync', version: 1, profile: {id, name}, updatedAt, legacy: {...}, v4: {...} }
+import { reorderLegacy, reorderV4, G9_ORDER } from '../core/migrate.js';
 
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
 const clone = x => JSON.parse(JSON.stringify(x === undefined ? null : x));
@@ -34,6 +35,7 @@ export function mergeLegacy(local, remote, localIsNewer) {
   const [older, newer] = localIsNewer ? [remote || {}, local || {}] : [local || {}, remote || {}];
   const out = {};
   for (const k of LEGACY_SCALARS) out[k] = newer[k] !== undefined ? newer[k] : older[k];
+  out.g9Order = G9_ORDER;
   out.done = mergeFlags(older.done, newer.done);
   out.attendance = mergeFlags(older.attendance, newer.attendance);
   for (const k of ['notes', 'ratings', 'quiz', 'lab']) {
@@ -74,10 +76,13 @@ export function mergeV4(local, remote, localIsNewer) {
   return out;
 }
 
+const inOrder = d => ({ ...d, legacy: d.legacy ? reorderLegacy(clone(d.legacy)) : d.legacy, v4: d.v4 ? reorderV4(clone(d.v4)) : d.v4 });
 export function mergeDocs(local, remote) {
   if (!remote) return clone(local);
   if (!local) return clone(remote);
   const localIsNewer = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  // A copy written before Grade 9's new week order is moved to it first, so the same week matches up.
+  local = inOrder(local); remote = inOrder(remote);
   return {
     format: 'pocket-uni-sync', version: 1,
     profile: (localIsNewer ? local : remote).profile || local.profile || remote.profile,

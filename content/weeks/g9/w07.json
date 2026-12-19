@@ -1,9 +1,10 @@
 {
-  "id": "g9-w07",
+  "id": "g9-w33",
   "year": "g9",
   "week": 7,
-  "title": "Friction models",
-  "unit": "Newtonian dynamics",
+  "title": "Vectors and graphical addition",
+  "unit": "Measurement, vectors and frames",
+  "code": "A2",
   "sim": "motion",
   "review": {
     "status": "draft",
@@ -12,463 +13,481 @@
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
   "covers": [
-    "dyn.friction"
+    "meth.vector-diagrams"
   ],
   "prerequisites": [
-    "dyn.fbd"
+    "kin.vectors",
+    "math.trig"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can describe static and sliding (kinetic) friction and when each one acts."
+      "text": "I can add vectors by scale drawing, tip to tail."
     },
     {
       "id": "o2",
-      "text": "I can use $F = \\mu R$ to calculate a friction force."
+      "text": "I can resolve a vector into two perpendicular components."
     },
     {
       "id": "o3",
-      "text": "I can include friction in $F = ma$ problems."
+      "text": "I can add vectors using components and find the size and direction of the resultant."
     },
     {
       "id": "o4",
-      "text": "I can explain when friction is useful and how it can be reduced."
+      "text": "I can use a vector diagram to check whether forces are in equilibrium."
     }
   ],
   "hook": {
-    "question": "Push gently on a heavy box: it doesn't move. Push harder: still nothing. Then it suddenly slides, and keeps sliding with less push than it took to start. What is friction doing at each stage?",
-    "reveal": "Static friction matches your push exactly, up to a maximum. Once the box slides, sliding friction takes over, and it is usually a bit smaller than that maximum, which is why the box seems to break free."
+    "question": "Two people pull a heavy box with ropes: one pulls due east with 300 N, the other due north with 400 N. What single pull would have the same effect?",
+    "reveal": "A pull of 500 N, about 53° north of east. Drawn tip to tail to scale, the two pulls make a 3–4–5 right-angled triangle."
   },
-  "coreIdea": "Friction acts along the surfaces in contact and opposes sliding (or the tendency to slide) between them. **Static friction** holds surfaces together without slipping; it adjusts to match the applied force, up to a maximum of $\\mu_s R$. **Kinetic (sliding) friction** acts once surfaces slide; it is roughly $\\mu_k R$ and hardly depends on speed or contact area.\n\nThe coefficient of friction $\\mu$ depends on the two materials: about 0.7 for rubber on dry road, 0.1 for rubber on ice, 0.05 for steel on oiled steel. $R$ is the normal force pressing the surfaces together.",
+  "coreIdea": "Vectors can be added by **scale drawing**: choose a scale (for example 1 cm = 50 N), draw the first vector as an arrow with the right length and direction, draw the second starting from the tip of the first, and the **resultant** runs from the tail of the first to the tip of the last. Measure its length and angle, then convert back with the scale.\n\nFor more precise answers, **resolve** each vector into perpendicular components ($F\\cos\\theta$ and $F\\sin\\theta$), add all the horizontal parts and all the vertical parts separately, then recombine: $R = \\sqrt{R_x^2 + R_y^2}$, $\\tan\\theta = R_y/R_x$. If an object is in **equilibrium**, the forces on it add to zero: drawn tip to tail, they form a closed shape (a triangle, for three forces).",
   "explanation": [
-    "Find the normal force $R$. On a flat surface with no other vertical forces, $R = mg$.",
-    "If the object is sliding, the friction force is $F = \\mu_k R$, pointing against the direction of sliding.",
-    "If it is not sliding, static friction is exactly as large as needed to stop sliding, up to $\\mu_s R$. Below that limit, friction equals the applied force.",
-    "Include friction in the free-body diagram, find the resultant force, then use $F_{\\text{net}} = ma$.",
-    "Friction is essential for walking, driving and braking; it is reduced with lubricants, smooth surfaces, wheels and bearings."
+    "Choose a scale that makes the drawing large, for accuracy.",
+    "Draw vectors tip to tail with a ruler and protractor; the resultant goes from the first tail to the last tip.",
+    "Resolve: $F_x = F\\cos\\theta$, $F_y = F\\sin\\theta$ (angle measured from the horizontal).",
+    "Add components: $R_x = \\sum F_x$, $R_y = \\sum F_y$. Then $R = \\sqrt{R_x^2 + R_y^2}$ and $\\theta = \\tan^{-1}(R_y/R_x)$.",
+    "Equilibrium: $R_x = 0$ and $R_y = 0$; the force arrows close up into a polygon."
   ],
   "keyEquations": [
     {
-      "tex": "F_k = \\mu_k R",
-      "meaning": "Sliding friction."
+      "tex": "F_x = F\\cos\\theta,\\quad F_y = F\\sin\\theta",
+      "meaning": "Components."
     },
     {
-      "tex": "F_s \\le \\mu_s R",
-      "meaning": "Static friction, up to its maximum."
+      "tex": "R = \\sqrt{R_x^2 + R_y^2}",
+      "meaning": "Size of the resultant."
+    },
+    {
+      "tex": "\\tan\\theta = \\dfrac{R_y}{R_x}",
+      "meaning": "Direction of the resultant."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Friction always acts against the direction an object moves.",
-      "whyWrong": "Friction opposes sliding between surfaces. When you walk, your foot pushes back on the ground, so friction on your foot points forward, in your direction of motion."
+      "claim": "A scale drawing gives the exact answer.",
+      "whyWrong": "A drawing is limited by how precisely you can draw and measure: about ±1 mm and ±1°. Calculation by components is more precise; a drawing is a good check."
     },
     {
       "id": "m2",
-      "claim": "Wider tyres have more friction because they have more area in contact.",
-      "whyWrong": "In the simple model, friction does not depend on contact area: spreading the same weight over more area lowers the pressure by the same factor. Wide tyres help for other reasons, such as heat and wear."
+      "claim": "The components of a force are extra forces acting as well as the force.",
+      "whyWrong": "Components replace the original force: together they have exactly the same effect. Count either the force or its components, never both."
     },
     {
       "id": "m3",
-      "claim": "Friction only happens when things are moving.",
-      "whyWrong": "Static friction acts on things at rest. It is what keeps a parked car from sliding down a hill."
+      "claim": "Forces in equilibrium must all be the same size.",
+      "whyWrong": "Three forces of different sizes can balance, as long as their arrows, drawn tip to tail, form a closed triangle."
     }
   ],
   "workedExamples": [
     {
-      "title": "A crate on a floor",
-      "situation": "A 40 kg crate slides across a floor with $\\mu_k = 0.3$. What is the friction force? Take g = 9.8 m/s².",
+      "title": "By scale drawing",
+      "situation": "Find the resultant of 300 N east and 400 N north, using a scale of 1 cm = 50 N.",
       "steps": [
-        "$R = mg = 40 \\times 9.8 = 392$ N.",
-        "$F = \\mu_k R = 0.3 \\times 392 \\approx 118$ N."
+        "Draw 6 cm east, then 8 cm north from its tip.",
+        "The resultant measures 10 cm → 10 × 50 = 500 N.",
+        "Its angle measures 53° north of east."
       ],
-      "answer": "About 118 N"
+      "answer": "500 N at 53° north of east"
     },
     {
-      "title": "Pushing the crate",
-      "situation": "You push the same crate with 150 N. What is its acceleration?",
+      "title": "Resolving a force",
+      "situation": "Resolve a 50 N force acting at 60° above the horizontal.",
       "steps": [
-        "Resultant: $150 - 117.6 = 32.4$ N.",
-        "$a = 32.4/40 \\approx 0.81$ m/s²."
+        "$F_x = 50\\cos 60° = 25$ N.",
+        "$F_y = 50\\sin 60° \\approx 43.3$ N."
       ],
-      "answer": "About 0.81 m/s²",
-      "commonSlip": "Using 150 N without subtracting friction."
+      "answer": "25 N horizontal, 43.3 N vertical",
+      "commonSlip": "Swapping sine and cosine."
     },
     {
-      "title": "Not enough push",
-      "situation": "The crate has $\\mu_s = 0.5$. You push with 180 N. Does it move, and what is the friction force?",
+      "title": "Adding by components",
+      "situation": "Add 20 N east and 30 N north-east (45° north of east).",
       "steps": [
-        "Maximum static friction: $0.5 \\times 392 = 196$ N.",
-        "180 N is less than 196 N, so the crate stays still.",
-        "Static friction matches the push: 180 N."
+        "$R_x = 20 + 30\\cos 45° = 20 + 21.2 = 41.2$ N.",
+        "$R_y = 30\\sin 45° = 21.2$ N.",
+        "$R = \\sqrt{41.2^2 + 21.2^2} \\approx 46.4$ N at $\\tan^{-1}(21.2/41.2) \\approx 27°$ north of east."
       ],
-      "answer": "It stays still; friction is 180 N",
-      "commonSlip": "Writing friction as 196 N. Static friction only reaches its maximum when sliding is about to start."
+      "answer": "About 46 N at 27° north of east"
     }
   ],
   "problems": [
     {
-      "id": "g9-w07-p1",
+      "id": "g9-w33-p1",
       "type": "choice",
       "difficulty": 1,
-      "topic": "dyn.friction",
+      "topic": "meth.vector-diagrams",
       "outcome": "o1",
-      "prompt": "A box sits on the floor. You push it with 30 N, but it doesn't move. What is the friction force on it?",
+      "prompt": "In the tip-to-tail method, where is the resultant drawn?",
       "options": [
         {
-          "text": "30 N, opposite to your push",
+          "text": "From the tail of the first vector to the tip of the last",
           "correct": true,
-          "feedback": "Yes: static friction balances your push exactly."
+          "feedback": "Yes."
         },
         {
-          "text": "Zero, because it isn't moving",
-          "feedback": "Something must cancel your push.",
-          "misconception": "Friction only happens when things are moving."
+          "text": "From the tip of the first vector to the tail of the second",
+          "feedback": "That just joins them."
         },
         {
-          "text": "More than 30 N",
-          "feedback": "Then the box would accelerate towards you."
+          "text": "Along the longest vector",
+          "feedback": "The resultant usually points somewhere new."
         },
         {
-          "text": "The maximum possible static friction",
-          "feedback": "Static friction only reaches its maximum just before sliding starts."
+          "text": "Halfway between the two vectors",
+          "feedback": "Only for two equal vectors would it bisect the angle."
         }
       ],
       "hints": [
-        "The box is not accelerating. What does that tell you about the resultant force?",
+        "Where do you start, and where do you end up?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Static friction equals the push: 30 N."
+      "solution": "Tail of the first to the tip of the last."
     },
     {
-      "id": "g9-w07-p2",
+      "id": "g9-w33-p2",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.friction",
+      "topic": "meth.vector-diagrams",
       "outcome": "o2",
-      "prompt": "The normal force on a sliding block is 200 N and $\\mu_k = 0.4$. What is the friction force?",
+      "prompt": "A force of 80 N acts at 30° above the horizontal. What is its vertical component?",
       "answer": {
-        "value": 80,
+        "value": 40,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "0.4*200",
+      "check": "80*sin(30)",
       "hints": [
-        "$F = \\mu_k R$.",
-        "$0.4 \\times 200$.",
-        "80 N.",
-        "F = 0.4 × 200 = 80 N."
+        "$F_y = F\\sin\\theta$.",
+        "$80 \\times \\sin 30°$.",
+        "40 N.",
+        "40 N."
       ],
-      "solution": "F = 0.4 × 200 = 80 N."
+      "solution": "40 N."
     },
     {
-      "id": "g9-w07-p3",
+      "id": "g9-w33-p3",
       "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.friction",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
       "outcome": "o2",
-      "prompt": "A 25 kg crate slides on a floor with $\\mu_k = 0.2$. What is the friction force? Take g = 9.8 m/s².",
+      "prompt": "For the same 80 N force at 30° above the horizontal, what is its horizontal component?",
       "answer": {
-        "value": 49,
+        "value": 69.28,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "0.2*25*9.8",
+      "check": "80*cos(30)",
       "hints": [
-        "Find the normal force first.",
-        "$R = 25 \\times 9.8 = 245$ N.",
-        "$F = 0.2 \\times 245$.",
-        "49 N."
+        "$F_x = F\\cos\\theta$.",
+        "$80 \\times \\cos 30°$.",
+        "About 69.3 N.",
+        "≈ 69.3 N."
       ],
-      "solution": "R = 245 N; F = 0.2 × 245 = 49 N."
+      "solution": "≈ 69.3 N."
     },
     {
-      "id": "g9-w07-p4",
+      "id": "g9-w33-p4",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "dyn.friction",
+      "topic": "meth.vector-diagrams",
       "outcome": "o3",
-      "prompt": "The same 25 kg crate (friction 49 N) is pulled horizontally with 90 N. What is its acceleration?",
+      "prompt": "Forces of 12 N east and 5 N north act on an object. What is the size of the resultant?",
       "answer": {
-        "value": 1.64,
-        "unit": "m/s^2",
+        "value": 13,
+        "unit": "N",
         "tolerance": 0.02
       },
-      "check": "(90-49)/25",
+      "check": "sqrt(12^2+5^2)",
       "hints": [
-        "Resultant force first.",
-        "$90 - 49 = 41$ N.",
-        "$a = 41/25$.",
-        "1.64 m/s²."
+        "$R = \\sqrt{R_x^2 + R_y^2}$.",
+        "$\\sqrt{144 + 25}$.",
+        "13 N.",
+        "13 N."
       ],
-      "solution": "a = (90 − 49)/25 = 1.64 m/s²."
+      "solution": "13 N."
     },
     {
-      "id": "g9-w07-p5",
+      "id": "g9-w33-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "For that resultant (12 N east and 5 N north), what angle does it make north of east?",
+      "answer": {
+        "value": 22.62,
+        "unit": "deg",
+        "tolerance": 0.02
+      },
+      "check": "atan(5/12)",
+      "hints": [
+        "$\\tan\\theta = R_y/R_x$.",
+        "$\\tan^{-1}(5/12)$.",
+        "About 22.6°.",
+        "≈ 22.6° north of east."
+      ],
+      "solution": "≈ 22.6° north of east."
+    },
+    {
+      "id": "g9-w33-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "A 10 N force acts due east and another 10 N force acts at 60° north of east. What is the size of their resultant?",
+      "answer": {
+        "value": 17.32,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "sqrt((10+10*cos(60))^2+(10*sin(60))^2)",
+      "hints": [
+        "$R_x = 10 + 10\\cos 60° = 15$ N.",
+        "$R_y = 10\\sin 60° \\approx 8.66$ N.",
+        "$R = \\sqrt{15^2 + 8.66^2}$.",
+        "$\\sqrt{300} \\approx 17.3$ N."
+      ],
+      "solution": "R ≈ 17.3 N."
+    },
+    {
+      "id": "g9-w33-p7",
       "type": "choice",
       "difficulty": 2,
-      "topic": "dyn.friction",
-      "outcome": "o1",
-      "prompt": "When you walk forwards, which way does the friction force from the ground on your foot point?",
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "Three forces act on a picture hanging still on a wall. Drawn tip to tail, what do the three force arrows make?",
       "options": [
         {
-          "text": "Forwards",
+          "text": "A closed triangle",
           "correct": true,
-          "feedback": "Yes: your foot pushes back on the ground, so the ground pushes your foot forward."
+          "feedback": "Yes: the resultant is zero."
         },
         {
-          "text": "Backwards",
-          "feedback": "That would push you backwards.",
-          "misconception": "Friction always acts against the direction an object moves."
+          "text": "A straight line",
+          "feedback": "Only if all three forces were along one line."
         },
         {
-          "text": "Upwards",
-          "feedback": "That's the normal force."
+          "text": "Three arrows all pointing up",
+          "feedback": "Weight points down."
         },
         {
-          "text": "There is no friction when walking",
-          "feedback": "Try walking on ice: friction is what makes walking possible."
+          "text": "Three arrows of equal length",
+          "feedback": "Balanced forces needn't be equal.",
+          "misconception": "Forces in equilibrium must all be the same size."
         }
       ],
       "hints": [
-        "Which way does your foot push on the ground?",
-        "Use Newton's third law."
+        "What is the resultant force on an object in equilibrium?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Forwards: friction is what pushes you along."
+      "solution": "A closed triangle."
     },
     {
-      "id": "g9-w07-p6",
-      "type": "numeric",
-      "difficulty": 3,
-      "topic": "dyn.friction",
-      "outcome": "o3",
-      "prompt": "A car skids with locked wheels on a road where $\\mu_k = 0.7$. What is the size of its deceleration? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 6.86,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "0.7*9.8",
-      "hints": [
-        "Friction is the only horizontal force.",
-        "$F = \\mu_k mg$, and $a = F/m$.",
-        "The mass cancels: $a = \\mu_k g$.",
-        "$0.7 \\times 9.8 = 6.86$ m/s²."
-      ],
-      "solution": "a = μg = 0.7 × 9.8 = 6.86 m/s²; the mass cancels."
-    },
-    {
-      "id": "g9-w07-p7",
-      "type": "estimate",
-      "difficulty": 2,
-      "topic": "dyn.friction",
-      "outcome": "o4",
-      "prompt": "Estimate the braking force needed to stop a 1000 kg car from 30 m/s in a distance of 50 m.",
-      "answer": {
-        "value": 9000,
-        "unit": "N",
-        "factor": 3
-      },
-      "hints": [
-        "Find the deceleration first.",
-        "Use $v^2 = u^2 + 2as$ with $v = 0$.",
-        "$a = 900/100 = 9$ m/s².",
-        "$F = ma = 1000 \\times 9$."
-      ],
-      "solution": "$a = u^2/2s = 9$ m/s², so $F = ma \\approx 9000$ N."
-    },
-    {
-      "id": "g9-w07-p8",
+      "id": "g9-w33-p8",
       "type": "explain",
       "difficulty": 2,
-      "topic": "dyn.friction",
-      "outcome": "o4",
-      "prompt": "Explain why roads are gritted in icy weather, using the idea of friction.",
-      "model": "Cars need friction between the tyres and the road to speed up, brake and turn. Ice has a very low coefficient of friction (about 0.1), so the maximum friction force is small and tyres slip. Grit makes the surface rougher, raising the coefficient of friction, so the tyres can grip: braking distances get shorter and cars can turn without skidding.",
+      "topic": "meth.vector-diagrams",
+      "outcome": "o1",
+      "prompt": "Describe how to find the resultant of two forces by scale drawing, and how to make your answer as accurate as possible.",
+      "model": "Choose a scale, such as 1 cm = 10 N, and draw the first force as an arrow of the right length in the right direction, using a ruler and protractor. From its tip, draw the second force the same way. Draw the resultant from the tail of the first arrow to the tip of the second, then measure its length and angle and convert the length back to newtons using the scale. For accuracy, use as large a scale as fits the page, a sharp pencil, and careful protractor readings, and check the answer by calculation.",
       "rubric": [
-        "Cars need tyre–road friction to brake, accelerate and steer.",
-        "Ice has a very low coefficient of friction.",
-        "Grit raises the coefficient of friction (and so the maximum friction force).",
-        "Result: shorter stopping distances and less skidding."
+        "Choose a suitable scale.",
+        "Draw the vectors tip to tail with a ruler and protractor.",
+        "Draw and measure the resultant, then convert using the scale.",
+        "Accuracy: large scale, sharp pencil, careful angles, check by calculation."
       ],
       "hints": [
-        "What force lets a car brake or turn?",
-        "What does ice do to the coefficient of friction?",
-        "How does grit change the surface?",
-        "So the maximum friction force rises."
+        "What do you decide before drawing?",
+        "Where does the second arrow start?",
+        "Which line is the resultant?",
+        "What limits accuracy?"
       ],
-      "solution": "Grit raises μ, so tyres can grip."
+      "solution": "Scale, tip to tail, measure, convert; large scale for accuracy."
     }
   ],
   "exit": [
     {
-      "id": "g9-w07-e1",
+      "id": "g9-w33-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.friction",
+      "topic": "meth.vector-diagrams",
       "outcome": "o2",
-      "prompt": "The normal force on a block is 500 N and $\\mu_k = 0.25$. What is the sliding friction force?",
+      "prompt": "A 100 N force acts at 60° to the horizontal. What is its horizontal component?",
       "answer": {
-        "value": 125,
+        "value": 50,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "0.25*500",
+      "check": "100*cos(60)",
       "hints": [
-        "$F = \\mu_k R$.",
-        "$0.25 \\times 500$.",
-        "125 N.",
-        "F = 0.25 × 500 = 125 N."
+        "$F_x = F\\cos\\theta$.",
+        "$100 \\times \\cos 60°$.",
+        "50 N.",
+        "50 N."
       ],
-      "solution": "F = 0.25 × 500 = 125 N."
+      "solution": "50 N."
     },
     {
-      "id": "g9-w07-e2",
+      "id": "g9-w33-e2",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.friction",
+      "topic": "meth.vector-diagrams",
       "outcome": "o3",
-      "prompt": "A 10 kg sledge is pulled with 60 N, and friction on it is 20 N. What is its acceleration?",
+      "prompt": "Forces of 9 N east and 12 N north act on an object. What is the size of the resultant?",
       "answer": {
-        "value": 4,
-        "unit": "m/s^2",
+        "value": 15,
+        "unit": "N",
         "tolerance": 0.02
       },
-      "check": "(60-20)/10",
+      "check": "sqrt(9^2+12^2)",
       "hints": [
-        "Resultant first.",
-        "60 − 20 = 40 N.",
-        "a = 40/10 = 4 m/s².",
-        "a = 40/10 = 4 m/s²."
+        "$\\sqrt{9^2 + 12^2}$.",
+        "$\\sqrt{225}$.",
+        "15 N.",
+        "15 N."
       ],
-      "solution": "a = 40/10 = 4 m/s²."
+      "solution": "15 N."
     },
     {
-      "id": "g9-w07-e3",
+      "id": "g9-w33-e3",
       "type": "choice",
       "difficulty": 1,
-      "topic": "dyn.friction",
-      "outcome": "o4",
-      "prompt": "Which change reduces the friction between two sliding surfaces?",
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "A force is replaced by its horizontal and vertical components. Which statement is true?",
       "options": [
         {
-          "text": "Putting oil between them",
+          "text": "Together, the components have exactly the same effect as the original force",
           "correct": true,
-          "feedback": "Yes: a lubricant keeps the surfaces apart."
+          "feedback": "Yes."
         },
         {
-          "text": "Pressing them together harder",
-          "feedback": "That increases the normal force, so friction rises."
+          "text": "The components act as well as the original force",
+          "feedback": "They replace it.",
+          "misconception": "The components of a force are extra forces acting as well as the force."
         },
         {
-          "text": "Making them rougher",
-          "feedback": "Rougher surfaces usually have more friction."
+          "text": "The components are always smaller than half the force",
+          "feedback": "Not necessarily."
         },
         {
-          "text": "Adding weight on top",
-          "feedback": "More weight means a bigger normal force."
+          "text": "The components add up (as numbers) to the force",
+          "feedback": "They add as vectors, not as plain numbers."
         }
       ],
       "hints": [
-        "Friction depends on μ and on the normal force.",
+        "Do you count both the force and its components?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Lubrication lowers μ."
+      "solution": "Same effect as the original."
     },
     {
-      "id": "g9-w07-e4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.friction",
-      "outcome": "o3",
-      "prompt": "A 50 kg box on a floor with $\\mu_k = 0.4$ is pushed at a constant velocity. What is the pushing force? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 196,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "0.4*50*9.8",
-      "hints": [
-        "Constant velocity means the forces balance.",
-        "So the push equals the friction force.",
-        "$F = 0.4 \\times 50 \\times 9.8$.",
-        "196 N."
+      "id": "g9-w33-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "A hanging lamp is in equilibrium. What is the vector sum of the forces on it?",
+      "options": [
+        {
+          "text": "Zero",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Equal to its weight",
+          "feedback": "The forces balance."
+        },
+        {
+          "text": "Equal to the tension",
+          "feedback": "Tension and weight cancel."
+        },
+        {
+          "text": "Upwards",
+          "feedback": "There's no resultant."
+        }
       ],
-      "solution": "Push = friction = 0.4 × 490 = 196 N."
+      "hints": [
+        "What does equilibrium mean?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Zero."
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "The push stays at 7 N. You will increase the friction from 3 N to 6 N.",
-    "explain": "The resultant force $7 - F_{\\text{friction}}$ shrinks from 4 N to 1 N, so the acceleration falls from about 1.3 m/s² to 0.33 m/s². If friction rises to match the push, the resultant is zero and the cart stops accelerating.",
-    "look": "The orange arrow is friction from the track, acting against the push. The pill at the top right shows the cart's acceleration.",
-    "caption": "Sliding friction acts against the motion and depends on the surfaces, not on how hard you push.",
-    "from": 3,
-    "to": 6
+    "control": "push",
+    "setup": "Friction stays at 3 N to the left. You will increase the push from 4 N to 10 N to the right.",
+    "explain": "Tip to tail, the friction arrow cancels 3 N of the push, so the resultant is $F_{\\text{push}} - 3$ N: it grows from 1 N to 7 N and points the same way as the push.",
+    "look": "Drawn tip to tail, the blue push arrow points right and the orange friction arrow points left. The resultant is what is left over; the pill at the top left shows it.",
+    "output": "net",
+    "caption": "Add the forces tip to tail: the resultant is the push minus the friction, in the direction of the push.",
+    "from": 4,
+    "to": 10
   },
   "investigation": {
-    "question": "How does the friction on a sliding block depend on how hard it presses on the surface?",
-    "independent": "Normal force on the block (N): its weight plus any added masses",
-    "dependent": "Pulling force needed to keep it sliding steadily (N)",
+    "question": "How accurate are scale drawings compared with calculation?",
+    "independent": "Resultant by calculation (N)",
+    "dependent": "Resultant by scale drawing (N)",
     "controlled": [
-      "Same block and surface",
-      "Pull horizontally",
-      "Pull at a slow, steady speed"
+      "Same scale for all drawings",
+      "Same ruler and protractor",
+      "Perpendicular pairs of forces"
     ],
     "method": [
-      "Attach a spring balance or luggage scale to a wooden block on a table.",
-      "Pull it along slowly at a steady speed and read the force.",
-      "Add masses on top of the block and repeat for at least 5 loads.",
-      "Normal force = total mass × 9.8."
+      "Choose six pairs of perpendicular forces, such as 3 N and 4 N, 5 N and 12 N, 20 N and 21 N.",
+      "Calculate the resultant of each with Pythagoras.",
+      "Find the resultant of each by careful scale drawing on graph paper.",
+      "Record both values."
     ],
-    "safety": "Keep the masses secured on the block so they can't slide off onto feet.",
+    "safety": "No practical hazards.",
     "columns": [
       {
-        "name": "Normal force",
+        "name": "Calculated resultant",
         "unit": "N"
       },
       {
-        "name": "Friction force",
+        "name": "Drawn resultant",
         "unit": "N"
       }
     ],
-    "analysis": "Fit a straight line through the origin. Its gradient is the coefficient of kinetic friction, $\\mu_k$. Does the data fit $F = \\mu_k R$?"
+    "analysis": "Fit a straight line through the origin. A gradient of 1 means your drawings match the calculations. The scatter of points about the line shows how precise scale drawing is: estimate it as a percentage."
   },
   "vocabulary": [
     [
-      "Static friction",
-      "Friction between surfaces that are not sliding; it adjusts up to a maximum."
+      "Scale drawing",
+      "A drawing in which lengths represent quantities using a fixed ratio, such as 1 cm = 10 N."
     ],
     [
-      "Kinetic friction",
-      "Friction between surfaces that are sliding past each other."
+      "Tip-to-tail",
+      "Placing each vector arrow so it starts where the previous one ends."
     ],
     [
-      "Coefficient of friction (μ)",
-      "A number that measures how grippy two surfaces are together: friction ÷ normal force."
+      "Resultant",
+      "The single vector equivalent to several vectors added together."
     ],
     [
-      "Normal force",
-      "The push of a surface at right angles to it."
+      "Resolving",
+      "Splitting a vector into two perpendicular components."
     ],
     [
-      "Lubrication",
-      "Reducing friction by keeping surfaces apart with a fluid such as oil."
+      "Component",
+      "The part of a vector in a chosen direction."
     ],
     [
-      "Drag",
-      "The resistive force from a fluid (air or water) on a moving object; it grows with speed."
+      "Triangle of forces",
+      "Three forces in equilibrium form a closed triangle when drawn tip to tail."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why it takes more force to start a heavy sofa sliding than to keep it sliding.",
-    "a": "Asha: \"Static friction can rise to a maximum that is usually bigger than sliding friction. You must beat that maximum to start it moving, then sliding friction is smaller.\"",
-    "b": "Ben: \"Once the sofa is moving, its momentum carries it, so you don't need to push any more.\"",
+    "situation": "Two students explain why a washing line can never be pulled perfectly straight with a shirt hanging from it.",
+    "a": "Asha: \"The line's tension pulls almost horizontally, so only a tiny vertical component holds the shirt up. To have any vertical component at all, the line must sag; pulling it perfectly straight would need an infinite tension.\"",
+    "b": "Ben: \"The washing line stretches because the shirt is heavy.\"",
     "better": "a",
-    "why": "Asha is right. You do need to keep pushing (Ben is wrong): sliding friction still acts. It is just a bit smaller than the maximum static friction, because surfaces at rest settle into closer contact."
+    "why": "Asha is right. Resolving the tension shows that the vertical components must balance the shirt's weight; a perfectly straight line has no vertical component, however hard you pull."
   },
   "puzzle": {
-    "question": "Racing cars use wide, smooth 'slick' tyres in dry weather but narrower grooved tyres in rain. If the simple model says friction doesn't depend on area, why do the tyre choices matter?",
-    "approach": "The simple model $F = \\mu R$ is an approximation. Rubber grips partly by deforming around tiny bumps and sticking to them, so a wide, smooth contact patch grips better and spreads heat and wear. In rain, a layer of water can lift the tyre off the road (aquaplaning); grooves channel water away so rubber still touches the road. Models have limits: knowing where they stop working is part of physics."
+    "question": "A sailing boat can sail partly into the wind. How can a wind blowing from the north help a boat move towards the north-east?",
+    "approach": "The wind pushes on the sail with a force roughly at right angles to the sail. Resolve that force along the boat's length and across it. The keel under the water strongly resists sideways motion, cancelling most of the sideways component, while the forward component drives the boat along. By zig-zagging (tacking) a boat can work its way upwind."
   }
 }

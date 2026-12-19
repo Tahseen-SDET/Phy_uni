@@ -5,14 +5,45 @@ import importlib.util, json, os, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-YEARS = {y['id']: y for y in json.load(open(os.path.join(ROOT, 'content/legacy/SCHOOL_YEARS.json'), encoding='utf-8'))}
+YEARS_FILE = os.path.join(ROOT, 'content/legacy/SCHOOL_YEARS.json')
+YEARS = {y['id']: y for y in json.load(open(YEARS_FILE, encoding='utf-8'))}
 NOTE = "AI-drafted; needs a physics teacher's review before publishing."
 
+# A year with its own order file (content/years/<year>-order.json) has a main path of variable-length units
+# and a shelf of Extra weeks. Its unit files keep the week numbers the packs were first written with; the
+# order's map moves each one to its slot. A pack's id never changes, so learners' answers stay with it.
+ORDERS = {}
+for f in glob.glob(os.path.join(ROOT, 'content/years/*-order.json')):
+    o = json.load(open(f, encoding='utf-8')); ORDERS[o['year']] = o
+UNIT_SIMS = {'g9': ['motion', 'motion', 'motion', 'motion', 'orbit', 'energy', 'energy', 'sound', 'energy']}
+
+def year_outline(o):
+    """The year's entry in SCHOOL_YEARS.json, written from its order file."""
+    units = [dict(title=u['title'], weeks=[s['title'] for s in o['slots'] if u['from'] <= s['week'] <= u['to']], sim=UNIT_SIMS[o['year']][i])
+             for i, u in enumerate(o['units'])]
+    slots = [dict(week=s['week'], code=s['code'], track=s['track'], **({'source': s['source']} if s.get('source') else {}), **({'covers': s['covers']} if s.get('covers') else {})) for s in o['slots']]
+    return units, slots, [dict(week=e['week'], title=e['title'], unit=e['unit']) for e in o['extras']]
+
+def place(p):
+    """(week, title, unit title, slot) for a pack in its year's current order."""
+    y = YEARS[p['year']]; o = ORDERS.get(p['year'])
+    if not o:
+        u = y['units'][(p['week'] - 1) // 4]
+        return p['week'], u['weeks'][(p['week'] - 1) % 4], u['title'], None
+    w = o['map'][str(p['week'])]
+    if w > 100:
+        e = next(e for e in o['extras'] if e['week'] == w)
+        return w, e['title'], e['unit'], None
+    s = next(s for s in o['slots'] if s['week'] == w)
+    u = next(u for u in o['units'] if u['from'] <= w <= u['to'])
+    return w, s['title'], u['title'], s
+
 def finish(p):
-    y = YEARS[p['year']]
-    u = y['units'][(p['week'] - 1) // 4]
     pid = f"{p['year']}-w{p['week']:02d}"
-    out = dict(id=pid, year=p['year'], week=p['week'], title=u['weeks'][(p['week'] - 1) % 4], unit=u['title'])
+    week, title, unit, slot = place(p)
+    out = dict(id=pid, year=p['year'], week=week, title=title, unit=unit)
+    if slot: out['code'] = slot['code']
+    elif week > 100: out['extra'] = True
     if p.get('sim'): out['sim'] = p['sim']
     out['review'] = dict(status='draft', reviewer=None, date=None, note=NOTE)
     v2 = p.get('version') == 2
@@ -61,11 +92,31 @@ def finish(p):
         u = dict(p['unitSet'])
         u['problems'] = [one(pr, f"{pid}-u{i + 1}") for i, pr in enumerate(u['problems'])]
         out['unitSet'] = u
+    if p.get('toolkit'): out['toolkit'] = p['toolkit']
+    if p.get('additional'):
+        k = 0
+        out['additional'] = []
+        for sec in p['additional']:
+            sec = dict(sec)
+            if sec.get('problems'):
+                probs = []
+                for pr in sec['problems']: k += 1; probs.append(one(pr, f"{pid}-a{k}"))
+                sec['problems'] = probs
+            out['additional'].append(sec)
     return out
 
 def main():
     files = sorted(glob.glob(os.path.join(HERE, '*_u*.py')))
     n = 0
+    # The outline of each ordered year, then a clean folder (pack files are named by their current week).
+    years = json.load(open(YEARS_FILE, encoding='utf-8'))
+    for y in years:
+        if y['id'] in ORDERS:
+            y['units'], y['slots'], y['extras'] = year_outline(ORDERS[y['id']])
+    YEARS.update({y['id']: y for y in years})
+    with open(YEARS_FILE, 'w', encoding='utf-8', newline='\n') as fh: json.dump(years, fh, ensure_ascii=False, separators=(',', ':'))
+    for year in ORDERS:
+        for old in glob.glob(os.path.join(ROOT, 'content/weeks', year, 'w*.json')): os.remove(old)
     for f in files:
         spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
         mod = importlib.util.module_from_spec(spec); sys.path.insert(0, HERE); spec.loader.exec_module(mod)

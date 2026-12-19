@@ -4,7 +4,8 @@ import { speakable, texToWords } from '../src/app/engine/speech.js';
 import { MODELS, OUTPUTS, outputFor } from '../src/app/engine/predict.js';
 import fs from 'node:fs';
 
-const pack = JSON.parse(fs.readFileSync(new URL('../content/weeks/g9/w01.json', import.meta.url), 'utf8'));
+// Week 3 (C1) holds the pack first written as week 1, g9-w01.
+const pack = JSON.parse(fs.readFileSync(new URL('../content/weeks/g9/w03.json', import.meta.url), 'utf8'));
 const att = (pid, mode = 'practice') => ({ pid, mode, at: 1 });
 const sentence = 'I learned that vectors need a direction to be complete.';
 

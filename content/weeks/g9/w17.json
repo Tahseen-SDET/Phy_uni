@@ -1,10 +1,11 @@
 {
-  "id": "g9-w17",
+  "id": "g9-w09",
   "year": "g9",
   "week": 17,
-  "title": "Density and pressure",
-  "unit": "Fluids",
-  "sim": "buoyancy",
+  "title": "Work and the work–energy theorem",
+  "unit": "Work and energy",
+  "code": "C8",
+  "sim": "energy",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -12,454 +13,467 @@
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
   "covers": [
-    "fl.density",
-    "fl.pressure"
+    "en.work",
+    "en.kinetic"
   ],
   "prerequisites": [
-    "math.ratio",
-    "dyn.force"
+    "en.forms",
+    "dyn.force",
+    "kin.suvat"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can calculate density with $\\rho = m/V$ and convert between g/cm³ and kg/m³."
+      "text": "I can calculate the work done by a force, $W = Fd\\cos\\theta$."
     },
     {
       "id": "o2",
-      "text": "I can calculate pressure with $p = F/A$."
+      "text": "I can calculate kinetic energy, $E_k = \\tfrac12 mv^2$."
     },
     {
       "id": "o3",
-      "text": "I can explain everyday effects, such as knives and snowshoes, using pressure."
+      "text": "I can use the work–energy theorem: the net work done equals the change in kinetic energy."
     },
     {
       "id": "o4",
-      "text": "I can measure the density of regular and irregular objects."
+      "text": "I can explain when a force does no work."
     }
   ],
   "hook": {
-    "question": "Why does a sharp knife cut better than a blunt one, even when you push just as hard?",
-    "reveal": "A sharp edge has a tiny area, so the same force produces a much bigger pressure: $p = F/A$. Big pressure pushes the edge through the material."
+    "question": "You carry a heavy bag along a flat corridor at a steady speed, and your arms ache. Have you done any work on the bag, in the physics sense? Decide before reading on.",
+    "reveal": "No. Your upward force is at right angles to the bag's motion, so it does no work on the bag: $W = Fd\\cos 90° = 0$. Your muscles still use energy (their fibres keep twitching to hold the load), but none of it goes into the bag."
   },
-  "coreIdea": "**Density** is mass per unit volume: $\\rho = m/V$. It is a property of the material, not the object: a steel nail and a steel girder have the same density. Water's density is 1 g/cm³, which equals 1000 kg/m³.\n\n**Pressure** is force per unit area: $p = F/A$, measured in pascals (1 Pa = 1 N/m²). Spread a force over a large area and the pressure is small (snowshoes, tractor tyres); concentrate it on a tiny area and the pressure is huge (knives, needles, drawing pins).",
+  "coreIdea": "**Work** is energy transferred by a force. When a force $F$ moves its point of action a distance $d$, the work done is $W = Fd\\cos\\theta$, where $\\theta$ is the angle between the force and the movement. Work is measured in joules: 1 J = 1 N m.\n\nA moving object has **kinetic energy** $E_k = \\tfrac12 mv^2$. The **work–energy theorem** links the two: the net work done on an object equals its change in kinetic energy. Push something forwards and you give it kinetic energy; brakes do negative work and take it away.",
   "explanation": [
-    "Measure mass with a balance. For a regular block, volume = length × width × height.",
-    "For an irregular object, lower it into water in a measuring cylinder: the rise in level is its volume.",
-    "Density $= m/V$. To convert g/cm³ to kg/m³, multiply by 1000.",
-    "Pressure $= F/A$. Convert areas to m² first: 1 cm² = $10^{-4}$ m², 1 mm² = $10^{-6}$ m².",
-    "For the same force, halving the area doubles the pressure."
+    "Work needs both a force and a movement: no movement, no work.",
+    "Only the part of the force along the movement does work: $W = Fd\\cos\\theta$. At 90°, $\\cos\\theta = 0$, so a perpendicular force does no work.",
+    "Kinetic energy depends on the square of the speed: $E_k = \\tfrac12 mv^2$. Double the speed and the kinetic energy becomes four times as big.",
+    "Work–energy theorem: $W_{\\text{net}} = \\Delta E_k = \\tfrac12 mv^2 - \\tfrac12 mu^2$.",
+    "Braking: the brakes do negative work equal to the kinetic energy lost. With a fixed braking force, $F d = \\tfrac12 mu^2$, so the braking distance grows with $u^2$."
   ],
   "keyEquations": [
     {
-      "tex": "\\rho = \\dfrac{m}{V}",
-      "meaning": "Density."
+      "tex": "W = Fd\\cos\\theta",
+      "meaning": "Work done by a force at angle $\\theta$ to the movement."
     },
     {
-      "tex": "p = \\dfrac{F}{A}",
-      "meaning": "Pressure, in Pa = N/m²."
+      "tex": "E_k = \\tfrac12 mv^2",
+      "meaning": "Kinetic energy."
+    },
+    {
+      "tex": "W_{\\text{net}} = \\Delta E_k",
+      "meaning": "Work–energy theorem."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Heavy objects are always dense.",
-      "whyWrong": "A large log is heavy but less dense than water, so it floats. Density compares mass with volume, not mass alone."
+      "claim": "Holding something still is doing work on it.",
+      "whyWrong": "With no movement, $d = 0$ and the work done on the object is zero. Your body uses energy, but it doesn't go into the object."
     },
     {
       "id": "m2",
-      "claim": "Pressure and force are the same thing.",
-      "whyWrong": "Pressure is force per unit area. The same 600 N force gives a very different pressure under a stiletto heel and under a snowshoe."
+      "claim": "If speed doubles, kinetic energy doubles.",
+      "whyWrong": "$E_k = \\tfrac12 mv^2$ depends on $v^2$: doubling the speed makes the kinetic energy four times as big."
     },
     {
       "id": "m3",
-      "claim": "Cutting an object in half halves its density.",
-      "whyWrong": "Both mass and volume halve, so the density stays the same. Density belongs to the material."
+      "claim": "Any force acting on a moving object does work on it.",
+      "whyWrong": "A force at right angles to the motion does no work: the normal force on a sliding box, or the tension in a string whirling a ball in a circle."
     }
   ],
   "workedExamples": [
     {
-      "title": "A steel block",
-      "situation": "A block measures 10 cm × 10 cm × 3 cm and has a mass of 2.4 kg. What is its density?",
+      "title": "Pushing a trolley",
+      "situation": "You push a trolley with 30 N along 12 m of corridor, in the direction it moves. How much work do you do?",
       "steps": [
-        "Volume: $10 \\times 10 \\times 3 = 300$ cm³ $= 3 \\times 10^{-4}$ m³.",
-        "$\\rho = 2.4/(3 \\times 10^{-4}) = 8000$ kg/m³ (8 g/cm³)."
+        "$W = Fd = 30 \\times 12$.",
+        "$= 360$ J."
       ],
-      "answer": "8000 kg/m³: probably steel",
-      "commonSlip": "Forgetting to convert cm³ to m³."
+      "answer": "360 J"
     },
     {
-      "title": "A stone by displacement",
-      "situation": "A stone of mass 104 g raises the water in a measuring cylinder by 40 cm³. What is its density?",
+      "title": "A car's kinetic energy",
+      "situation": "What is the kinetic energy of a 1200 kg car moving at 25 m/s?",
       "steps": [
-        "Volume = rise in water level = 40 cm³.",
-        "$\\rho = 104/40 = 2.6$ g/cm³."
+        "$E_k = \\tfrac12 \\times 1200 \\times 25^2$.",
+        "$= 600 \\times 625 = 375\\,000$ J."
       ],
-      "answer": "2.6 g/cm³"
+      "answer": "375 kJ",
+      "commonSlip": "Forgetting to square the speed."
     },
     {
-      "title": "Elephant versus heel",
-      "situation": "An elephant's weight of 50 000 N rests on four feet, each 0.1 m². A 600 N person balances on one stiletto heel of area 1 cm². Compare the pressures.",
+      "title": "Work done by brakes",
+      "situation": "A 1000 kg car slows from 20 m/s to 10 m/s. How much work do the brakes do? With a braking force of 5000 N, over what distance?",
       "steps": [
-        "Elephant: $50\\,000/0.4 = 125\\,000$ Pa.",
-        "Heel: $600/(1 \\times 10^{-4}) = 6\\,000\\,000$ Pa."
+        "$\\Delta E_k = \\tfrac12 \\times 1000 \\times (10^2 - 20^2) = -150\\,000$ J.",
+        "The brakes do −150 kJ of work: they remove 150 kJ.",
+        "$d = 150\\,000/5000 = 30$ m."
       ],
-      "answer": "The heel exerts about 50 times the pressure"
+      "answer": "150 kJ removed, over 30 m"
     }
   ],
   "problems": [
     {
-      "id": "g9-w17-p1",
+      "id": "g9-w09-p1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "fl.density",
+      "topic": "en.work",
       "outcome": "o1",
-      "prompt": "A block has a mass of 540 g and a volume of 200 cm³. What is its density, in g/cm³?",
+      "prompt": "A force of 50 N pushes a box 8 m along the floor, in the direction of the force. How much work does the force do?",
       "answer": {
-        "value": 2.7,
-        "unit": "g/cm^3",
+        "value": 400,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "540/200",
+      "check": "50*8",
       "hints": [
-        "$\\rho = m/V$.",
-        "540/200.",
-        "2.7 g/cm³ (aluminium).",
-        "ρ = 2.7 g/cm³."
+        "$W = Fd$ when the force is along the motion.",
+        "$50 \\times 8$.",
+        "400 J.",
+        "W = 50 × 8 = 400 J."
       ],
-      "solution": "ρ = 2.7 g/cm³."
+      "solution": "W = 50 × 8 = 400 J."
     },
     {
-      "id": "g9-w17-p2",
+      "id": "g9-w09-p2",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "fl.density",
-      "outcome": "o1",
-      "prompt": "Convert a density of 2.7 g/cm³ to kg/m³.",
-      "answer": {
-        "value": 2700,
-        "unit": "kg/m^3",
-        "tolerance": 0.02
-      },
-      "check": "2.7*1000",
-      "hints": [
-        "1 g/cm³ = 1000 kg/m³.",
-        "Multiply by 1000.",
-        "2700 kg/m³.",
-        "2700 kg/m³."
-      ],
-      "solution": "2700 kg/m³."
-    },
-    {
-      "id": "g9-w17-p3",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "fl.density",
+      "topic": "en.work",
       "outcome": "o2",
-      "prompt": "A 600 N person stands on two feet with a total area of 0.04 m². What pressure do they exert on the floor?",
+      "prompt": "What is the kinetic energy of a 70 kg runner moving at 6 m/s?",
       "answer": {
-        "value": 15000,
-        "unit": "Pa",
+        "value": 1260,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "600/0.04",
+      "check": "0.5*70*6^2",
       "hints": [
-        "$p = F/A$.",
-        "600/0.04.",
-        "15 000 Pa.",
-        "p = 15 000 Pa."
+        "$E_k = \\tfrac12 mv^2$.",
+        "$\\tfrac12 \\times 70 \\times 36$.",
+        "1260 J.",
+        "Ek = ½ × 70 × 36 = 1260 J."
       ],
-      "solution": "p = 15 000 Pa."
+      "solution": "Ek = ½ × 70 × 36 = 1260 J."
     },
     {
-      "id": "g9-w17-p4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "fl.density",
-      "outcome": "o2",
-      "prompt": "The same 600 N person wears snowshoes with a total area of 0.3 m². What is the pressure now?",
-      "answer": {
-        "value": 2000,
-        "unit": "Pa",
-        "tolerance": 0.02
-      },
-      "check": "600/0.3",
-      "hints": [
-        "$p = F/A$ with the new area.",
-        "600/0.3.",
-        "2000 Pa.",
-        "2000 Pa: much less, so they don't sink into the snow."
-      ],
-      "solution": "2000 Pa: much less, so they don't sink into the snow."
-    },
-    {
-      "id": "g9-w17-p5",
+      "id": "g9-w09-p3",
       "type": "choice",
-      "difficulty": 1,
-      "topic": "fl.density",
-      "outcome": "o3",
-      "prompt": "Why are drawing pins pointed?",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o4",
+      "prompt": "In which case does the force do zero work?",
       "options": [
         {
-          "text": "A small area gives a large pressure for the same force",
+          "text": "The tension in a string keeping a ball moving in a circle",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: the tension is always at 90° to the ball's motion."
         },
         {
-          "text": "The point makes the force bigger",
-          "feedback": "The force is your push; the point concentrates it.",
-          "misconception": "Pressure and force are the same thing."
+          "text": "Gravity on a falling apple",
+          "feedback": "Gravity is along the motion, so it does positive work."
         },
         {
-          "text": "Points are lighter",
-          "feedback": "Weight isn't the reason."
+          "text": "Friction on a sliding box",
+          "feedback": "Friction does negative work, taking energy away.",
+          "misconception": "Any force acting on a moving object does work on it."
         },
         {
-          "text": "It makes the pin less dense",
-          "feedback": "Density is irrelevant here."
+          "text": "Your push on a door as it swings open",
+          "feedback": "Your push is along the door's motion."
         }
       ],
       "hints": [
-        "Which quantity in $p = F/A$ does the point change?",
+        "When is $\\cos\\theta = 0$?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Small area, large pressure."
+      "solution": "A force at 90° to the motion does no work."
     },
     {
-      "id": "g9-w17-p6",
+      "id": "g9-w09-p4",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "fl.density",
-      "outcome": "o4",
-      "prompt": "An irregular stone of mass 156 g is lowered into a measuring cylinder. The water level rises from 50 cm³ to 110 cm³. What is the stone's density, in g/cm³?",
+      "topic": "en.work",
+      "outcome": "o1",
+      "prompt": "A girl pulls a sled 20 m along flat snow with a rope at 30° above the horizontal. The tension is 60 N. How much work does the rope do?",
       "answer": {
-        "value": 2.6,
-        "unit": "g/cm^3",
+        "value": 1039.2,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "156/(110-50)",
+      "check": "60*20*cos(30)",
       "hints": [
-        "Volume = rise in water level.",
-        "110 − 50 = 60 cm³.",
-        "ρ = 156/60.",
-        "2.6 g/cm³."
+        "Only the horizontal part of the pull does work.",
+        "$W = Fd\\cos\\theta$.",
+        "$60 \\times 20 \\times \\cos 30°$.",
+        "About 1040 J."
       ],
-      "solution": "ρ = 156/60 = 2.6 g/cm³."
+      "solution": "W = 60 × 20 × cos 30° ≈ 1040 J."
     },
     {
-      "id": "g9-w17-p7",
+      "id": "g9-w09-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 2 kg trolley starts at rest. A resultant force of 10 N acts on it over 5 m. What is its final speed?",
+      "answer": {
+        "value": 7.07,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*10*5/2)",
+      "hints": [
+        "Net work = change in kinetic energy.",
+        "$W = 10 \\times 5 = 50$ J.",
+        "$50 = \\tfrac12 \\times 2 \\times v^2$, so $v^2 = 50$.",
+        "v ≈ 7.07 m/s."
+      ],
+      "solution": "$\\tfrac12 mv^2 = Fd = 50$ J, so $v = \\sqrt{50} \\approx 7.07$ m/s."
+    },
+    {
+      "id": "g9-w09-p6",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "Which graph shows how a car's kinetic energy depends on its speed?",
+      "axes": "kinetic energy (up) against speed (across)",
+      "shapes": [
+        "rising-curve-up",
+        "rising-line",
+        "rising-curve-down",
+        "flat"
+      ],
+      "answer": "rising-curve-up",
+      "feedback": "Correct. $E_k \\propto v^2$: a curve that gets steeper, a parabola.",
+      "shapeFeedback": {
+        "rising-line": "A straight line would mean doubling the speed doubles the energy. It actually quadruples it.",
+        "rising-curve-down": "That shape would mean each extra m/s adds less energy. It adds more.",
+        "flat": "Kinetic energy depends on speed."
+      },
+      "hints": [
+        "What happens to $E_k$ when the speed doubles?",
+        "Four times as much: the graph gets steeper."
+      ],
+      "solution": "A parabola: rising and getting steeper."
+    },
+    {
+      "id": "g9-w09-p7",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "fl.density",
-      "outcome": "o1",
-      "prompt": "Air has a density of about 1.2 kg/m³. What is the mass of the air in a room 5 m × 4 m × 3 m?",
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 1500 kg car brakes from 20 m/s to rest with a steady braking force of 6000 N. What is its braking distance?",
       "answer": {
-        "value": 72,
-        "unit": "kg",
+        "value": 50,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "1.2*5*4*3",
+      "check": "0.5*1500*20^2/6000",
       "hints": [
-        "Volume of the room: 5 × 4 × 3 = 60 m³.",
-        "$m = \\rho V$.",
-        "1.2 × 60.",
-        "72 kg."
+        "The brakes must remove all the kinetic energy.",
+        "$E_k = \\tfrac12 \\times 1500 \\times 400 = 300\\,000$ J.",
+        "Work by brakes $= Fd$, so $d = E_k/F$.",
+        "300 000/6000 = 50 m."
       ],
-      "solution": "m = 1.2 × 60 = 72 kg: more than most people expect."
+      "solution": "d = ½mu²/F = 300 000/6000 = 50 m."
     },
     {
-      "id": "g9-w17-p8",
+      "id": "g9-w09-p8",
       "type": "explain",
       "difficulty": 2,
-      "topic": "fl.density",
-      "outcome": "o3",
-      "prompt": "Explain why tractors that work on soft fields have very wide tyres.",
-      "model": "A tractor is heavy, so it pushes down on the ground with a large force. Pressure is force divided by area. Wide tyres spread that force over a much larger area of ground, so the pressure is smaller, and the tractor doesn't sink into soft soil or compact it as much.",
+      "topic": "en.work",
+      "outcome": "o4",
+      "prompt": "Treat the Moon's orbit as a circle. Gravity acts on the Moon all the time, so why doesn't its kinetic energy change?",
+      "model": "In a circular orbit, Earth's gravitational pull on the Moon always points towards the centre, at right angles to the Moon's velocity. A force at 90° to the motion does no work ($W = Fd\\cos 90° = 0$), so no energy is transferred to or from the Moon's kinetic store. Gravity changes the Moon's direction, but not its speed.",
       "rubric": [
-        "The tractor's weight is a large force on the ground.",
-        "Pressure = force ÷ area.",
-        "Wide tyres increase the contact area.",
-        "Lower pressure, so the tractor doesn't sink."
+        "Gravity points towards the centre of the orbit.",
+        "That is at right angles to the Moon's velocity.",
+        "A perpendicular force does no work.",
+        "So the kinetic energy and the speed stay constant; only the direction changes."
       ],
       "hints": [
-        "What force does the tractor exert on the ground?",
-        "How is pressure related to area?",
-        "What do wide tyres change?",
-        "Smaller pressure means less sinking."
+        "Which way does gravity point, and which way does the Moon move?",
+        "What is the angle between them?",
+        "What is $\\cos 90°$?",
+        "No work means no change in kinetic energy."
       ],
-      "solution": "Wide tyres spread the weight over a larger area, lowering the pressure."
+      "solution": "Gravity is perpendicular to the motion, so it does no work."
     }
   ],
   "exit": [
     {
-      "id": "g9-w17-e1",
+      "id": "g9-w09-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "fl.density",
+      "topic": "en.work",
       "outcome": "o1",
-      "prompt": "An object has a mass of 50 g and a volume of 20 cm³. What is its density, in g/cm³?",
+      "prompt": "A force of 120 N moves its point of action 3 m in the direction of the force. How much work is done?",
       "answer": {
-        "value": 2.5,
-        "unit": "g/cm^3",
+        "value": 360,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "50/20",
+      "check": "120*3",
       "hints": [
-        "$\\rho = m/V$.",
-        "50/20.",
-        "2.5 g/cm³.",
-        "2.5 g/cm³."
+        "$W = Fd$.",
+        "$120 \\times 3$.",
+        "360 J.",
+        "W = 360 J."
       ],
-      "solution": "2.5 g/cm³."
+      "solution": "W = 360 J."
     },
     {
-      "id": "g9-w17-e2",
+      "id": "g9-w09-e2",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "fl.density",
+      "topic": "en.work",
       "outcome": "o2",
-      "prompt": "A force of 200 N acts on an area of 0.5 m². What is the pressure?",
+      "prompt": "What is the kinetic energy of a 0.4 kg ball moving at 10 m/s?",
       "answer": {
-        "value": 400,
-        "unit": "Pa",
+        "value": 20,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "200/0.5",
+      "check": "0.5*0.4*10^2",
       "hints": [
-        "$p = F/A$.",
-        "200/0.5.",
-        "400 Pa.",
-        "400 Pa."
+        "$E_k = \\tfrac12 mv^2$.",
+        "$\\tfrac12 \\times 0.4 \\times 100$.",
+        "20 J.",
+        "Ek = 20 J."
       ],
-      "solution": "400 Pa."
+      "solution": "Ek = 20 J."
     },
     {
-      "id": "g9-w17-e3",
+      "id": "g9-w09-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 0.5 kg ball's kinetic energy rises from 4 J to 25 J. How much net work was done on it?",
+      "answer": {
+        "value": 21,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "25-4",
+      "hints": [
+        "Net work = change in kinetic energy.",
+        "$25 - 4$.",
+        "21 J.",
+        "W = ΔEk = 21 J."
+      ],
+      "solution": "W = ΔEk = 21 J."
+    },
+    {
+      "id": "g9-w09-e4",
       "type": "choice",
       "difficulty": 1,
-      "topic": "fl.density",
-      "outcome": "o1",
-      "prompt": "A gold bar is cut exactly in half. What is the density of each half?",
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "A cyclist doubles her speed. What happens to her kinetic energy?",
       "options": [
         {
-          "text": "The same as the whole bar",
+          "text": "It becomes four times as big",
           "correct": true,
-          "feedback": "Yes: mass and volume both halve."
+          "feedback": "Yes: kinetic energy depends on the square of the speed."
         },
         {
-          "text": "Half the original",
-          "feedback": "Both mass and volume halve.",
-          "misconception": "Cutting an object in half halves its density."
+          "text": "It doubles",
+          "feedback": "Kinetic energy depends on v², not v.",
+          "misconception": "If speed doubles, kinetic energy doubles."
         },
         {
-          "text": "Twice the original",
-          "feedback": "No."
+          "text": "It stays the same",
+          "feedback": "Faster means more kinetic energy."
         },
         {
-          "text": "It depends on the cut",
-          "feedback": "Density is a property of gold."
+          "text": "It halves",
+          "feedback": "It goes up, not down."
         }
       ],
       "hints": [
-        "What happens to the mass and the volume?",
+        "$E_k = \\tfrac12 mv^2$. What is $2^2$?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "The same."
-    },
-    {
-      "id": "g9-w17-e4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "fl.density",
-      "outcome": "o2",
-      "prompt": "You push a drawing pin with 20 N. Its point has an area of 0.5 mm². What pressure does the point exert?",
-      "answer": {
-        "value": 40000000.0,
-        "unit": "Pa",
-        "tolerance": 0.02
-      },
-      "check": "20/0.5e-6",
-      "hints": [
-        "Convert the area: 0.5 mm² = $0.5 \\times 10^{-6}$ m².",
-        "$p = F/A$.",
-        "$20/(5 \\times 10^{-7})$.",
-        "$4 \\times 10^7$ Pa."
-      ],
-      "solution": "$p = 4 \\times 10^7$ Pa."
+      "solution": "Four times as big."
     }
   ],
   "prediction": {
-    "control": "rho",
-    "setup": "The fluid is water (1.0 g/cm³). You will change the object's density.",
-    "explain": "An object floats with the fraction $\\rho_{\\text{object}}/\\rho_{\\text{fluid}}$ of its volume below the surface. Make it denser and it sits lower; once it is denser than the fluid, it sinks completely.",
-    "look": "A block floats in a tank of water. The orange arrow is its weight and the teal arrow is the upthrust from the water. The pill shows how much of the block is below the surface.",
-    "caption": "An object floats if it is less dense than the liquid; the fraction under water is ρobject ÷ ρliquid.",
-    "from": 0.4,
-    "to": 0.8
+    "control": "height",
+    "setup": "Energy loss stays at 1%. You will raise the starting height from 2 m to 4 m.",
+    "explain": "Gravity does work $mgh$ on the ball as it descends, and by the work–energy theorem that work becomes kinetic energy. Double the height and the work done doubles, so the kinetic energy at the bottom doubles, from about 19 J to 39 J for each kilogram. The speed rises only as $\\sqrt{h}$.",
+    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading under the model shows the kinetic energy at the bottom for each kilogram.",
+    "output": "ke",
+    "caption": "Gravity does work on the ball as it falls, and that work becomes kinetic energy at the bottom.",
+    "from": 2,
+    "to": 4
   },
   "investigation": {
-    "question": "How does the mass of pieces of one material depend on their volume?",
-    "independent": "Volume of the piece (cm³)",
-    "dependent": "Mass of the piece (g)",
+    "question": "How far does a toy car roll across carpet after coming down a ramp from different heights?",
+    "independent": "Release height on the ramp (m)",
+    "dependent": "Distance rolled on the carpet before stopping (m)",
     "controlled": [
-      "Same material (for example modelling clay, or water)",
-      "Same balance",
-      "Volumes measured the same way"
+      "Same car, ramp angle and carpet",
+      "Released from rest",
+      "Measure height vertically, not along the ramp"
     ],
     "method": [
-      "Make at least 6 pieces of modelling clay of different sizes, or measure out different volumes of water.",
-      "Find each volume by displacement in a measuring cylinder (or read it directly for water).",
-      "Weigh each piece on a kitchen balance.",
-      "Record volume and mass."
+      "Put a ramp at the edge of a carpet so the car runs smoothly onto it.",
+      "Release the car from rest at a measured height and measure how far it rolls on the carpet.",
+      "Repeat three times at each height and take the mean.",
+      "Use at least five heights."
     ],
-    "safety": "Wipe up spills at once; wet floors are slippery.",
+    "safety": "Keep the ramp low and stable. Clear the floor of trip hazards.",
     "columns": [
       {
-        "name": "Volume",
-        "unit": "cm^3"
+        "name": "Release height",
+        "unit": "m"
       },
       {
-        "name": "Mass",
-        "unit": "g"
+        "name": "Stopping distance",
+        "unit": "m"
       }
     ],
-    "analysis": "Fit a straight line through the origin. The gradient is the density, in g/cm³. Compare it with a published value for your material."
+    "analysis": "Fit a straight line through the origin. By the work–energy theorem, the friction force × stopping distance equals the energy gained, which is proportional to the height. So stopping distance should be proportional to height."
   },
   "vocabulary": [
     [
-      "Density",
-      "Mass per unit volume: $\\rho = m/V$."
+      "Work",
+      "Energy transferred when a force moves its point of action: $Fd\\cos\\theta$."
     ],
     [
-      "Volume",
-      "The space an object takes up, in cm³ or m³."
+      "Joule (J)",
+      "The unit of energy and work: 1 J = 1 N m."
     ],
     [
-      "Pressure",
-      "Force per unit area: $p = F/A$."
+      "Kinetic energy",
+      "Energy stored because an object is moving: $\\tfrac12 mv^2$."
     ],
     [
-      "Pascal (Pa)",
-      "The unit of pressure: 1 N/m²."
+      "Work–energy theorem",
+      "The net work done on an object equals its change in kinetic energy."
     ],
     [
-      "Displacement method",
-      "Finding an object's volume from the rise in water level when it is submerged."
+      "Energy transfer",
+      "Energy moving from one store to another, by a force or by heating."
     ],
     [
-      "Area",
-      "The size of a surface, in m²; pressure depends on it."
+      "Perpendicular",
+      "At right angles; a perpendicular force does no work."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why lying on a bed of nails can be safe.",
-    "a": "Asha: \"Your weight is shared among hundreds of nails, so the total contact area is large and the pressure under each point is small.\"",
-    "b": "Ben: \"The nails are blunt, so they can't hurt you.\"",
+    "situation": "Two students explain why a car's braking distance becomes four times longer when its speed doubles.",
+    "a": "Asha: \"Kinetic energy is ½mv², so doubling the speed gives four times the kinetic energy. The brakes remove a fixed amount of energy per metre (W = Fd), so they need four times the distance.\"",
+    "b": "Ben: \"At double the speed the car is going twice as fast, so it needs twice the distance to stop.\"",
     "better": "a",
-    "why": "Asha is right. The nails are sharp; lying on one would hurt. It is the large number of nails, sharing the force, that keeps the pressure at each point low.",
-    "misconception": "Pressure and force are the same thing."
+    "why": "Asha is right. With a fixed braking force, braking distance is proportional to kinetic energy, which depends on the square of the speed.",
+    "misconception": "If speed doubles, kinetic energy doubles."
   },
   "puzzle": {
-    "question": "Air pressure at sea level is about 100 000 Pa. What force does the air exert on the floor of a 20 m² classroom? How can that be so much more than the weight of the air in the room, and why aren't you crushed?",
-    "approach": "$F = pA = 100\\,000 \\times 20 = 2 \\times 10^6$ N, the weight of about 200 tonnes. The force comes from the weight of the whole column of atmosphere above the room, many kilometres high, not just the air inside it. You aren't crushed because the fluids in your body push outwards with the same pressure, so the forces balance."
+    "question": "Which has more kinetic energy: a 50 g bullet at 400 m/s, or a 1000 kg car rolling at 2 m/s? If you had to be hit by one, which would hurt less, and why isn't kinetic energy the whole story?",
+    "approach": "The bullet has $\\tfrac12 \\times 0.05 \\times 400^2 = 4000$ J; the car has $\\tfrac12 \\times 1000 \\times 2^2 = 2000$ J. But the car has far more momentum (2000 kg m/s against 20 kg m/s) and would push you along, while the bullet delivers its energy into a tiny area in a tiny time, which is what makes it deadly. Damage depends on how energy and momentum are delivered, not just on the total energy. (Neither is a good choice.)"
   }
 }

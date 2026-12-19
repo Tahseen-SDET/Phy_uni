@@ -167,7 +167,7 @@ def DATA(diff, out, prompt, fn, x, y, value, unit, hints, solution, tol=0.05, to
     value: the answer for the pack's sample data (the validator recomputes it). solution may use {value}."""
     return dict(type="numeric", difficulty=diff, outcome=out, prompt=prompt, answer=dict(value=value, unit=unit, tolerance=tol, fromData=dict(fn=fn, x=x, y=y)), hints=hints, solution=solution, _topic=topic)
 
-def pack2(week, *, sim=None, covers, prereq, outcomes, hook, reveal, hook_figure=None, core, chapter, points, eqs=(), mis, worked, problems, exit, prediction, inv, sample, vocab, judge, puzzle, unit_set=None, focus=None, year="g9"):
+def pack2(week, *, sim=None, covers, prereq, outcomes, hook, reveal, hook_figure=None, core, chapter, points, eqs=(), mis, worked, problems, exit, prediction, inv, sample, vocab, judge, puzzle, unit_set=None, focus=None, toolkit=None, additional=None, year="g9"):
     p = pack(week, sim=sim, covers=covers, prereq=prereq, outcomes=outcomes, hook=hook, reveal=reveal, core=core, steps=points, eqs=eqs, mis=mis,
              worked=[], problems=problems, exit=exit, prediction=prediction, inv=inv, vocab=vocab, judge=judge, puzzle=puzzle, year=year)
     p["version"] = 2
@@ -177,4 +177,26 @@ def pack2(week, *, sim=None, covers, prereq, outcomes, hook, reveal, hook_figure
     p["investigation"] = dict(inv, sample=sample)
     if unit_set: p["unitSet"] = dict(unit_set)
     if focus: p["focus"] = focus
+    if toolkit: p["toolkit"] = dict(skill=toolkit[0], text=toolkit[1])
+    if additional: p["additional"] = list(additional)
     return p
+
+def ADD(title, source, body, figure=None, problems=()):
+    """An optional Additional section (ICSE or IGCSE) inside a main-path week. CBSE-only learners may skip it,
+    so its problems never block finishing a day."""
+    d = dict(title=title, **{"from": source}, body=body)
+    if figure: d["figure"] = figure
+    if problems: d["problems"] = list(problems)
+    return d
+
+def ADV(day, prob, **extra):
+    """A problem in a Core week's Advanced tier (CBSE Science Advanced level)."""
+    return D(day, prob, tier="advanced", **extra)
+
+def MODEL(prob, **extra):
+    """A Day 3 problem answered with the week's animation."""
+    return D(3, prob, usesModel=True, **extra)
+
+def TOOL(prob, **extra):
+    """A Day 4 problem that practises the week's Toolkit skill."""
+    return D(4, prob, toolkit=True, **extra)

@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { mergeDocs, mergeEvents, mergeLegacy, mergeTutor, sameContent } from '../src/app/engine/syncmerge.js';
 
-const doc = (updatedAt, legacy, v4) => ({ format: 'pocket-uni-sync', version: 1, profile: { id: 'main', name: 'Ayaan' }, updatedAt, legacy, v4 });
+// Documents already in Grade 9's new week order (see tests/reorder.test.js for older ones).
+const doc = (updatedAt, legacy, v4) => ({ format: 'pocket-uni-sync', version: 1, profile: { id: 'main', name: 'Ayaan' }, updatedAt, legacy: { g9Order: 2, ...legacy }, v4: { g9Order: 2, ...v4 } });
 
 describe('sync merge', () => {
   it('keeps completed days from both devices', () => {

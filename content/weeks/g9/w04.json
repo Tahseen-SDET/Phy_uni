@@ -1,9 +1,10 @@
 {
-  "id": "g9-w04",
+  "id": "g9-w02",
   "year": "g9",
   "week": 4,
-  "title": "Relative motion",
-  "unit": "Physical quantities and motion",
+  "title": "Acceleration and the equations of motion",
+  "unit": "Describing motion",
+  "code": "C2",
   "sim": "motion",
   "review": {
     "status": "draft",
@@ -13,708 +14,799 @@
   },
   "version": 2,
   "covers": [
-    "kin.relative"
+    "kin.suvat"
   ],
   "prerequisites": [
-    "kin.vectors",
-    "kin.speed"
+    "kin.accel",
+    "math.algebra"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can explain why every velocity is measured relative to a frame of reference."
+      "text": "I can name the five quantities s, u, v, a and t, and pick out the ones a problem gives."
     },
     {
       "id": "o2",
-      "text": "I can find a relative velocity along a line, including closing and overtaking speeds."
+      "text": "I can explain where the equations come from, using the gradient and the area of a velocity–time graph."
     },
     {
       "id": "o3",
-      "text": "I can combine perpendicular velocities with a vector diagram, such as a boat in a current."
+      "text": "I can choose the equation that links the quantities in a problem and use it with units."
     },
     {
       "id": "o4",
-      "text": "I can choose a frame of reference that makes a problem simpler."
+      "text": "I can solve problems about speeding up and slowing down, including stopping distances and falling objects."
+    },
+    {
+      "id": "o5",
+      "text": "I can say when the equations stop being valid."
     }
   ],
   "hook": {
-    "question": "You are on a train moving at 30 m/s and you walk towards the front at 1.5 m/s. How fast are you moving? Write an answer, and say relative to what.",
-    "reveal": "1.5 m/s relative to the train, 31.5 m/s relative to the ground, and about 30 km/s relative to the Sun. Every velocity is measured relative to something: a **frame of reference**."
+    "question": "A car brakes from 20 m/s and stops in 40 m. If it had been going twice as fast, 40 m/s, how far would it need to stop with the same brakes? Write your guess and your reason before reading on.",
+    "reveal": "It needs 160 m: four times as far, not twice. At double the speed the car takes twice as long to stop, and it is also moving twice as fast on average while it stops. By the end of the week you will be able to show this from $v^2 = u^2 + 2as$.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        -2,
+        0,
+        164,
+        5
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              3.1
+            ],
+            [
+              40,
+              3.1
+            ]
+          ],
+          "c": 1,
+          "w": 8
+        },
+        {
+          "text": "20 m/s: stops in 40 m",
+          "at": [
+            0,
+            4.1
+          ],
+          "anchor": "start",
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              0,
+              0.9
+            ],
+            [
+              160,
+              0.9
+            ]
+          ],
+          "c": 2,
+          "w": 8
+        },
+        {
+          "text": "40 m/s: stops in 160 m",
+          "at": [
+            0,
+            1.9
+          ],
+          "anchor": "start",
+          "c": 2
+        }
+      ],
+      "alt": "Two bars showing stopping distances: 40 m for a car braking from 20 m/s, and 160 m, four times longer, for the same car braking from 40 m/s.",
+      "stretch": true,
+      "caption": "Same brakes, double the speed: four times the stopping distance.",
+      "w": 340,
+      "h": 110
+    }
   },
-  "coreIdea": "Every velocity is measured relative to a frame of reference. Along a line, the velocity of A relative to B is $v_A - v_B$: speeds in the same direction subtract, and in opposite directions they add. Velocities in different directions combine tip to tail, so a boat in a current moves along the resultant of its own velocity and the water's. Choosing a convenient frame, such as the slower car's, often makes a problem simple.",
+  "coreIdea": "When acceleration is constant, five quantities describe a journey along a straight line: displacement $s$, initial velocity $u$, final velocity $v$, acceleration $a$ and time $t$. The velocity–time graph is a straight line whose gradient is $a$ and whose area is $s$; the equations of motion come from those two facts. Each equation leaves out one quantity, which tells you when to use it.",
   "explanation": [
-    "Every velocity is measured relative to a frame of reference, usually the ground.",
-    "Along a line: velocity of A relative to B $= v_A - v_B$.",
-    "Opposite directions: closing speed = sum of the speeds. Same direction: the difference.",
-    "Velocities in different directions add tip to tail, as vectors.",
-    "Choose the frame that makes the problem simplest."
+    "Five quantities: $s$, $u$, $v$, $a$ and $t$. Words such as \"from rest\" and \"stops\" give you some of them.",
+    "On a velocity–time graph, the gradient is the acceleration and the area is the displacement.",
+    "The equations $v = u + at$, $s = ut + \\tfrac12 at^2$, $v^2 = u^2 + 2as$ and $s = \\tfrac12(u + v)t$ each leave out one quantity.",
+    "Braking means a negative acceleration; stopping distance grows with the square of the speed.",
+    "They only work while the acceleration is constant."
   ],
   "keyEquations": [
     {
-      "tex": "v_{AB} = v_A - v_B",
-      "meaning": "Velocity of A relative to B, along a line (signs show direction)."
+      "tex": "v = u + at",
+      "meaning": "No $s$: final velocity after a time $t$."
     },
     {
-      "tex": "t = \\dfrac{\\text{gap}}{\\text{relative speed}}",
-      "meaning": "Time to close a gap, meet or overtake."
+      "tex": "s = ut + \\tfrac{1}{2}at^2",
+      "meaning": "No $v$: displacement after a time $t$."
+    },
+    {
+      "tex": "v^2 = u^2 + 2as",
+      "meaning": "No $t$: speed after a displacement, or a stopping distance."
+    },
+    {
+      "tex": "s = \\tfrac{1}{2}(u + v)\\,t",
+      "meaning": "No $a$: average velocity × time."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Velocity belongs to an object alone, like its mass.",
-      "whyWrong": "Velocity depends on the observer. A parked car is at rest relative to the road, but moving at about 410 m/s relative to Earth's axis in Delhi, because Earth spins."
+      "claim": "If the speed doubles, the stopping distance doubles.",
+      "whyWrong": "With $v = 0$, the equation $v^2 = u^2 + 2as$ gives $s = u^2/(2|a|)$. Distance depends on $u^2$, so doubling $u$ makes $s$ four times larger for the same braking."
     },
     {
       "id": "m2",
-      "claim": "Two cars approaching each other at 50 km/h each close the gap at 50 km/h.",
-      "whyWrong": "Their velocities point in opposite directions, so the relative speed is 50 + 50 = 100 km/h. That is why head-on collisions are so dangerous."
+      "claim": "Distance is just final speed × time.",
+      "whyWrong": "Only when the speed is constant. When the object speeds up, it spends the early part of the trip moving more slowly, so use the average velocity $\\tfrac{u+v}{2}$, or $s = ut + \\tfrac12 at^2$."
     },
     {
       "id": "m3",
-      "claim": "If something is not moving relative to you, it is not moving at all.",
-      "whyWrong": "A passenger asleep on a plane is at rest relative to the plane but moving at about 250 m/s relative to the ground. \"At rest\" always means at rest relative to something."
+      "claim": "Acceleration can't be negative, because it is just how fast you speed up.",
+      "whyWrong": "Acceleration is a vector. If it points opposite to the chosen positive direction, it is negative. A braking car moving forwards has a negative acceleration."
     }
   ],
   "chapter": [
     {
-      "heading": "Moving compared with what?",
-      "text": "Sitting on a train, you are at rest compared with your seat but moving at 30 m/s compared with the platform. Both are true. A velocity only means something once you say what it is measured against: the **frame of reference**, an observer with a ruler and a clock.\n\nEven \"at rest\" depends on the frame. Earth spins once a day, so a building in Delhi moves at about 410 m/s compared with Earth's axis. We don't notice, because we, the ground and the air all move together. Unless a problem says otherwise, velocities are measured relative to the ground."
+      "heading": "Five quantities",
+      "text": "Think of a scooter speeding up evenly along a straight road. Five quantities describe the trip: the **displacement** $s$ (m), the **initial velocity** $u$ at the start (m/s), the **final velocity** $v$ at the end (m/s), the **acceleration** $a$ (m/s²) and the **time** $t$ (s). \"Uniform acceleration\" means $a$ stays the same all the way.\n\nA problem gives you some of these, often in words: \"starts from rest\" means $u = 0$, \"comes to a stop\" means $v = 0$, and \"falls freely\" means $a = g = 9.8$ m/s² downwards."
     },
     {
-      "heading": "Relative velocity along a line",
-      "text": "Car A drives east at 30 m/s and car B drives east at 20 m/s. From B, A pulls ahead at 10 m/s: the velocity of A relative to B is $v_A - v_B = 30 - 20 = 10$ m/s. From A, B seems to drift backwards at 10 m/s. Give one direction the plus sign and the rule $v_A - v_B$ handles every case.",
+      "heading": "The gradient of a velocity–time graph",
+      "text": "If the scooter goes from 4 m/s to 16 m/s in 6 s, its velocity rises by 2 m/s every second. Plotted against time, the velocity makes a straight line. The steepness of the line, its **gradient**, is the rise divided by the run: $(v - u) / t = 12 / 6 = 2$ m/s². That is the acceleration. Rearranged, $a = \\dfrac{v - u}{t}$ gives the first equation: $v = u + at$.",
       "figure": {
-        "type": "diagram",
-        "view": [
-          -1,
-          -1.2,
-          23,
-          4.2
-        ],
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "label": "velocity v (m/s)"
+        },
         "items": [
           {
             "line": [
               [
-                -1,
-                0
-              ],
-              [
-                23,
-                0
-              ]
-            ],
-            "c": 4,
-            "w": 1.4
-          },
-          {
-            "line": [
-              [
-                -1,
-                2.1
-              ],
-              [
-                23,
-                2.1
-              ]
-            ],
-            "c": 4,
-            "w": 1.4
-          },
-          {
-            "box": [
-              1,
-              2.15,
-              4,
-              1.1
-            ],
-            "c": 1,
-            "fill": true,
-            "label": "A"
-          },
-          {
-            "arrow": [
-              [
-                5.3,
-                2.7
-              ],
-              [
-                11.3,
-                2.7
-              ]
-            ],
-            "c": 1,
-            "label": "30 m/s",
-            "at": "end"
-          },
-          {
-            "box": [
-              1,
-              0.05,
-              4,
-              1.1
-            ],
-            "c": 2,
-            "fill": true,
-            "label": "B"
-          },
-          {
-            "arrow": [
-              [
-                5.3,
-                0.6
-              ],
-              [
-                9.3,
-                0.6
-              ]
-            ],
-            "c": 2,
-            "label": "20 m/s",
-            "at": "end"
-          },
-          {
-            "text": "A relative to B: 30 − 20 = 10 m/s ahead",
-            "at": [
-              11,
-              -0.8
-            ],
-            "c": 3
-          }
-        ],
-        "alt": "Two cars on a two-lane road, both heading right: car A with a longer 30 m/s arrow and car B with a shorter 20 m/s arrow. A note says A moves ahead of B at 10 m/s.",
-        "stretch": true,
-        "caption": "Same direction: the velocities subtract.",
-        "w": 340,
-        "h": 130
-      }
-    },
-    {
-      "heading": "Closing speeds and overtaking",
-      "text": "When two objects move towards each other, the gap shrinks at the **sum** of their speeds: two trains at 25 m/s and 15 m/s approach at 40 m/s, which is why head-on crashes are so violent. When one overtakes another going the same way, the gap closes at the **difference**. In both cases, the time is the gap divided by the relative speed.",
-      "figure": {
-        "type": "diagram",
-        "view": [
-          -1,
-          -1.0,
-          26,
-          3.8
-        ],
-        "items": [
-          {
-            "line": [
-              [
-                -1,
-                0.6
-              ],
-              [
-                26,
-                0.6
-              ]
-            ],
-            "c": 4,
-            "w": 1.4
-          },
-          {
-            "box": [
-              0,
-              0.62,
-              5,
-              1.05
-            ],
-            "c": 1,
-            "fill": true,
-            "label": "train 1"
-          },
-          {
-            "arrow": [
-              [
-                0.5,
-                2.5
+                0,
+                4
               ],
               [
                 6,
-                2.5
+                16
               ]
             ],
-            "c": 1,
-            "label": "25 m/s",
-            "at": "mid"
+            "c": 1
           },
           {
-            "box": [
-              20,
-              0.62,
-              5,
-              1.05
+            "rise": [
+              [
+                0,
+                4
+              ],
+              [
+                6,
+                16
+              ]
             ],
-            "c": 2,
-            "fill": true,
-            "label": "train 2"
+            "run": "t = 6 s",
+            "riseLabel": "v − u = 12 m/s",
+            "c": 2
+          },
+          {
+            "dot": [
+              0,
+              4
+            ],
+            "c": 1
+          },
+          {
+            "text": "u = 4 m/s",
+            "at": [
+              0.2,
+              12.4
+            ],
+            "anchor": "start",
+            "c": 1
           },
           {
             "arrow": [
               [
-                24.5,
-                2.5
+                0.45,
+                11.3
               ],
               [
-                19,
-                2.5
+                0.08,
+                4.9
               ]
             ],
-            "c": 2,
-            "label": "15 m/s",
-            "at": "mid",
-            "side": "right"
+            "c": 1,
+            "w": 1.3
           },
           {
-            "text": "the gap closes at 25 + 15 = 40 m/s",
-            "at": [
-              12.5,
-              -0.55
+            "dot": [
+              6,
+              16
             ],
-            "c": 3
+            "c": 1,
+            "label": "v = 16 m/s",
+            "dx": -80,
+            "dy": -6
           }
         ],
-        "alt": "Two trains on one line heading towards each other: train 1 at 25 m/s from the left and train 2 at 15 m/s from the right; the gap closes at 40 m/s.",
-        "stretch": true,
-        "caption": "Opposite directions: the speeds add.",
+        "alt": "A velocity–time graph: a straight line rising from 4 m/s at 0 s to 16 m/s at 6 s, with a dashed triangle showing a run of 6 s and a rise of 12 m/s.",
+        "caption": "Gradient = rise ÷ run = 12 ÷ 6 = 2 m/s², the acceleration.",
         "w": 340,
-        "h": 110
+        "h": 220
       }
     },
     {
-      "heading": "Two views of one scene",
-      "text": "Watch a passenger walking forwards at 1.5 m/s in a train moving at 20 m/s, first from the platform, then from the train. Switch the frame and the same events look different: from the train, the passenger strolls along and the platform pole slides backwards; from the platform, both the train and the passenger rush forwards.",
+      "heading": "The area is the displacement",
+      "text": "At a steady 10 m/s for 3 s you cover 10 × 3 = 30 m: on a velocity–time graph that is the area of a rectangle. The same holds for any motion: chop it into thin slices, each nearly steady, and every slice's area is velocity × time = the displacement in that slice. So **the area under a velocity–time graph is the displacement**. For uniform acceleration the shape is a trapezium, so $s = \\tfrac{1}{2}(u + v)\\,t$: the average velocity times the time.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 6,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "label": "velocity v (m/s)"
+        },
+        "items": [
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                6,
+                16
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "c": 3,
+            "label": "area = displacement",
+            "at": [
+              3,
+              4
+            ]
+          },
+          {
+            "line": [
+              [
+                0,
+                4
+              ],
+              [
+                6,
+                16
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "The same velocity–time graph with the trapezium under the line shaded and labelled area = displacement.",
+        "caption": "Area = ½(4 + 16) × 6 = 60 m.",
+        "w": 320,
+        "h": 220
+      }
+    },
+    {
+      "heading": "Two more equations",
+      "text": "Put $v = u + at$ into $s = \\tfrac{1}{2}(u + v)\\,t$ and tidy up: $s = ut + \\tfrac{1}{2}at^2$. This is useful when you don't know $v$. Then take $t = (v - u)/a$ from the first equation and put it into $s = \\tfrac{1}{2}(u + v)\\,t$: the brackets multiply out to $v^2 = u^2 + 2as$, an equation without $t$. You don't need to repeat this algebra every time, but it shows the equations are not magic: they all come from one straight-line graph.",
       "explore": {
         "params": [
           {
-            "id": "t",
-            "label": "Time",
+            "id": "u",
+            "label": "Starting velocity u",
             "min": 0,
-            "max": 6,
-            "step": 0.5,
-            "value": 2,
-            "unit": "s"
+            "max": 20,
+            "step": 1,
+            "value": 4,
+            "unit": "m/s"
           },
           {
-            "id": "f",
-            "label": "Frame: 0 = platform, 1 = train",
+            "id": "a",
+            "label": "Acceleration a",
             "min": 0,
-            "max": 1,
+            "max": 4,
+            "step": 0.5,
+            "value": 2,
+            "unit": "m/s²"
+          },
+          {
+            "id": "t",
+            "label": "Time t",
+            "min": 1,
+            "max": 10,
             "step": 1,
-            "value": 0
+            "value": 6,
+            "unit": "s"
           }
         ],
         "figure": {
-          "type": "diagram",
-          "view": [
-            -40,
-            -1.0,
-            165,
-            5.2
-          ],
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "label": "time t (s)"
+          },
+          "y": {
+            "min": 0,
+            "max": 60,
+            "label": "velocity v (m/s)"
+          },
           "items": [
             {
-              "line": [
+              "area": [
                 [
-                  -40,
+                  0,
                   0
                 ],
                 [
-                  165,
+                  0,
+                  "=u"
+                ],
+                [
+                  "=t",
+                  "=u+a*t"
+                ],
+                [
+                  "=t",
                   0
                 ]
               ],
-              "c": 4,
-              "w": 1.4
+              "c": 3
             },
             {
               "line": [
                 [
-                  "=100-f*20*t",
-                  0
+                  0,
+                  "=u"
                 ],
                 [
-                  "=100-f*20*t",
-                  4.2
+                  "=t",
+                  "=u+a*t"
                 ]
-              ],
-              "c": 3,
-              "w": 3,
-              "label": "pole",
-              "at": "end"
-            },
-            {
-              "box": [
-                "=20*t*(1-f)",
-                0.2,
-                40,
-                2
-              ],
-              "c": 1,
-              "fill": true
-            },
-            {
-              "text": "train",
-              "at": [
-                "=20*t*(1-f)+30",
-                0.95
               ],
               "c": 1
             },
             {
               "dot": [
-                "=20*t*(1-f)+5+1.5*t",
-                1.2
+                "=t",
+                "=u+a*t"
               ],
-              "c": 2,
-              "r": 6,
-              "label": "passenger",
+              "c": 1
+            },
+            {
+              "text": "v = {u+a*t} m/s at the end",
               "at": [
-                "=20*t*(1-f)+5+1.5*t",
-                3.0
-              ]
+                0.3,
+                55
+              ],
+              "anchor": "start",
+              "c": 1
             }
           ],
-          "alt": "A train on a track with a passenger inside and a pole on the platform; the positions change with the time and frame sliders.",
-          "stretch": true,
-          "w": 340,
-          "h": 120
+          "alt": "A velocity–time graph whose straight line and shaded area change with the sliders for starting velocity, acceleration and time.",
+          "w": 320,
+          "h": 220
         },
         "readout": [
           {
-            "label": "Passenger's velocity in this frame:",
-            "expr": "1.5+20*(1-f)",
+            "label": "Final velocity v = u + at:",
+            "expr": "u+a*t",
             "unit": "m/s"
           },
           {
-            "label": "Pole's velocity in this frame:",
-            "expr": "-20*f",
-            "unit": "m/s"
+            "label": "Displacement s (the shaded area):",
+            "expr": "u*t+0.5*a*t^2",
+            "unit": "m"
           }
         ],
-        "title": "Switch the frame",
-        "text": "Move the time slider, then switch the frame and move it again."
+        "title": "Change the motion",
+        "text": "Change u, a and t. The line's end is v; the shaded area is s."
       }
     },
     {
-      "heading": "Velocities at right angles",
-      "text": "A boat heading straight across a river is also carried downstream by the current. Its velocity relative to the bank is its velocity relative to the water plus the water's velocity relative to the bank, added tip to tail. If it heads across at 2.4 m/s in a 1.0 m/s current, its speed over the ground is $\\sqrt{2.4^2 + 1.0^2} = 2.6$ m/s. The current doesn't change how long the crossing takes, because it pushes along the river, not across it; it only decides where the boat lands.",
+      "heading": "Choosing an equation",
+      "text": "Each equation links four of the five quantities and leaves one out:\n\n$v = u + at$ has no $s$. $s = ut + \\tfrac{1}{2}at^2$ has no $v$. $v^2 = u^2 + 2as$ has no $t$. $s = \\tfrac{1}{2}(u + v)\\,t$ has no $a$.\n\nSo: write down the three quantities you know, with their signs and units, and the one you want. The fifth is the one you neither know nor need, and the equation that leaves it out is the one to use."
+    },
+    {
+      "heading": "Slowing down",
+      "text": "Choose the direction of motion as positive. A braking car then has a negative acceleration. Stopping means $v = 0$, so $v^2 = u^2 + 2as$ gives $s = \\dfrac{u^2}{2|a|}$. The stopping distance depends on the square of the speed: double the speed and the car needs four times the distance. That is why a small rise in speed near a school matters so much.",
       "figure": {
-        "type": "diagram",
-        "view": [
-          -0.6,
-          -0.6,
-          3.4,
-          3.4
-        ],
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 40,
+          "label": "speed u (m/s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 180,
+          "label": "stopping distance (m)"
+        },
         "items": [
           {
-            "line": [
-              [
-                -0.6,
-                0
-              ],
-              [
-                3.4,
-                0
-              ]
+            "curve": "x^2/10",
+            "c": 2,
+            "label": "braking at 5 m/s²",
+            "at": [
+              6,
+              132
             ],
-            "c": 4,
-            "w": 1.4
+            "anchor": "start"
           },
           {
-            "line": [
-              [
-                -0.6,
-                3.1
-              ],
-              [
-                3.4,
-                3.1
-              ]
-            ],
-            "c": 4,
-            "w": 1.4
-          },
-          {
-            "arrow": [
-              [
-                0,
-                0
-              ],
-              [
-                0,
-                2.4
-              ]
+            "dot": [
+              20,
+              40
             ],
             "c": 1,
-            "label": "2.4 m/s heading",
-            "at": "mid"
+            "label": "40 m",
+            "dx": -38,
+            "dy": -2
           },
           {
-            "arrow": [
-              [
-                0,
-                2.4
-              ],
-              [
-                1.0,
-                2.4
-              ]
+            "dot": [
+              40,
+              160
             ],
-            "c": 2,
-            "label": "1.0 m/s current",
-            "at": "mid"
-          },
-          {
-            "arrow": [
-              [
-                0,
-                0
-              ],
-              [
-                1.0,
-                2.4
-              ]
-            ],
-            "c": 3,
-            "label": "2.6 m/s",
-            "at": "mid",
-            "side": "right"
+            "c": 1,
+            "label": "160 m",
+            "dx": -58,
+            "dy": 4
           }
         ],
-        "alt": "A river between two banks. The boat's 2.4 m/s heading arrow points straight across; the 1.0 m/s current arrow starts at its tip and points downstream; the 2.6 m/s resultant runs from the start to the end.",
-        "caption": "Heading + current = velocity over the ground.",
-        "w": 240,
-        "h": 200
+        "alt": "A curve of stopping distance against speed for braking at 5 m/s², rising more and more steeply: 40 m at 20 m/s and 160 m at 40 m/s.",
+        "caption": "Stopping distance grows with the square of the speed.",
+        "w": 320,
+        "h": 220
       }
     },
     {
-      "heading": "Choosing a frame",
-      "text": "Any frame moving at a steady velocity gives correct answers, so pick the one that makes the problem easiest. To find when a car catches a lorry, sit in the lorry's frame: the lorry is at rest and the car creeps up at the difference of their speeds. Drop a ball in a smoothly moving train and, in the train's frame, it simply falls straight down, just as it would on the platform."
+      "heading": "When the equations work",
+      "text": "All of this assumes the acceleration stays constant. A stone falling a few metres, a car speeding up evenly or braking hard on a dry road fit well. A car in stop-start traffic, or a skydiver whose air resistance grows as she speeds up, do not: their velocity–time graphs are not straight lines. For those you go back to the graph itself, and the area and gradient still work."
     }
   ],
   "workedExamples": [
     {
-      "title": "Overtaking a lorry",
-      "situation": "A car at 30 m/s is 20 m behind a lorry doing 22 m/s. To overtake safely it must end up 20 m ahead of the lorry. How long does the overtaking take?",
+      "title": "A scooter pulls away",
+      "situation": "A scooter starts from rest and accelerates at 2 m/s² for 6 s. How fast is it going, and how far has it travelled?",
       "steps": [
         {
           "kind": "plan",
-          "text": "Work in the lorry's frame. There the lorry is still and the car approaches at the relative speed."
+          "text": "List what you know: $u = 0$ (from rest), $a = 2$ m/s², $t = 6$ s. You want $v$ and $s$."
         },
         {
           "kind": "draw",
-          "text": "In the lorry's frame the car must move from 20 m behind to 20 m ahead.",
+          "text": "Sketch the velocity–time graph: a straight line from 0 up to $v$ at 6 s.",
           "figure": {
-            "type": "diagram",
-            "view": [
-              -27,
-              -1.4,
-              27,
-              3.6
-            ],
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 6,
+              "label": "time t (s)"
+            },
+            "y": {
+              "min": 0,
+              "max": 14,
+              "label": "velocity v (m/s)"
+            },
             "items": [
               {
-                "line": [
+                "area": [
                   [
-                    -27,
+                    0,
                     0
-                  ],
-                  [
-                    27,
-                    0
-                  ]
-                ],
-                "c": 4,
-                "w": 1.4
-              },
-              {
-                "box": [
-                  -4,
-                  0.05,
-                  8,
-                  1.1
-                ],
-                "c": 2,
-                "fill": true,
-                "label": "lorry"
-              },
-              {
-                "box": [
-                  -23,
-                  0.05,
-                  6,
-                  1.1
-                ],
-                "c": 1,
-                "fill": true,
-                "label": "car"
-              },
-              {
-                "text": "now",
-                "at": [
-                  -20,
-                  -0.85
-                ],
-                "c": 1
-              },
-              {
-                "box": [
-                  17,
-                  0.05,
-                  6,
-                  1.1
-                ],
-                "c": 1,
-                "fill": true,
-                "label": "car"
-              },
-              {
-                "text": "after",
-                "at": [
-                  20,
-                  -0.85
-                ],
-                "c": 1
-              },
-              {
-                "arrow": [
-                  [
-                    -20,
-                    2.3
-                  ],
-                  [
-                    20,
-                    2.3
-                  ]
-                ],
-                "c": 3,
-                "label": "40 m to gain",
-                "at": "mid"
-              }
-            ],
-            "alt": "In the lorry's frame: the lorry in the middle, the car's position 20 m behind it, and its position 20 m ahead, with a 40 m arrow between them.",
-            "stretch": true,
-            "w": 320,
-            "h": 110
-          }
-        },
-        {
-          "kind": "choose",
-          "text": "Relative speed $= 30 - 22 = 8$ m/s; time $=$ gap $\\div$ relative speed."
-        },
-        {
-          "kind": "solve",
-          "text": "Gap to gain $= 20 + 20 = 40$ m (the lorry's length is ignored here). Time $= 40 \\div 8 = 5$ s."
-        },
-        {
-          "kind": "check",
-          "text": "In 5 s the car travels $30 \\times 5 = 150$ m and the lorry $22 \\times 5 = 110$ m: the car gains 40 m, as needed. 150 m of clear road is a lot, which is why overtaking needs care."
-        }
-      ],
-      "answer": "5 s",
-      "commonSlip": "Dividing by 30 m/s, the car's speed relative to the road, instead of the 8 m/s relative to the lorry."
-    },
-    {
-      "title": "Two trains approaching",
-      "situation": "Two trains on parallel tracks are 2 km apart and approach each other at 25 m/s and 15 m/s. When and where do they pass?",
-      "steps": [
-        {
-          "kind": "plan",
-          "text": "The gap closes at the sum of the speeds. Find the time, then how far one train travels in that time."
-        },
-        {
-          "kind": "draw",
-          "text": "Draw the two trains with their arrows pointing at each other, 2000 m apart.",
-          "figure": {
-            "type": "diagram",
-            "view": [
-              -1,
-              -1.0,
-              26,
-              3.8
-            ],
-            "items": [
-              {
-                "line": [
-                  [
-                    -1,
-                    0.6
-                  ],
-                  [
-                    26,
-                    0.6
-                  ]
-                ],
-                "c": 4,
-                "w": 1.4
-              },
-              {
-                "box": [
-                  0,
-                  0.62,
-                  5,
-                  1.05
-                ],
-                "c": 1,
-                "fill": true,
-                "label": "train 1"
-              },
-              {
-                "arrow": [
-                  [
-                    0.5,
-                    2.5
                   ],
                   [
                     6,
-                    2.5
+                    12
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    12
                   ]
                 ],
                 "c": 1,
-                "label": "25 m/s",
-                "at": "mid"
+                "label": "v = ?",
+                "at": "end"
+              }
+            ],
+            "alt": "A velocity–time graph: a straight line from zero rising to an unknown final velocity at 6 s, with the triangle under it shaded.",
+            "w": 280,
+            "h": 190
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "For $v$: $v = u + at$ (no $s$ needed). For $s$: $s = ut + \\tfrac12 at^2$ (no $v$ needed)."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = 0 + 2 \\times 6 = 12$ m/s. $s = 0 \\times 6 + \\tfrac12 \\times 2 \\times 6^2 = 36$ m."
+        },
+        {
+          "kind": "check",
+          "text": "Units: m/s and m. The average velocity is $(0 + 12)/2 = 6$ m/s, and 6 m/s × 6 s = 36 m, which agrees with the triangle's area."
+        }
+      ],
+      "answer": "12 m/s, after 36 m",
+      "commonSlip": "Writing $\\tfrac12 \\times 2 \\times 6 = 6$ m by forgetting to square the time."
+    },
+    {
+      "title": "Stopping distance",
+      "situation": "A car at 25 m/s brakes with an acceleration of −5 m/s² until it stops. How far does it travel while braking, and how long does it take?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Take the direction of motion as positive. $u = 25$ m/s, $v = 0$ (stops), $a = -5$ m/s². You want $s$ and $t$."
+        },
+        {
+          "kind": "draw",
+          "text": "The velocity falls in a straight line to zero.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 6,
+              "label": "time t (s)"
+            },
+            "y": {
+              "min": 0,
+              "max": 30,
+              "label": "velocity v (m/s)"
+            },
+            "items": [
+              {
+                "area": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    25
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "c": 3
               },
               {
-                "box": [
-                  20,
-                  0.62,
-                  5,
-                  1.05
+                "line": [
+                  [
+                    0,
+                    25
+                  ],
+                  [
+                    5,
+                    0
+                  ]
                 ],
                 "c": 2,
-                "fill": true,
-                "label": "train 2"
+                "label": "braking",
+                "at": "mid"
+              }
+            ],
+            "alt": "A velocity–time graph: a straight line falling from 25 m/s at 0 s to zero at 5 s, with the triangle under it shaded.",
+            "w": 280,
+            "h": 190
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Without $t$: $v^2 = u^2 + 2as$. For the time: $v = u + at$."
+        },
+        {
+          "kind": "solve",
+          "text": "$0 = 25^2 + 2(-5)s$, so $10s = 625$ and $s = 62.5$ m. Then $0 = 25 - 5t$, so $t = 5$ s."
+        },
+        {
+          "kind": "check",
+          "text": "Average velocity $(25 + 0)/2 = 12.5$ m/s for 5 s gives 62.5 m. The distance is positive, as it should be for a car moving forwards."
+        }
+      ],
+      "answer": "62.5 m, taking 5 s",
+      "commonSlip": "Using $a = +5$ m/s²: the equation then has no sensible answer, because a car cannot stop while speeding up."
+    },
+    {
+      "title": "A ball thrown upwards",
+      "situation": "A ball is thrown straight up at 14.7 m/s. How high does it go? Take $g = 9.8$ m/s².",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Take up as positive. $u = +14.7$ m/s, $a = -9.8$ m/s² (gravity pulls down), and at the top the ball stops for an instant, so $v = 0$. You want $s$."
+        },
+        {
+          "kind": "draw",
+          "text": "Its upward velocity falls steadily to zero at the top.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 2,
+              "label": "time t (s)"
+            },
+            "y": {
+              "min": 0,
+              "max": 16,
+              "label": "velocity v (m/s)"
+            },
+            "items": [
+              {
+                "area": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    14.7
+                  ],
+                  [
+                    1.5,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    14.7
+                  ],
+                  [
+                    1.5,
+                    0
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "dot": [
+                  1.5,
+                  0
+                ],
+                "c": 2,
+                "label": "top",
+                "dy": -6
+              }
+            ],
+            "alt": "A velocity–time graph: velocity falling in a straight line from 14.7 m/s to zero at 1.5 s, where the ball reaches the top.",
+            "w": 280,
+            "h": 190
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "No time is given or wanted: $v^2 = u^2 + 2as$."
+        },
+        {
+          "kind": "solve",
+          "text": "$0 = 14.7^2 + 2(-9.8)s$, so $s = \\dfrac{216.09}{19.6} \\approx 11.0$ m."
+        },
+        {
+          "kind": "check",
+          "text": "It takes $14.7 / 9.8 = 1.5$ s to stop, at an average of 7.35 m/s: $7.35 \\times 1.5 \\approx 11.0$ m. A throw that reaches the height of a three-storey building is believable."
+        }
+      ],
+      "answer": "About 11.0 m",
+      "commonSlip": "Taking $a = +9.8$ m/s² while also taking up as positive. Gravity points down, so with up positive, $a$ is negative."
+    },
+    {
+      "title": "A train pulls into a station",
+      "situation": "A train at 20 m/s brakes steadily and stops in 200 m. What is its acceleration?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Direction of motion positive: $u = 20$ m/s, $v = 0$, $s = 200$ m. You want $a$."
+        },
+        {
+          "kind": "draw",
+          "text": "The train slows from 20 m/s to rest over 200 m of track.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -12,
+              -0.9,
+              212,
+              3.4
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    200,
+                    1
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "dot": [
+                  0,
+                  1
+                ],
+                "c": 1
               },
               {
                 "arrow": [
                   [
-                    24.5,
-                    2.5
+                    0,
+                    2.2
                   ],
                   [
-                    19,
-                    2.5
+                    60,
+                    2.2
                   ]
                 ],
-                "c": 2,
-                "label": "15 m/s",
-                "at": "mid",
-                "side": "right"
+                "c": 1,
+                "label": "20 m/s",
+                "at": "mid"
               },
               {
-                "text": "2000 m apart",
+                "dot": [
+                  200,
+                  1
+                ],
+                "c": 2,
+                "label": "stops",
                 "at": [
-                  12.5,
-                  -0.55
+                  200,
+                  1.9
+                ]
+              },
+              {
+                "text": "200 m of track",
+                "at": [
+                  100,
+                  -0.2
                 ]
               }
             ],
-            "alt": "Two trains 2000 m apart moving towards each other, at 25 m/s and 15 m/s.",
+            "alt": "A straight track 200 m long with the train's 20 m/s velocity arrow at the start and a mark where it stops.",
             "stretch": true,
             "w": 320,
             "h": 110
@@ -722,778 +814,638 @@
         },
         {
           "kind": "choose",
-          "text": "Closing speed $= 25 + 15 = 40$ m/s; time $= 2000 \\div 40$."
+          "text": "No time is involved: $v^2 = u^2 + 2as$."
         },
         {
           "kind": "solve",
-          "text": "$t = 2000 \\div 40 = 50$ s. The faster train goes $25 \\times 50 = 1250$ m from its start."
+          "text": "$0 = 20^2 + 2a \\times 200$, so $400a = -400$ and $a = -1$ m/s²."
         },
         {
           "kind": "check",
-          "text": "The slower train goes $15 \\times 50 = 750$ m, and $1250 + 750 = 2000$ m: the full gap."
+          "text": "The minus sign means the acceleration points backwards: the train is slowing down. Check: stopping takes $20 / 1 = 20$ s at an average of 10 m/s, which is 200 m."
         }
       ],
-      "answer": "After 50 s, 1250 m from the faster train's start"
-    },
-    {
-      "title": "A boat crossing a river",
-      "situation": "A boat heads straight across a river 60 m wide at 2.4 m/s relative to the water. The current flows at 1.0 m/s. How long does the crossing take, how far downstream does the boat land, and what is its speed over the ground?",
-      "steps": [
-        {
-          "kind": "plan",
-          "text": "Treat the across and downstream motions separately: the current only acts along the river."
-        },
-        {
-          "kind": "draw",
-          "text": "Draw the heading across and the current along the river, tip to tail.",
-          "figure": {
-            "type": "diagram",
-            "view": [
-              -0.6,
-              -0.6,
-              3.4,
-              3.2
-            ],
-            "items": [
-              {
-                "line": [
-                  [
-                    -0.6,
-                    0
-                  ],
-                  [
-                    3.4,
-                    0
-                  ]
-                ],
-                "c": 4,
-                "w": 1.4
-              },
-              {
-                "line": [
-                  [
-                    -0.6,
-                    2.8
-                  ],
-                  [
-                    3.4,
-                    2.8
-                  ]
-                ],
-                "c": 4,
-                "w": 1.4
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    0,
-                    2.4
-                  ]
-                ],
-                "c": 1,
-                "label": "2.4 m/s",
-                "at": "mid"
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    2.4
-                  ],
-                  [
-                    1.0,
-                    2.4
-                  ]
-                ],
-                "c": 2,
-                "label": "1.0 m/s",
-                "at": "end"
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    1.0,
-                    2.4
-                  ]
-                ],
-                "c": 3,
-                "label": "?",
-                "at": "mid",
-                "side": "right"
-              }
-            ],
-            "alt": "A river with the boat's 2.4 m/s heading across, the 1.0 m/s current from its tip, and the unknown resultant.",
-            "w": 240,
-            "h": 200
-          }
-        },
-        {
-          "kind": "choose",
-          "text": "Crossing time $= 60 \\div 2.4$; downstream drift $=$ current $\\times$ time; ground speed by Pythagoras."
-        },
-        {
-          "kind": "solve",
-          "text": "$t = 60 \\div 2.4 = 25$ s. Drift $= 1.0 \\times 25 = 25$ m downstream. Speed $= \\sqrt{2.4^2 + 1.0^2} = \\sqrt{6.76} = 2.6$ m/s."
-        },
-        {
-          "kind": "check",
-          "text": "Distance over the ground $= 2.6 \\times 25 = 65$ m, and $\\sqrt{60^2 + 25^2} = 65$ m. The two ways agree."
-        }
-      ],
-      "answer": "25 s; 25 m downstream; 2.6 m/s",
-      "commonSlip": "Thinking the current makes the crossing take longer. It only carries the boat sideways."
-    },
-    {
-      "title": "A moving walkway",
-      "situation": "At an airport, a walkway 50 m long moves at 1.2 m/s. Meena walks along it at 1.3 m/s relative to the walkway. How long does she take to reach the end?",
-      "steps": [
-        {
-          "kind": "plan",
-          "text": "Find her velocity relative to the ground, then the time for 50 m."
-        },
-        {
-          "kind": "draw",
-          "text": "Her velocity relative to the walkway and the walkway's velocity point the same way.",
-          "figure": {
-            "type": "diagram",
-            "view": [
-              -1,
-              -0.8,
-              13,
-              2.6
-            ],
-            "items": [
-              {
-                "box": [
-                  0,
-                  0,
-                  12,
-                  0.5
-                ],
-                "c": 4,
-                "fill": true
-              },
-              {
-                "arrow": [
-                  [
-                    1,
-                    1.1
-                  ],
-                  [
-                    6.2,
-                    1.1
-                  ]
-                ],
-                "c": 2,
-                "label": "1.2 m/s walkway",
-                "at": "mid"
-              },
-              {
-                "arrow": [
-                  [
-                    6.2,
-                    1.1
-                  ],
-                  [
-                    11.8,
-                    1.1
-                  ]
-                ],
-                "c": 1,
-                "label": "1.3 m/s walking",
-                "at": "mid"
-              }
-            ],
-            "alt": "A walkway with two arrows end to end, both pointing right: 1.2 m/s for the walkway and 1.3 m/s for Meena's walking.",
-            "w": 320,
-            "h": 100
-          }
-        },
-        {
-          "kind": "choose",
-          "text": "Same direction, so the velocities add: $v = 1.2 + 1.3$. Then $t = 50 \\div v$."
-        },
-        {
-          "kind": "solve",
-          "text": "$v = 2.5$ m/s relative to the ground, so $t = 50 \\div 2.5 = 20$ s."
-        },
-        {
-          "kind": "check",
-          "text": "Walking on the floor at 1.3 m/s would take $50 \\div 1.3 \\approx 38$ s, so the walkway nearly halves the time. Sensible."
-        }
-      ],
-      "answer": "20 s",
+      "answer": "−1 m/s² (1 m/s² of deceleration)",
       "yourTurn": {
         "after": 3,
         "problem": {
-          "id": "g9-w04-y1",
+          "id": "g9-w02-y1",
           "type": "numeric",
-          "difficulty": 1,
-          "topic": "kin.relative",
-          "outcome": "o2",
-          "prompt": "Finish it: how long does Meena take to reach the end?",
+          "difficulty": 2,
+          "topic": "kin.suvat",
+          "outcome": "o3",
+          "prompt": "Finish the calculation: what is the train's acceleration?",
           "answer": {
-            "value": 20,
-            "unit": "s",
+            "value": -1,
+            "unit": "m/s^2",
             "tolerance": 0.02
           },
-          "check": "50/(1.2+1.3)",
+          "check": "(0-20^2)/(2*200)",
           "hints": [
-            "Her speed over the ground is $1.2 + 1.3$.",
-            "That is 2.5 m/s.",
-            "Time = distance ÷ speed.",
-            "$t = 50 \\div 2.5 = 20$ s."
+            "Put the numbers into $v^2 = u^2 + 2as$.",
+            "$0 = 20^2 + 2 \\times a \\times 200$.",
+            "That is $0 = 400 + 400a$. Solve for $a$.",
+            "$400a = -400$, so $a = -1$ m/s²: 1 m/s² against the motion."
           ],
-          "solution": "$50 \\div 2.5 = 20$ s."
+          "solution": "$0 = 400 + 400a$, so $a = -1$ m/s²."
         }
       }
     }
   ],
   "problems": [
     {
-      "id": "g9-w04-p1",
+      "id": "g9-w02-p1",
       "type": "choice",
       "difficulty": 1,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o1",
-      "prompt": "A passenger sits still in a train moving at 25 m/s. Which statement is correct?",
+      "prompt": "A cyclist starts from rest and reaches 8 m/s in 4 s. Which quantities does this give you?",
       "options": [
         {
-          "text": "At rest relative to the train; 25 m/s relative to the ground",
+          "text": "$u = 0$, $v = 8$ m/s, $t = 4$ s",
           "correct": true,
-          "feedback": "Yes: both are true, in different frames."
+          "feedback": "Yes. \"From rest\" gives $u = 0$."
         },
         {
-          "text": "At rest relative to both the train and the ground",
-          "feedback": "At rest relative to the train only.",
-          "misconception": "If something is not moving relative to you, it is not moving at all."
+          "text": "$u = 8$ m/s, $v = 0$, $t = 4$ s",
+          "feedback": "That swaps the start and the end. She starts at rest."
         },
         {
-          "text": "Moving at 25 m/s relative to the train and the ground",
-          "feedback": "Relative to the train she isn't moving."
+          "text": "$s = 8$ m, $t = 4$ s",
+          "feedback": "8 m/s is a velocity, not a displacement."
         },
         {
-          "text": "At rest relative to the train; 50 m/s relative to the ground",
-          "feedback": "She moves with the train, at 25 m/s, not twice that."
+          "text": "$a = 8$ m/s², $t = 4$ s",
+          "feedback": "8 m/s is a velocity; the acceleration is not given directly."
         }
       ],
       "hints": [
-        "Ask: relative to what?",
-        "Compared with her seat, does she move?",
-        "Compared with the platform, how fast does she go?",
-        "At rest relative to the train; 25 m/s relative to the ground."
+        "Which words tell you the starting velocity?",
+        "\"From rest\" means $u = 0$.",
+        "The unit of 8 tells you which quantity it is: m/s is a velocity.",
+        "$u = 0$, $v = 8$ m/s and $t = 4$ s."
       ],
-      "solution": "At rest relative to the train, 25 m/s relative to the ground.",
+      "solution": "\"Starts from rest\" gives $u = 0$; she reaches $v = 8$ m/s after $t = 4$ s.",
       "day": 1
     },
     {
-      "id": "g9-w04-p2",
+      "id": "g9-w02-p2",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Two cyclists ride the same way along a straight road, at 8 m/s and 5 m/s. How fast does the gap between them grow?",
-      "answer": {
-        "value": 3,
-        "unit": "m/s",
-        "tolerance": 0.02
-      },
-      "check": "8-5",
-      "hints": [
-        "Same direction: subtract.",
-        "Relative velocity $= v_A - v_B$.",
-        "$8 - 5$.",
-        "3 m/s."
-      ],
-      "solution": "$8 - 5 = 3$ m/s.",
-      "day": 1
-    },
-    {
-      "id": "g9-w04-p3",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Two cars drive towards each other at 15 m/s and 20 m/s. At what speed does the gap between them close?",
-      "answer": {
-        "value": 35,
-        "unit": "m/s",
-        "tolerance": 0.02
-      },
-      "check": "15+20",
-      "hints": [
-        "Opposite directions: the gap closes at the sum.",
-        "Take one direction as positive: $+15$ and $-20$.",
-        "Relative velocity $= 15 - (-20)$.",
-        "35 m/s."
-      ],
-      "solution": "$15 + 20 = 35$ m/s.",
-      "day": 1
-    },
-    {
-      "id": "g9-w04-p4",
-      "type": "vector",
-      "difficulty": 2,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Car A drives east at 5 m/s and car B drives east at 2 m/s (1 square = 1 m/s). Draw the velocity of A relative to B, starting at the green dot.",
-      "grid": {
-        "min": [
-          -4,
-          -1
-        ],
-        "max": [
-          7,
-          3
-        ],
-        "step": 1,
-        "unit": "m/s",
-        "names": [
-          "east",
-          "west",
-          "north",
-          "south"
-        ]
-      },
-      "answer": {
-        "x": 3,
-        "y": 0,
-        "tol": 0.01
-      },
-      "hints": [
-        "The velocity of A relative to B is $v_A - v_B$.",
-        "Both point east, so subtract the sizes.",
-        "$5 - 2 = 3$ m/s east.",
-        "Draw an arrow 3 squares east."
-      ],
-      "solution": "$v_A - v_B = 5 - 2 = 3$ m/s east.",
-      "given": [
-        {
-          "from": [
-            0,
-            2
-          ],
-          "to": [
-            5,
-            2
-          ],
-          "label": "A: 5 m/s",
-          "c": 1
-        },
-        {
-          "from": [
-            0,
-            1
-          ],
-          "to": [
-            2,
-            1
-          ],
-          "label": "B: 2 m/s",
-          "c": 2
-        }
-      ],
-      "wrongs": [
-        {
-          "x": 7,
-          "y": 0,
-          "feedback": "Same direction: subtract, don't add."
-        },
-        {
-          "x": -3,
-          "y": 0,
-          "feedback": "That is B relative to A. You want A relative to B."
-        }
-      ],
-      "alt": "A grid with car A's 5 m/s arrow and car B's 2 m/s arrow, both pointing east.",
-      "day": 1
-    },
-    {
-      "id": "g9-w04-p5",
-      "type": "choice",
-      "difficulty": 2,
-      "topic": "kin.relative",
-      "outcome": "o1",
-      "prompt": "Delhi moves at about 410 m/s as Earth spins. Why don't you feel this motion?",
-      "options": [
-        {
-          "text": "The ground and air move with you, so you are at rest relative to them",
-          "correct": true,
-          "feedback": "Yes: you only notice motion relative to your surroundings, and changes in it."
-        },
-        {
-          "text": "Earth spins far too slowly for anyone standing on it to notice the motion",
-          "feedback": "410 m/s is faster than a jet airliner."
-        },
-        {
-          "text": "Gravity holds you down, which cancels out the motion",
-          "feedback": "Gravity pulls you down; it doesn't cancel your velocity."
-        },
-        {
-          "text": "Only places on the equator move as Earth spins",
-          "feedback": "Every place except the poles moves as Earth turns."
-        }
-      ],
-      "hints": [
-        "Relative to what do you judge your own motion?",
-        "Your surroundings: the ground, buildings and air.",
-        "Do they move with you?",
-        "Everything around you moves together, so you are at rest relative to it."
-      ],
-      "solution": "Everything around you moves with you, so relative to your surroundings you are at rest.",
-      "day": 1
-    },
-    {
-      "id": "g9-w04-p6",
-      "type": "numeric",
-      "difficulty": 3,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "A 200 m long passenger train at 20 m/s overtakes a 100 m long goods train at 15 m/s on a parallel track. How long does the overtaking take, from the passenger train's front reaching the goods train's back until its back passes the goods train's front?",
-      "answer": {
-        "value": 60,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "(200+100)/(20-15)",
-      "hints": [
-        "Work in the goods train's frame.",
-        "There the passenger train moves at $20 - 15 = 5$ m/s.",
-        "It must travel its own length plus the goods train's: $200 + 100 = 300$ m.",
-        "$t = 300 \\div 5 = 60$ s."
-      ],
-      "solution": "Relative speed 5 m/s; it must move 300 m relative to the goods train: 60 s.",
-      "day": 1,
-      "challenge": true
-    },
-    {
-      "id": "g9-w04-p7",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "A bus at 18 m/s must gain 24 m on a cyclist riding the same way at 6 m/s to pass her safely. How long does that take?",
-      "answer": {
-        "value": 2,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "24/(18-6)",
-      "hints": [
-        "Use the cyclist's frame.",
-        "Relative speed $= 18 - 6 = 12$ m/s.",
-        "Time = gap ÷ relative speed.",
-        "$24 \\div 12 = 2$ s."
-      ],
-      "solution": "$24 \\div (18 - 6) = 2$ s.",
-      "day": 2
-    },
-    {
-      "id": "g9-w04-p8",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Two trains on parallel tracks are 3 km apart and move towards each other at 20 m/s and 30 m/s. After how long do they meet?",
-      "answer": {
-        "value": 60,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "3000/(20+30)",
-      "hints": [
-        "Closing speed: add, because they move towards each other.",
-        "$20 + 30 = 50$ m/s.",
-        "Gap $= 3000$ m.",
-        "$3000 \\div 50 = 60$ s."
-      ],
-      "solution": "$3000 \\div 50 = 60$ s.",
-      "day": 2
-    },
-    {
-      "id": "g9-w04-p9",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o3",
-      "prompt": "A boat heads straight across a river at 1.2 m/s relative to the water, and the current flows at 0.5 m/s. What is the boat's speed relative to the bank?",
+      "prompt": "A bus moving at 5 m/s accelerates at 1.5 m/s² for 6 s. What is its velocity at the end?",
       "answer": {
-        "value": 1.3,
+        "value": 14,
         "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "sqrt(1.2^2+0.5^2)",
+      "check": "5+1.5*6",
       "hints": [
-        "The heading and the current are at right angles.",
-        "Add them tip to tail and use Pythagoras.",
-        "$\\sqrt{1.2^2 + 0.5^2} = \\sqrt{1.69}$.",
-        "1.3 m/s."
+        "You know $u$, $a$ and $t$, and want $v$.",
+        "Use $v = u + at$.",
+        "$v = 5 + 1.5 \\times 6$.",
+        "$v = 5 + 9 = 14$ m/s."
       ],
-      "solution": "$\\sqrt{1.44 + 0.25} = \\sqrt{1.69} = 1.3$ m/s.",
-      "day": 2
+      "solution": "$v = u + at = 5 + 1.5 \\times 6 = 14$ m/s.",
+      "day": 1
     },
     {
-      "id": "g9-w04-p10",
+      "id": "g9-w02-p3",
       "type": "multi",
-      "prompt": "A boat heads straight across a river 48 m wide at 1.2 m/s relative to the water, while the current flows downstream at 0.5 m/s.",
-      "day": 2,
+      "prompt": "The graph shows a car's velocity during 5 s.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                12
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: a straight line from 2 m/s at 0 s to 12 m/s at 5 s.",
+        "w": 320,
+        "h": 220
+      },
+      "day": 1,
       "parts": [
         {
-          "id": "g9-w04-p10a",
+          "id": "g9-w02-p3a",
           "type": "numeric",
-          "difficulty": 2,
-          "topic": "kin.relative",
-          "outcome": "o3",
-          "prompt": "How long does the crossing take?",
+          "difficulty": 1,
+          "topic": "kin.suvat",
+          "outcome": "o2",
+          "prompt": "What is the car's acceleration?",
           "answer": {
-            "value": 40,
-            "unit": "s",
+            "value": 2,
+            "unit": "m/s^2",
             "tolerance": 0.02
           },
-          "check": "48/1.2",
+          "check": "(12-2)/5",
           "hints": [
-            "Only the across part of the velocity gets it over.",
-            "Across speed $= 1.2$ m/s.",
-            "$48 \\div 1.2$.",
-            "40 s."
+            "Acceleration is the gradient of the velocity–time graph.",
+            "Read the velocity at the start and the end: 2 m/s and 12 m/s.",
+            "Gradient $= (12 - 2) \\div 5$.",
+            "$a = 10 \\div 5 = 2$ m/s²."
           ],
-          "solution": "$48 \\div 1.2 = 40$ s."
+          "solution": "Gradient $= (12 - 2)/5 = 2$ m/s²."
         },
         {
-          "id": "g9-w04-p10b",
+          "id": "g9-w02-p3b",
           "type": "numeric",
           "difficulty": 2,
-          "topic": "kin.relative",
-          "outcome": "o3",
-          "prompt": "How far downstream does it land?",
+          "topic": "kin.suvat",
+          "outcome": "o2",
+          "prompt": "How far does the car travel in the 5 s?",
           "answer": {
-            "value": 20,
+            "value": 35,
             "unit": "m",
             "tolerance": 0.02
           },
-          "check": "0.5*48/1.2",
+          "check": "0.5*(2+12)*5",
           "hints": [
-            "The current carries it for the whole crossing.",
-            "Drift = current × time.",
-            "$0.5 \\times 40$.",
-            "20 m downstream."
+            "Displacement is the area under the velocity–time graph.",
+            "The shape is a trapezium with parallel sides 2 and 12, and width 5.",
+            "Area $= \\tfrac12 (2 + 12) \\times 5$.",
+            "Area $= 7 \\times 5 = 35$ m."
           ],
-          "solution": "$0.5 \\times 40 = 20$ m downstream."
+          "solution": "Area $= \\tfrac12(2 + 12) \\times 5 = 35$ m."
         }
       ]
     },
     {
-      "id": "g9-w04-p11",
-      "type": "spot",
-      "difficulty": 2,
-      "topic": "kin.relative",
+      "id": "g9-w02-p4",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "kin.suvat",
       "outcome": "o2",
-      "prompt": "Two cars approach each other at 20 m/s and 25 m/s. Which line of Raj's working is wrong?",
-      "lines": [
-        "The cars move in opposite directions.",
-        "I take the first car's direction as positive: $+20$ and $-25$.",
-        "Closing speed $= 25 - 20 = 5$ m/s.",
-        "So the gap closes at 5 m/s."
+      "prompt": "Why is the area under a velocity–time graph equal to the displacement?",
+      "options": [
+        {
+          "text": "Each thin slice has area velocity × time: the displacement in that slice",
+          "correct": true,
+          "feedback": "Yes. Adding all the slices adds all the small displacements."
+        },
+        {
+          "text": "The line is always straight, so the shape is a simple triangle or trapezium",
+          "feedback": "The area works for curved graphs too."
+        },
+        {
+          "text": "The graph starts at zero, so the area counts all the motion from the start",
+          "feedback": "It works even when the graph starts above zero."
+        },
+        {
+          "text": "Each slice of area is acceleration × time, which gives the displacement",
+          "feedback": "Acceleration × time is a change of velocity, not a displacement."
+        }
       ],
-      "wrong": 2,
-      "feedback": "Line 3 subtracts. For opposite directions the closing speed is $20 - (-25) = 45$ m/s.",
       "hints": [
-        "Do the speeds add or subtract when the cars approach each other?",
-        "Use the signs from line 2.",
-        "$v_A - v_B = 20 - (-25)$.",
-        "Line 3 is wrong: the closing speed is 45 m/s."
+        "What does the area of a rectangle on these axes represent?",
+        "Height × width = velocity × time.",
+        "Velocity × time over a short time is a displacement.",
+        "Each slice's area is the displacement in that slice, so the total area is the total displacement."
       ],
-      "solution": "Line 3: approaching cars close at $20 + 25 = 45$ m/s.",
+      "solution": "Each thin slice has area velocity × time, the displacement in that slice; together they make the whole displacement.",
+      "day": 1
+    },
+    {
+      "id": "g9-w02-p5",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "A car speeds up evenly from 10 m/s to 20 m/s in 8 s. How far does it travel in that time?",
+      "answer": {
+        "value": 120,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*(10+20)*8",
+      "hints": [
+        "You know $u$, $v$ and $t$, and want $s$.",
+        "Use $s = \\tfrac12 (u + v) t$, which needs no $a$.",
+        "$s = \\tfrac12 (10 + 20) \\times 8$.",
+        "$s = 15 \\times 8 = 120$ m."
+      ],
+      "solution": "$s = \\tfrac12(u + v)t = \\tfrac12(10 + 20) \\times 8 = 120$ m.",
+      "day": 1
+    },
+    {
+      "id": "g9-w02-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.suvat",
+      "outcome": "o2",
+      "prompt": "The graph shows a short metro journey. How far apart are the two stations?",
+      "answer": {
+        "value": 114,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*12*4+12*6+0.5*12*3",
+      "hints": [
+        "The displacement is the total area under the graph.",
+        "Split it into a triangle (0–4 s), a rectangle (4–10 s) and a triangle (10–13 s).",
+        "Areas: $\\tfrac12 \\times 4 \\times 12 = 24$, $6 \\times 12 = 72$ and $\\tfrac12 \\times 3 \\times 12 = 18$.",
+        "Total $= 24 + 72 + 18 = 114$ m."
+      ],
+      "solution": "Triangle + rectangle + triangle: $24 + 72 + 18 = 114$ m.",
+      "day": 1,
+      "challenge": true,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 14,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                13,
+                0
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: rising from 0 to 12 m/s in 4 s, steady at 12 m/s until 10 s, then falling to 0 at 13 s.",
+        "w": 320,
+        "h": 220
+      }
+    },
+    {
+      "id": "g9-w02-p7",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "A cart starts from rest and accelerates at 4 m/s² for 5 s. How far does it travel?",
+      "answer": {
+        "value": 50,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*4*5^2",
+      "hints": [
+        "List: $u = 0$, $a = 4$ m/s², $t = 5$ s; you want $s$.",
+        "Use $s = ut + \\tfrac12 at^2$.",
+        "$s = 0 + \\tfrac12 \\times 4 \\times 5^2$.",
+        "$s = 2 \\times 25 = 50$ m."
+      ],
+      "solution": "$s = ut + \\tfrac12 at^2 = 0 + \\tfrac12 \\times 4 \\times 25 = 50$ m.",
       "day": 2
     },
     {
-      "id": "g9-w04-p12",
+      "id": "g9-w02-p8",
       "type": "numeric",
-      "difficulty": 3,
-      "topic": "kin.relative",
+      "difficulty": 2,
+      "topic": "kin.suvat",
       "outcome": "o3",
-      "prompt": "A plane heads north at 160 m/s while the wind blows east at 30 m/s. After one hour, how far east of its intended track is it?",
+      "prompt": "A car moving at 12 m/s accelerates at 2 m/s² over a distance of 64 m. How fast is it going at the end?",
       "answer": {
-        "value": 108,
-        "unit": "km",
+        "value": 20,
+        "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "30*3600/1000",
+      "check": "sqrt(12^2+2*2*64)",
       "hints": [
-        "The wind carries it east the whole time.",
-        "East drift = wind speed × time.",
-        "$30 \\times 3600 = 108\\,000$ m.",
-        "108 km."
+        "No time is given or needed.",
+        "Use $v^2 = u^2 + 2as$.",
+        "$v^2 = 12^2 + 2 \\times 2 \\times 64 = 144 + 256$.",
+        "$v^2 = 400$, so $v = 20$ m/s."
       ],
-      "solution": "$30 \\times 3600 = 108\\,000$ m = 108 km.",
+      "solution": "$v^2 = 144 + 256 = 400$, so $v = 20$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w02-p9",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "You know $u$, $a$ and $s$, and want $v$. The time doesn't matter. Which equation should you use?",
+      "options": [
+        {
+          "text": "$v^2 = u^2 + 2as$",
+          "correct": true,
+          "feedback": "Yes: it is the one without $t$."
+        },
+        {
+          "text": "$v = u + at$",
+          "feedback": "That needs $t$, which you don't have."
+        },
+        {
+          "text": "$s = ut + \\tfrac12 at^2$",
+          "feedback": "That needs $t$ and doesn't contain $v$."
+        },
+        {
+          "text": "$s = \\tfrac12(u + v)t$",
+          "feedback": "That needs $t$."
+        }
+      ],
+      "hints": [
+        "Which quantity do you neither know nor want?",
+        "The time $t$.",
+        "Look for the equation without $t$.",
+        "$v^2 = u^2 + 2as$ is the only one without $t$."
+      ],
+      "solution": "The equation without $t$: $v^2 = u^2 + 2as$.",
+      "day": 2
+    },
+    {
+      "id": "g9-w02-p10",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "A car travelling at 30 m/s brakes with an acceleration of −6 m/s². What is its stopping distance?",
+      "answer": {
+        "value": 75,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "30^2/(2*6)",
+      "hints": [
+        "Stopping means $v = 0$.",
+        "Use $v^2 = u^2 + 2as$ with $u = 30$ m/s and $a = -6$ m/s².",
+        "$0 = 900 - 12s$.",
+        "$s = 900 \\div 12 = 75$ m."
+      ],
+      "solution": "$0 = 30^2 + 2(-6)s$, so $s = 900/12 = 75$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-w02-p11",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o3",
+      "prompt": "Priya finds how far a car goes when it accelerates from 4 m/s at 2 m/s² for 3 s. Which line of her working is wrong?",
+      "lines": [
+        "$u = 4$ m/s, $a = 2$ m/s², $t = 3$ s.",
+        "I need $s$ and don't know $v$, so I use $s = ut + \\tfrac12 at^2$.",
+        "$s = 4 \\times 3 + \\tfrac12 \\times 2 \\times 3 = 15$ m.",
+        "So the car travels 15 m."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 forgets to square the time: $s = 12 + \\tfrac12 \\times 2 \\times 3^2 = 12 + 9 = 21$ m.",
+      "hints": [
+        "Check each substitution against the equation.",
+        "The equation has $t^2$.",
+        "In line 3, is the time squared?",
+        "Line 3 should be $4 \\times 3 + \\tfrac12 \\times 2 \\times 9 = 21$ m."
+      ],
+      "solution": "Line 3: $t$ must be squared, giving $s = 21$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-w02-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "A lift starts from rest and accelerates upwards at 1.5 m/s² for 2 s, then rises at a steady speed for 6 s more. How far does it rise in total?",
+      "answer": {
+        "value": 21,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*1.5*2^2+(1.5*2)*6",
+      "hints": [
+        "Treat the two stages separately.",
+        "Stage 1: $v = 0 + 1.5 \\times 2 = 3$ m/s and $s_1 = \\tfrac12 \\times 1.5 \\times 2^2 = 3$ m.",
+        "Stage 2 is steady at 3 m/s for 6 s: $s_2 = 3 \\times 6 = 18$ m.",
+        "Total $= 3 + 18 = 21$ m."
+      ],
+      "solution": "Speeding up: 3 m (reaching 3 m/s). Steady: $3 \\times 6 = 18$ m. Total 21 m.",
       "day": 2,
       "challenge": true
     },
     {
-      "id": "g9-w04-p13",
-      "type": "choice",
-      "difficulty": 2,
-      "topic": "kin.relative",
+      "id": "g9-w02-p13",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.suvat",
       "outcome": "o4",
-      "prompt": "A ball is dropped inside a train moving at a steady speed. Where does it land?",
+      "prompt": "A coconut falls from rest. Ignoring air resistance, how fast is it moving after 2 s?",
+      "answer": {
+        "value": 19.6,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "9.8*2",
+      "hints": [
+        "Falling from rest: $u = 0$ and $a = g = 9.8$ m/s² downwards.",
+        "Use $v = u + at$.",
+        "$v = 0 + 9.8 \\times 2$.",
+        "$v = 19.6$ m/s downwards."
+      ],
+      "solution": "$v = 0 + 9.8 \\times 2 = 19.6$ m/s.",
+      "day": 3
+    },
+    {
+      "id": "g9-w02-p14",
+      "type": "multi",
+      "prompt": "A stone is dropped from rest from a bridge and hits the water 3 s later. Ignore air resistance.",
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-w02-p14a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "kin.suvat",
+          "outcome": "o4",
+          "prompt": "How fast is it moving when it hits the water?",
+          "answer": {
+            "value": 29.4,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "9.8*3",
+          "hints": [
+            "$u = 0$, $a = 9.8$ m/s², $t = 3$ s.",
+            "Use $v = u + at$.",
+            "$v = 9.8 \\times 3$.",
+            "$v = 29.4$ m/s."
+          ],
+          "solution": "$v = 9.8 \\times 3 = 29.4$ m/s."
+        },
+        {
+          "id": "g9-w02-p14b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.suvat",
+          "outcome": "o4",
+          "prompt": "How high is the bridge above the water?",
+          "answer": {
+            "value": 44.1,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "0.5*9.8*3^2",
+          "hints": [
+            "You want $s$ and know $u$, $a$ and $t$.",
+            "Use $s = ut + \\tfrac12 at^2$.",
+            "$s = 0 + \\tfrac12 \\times 9.8 \\times 9$.",
+            "$s = 44.1$ m."
+          ],
+          "solution": "$s = \\tfrac12 \\times 9.8 \\times 3^2 = 44.1$ m."
+        }
+      ]
+    },
+    {
+      "id": "g9-w02-p15",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o5",
+      "prompt": "Can you use $v^2 = u^2 + 2as$ to find how fast a skydiver is falling just before she opens her parachute? Explain.",
+      "model": "No. The equations need a constant acceleration. As the skydiver speeds up, air resistance grows, so her acceleration gets smaller and smaller until she falls at a steady speed. Her velocity–time graph is a curve, not a straight line, so the equations would give a speed that is far too high.",
+      "rubric": [
+        "States that the equations need a constant acceleration.",
+        "Explains that air resistance grows with speed, so the acceleration falls.",
+        "Says the velocity–time graph is curved, not straight.",
+        "Concludes that the equation would overestimate the speed."
+      ],
+      "hints": [
+        "What must stay constant for the equations to work?",
+        "Does the force of air resistance stay the same as she speeds up?",
+        "What happens to her acceleration as the air resistance grows?",
+        "Her acceleration falls, so the equations (which assume it is constant) don't apply; they would give too high a speed."
+      ],
+      "solution": "No: air resistance makes her acceleration fall as she speeds up, so the acceleration isn't constant.",
+      "day": 3
+    },
+    {
+      "id": "g9-w02-p16",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "A passenger jet takes off at about 80 m/s and accelerates at about 2 m/s² along the runway. Estimate the length of runway it needs.",
+      "answer": {
+        "value": 1600,
+        "unit": "m",
+        "factor": 1.5
+      },
+      "hints": [
+        "It starts from rest and you know $v$ and $a$; no time is involved.",
+        "Use $v^2 = u^2 + 2as$.",
+        "$80^2 = 2 \\times 2 \\times s$.",
+        "$s = 6400 \\div 4 = 1600$ m: about 1.6 km."
+      ],
+      "solution": "$s = v^2/(2a) = 6400/4 = 1600$ m, about 1.6 km.",
+      "day": 3
+    },
+    {
+      "id": "g9-w02-p17",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "A car's speed is tripled. With the same brakes, its stopping distance becomes:",
       "options": [
         {
-          "text": "Directly below where it was dropped",
+          "text": "9 times as long",
           "correct": true,
-          "feedback": "Yes: in the train's frame it simply falls straight down."
+          "feedback": "Yes: stopping distance depends on $u^2$, and $3^2 = 9$."
         },
         {
-          "text": "Behind that point, because the train moves forwards",
-          "feedback": "The ball was already moving forwards with the train, and keeps doing so."
+          "text": "3 times as long",
+          "feedback": "That would be true if stopping distance were proportional to speed.",
+          "misconception": "If the speed doubles, the stopping distance doubles."
         },
         {
-          "text": "In front of that point",
-          "feedback": "It moves forwards with the train, no faster."
+          "text": "6 times as long",
+          "feedback": "Distance depends on the square of the speed, not twice the speed."
         },
         {
-          "text": "It depends on how fast the train is going",
-          "feedback": "At a steady speed, the answer is the same at any speed."
+          "text": "the same, because the brakes are the same",
+          "feedback": "Faster cars need longer distances to stop."
         }
       ],
       "hints": [
-        "What is the ball's forward velocity just before it is dropped?",
-        "The same as the train's.",
-        "In the train's frame, does it have any forward velocity?",
-        "No, so it falls straight down: directly below."
+        "How does stopping distance depend on the starting speed?",
+        "$s = u^2/(2|a|)$.",
+        "Replace $u$ with $3u$.",
+        "$(3u)^2 = 9u^2$, so the distance is 9 times as long."
       ],
-      "solution": "In the train's frame the ball has no sideways velocity, so it lands directly below.",
+      "solution": "$s \\propto u^2$, so tripling $u$ makes $s$ nine times as long.",
       "day": 3
     },
     {
-      "id": "g9-w04-p14",
+      "id": "g9-w02-p18",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o4",
-      "prompt": "Car A at 90 km/h is 100 m behind car B at 72 km/h. Working in B's frame, how long does A take to catch up?",
+      "prompt": "A ball is thrown straight up at 19.6 m/s. How long is it before it comes back down to the thrower's hand?",
       "answer": {
-        "value": 20,
+        "value": 4,
         "unit": "s",
         "tolerance": 0.02
       },
-      "check": "100/((90-72)/3.6)",
+      "check": "2*19.6/9.8",
       "hints": [
-        "In B's frame, A approaches at $90 - 72 = 18$ km/h.",
-        "Convert: $18 \\div 3.6 = 5$ m/s.",
-        "Time = gap ÷ relative speed.",
-        "$100 \\div 5 = 20$ s."
+        "Take up as positive: $u = 19.6$ m/s, $a = -9.8$ m/s².",
+        "Back at the hand, the displacement is zero: $s = 0$.",
+        "Use $s = ut + \\tfrac12 at^2$: $0 = 19.6t - 4.9t^2$.",
+        "$t(19.6 - 4.9t) = 0$, so $t = 19.6 \\div 4.9 = 4$ s."
       ],
-      "solution": "Relative speed $18$ km/h $= 5$ m/s; $100 \\div 5 = 20$ s.",
-      "day": 3
-    },
-    {
-      "id": "g9-w04-p15",
-      "type": "explain",
-      "difficulty": 3,
-      "topic": "kin.relative",
-      "outcome": "o4",
-      "prompt": "Explain why it is easier to work out when a fast car catches a slow one by using the slow car's frame of reference.",
-      "model": "In the slow car's frame, the slow car is at rest, so there is only one moving object: the fast car, approaching at the difference of the two speeds. The time to catch up is then just the gap divided by that relative speed. In the ground's frame you would have to follow both cars and find when their positions are equal.",
-      "rubric": [
-        "Says the slow car is at rest in its own frame.",
-        "Says the fast car moves at the difference of the speeds in that frame.",
-        "Gives time = gap ÷ relative speed.",
-        "Compares with the harder ground-frame method."
-      ],
-      "hints": [
-        "What does the slow car do in its own frame?",
-        "How fast does the fast car approach it there?",
-        "With one object moving, how do you get the time?",
-        "Slow car at rest; fast car approaches at the difference; time = gap ÷ relative speed."
-      ],
-      "solution": "In the slow car's frame only one object moves, at the relative speed, so time = gap ÷ relative speed.",
-      "day": 3
-    },
-    {
-      "id": "g9-w04-p16",
-      "type": "estimate",
-      "difficulty": 2,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Two express trains pass each other on parallel tracks, each going at about 120 km/h. Estimate their closing speed in m/s.",
-      "answer": {
-        "value": 67,
-        "unit": "m/s",
-        "factor": 1.3
-      },
-      "hints": [
-        "Opposite directions: add.",
-        "About 240 km/h.",
-        "Convert by dividing by 3.6.",
-        "$240 \\div 3.6 \\approx 67$ m/s."
-      ],
-      "solution": "About 240 km/h, which is about 67 m/s.",
-      "day": 3
-    },
-    {
-      "id": "g9-w04-p17",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Arjun walks at 1.4 m/s the wrong way along a walkway that moves at 1.0 m/s. What is his speed relative to the ground?",
-      "answer": {
-        "value": 0.4,
-        "unit": "m/s",
-        "tolerance": 0.02
-      },
-      "check": "1.4-1.0",
-      "hints": [
-        "His walking and the walkway point in opposite directions.",
-        "Subtract.",
-        "$1.4 - 1.0$.",
-        "0.4 m/s, in the direction he walks."
-      ],
-      "solution": "$1.4 - 1.0 = 0.4$ m/s.",
-      "day": 3
-    },
-    {
-      "id": "g9-w04-p18",
-      "type": "numeric",
-      "difficulty": 3,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "A boat goes 12 km downstream in 1 hour and comes back upstream in 2 hours. How fast does the river flow?",
-      "answer": {
-        "value": 3,
-        "unit": "km/h",
-        "tolerance": 0.02
-      },
-      "check": "(12/1-12/2)/2",
-      "hints": [
-        "Downstream speed $= 12$ km/h $=$ boat $+$ current.",
-        "Upstream speed $= 12 \\div 2 = 6$ km/h $=$ boat $-$ current.",
-        "Subtract: $2 \\times$ current $= 12 - 6$.",
-        "Current $= 3$ km/h (and the boat's own speed is 9 km/h)."
-      ],
-      "solution": "Boat + current = 12, boat − current = 6, so the current is 3 km/h.",
+      "solution": "$0 = 19.6t - 4.9t^2$ gives $t = 4$ s (2 s up and 2 s down).",
       "day": 3,
       "challenge": true
     },
     {
-      "id": "g9-w04-p19",
+      "id": "g9-w02-p19",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o2",
-      "prompt": "Use your own table: what is the gradient of the best straight line through the origin for measured closing speed against predicted closing speed? If closing speeds really add, it is 1.",
+      "prompt": "Use your own table: what is the gradient of the best straight line through the origin for distance plotted against time squared?",
       "answer": {
-        "value": 0.974,
-        "unit": "",
-        "tolerance": 0.03,
+        "value": 0.305,
+        "unit": "m/s^2",
+        "tolerance": 0.05,
         "fromData": {
           "fn": "slope0",
           "x": 0,
@@ -1501,695 +1453,443 @@
         }
       },
       "hints": [
-        "Plot measured closing speed (up) against predicted closing speed (across).",
-        "Draw the best straight line through the origin, or use the notebook's proportional fit.",
-        "Gradient = measured ÷ predicted, read from the line.",
-        "The gradient of your best line through the origin is {value}."
+        "Plot distance (up) against time² (across).",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = distance ÷ time², read from the line.",
+        "The gradient of your best line through the origin is {value} m/s²."
       ],
-      "solution": "From the data, the gradient is {value}. Close to 1 means the gap really closes at the sum of the two speeds.",
+      "solution": "From the data, the gradient is {value} m/s². Since $s = \\tfrac12 at^2$ from rest, the gradient is half the acceleration.",
       "day": 4
     },
     {
-      "id": "g9-w04-p20",
+      "id": "g9-w02-p20",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.suvat",
+      "outcome": "o2",
+      "prompt": "For a ball rolling from rest, $s = \\tfrac12 at^2$, so the gradient of distance against time² is $\\tfrac12 a$. If the gradient is 0.30 m/s², what is the ball's acceleration?",
+      "answer": {
+        "value": 0.6,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "2*0.30",
+      "hints": [
+        "The gradient equals $\\tfrac12 a$.",
+        "So $a = 2 \\times$ gradient.",
+        "$a = 2 \\times 0.30$.",
+        "$a = 0.60$ m/s²."
+      ],
+      "solution": "$a = 2 \\times 0.30 = 0.60$ m/s².",
+      "day": 4
+    },
+    {
+      "id": "g9-w02-p21",
       "type": "multi",
-      "prompt": "Two walkers measured their speeds as 1.2 m/s and 1.5 m/s. Starting 20 m apart and walking towards each other, they met after 7.9 s.",
+      "prompt": "A student timed a ball rolling 1.00 m down one ramp three times with a phone stopwatch.",
       "table": {
         "columns": [
           [
-            "Walker",
+            "Try",
             ""
           ],
           [
-            "Speed",
-            "m/s"
+            "Time to roll 1.00 m",
+            "s"
           ]
         ],
         "rows": [
           [
-            "Asha",
-            1.2
+            1,
+            1.9
           ],
           [
-            "Ben",
-            1.5
+            2,
+            1.6
+          ],
+          [
+            3,
+            1.8
           ]
         ]
       },
       "day": 4,
       "parts": [
         {
-          "id": "g9-w04-p20a",
+          "id": "g9-w02-p21a",
           "type": "numeric",
           "difficulty": 1,
-          "topic": "kin.relative",
+          "topic": "kin.suvat",
           "outcome": "o2",
-          "prompt": "What closing speed do you predict?",
+          "prompt": "What is the mean of her three times?",
           "answer": {
-            "value": 2.7,
-            "unit": "m/s",
+            "value": 1.77,
+            "unit": "s",
             "tolerance": 0.02
           },
-          "check": "1.2+1.5",
+          "check": "(1.9+1.6+1.8)/3",
           "hints": [
-            "Towards each other: add.",
-            "$1.2 + 1.5$.",
-            "2.7 m/s.",
-            "Predicted closing speed $= 2.7$ m/s."
+            "Add the three times.",
+            "$1.9 + 1.6 + 1.8 = 5.3$ s.",
+            "Divide by 3.",
+            "$5.3 \\div 3 \\approx 1.77$ s."
           ],
-          "solution": "$1.2 + 1.5 = 2.7$ m/s."
+          "solution": "Mean $= 5.3/3 \\approx 1.77$ s."
         },
         {
-          "id": "g9-w04-p20b",
+          "id": "g9-w02-p21b",
           "type": "numeric",
           "difficulty": 2,
-          "topic": "kin.relative",
+          "topic": "kin.suvat",
           "outcome": "o2",
-          "prompt": "What closing speed did they actually achieve?",
+          "prompt": "How big is the spread (largest minus smallest) of her times?",
           "answer": {
-            "value": 2.53,
-            "unit": "m/s",
+            "value": 0.3,
+            "unit": "s",
             "tolerance": 0.02
           },
-          "check": "20/7.9",
+          "check": "1.9-1.6",
           "hints": [
-            "Closing speed = gap ÷ time to meet.",
-            "$20 \\div 7.9$.",
-            "About 2.53 m/s.",
-            "Measured closing speed $\\approx 2.53$ m/s."
+            "Find the largest and smallest times.",
+            "Largest 1.9 s; smallest 1.6 s.",
+            "Subtract.",
+            "Spread $= 1.9 - 1.6 = 0.3$ s."
           ],
-          "solution": "$20 \\div 7.9 \\approx 2.53$ m/s: a little less than predicted."
+          "solution": "Spread $= 1.9 - 1.6 = 0.3$ s: about a sixth of the time itself."
         }
       ]
     },
     {
-      "id": "g9-w04-p21",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Two walkers 20 m apart walk towards each other at 1.0 m/s and 1.5 m/s. How long until they meet?",
-      "answer": {
-        "value": 8,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "20/(1.0+1.5)",
-      "hints": [
-        "Closing speed $= 1.0 + 1.5$.",
-        "$= 2.5$ m/s.",
-        "Time = gap ÷ closing speed.",
-        "$20 \\div 2.5 = 8$ s."
-      ],
-      "solution": "$20 \\div 2.5 = 8$ s.",
-      "day": 4
-    },
-    {
-      "id": "g9-w04-p22",
+      "id": "g9-w02-p22",
       "type": "explain",
       "difficulty": 3,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "In the walkers' investigation, the measured closing speed was often a little less than predicted. Suggest two reasons, and how to reduce one of them.",
-      "model": "The walkers may slow down as they get close, because people naturally slow before meeting, so their speeds are not steady. Reaction time in starting and stopping the timer adds error, and judging the exact moment of meeting is hard. To reduce these, have each walker keep a steady pace by walking to a beat, and film the walk so that the time can be read from the video.",
+      "topic": "kin.suvat",
+      "outcome": "o5",
+      "prompt": "Why are phone-stopwatch timings over short distances on the ramp unreliable, and how does filming in slow motion help?",
+      "model": "Your reaction time when starting and stopping the stopwatch is about 0.2 s, which is a large fraction of a time of about 1 s, so the times scatter a lot. A slow-motion video records many frames each second, so you can find the frame where the ball passes each mark and read the time from the frame count. That removes reaction time and makes the times much more precise.",
       "rubric": [
-        "Names slowing down near the end (speeds not steady).",
-        "Names a timing error: reaction time or judging when they meet.",
-        "Suggests a realistic way to reduce one of them.",
-        "Links the reasons to the measured speed being less than predicted."
+        "Names human reaction time as the main error.",
+        "Compares the size of that error with the short times being measured.",
+        "Explains that slow-motion video gives the time from frame counts.",
+        "Concludes that this removes reaction time and improves precision."
       ],
       "hints": [
-        "Do people keep the same pace as they approach someone?",
-        "How accurate is starting and stopping a stopwatch by hand?",
-        "What could keep the pace steady, or make the timing better?",
-        "Slowing near the meeting point, and timing errors; keep the pace with a beat and time from a video."
+        "How quickly can you press a button after you see something happen?",
+        "Compare about 0.2 s with a time of about 1 s.",
+        "How does a video record time?",
+        "Reaction time (~0.2 s) is large compared with ~1 s; slow-motion video times each mark from frame counts, without reaction time."
       ],
-      "solution": "They slow near the meeting point, and hand timing is imprecise; walk to a beat and time from a video.",
+      "solution": "Reaction time (about 0.2 s) is large compared with the times; slow-motion video measures time from frames.",
       "day": 4
     },
     {
-      "id": "g9-w04-p23",
+      "id": "g9-w02-p23",
       "type": "order",
       "difficulty": 2,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o4",
-      "prompt": "Put the steps for solving an overtaking problem in the slower vehicle's frame in order.",
+      "prompt": "Put the stages of a ball thrown straight up in time order.",
       "items": [
-        "Choose the slower vehicle as your frame: it is at rest.",
-        "Find the faster vehicle's speed relative to it: the difference of the speeds.",
-        "Find the gap the faster vehicle must gain in that frame.",
-        "Divide that gap by the relative speed to get the time.",
-        "Check by working out how far each vehicle goes relative to the ground."
+        "It leaves the hand moving upwards at its fastest.",
+        "It slows down as it rises.",
+        "It is at rest for an instant at the top.",
+        "It speeds up as it falls.",
+        "It reaches the hand again at its starting speed."
       ],
       "hints": [
-        "Which frame are you working in?",
-        "What is the speed of the faster vehicle in that frame?",
-        "What distance must it cover in that frame?",
-        "Frame; relative speed; gap; time = gap ÷ speed; check in the ground frame."
+        "Where is the ball moving fastest?",
+        "Gravity slows it on the way up.",
+        "At the top the velocity changes from up to down.",
+        "Leaves fastest; slows; momentarily at rest; speeds up; returns at the starting speed."
       ],
-      "solution": "Choose the frame, find the relative speed, find the gap, divide, then check.",
+      "solution": "Leaves the hand fastest, slows while rising, stops for an instant at the top, speeds up while falling, and returns at its starting speed.",
       "day": 4
     },
     {
-      "id": "g9-w04-p24",
+      "id": "g9-w02-p24",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "kin.relative",
-      "outcome": "o3",
-      "prompt": "Rain falls straight down at 6 m/s on a still day. A cyclist rides at 4.5 m/s. How fast does the rain hit her, relative to her?",
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "A driver doing 72 km/h sees a hazard. She reacts after 0.7 s, then brakes at −5 m/s². How far does the car travel from the moment she sees the hazard until it stops?",
       "answer": {
-        "value": 7.5,
-        "unit": "m/s",
+        "value": 54,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "sqrt(6^2+4.5^2)",
+      "check": "20*0.7+20^2/(2*5)",
       "hints": [
-        "In her frame, the rain moves down at 6 m/s and towards her at 4.5 m/s.",
-        "Those are at right angles.",
-        "$\\sqrt{6^2 + 4.5^2} = \\sqrt{56.25}$.",
-        "7.5 m/s."
+        "Convert the speed: 72 km/h $= 72 \\div 3.6 = 20$ m/s.",
+        "Thinking distance (steady speed): $20 \\times 0.7 = 14$ m.",
+        "Braking distance: $s = u^2/(2|a|) = 400 \\div 10 = 40$ m.",
+        "Total $= 14 + 40 = 54$ m."
       ],
-      "solution": "$\\sqrt{36 + 20.25} = 7.5$ m/s, slanting towards her.",
+      "solution": "20 m/s: thinking 14 m plus braking 40 m = 54 m.",
       "day": 4,
       "challenge": true
     }
   ],
   "exit": [
     {
-      "id": "g9-w04-e1",
+      "id": "g9-w02-e1",
       "type": "choice",
       "difficulty": 1,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o1",
-      "prompt": "Which statement gives a complete velocity?",
+      "prompt": "A sprinter starts from rest and accelerates steadily over the first 30 m, which takes 5 s. Which quantities are known?",
       "options": [
         {
-          "text": "The bus moves at 15 m/s east relative to the road",
+          "text": "$u = 0$, $s = 30$ m, $t = 5$ s",
           "correct": true,
-          "feedback": "Yes: a size, a direction and a frame of reference."
+          "feedback": "Yes."
         },
         {
-          "text": "The bus moves at 15 m/s east",
-          "feedback": "Complete enough for everyday use, but relative to what?"
+          "text": "$v = 0$, $s = 30$ m, $t = 5$ s",
+          "feedback": "She starts at rest, so it's $u$ that is zero."
         },
         {
-          "text": "The bus moves at 15 m/s relative to the road",
-          "feedback": "Which direction?"
+          "text": "$u = 0$, $a = 30$ m/s², $t = 5$ s",
+          "feedback": "30 m is a displacement, not an acceleration."
         },
         {
-          "text": "The bus moves east relative to the road",
-          "feedback": "How fast?"
+          "text": "$s = 30$ m, $v = 5$ m/s",
+          "feedback": "5 s is a time."
         }
       ],
       "hints": [
-        "A velocity needs a size and a direction.",
-        "Strictly, it also needs a frame of reference.",
-        "Which statement has all three?",
-        "15 m/s east relative to the road."
+        "Which words give the starting velocity?",
+        "\"From rest\": $u = 0$.",
+        "Check the unit of each number.",
+        "$u = 0$, $s = 30$ m and $t = 5$ s."
       ],
-      "solution": "Size, direction and frame: 15 m/s east relative to the road."
+      "solution": "$u = 0$ (from rest), $s = 30$ m, $t = 5$ s."
     },
     {
-      "id": "g9-w04-e2",
+      "id": "g9-w02-e2",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o2",
-      "prompt": "Two runners on a straight track run the same way at 6.5 m/s and 5.0 m/s. How long does the faster one take to gain 30 m?",
+      "prompt": "The graph shows a motorbike speeding up. How far does it travel in these 4 s?",
       "answer": {
-        "value": 20,
-        "unit": "s",
+        "value": 48,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "30/(6.5-5.0)",
+      "check": "0.5*(6+18)*4",
       "hints": [
-        "Same direction: subtract.",
-        "Relative speed $= 6.5 - 5.0 = 1.5$ m/s.",
-        "Time = gap ÷ relative speed.",
-        "$30 \\div 1.5 = 20$ s."
+        "Displacement is the area under the velocity–time graph.",
+        "A trapezium with parallel sides 6 and 18 and width 4.",
+        "Area $= \\tfrac12(6 + 18) \\times 4$.",
+        "$= 12 \\times 4 = 48$ m."
       ],
-      "solution": "$30 \\div 1.5 = 20$ s."
+      "solution": "Area $= \\tfrac12(6 + 18) \\times 4 = 48$ m.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 4,
+          "label": "time t (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "label": "velocity v (m/s)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                6
+              ],
+              [
+                4,
+                18
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A velocity–time graph: a straight line from 6 m/s at 0 s to 18 m/s at 4 s.",
+        "w": 320,
+        "h": 220
+      }
     },
     {
-      "id": "g9-w04-e3",
+      "id": "g9-w02-e3",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "kin.relative",
+      "topic": "kin.suvat",
       "outcome": "o3",
-      "prompt": "A swimmer heads straight across a river at 0.9 m/s; the current flows at 1.2 m/s. What is her speed relative to the bank?",
+      "prompt": "A train moving at 15 m/s accelerates at 0.5 m/s² over 200 m. What is its speed at the end?",
       "answer": {
-        "value": 1.5,
+        "value": 20.6,
         "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "sqrt(0.9^2+1.2^2)",
+      "check": "sqrt(15^2+2*0.5*200)",
       "hints": [
-        "The two velocities are at right angles.",
-        "Add them tip to tail: Pythagoras.",
-        "$\\sqrt{0.81 + 1.44} = \\sqrt{2.25}$.",
-        "1.5 m/s."
+        "No time is involved.",
+        "Use $v^2 = u^2 + 2as$.",
+        "$v^2 = 225 + 200 = 425$.",
+        "$v = \\sqrt{425} \\approx 20.6$ m/s."
       ],
-      "solution": "$\\sqrt{0.9^2 + 1.2^2} = 1.5$ m/s."
+      "solution": "$v = \\sqrt{15^2 + 2 \\times 0.5 \\times 200} = \\sqrt{425} \\approx 20.6$ m/s."
     },
     {
-      "id": "g9-w04-e4",
+      "id": "g9-w02-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.suvat",
+      "outcome": "o4",
+      "prompt": "A car moving at 20 m/s brakes steadily and stops in 4 s. How far does it travel while braking?",
+      "answer": {
+        "value": 40,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*(20+0)*4",
+      "hints": [
+        "You know $u$, $v$ and $t$.",
+        "Use $s = \\tfrac12(u + v)t$.",
+        "$s = \\tfrac12(20 + 0) \\times 4$.",
+        "$s = 40$ m."
+      ],
+      "solution": "$s = \\tfrac12(20 + 0) \\times 4 = 40$ m."
+    },
+    {
+      "id": "g9-w02-e5",
       "type": "choice",
       "difficulty": 2,
-      "topic": "kin.relative",
-      "outcome": "o4",
-      "prompt": "You want to know when a fast car catches a slow one ahead of it. Which frame makes this simplest?",
+      "topic": "kin.suvat",
+      "outcome": "o5",
+      "prompt": "For which of these can you use the equations of uniform acceleration?",
       "options": [
         {
-          "text": "The slow car's frame: it is at rest there",
+          "text": "A stone falling 3 m into a well",
           "correct": true,
-          "feedback": "Yes: only the fast car moves, at the difference of the speeds."
+          "feedback": "Yes: over a short fall, air resistance is tiny and the acceleration stays at $g$."
         },
         {
-          "text": "The ground's frame: it is the usual one",
-          "feedback": "That works, but you must follow both cars."
+          "text": "A car in stop-start traffic",
+          "feedback": "Its acceleration keeps changing."
         },
         {
-          "text": "The fast car's frame: it is at rest there",
-          "feedback": "That works too, but the slow car then moves backwards towards you, which is easy to get muddled."
+          "text": "A skydiver from the jump to landing",
+          "feedback": "Air resistance changes her acceleration."
         },
         {
-          "text": "Any frame moving at 50 km/h",
-          "feedback": "That makes both cars move."
+          "text": "A bus going round town, speeding up and slowing down",
+          "feedback": "Its acceleration changes."
         }
       ],
       "hints": [
-        "In which frame does only one car move forwards towards the other?",
-        "The frame of the car being caught.",
-        "There the other car approaches at the difference of the speeds.",
-        "The slow car's frame."
+        "What must be true about the acceleration?",
+        "It must stay constant.",
+        "In which case does nothing change the acceleration much?",
+        "The short fall: the acceleration stays at $g$."
       ],
-      "solution": "In the slow car's frame it is at rest and the fast car approaches at the difference of the speeds."
-    },
-    {
-      "id": "g9-w04-e5",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Two boats 500 m apart head towards each other at 4 m/s and 6 m/s. After how long do they meet?",
-      "answer": {
-        "value": 50,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "500/(4+6)",
-      "hints": [
-        "Towards each other: add.",
-        "Closing speed $= 10$ m/s.",
-        "Time = gap ÷ closing speed.",
-        "$500 \\div 10 = 50$ s."
-      ],
-      "solution": "$500 \\div 10 = 50$ s."
+      "solution": "Only the short fall has a nearly constant acceleration ($g$)."
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "A jogger runs beside the track at a steady 2 m/s. The push and mass stay fixed; you will increase the friction. Think about the cart's speed relative to the jogger, 4 s after it starts.",
-    "explain": "More friction means a smaller net force, so the cart speeds up more slowly: its speed after 4 s falls from about 5.3 m/s to about 1.3 m/s. Relative to the jogger it is $v_{\\text{cart}} - 2$, which falls from about +3.3 m/s to about −0.7 m/s. With the most friction, the jogger sees the cart drift backwards, even though it is moving forwards along the track.",
-    "look": "The cart starts from rest and speeds up along the track. The reading under the model shows its speed relative to the ground 4 s after it starts. A jogger at a steady 2 m/s would see the cart moving at that reading minus 2 m/s.",
+    "control": "push",
+    "setup": "The cart starts from rest with friction and mass fixed. You will increase the push.",
+    "explain": "A bigger push gives a bigger net force, so the acceleration rises: $a = (F_{\\text{push}} - F_{\\text{friction}})/m$ goes from about 0.67 to 2.0 m/s². Starting from rest, $v = u + at$, so after 4 s the speed rises from about 2.7 m/s to 8.0 m/s.",
+    "look": "The cart starts from rest and speeds up along the track. The pill shows its acceleration, and the reading under the model shows its speed 4 s after it starts, from $v = u + at$.",
     "output": "speed4",
-    "caption": "A jogger at 2 m/s sees the cart moving at its ground speed minus 2 m/s.",
-    "from": 3,
-    "to": 6
+    "caption": "A constant net force gives a constant acceleration: the speed rises by the same amount every second.",
+    "from": 5,
+    "to": 9
   },
   "investigation": {
-    "question": "Do closing speeds really add?",
-    "independent": "Predicted closing speed (m/s): the sum of two walkers' separately measured speeds",
-    "dependent": "Measured closing speed (m/s): starting gap ÷ time to meet",
+    "question": "How does the distance a ball rolls from rest down a ramp depend on the time it has been rolling?",
+    "independent": "Time since release (s)",
+    "dependent": "Distance travelled down the ramp (m)",
     "controlled": [
-      "The same 20 m starting gap",
-      "Each walker keeps a steady pace, for example by walking to a beat",
-      "The same flat surface"
+      "The same ball, released from rest each time",
+      "The same slope (about 5°)",
+      "The same start mark"
     ],
     "method": [
-      "Time each walker separately over 10 m at a steady pace and work out their speeds.",
-      "Mark two points 20 m apart. The walkers start together at the two ends and walk towards each other.",
-      "Time how long they take to meet, or film it and read the time from the video. Measured closing speed = 20 m ÷ time.",
-      "Repeat with different pace combinations: slow–slow, slow–fast, fast–fast."
+      "Set a smooth plank or curtain rail at a gentle slope and mark distances every 0.25 m from the top.",
+      "Film the ball rolling from rest past the marks with your phone's slow-motion video.",
+      "Step through the video frame by frame to find the time at which the ball passes each mark (frame number ÷ frames per second).",
+      "Square each time, and enter time² and distance in the data notebook."
     ],
-    "safety": "Walk, don't run, and stop before you collide: meeting means reaching arm's length.",
+    "safety": "Keep the ramp low and stable, and catch the ball at the bottom.",
     "columns": [
       {
-        "name": "Predicted closing speed",
-        "unit": "m/s"
+        "name": "Time squared",
+        "unit": "s²"
       },
       {
-        "name": "Measured closing speed",
-        "unit": "m/s"
+        "name": "Distance",
+        "unit": "m"
       }
     ],
-    "analysis": "Plot measured against predicted closing speed and fit a straight line through the origin. A gradient close to 1 means the gap closes at the sum of the two speeds, as relative velocity predicts. Which source of error is largest?",
+    "analysis": "Plot distance against time² and fit a straight line through the origin. If the acceleration is constant, $s = \\tfrac12 at^2$ makes the points lie on a straight line, and its gradient is $\\tfrac12 a$.",
     "sample": [
       [
-        2.4,
-        2.3
+        0.8,
+        0.25
       ],
       [
-        2.9,
-        2.85
+        1.66,
+        0.5
       ],
       [
-        3.4,
-        3.3
+        2.43,
+        0.75
       ],
       [
-        2.6,
-        2.55
+        3.31,
+        1.0
       ],
       [
-        3.8,
-        3.7
+        4.05,
+        1.25
       ]
     ]
   },
   "vocabulary": [
     [
-      "Frame of reference",
-      "An observer, with rulers and clocks, from whose point of view positions and velocities are measured."
+      "Displacement (s)",
+      "Distance moved in a stated direction from the starting point. It is a vector."
     ],
     [
-      "Relative velocity",
-      "The velocity of one object as measured by another: $v_A - v_B$."
+      "Initial velocity (u)",
+      "Velocity at the start of the time being studied."
     ],
     [
-      "Closing speed",
-      "How fast the gap between two objects shrinks."
+      "Final velocity (v)",
+      "Velocity at the end of the time being studied."
     ],
     [
-      "Observer",
-      "The person or instrument doing the measuring."
+      "Uniform acceleration",
+      "Acceleration that stays the same in size and direction throughout the motion."
     ],
     [
-      "Resultant velocity",
-      "The vector sum of two or more velocities."
+      "Deceleration",
+      "Everyday word for slowing down. In equations it appears as a negative acceleration."
     ],
     [
-      "Current",
-      "The flow of water in a river, which carries a boat along with it."
+      "Gradient",
+      "The steepness of a graph: the rise divided by the run."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why raindrops falling straight down look slanted to a passenger in a moving car.",
-    "a": "Asha: “Relative to the car, each drop moves down and also backwards, because the car moves forwards. Its velocity relative to the car points down and back, so the streaks slant.”",
-    "b": "Ben: “The air rushing over the car blows the raindrops sideways.”",
+    "situation": "Two students explain why a car going twice as fast needs a much longer distance to stop.",
+    "a": "Asha: “At double the speed the car covers twice the distance every second, and it also takes twice as long to stop, so the stopping distance is 2 × 2 = 4 times as long.”",
+    "b": "Ben: “At double the speed the car has twice as much speed to lose, so it needs twice the distance.”",
     "better": "a",
-    "why": "Asha is right. Even in still air the streaks slant: the drop's velocity relative to the car is its velocity relative to the ground minus the car's velocity. Wind can add an effect, but it is not the cause."
+    "why": "Asha is right. With the same braking acceleration, the stopping time doubles and the average speed doubles too, so the distance is four times as far. That matches $s = u^2/(2|a|)$. Ben forgets that the time also doubles.",
+    "misconception": "If the speed doubles, the stopping distance doubles."
   },
   "puzzle": {
-    "question": "On a still day, rain falls straight down at 8 m/s. How fast would you have to run for the rain to hit you at 45°? On a 100 m dash to shelter, do you get less wet by running or walking?",
-    "approach": "Relative to you, the rain has a sideways part equal to your speed, so it comes in at 45° when the sideways and downward parts are equal: when you run at 8 m/s. Rain landing on your head depends on how long you are out, which is less when you run. Rain hitting your front depends on how much rain-filled air you sweep through, which is the same 100 m either way. So running keeps you drier overall."
-  },
-  "unitSet": {
-    "title": "Unit 1 review: motion",
-    "intro": "Mixed problems from all four weeks of the unit: vectors, the equations of motion, graphs and relative motion. Several need ideas from more than one week.",
-    "problems": [
-      {
-        "id": "g9-w04-u1",
-        "type": "multi",
-        "prompt": "A car accelerates from rest at 2 m/s² for 8 s, then brakes steadily to rest in 4 s.",
-        "parts": [
-          {
-            "id": "g9-w04-u1a",
-            "type": "numeric",
-            "difficulty": 1,
-            "topic": "kin.suvat",
-            "outcome": "unit",
-            "prompt": "What is its top speed?",
-            "answer": {
-              "value": 16,
-              "unit": "m/s",
-              "tolerance": 0.02
-            },
-            "check": "2*8",
-            "hints": [
-              "$v = u + at$ for the first stage.",
-              "$u = 0$, $a = 2$ m/s², $t = 8$ s.",
-              "$v = 0 + 2 \\times 8$.",
-              "16 m/s."
-            ],
-            "solution": "$v = 2 \\times 8 = 16$ m/s."
-          },
-          {
-            "id": "g9-w04-u1b",
-            "type": "numeric",
-            "difficulty": 2,
-            "topic": "kin.graphs",
-            "outcome": "unit",
-            "prompt": "How far does it travel in total?",
-            "answer": {
-              "value": 96,
-              "unit": "m",
-              "tolerance": 0.02
-            },
-            "check": "0.5*8*16+0.5*4*16",
-            "hints": [
-              "Sketch the velocity–time graph: a triangle.",
-              "Area = displacement.",
-              "$\\tfrac12 \\times 12 \\times 16$ (the whole triangle).",
-              "96 m."
-            ],
-            "solution": "Area of the triangle $= \\tfrac12 \\times 12 \\times 16 = 96$ m."
-          }
-        ]
-      },
-      {
-        "id": "g9-w04-u2",
-        "type": "numeric",
-        "difficulty": 3,
-        "topic": "kin.relative",
-        "outcome": "unit",
-        "prompt": "A swimmer heads straight across a river 50 m wide at 1.0 m/s; the current flows at 0.6 m/s. How far from her starting point does she land?",
-        "answer": {
-          "value": 58.3,
-          "unit": "m",
-          "tolerance": 0.02
-        },
-        "check": "sqrt(50^2+(0.6*50/1.0)^2)",
-        "hints": [
-          "Crossing time $= 50 \\div 1.0 = 50$ s.",
-          "Downstream drift $= 0.6 \\times 50 = 30$ m.",
-          "Her displacement is the hypotenuse of a 50 m by 30 m triangle.",
-          "$\\sqrt{50^2 + 30^2} = \\sqrt{3400} \\approx 58.3$ m."
-        ],
-        "solution": "50 s to cross, 30 m drift, so $\\sqrt{50^2 + 30^2} \\approx 58.3$ m from the start."
-      },
-      {
-        "id": "g9-w04-u3",
-        "type": "numeric",
-        "difficulty": 2,
-        "topic": "kin.graphs",
-        "outcome": "unit",
-        "prompt": "How far does the metro train travel between the stations?",
-        "answer": {
-          "value": 2280,
-          "unit": "m",
-          "tolerance": 0.02
-        },
-        "check": "0.5*30*24+60*24+0.5*40*24",
-        "hints": [
-          "The distance is the area under the velocity–time graph.",
-          "Triangle + rectangle + triangle.",
-          "$\\tfrac12 \\times 30 \\times 24 + 60 \\times 24 + \\tfrac12 \\times 40 \\times 24$.",
-          "$360 + 1440 + 480 = 2280$ m."
-        ],
-        "solution": "Area $= 360 + 1440 + 480 = 2280$ m.",
-        "figure": {
-          "type": "plot",
-          "x": {
-            "min": 0,
-            "max": 140,
-            "label": "time t (s)",
-            "step": 20
-          },
-          "y": {
-            "min": 0,
-            "max": 30,
-            "label": "velocity v (m/s)",
-            "step": 6
-          },
-          "items": [
-            {
-              "line": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  30,
-                  24
-                ],
-                [
-                  90,
-                  24
-                ],
-                [
-                  130,
-                  0
-                ]
-              ],
-              "c": 1
-            }
-          ],
-          "alt": "A velocity–time graph: rising to 24 m/s in 30 s, steady until 90 s, then falling to zero at 130 s.",
-          "w": 300,
-          "h": 200
-        }
-      },
-      {
-        "id": "g9-w04-u4",
-        "type": "choice",
-        "difficulty": 2,
-        "topic": "kin.relative",
-        "outcome": "unit",
-        "prompt": "Two cars drive side by side at the same steady speed. A passenger in one tosses a ball straight across to the passenger in the other. Seen from the roadside, the ball's path is:",
-        "options": [
-          {
-            "text": "Slanted forwards, because the ball also moves forwards with the cars",
-            "correct": true,
-            "feedback": "Yes: relative to the ground it has the cars' forward velocity too."
-          },
-          {
-            "text": "Straight across the road, at right angles to the cars",
-            "feedback": "That's what the passengers see, in the cars' frame."
-          },
-          {
-            "text": "Slanted backwards, because the cars move on without it",
-            "feedback": "It keeps the cars' forward velocity, so it doesn't fall behind."
-          },
-          {
-            "text": "Impossible to say without knowing the speed of the cars",
-            "feedback": "Whatever the speed, the path slants forwards."
-          }
-        ],
-        "hints": [
-          "In the cars' frame, which way does the ball go?",
-          "Straight across.",
-          "Relative to the ground, add the cars' forward velocity.",
-          "Across plus forwards: a path slanting forwards."
-        ],
-        "solution": "Across (in the cars' frame) plus the cars' forward velocity: slanting forwards."
-      },
-      {
-        "id": "g9-w04-u5",
-        "type": "multi",
-        "prompt": "A lift rises at a steady 3 m/s. A child in the lift throws a ball straight up at 12 m/s relative to the lift.",
-        "parts": [
-          {
-            "id": "g9-w04-u5a",
-            "type": "numeric",
-            "difficulty": 2,
-            "topic": "kin.relative",
-            "outcome": "unit",
-            "prompt": "What is the ball's velocity relative to the ground just after it is thrown?",
-            "answer": {
-              "value": 15,
-              "unit": "m/s",
-              "tolerance": 0.02
-            },
-            "check": "12+3",
-            "hints": [
-              "Same direction: add.",
-              "$12 + 3$.",
-              "15 m/s upwards.",
-              "15 m/s."
-            ],
-            "solution": "$12 + 3 = 15$ m/s upwards."
-          },
-          {
-            "id": "g9-w04-u5b",
-            "type": "numeric",
-            "difficulty": 3,
-            "topic": "kin.suvat",
-            "outcome": "unit",
-            "prompt": "How far above the point of release does it rise, relative to the ground?",
-            "answer": {
-              "value": 11.5,
-              "unit": "m",
-              "tolerance": 0.02
-            },
-            "check": "15^2/(2*9.8)",
-            "hints": [
-              "Use the ground frame: $u = 15$ m/s, $a = -9.8$ m/s², $v = 0$ at the top.",
-              "$v^2 = u^2 + 2as$.",
-              "$0 = 225 - 19.6s$.",
-              "$s = 225 \\div 19.6 \\approx 11.5$ m."
-            ],
-            "solution": "$s = 15^2 / 19.6 \\approx 11.5$ m."
-          }
-        ]
-      },
-      {
-        "id": "g9-w04-u6",
-        "type": "explain",
-        "difficulty": 3,
-        "topic": "kin.graphs",
-        "outcome": "unit",
-        "prompt": "A cyclist rides at a steady speed. At the same moment a bus starts from rest beside her and accelerates steadily. Using distance–time graphs, explain who is ahead at first, why the bus overtakes, and when their speeds are equal.",
-        "model": "The cyclist's distance–time graph is a straight line; the bus's is a curve that starts flat and gets steeper. At first the cyclist's line is steeper, so she pulls ahead. The bus keeps speeding up, so its curve becomes steeper than her line and eventually crosses it: that is where it overtakes. Their speeds are equal when the bus's curve has the same gradient as her line, which happens before the overtaking, when she is furthest ahead.",
-        "rubric": [
-          "Describes the cyclist's graph as a straight line and the bus's as a curve getting steeper.",
-          "Says she is ahead at first because her gradient (speed) is larger.",
-          "Says the bus overtakes where the curve crosses the line.",
-          "Says the speeds are equal where the gradients match, when the gap is biggest."
-        ],
-        "hints": [
-          "What shapes are the two distance–time graphs?",
-          "Which gradient is bigger at the start?",
-          "Where on the graphs does the bus overtake?",
-          "Equal speeds where the gradients match: the moment the gap is largest, before the overtaking."
-        ],
-        "solution": "Straight line versus steepening curve: she leads, the bus overtakes where they cross, and their speeds match where the gradients are equal."
-      },
-      {
-        "id": "g9-w04-u7",
-        "type": "vector",
-        "difficulty": 2,
-        "topic": "kin.vectors",
-        "outcome": "unit",
-        "prompt": "A robot moves 5 m east, then 2 m south. Draw its displacement from the start (1 square = 1 m).",
-        "grid": {
-          "min": [
-            -1,
-            -3
-          ],
-          "max": [
-            6,
-            1
-          ],
-          "step": 1,
-          "unit": "m",
-          "names": [
-            "east",
-            "west",
-            "north",
-            "south"
-          ]
-        },
-        "answer": {
-          "x": 5,
-          "y": -2,
-          "tol": 0.01
-        },
-        "hints": [
-          "The displacement goes straight from start to finish.",
-          "Follow 5 m east, then 2 m south.",
-          "That point is 5 squares east and 2 squares south of the start.",
-          "Draw the arrow from the green dot to 5 east, 2 south."
-        ],
-        "solution": "5 m east and 2 m south: a displacement of $\\sqrt{29} \\approx 5.4$ m.",
-        "wrongs": [
-          {
-            "x": 5,
-            "y": 2,
-            "feedback": "South is downwards on this grid."
-          }
-        ],
-        "alt": "An empty grid for drawing the robot's displacement."
-      }
-    ]
+    "question": "Highway codes print stopping distances as “thinking distance + braking distance”. Why does the thinking distance grow in proportion to speed, while the braking distance grows much faster?",
+    "approach": "During the thinking time (about 0.7 s) the car moves at constant speed, so thinking distance = speed × reaction time, proportional to $u$. Braking happens at a roughly constant deceleration, so braking distance = $u^2/(2|a|)$, proportional to $u^2$. At high speed the braking term dominates, which is why lower speed limits near schools save lives."
   }
 }

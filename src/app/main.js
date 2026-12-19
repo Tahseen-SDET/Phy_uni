@@ -1,6 +1,6 @@
 // Pocket Uni v4 entry point. Runs after the legacy v3.6 app code and before the first draw().
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
-import { loadContent, content, pack, ensureYears, templatesReady, ensureTemplates, visibleIndexed } from './core/content.js';
+import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templatesReady, ensureTemplates, visibleIndexed } from './core/content.js';
 import * as store from './core/store.js';
 import { tex } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
@@ -12,9 +12,11 @@ import { renderStudio, enhanceResearchClass, hydrateAudio } from './features/res
 import { renderTranscript, applyElectives } from './features/credits.js';
 import { enhancePreview, enhanceHome, enhanceCatalog } from './features/preview.js';
 import { enhanceGrades } from './features/reportCard.js';
+import { enhanceYear } from './features/yearView.js';
 import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
-import { migrateLegacySave, validateBackup } from './core/migrate.js';
+import { migrateLegacySave, validateBackup, reorderLegacy, G9_ORDER } from './core/migrate.js';
+import { slotOf } from './core/yearplan.js';
 import { instance as problemInstance } from './engine/problems.js';
 import { figureHtml } from './engine/figure.js';
 import * as tutor from './features/tutor.js';
@@ -23,6 +25,17 @@ import * as sync from './features/sync.js';
 import * as problemSets from './features/problemSets.js';
 
 loadContent();
+
+// Grade 9's new week order (19 December 2026): a save from before it moves its Grade 9 records to the new
+// weeks before the first page is drawn. The untouched save is kept as a safety copy once storage is open.
+const preReorder = !IS_FIRST_RUN && STORED.g9Order !== G9_ORDER ? JSON.parse(JSON.stringify(STORED)) : null;
+if (preReorder) {
+  const s = reorderLegacy({ year: state.year, week: STORED.week, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, quiz: XS.quiz, lab: XS.lab });
+  Object.assign(state, { done: s.done, notes: s.notes, ratings: s.ratings, attendance: s.attendance });
+  XS.quiz = s.quiz; XS.lab = s.lab;
+  if (state.year === 'g9' && s.week >= 1) state.week = s.week;
+}
+
 const PU = window.PU = {
   version: content().version, content, pack, currentPack, store,
   labsTab: 'notebook',
@@ -30,6 +43,7 @@ const PU = window.PU = {
   renderClass: () => renderPackClass(),
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
+  reorderBackup: data => reorderLegacy(data),   // a backup made before the new week order (its v4 part moves on import)
   problems: { instance: problemInstance },
   figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack
   tutor, family, sync, problemSets,
@@ -37,7 +51,7 @@ const PU = window.PU = {
   simCaption: captionFor,
   ensureTemplates, templatesReady,
   // This week has a pack (loaded or still downloading), so the template quick check is not built.
-  weekHasPack: () => !!visibleIndexed(state.year, state.week)
+  weekHasPack: () => !!visibleIndexed(state.year, state.week) || !!slotOf(state.year, state.week)
 };
 
 // The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.
@@ -86,6 +100,7 @@ function after(view) {
   if (!v) return;
   try {
     if (view === 'home') enhanceHome(v);
+    if (view === 'year') enhanceYear(v);
     if (view === 'class' || view === 'book') {
       enhancePreview(v, view); enhanceResearchClass(v, view);
       if (currentPack()) {
@@ -114,7 +129,8 @@ function after(view) {
 // Pages built from the template tables (hosted site: a separate file, see core/content.js).
 function needsTemplates(view) {
   if (view === 'lab' || view === 'atlas') return true;
-  return (view === 'class' || view === 'book') && !visibleIndexed(state.year, state.week);
+  // A Grade 9 week that is still being written, or an open week, has its own short page.
+  return (view === 'class' || view === 'book') && !visibleIndexed(state.year, state.week) && !slotOf(state.year, state.week);
 }
 function waitForTemplates() {
   progressHeader();
@@ -131,7 +147,9 @@ function waitForTemplates() {
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-pu-retry-templates]')) draw(); });
 
 const legacyDraw = window.draw;
+const WHOLE_YEAR = ['exams', 'grades', 'labs'];
 window.draw = function () {
+  if (WHOLE_YEAR.includes(state.view) && !yearReady(state.year)) ensureYear(state.year).then(ok => { if (ok && WHOLE_YEAR.includes(state.view)) draw(); });
   if (!templatesReady() && needsTemplates(state.view)) { waitForTemplates(); return; }
   if (PU.views[state.view]) {
     progressHeader();
@@ -154,12 +172,15 @@ function startupYears() {
   const ids = SCHOOL_YEARS.map(y => y.id), i = ids.indexOf(state.year);
   return [state.year, i > 0 ? ids[i - 1] : null];
 }
-Promise.all([store.initStore(PROFILES.active), ensureYears(startupYears())]).then(async () => {
+// Start-up waits only for the part of the learner's year that holds this week (a term, in Grade 9).
+const [thisYear, yearBefore] = startupYears();
+Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week), ensureYears([yearBefore])]).then(async () => {
   if ((STORED.schemaVersion || 2) < 3 && !IS_FIRST_RUN) {
     // Keep the untouched v3.6 save before stamping it with the new format.
     await store.keepSafetyCopy('v3.6-save', { fromVersion: STORED.schemaVersion || 2, data: JSON.parse(JSON.stringify(STORED)) });
     persist();
   }
+  if (preReorder) { await store.keepSafetyCopy('pre-reorder', { fromVersion: 3, data: preReorder }); persist(); }
   applyElectives();
   sync.installSyncHooks();
   // Problems due for spaced review may come from other years: load those years too (hosted site only).
@@ -178,4 +199,6 @@ Promise.all([store.initStore(PROFILES.active), ensureYears(startupYears())]).the
     setTimeout(() => later(() => fonts.forEach(f => document.fonts && document.fonts.load(f).catch(() => {})), { timeout: 6000 }), 2500);
   }
   if (!templatesReady()) setTimeout(() => later(() => ensureTemplates(), { timeout: 4000 }), 1200);
+  // Then the rest of the year: exams, the report card and review use every week, and offline use needs them.
+  if (!yearReady(state.year)) setTimeout(() => later(() => ensureYear(state.year).then(() => { if (['exams', 'grades', 'labs'].includes(state.view)) draw(); }), { timeout: 3000 }), 600);
 });

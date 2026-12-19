@@ -1,10 +1,11 @@
 {
-  "id": "g9-w09",
+  "id": "g9-w08",
   "year": "g9",
   "week": 9,
-  "title": "Work energy theorem",
-  "unit": "Work energy and power",
-  "sim": "energy",
+  "title": "Uniform circular motion",
+  "unit": "Measurement, vectors and frames",
+  "code": "C4",
+  "sim": "orbit",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -12,467 +13,495 @@
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
   "covers": [
-    "en.work",
-    "en.kinetic"
+    "dyn.circular"
   ],
   "prerequisites": [
-    "en.forms",
-    "dyn.force",
-    "kin.suvat"
+    "dyn.newton2",
+    "kin.speed"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can calculate the work done by a force, $W = Fd\\cos\\theta$."
+      "text": "I can explain why an object moving in a circle at constant speed is accelerating."
     },
     {
       "id": "o2",
-      "text": "I can calculate kinetic energy, $E_k = \\tfrac12 mv^2$."
+      "text": "I can calculate centripetal acceleration and force using $v^2/r$."
     },
     {
       "id": "o3",
-      "text": "I can use the work–energy theorem: the net work done equals the change in kinetic energy."
+      "text": "I can identify which real force provides the centripetal force."
     },
     {
       "id": "o4",
-      "text": "I can explain when a force does no work."
+      "text": "I can explain what happens when the centripetal force is removed."
     }
   ],
   "hook": {
-    "question": "You carry a heavy bag along a flat corridor at a steady speed, and your arms ache. Have you done any work on the bag, in the physics sense? Decide before reading on.",
-    "reveal": "No. Your upward force is at right angles to the bag's motion, so it does no work on the bag: $W = Fd\\cos 90° = 0$. Your muscles still use energy (their fibres keep twitching to hold the load), but none of it goes into the bag."
+    "question": "You whirl a ball on a string in a horizontal circle, then let go. Which way does the ball fly: straight outward along the string, or off along the edge of the circle? Sketch your prediction.",
+    "reveal": "It flies off in a straight line along the tangent: the direction it was moving at the moment you let go. There is no outward force; the string was pulling it inward all along."
   },
-  "coreIdea": "**Work** is energy transferred by a force. When a force $F$ moves its point of action a distance $d$, the work done is $W = Fd\\cos\\theta$, where $\\theta$ is the angle between the force and the movement. Work is measured in joules: 1 J = 1 N m.\n\nA moving object has **kinetic energy** $E_k = \\tfrac12 mv^2$. The **work–energy theorem** links the two: the net work done on an object equals its change in kinetic energy. Push something forwards and you give it kinetic energy; brakes do negative work and take it away.",
+  "coreIdea": "An object moving in a circle at constant speed keeps changing direction, so its velocity keeps changing: it is accelerating. The acceleration points towards the centre of the circle and has size $a = v^2/r$.\n\nBy Newton's second law, this needs a resultant force towards the centre, the **centripetal force**, $F = mv^2/r$. It is not a new kind of force: tension, friction, gravity or a normal force supplies it. Take that force away and the object carries on in a straight line, as Newton's first law says.",
   "explanation": [
-    "Work needs both a force and a movement: no movement, no work.",
-    "Only the part of the force along the movement does work: $W = Fd\\cos\\theta$. At 90°, $\\cos\\theta = 0$, so a perpendicular force does no work.",
-    "Kinetic energy depends on the square of the speed: $E_k = \\tfrac12 mv^2$. Double the speed and the kinetic energy becomes four times as big.",
-    "Work–energy theorem: $W_{\\text{net}} = \\Delta E_k = \\tfrac12 mv^2 - \\tfrac12 mu^2$.",
-    "Braking: the brakes do negative work equal to the kinetic energy lost. With a fixed braking force, $F d = \\tfrac12 mu^2$, so the braking distance grows with $u^2$."
+    "The velocity is always along the tangent to the circle. As the object goes round, the direction of the velocity turns, so the velocity changes.",
+    "The change in velocity always points towards the centre, so the acceleration does too: $a = v^2/r$.",
+    "By $F = ma$, a resultant force $F = mv^2/r$ must point towards the centre.",
+    "Identify which real force supplies it: the string's tension for a whirled ball, friction for a car on a bend, gravity for a satellite.",
+    "If that force is removed, nothing pulls the object inward, so it moves off along the tangent. The 'outward pull' you feel in a turning car is your own inertia, with the door pushing you inward."
   ],
   "keyEquations": [
     {
-      "tex": "W = Fd\\cos\\theta",
-      "meaning": "Work done by a force at angle $\\theta$ to the movement."
+      "tex": "a = \\dfrac{v^2}{r}",
+      "meaning": "Centripetal acceleration, towards the centre."
     },
     {
-      "tex": "E_k = \\tfrac12 mv^2",
-      "meaning": "Kinetic energy."
+      "tex": "F = \\dfrac{mv^2}{r}",
+      "meaning": "Resultant force needed towards the centre."
     },
     {
-      "tex": "W_{\\text{net}} = \\Delta E_k",
-      "meaning": "Work–energy theorem."
+      "tex": "v = \\dfrac{2\\pi r}{T}",
+      "meaning": "Speed from the period $T$ of one revolution."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Holding something still is doing work on it.",
-      "whyWrong": "With no movement, $d = 0$ and the work done on the object is zero. Your body uses energy, but it doesn't go into the object."
+      "claim": "An outward 'centrifugal force' pushes things away from the centre.",
+      "whyWrong": "Seen from the ground, there is no outward force. Objects tend to keep moving in a straight line; the only force is the inward one that bends their path. The outward 'push' you feel in a turning car is the door pushing you inward."
     },
     {
       "id": "m2",
-      "claim": "If speed doubles, kinetic energy doubles.",
-      "whyWrong": "$E_k = \\tfrac12 mv^2$ depends on $v^2$: doubling the speed makes the kinetic energy four times as big."
+      "claim": "Centripetal force is an extra force to add to a free-body diagram.",
+      "whyWrong": "It is the name for the resultant inward force, and it is always provided by real forces you have already drawn: tension, friction, gravity or a normal force."
     },
     {
       "id": "m3",
-      "claim": "Any force acting on a moving object does work on it.",
-      "whyWrong": "A force at right angles to the motion does no work: the normal force on a sliding box, or the tension in a string whirling a ball in a circle."
+      "claim": "An object moving at constant speed has no acceleration.",
+      "whyWrong": "If its direction changes, its velocity changes, so it accelerates. Circular motion at constant speed is accelerated motion."
     }
   ],
   "workedExamples": [
     {
-      "title": "Pushing a trolley",
-      "situation": "You push a trolley with 30 N along 12 m of corridor, in the direction it moves. How much work do you do?",
+      "title": "A car on a roundabout",
+      "situation": "An 800 kg car goes round a roundabout of radius 25 m at 15 m/s. Find its acceleration and the friction force needed.",
       "steps": [
-        "$W = Fd = 30 \\times 12$.",
-        "$= 360$ J."
+        "$a = v^2/r = 225/25 = 9$ m/s².",
+        "$F = ma = 800 \\times 9 = 7200$ N, supplied by friction on the tyres."
       ],
-      "answer": "360 J"
+      "answer": "9 m/s² towards the centre; 7200 N"
     },
     {
-      "title": "A car's kinetic energy",
-      "situation": "What is the kinetic energy of a 1200 kg car moving at 25 m/s?",
+      "title": "A ball on a string",
+      "situation": "A 0.2 kg ball on a 0.8 m string makes 2 revolutions every second. Find its speed and the tension (ignore gravity).",
       "steps": [
-        "$E_k = \\tfrac12 \\times 1200 \\times 25^2$.",
-        "$= 600 \\times 625 = 375\\,000$ J."
+        "$v = 2\\pi r f = 2\\pi \\times 0.8 \\times 2 \\approx 10.05$ m/s.",
+        "$T = mv^2/r = 0.2 \\times 101/0.8 \\approx 25$ N."
       ],
-      "answer": "375 kJ",
-      "commonSlip": "Forgetting to square the speed."
+      "answer": "About 10 m/s and 25 N",
+      "commonSlip": "Using $v = 2$ m/s (the number of revolutions per second) instead of the speed."
     },
     {
-      "title": "Work done by brakes",
-      "situation": "A 1000 kg car slows from 20 m/s to 10 m/s. How much work do the brakes do? With a braking force of 5000 N, over what distance?",
+      "title": "Top speed on a bend",
+      "situation": "The tyres of a 1000 kg car can provide at most 6000 N of sideways friction. What is the fastest it can take a bend of radius 50 m?",
       "steps": [
-        "$\\Delta E_k = \\tfrac12 \\times 1000 \\times (10^2 - 20^2) = -150\\,000$ J.",
-        "The brakes do −150 kJ of work: they remove 150 kJ.",
-        "$d = 150\\,000/5000 = 30$ m."
+        "$mv^2/r \\le 6000$, so $v^2 \\le 6000 \\times 50/1000 = 300$.",
+        "$v \\le \\sqrt{300} \\approx 17.3$ m/s."
       ],
-      "answer": "150 kJ removed, over 30 m"
+      "answer": "About 17 m/s (62 km/h)"
     }
   ],
   "problems": [
     {
-      "id": "g9-w09-p1",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "en.work",
-      "outcome": "o1",
-      "prompt": "A force of 50 N pushes a box 8 m along the floor, in the direction of the force. How much work does the force do?",
-      "answer": {
-        "value": 400,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "50*8",
-      "hints": [
-        "$W = Fd$ when the force is along the motion.",
-        "$50 \\times 8$.",
-        "400 J.",
-        "W = 50 × 8 = 400 J."
-      ],
-      "solution": "W = 50 × 8 = 400 J."
-    },
-    {
-      "id": "g9-w09-p2",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "en.work",
-      "outcome": "o2",
-      "prompt": "What is the kinetic energy of a 70 kg runner moving at 6 m/s?",
-      "answer": {
-        "value": 1260,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "0.5*70*6^2",
-      "hints": [
-        "$E_k = \\tfrac12 mv^2$.",
-        "$\\tfrac12 \\times 70 \\times 36$.",
-        "1260 J.",
-        "Ek = ½ × 70 × 36 = 1260 J."
-      ],
-      "solution": "Ek = ½ × 70 × 36 = 1260 J."
-    },
-    {
-      "id": "g9-w09-p3",
+      "id": "g9-w08-p1",
       "type": "choice",
-      "difficulty": 2,
-      "topic": "en.work",
-      "outcome": "o4",
-      "prompt": "In which case does the force do zero work?",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o1",
+      "prompt": "A satellite moves round Earth in a circle at constant speed. Which way does its acceleration point?",
       "options": [
         {
-          "text": "The tension in a string keeping a ball moving in a circle",
+          "text": "Towards the centre of the circle",
           "correct": true,
-          "feedback": "Yes: the tension is always at 90° to the ball's motion."
+          "feedback": "Yes: the change in velocity always points inward."
         },
         {
-          "text": "Gravity on a falling apple",
-          "feedback": "Gravity is along the motion, so it does positive work."
+          "text": "Nowhere: it is zero because the speed is constant",
+          "feedback": "Its direction is changing, so it is accelerating.",
+          "misconception": "An object moving at constant speed has no acceleration."
         },
         {
-          "text": "Friction on a sliding box",
-          "feedback": "Friction does negative work, taking energy away.",
-          "misconception": "Any force acting on a moving object does work on it."
+          "text": "Outwards, away from Earth",
+          "feedback": "There is no outward force.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
         },
         {
-          "text": "Your push on a door as it swings open",
-          "feedback": "Your push is along the door's motion."
+          "text": "Forwards along its path",
+          "feedback": "That would speed it up."
         }
       ],
       "hints": [
-        "When is $\\cos\\theta = 0$?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Is the velocity changing?",
+        "Which way must the velocity be nudged to keep turning?"
       ],
-      "solution": "A force at 90° to the motion does no work."
+      "solution": "Towards the centre."
     },
     {
-      "id": "g9-w09-p4",
+      "id": "g9-w08-p2",
       "type": "numeric",
-      "difficulty": 2,
-      "topic": "en.work",
-      "outcome": "o1",
-      "prompt": "A girl pulls a sled 20 m along flat snow with a rope at 30° above the horizontal. The tension is 60 N. How much work does the rope do?",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A runner goes round a bend of radius 32 m at 8 m/s. What is her centripetal acceleration?",
       "answer": {
-        "value": 1039.2,
-        "unit": "J",
+        "value": 2,
+        "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "60*20*cos(30)",
+      "check": "8^2/32",
       "hints": [
-        "Only the horizontal part of the pull does work.",
-        "$W = Fd\\cos\\theta$.",
-        "$60 \\times 20 \\times \\cos 30°$.",
-        "About 1040 J."
+        "$a = v^2/r$.",
+        "$64/32$.",
+        "2 m/s².",
+        "a = 64/32 = 2 m/s²."
       ],
-      "solution": "W = 60 × 20 × cos 30° ≈ 1040 J."
+      "solution": "a = 64/32 = 2 m/s²."
     },
     {
-      "id": "g9-w09-p5",
+      "id": "g9-w08-p3",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "en.work",
-      "outcome": "o3",
-      "prompt": "A 2 kg trolley starts at rest. A resultant force of 10 N acts on it over 5 m. What is its final speed?",
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A 0.5 kg ball moves in a horizontal circle of radius 1.2 m at 6 m/s. Ignoring gravity, what is the tension in the string?",
       "answer": {
-        "value": 7.07,
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.5*6^2/1.2",
+      "hints": [
+        "$F = mv^2/r$.",
+        "The tension provides it.",
+        "$0.5 \\times 36/1.2$.",
+        "15 N."
+      ],
+      "solution": "T = 0.5 × 36/1.2 = 15 N."
+    },
+    {
+      "id": "g9-w08-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.circular",
+      "outcome": "o3",
+      "prompt": "What provides the centripetal force for a car turning on a flat road?",
+      "options": [
+        {
+          "text": "Friction between the tyres and the road",
+          "correct": true,
+          "feedback": "Yes: sideways friction on the tyres pushes the car towards the centre."
+        },
+        {
+          "text": "The engine",
+          "feedback": "The engine drives the car forward, not sideways."
+        },
+        {
+          "text": "Centrifugal force",
+          "feedback": "That points outward, and doesn't exist in the ground's frame.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "The car's weight",
+          "feedback": "Weight acts straight down."
+        }
+      ],
+      "hints": [
+        "Which real force can push the car sideways towards the centre?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "Friction on the tyres."
+    },
+    {
+      "id": "g9-w08-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o4",
+      "prompt": "A stone is whirled in a horizontal circle on a string, which suddenly breaks. Seen from above, what path does the stone take?",
+      "options": [
+        {
+          "text": "A straight line along the tangent at the point of release",
+          "correct": true,
+          "feedback": "Yes: with no inward force, it keeps the velocity it had."
+        },
+        {
+          "text": "Straight outwards along the line of the string",
+          "feedback": "There is no outward force to push it that way.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "A wider circle",
+          "feedback": "Circles need an inward force."
+        },
+        {
+          "text": "A spiral inwards",
+          "feedback": "Nothing pulls it inwards any more."
+        }
+      ],
+      "hints": [
+        "Which way is the stone moving at the instant the string breaks?",
+        "Newton's first law: what happens with no resultant force?"
+      ],
+      "solution": "Along the tangent, in a straight line."
+    },
+    {
+      "id": "g9-w08-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A 1000 kg car goes round a bend of radius 40 m at 12 m/s. What friction force is needed?",
+      "answer": {
+        "value": 3600,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1000*12^2/40",
+      "hints": [
+        "$F = mv^2/r$.",
+        "$1000 \\times 144/40$.",
+        "3600 N.",
+        "F = 1000 × 144/40 = 3600 N."
+      ],
+      "solution": "F = 1000 × 144/40 = 3600 N."
+    },
+    {
+      "id": "g9-w08-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A washing-machine drum of radius 0.25 m spins 20 times per second. How fast does a point on the drum move?",
+      "answer": {
+        "value": 31.4,
         "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "sqrt(2*10*5/2)",
+      "check": "2*pi*0.25*20",
       "hints": [
-        "Net work = change in kinetic energy.",
-        "$W = 10 \\times 5 = 50$ J.",
-        "$50 = \\tfrac12 \\times 2 \\times v^2$, so $v^2 = 50$.",
-        "v ≈ 7.07 m/s."
+        "Distance in one revolution: $2\\pi r$.",
+        "Revolutions per second: 20.",
+        "$v = 2\\pi \\times 0.25 \\times 20$.",
+        "About 31.4 m/s."
       ],
-      "solution": "$\\tfrac12 mv^2 = Fd = 50$ J, so $v = \\sqrt{50} \\approx 7.07$ m/s."
+      "solution": "v = 2π × 0.25 × 20 ≈ 31.4 m/s."
     },
     {
-      "id": "g9-w09-p6",
-      "type": "sketch",
-      "difficulty": 2,
-      "topic": "en.work",
-      "outcome": "o2",
-      "prompt": "Which graph shows how a car's kinetic energy depends on its speed?",
-      "axes": "kinetic energy (up) against speed (across)",
-      "shapes": [
-        "rising-curve-up",
-        "rising-line",
-        "rising-curve-down",
-        "flat"
-      ],
-      "answer": "rising-curve-up",
-      "feedback": "Correct. $E_k \\propto v^2$: a curve that gets steeper, a parabola.",
-      "shapeFeedback": {
-        "rising-line": "A straight line would mean doubling the speed doubles the energy. It actually quadruples it.",
-        "rising-curve-down": "That shape would mean each extra m/s adds less energy. It adds more.",
-        "flat": "Kinetic energy depends on speed."
-      },
-      "hints": [
-        "What happens to $E_k$ when the speed doubles?",
-        "Four times as much: the graph gets steeper."
-      ],
-      "solution": "A parabola: rising and getting steeper."
-    },
-    {
-      "id": "g9-w09-p7",
-      "type": "numeric",
-      "difficulty": 3,
-      "topic": "en.work",
-      "outcome": "o3",
-      "prompt": "A 1500 kg car brakes from 20 m/s to rest with a steady braking force of 6000 N. What is its braking distance?",
-      "answer": {
-        "value": 50,
-        "unit": "m",
-        "tolerance": 0.02
-      },
-      "check": "0.5*1500*20^2/6000",
-      "hints": [
-        "The brakes must remove all the kinetic energy.",
-        "$E_k = \\tfrac12 \\times 1500 \\times 400 = 300\\,000$ J.",
-        "Work by brakes $= Fd$, so $d = E_k/F$.",
-        "300 000/6000 = 50 m."
-      ],
-      "solution": "d = ½mu²/F = 300 000/6000 = 50 m."
-    },
-    {
-      "id": "g9-w09-p8",
+      "id": "g9-w08-p8",
       "type": "explain",
       "difficulty": 2,
-      "topic": "en.work",
+      "topic": "dyn.circular",
       "outcome": "o4",
-      "prompt": "Treat the Moon's orbit as a circle. Gravity acts on the Moon all the time, so why doesn't its kinetic energy change?",
-      "model": "In a circular orbit, Earth's gravitational pull on the Moon always points towards the centre, at right angles to the Moon's velocity. A force at 90° to the motion does no work ($W = Fd\\cos 90° = 0$), so no energy is transferred to or from the Moon's kinetic store. Gravity changes the Moon's direction, but not its speed.",
+      "prompt": "Explain why passengers in a car turning left feel pushed to the right, against the door.",
+      "model": "As the car turns left, the passengers' bodies tend to keep moving in a straight line (inertia, Newton's first law). The car turns left beneath them, so the right-hand door comes towards them. The door then pushes them to the left, providing the centripetal force that makes them follow the turn. There is no actual force pushing them right; what they feel is the door pushing inward.",
       "rubric": [
-        "Gravity points towards the centre of the orbit.",
-        "That is at right angles to the Moon's velocity.",
-        "A perpendicular force does no work.",
-        "So the kinetic energy and the speed stay constant; only the direction changes."
+        "Bodies tend to keep moving in a straight line (inertia).",
+        "The car turns beneath them, so the door moves into them.",
+        "The door pushes them towards the centre, providing the centripetal force.",
+        "No real outward force acts on them."
       ],
       "hints": [
-        "Which way does gravity point, and which way does the Moon move?",
-        "What is the angle between them?",
-        "What is $\\cos 90°$?",
-        "No work means no change in kinetic energy."
+        "Without any force, what path would a passenger follow?",
+        "What does the car do relative to that path?",
+        "Which object pushes the passenger, and in which direction?",
+        "So the felt 'push outward' is really the door pushing inward."
       ],
-      "solution": "Gravity is perpendicular to the motion, so it does no work."
+      "solution": "Inertia carries them straight; the door pushes them inward round the bend."
     }
   ],
   "exit": [
     {
-      "id": "g9-w09-e1",
+      "id": "g9-w08-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "en.work",
-      "outcome": "o1",
-      "prompt": "A force of 120 N moves its point of action 3 m in the direction of the force. How much work is done?",
-      "answer": {
-        "value": 360,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "120*3",
-      "hints": [
-        "$W = Fd$.",
-        "$120 \\times 3$.",
-        "360 J.",
-        "W = 360 J."
-      ],
-      "solution": "W = 360 J."
-    },
-    {
-      "id": "g9-w09-e2",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "en.work",
+      "topic": "dyn.circular",
       "outcome": "o2",
-      "prompt": "What is the kinetic energy of a 0.4 kg ball moving at 10 m/s?",
+      "prompt": "An object moves in a circle of radius 20 m at 10 m/s. What is its centripetal acceleration?",
       "answer": {
-        "value": 20,
-        "unit": "J",
+        "value": 5,
+        "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "0.5*0.4*10^2",
+      "check": "10^2/20",
       "hints": [
-        "$E_k = \\tfrac12 mv^2$.",
-        "$\\tfrac12 \\times 0.4 \\times 100$.",
-        "20 J.",
-        "Ek = 20 J."
+        "$a = v^2/r$.",
+        "$100/20$.",
+        "5 m/s².",
+        "a = 100/20 = 5 m/s²."
       ],
-      "solution": "Ek = 20 J."
+      "solution": "a = 100/20 = 5 m/s²."
     },
     {
-      "id": "g9-w09-e3",
+      "id": "g9-w08-e2",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "en.work",
-      "outcome": "o3",
-      "prompt": "A 0.5 kg ball's kinetic energy rises from 4 J to 25 J. How much net work was done on it?",
+      "topic": "dyn.circular",
+      "outcome": "o2",
+      "prompt": "A 2 kg mass on a 0.5 m string moves in a horizontal circle at 3 m/s. What is the tension? Ignore gravity.",
       "answer": {
-        "value": 21,
-        "unit": "J",
+        "value": 36,
+        "unit": "N",
         "tolerance": 0.02
       },
-      "check": "25-4",
+      "check": "2*3^2/0.5",
       "hints": [
-        "Net work = change in kinetic energy.",
-        "$25 - 4$.",
-        "21 J.",
-        "W = ΔEk = 21 J."
+        "$T = mv^2/r$.",
+        "$2 \\times 9/0.5$.",
+        "36 N.",
+        "T = 2 × 9/0.5 = 36 N."
       ],
-      "solution": "W = ΔEk = 21 J."
+      "solution": "T = 2 × 9/0.5 = 36 N."
     },
     {
-      "id": "g9-w09-e4",
+      "id": "g9-w08-e3",
       "type": "choice",
       "difficulty": 1,
-      "topic": "en.work",
-      "outcome": "o2",
-      "prompt": "A cyclist doubles her speed. What happens to her kinetic energy?",
+      "topic": "dyn.circular",
+      "outcome": "o3",
+      "prompt": "What provides the centripetal force that keeps the Moon in orbit around Earth?",
       "options": [
         {
-          "text": "It becomes four times as big",
+          "text": "Earth's gravitational pull on the Moon",
           "correct": true,
-          "feedback": "Yes: kinetic energy depends on the square of the speed."
+          "feedback": "Yes: gravity points towards Earth, the centre of the orbit."
         },
         {
-          "text": "It doubles",
-          "feedback": "Kinetic energy depends on v², not v.",
-          "misconception": "If speed doubles, kinetic energy doubles."
+          "text": "The Moon's speed",
+          "feedback": "Speed is not a force."
         },
         {
-          "text": "It stays the same",
-          "feedback": "Faster means more kinetic energy."
+          "text": "A centrifugal force",
+          "feedback": "There is no outward force in Earth's frame.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
         },
         {
-          "text": "It halves",
-          "feedback": "It goes up, not down."
+          "text": "Sunlight pushing on the Moon",
+          "feedback": "That force is far too small and points the wrong way."
         }
       ],
       "hints": [
-        "$E_k = \\tfrac12 mv^2$. What is $2^2$?",
+        "Which force points from the Moon towards Earth?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Four times as big."
+      "solution": "Gravity."
+    },
+    {
+      "id": "g9-w08-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.circular",
+      "outcome": "o4",
+      "prompt": "A car's tyres lose all grip on an icy bend. What does the car do?",
+      "options": [
+        {
+          "text": "Carries on in a straight line along the tangent",
+          "correct": true,
+          "feedback": "Yes: with no friction, nothing turns it."
+        },
+        {
+          "text": "Slides straight outwards along the radius",
+          "feedback": "There is no outward force.",
+          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+        },
+        {
+          "text": "Spirals in towards the centre",
+          "feedback": "Nothing pulls it inward."
+        },
+        {
+          "text": "Stops immediately",
+          "feedback": "Nothing stops it either."
+        }
+      ],
+      "hints": [
+        "Without friction, what forces act sideways on the car?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+      ],
+      "solution": "It continues in a straight line."
     }
   ],
   "prediction": {
-    "control": "height",
-    "setup": "Energy loss stays at 1%. You will raise the starting height from 2 m to 4 m.",
-    "explain": "Gravity does work $mgh$ on the ball as it descends, and by the work–energy theorem that work becomes kinetic energy. Double the height and the work done doubles, so the kinetic energy at the bottom doubles, from about 19 J to 39 J for each kilogram. The speed rises only as $\\sqrt{h}$.",
-    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading under the model shows the kinetic energy at the bottom for each kilogram.",
-    "output": "ke",
-    "caption": "Gravity does work on the ball as it falls, and that work becomes kinetic energy at the bottom.",
-    "from": 2,
-    "to": 4
+    "control": "radius",
+    "setup": "Gravity from the central body supplies the centripetal force. You will make the orbit bigger.",
+    "explain": "Further out, gravity is weaker, so it can only bend the path of a slower planet into a circle: the orbital speed falls. The path is also longer, so one orbit takes more time.",
+    "look": "A planet circles a star. The orange arrow is the star's gravity, always pulling towards the centre; the teal arrow shows the planet's motion along its path. Watch how fast the planet travels.",
+    "output": "speed",
+    "caption": "Gravity pulls towards the centre and bends the planet's path into a circle: it is the centripetal force.",
+    "from": 0.8,
+    "to": 1.25
   },
   "investigation": {
-    "question": "How far does a toy car roll across carpet after coming down a ramp from different heights?",
-    "independent": "Release height on the ramp (m)",
-    "dependent": "Distance rolled on the carpet before stopping (m)",
+    "question": "How does the force needed to keep a bung moving in a circle depend on its speed?",
+    "independent": "Speed of the bung (m/s): $2\\pi r/T$ with a fixed radius",
+    "dependent": "Centripetal force (N): the weight hanging below the tube",
     "controlled": [
-      "Same car, ramp angle and carpet",
-      "Released from rest",
-      "Measure height vertically, not along the ramp"
+      "Same radius (keep a paper-clip marker just below the tube)",
+      "Same bung",
+      "Horizontal circle"
     ],
     "method": [
-      "Put a ramp at the edge of a carpet so the car runs smoothly onto it.",
-      "Release the car from rest at a measured height and measure how far it rolls on the carpet.",
-      "Repeat three times at each height and take the mean.",
-      "Use at least five heights."
+      "Thread a string through a smooth tube (an old pen barrel). Tie a rubber bung on top and hang washers below.",
+      "Whirl the bung in a horizontal circle so the marker stays just below the tube: the hanging weight then provides the centripetal force.",
+      "Time 10 revolutions and work out the speed.",
+      "Repeat with different numbers of washers."
     ],
-    "safety": "Keep the ramp low and stable. Clear the floor of trip hazards.",
+    "safety": "Wear eye protection and whirl the bung above head height in a clear space. Check the knot before every run.",
     "columns": [
       {
-        "name": "Release height",
-        "unit": "m"
+        "name": "Speed",
+        "unit": "m/s"
       },
       {
-        "name": "Stopping distance",
-        "unit": "m"
+        "name": "Centripetal force",
+        "unit": "N"
       }
     ],
-    "analysis": "Fit a straight line through the origin. By the work–energy theorem, the friction force × stopping distance equals the energy gained, which is proportional to the height. So stopping distance should be proportional to height."
+    "analysis": "Fit a power law. For $F = mv^2/r$ with a fixed radius, the exponent should be close to 2."
   },
   "vocabulary": [
     [
-      "Work",
-      "Energy transferred when a force moves its point of action: $Fd\\cos\\theta$."
+      "Centripetal force",
+      "The resultant force towards the centre needed for circular motion, $mv^2/r$."
     ],
     [
-      "Joule (J)",
-      "The unit of energy and work: 1 J = 1 N m."
+      "Centripetal acceleration",
+      "The acceleration of an object moving in a circle, $v^2/r$, towards the centre."
     ],
     [
-      "Kinetic energy",
-      "Energy stored because an object is moving: $\\tfrac12 mv^2$."
+      "Tangent",
+      "A straight line that touches the circle at one point; the velocity points along it."
     ],
     [
-      "Work–energy theorem",
-      "The net work done on an object equals its change in kinetic energy."
+      "Period",
+      "The time for one complete revolution."
     ],
     [
-      "Energy transfer",
-      "Energy moving from one store to another, by a force or by heating."
+      "Uniform circular motion",
+      "Moving in a circle at constant speed."
     ],
     [
-      "Perpendicular",
-      "At right angles; a perpendicular force does no work."
+      "Inertia",
+      "The tendency of an object to keep moving in a straight line at constant speed."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why a car's braking distance becomes four times longer when its speed doubles.",
-    "a": "Asha: \"Kinetic energy is ½mv², so doubling the speed gives four times the kinetic energy. The brakes remove a fixed amount of energy per metre (W = Fd), so they need four times the distance.\"",
-    "b": "Ben: \"At double the speed the car is going twice as fast, so it needs twice the distance to stop.\"",
-    "better": "a",
-    "why": "Asha is right. With a fixed braking force, braking distance is proportional to kinetic energy, which depends on the square of the speed.",
-    "misconception": "If speed doubles, kinetic energy doubles."
+    "situation": "Two students explain why mud flies off a spinning bicycle wheel.",
+    "a": "Asha: \"Centrifugal force throws the mud outwards.\"",
+    "b": "Ben: \"The tyre can only hold the mud with a limited force. When the force needed, $mv^2/r$, is bigger than that, the mud leaves and carries on in a straight line along the tangent.\"",
+    "better": "b",
+    "why": "Ben is right. Nothing pushes the mud outwards; once the sticking force can't supply enough centripetal force, the mud simply continues in a straight line, which carries it away from the wheel.",
+    "misconception": "An outward 'centrifugal force' pushes things away from the centre."
   },
   "puzzle": {
-    "question": "Which has more kinetic energy: a 50 g bullet at 400 m/s, or a 1000 kg car rolling at 2 m/s? If you had to be hit by one, which would hurt less, and why isn't kinetic energy the whole story?",
-    "approach": "The bullet has $\\tfrac12 \\times 0.05 \\times 400^2 = 4000$ J; the car has $\\tfrac12 \\times 1000 \\times 2^2 = 2000$ J. But the car has far more momentum (2000 kg m/s against 20 kg m/s) and would push you along, while the bullet delivers its energy into a tiny area in a tiny time, which is what makes it deadly. Damage depends on how energy and momentum are delivered, not just on the total energy. (Neither is a good choice.)"
+    "question": "A space station is a ring of radius 100 m. How fast must its rim move so that astronauts are pressed against the floor as hard as by gravity on Earth (9.8 m/s²)? How long does one rotation take?",
+    "approach": "Set $v^2/r = 9.8$: $v = \\sqrt{9.8 \\times 100} \\approx 31$ m/s. One rotation takes $T = 2\\pi r/v \\approx 20$ s. Faster spins in a smaller station cause dizziness because your head and feet move at noticeably different speeds; that's why designers prefer large, slowly turning rings."
   }
 }
