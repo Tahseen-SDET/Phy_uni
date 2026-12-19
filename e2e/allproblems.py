@@ -14,6 +14,7 @@ async (iid) => {
   else if (p.type === 'sketch') { card.querySelector(`[data-pu-shape="${p.answer}"]`).click(); document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"] [data-pu-check="sure"]`).click(); }
   else if (p.type === 'order') { inst.order = p.items.map((_, i) => i); card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'vector') { const o = p.origin || [0, 0]; inst.vec = [o[0] + p.answer.x, o[1] + p.answer.y]; card.querySelector('[data-pu-check="sure"]').click(); }
+  else if (p.type === 'fbd') { inst.fbd = Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])); card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'explain') { const t = card.querySelector('.pu-text'); t.value = 'This is my explanation of the physics. It has two full sentences in it.'; t.dispatchEvent(new Event('input', {bubbles:true})); card.querySelector('[data-pu-compare]').click();
     const c2 = document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"]`); c2.querySelectorAll('[data-pu-tick]').forEach(x => x.click()); c2.querySelector('[data-pu-selfmark]').click(); }
   const after = document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"]`);

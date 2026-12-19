@@ -156,8 +156,35 @@ export function checkVector(problem, r) {
   return { correct: false, status: 'wrong', feedback: 'Not quite. Check each part of the arrow: how far across, and how far up or down?' };
 }
 
+// Free-body diagrams. The response is { [forceId]: { dir, size } } for each force the learner added.
+// problem.forces: the forces that act [{ id, label, dir, size }] (size: a reference size that satisfies `sizes`);
+// problem.distractors: forces offered that do not act [{ id, label, why, misconception }];
+// problem.sizes: how the right forces compare [[a, '=', b], [a, '>', b]] (each arrow's size runs 1–5).
+export const FBD_DIRS = ['up', 'down', 'left', 'right', 'up-left', 'up-right', 'down-left', 'down-right'];
+export function checkFbd(problem, r) {
+  const forces = problem.forces || [], offered = forces.concat(problem.distractors || []);
+  const name = id => String((offered.find(f => f.id === id) || {}).label || id).toLowerCase();
+  const on = r && typeof r === 'object' ? Object.keys(r).filter(id => r[id] && r[id].dir) : [];
+  if (!on.length) return { correct: false, status: 'format', feedback: 'Add the forces that act on the object first: choose each force, then its direction.' };
+  const extra = on.find(id => !forces.some(f => f.id === id));
+  if (extra) {
+    const d = (problem.distractors || []).find(x => x.id === extra);
+    return { correct: false, status: 'wrong', feedback: (d && d.why) || `The ${name(extra)} does not act on this object.`, misconception: d && d.misconception };
+  }
+  const missing = forces.filter(f => !(r[f.id] && r[f.id].dir));
+  if (missing.length) return { correct: false, status: 'wrong', feedback: missing.length === 1 ? 'One force is missing. Think about everything that touches the object, and about gravity.' : `${missing.length} forces are missing. Think about everything that touches the object, and about gravity.` };
+  const turned = forces.find(f => r[f.id].dir !== f.dir);
+  if (turned) return { correct: false, status: 'wrong', feedback: `You have the right forces. Check which way the ${name(turned.id)} points.` };
+  for (const [a, op, b] of problem.sizes || []) {
+    const A = Number(r[a].size), B = Number(r[b].size), ok = op === '=' ? A === B : op === '>' ? A > B : A < B;
+    if (!ok) return { correct: false, status: 'wrong', feedback: `The forces and directions are right. Now compare the ${name(a)} with the ${name(b)}: is there a resultant force, and which way?` };
+  }
+  return { correct: true, status: 'right', feedback: problem.feedbackRight || `Right: all ${forces.length} forces, each pointing the right way${(problem.sizes || []).length ? ', with the right sizes' : ''}.` };
+}
+
 export function check(problem, response) {
   switch (problem.type) {
+    case 'fbd': return checkFbd(problem, response);
     case 'vector': return checkVector(problem, response);
     case 'numeric': return checkNumeric(problem, response);
     case 'estimate': return checkEstimate(problem, response);

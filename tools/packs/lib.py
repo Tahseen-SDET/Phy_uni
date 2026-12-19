@@ -200,3 +200,16 @@ def MODEL(prob, **extra):
 def TOOL(prob, **extra):
     """A Day 4 problem that practises the week's Toolkit skill."""
     return D(4, prob, toolkit=True, **extra)
+
+def FBD(diff, out, prompt, obj, forces, distractors, hints, solution, sizes=(), surface=None, topic=None):
+    """Draw a free-body diagram: the learner adds the forces that act on `obj`, with directions and sizes.
+    forces: [(id, label, dir, size)], dir one of up, down, left, right, up-left, up-right, down-left, down-right;
+    size 1-5, a reference size that satisfies `sizes`, such as [("normal", "=", "weight"), ("push", ">", "friction")].
+    distractors: [(id, label, why)] or [(id, label, why, misconception)]: forces offered that do not act."""
+    d = dict(type="fbd", difficulty=diff, outcome=out, prompt=prompt, object=obj,
+             forces=[dict(id=i, label=l, dir=dr, size=s) for i, l, dr, s in forces],
+             distractors=[dict(id=x[0], label=x[1], why=x[2], **({"misconception": x[3]} if len(x) > 3 else {})) for x in distractors],
+             hints=hints, solution=solution, _topic=topic)
+    if sizes: d["sizes"] = [list(x) for x in sizes]
+    if surface: d["surface"] = surface
+    return d

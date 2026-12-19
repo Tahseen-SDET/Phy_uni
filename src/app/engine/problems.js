@@ -2,7 +2,7 @@
 // the attempt log, review scheduling and bridge (gap-repair) offers.
 import { esc, rich, toast } from '../core/dom.js';
 import * as store from '../core/store.js';
-import { check, expectedValue, fmt } from './checkers.js';
+import { check, expectedValue, fmt, FBD_DIRS } from './checkers.js';
 import { attemptScore, scheduleReview, seededShuffle } from './mastery.js';
 import { SHAPES, SHAPE_NAME } from './shapes.js';
 import { figureHtml, figureSvg, frame, sig3 } from './figure.js';
@@ -42,7 +42,7 @@ const HINT_WAIT = 60000;
 // Button text with maths: drawn for the eye, and said in words for screen readers, which can't always
 // read drawn maths inside a button.
 const btnText = t => /\$/.test(t || '') ? `<span aria-hidden="true">${rich(t)}</span><span class="sr-only">${esc(speakable(t))}</span>` : rich(t);
-const TYPE_LABEL = { numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
+const TYPE_LABEL = { fbd: 'Free-body diagram', numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
 
 // A data table in a problem: { columns: [[name, unit], ...], rows: [[...], ...] }.
 export function tableHtml(t) {
@@ -56,6 +56,50 @@ function dataNote(inst) {
   const d = dataValue(p, inst.ctx);
   if (!d) return '<p class="pu-datanote muted">Enter at least two rows of measurements in this week\'s investigation table first (Day 4, “Open this investigation in the data notebook”).</p>';
   return `<p class="pu-datanote muted">${d.sample ? 'You have not entered your own measurements yet, so this uses the sample results (in the investigation, under “Sample results”).' : `This uses your own measurements (${d.n} rows).`}</p>`;
+}
+
+// ---------- free-body diagrams: which forces act, which way, and how big ----------
+// The learner turns each offered force on or off, picks its direction and steps its size (1–5); the diagram
+// draws the arrows on the object as they go. Everything is a button, so it works from the keyboard.
+const FBD_GLYPH = { up: '↑', down: '↓', left: '←', right: '→', 'up-left': '↖', 'up-right': '↗', 'down-left': '↙', 'down-right': '↘' };
+const FBD_VEC = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], 'up-left': [-0.71, -0.71], 'up-right': [0.71, -0.71], 'down-left': [-0.71, 0.71], 'down-right': [0.71, 0.71] };
+const fbdOffered = p => seededShuffle([...(p.forces || []), ...(p.distractors || [])], p.id + ':fbd');
+const fbdDirs = p => p.dirs || ([...(p.forces || [])].some(f => f.dir.includes('-')) ? FBD_DIRS : FBD_DIRS.slice(0, 4));
+const dirWord = d => d.replace('-', ' and ');
+export const fbdWords = p => (p.forces || []).map(f => `${f.label.toLowerCase()} ${dirWord(f.dir)}`).join(', ') + ((p.sizes || []).length ? '; ' + p.sizes.map(([a, op, b]) => { const n = id => (p.forces.find(f => f.id === id) || {}).label.toLowerCase(); return `${n(a)} ${op === '=' ? 'equal to' : op === '>' ? 'bigger than' : 'smaller than'} ${n(b)}`; }).join(', ') : '');
+function fbdSvg(p, state) {
+  const W = 300, H = 230, cx = 150, cy = 115, bw = 84, bh = 56, L = 16, label = p.object || 'object';
+  const offered = [...(p.forces || []), ...(p.distractors || [])], used = {};
+  const arrows = Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f], k) => {
+    const [ux, uy] = FBD_VEC[f.dir], n = used[f.dir] = (used[f.dir] || 0) + 1, side = (n - 1) * 12 * (n % 2 ? 1 : -1);
+    // Start at the edge of the box (weight from its centre), then run out by the arrow's size.
+    const ex = f.dir === 'down' && id === 'weight' ? 0 : ux * bw / 2, ey = f.dir === 'down' && id === 'weight' ? 0 : uy * bh / 2;
+    const x1 = cx + ex - uy * side, y1 = cy + ey + ux * side, len = L * Math.max(1, Math.min(5, f.size || 3)) + 8;
+    const x2 = x1 + ux * len, y2 = y1 + uy * len, name = (offered.find(o => o.id === id) || {}).label || id;
+    const lx = x2 + ux * 10 + (ux === 0 ? 8 : 0), ly = y2 + uy * 12 + (uy === 0 ? -6 : 4), anchor = ux < 0 ? 'end' : ux > 0 ? 'start' : 'start';
+    return `<g class="pu-c${(k % 4) + 1}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="3" marker-end="url(#fbdHead)"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="currentColor">${esc(name)}</text></g>`;
+  }).join('');
+  const floor = p.surface === 'floor' ? `<line x1="40" y1="${cy + bh / 2}" x2="260" y2="${cy + bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : p.surface === 'rope' ? `<line x1="${cx}" y1="8" x2="${cx}" y2="${cy - bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : '';
+  return `<svg class="pu-fbd-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`Your free-body diagram of the ${label}: ${Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${((offered.find(o => o.id === id) || {}).label || id).toLowerCase()} ${dirWord(f.dir)}, size ${f.size}`).join('; ') || 'no forces yet'}`)}"><defs><marker id="fbdHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>${floor}<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="6" class="pu-fbd-obj"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" class="pu-fbd-objlabel">${esc(label)}</text>${arrows}</svg>`;
+}
+function fbdHtml(inst) {
+  const p = inst.problem, st = inst.fbd || {}, dirs = fbdDirs(p), dis = inst.solved ? ' disabled' : '';
+  const rows = fbdOffered(p).map(f => {
+    const s = st[f.id], on = !!s;
+    const dirBtns = dirs.map(d => `<button type="button" class="pu-fbd-dir ${s && s.dir === d ? 'sel' : ''}" aria-pressed="${!!(s && s.dir === d)}" aria-label="${esc(f.label)} points ${esc(dirWord(d))}" data-pu-fbddir="${esc(f.id)}:${d}"${dis}>${FBD_GLYPH[d]}</button>`).join('');
+    const size = `<span class="pu-fbd-size"><button type="button" aria-label="Make the ${esc(f.label.toLowerCase())} arrow shorter" data-pu-fbdsize="${esc(f.id)}:-1"${dis || (s && s.size <= 1 ? ' disabled' : '')}>−</button><span aria-live="polite">size ${s ? s.size : 3}</span><button type="button" aria-label="Make the ${esc(f.label.toLowerCase())} arrow longer" data-pu-fbdsize="${esc(f.id)}:1"${dis || (s && s.size >= 5 ? ' disabled' : '')}>+</button></span>`;
+    return `<div class="pu-fbd-row ${on ? 'on' : ''}"><button type="button" class="pu-fbd-on" aria-pressed="${on}" data-pu-fbdon="${esc(f.id)}"${dis}>${on ? '✓' : '+'} ${esc(f.label)}</button>${on ? `<span class="pu-fbd-dirs" role="group" aria-label="Direction of the ${esc(f.label.toLowerCase())}">${dirBtns}</span>${size}` : ''}</div>`;
+  }).join('');
+  return `<div class="pu-fbd">${fbdSvg(p, st)}<div class="pu-fbd-list"><p class="small muted">Add each force that acts on the ${esc(p.object || 'object')}, then choose its direction and size. Leave out any that do not act.</p>${rows}</div></div>`;
+}
+function fbdAct(inst, t) {
+  const st = inst.fbd || (inst.fbd = {});
+  if (t.dataset.puFbdon !== undefined) { const id = t.dataset.puFbdon; if (st[id]) delete st[id]; else st[id] = { dir: null, size: 3 }; }
+  else if (t.dataset.puFbddir !== undefined) { const [id, d] = t.dataset.puFbddir.split(':'); if (st[id]) st[id].dir = d; }
+  else { const [id, k] = t.dataset.puFbdsize.split(':'); if (st[id]) st[id].size = Math.max(1, Math.min(5, st[id].size + Number(k))); }
+  const sel = t.dataset.puFbdon !== undefined ? `[data-pu-fbdon="${t.dataset.puFbdon}"]` : t.dataset.puFbddir !== undefined ? `[data-pu-fbddir="${t.dataset.puFbddir}"]` : `[data-pu-fbdsize="${t.dataset.puFbdsize}"]`;
+  refresh(inst);
+  const again = document.querySelector(`[data-pu-prob="${CSS.escape(inst.iid)}"] ${sel}`); if (again) again.focus();
 }
 
 // ---------- drawing an arrow on a grid (vector problems) ----------
@@ -99,6 +143,7 @@ export function renderProblem(problem, opts = {}) {
     iid, problem, mode, ctx: opts.ctx || {}, attempts: 0, hints: 0, sinceHint: 0, lastHintAt: Date.now(), startedAt: Date.now(),
     solved: false, solutionViewed: false, eventId: null, selected: null, order: null, wrong: 0, ticked: [], explainOpen: false, text: '', history: []
   };
+  if (problem.type === 'fbd' && !inst.fbd) inst.fbd = {};
   if (problem.type === 'order' && !inst.order) {
     const idx = problem.items.map((_, i) => i);
     let sh = seededShuffle(idx, problem.id);
@@ -133,6 +178,8 @@ function inputHtml(inst) {
     }
     case 'vector':
       return vecHtml(inst);
+    case 'fbd':
+      return fbdHtml(inst);
     case 'order':
       return `<ol class="pu-order">${inst.order.map((ix, pos) => `<li><span>${rich(p.items[ix])}</span><span class="pu-order-btns"><button type="button" class="pf-btn" data-pu-move="${pos}:-1" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>↑</button><button type="button" class="pf-btn" data-pu-move="${pos}:1" aria-label="Move down" ${pos === inst.order.length - 1 ? 'disabled' : ''}>↓</button></span></li>`).join('')}</ol>`;
     case 'spot':
@@ -156,6 +203,7 @@ function answered(inst) {
   if (p.type === 'numeric' || p.type === 'estimate') return !!String(inst.text || '').trim();
   if (p.type === 'choice' || p.type === 'spot' || p.type === 'sketch') return inst.selected !== undefined && inst.selected !== null;
   if (p.type === 'vector') { const o = p.origin || [0, 0]; return !!inst.vec && (inst.vec[0] !== o[0] || inst.vec[1] !== o[1]); }
+  if (p.type === 'fbd') return Object.values(inst.fbd || {}).some(f => f && f.dir);
   return true;
 }
 
@@ -192,6 +240,7 @@ export function answerFacts(p) {
   if (p.type === 'sketch') return 'Correct shape: ' + (SHAPE_NAME[p.answer] || p.answer);
   if (p.type === 'explain') return 'Model answer: ' + p.model;
   if (p.type === 'vector') { const o = p.origin || [0, 0]; return 'Correct arrow: ' + vecWords(p, [o[0] + p.answer.x, o[1] + p.answer.y]); }
+  if (p.type === 'fbd') return 'Forces: ' + fbdWords(p);
   return '';
 }
 
@@ -219,6 +268,7 @@ function solutionHtml(p) {
   if (p.type === 'spot') ans = `<p><strong>Faulty line:</strong> ${p.wrong + 1}. ${rich(p.feedback || '')}</p>`;
   if (p.type === 'sketch') ans = `<p><strong>Shape:</strong> ${esc(SHAPE_NAME[p.answer] || p.answer)}</p>`;
   if (p.type === 'vector') { const o = p.origin || [0, 0]; ans = `<p><strong>Answer:</strong> an arrow ${esc(vecWords(p, [o[0] + p.answer.x, o[1] + p.answer.y]))}</p>`; }
+  if (p.type === 'fbd') ans = `<div class="pu-fbd-answer">${fbdSvg(p, Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])))}</div><p><strong>Forces:</strong> ${esc(fbdWords(p))}</p>`;
   if (p.type === 'explain') return `<div class="callout green"><strong>Model answer</strong>${rich(p.model)}</div>`;
   return `<div class="callout green"><strong>Worked solution</strong>${ans}${p.solution ? `<div>${rich(p.solution)}</div>` : ''}</div>`;
 }
@@ -259,6 +309,7 @@ export function responseOf(inst) {
   if (p.type === 'order') return inst.order;
   if (p.type === 'explain') return inst.ticked;
   if (p.type === 'vector') { const o = p.origin || [0, 0], v = inst.vec || o; return [v[0] - o[0], v[1] - o[1]]; }
+  if (p.type === 'fbd') return JSON.parse(JSON.stringify(inst.fbd || {}));
   return inst.selected;
 }
 export const instance = iid => INST.get(iid);
@@ -291,7 +342,7 @@ function doCheck(inst, confidence) {
   refresh(inst, '❌ ' + fb, 'bad');
   if (inst.wrong >= 2) document.dispatchEvent(new CustomEvent('pu:struggling', { detail: { iid: inst.iid, problem: p } }));
 }
-function shortResp(p, r) { if (p.type === 'choice') return 'option ' + r; if (Array.isArray(r)) return r.join(','); return String(r ?? '').slice(0, 60); }
+function shortResp(p, r) { if (p.type === 'choice') return 'option ' + r; if (p.type === 'fbd') return Object.entries(r || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${id} ${f.dir} ${f.size}`).join(', '); if (Array.isArray(r)) return r.join(','); return String(r ?? '').slice(0, 60); }
 
 // ---------- events ----------
 document.addEventListener('click', e => {
@@ -304,6 +355,7 @@ document.addEventListener('click', e => {
   if (t.dataset.puOpt !== undefined) { if (inst.solved) return; inst.selected = Number(t.dataset.puOpt); refresh(inst); return; }
   if (t.dataset.puLine !== undefined) { if (inst.solved) return; inst.selected = Number(t.dataset.puLine); refresh(inst); return; }
   if (t.dataset.puShape !== undefined) { if (inst.solved) return; inst.selected = t.dataset.puShape; refresh(inst); return; }
+  if (t.dataset.puFbdon !== undefined || t.dataset.puFbddir !== undefined || t.dataset.puFbdsize !== undefined) { if (inst.solved) return; fbdAct(inst, t); return; }
   if (t.dataset.puMove) { const [pos, dir] = t.dataset.puMove.split(':').map(Number); const o = inst.order, q = pos + dir; if (q < 0 || q >= o.length) return; [o[pos], o[q]] = [o[q], o[pos]]; refresh(inst); return; }
   if (t.dataset.puCheck) { doCheck(inst, t.dataset.puCheck); return; }
   if (t.hasAttribute('data-pu-hint')) {

@@ -114,6 +114,18 @@ function checkProblem(where, p, outcomes, pk) {
     if (right && others.length && len(right) > 20 && len(right) >= 1.3 * Math.max(...others)) warn(where, 'the right option is much the longest, which gives the answer away');
   }
   if (p.type === 'spot' && (p.wrong < 0 || p.wrong >= p.lines.length)) err(where, 'spot: "wrong" is out of range');
+  if (p.type === 'fbd') {
+    // Free-body diagrams: unique forces, distractors that explain themselves, and reference sizes that satisfy the comparisons.
+    const ids = [...p.forces, ...(p.distractors || [])].map(f => f.id);
+    if (new Set(ids).size !== ids.length) err(where, 'fbd: force ids must be unique');
+    if (!(p.distractors || []).length) warn(where, 'fbd: offer at least one force that does not act (such as a "force of motion")');
+    for (const [a, op, b2] of p.sizes || []) {
+      const A = p.forces.find(f => f.id === a), B = p.forces.find(f => f.id === b2);
+      if (!A || !B || !['=', '>', '<'].includes(op)) { err(where, `fbd: size comparison ${a} ${op} ${b2} names an unknown force`); continue; }
+      const x = A.size || 3, y = B.size || 3;
+      if (!(op === '=' ? x === y : op === '>' ? x > y : x < y)) err(where, `fbd: the reference sizes do not satisfy ${a} ${op} ${b2}`);
+    }
+  }
   if (p.type === 'sketch') { for (const s of p.shapes) if (!SHAPES[s]) err(where, `unknown shape ${s}`); if (!p.shapes.includes(p.answer)) err(where, 'sketch answer not among shapes'); }
   if (pk && pk.version === 2) { if (!p.hints || p.hints.length !== 4) err(where, 'needs exactly 4 hints (the fourth is the full solution)'); }
   else if (outcomes && p.hints && p.hints.length < 4 && ['numeric', 'estimate', 'explain'].includes(p.type)) warn(where, 'fewer than 4 hint rungs');

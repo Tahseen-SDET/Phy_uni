@@ -637,7 +637,8 @@
             "sketch",
             "explain",
             "vector",
-            "multi"
+            "multi",
+            "fbd"
           ]
         },
         "difficulty": {
@@ -846,6 +847,95 @@
         "toolkit": {
           "type": "boolean",
           "description": "A Day 4 problem that practises the week's Toolkit skill"
+        },
+        "forces": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "dir"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "dir": {
+                "enum": [
+                  "up",
+                  "down",
+                  "left",
+                  "right",
+                  "up-left",
+                  "up-right",
+                  "down-left",
+                  "down-right"
+                ]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            }
+          },
+          "description": "Free-body diagrams: the forces that act"
+        },
+        "distractors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "why"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string",
+                "minLength": 20
+              },
+              "misconception": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sizes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "object": {
+          "type": "string"
+        },
+        "surface": {
+          "enum": [
+            "floor",
+            "rope",
+            "none"
+          ]
+        },
+        "dirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "allOf": [

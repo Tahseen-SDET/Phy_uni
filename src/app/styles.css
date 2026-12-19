@@ -341,3 +341,18 @@ body:has(#puTutor) .back-to-top{display:none!important}
 .pill.pu-tier { background: #efe9ff; color: #4c1d95; }
 
 :root[data-theme="dark"] .pill.pu-tier { background: #2e2350; color: #ddd3ff; }
+
+/* Free-body diagram problems */
+.pu-fbd { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 14px; align-items: start; margin: 10px 0; }
+@media (max-width: 640px) { .pu-fbd { grid-template-columns: 1fr; } }
+.pu-fbd-svg { width: 100%; height: auto; max-width: 300px; background: var(--surface-tint, #f3f5ff); border-radius: 12px; }
+.pu-fbd-obj { fill: var(--card, #fff); stroke: var(--ink, #17233b); stroke-width: 2; }
+.pu-fbd-objlabel { fill: var(--ink, #17233b); }
+.pu-fbd-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--stroke, #d9e1ec); }
+.pu-fbd-on { min-width: 150px; text-align: left; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--stroke, #d9e1ec); background: var(--card, #fff); color: inherit; font-weight: 700; cursor: pointer; }
+.pu-fbd-row.on .pu-fbd-on { border-color: var(--accent, #4f46e5); background: var(--surface-tint, #eef2ff); }
+.pu-fbd-dirs { display: inline-flex; gap: 4px; }
+.pu-fbd-dir, .pu-fbd-size button { min-width: 34px; min-height: 34px; border-radius: 8px; border: 1px solid var(--stroke, #d9e1ec); background: var(--card, #fff); color: inherit; font-size: 16px; cursor: pointer; }
+.pu-fbd-dir.sel { border-color: var(--accent, #4f46e5); background: var(--accent, #4f46e5); color: #fff; }
+.pu-fbd-size { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; }
+.pu-fbd-answer .pu-fbd-svg { max-width: 260px; }
