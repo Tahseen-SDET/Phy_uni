@@ -67,20 +67,35 @@ const fbdOffered = p => seededShuffle([...(p.forces || []), ...(p.distractors ||
 const fbdDirs = p => p.dirs || ([...(p.forces || [])].some(f => f.dir.includes('-')) ? FBD_DIRS : FBD_DIRS.slice(0, 4));
 const dirWord = d => d.replace('-', ' and ');
 export const fbdWords = p => (p.forces || []).map(f => `${f.label.toLowerCase()} ${dirWord(f.dir)}`).join(', ') + ((p.sizes || []).length ? '; ' + p.sizes.map(([a, op, b]) => { const n = id => (p.forces.find(f => f.id === id) || {}).label.toLowerCase(); return `${n(a)} ${op === '=' ? 'equal to' : op === '>' ? 'bigger than' : 'smaller than'} ${n(b)}`; }).join(', ') : '');
+// Wrap an arrow's label into short lines, so long names ("Friction of the road on the tyres") stay inside the drawing.
+function fbdLines(s, max = 18) {
+  const out = []; let line = '';
+  for (const w of String(s).split(/\s+/)) { if (line && (line + ' ' + w).length > max) { out.push(line); line = w; } else line = line ? line + ' ' + w : w; }
+  if (line) out.push(line);
+  return out;
+}
 function fbdSvg(p, state) {
-  const W = 300, H = 230, cx = 150, cy = 115, bw = 84, bh = 56, L = 16, label = p.object || 'object';
+  const W = 340, H = 270, cx = 170, cy = 135, bw = 70, bh = 50, L = 11, LH = 13, label = p.object || 'object';
   const offered = [...(p.forces || []), ...(p.distractors || [])], used = {};
   const arrows = Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f], k) => {
-    const [ux, uy] = FBD_VEC[f.dir], n = used[f.dir] = (used[f.dir] || 0) + 1, side = (n - 1) * 12 * (n % 2 ? 1 : -1);
-    // Start at the edge of the box (weight from its centre), then run out by the arrow's size.
-    const ex = f.dir === 'down' && id === 'weight' ? 0 : ux * bw / 2, ey = f.dir === 'down' && id === 'weight' ? 0 : uy * bh / 2;
-    const x1 = cx + ex - uy * side, y1 = cy + ey + ux * side, len = L * Math.max(1, Math.min(5, f.size || 3)) + 8;
-    const x2 = x1 + ux * len, y2 = y1 + uy * len, name = (offered.find(o => o.id === id) || {}).label || id;
-    const lx = x2 + ux * 10 + (ux === 0 ? 8 : 0), ly = y2 + uy * 12 + (uy === 0 ? -6 : 4), anchor = ux < 0 ? 'end' : ux > 0 ? 'start' : 'start';
-    return `<g class="pu-c${(k % 4) + 1}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="3" marker-end="url(#fbdHead)"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="currentColor">${esc(name)}</text></g>`;
+    const [ux, uy] = FBD_VEC[f.dir], n = used[f.dir] = (used[f.dir] || 0) + 1, side = (n - 1) * 14 * (n % 2 ? 1 : -1);
+    // Every arrow starts at the edge of the box and runs out by its size, so none crosses the object's name.
+    const x1 = cx + ux * bw / 2 - uy * side, y1 = cy + uy * bh / 2 + ux * side, len = L * Math.max(1, Math.min(5, f.size || 3)) + 10;
+    const x2 = x1 + ux * len, y2 = y1 + uy * len, name = (offered.find(o => o.id === id) || {}).label || id, lines = fbdLines(name);
+    // Vertical arrows: the label sits beyond the tip, centred. Sideways arrows: above the shaft, from the box outwards.
+    // Slanted arrows: beyond the tip, on the outer side.
+    let lx, ly0, anchor, step;
+    if (ux === 0) { lx = x2; anchor = 'middle'; step = uy < 0 ? -1 : 1; ly0 = uy < 0 ? y2 - 8 : y2 + 16; }
+    else if (uy === 0) { lx = x1 + ux * 6; anchor = ux > 0 ? 'start' : 'end'; step = -1; ly0 = y1 - 8; }
+    else { lx = x2 + ux * 6; anchor = ux > 0 ? 'start' : 'end'; step = uy < 0 ? -1 : 1; ly0 = uy < 0 ? y2 - 4 : y2 + 14; }
+    const order = step < 0 ? [...lines].reverse() : lines;
+    const tspans = order.map((s, i) => `<tspan x="${lx.toFixed(1)}" y="${(ly0 + step * i * LH).toFixed(1)}">${esc(s)}</tspan>`).join('');
+    // The head is drawn as a triangle in the arrow's own colour (a shared marker would draw every head in one colour).
+    const hx = x2 - ux * 9, hy = y2 - uy * 9, head = [[x2, y2], [hx - uy * 5, hy + ux * 5], [hx + uy * 5, hy - ux * 5]].map(q => q.map(v => v.toFixed(1)).join(',')).join(' ');
+    return `<g class="pu-c${(k % 4) + 1}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="currentColor" stroke-width="3"/><polygon points="${head}" fill="currentColor"/><text class="pu-fbd-lab" text-anchor="${anchor}" font-size="11" font-weight="700" fill="currentColor">${tspans}</text></g>`;
   }).join('');
-  const floor = p.surface === 'floor' ? `<line x1="40" y1="${cy + bh / 2}" x2="260" y2="${cy + bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : p.surface === 'rope' ? `<line x1="${cx}" y1="8" x2="${cx}" y2="${cy - bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : '';
-  return `<svg class="pu-fbd-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`Your free-body diagram of the ${label}: ${Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${((offered.find(o => o.id === id) || {}).label || id).toLowerCase()} ${dirWord(f.dir)}, size ${f.size}`).join('; ') || 'no forces yet'}`)}"><defs><marker id="fbdHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>${floor}<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="6" class="pu-fbd-obj"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" class="pu-fbd-objlabel">${esc(label)}</text>${arrows}</svg>`;
+  const floor = p.surface === 'floor' ? `<line x1="30" y1="${cy + bh / 2}" x2="${W - 30}" y2="${cy + bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : p.surface === 'rope' ? `<line x1="${cx - 30}" y1="8" x2="${cx - 30}" y2="${cy - bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : '';
+  return `<svg class="pu-fbd-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`Your free-body diagram of the ${label}: ${Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${((offered.find(o => o.id === id) || {}).label || id).toLowerCase()} ${dirWord(f.dir)}, size ${f.size}`).join('; ') || 'no forces yet'}`)}">${floor}<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="6" class="pu-fbd-obj"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" class="pu-fbd-objlabel">${esc(label)}</text>${arrows}</svg>`;
 }
 function fbdHtml(inst) {
   const p = inst.problem, st = inst.fbd || {}, dirs = fbdDirs(p), dis = inst.solved ? ' disabled' : '';
