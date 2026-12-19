@@ -3,32 +3,35 @@
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
 const sqrt = Math.sqrt, sin = Math.sin, PI = Math.PI, rad = d => d * PI / 180;
-// The pendulum drawing uses 145 px = 1 m; the period matches the pill on the canvas.
-const periodOf = p => 2 * PI * sqrt((p.length / 145) / p.gravity);
+// Pendulum length in metres; the period matches the pill on the canvas.
+const periodOf = p => 2 * PI * sqrt(p.length / p.gravity);
 const accel = p => Math.max(0, (p.push - Math.min(p.friction, p.push)) / p.mass);
 
 export const MODELS = {
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
-  shadow: { control: 'distance', output: 'Shadow height on the screen', unit: 'px', f: p => p.height * 420 / p.distance },
+  shadow: { control: 'distance', output: 'Shadow height on the screen', unit: 'cm', f: p => p.height * 67.5 / p.distance },
   sound: { control: 'freq', output: 'Time for one vibration (period)', unit: 's', f: p => 1 / p.freq },
   buoyancy: { control: 'rho', output: 'Fraction of the object below the surface', unit: '', f: p => Math.min(1, p.rho / p.fluid) },
   heat: { control: 'insulation', output: 'Rate of heat flow through the wall', unit: 'relative', f: p => (p.hot - p.cool) / (1 + p.insulation) },
-  orbit: { control: 'radius', output: 'Time for one orbit (period)', unit: 'relative', f: p => Math.pow(p.radius / 126, 1.5) },
+  // Orbit radius is a multiple of the starting orbit (radius 1), so these results are relative to it.
+  orbit: { control: 'radius', output: 'Time for one orbit (period)', unit: 'relative', f: p => Math.pow(p.radius, 1.5) },
   magnet: { control: 'strength', output: 'Force on a test magnet', unit: 'relative', f: p => p.strength },
   energy: { control: 'height', output: 'Speed at the bottom', unit: 'm/s', f: p => sqrt(2 * 9.8 * p.height * (1 - p.friction / 100)) },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
-  wave: { control: 'freq', output: 'Wavelength', unit: 'relative', f: p => p.speed / p.freq },
+  wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
   refraction: { control: 'n2', output: 'Angle of the refracted ray', unit: '°', f: p => Math.asin(Math.min(1, sin(rad(p.angle)) / p.n2)) * 180 / PI },
   gas: { control: 'temp', output: 'Average particle speed', unit: 'relative', f: p => sqrt(p.temp / 300) },
   projectile: { control: 'angle', output: 'Range', unit: 'm', f: p => p.speed * p.speed * sin(rad(2 * p.angle)) / p.gravity },
   lens: { control: 'object', output: 'Image distance from the lens', unit: 'cm', f: p => p.object * p.focal / (p.object - p.focal) },
-  charge: { control: 'gap', output: 'Size of the force between the charges', unit: 'relative', f: p => Math.abs(p.q1 * p.q2) / Math.pow(p.gap / 100, 2) },
+  // Charges in nC, separation in cm: F = 9 × 10⁹ q₁q₂ / r², in µN.
+  charge: { control: 'gap', output: 'Size of the force on each charge', unit: 'µN', f: p => 90 * Math.abs(p.q1 * p.q2) / (p.gap * p.gap) },
   induction: { control: 'speed', output: 'Induced voltage', unit: 'relative', f: p => p.speed * p.field },
   interference: { control: 'slit', output: 'Spacing between bright fringes', unit: 'relative', f: p => p.wavelength / p.slit },
-  quantum: { control: 'width', output: 'Chance of tunnelling through', unit: '', f: p => Math.exp(-2 * sqrt(p.barrier) * p.width / 60) },
+  quantum: { control: 'width', output: 'Chance of tunnelling through', unit: '', f: p => Math.exp(-2 * sqrt(p.barrier) * p.width) },
   relativity: { control: 'beta', output: 'Time-dilation factor γ', unit: '', f: p => 1 / sqrt(1 - p.beta * p.beta) },
-  fluid: { control: 'narrow', output: 'Speed in the narrow section', unit: 'm/s', f: p => p.speed * 190 / p.narrow },
+  // A round pipe 4.0 cm across; the neck's diameter is in cm, so speed scales with (4/d)².
+  fluid: { control: 'narrow', output: 'Speed in the narrow section', unit: 'm/s', f: p => p.speed * Math.pow(4 / p.narrow, 2) },
   chaos: { control: 'delta', output: 'Steps until the two runs visibly separate', unit: 'steps', f: p => { let a = 0.3, b = 0.3 + p.delta; for (let n = 1; n <= 500; n++) { a = p.r * a * (1 - a); b = p.r * b * (1 - b); if (Math.abs(a - b) > 0.1) return n; } return 500; } },
   phase: { control: 'temp', output: 'Magnetisation (alignment of spins)', unit: '', f: p => { let m = 0.5; for (let i = 0; i < 400; i++) m = Math.tanh((m + 0.05 * p.field) / p.temp); return Math.abs(m); } },
   diffusion: { control: 'diff', output: 'Spread of particles after a fixed time', unit: 'relative', f: p => sqrt(p.diff) }
@@ -46,8 +49,8 @@ export const OUTPUTS = {
     friction: O('friction force on the cart', 'N', p => Math.min(p.friction, p.push))
   },
   orbit: {
-    speed: O("planet's orbital speed", 'relative', p => sqrt(126 / p.radius)),
-    force: O('gravitational pull on the planet', 'relative', p => Math.pow(126 / p.radius, 2))
+    speed: O("planet's orbital speed", 'relative', p => sqrt(1 / p.radius)),
+    force: O('gravitational pull on the planet', 'relative', p => Math.pow(1 / p.radius, 2))
   },
   energy: {
     ke: O('kinetic energy at the bottom, for each kilogram', 'J/kg', p => 9.8 * p.height * (1 - p.friction / 100)),

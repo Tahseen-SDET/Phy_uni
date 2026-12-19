@@ -16,7 +16,7 @@ The validator already checks structure, recomputes every numeric answer, and che
 - [ ] Worked examples are correct and the "common slip" is realistic.
 - [ ] Problems vary in type and difficulty, and cover every outcome.
 - [ ] Hints nudge without giving the answer away until the last rung.
-- [ ] Distractors in choice questions are plausible, and their feedback is helpful.
+- [ ] Distractors in choice questions are plausible, and their feedback is helpful. The right option is not clearly the longest: in deeper weeks the validator warns when it is 1.3 times the length of every other option.
 - [ ] The investigation is safe for home or school, with the safety note adequate.
 - [ ] The exit check fairly tests the week's outcomes.
 - [ ] Numbers, units and significant figures are sensible.
@@ -31,7 +31,7 @@ The validator refuses `published` without a reviewer and a date.
 
 ## Editing
 
-The Grade 9 packs are generated from compact Python files in `tools/packs/g9_u1.py` to `g9_u9.py`. Weeks rewritten to the deeper standard have a file of their own, such as `tools/packs/g9w01.py`, which the unit file imports (week 2 is still hand-written JSON in `content/weeks/g9/w02.json` until its rewrite). Edit the Python, then:
+The Grade 9 packs are generated from compact Python files in `tools/packs/g9_u1.py` to `g9_u9.py`. Weeks rewritten to the deeper standard have a file of their own, such as `tools/packs/g9w01.py` to `g9w04.py`, which the unit file imports. Every week, week 2 included, is generated this way, so never edit the JSON in `content/weeks/g9/` by hand. Edit the Python, then:
 
 ```
 python3 tools/packs/build_packs.py   # writes content/weeks/g9/wNN.json
@@ -57,7 +57,7 @@ Day 3 is one prediction card followed by the week's animation. Write it with `PR
 | `explain` | What the physics says. It is shown only after the learner has tested the prediction |
 | `look` | What the animation shows, written for the learner's age. It is read before predicting |
 | `output` | Optional: which quantity to predict, from `OUTPUTS` in `src/app/engine/predict.js` (for example `net`, `speed4` or `friction` for the cart). Without it, the animation's main result is used |
-| `frm`, `to` | The slider's starting value and the value to move it to (both inside the slider's range) |
+| `frm`, `to` | The slider's starting value and the value to move it to (both inside the slider's range). Sliders are in real units (newtons, metres, centimetres, percent) or, where the animation is a model, in multiples of a starting size (`×`), so the setup text should name the same values |
 | `caption` | One plain-text line (no TeX, at most 110 characters) drawn under the week's animation. The animation's own warnings, such as "no image forms", still show when they apply |
 
 Give each week its own question: the validator warns when two weeks of a year use the same animation, control and quantity. The reading under the animation shows the predicted quantity live, so the learner can watch it change.

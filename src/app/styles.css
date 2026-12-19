@@ -318,3 +318,9 @@ body:has(#puTutor) .back-to-top{display:none!important}
 .pu-vec-handle:focus .pu-vec-ring { stroke: var(--focus, #2563eb); stroke-width: 3; }
 .pu-vec-read { text-align: center; font-size: 14.5px; margin-top: 4px; }
 .pu-datanote { font-size: 13.5px; }
+/* A real on/off switch for the circuit (stage 4a), in place of a 0–1 slider. */
+.control-switch input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 46px; height: 26px; margin-top: 10px; border-radius: 13px; background: #b8c6d9; position: relative; cursor: pointer; transition: background .15s; }
+.control-switch input[type=checkbox]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0003; transition: left .15s; }
+.control-switch input[type=checkbox]:checked { background: var(--accent, #3b5bdb); }
+.control-switch input[type=checkbox]:checked::before { left: 23px; }
+.control-switch input[type=checkbox]:disabled { cursor: not-allowed; }

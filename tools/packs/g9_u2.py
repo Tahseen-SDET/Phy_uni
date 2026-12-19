@@ -315,7 +315,7 @@ W8 = pack(8, sim="orbit", covers=["dyn.circular"], prereq=["dyn.newton2", "kin.s
     "Further out, gravity is weaker, so it can only bend the path of a slower planet into a circle: the orbital speed falls. The path is also longer, so one orbit takes more time.",
     look="A planet circles a star. The orange arrow is the star's gravity, always pulling towards the centre; the teal arrow shows the planet's motion along its path. Watch how fast the planet travels.",
     output="speed",
-    frm=100, to=160,
+    frm=0.8, to=1.25,
     caption="Gravity pulls towards the centre and bends the planet's path into a circle: it is the centripetal force."),
   inv=INV("How does the force needed to keep a bung moving in a circle depend on its speed?",
           "Speed of the bung (m/s): $2\\pi r/T$ with a fixed radius", "Centripetal force (N): the weight hanging below the tube",

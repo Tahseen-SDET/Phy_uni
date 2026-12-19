@@ -97,7 +97,7 @@ Budgets: `npm run build` fails if the hosted page's start-up JavaScript is over 
 | `python3 e2e/psets.py dist/Pocket_Uni.html` | BSc problem sets: due date, marking, late flag, transcript |
 | `python3 e2e/viva.py dist/Pocket_Uni.html` | Recorded viva with a fake microphone: record, play back, self-mark, delete, refused microphone |
 | `python3 e2e/lab.py dist/site` | Python lab: opens the starter notebook, works offline, leaves the app's offline support intact (`RUN_KERNEL=1` also runs the Python, as CI does) |
-| `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text, except the home page and settings, which have differed since the Grade 9 audit fixes (the other 32 views match) |
+| `python3 e2e/parity.py tools/v3.6-original.html dist/legacy-parity.html` | After `node tools/build.mjs --no-app`: the legacy build matches v3.6 text-for-text, except the home page and settings, which have differed since the Grade 9 audit fixes, and the class and Animation Lab views, whose suggested push values changed when the push slider began at 0 N in stage 4a (the other 26 views match) |
 
 The Python lab is built separately: `pip install jupyterlite-core==0.8.8 jupyterlite-pyodide-kernel==0.8.8 jupyter-server`, then `npm run lab` (after `npm run build`). CI does this on every push.
 

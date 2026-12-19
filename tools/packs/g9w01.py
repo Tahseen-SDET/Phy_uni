@@ -207,7 +207,7 @@ W1 = pack2(1, sim="motion", covers=["kin.vectors"], prereq=["kin.distance", "kin
       "$2.5 \\times 400 = 1000$ m.")),
     D(3, C(3, "o5", "A cyclist rides 2.5 laps of a circular track whose circumference is 400 m. What is her displacement from the start?",
       [("About 127 m, straight across the circle", "Yes. After 2.5 laps she is half-way round, directly opposite the start, so her displacement is the diameter: $400 \\div \\pi \\approx 127$ m."),
-       ("1000 m", "That is the distance she rode, not her displacement."), ("0 m", "That would be after a whole number of laps."), ("200 m", "200 m is half the circumference, measured along the curve: still a distance.")],
+       ("1000 m, the length of track she has ridden", "That is the distance she rode, not her displacement."), ("0 m, because she ends where she began", "She would be back at the start only after a whole number of laps."), ("200 m, half-way round the circle", "200 m is half the circumference, measured along the curve: still a distance.")],
       ["Where on the circle is she after 2 laps? After half a lap more?", "Half a lap takes her to the point directly opposite the start.", "The straight line between opposite points of a circle is its diameter.", "Diameter $= 400 \\div \\pi \\approx 127$ m, so her displacement is about 127 m."],
       "After 2.5 laps she is opposite the start, so her displacement is the diameter, $400/\\pi \\approx 127$ m.")),
     D(3, X(2, "o5", "A car drives round a roundabout at a steady 30 km/h. Explain why it is accelerating even though its speed does not change.",

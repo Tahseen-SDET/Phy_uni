@@ -91,6 +91,12 @@ function checkProblem(where, p, outcomes, pk) {
   }
   if (p.type === 'estimate' && !parseUnit(p.answer.unit)) err(where, `unit "${p.answer.unit}" not understood`);
   if (p.type === 'choice') { const c = p.options.filter(o => o.correct).length; if (c !== 1) err(where, `choice needs exactly one correct option (has ${c})`); }
+  if (p.type === 'choice' && pk && pk.version === 2) {
+    // A right option that is clearly the longest gives the answer away.
+    const len = o => String(o.text || '').replace(/\$[^$]*\$/g, 'xxxx').length;
+    const right = p.options.find(o => o.correct), others = p.options.filter(o => !o.correct).map(len);
+    if (right && others.length && len(right) > 20 && len(right) >= 1.3 * Math.max(...others)) warn(where, 'the right option is much the longest, which gives the answer away');
+  }
   if (p.type === 'spot' && (p.wrong < 0 || p.wrong >= p.lines.length)) err(where, 'spot: "wrong" is out of range');
   if (p.type === 'sketch') { for (const s of p.shapes) if (!SHAPES[s]) err(where, `unknown shape ${s}`); if (!p.shapes.includes(p.answer)) err(where, 'sketch answer not among shapes'); }
   if (pk && pk.version === 2) { if (!p.hints || p.hints.length !== 4) err(where, 'needs exactly 4 hints (the fourth is the full solution)'); }

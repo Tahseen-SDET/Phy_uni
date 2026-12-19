@@ -84,8 +84,10 @@ describe('prediction quantities', () => {
     expect(f('motion', 'friction', { push: 9, friction: 3, mass: 3 })).toBe(3);
     expect(f('motion', 'net', { push: 7, friction: 3, mass: 5 })).toBe(f('motion', 'net', { push: 7, friction: 3, mass: 2 }));
     expect(f('buoyancy', 'upthrust', { rho: 0.7, fluid: 1.4 })).toBeCloseTo(f('buoyancy', 'upthrust', { rho: 0.7, fluid: 1.0 }));
-    expect(f('orbit', 'force', { radius: 170 }) / f('orbit', 'force', { radius: 85 })).toBeCloseTo(0.25);
-    expect(f('pendulum', null, { length: 145, gravity: 9.8 })).toBeCloseTo(2.007, 2);
+    expect(f('orbit', 'force', { radius: 1.4 }) / f('orbit', 'force', { radius: 0.7 })).toBeCloseTo(0.25);
+    expect(f('pendulum', null, { length: 1, gravity: 9.8 })).toBeCloseTo(2.007, 2);
+    expect(f('charge', null, { q1: 2, q2: 2, gap: 4 })).toBeCloseTo(22.5);
+    expect(f('fluid', null, { narrow: 2, speed: 2 })).toBeCloseTo(8);
     expect(f('heat', 'expand', { hot: 90 })).toBeCloseTo(0.84);
     expect(outputFor('motion', null).name).toBe('acceleration');
   });
