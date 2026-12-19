@@ -1,11 +1,11 @@
 {
-  "id": "g9-w08",
+  "id": "g9-w05",
   "year": "g9",
   "week": 9,
-  "title": "Uniform circular motion",
-  "unit": "Measurement, vectors and frames",
-  "code": "C4",
-  "sim": "orbit",
+  "title": "Balanced forces and Newton's first law",
+  "unit": "Forces, the laws of motion and frames",
+  "code": "C5",
+  "sim": "motion",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -13,495 +13,462 @@
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
   "covers": [
-    "dyn.circular"
+    "dyn.newton2",
+    "dyn.newton1"
   ],
   "prerequisites": [
-    "dyn.newton2",
-    "kin.speed"
+    "dyn.balanced",
+    "kin.accel",
+    "dyn.mass-weight"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can explain why an object moving in a circle at constant speed is accelerating."
+      "text": "I can state Newton's first law and use it to explain motion at constant velocity."
     },
     {
       "id": "o2",
-      "text": "I can calculate centripetal acceleration and force using $v^2/r$."
+      "text": "I can use $F = ma$ to calculate force, mass or acceleration."
     },
     {
       "id": "o3",
-      "text": "I can identify which real force provides the centripetal force."
+      "text": "I can find the resultant force before using $F = ma$."
     },
     {
       "id": "o4",
-      "text": "I can explain what happens when the centripetal force is removed."
+      "text": "I can explain inertia: why more mass resists changes in motion."
     }
   ],
   "hook": {
-    "question": "You whirl a ball on a string in a horizontal circle, then let go. Which way does the ball fly: straight outward along the string, or off along the edge of the circle? Sketch your prediction.",
-    "reveal": "It flies off in a straight line along the tangent: the direction it was moving at the moment you let go. There is no outward force; the string was pulling it inward all along."
+    "question": "A spacecraft far from any star switches its engines off. Does it slow down, stop, or keep going? Write your answer and your reason.",
+    "reveal": "It keeps going in a straight line at constant speed, unless a force acts on it. On Earth, things slow down because friction and air resistance act, not because motion naturally runs out."
   },
-  "coreIdea": "An object moving in a circle at constant speed keeps changing direction, so its velocity keeps changing: it is accelerating. The acceleration points towards the centre of the circle and has size $a = v^2/r$.\n\nBy Newton's second law, this needs a resultant force towards the centre, the **centripetal force**, $F = mv^2/r$. It is not a new kind of force: tension, friction, gravity or a normal force supplies it. Take that force away and the object carries on in a straight line, as Newton's first law says.",
+  "coreIdea": "**Newton's first law:** an object stays at rest, or keeps moving at constant velocity, unless a resultant force acts on it. Forces are not needed to keep things moving; they are needed to *change* motion.\n\n**Newton's second law:** the resultant force equals mass times acceleration, $F_{\\text{net}} = ma$. One newton is the force that gives a 1 kg mass an acceleration of 1 m/s². Mass measures **inertia**: the more mass, the harder it is to change the object's velocity.",
   "explanation": [
-    "The velocity is always along the tangent to the circle. As the object goes round, the direction of the velocity turns, so the velocity changes.",
-    "The change in velocity always points towards the centre, so the acceleration does too: $a = v^2/r$.",
-    "By $F = ma$, a resultant force $F = mv^2/r$ must point towards the centre.",
-    "Identify which real force supplies it: the string's tension for a whirled ball, friction for a car on a bend, gravity for a satellite.",
-    "If that force is removed, nothing pulls the object inward, so it moves off along the tangent. The 'outward pull' you feel in a turning car is your own inertia, with the door pushing you inward."
+    "Identify every force on the object and choose a positive direction.",
+    "Add the forces with their signs to find the resultant force $F_{\\text{net}}$.",
+    "If $F_{\\text{net}} = 0$, the velocity does not change: the object is at rest or moving steadily in a straight line (first law).",
+    "If $F_{\\text{net}} \\ne 0$, the object accelerates in the direction of the resultant: $a = F_{\\text{net}}/m$ (second law).",
+    "For the same resultant force, doubling the mass halves the acceleration. For the same mass, doubling the force doubles the acceleration."
   ],
   "keyEquations": [
     {
-      "tex": "a = \\dfrac{v^2}{r}",
-      "meaning": "Centripetal acceleration, towards the centre."
+      "tex": "F_{\\text{net}} = ma",
+      "meaning": "Resultant force in N, mass in kg, acceleration in m/s²."
     },
     {
-      "tex": "F = \\dfrac{mv^2}{r}",
-      "meaning": "Resultant force needed towards the centre."
-    },
-    {
-      "tex": "v = \\dfrac{2\\pi r}{T}",
-      "meaning": "Speed from the period $T$ of one revolution."
+      "tex": "a = \\dfrac{F_{\\text{net}}}{m}",
+      "meaning": "The same law, rearranged."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "An outward 'centrifugal force' pushes things away from the centre.",
-      "whyWrong": "Seen from the ground, there is no outward force. Objects tend to keep moving in a straight line; the only force is the inward one that bends their path. The outward 'push' you feel in a turning car is the door pushing you inward."
+      "claim": "A moving object needs a force to keep it moving.",
+      "whyWrong": "At constant velocity the resultant force is zero. A car's engine force is only needed to balance friction and air resistance; in space, a probe coasts for years with its engines off."
     },
     {
       "id": "m2",
-      "claim": "Centripetal force is an extra force to add to a free-body diagram.",
-      "whyWrong": "It is the name for the resultant inward force, and it is always provided by real forces you have already drawn: tension, friction, gravity or a normal force."
+      "claim": "Heavier objects always accelerate less.",
+      "whyWrong": "Acceleration depends on the resultant force as well as the mass. A truck with a big engine can out-accelerate a small car. In free fall, a heavier object has a proportionally bigger weight, so its acceleration is the same."
     },
     {
       "id": "m3",
-      "claim": "An object moving at constant speed has no acceleration.",
-      "whyWrong": "If its direction changes, its velocity changes, so it accelerates. Circular motion at constant speed is accelerated motion."
+      "claim": "If an object isn't moving, no forces act on it.",
+      "whyWrong": "Forces can be balanced. A book on a table has its weight pulling down and the table pushing up: two forces, resultant zero."
     }
   ],
   "workedExamples": [
     {
-      "title": "A car on a roundabout",
-      "situation": "An 800 kg car goes round a roundabout of radius 25 m at 15 m/s. Find its acceleration and the friction force needed.",
+      "title": "Accelerating a car",
+      "situation": "A 1200 kg car has a resultant forward force of 3000 N. What is its acceleration?",
       "steps": [
-        "$a = v^2/r = 225/25 = 9$ m/s².",
-        "$F = ma = 800 \\times 9 = 7200$ N, supplied by friction on the tyres."
+        "$a = F_{\\text{net}}/m = 3000/1200$.",
+        "$= 2.5$ m/s²."
       ],
-      "answer": "9 m/s² towards the centre; 7200 N"
+      "answer": "2.5 m/s²"
     },
     {
-      "title": "A ball on a string",
-      "situation": "A 0.2 kg ball on a 0.8 m string makes 2 revolutions every second. Find its speed and the tension (ignore gravity).",
+      "title": "Hitting a tennis ball",
+      "situation": "A racket gives a 0.15 kg ball an acceleration of 40 m/s² (on average). What force does it exert?",
       "steps": [
-        "$v = 2\\pi r f = 2\\pi \\times 0.8 \\times 2 \\approx 10.05$ m/s.",
-        "$T = mv^2/r = 0.2 \\times 101/0.8 \\approx 25$ N."
+        "$F = ma = 0.15 \\times 40$.",
+        "$= 6$ N."
       ],
-      "answer": "About 10 m/s and 25 N",
-      "commonSlip": "Using $v = 2$ m/s (the number of revolutions per second) instead of the speed."
+      "answer": "6 N"
     },
     {
-      "title": "Top speed on a bend",
-      "situation": "The tyres of a 1000 kg car can provide at most 6000 N of sideways friction. What is the fastest it can take a bend of radius 50 m?",
+      "title": "Cyclist against drag",
+      "situation": "A cyclist and bike have a total mass of 80 kg. The pedals give a forward force of 200 N, and drag is 120 N. What is the acceleration?",
       "steps": [
-        "$mv^2/r \\le 6000$, so $v^2 \\le 6000 \\times 50/1000 = 300$.",
-        "$v \\le \\sqrt{300} \\approx 17.3$ m/s."
+        "Resultant: $200 - 120 = 80$ N forward.",
+        "$a = 80/80 = 1$ m/s²."
       ],
-      "answer": "About 17 m/s (62 km/h)"
+      "answer": "1 m/s²",
+      "commonSlip": "Using 200 N and forgetting the drag."
     }
   ],
   "problems": [
     {
-      "id": "g9-w08-p1",
+      "id": "g9-w05-p1",
       "type": "choice",
       "difficulty": 1,
-      "topic": "dyn.circular",
+      "topic": "dyn.newton2",
       "outcome": "o1",
-      "prompt": "A satellite moves round Earth in a circle at constant speed. Which way does its acceleration point?",
+      "prompt": "A hockey puck slides across smooth ice at a constant velocity. Which is true?",
       "options": [
         {
-          "text": "Towards the centre of the circle",
+          "text": "The resultant force on it is zero",
           "correct": true,
-          "feedback": "Yes: the change in velocity always points inward."
+          "feedback": "Yes: constant velocity means no resultant force (first law)."
         },
         {
-          "text": "Nowhere: it is zero because the speed is constant",
-          "feedback": "Its direction is changing, so it is accelerating.",
-          "misconception": "An object moving at constant speed has no acceleration."
+          "text": "A forward force must keep it moving",
+          "feedback": "No forward force is needed to keep it moving: only to change its motion.",
+          "misconception": "A moving object needs a force to keep it moving."
         },
         {
-          "text": "Outwards, away from Earth",
-          "feedback": "There is no outward force.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+          "text": "No forces act on it at all",
+          "feedback": "Its weight and the ice pushing up still act; they balance."
         },
         {
-          "text": "Forwards along its path",
-          "feedback": "That would speed it up."
+          "text": "Friction is bigger than the forward force",
+          "feedback": "Then it would be slowing down."
         }
       ],
       "hints": [
-        "Is the velocity changing?",
-        "Which way must the velocity be nudged to keep turning?"
+        "What does Newton's first law say about constant velocity?",
+        "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Towards the centre."
+      "solution": "Constant velocity means the resultant force is zero."
     },
     {
-      "id": "g9-w08-p2",
+      "id": "g9-w05-p2",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.circular",
+      "topic": "dyn.newton2",
       "outcome": "o2",
-      "prompt": "A runner goes round a bend of radius 32 m at 8 m/s. What is her centripetal acceleration?",
+      "prompt": "The resultant force on a 4 kg trolley is 10 N. What is its acceleration?",
+      "answer": {
+        "value": 2.5,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "10/4",
+      "hints": [
+        "Which equation links force, mass and acceleration?",
+        "$a = F_{\\text{net}}/m$.",
+        "$10/4$.",
+        "2.5 m/s²."
+      ],
+      "solution": "a = 10/4 = 2.5 m/s²."
+    },
+    {
+      "id": "g9-w05-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "What resultant force gives a 1500 kg car an acceleration of 2 m/s²?",
+      "answer": {
+        "value": 3000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1500*2",
+      "hints": [
+        "Use $F = ma$.",
+        "$1500 \\times 2$.",
+        "3000 N.",
+        "F = 1500 × 2 = 3000 N."
+      ],
+      "solution": "F = 1500 × 2 = 3000 N."
+    },
+    {
+      "id": "g9-w05-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o3",
+      "prompt": "A 60 kg skier slides downhill. The forward part of her weight along the slope is 180 N; friction and air resistance together are 60 N. What is her acceleration?",
       "answer": {
         "value": 2,
         "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "8^2/32",
+      "check": "(180-60)/60",
       "hints": [
-        "$a = v^2/r$.",
-        "$64/32$.",
-        "2 m/s².",
-        "a = 64/32 = 2 m/s²."
+        "Find the resultant force first.",
+        "Forward 180 N, backward 60 N: resultant 120 N.",
+        "$a = 120/60$.",
+        "2 m/s²."
       ],
-      "solution": "a = 64/32 = 2 m/s²."
+      "solution": "Resultant = 180 − 60 = 120 N, so a = 120/60 = 2 m/s²."
     },
     {
-      "id": "g9-w08-p3",
+      "id": "g9-w05-p5",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "dyn.circular",
+      "topic": "dyn.newton2",
       "outcome": "o2",
-      "prompt": "A 0.5 kg ball moves in a horizontal circle of radius 1.2 m at 6 m/s. Ignoring gravity, what is the tension in the string?",
+      "prompt": "A resultant force of 24 N gives an object an acceleration of 0.8 m/s². What is its mass?",
       "answer": {
-        "value": 15,
-        "unit": "N",
+        "value": 30,
+        "unit": "kg",
         "tolerance": 0.02
       },
-      "check": "0.5*6^2/1.2",
+      "check": "24/0.8",
       "hints": [
-        "$F = mv^2/r$.",
-        "The tension provides it.",
-        "$0.5 \\times 36/1.2$.",
-        "15 N."
+        "Rearrange $F = ma$ for $m$.",
+        "$m = F/a$.",
+        "$24/0.8$.",
+        "30 kg."
       ],
-      "solution": "T = 0.5 × 36/1.2 = 15 N."
+      "solution": "m = 24/0.8 = 30 kg."
     },
     {
-      "id": "g9-w08-p4",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "dyn.circular",
+      "id": "g9-w05-p6",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "The resultant force on a trolley is fixed. Which graph shows how its acceleration depends on its mass?",
+      "axes": "acceleration (up) against mass (across)",
+      "shapes": [
+        "falling-curve",
+        "falling-line",
+        "flat",
+        "rising-line"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. $a = F/m$: doubling the mass halves the acceleration, an inverse proportion that never reaches zero.",
+      "shapeFeedback": {
+        "falling-line": "A straight falling line would reach zero acceleration at some finite mass. But $a = F/m$ never reaches zero.",
+        "flat": "Mass does change the acceleration.",
+        "rising-line": "More mass gives less acceleration, not more."
+      },
+      "hints": [
+        "If you double the mass, what happens to the acceleration?",
+        "Halving each time you double gives an inverse curve."
+      ],
+      "solution": "Inverse proportion: a falling curve."
+    },
+    {
+      "id": "g9-w05-p7",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
       "outcome": "o3",
-      "prompt": "What provides the centripetal force for a car turning on a flat road?",
-      "options": [
-        {
-          "text": "Friction between the tyres and the road",
-          "correct": true,
-          "feedback": "Yes: sideways friction on the tyres pushes the car towards the centre."
-        },
-        {
-          "text": "The engine",
-          "feedback": "The engine drives the car forward, not sideways."
-        },
-        {
-          "text": "Centrifugal force",
-          "feedback": "That points outward, and doesn't exist in the ground's frame.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
-        },
-        {
-          "text": "The car's weight",
-          "feedback": "Weight acts straight down."
-        }
+      "prompt": "Which line of this working is wrong? \"A 2 kg box is pushed with 10 N, and friction on it is 4 N.\"",
+      "lines": [
+        "The forces along the floor are 10 N forward and 4 N backward.",
+        "Newton's second law gives $a = F/m$.",
+        "$a = 10/2 = 5$ m/s².",
+        "So the box speeds up by 5 m/s every second."
       ],
+      "wrong": 2,
+      "feedback": "The second law uses the resultant force: $a = (10 - 4)/2 = 3$ m/s². Using only the push ignores friction.",
       "hints": [
-        "Which real force can push the car sideways towards the centre?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Which force goes into $F = ma$?",
+        "Is 10 N the resultant force?"
       ],
-      "solution": "Friction on the tyres."
+      "solution": "Line 3 should use the resultant 6 N: a = 3 m/s²."
     },
     {
-      "id": "g9-w08-p5",
-      "type": "choice",
-      "difficulty": 2,
-      "topic": "dyn.circular",
-      "outcome": "o4",
-      "prompt": "A stone is whirled in a horizontal circle on a string, which suddenly breaks. Seen from above, what path does the stone take?",
-      "options": [
-        {
-          "text": "A straight line along the tangent at the point of release",
-          "correct": true,
-          "feedback": "Yes: with no inward force, it keeps the velocity it had."
-        },
-        {
-          "text": "Straight outwards along the line of the string",
-          "feedback": "There is no outward force to push it that way.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
-        },
-        {
-          "text": "A wider circle",
-          "feedback": "Circles need an inward force."
-        },
-        {
-          "text": "A spiral inwards",
-          "feedback": "Nothing pulls it inwards any more."
-        }
-      ],
-      "hints": [
-        "Which way is the stone moving at the instant the string breaks?",
-        "Newton's first law: what happens with no resultant force?"
-      ],
-      "solution": "Along the tangent, in a straight line."
-    },
-    {
-      "id": "g9-w08-p6",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.circular",
-      "outcome": "o2",
-      "prompt": "A 1000 kg car goes round a bend of radius 40 m at 12 m/s. What friction force is needed?",
-      "answer": {
-        "value": 3600,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "1000*12^2/40",
-      "hints": [
-        "$F = mv^2/r$.",
-        "$1000 \\times 144/40$.",
-        "3600 N.",
-        "F = 1000 × 144/40 = 3600 N."
-      ],
-      "solution": "F = 1000 × 144/40 = 3600 N."
-    },
-    {
-      "id": "g9-w08-p7",
-      "type": "numeric",
-      "difficulty": 3,
-      "topic": "dyn.circular",
-      "outcome": "o2",
-      "prompt": "A washing-machine drum of radius 0.25 m spins 20 times per second. How fast does a point on the drum move?",
-      "answer": {
-        "value": 31.4,
-        "unit": "m/s",
-        "tolerance": 0.02
-      },
-      "check": "2*pi*0.25*20",
-      "hints": [
-        "Distance in one revolution: $2\\pi r$.",
-        "Revolutions per second: 20.",
-        "$v = 2\\pi \\times 0.25 \\times 20$.",
-        "About 31.4 m/s."
-      ],
-      "solution": "v = 2π × 0.25 × 20 ≈ 31.4 m/s."
-    },
-    {
-      "id": "g9-w08-p8",
+      "id": "g9-w05-p8",
       "type": "explain",
       "difficulty": 2,
-      "topic": "dyn.circular",
+      "topic": "dyn.newton2",
       "outcome": "o4",
-      "prompt": "Explain why passengers in a car turning left feel pushed to the right, against the door.",
-      "model": "As the car turns left, the passengers' bodies tend to keep moving in a straight line (inertia, Newton's first law). The car turns left beneath them, so the right-hand door comes towards them. The door then pushes them to the left, providing the centripetal force that makes them follow the turn. There is no actual force pushing them right; what they feel is the door pushing inward.",
+      "prompt": "Explain, using Newton's first law, why passengers lurch forward when a bus brakes suddenly.",
+      "model": "Before braking, the passengers move forward at the bus's speed. When the bus brakes, the brakes act on the bus, not on the passengers. By Newton's first law (inertia), their bodies keep moving forward at the same velocity until a force acts on them, so they move forward relative to the slowing bus. A seat belt, or friction from the seat and floor, then supplies the backward force that slows them.",
       "rubric": [
-        "Bodies tend to keep moving in a straight line (inertia).",
-        "The car turns beneath them, so the door moves into them.",
-        "The door pushes them towards the centre, providing the centripetal force.",
-        "No real outward force acts on them."
+        "Passengers are moving at the bus's speed before braking.",
+        "The braking force acts on the bus, not directly on the passengers.",
+        "By the first law (inertia) they keep moving until a force acts.",
+        "Seat belts or friction provide the force that slows them."
       ],
       "hints": [
-        "Without any force, what path would a passenger follow?",
-        "What does the car do relative to that path?",
-        "Which object pushes the passenger, and in which direction?",
-        "So the felt 'push outward' is really the door pushing inward."
+        "What velocity do the passengers have before braking?",
+        "Which object do the brakes push on?",
+        "What does the first law say an object does with no resultant force?",
+        "Something must push back on the passengers to slow them."
       ],
-      "solution": "Inertia carries them straight; the door pushes them inward round the bend."
+      "solution": "Inertia: their bodies keep moving forward until a force slows them."
     }
   ],
   "exit": [
     {
-      "id": "g9-w08-e1",
+      "id": "g9-w05-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.circular",
+      "topic": "dyn.newton2",
       "outcome": "o2",
-      "prompt": "An object moves in a circle of radius 20 m at 10 m/s. What is its centripetal acceleration?",
+      "prompt": "A resultant force of 45 N acts on a 9 kg mass. What is its acceleration?",
       "answer": {
         "value": 5,
         "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "10^2/20",
+      "check": "45/9",
       "hints": [
-        "$a = v^2/r$.",
-        "$100/20$.",
+        "$a = F/m$.",
+        "$45/9$.",
         "5 m/s².",
-        "a = 100/20 = 5 m/s²."
+        "a = 45/9 = 5 m/s²."
       ],
-      "solution": "a = 100/20 = 5 m/s²."
+      "solution": "a = 45/9 = 5 m/s²."
     },
     {
-      "id": "g9-w08-e2",
+      "id": "g9-w05-e2",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "dyn.circular",
-      "outcome": "o2",
-      "prompt": "A 2 kg mass on a 0.5 m string moves in a horizontal circle at 3 m/s. What is the tension? Ignore gravity.",
+      "topic": "dyn.newton2",
+      "outcome": "o3",
+      "prompt": "A 0.5 kg model rocket has a thrust of 12 N upwards and a weight of 4.9 N. What is its upward acceleration?",
       "answer": {
-        "value": 36,
-        "unit": "N",
+        "value": 14.2,
+        "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "2*3^2/0.5",
+      "check": "(12-4.9)/0.5",
       "hints": [
-        "$T = mv^2/r$.",
-        "$2 \\times 9/0.5$.",
-        "36 N.",
-        "T = 2 × 9/0.5 = 36 N."
+        "Find the resultant first.",
+        "Up 12 N, down 4.9 N.",
+        "Resultant 7.1 N; divide by 0.5 kg.",
+        "14.2 m/s²."
       ],
-      "solution": "T = 2 × 9/0.5 = 36 N."
+      "solution": "a = (12 − 4.9)/0.5 = 14.2 m/s²."
     },
     {
-      "id": "g9-w08-e3",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "dyn.circular",
-      "outcome": "o3",
-      "prompt": "What provides the centripetal force that keeps the Moon in orbit around Earth?",
-      "options": [
-        {
-          "text": "Earth's gravitational pull on the Moon",
-          "correct": true,
-          "feedback": "Yes: gravity points towards Earth, the centre of the orbit."
-        },
-        {
-          "text": "The Moon's speed",
-          "feedback": "Speed is not a force."
-        },
-        {
-          "text": "A centrifugal force",
-          "feedback": "There is no outward force in Earth's frame.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
-        },
-        {
-          "text": "Sunlight pushing on the Moon",
-          "feedback": "That force is far too small and points the wrong way."
-        }
-      ],
-      "hints": [
-        "Which force points from the Moon towards Earth?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Gravity."
-    },
-    {
-      "id": "g9-w08-e4",
+      "id": "g9-w05-e3",
       "type": "choice",
       "difficulty": 2,
-      "topic": "dyn.circular",
-      "outcome": "o4",
-      "prompt": "A car's tyres lose all grip on an icy bend. What does the car do?",
+      "topic": "dyn.newton2",
+      "outcome": "o1",
+      "prompt": "A car travels at a steady 25 m/s along a straight road. The engine's driving force is 800 N. What is the total resistive force?",
       "options": [
         {
-          "text": "Carries on in a straight line along the tangent",
+          "text": "800 N",
           "correct": true,
-          "feedback": "Yes: with no friction, nothing turns it."
+          "feedback": "Yes: constant velocity means the forces balance."
         },
         {
-          "text": "Slides straight outwards along the radius",
-          "feedback": "There is no outward force.",
-          "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+          "text": "Less than 800 N",
+          "feedback": "Then there would be a resultant forward force and the car would speed up.",
+          "misconception": "A moving object needs a force to keep it moving."
         },
         {
-          "text": "Spirals in towards the centre",
-          "feedback": "Nothing pulls it inward."
+          "text": "More than 800 N",
+          "feedback": "Then the car would slow down."
         },
         {
-          "text": "Stops immediately",
-          "feedback": "Nothing stops it either."
+          "text": "Zero",
+          "feedback": "Air resistance and friction act on any moving car."
         }
       ],
       "hints": [
-        "Without friction, what forces act sideways on the car?",
+        "Is the car accelerating?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "It continues in a straight line."
+      "solution": "Steady velocity: the resistive force balances the driving force, 800 N."
+    },
+    {
+      "id": "g9-w05-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.newton2",
+      "outcome": "o2",
+      "prompt": "A force gives a 2 kg mass an acceleration of 6 m/s². The same force acts on a 3 kg mass. What is its acceleration?",
+      "answer": {
+        "value": 4,
+        "unit": "m/s^2",
+        "tolerance": 0.02
+      },
+      "check": "2*6/3",
+      "hints": [
+        "First find the force.",
+        "$F = 2 \\times 6 = 12$ N.",
+        "Then $a = 12/3$.",
+        "4 m/s²."
+      ],
+      "solution": "F = 12 N, so a = 12/3 = 4 m/s²."
     }
   ],
   "prediction": {
-    "control": "radius",
-    "setup": "Gravity from the central body supplies the centripetal force. You will make the orbit bigger.",
-    "explain": "Further out, gravity is weaker, so it can only bend the path of a slower planet into a circle: the orbital speed falls. The path is also longer, so one orbit takes more time.",
-    "look": "A planet circles a star. The orange arrow is the star's gravity, always pulling towards the centre; the teal arrow shows the planet's motion along its path. Watch how fast the planet travels.",
-    "output": "speed",
-    "caption": "Gravity pulls towards the centre and bends the planet's path into a circle: it is the centripetal force.",
-    "from": 0.8,
-    "to": 1.25
+    "control": "mass",
+    "setup": "Push and friction stay fixed. You will increase the mass of the cart.",
+    "explain": "The resultant force is unchanged, so a bigger mass gives a smaller acceleration: $a = F_{\\text{net}}/m$. Doubling the mass from 2 kg to 4 kg halves the acceleration, from 2 m/s² to 1 m/s².",
+    "look": "The pills at the top show the net force on the cart and its acceleration. Watch the acceleration pill as the mass changes.",
+    "caption": "Same resultant force, more mass, less acceleration: a = F ÷ m.",
+    "from": 2,
+    "to": 4
   },
   "investigation": {
-    "question": "How does the force needed to keep a bung moving in a circle depend on its speed?",
-    "independent": "Speed of the bung (m/s): $2\\pi r/T$ with a fixed radius",
-    "dependent": "Centripetal force (N): the weight hanging below the tube",
+    "question": "For a constant pulling force, how does a trolley's acceleration depend on its mass?",
+    "independent": "Total mass of the trolley (kg)",
+    "dependent": "Acceleration (m/s²), from $a = 2s/t^2$ over a fixed distance from rest",
     "controlled": [
-      "Same radius (keep a paper-clip marker just below the tube)",
-      "Same bung",
-      "Horizontal circle"
+      "Same pulling force (a hanging weight over a pulley, or an elastic band stretched to the same length)",
+      "Same distance and track",
+      "Released from rest"
     ],
     "method": [
-      "Thread a string through a smooth tube (an old pen barrel). Tie a rubber bung on top and hang washers below.",
-      "Whirl the bung in a horizontal circle so the marker stays just below the tube: the hanging weight then provides the centripetal force.",
-      "Time 10 revolutions and work out the speed.",
-      "Repeat with different numbers of washers."
+      "Mark a 1 m run on a smooth table or floor.",
+      "Pull the trolley with a constant force from rest and time the 1 m run. Repeat 3 times.",
+      "Calculate $a = 2s/t^2$ with $s = 1$ m.",
+      "Add masses to the trolley and repeat for at least 5 masses."
     ],
-    "safety": "Wear eye protection and whirl the bung above head height in a clear space. Check the knot before every run.",
+    "safety": "Keep hanging masses low over a soft landing. Stop the trolley before it reaches the table edge.",
     "columns": [
       {
-        "name": "Speed",
-        "unit": "m/s"
+        "name": "Mass",
+        "unit": "kg"
       },
       {
-        "name": "Centripetal force",
-        "unit": "N"
+        "name": "Acceleration",
+        "unit": "m/s^2"
       }
     ],
-    "analysis": "Fit a power law. For $F = mv^2/r$ with a fixed radius, the exponent should be close to 2."
+    "analysis": "Fit a power law. For a constant force, $a \\propto 1/m$, so the exponent should be close to $-1$. The constant $A$ in the fit estimates the resultant force in newtons.",
+    "sensorLab": "stopwatch"
   },
   "vocabulary": [
     [
-      "Centripetal force",
-      "The resultant force towards the centre needed for circular motion, $mv^2/r$."
+      "Resultant force",
+      "The single force with the same effect as all the forces on an object combined."
     ],
     [
-      "Centripetal acceleration",
-      "The acceleration of an object moving in a circle, $v^2/r$, towards the centre."
-    ],
-    [
-      "Tangent",
-      "A straight line that touches the circle at one point; the velocity points along it."
-    ],
-    [
-      "Period",
-      "The time for one complete revolution."
-    ],
-    [
-      "Uniform circular motion",
-      "Moving in a circle at constant speed."
+      "Newton (N)",
+      "The force that gives 1 kg an acceleration of 1 m/s²."
     ],
     [
       "Inertia",
-      "The tendency of an object to keep moving in a straight line at constant speed."
+      "An object's tendency to keep its velocity; mass is the measure of inertia."
+    ],
+    [
+      "Newton's first law",
+      "An object stays at rest or moves at constant velocity unless a resultant force acts."
+    ],
+    [
+      "Newton's second law",
+      "Resultant force = mass × acceleration."
+    ],
+    [
+      "Equilibrium",
+      "The state when the resultant force on an object is zero."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why mud flies off a spinning bicycle wheel.",
-    "a": "Asha: \"Centrifugal force throws the mud outwards.\"",
-    "b": "Ben: \"The tyre can only hold the mud with a limited force. When the force needed, $mv^2/r$, is bigger than that, the mud leaves and carries on in a straight line along the tangent.\"",
-    "better": "b",
-    "why": "Ben is right. Nothing pushes the mud outwards; once the sticking force can't supply enough centripetal force, the mud simply continues in a straight line, which carries it away from the wheel.",
-    "misconception": "An outward 'centrifugal force' pushes things away from the centre."
+    "situation": "Two students explain why a car on a motorway needs its engine running to keep a steady 30 m/s.",
+    "a": "Asha: \"The engine force balances air resistance and friction. With a resultant force of zero, the car's velocity stays constant.\"",
+    "b": "Ben: \"The engine force keeps the car moving. Without a forward force, motion stops.\"",
+    "better": "a",
+    "why": "Asha is right. With the engine off, the car slows because air resistance and friction are then unbalanced, not because motion needs a force. In space, with no resistance, a craft coasts without an engine.",
+    "misconception": "A moving object needs a force to keep it moving."
   },
   "puzzle": {
-    "question": "A space station is a ring of radius 100 m. How fast must its rim move so that astronauts are pressed against the floor as hard as by gravity on Earth (9.8 m/s²)? How long does one rotation take?",
-    "approach": "Set $v^2/r = 9.8$: $v = \\sqrt{9.8 \\times 100} \\approx 31$ m/s. One rotation takes $T = 2\\pi r/v \\approx 20$ s. Faster spins in a smaller station cause dizziness because your head and feet move at noticeably different speeds; that's why designers prefer large, slowly turning rings."
+    "question": "Astronauts on the International Space Station can't use bathroom scales. How could they measure their mass using only a device that pushes with a known force and a stopwatch?",
+    "approach": "Push the astronaut with a known force $F$ from rest, measure how far they move in a measured time to get $a = 2s/t^2$, then $m = F/a$. The real device on the station uses a spring instead: the astronaut bounces on it, and the period of oscillation, $T = 2\\pi\\sqrt{m/k}$, gives the mass. Both methods measure inertia, not weight."
   }
 }

@@ -164,7 +164,7 @@ with sync_playwright() as pw:
     m.on('pageerror', lambda e: errs.append('mobile: ' + str(e)))
     m.goto(pathlib.Path(path).resolve().as_uri()); m.wait_for_timeout(500)
     if m.locator('[data-pl-close]').count(): m.click('[data-pl-close]')
-    m.evaluate("setYear('g9'); jump(10,2,'class')"); m.wait_for_timeout(200)
+    m.evaluate("setYear('g9'); jump(9,2,'class')"); m.wait_for_timeout(200)
     if shots: m.screenshot(path=f'{shots}/14-phone-class.png', full_page=False)
     for v in ['home', 'exams', 'labs', 'studio', 'transcript', 'grades', 'atlas', 'settings', 'book']:
         m.evaluate(f"navigate('{v}')"); m.wait_for_timeout(80)

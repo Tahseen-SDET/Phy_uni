@@ -6,3 +6,4 @@ _O = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'content', 'ye
 NEW = {int(k): v for k, v in _O['map'].items()}
 PACKED = sorted(NEW.values())
 UNWRITTEN = [s['week'] for s in _O['slots'] if s['week'] not in NEW.values()]
+ORDER = _O['steps'][-1]['order']   # the order saves are written in now

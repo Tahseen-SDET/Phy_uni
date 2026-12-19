@@ -46,9 +46,9 @@ export async function initStore(pid) {
     await keepSafetyCopy('v4-data', { fromVersion: raw.schemaVersion || 0, data: raw });
   }
   // Grade 9's new week order moves records keyed by week (see migrate.js); keep the data as it was first.
-  const reordered = !!raw && typeof raw === 'object' && raw.g9Order !== G9_ORDER;
+  const from = raw && typeof raw === 'object' ? Number(raw.g9Order) || 1 : G9_ORDER, reordered = from < G9_ORDER;
   // (Data from before v4 already has its own copy, the same data, so no second one.)
-  if (reordered && (raw.schemaVersion || 0) >= V4_VERSION) await keepSafetyCopy('pre-reorder-v4', { fromVersion: raw.schemaVersion || 0, data: raw });
+  if (reordered && (raw.schemaVersion || 0) >= V4_VERSION) await keepSafetyCopy(from > 1 ? 'pre-reorder-v4-' + from : 'pre-reorder-v4', { fromVersion: raw.schemaVersion || 0, data: raw });
   data = migrateV4(raw);
   if (reordered) await flush();
   ready = true;
@@ -89,7 +89,7 @@ export async function deleteProfileData(pid) {
 
 // Safety copies: before a save is migrated to a newer format, the untouched old save is kept,
 // so an upgrade can never lose progress. Only the first copy of each kind is kept.
-export const SAFETY_KINDS = ['v3.6-save', 'v4-data', 'pre-reorder', 'pre-reorder-v4'];
+export const SAFETY_KINDS = ['v3.6-save', 'v4-data', 'pre-reorder', 'pre-reorder-v4', 'pre-reorder-2', 'pre-reorder-v4-2'];
 export async function keepSafetyCopy(kind, copy) {
   const rec = { kind, at: new Date().toISOString(), ...copy };
   if (db) {

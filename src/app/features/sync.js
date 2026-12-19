@@ -4,6 +4,7 @@
 // No server: the browser talks to Google directly with a short-lived token.
 import { esc, rich, toast, pct } from '../core/dom.js';
 import * as store from '../core/store.js';
+import { G9_ORDER } from '../core/migrate.js';
 import * as family from '../core/family.js';
 import { content } from '../core/content.js';
 import { mergeDocs, sameContent } from '../engine/syncmerge.js';
@@ -96,7 +97,7 @@ export function localDoc() {
   return {
     format: 'pocket-uni-sync', version: 1, profile: { id: PROFILES.active, name: p.name },
     updatedAt: store.get().updatedAt || 0,
-    legacy: { g9Order: 2, year: state.year, week: state.week, day: state.day, start: state.start, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, skip: XS.skip, quiz: XS.quiz, lab: XS.lab },
+    legacy: { g9Order: G9_ORDER, year: state.year, week: state.week, day: state.day, start: state.start, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, skip: XS.skip, quiz: XS.quiz, lab: XS.lab },
     v4: store.exportData()
   };
 }

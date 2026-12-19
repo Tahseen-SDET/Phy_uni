@@ -1,6 +1,7 @@
 // Settings additions (draft packs, parent override, storage status, placement) and backup reminders.
 import { esc, toast, download } from '../core/dom.js';
 import * as store from '../core/store.js';
+import { G9_ORDER } from '../core/migrate.js';
 
 const BACKUP_EVERY = 14 * 86400000;
 export function backupDue() {
@@ -36,7 +37,7 @@ export function enhanceSettings(v) {
   showSafetyCopies();
 }
 
-const SAFETY_LABEL = { 'v3.6-save': 'Your progress as it was in v3.6', 'v4-data': 'Problem-set data before its last format upgrade', 'pre-reorder': 'Your progress before Grade 9’s new week order', 'pre-reorder-v4': 'Problem-set data before Grade 9’s new week order' };
+const SAFETY_LABEL = { 'v3.6-save': 'Your progress as it was in v3.6', 'v4-data': 'Problem-set data before its last format upgrade', 'pre-reorder': 'Your progress before Grade 9’s new week order', 'pre-reorder-v4': 'Problem-set data before Grade 9’s new week order', 'pre-reorder-2': 'Your progress before A3 moved after Newton’s laws', 'pre-reorder-v4-2': 'Problem-set data before A3 moved after Newton’s laws' };
 let safetyCopies = [];
 async function showSafetyCopies() {
   safetyCopies = await store.getSafetyCopies();
@@ -47,16 +48,16 @@ async function showSafetyCopies() {
 
 // Turn a safety copy into a backup file in the same format as Export, so Import accepts it.
 export function safetyCopyAsBackup(c) {
-  const legacy = c.kind === 'v3.6-save' || c.kind === 'pre-reorder' ? c.data : { year: state.year, week: state.week, day: state.day, start: state.start, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, skip: XS.skip, quiz: XS.quiz, lab: XS.lab };
+  const legacy = c.kind === 'v3.6-save' || c.kind === 'pre-reorder' || c.kind === 'pre-reorder-2' ? c.data : { year: state.year, week: state.week, day: state.day, start: state.start, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, skip: XS.skip, quiz: XS.quiz, lab: XS.lab };
   const obj = k => (legacy[k] && typeof legacy[k] === 'object' ? legacy[k] : {});
   return {
     app: 'Physics Universe Academy', version: c.kind === 'v3.6-save' ? 2 : 3, exported: c.at, learner: currentProfile().name,
     // Today's progress is already in Grade 9's new week order; a copied save is not, so Import moves it.
-    ...(legacy === c.data ? {} : { g9Order: 2 }),
+    ...(legacy === c.data ? {} : { g9Order: G9_ORDER }),
     year: legacy.year || state.year, week: legacy.week || 1, day: legacy.day || 1, start: legacy.start || state.start,
     done: obj('done'), notes: obj('notes'), ratings: obj('ratings'), attendance: obj('attendance'),
     skip: typeof legacy.skip === 'string' ? legacy.skip : '', quiz: obj('quiz'), lab: obj('lab'),
-    ...(c.kind === 'v4-data' || c.kind === 'pre-reorder-v4' ? { v4: c.data } : {})
+    ...(c.kind === 'v4-data' || c.kind === 'pre-reorder-v4' || c.kind === 'pre-reorder-v4-2' ? { v4: c.data } : {})
   };
 }
 document.addEventListener('click', e => {

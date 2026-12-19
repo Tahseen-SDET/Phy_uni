@@ -1,10 +1,10 @@
 {
-  "id": "g9-w06",
+  "id": "g9-w04",
   "year": "g9",
   "week": 11,
-  "title": "Newton's second and third laws",
-  "unit": "Force and the laws of motion",
-  "code": "C6",
+  "title": "Frames of reference, relative motion and pseudo force",
+  "unit": "Forces, the laws of motion and frames",
+  "code": "A3",
   "sim": "motion",
   "review": {
     "status": "draft",
@@ -12,469 +12,2044 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
-    "dyn.fbd",
-    "dyn.newton3"
+    "kin.relative"
   ],
   "prerequisites": [
-    "dyn.newton2",
-    "kin.vectors"
+    "kin.vectors",
+    "kin.speed"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can draw a free-body diagram showing every force on one object."
+      "text": "I can explain why every velocity is measured relative to a frame of reference."
     },
     {
       "id": "o2",
-      "text": "I can identify Newton's third-law pairs and explain why they don't cancel."
+      "text": "I can find a relative velocity along a line, including closing and overtaking speeds."
     },
     {
       "id": "o3",
-      "text": "I can use a free-body diagram to find the resultant force and acceleration."
+      "text": "I can combine perpendicular velocities with a vector diagram, such as a boat in a current."
     },
     {
       "id": "o4",
-      "text": "I can analyse a lift or hanging object using vertical forces."
+      "text": "I can choose a frame of reference that makes a problem simpler."
+    },
+    {
+      "id": "o5",
+      "text": "I can explain the pseudo force that seems to act in an accelerating frame, and find its size and direction."
     }
   ],
   "hook": {
-    "question": "A horse pulls a cart. By Newton's third law, the cart pulls back on the horse with an equal force. So how do they ever get moving? Write your answer.",
-    "reveal": "The two equal forces act on different objects, so they never cancel each other. Whether the cart moves depends only on the forces on the cart; whether the horse moves depends on the forces on the horse, including the ground pushing its hooves forward."
+    "question": "You are on a train moving at 30 m/s and you walk towards the front at 1.5 m/s. How fast are you moving? Write an answer, and say relative to what.",
+    "reveal": "1.5 m/s relative to the train, 31.5 m/s relative to the ground, and about 30 km/s relative to the Sun. Every velocity is measured relative to something: a **frame of reference**."
   },
-  "coreIdea": "A **free-body diagram** shows one object on its own, with an arrow for every force acting *on it*: weight, normal force, tension, friction, drag, thrust. Forces the object exerts on other things do not go on its diagram.\n\n**Newton's third law:** when object A pushes or pulls on object B, B pushes or pulls on A with a force of the same size, in the opposite direction, and of the same type. The two forces in a third-law pair always act on *different* objects, which is why they never cancel.",
+  "coreIdea": "Every velocity is measured relative to a frame of reference. Along a line, the velocity of A relative to B is $v_A - v_B$: speeds in the same direction subtract, and in opposite directions they add. Velocities in different directions combine tip to tail, so a boat in a current moves along the resultant of its own velocity and the water's. Choosing a convenient frame, such as the slower car's, often makes a problem simple.",
   "explanation": [
-    "Choose one object and draw it on its own, as a box or a dot.",
-    "Find every force acting on it: gravity (weight $mg$), plus one force for each thing touching it.",
-    "Draw each force as an arrow starting on the object, pointing the way the force acts, labelled with its name and size.",
-    "Add the forces in each direction to find the resultant, then use $F_{\\text{net}} = ma$.",
-    "To find a third-law partner, swap the two objects in the description: “Earth pulls the book down” pairs with “the book pulls Earth up”."
+    "Every velocity is measured relative to a frame of reference, usually the ground.",
+    "Along a line: velocity of A relative to B $= v_A - v_B$.",
+    "Opposite directions: closing speed = sum of the speeds. Same direction: the difference.",
+    "Velocities in different directions add tip to tail, as vectors.",
+    "Choose the frame that makes the problem simplest.",
+    "In an accelerating frame, an object seems to feel a pseudo force: its mass times the frame’s acceleration, pointing the opposite way."
   ],
   "keyEquations": [
     {
-      "tex": "\\vec F_{A \\text{ on } B} = -\\vec F_{B \\text{ on } A}",
-      "meaning": "Newton's third law."
+      "tex": "v_{AB} = v_A - v_B",
+      "meaning": "Velocity of A relative to B, along a line (signs show direction)."
     },
     {
-      "tex": "R - mg = ma",
-      "meaning": "Vertical forces on a person in a lift (up positive)."
+      "tex": "t = \\dfrac{\\text{gap}}{\\text{relative speed}}",
+      "meaning": "Time to close a gap, meet or overtake."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Third-law pairs cancel out, so nothing could ever accelerate.",
-      "whyWrong": "The two forces act on different objects. To find an object's acceleration, add only the forces on that object."
+      "claim": "Velocity belongs to an object alone, like its mass.",
+      "whyWrong": "Velocity depends on the observer. A parked car is at rest relative to the road, but moving at about 410 m/s relative to Earth's axis in Delhi, because Earth spins."
     },
     {
       "id": "m2",
-      "claim": "The normal force always equals the weight.",
-      "whyWrong": "Only when there is no vertical acceleration and no other vertical force. In a lift accelerating upwards the floor pushes harder than your weight; on a slope the normal force is smaller than the weight."
+      "claim": "Two cars approaching each other at 50 km/h each close the gap at 50 km/h.",
+      "whyWrong": "Their velocities point in opposite directions, so the relative speed is 50 + 50 = 100 km/h. That is why head-on collisions are so dangerous."
     },
     {
       "id": "m3",
-      "claim": "A book's weight and the table's upward push on it are a third-law pair.",
-      "whyWrong": "Both act on the book, and they are different types of force. The weight pairs with the book pulling Earth upwards; the table's push pairs with the book pushing down on the table."
+      "claim": "If something is not moving relative to you, it is not moving at all.",
+      "whyWrong": "A passenger asleep on a plane is at rest relative to the plane but moving at about 250 m/s relative to the ground. \"At rest\" always means at rest relative to something."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Moving compared with what?",
+      "text": "Sitting on a train, you are at rest compared with your seat but moving at 30 m/s compared with the platform. Both are true. A velocity only means something once you say what it is measured against: the **frame of reference**, an observer with a ruler and a clock.\n\nEven \"at rest\" depends on the frame. Earth spins once a day, so a building in Delhi moves at about 410 m/s compared with Earth's axis. We don't notice, because we, the ground and the air all move together. Unless a problem says otherwise, velocities are measured relative to the ground."
+    },
+    {
+      "heading": "Relative velocity along a line",
+      "text": "Car A drives east at 30 m/s and car B drives east at 20 m/s. From B, A pulls ahead at 10 m/s: the velocity of A relative to B is $v_A - v_B = 30 - 20 = 10$ m/s. From A, B seems to drift backwards at 10 m/s. Give one direction the plus sign and the rule $v_A - v_B$ handles every case.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1,
+          -1.2,
+          23,
+          4.2
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -1,
+                0
+              ],
+              [
+                23,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                -1,
+                2.1
+              ],
+              [
+                23,
+                2.1
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "box": [
+              1,
+              2.15,
+              4,
+              1.1
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "A"
+          },
+          {
+            "arrow": [
+              [
+                5.3,
+                2.7
+              ],
+              [
+                11.3,
+                2.7
+              ]
+            ],
+            "c": 1,
+            "label": "30 m/s",
+            "at": "end"
+          },
+          {
+            "box": [
+              1,
+              0.05,
+              4,
+              1.1
+            ],
+            "c": 2,
+            "fill": true,
+            "label": "B"
+          },
+          {
+            "arrow": [
+              [
+                5.3,
+                0.6
+              ],
+              [
+                9.3,
+                0.6
+              ]
+            ],
+            "c": 2,
+            "label": "20 m/s",
+            "at": "end"
+          },
+          {
+            "text": "A relative to B: 30 − 20 = 10 m/s ahead",
+            "at": [
+              11,
+              -0.8
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two cars on a two-lane road, both heading right: car A with a longer 30 m/s arrow and car B with a shorter 20 m/s arrow. A note says A moves ahead of B at 10 m/s.",
+        "stretch": true,
+        "caption": "Same direction: the velocities subtract.",
+        "w": 340,
+        "h": 130
+      }
+    },
+    {
+      "heading": "Closing speeds and overtaking",
+      "text": "When two objects move towards each other, the gap shrinks at the **sum** of their speeds: two trains at 25 m/s and 15 m/s approach at 40 m/s, which is why head-on crashes are so violent. When one overtakes another going the same way, the gap closes at the **difference**. In both cases, the time is the gap divided by the relative speed.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1,
+          -1.0,
+          26,
+          3.8
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -1,
+                0.6
+              ],
+              [
+                26,
+                0.6
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "box": [
+              0,
+              0.62,
+              5,
+              1.05
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "train 1"
+          },
+          {
+            "arrow": [
+              [
+                0.5,
+                2.5
+              ],
+              [
+                6,
+                2.5
+              ]
+            ],
+            "c": 1,
+            "label": "25 m/s",
+            "at": "mid"
+          },
+          {
+            "box": [
+              20,
+              0.62,
+              5,
+              1.05
+            ],
+            "c": 2,
+            "fill": true,
+            "label": "train 2"
+          },
+          {
+            "arrow": [
+              [
+                24.5,
+                2.5
+              ],
+              [
+                19,
+                2.5
+              ]
+            ],
+            "c": 2,
+            "label": "15 m/s",
+            "at": "mid",
+            "side": "right"
+          },
+          {
+            "text": "the gap closes at 25 + 15 = 40 m/s",
+            "at": [
+              12.5,
+              -0.55
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two trains on one line heading towards each other: train 1 at 25 m/s from the left and train 2 at 15 m/s from the right; the gap closes at 40 m/s.",
+        "stretch": true,
+        "caption": "Opposite directions: the speeds add.",
+        "w": 340,
+        "h": 110
+      }
+    },
+    {
+      "heading": "Two views of one scene",
+      "text": "Watch a passenger walking forwards at 1.5 m/s in a train moving at 20 m/s, first from the platform, then from the train. Switch the frame and the same events look different: from the train, the passenger strolls along and the platform pole slides backwards; from the platform, both the train and the passenger rush forwards.",
+      "explore": {
+        "params": [
+          {
+            "id": "t",
+            "label": "Time",
+            "min": 0,
+            "max": 6,
+            "step": 0.5,
+            "value": 2,
+            "unit": "s"
+          },
+          {
+            "id": "f",
+            "label": "Frame: 0 = platform, 1 = train",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 0
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -40,
+            -1.0,
+            165,
+            5.2
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  -40,
+                  0
+                ],
+                [
+                  165,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 1.4
+            },
+            {
+              "line": [
+                [
+                  "=100-f*20*t",
+                  0
+                ],
+                [
+                  "=100-f*20*t",
+                  4.2
+                ]
+              ],
+              "c": 3,
+              "w": 3,
+              "label": "pole",
+              "at": "end"
+            },
+            {
+              "box": [
+                "=20*t*(1-f)",
+                0.2,
+                40,
+                2
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "text": "train",
+              "at": [
+                "=20*t*(1-f)+30",
+                0.95
+              ],
+              "c": 1
+            },
+            {
+              "dot": [
+                "=20*t*(1-f)+5+1.5*t",
+                1.2
+              ],
+              "c": 2,
+              "r": 6,
+              "label": "passenger",
+              "at": [
+                "=20*t*(1-f)+5+1.5*t",
+                3.0
+              ]
+            }
+          ],
+          "alt": "A train on a track with a passenger inside and a pole on the platform; the positions change with the time and frame sliders.",
+          "stretch": true,
+          "w": 340,
+          "h": 120
+        },
+        "readout": [
+          {
+            "label": "Passenger's velocity in this frame:",
+            "expr": "1.5+20*(1-f)",
+            "unit": "m/s"
+          },
+          {
+            "label": "Pole's velocity in this frame:",
+            "expr": "-20*f",
+            "unit": "m/s"
+          }
+        ],
+        "title": "Switch the frame",
+        "text": "Move the time slider, then switch the frame and move it again."
+      }
+    },
+    {
+      "heading": "Velocities at right angles",
+      "text": "A boat heading straight across a river is also carried downstream by the current. Its velocity relative to the bank is its velocity relative to the water plus the water's velocity relative to the bank, added tip to tail. If it heads across at 2.4 m/s in a 1.0 m/s current, its speed over the ground is $\\sqrt{2.4^2 + 1.0^2} = 2.6$ m/s. The current doesn't change how long the crossing takes, because it pushes along the river, not across it; it only decides where the boat lands.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.6,
+          3.4,
+          3.4
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -0.6,
+                0
+              ],
+              [
+                3.4,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                -0.6,
+                3.1
+              ],
+              [
+                3.4,
+                3.1
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "arrow": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2.4
+              ]
+            ],
+            "c": 1,
+            "label": "2.4 m/s heading",
+            "at": "mid"
+          },
+          {
+            "arrow": [
+              [
+                0,
+                2.4
+              ],
+              [
+                1.0,
+                2.4
+              ]
+            ],
+            "c": 2,
+            "label": "1.0 m/s current",
+            "at": "mid"
+          },
+          {
+            "arrow": [
+              [
+                0,
+                0
+              ],
+              [
+                1.0,
+                2.4
+              ]
+            ],
+            "c": 3,
+            "label": "2.6 m/s",
+            "at": "mid",
+            "side": "right"
+          }
+        ],
+        "alt": "A river between two banks. The boat's 2.4 m/s heading arrow points straight across; the 1.0 m/s current arrow starts at its tip and points downstream; the 2.6 m/s resultant runs from the start to the end.",
+        "caption": "Heading + current = velocity over the ground.",
+        "w": 240,
+        "h": 200
+      }
+    },
+    {
+      "heading": "Choosing a frame",
+      "text": "Any frame moving at a steady velocity gives correct answers, so pick the one that makes the problem easiest. To find when a car catches a lorry, sit in the lorry's frame: the lorry is at rest and the car creeps up at the difference of their speeds. Drop a ball in a smoothly moving train and, in the train's frame, it simply falls straight down, just as it would on the platform."
+    },
+    {
+      "heading": "Accelerating frames and pseudo force",
+      "text": "So far every frame has moved at a steady velocity. Inside a frame that is **accelerating**, such as a bus pulling away, odd things seem to happen: a ball on the floor rolls backwards, and you feel pressed back into your seat, though nothing is pushing you. Seen from the road, the ball simply stays put while the bus speeds up underneath it. Seen from inside the bus, it looks as if a force pushes the ball backwards. This apparent force is called a **pseudo force**. Its size is the object's mass times the frame's acceleration, $F = ma$, just as Newton's second law from last week gives, and it points opposite to that acceleration. When the bus brakes, the pseudo force points forwards, which is why standing passengers lurch forwards. A frame moving at a steady velocity has no pseudo force.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.9,
+          9.6,
+          3.8
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              8,
+              2.4
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              5.4,
+              0.35
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                2.2,
+                3.2
+              ],
+              [
+                6.4,
+                3.2
+              ]
+            ],
+            "c": 1,
+            "label": "the bus accelerates",
+            "at": "mid"
+          },
+          {
+            "arrow": [
+              [
+                5.1,
+                0.35
+              ],
+              [
+                2.4,
+                0.35
+              ]
+            ],
+            "c": 2,
+            "label": "pseudo force on the ball",
+            "at": "mid",
+            "dash": true
+          }
+        ],
+        "alt": "A bus seen from the side. An arrow above it points forwards, labelled the bus accelerates. Inside, a ball on the floor has a dashed arrow pointing backwards, labelled pseudo force on the ball.",
+        "caption": "Inside the bus, the ball seems to be pushed backwards. From the road, it just stays where it was.",
+        "w": 330,
+        "h": 150
+      }
     }
   ],
   "workedExamples": [
     {
-      "title": "A book on a table",
-      "situation": "A 0.6 kg book rests on a table. Draw its free-body diagram and find the resultant force.",
+      "title": "Overtaking a lorry",
+      "situation": "A car at 30 m/s is 20 m behind a lorry doing 22 m/s. To overtake safely it must end up 20 m ahead of the lorry. How long does the overtaking take?",
       "steps": [
-        "Weight: $0.6 \\times 9.8 \\approx 5.9$ N down.",
-        "Normal force from the table: 5.9 N up.",
-        "Resultant: zero, so the book stays at rest."
+        {
+          "kind": "plan",
+          "text": "Work in the lorry's frame. There the lorry is still and the car approaches at the relative speed."
+        },
+        {
+          "kind": "draw",
+          "text": "In the lorry's frame the car must move from 20 m behind to 20 m ahead.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -27,
+              -1.4,
+              27,
+              3.6
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -27,
+                    0
+                  ],
+                  [
+                    27,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 1.4
+              },
+              {
+                "box": [
+                  -4,
+                  0.05,
+                  8,
+                  1.1
+                ],
+                "c": 2,
+                "fill": true,
+                "label": "lorry"
+              },
+              {
+                "box": [
+                  -23,
+                  0.05,
+                  6,
+                  1.1
+                ],
+                "c": 1,
+                "fill": true,
+                "label": "car"
+              },
+              {
+                "text": "now",
+                "at": [
+                  -20,
+                  -0.85
+                ],
+                "c": 1
+              },
+              {
+                "box": [
+                  17,
+                  0.05,
+                  6,
+                  1.1
+                ],
+                "c": 1,
+                "fill": true,
+                "label": "car"
+              },
+              {
+                "text": "after",
+                "at": [
+                  20,
+                  -0.85
+                ],
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    -20,
+                    2.3
+                  ],
+                  [
+                    20,
+                    2.3
+                  ]
+                ],
+                "c": 3,
+                "label": "40 m to gain",
+                "at": "mid"
+              }
+            ],
+            "alt": "In the lorry's frame: the lorry in the middle, the car's position 20 m behind it, and its position 20 m ahead, with a 40 m arrow between them.",
+            "stretch": true,
+            "w": 320,
+            "h": 110
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Relative speed $= 30 - 22 = 8$ m/s; time $=$ gap $\\div$ relative speed."
+        },
+        {
+          "kind": "solve",
+          "text": "Gap to gain $= 20 + 20 = 40$ m (the lorry's length is ignored here). Time $= 40 \\div 8 = 5$ s."
+        },
+        {
+          "kind": "check",
+          "text": "In 5 s the car travels $30 \\times 5 = 150$ m and the lorry $22 \\times 5 = 110$ m: the car gains 40 m, as needed. 150 m of clear road is a lot, which is why overtaking needs care."
+        }
       ],
-      "answer": "Zero resultant force"
+      "answer": "5 s",
+      "commonSlip": "Dividing by 30 m/s, the car's speed relative to the road, instead of the 8 m/s relative to the lorry."
     },
     {
-      "title": "A lift accelerating upwards",
-      "situation": "A 70 kg person stands in a lift accelerating upwards at 1.5 m/s². What force does the floor exert on them?",
+      "title": "Two trains approaching",
+      "situation": "Two trains on parallel tracks are 2 km apart and approach each other at 25 m/s and 15 m/s. When and where do they pass?",
       "steps": [
-        "Up positive: $R - mg = ma$.",
-        "$R = 70 \\times 9.8 + 70 \\times 1.5 = 686 + 105$.",
-        "$R = 791$ N."
+        {
+          "kind": "plan",
+          "text": "The gap closes at the sum of the speeds. Find the time, then how far one train travels in that time."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw the two trains with their arrows pointing at each other, 2000 m apart.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -1,
+              -1.0,
+              26,
+              3.8
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -1,
+                    0.6
+                  ],
+                  [
+                    26,
+                    0.6
+                  ]
+                ],
+                "c": 4,
+                "w": 1.4
+              },
+              {
+                "box": [
+                  0,
+                  0.62,
+                  5,
+                  1.05
+                ],
+                "c": 1,
+                "fill": true,
+                "label": "train 1"
+              },
+              {
+                "arrow": [
+                  [
+                    0.5,
+                    2.5
+                  ],
+                  [
+                    6,
+                    2.5
+                  ]
+                ],
+                "c": 1,
+                "label": "25 m/s",
+                "at": "mid"
+              },
+              {
+                "box": [
+                  20,
+                  0.62,
+                  5,
+                  1.05
+                ],
+                "c": 2,
+                "fill": true,
+                "label": "train 2"
+              },
+              {
+                "arrow": [
+                  [
+                    24.5,
+                    2.5
+                  ],
+                  [
+                    19,
+                    2.5
+                  ]
+                ],
+                "c": 2,
+                "label": "15 m/s",
+                "at": "mid",
+                "side": "right"
+              },
+              {
+                "text": "2000 m apart",
+                "at": [
+                  12.5,
+                  -0.55
+                ]
+              }
+            ],
+            "alt": "Two trains 2000 m apart moving towards each other, at 25 m/s and 15 m/s.",
+            "stretch": true,
+            "w": 320,
+            "h": 110
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Closing speed $= 25 + 15 = 40$ m/s; time $= 2000 \\div 40$."
+        },
+        {
+          "kind": "solve",
+          "text": "$t = 2000 \\div 40 = 50$ s. The faster train goes $25 \\times 50 = 1250$ m from its start."
+        },
+        {
+          "kind": "check",
+          "text": "The slower train goes $15 \\times 50 = 750$ m, and $1250 + 750 = 2000$ m: the full gap."
+        }
       ],
-      "answer": "791 N, more than their weight",
-      "commonSlip": "Writing $R = mg$ and ignoring the acceleration."
+      "answer": "After 50 s, 1250 m from the faster train's start"
     },
     {
-      "title": "Towing a trailer",
-      "situation": "A 1000 kg car pulls a 500 kg trailer with a driving force of 3000 N. Ignoring resistance, find the acceleration and the tension in the tow bar.",
+      "title": "A boat crossing a river",
+      "situation": "A boat heads straight across a river 60 m wide at 2.4 m/s relative to the water. The current flows at 1.0 m/s. How long does the crossing take, how far downstream does the boat land, and what is its speed over the ground?",
       "steps": [
-        "Treat car and trailer together: $a = 3000/1500 = 2$ m/s².",
-        "Free-body diagram of the trailer alone: only the tension acts forward, so $T = 500 \\times 2 = 1000$ N."
+        {
+          "kind": "plan",
+          "text": "Treat the across and downstream motions separately: the current only acts along the river."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw the heading across and the current along the river, tip to tail.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -0.6,
+              -0.6,
+              3.4,
+              3.2
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -0.6,
+                    0
+                  ],
+                  [
+                    3.4,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 1.4
+              },
+              {
+                "line": [
+                  [
+                    -0.6,
+                    2.8
+                  ],
+                  [
+                    3.4,
+                    2.8
+                  ]
+                ],
+                "c": 4,
+                "w": 1.4
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2.4
+                  ]
+                ],
+                "c": 1,
+                "label": "2.4 m/s",
+                "at": "mid"
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    2.4
+                  ],
+                  [
+                    1.0,
+                    2.4
+                  ]
+                ],
+                "c": 2,
+                "label": "1.0 m/s",
+                "at": "end"
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1.0,
+                    2.4
+                  ]
+                ],
+                "c": 3,
+                "label": "?",
+                "at": "mid",
+                "side": "right"
+              }
+            ],
+            "alt": "A river with the boat's 2.4 m/s heading across, the 1.0 m/s current from its tip, and the unknown resultant.",
+            "w": 240,
+            "h": 200
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Crossing time $= 60 \\div 2.4$; downstream drift $=$ current $\\times$ time; ground speed by Pythagoras."
+        },
+        {
+          "kind": "solve",
+          "text": "$t = 60 \\div 2.4 = 25$ s. Drift $= 1.0 \\times 25 = 25$ m downstream. Speed $= \\sqrt{2.4^2 + 1.0^2} = \\sqrt{6.76} = 2.6$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "Distance over the ground $= 2.6 \\times 25 = 65$ m, and $\\sqrt{60^2 + 25^2} = 65$ m. The two ways agree."
+        }
       ],
-      "answer": "2 m/s²; tension 1000 N",
-      "commonSlip": "Using the whole driving force for the trailer."
+      "answer": "25 s; 25 m downstream; 2.6 m/s",
+      "commonSlip": "Thinking the current makes the crossing take longer. It only carries the boat sideways."
+    },
+    {
+      "title": "A moving walkway",
+      "situation": "At an airport, a walkway 50 m long moves at 1.2 m/s. Meena walks along it at 1.3 m/s relative to the walkway. How long does she take to reach the end?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find her velocity relative to the ground, then the time for 50 m."
+        },
+        {
+          "kind": "draw",
+          "text": "Her velocity relative to the walkway and the walkway's velocity point the same way.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -1,
+              -0.8,
+              13,
+              2.6
+            ],
+            "items": [
+              {
+                "box": [
+                  0,
+                  0,
+                  12,
+                  0.5
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "arrow": [
+                  [
+                    1,
+                    1.1
+                  ],
+                  [
+                    6.2,
+                    1.1
+                  ]
+                ],
+                "c": 2,
+                "label": "1.2 m/s walkway",
+                "at": "mid"
+              },
+              {
+                "arrow": [
+                  [
+                    6.2,
+                    1.1
+                  ],
+                  [
+                    11.8,
+                    1.1
+                  ]
+                ],
+                "c": 1,
+                "label": "1.3 m/s walking",
+                "at": "mid"
+              }
+            ],
+            "alt": "A walkway with two arrows end to end, both pointing right: 1.2 m/s for the walkway and 1.3 m/s for Meena's walking.",
+            "w": 320,
+            "h": 100
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Same direction, so the velocities add: $v = 1.2 + 1.3$. Then $t = 50 \\div v$."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = 2.5$ m/s relative to the ground, so $t = 50 \\div 2.5 = 20$ s."
+        },
+        {
+          "kind": "check",
+          "text": "Walking on the floor at 1.3 m/s would take $50 \\div 1.3 \\approx 38$ s, so the walkway nearly halves the time. Sensible."
+        }
+      ],
+      "answer": "20 s",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w04-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "kin.relative",
+          "outcome": "o2",
+          "prompt": "Finish it: how long does Meena take to reach the end?",
+          "answer": {
+            "value": 20,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "50/(1.2+1.3)",
+          "hints": [
+            "Her speed over the ground is $1.2 + 1.3$.",
+            "That is 2.5 m/s.",
+            "Time = distance ÷ speed.",
+            "$t = 50 \\div 2.5 = 20$ s."
+          ],
+          "solution": "$50 \\div 2.5 = 20$ s."
+        }
+      }
     }
   ],
   "problems": [
     {
-      "id": "g9-w06-p1",
+      "id": "g9-w04-p1",
       "type": "choice",
-      "difficulty": 2,
-      "topic": "dyn.fbd",
-      "outcome": "o2",
-      "prompt": "A book rests on a table. Earth pulls the book down (its weight). What is the Newton's third-law partner of this force?",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o1",
+      "prompt": "A passenger sits still in a train moving at 25 m/s. Which statement is correct?",
       "options": [
         {
-          "text": "The book pulls Earth upwards",
+          "text": "At rest relative to the train; 25 m/s relative to the ground",
           "correct": true,
-          "feedback": "Yes: same size, opposite direction, same type (gravity), on the other object."
+          "feedback": "Yes: both are true, in different frames."
         },
         {
-          "text": "The table pushes the book upwards",
-          "feedback": "That force also acts on the book, and it is a contact force, not gravity.",
-          "misconception": "A book's weight and the table's upward push on it are a third-law pair."
+          "text": "At rest relative to both the train and the ground",
+          "feedback": "At rest relative to the train only.",
+          "misconception": "If something is not moving relative to you, it is not moving at all."
         },
         {
-          "text": "The book pushes down on the table",
-          "feedback": "That is the partner of the table's push on the book."
+          "text": "Moving at 25 m/s relative to the train and the ground",
+          "feedback": "Relative to the train she isn't moving."
         },
         {
-          "text": "Air pressure pushes on the book",
-          "feedback": "That's unrelated to gravity."
+          "text": "At rest relative to the train; 50 m/s relative to the ground",
+          "feedback": "She moves with the train, at 25 m/s, not twice that."
         }
       ],
       "hints": [
-        "Swap the two objects in \"Earth pulls the book\".",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Ask: relative to what?",
+        "Compared with her seat, does she move?",
+        "Compared with the platform, how fast does she go?",
+        "At rest relative to the train; 25 m/s relative to the ground."
       ],
-      "solution": "\"Earth pulls the book down\" pairs with \"the book pulls Earth up\"."
+      "solution": "At rest relative to the train, 25 m/s relative to the ground.",
+      "day": 1
     },
     {
-      "id": "g9-w06-p2",
-      "type": "order",
+      "id": "g9-w04-p2",
+      "type": "numeric",
       "difficulty": 1,
-      "topic": "dyn.fbd",
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two cyclists ride the same way along a straight road, at 8 m/s and 5 m/s. How fast does the gap between them grow?",
+      "answer": {
+        "value": 3,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "8-5",
+      "hints": [
+        "Same direction: subtract.",
+        "Relative velocity $= v_A - v_B$.",
+        "$8 - 5$.",
+        "3 m/s."
+      ],
+      "solution": "$8 - 5 = 3$ m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-w04-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two cars drive towards each other at 15 m/s and 20 m/s. At what speed does the gap between them close?",
+      "answer": {
+        "value": 35,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "15+20",
+      "hints": [
+        "Opposite directions: the gap closes at the sum.",
+        "Take one direction as positive: $+15$ and $-20$.",
+        "Relative velocity $= 15 - (-20)$.",
+        "35 m/s."
+      ],
+      "solution": "$15 + 20 = 35$ m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-w04-p4",
+      "type": "vector",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Car A drives east at 5 m/s and car B drives east at 2 m/s (1 square = 1 m/s). Draw the velocity of A relative to B, starting at the green dot.",
+      "grid": {
+        "min": [
+          -4,
+          -1
+        ],
+        "max": [
+          7,
+          3
+        ],
+        "step": 1,
+        "unit": "m/s",
+        "names": [
+          "east",
+          "west",
+          "north",
+          "south"
+        ]
+      },
+      "answer": {
+        "x": 3,
+        "y": 0,
+        "tol": 0.01
+      },
+      "hints": [
+        "The velocity of A relative to B is $v_A - v_B$.",
+        "Both point east, so subtract the sizes.",
+        "$5 - 2 = 3$ m/s east.",
+        "Draw an arrow 3 squares east."
+      ],
+      "solution": "$v_A - v_B = 5 - 2 = 3$ m/s east.",
+      "given": [
+        {
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            5,
+            2
+          ],
+          "label": "A: 5 m/s",
+          "c": 1
+        },
+        {
+          "from": [
+            0,
+            1
+          ],
+          "to": [
+            2,
+            1
+          ],
+          "label": "B: 2 m/s",
+          "c": 2
+        }
+      ],
+      "wrongs": [
+        {
+          "x": 7,
+          "y": 0,
+          "feedback": "Same direction: subtract, don't add."
+        },
+        {
+          "x": -3,
+          "y": 0,
+          "feedback": "That is B relative to A. You want A relative to B."
+        }
+      ],
+      "alt": "A grid with car A's 5 m/s arrow and car B's 2 m/s arrow, both pointing east.",
+      "day": 1
+    },
+    {
+      "id": "g9-w04-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.relative",
       "outcome": "o1",
-      "prompt": "Put the steps for drawing a free-body diagram in order.",
-      "items": [
-        "Choose one object and draw it on its own.",
-        "List everything touching it, plus gravity.",
-        "Draw one arrow per force, starting on the object and pointing the way the force acts.",
-        "Label each arrow with its name and size.",
-        "Add the forces as vectors to find the resultant."
+      "prompt": "Delhi moves at about 410 m/s as Earth spins. Why don't you feel this motion?",
+      "options": [
+        {
+          "text": "The ground and air move with you, so you are at rest relative to them",
+          "correct": true,
+          "feedback": "Yes: you only notice motion relative to your surroundings, and changes in it."
+        },
+        {
+          "text": "Earth spins far too slowly for anyone standing on it to notice the motion",
+          "feedback": "410 m/s is faster than a jet airliner."
+        },
+        {
+          "text": "Gravity holds you down, which cancels out the motion",
+          "feedback": "Gravity pulls you down; it doesn't cancel your velocity."
+        },
+        {
+          "text": "Only places on the equator move as Earth spins",
+          "feedback": "Every place except the poles moves as Earth turns."
+        }
       ],
       "hints": [
-        "You can't list forces until you know which object you are looking at.",
-        "Adding the forces comes last."
+        "Relative to what do you judge your own motion?",
+        "Your surroundings: the ground, buildings and air.",
+        "Do they move with you?",
+        "Everything around you moves together, so you are at rest relative to it."
       ],
-      "solution": "Object, list of forces, arrows, labels, then add."
+      "solution": "Everything around you moves with you, so relative to your surroundings you are at rest.",
+      "day": 1
     },
     {
-      "id": "g9-w06-p3",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "dyn.fbd",
-      "outcome": "o3",
-      "prompt": "A 2 kg box is pulled to the right with 15 N. Friction on it is 5 N to the left. What is its acceleration?",
-      "answer": {
-        "value": 5,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "(15-5)/2",
-      "hints": [
-        "Draw the free-body diagram: 15 N right, 5 N left.",
-        "Resultant: $15 - 5 = 10$ N.",
-        "$a = 10/2$.",
-        "5 m/s²."
-      ],
-      "solution": "a = (15 − 5)/2 = 5 m/s² to the right."
-    },
-    {
-      "id": "g9-w06-p4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.fbd",
-      "outcome": "o4",
-      "prompt": "A 50 kg person stands in a lift that accelerates upwards at 2 m/s². What is the normal force from the floor? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 590,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "50*(9.8+2)",
-      "hints": [
-        "Up positive: $R - mg = ma$.",
-        "$R = mg + ma$.",
-        "$R = 50 \\times 9.8 + 50 \\times 2$.",
-        "590 N."
-      ],
-      "solution": "R = 50(9.8 + 2) = 590 N."
-    },
-    {
-      "id": "g9-w06-p5",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "dyn.fbd",
-      "outcome": "o4",
-      "prompt": "The same 50 kg person is in the lift as it accelerates downwards at 2 m/s². What is the normal force now? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 390,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "50*(9.8-2)",
-      "hints": [
-        "Up positive, so $a = -2$ m/s².",
-        "$R = mg + ma = m(g + a)$.",
-        "$R = 50 \\times (9.8 - 2)$.",
-        "390 N."
-      ],
-      "solution": "R = 50(9.8 − 2) = 390 N: she feels lighter."
-    },
-    {
-      "id": "g9-w06-p6",
+      "id": "g9-w04-p6",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "dyn.fbd",
-      "outcome": "o3",
-      "prompt": "A 1200 kg car tows an 800 kg trailer with a driving force of 4000 N. Ignoring resistance, what is the tension in the tow bar?",
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "A 200 m long passenger train at 20 m/s overtakes a 100 m long goods train at 15 m/s on a parallel track. How long does the overtaking take, from the passenger train's front reaching the goods train's back until its back passes the goods train's front?",
       "answer": {
-        "value": 1600,
-        "unit": "N",
+        "value": 60,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "800*4000/2000",
+      "check": "(200+100)/(20-15)",
       "hints": [
-        "First find the acceleration of the whole system.",
-        "$a = 4000/2000 = 2$ m/s².",
-        "Draw the trailer's free-body diagram: only the tension pulls it forward.",
-        "$T = 800 \\times 2 = 1600$ N."
+        "Work in the goods train's frame.",
+        "There the passenger train moves at $20 - 15 = 5$ m/s.",
+        "It must travel its own length plus the goods train's: $200 + 100 = 300$ m.",
+        "$t = 300 \\div 5 = 60$ s."
       ],
-      "solution": "a = 2 m/s²; T = 800 × 2 = 1600 N."
+      "solution": "Relative speed 5 m/s; it must move 300 m relative to the goods train: 60 s.",
+      "day": 1,
+      "challenge": true
     },
     {
-      "id": "g9-w06-p7",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "dyn.fbd",
+      "id": "g9-w04-p7",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
       "outcome": "o2",
-      "prompt": "You push on a wall with a force of 50 N. What force does the wall exert on you?",
+      "prompt": "A bus at 18 m/s must gain 24 m on a cyclist riding the same way at 6 m/s to pass her safely. How long does that take?",
+      "answer": {
+        "value": 2,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "24/(18-6)",
+      "hints": [
+        "Use the cyclist's frame.",
+        "Relative speed $= 18 - 6 = 12$ m/s.",
+        "Time = gap ÷ relative speed.",
+        "$24 \\div 12 = 2$ s."
+      ],
+      "solution": "$24 \\div (18 - 6) = 2$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w04-p8",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two trains on parallel tracks are 3 km apart and move towards each other at 20 m/s and 30 m/s. After how long do they meet?",
+      "answer": {
+        "value": 60,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "3000/(20+30)",
+      "hints": [
+        "Closing speed: add, because they move towards each other.",
+        "$20 + 30 = 50$ m/s.",
+        "Gap $= 3000$ m.",
+        "$3000 \\div 50 = 60$ s."
+      ],
+      "solution": "$3000 \\div 50 = 60$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w04-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o3",
+      "prompt": "A boat heads straight across a river at 1.2 m/s relative to the water, and the current flows at 0.5 m/s. What is the boat's speed relative to the bank?",
+      "answer": {
+        "value": 1.3,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(1.2^2+0.5^2)",
+      "hints": [
+        "The heading and the current are at right angles.",
+        "Add them tip to tail and use Pythagoras.",
+        "$\\sqrt{1.2^2 + 0.5^2} = \\sqrt{1.69}$.",
+        "1.3 m/s."
+      ],
+      "solution": "$\\sqrt{1.44 + 0.25} = \\sqrt{1.69} = 1.3$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w04-p10",
+      "type": "multi",
+      "prompt": "A boat heads straight across a river 48 m wide at 1.2 m/s relative to the water, while the current flows downstream at 0.5 m/s.",
+      "day": 2,
+      "parts": [
+        {
+          "id": "g9-w04-p10a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.relative",
+          "outcome": "o3",
+          "prompt": "How long does the crossing take?",
+          "answer": {
+            "value": 40,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "48/1.2",
+          "hints": [
+            "Only the across part of the velocity gets it over.",
+            "Across speed $= 1.2$ m/s.",
+            "$48 \\div 1.2$.",
+            "40 s."
+          ],
+          "solution": "$48 \\div 1.2 = 40$ s."
+        },
+        {
+          "id": "g9-w04-p10b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.relative",
+          "outcome": "o3",
+          "prompt": "How far downstream does it land?",
+          "answer": {
+            "value": 20,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "0.5*48/1.2",
+          "hints": [
+            "The current carries it for the whole crossing.",
+            "Drift = current × time.",
+            "$0.5 \\times 40$.",
+            "20 m downstream."
+          ],
+          "solution": "$0.5 \\times 40 = 20$ m downstream."
+        }
+      ]
+    },
+    {
+      "id": "g9-w04-p11",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two cars approach each other at 20 m/s and 25 m/s. Which line of Raj's working is wrong?",
+      "lines": [
+        "The cars move in opposite directions.",
+        "I take the first car's direction as positive: $+20$ and $-25$.",
+        "Closing speed $= 25 - 20 = 5$ m/s.",
+        "So the gap closes at 5 m/s."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 subtracts. For opposite directions the closing speed is $20 - (-25) = 45$ m/s.",
+      "hints": [
+        "Do the speeds add or subtract when the cars approach each other?",
+        "Use the signs from line 2.",
+        "$v_A - v_B = 20 - (-25)$.",
+        "Line 3 is wrong: the closing speed is 45 m/s."
+      ],
+      "solution": "Line 3: approaching cars close at $20 + 25 = 45$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w04-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.relative",
+      "outcome": "o3",
+      "prompt": "A plane heads north at 160 m/s while the wind blows east at 30 m/s. After one hour, how far east of its intended track is it?",
+      "answer": {
+        "value": 108,
+        "unit": "km",
+        "tolerance": 0.02
+      },
+      "check": "30*3600/1000",
+      "hints": [
+        "The wind carries it east the whole time.",
+        "East drift = wind speed × time.",
+        "$30 \\times 3600 = 108\\,000$ m.",
+        "108 km."
+      ],
+      "solution": "$30 \\times 3600 = 108\\,000$ m = 108 km.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w04-p13",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o4",
+      "prompt": "A ball is dropped inside a train moving at a steady speed. Where does it land?",
       "options": [
         {
-          "text": "50 N, away from the wall",
+          "text": "Directly below where it was dropped",
           "correct": true,
-          "feedback": "Yes: equal and opposite, by the third law."
+          "feedback": "Yes: in the train's frame it simply falls straight down."
         },
         {
-          "text": "Zero, because walls can't push",
-          "feedback": "Then your hand would go through the wall."
+          "text": "Behind that point, because the train moves forwards",
+          "feedback": "The ball was already moving forwards with the train, and keeps doing so."
         },
         {
-          "text": "Less than 50 N, because you push first",
-          "feedback": "The pair arises together; neither comes first.",
-          "misconception": "Third-law pairs cancel out, so nothing could ever accelerate."
+          "text": "In front of that point",
+          "feedback": "It moves forwards with the train, no faster."
         },
         {
-          "text": "More than 50 N",
-          "feedback": "The third-law forces are always equal in size."
+          "text": "It depends on how fast the train is going",
+          "feedback": "At a steady speed, the answer is the same at any speed."
         }
       ],
       "hints": [
-        "Third-law forces are always equal in size and opposite in direction.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What is the ball's forward velocity just before it is dropped?",
+        "The same as the train's.",
+        "In the train's frame, does it have any forward velocity?",
+        "No, so it falls straight down: directly below."
       ],
-      "solution": "50 N away from the wall."
+      "solution": "In the train's frame the ball has no sideways velocity, so it lands directly below.",
+      "day": 3
     },
     {
-      "id": "g9-w06-p8",
+      "id": "g9-w04-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.relative",
+      "outcome": "o4",
+      "prompt": "Car A at 90 km/h is 100 m behind car B at 72 km/h. Working in B's frame, how long does A take to catch up?",
+      "answer": {
+        "value": 20,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "100/((90-72)/3.6)",
+      "hints": [
+        "In B's frame, A approaches at $90 - 72 = 18$ km/h.",
+        "Convert: $18 \\div 3.6 = 5$ m/s.",
+        "Time = gap ÷ relative speed.",
+        "$100 \\div 5 = 20$ s."
+      ],
+      "solution": "Relative speed $18$ km/h $= 5$ m/s; $100 \\div 5 = 20$ s.",
+      "day": 3
+    },
+    {
+      "id": "g9-w04-p15",
       "type": "explain",
       "difficulty": 3,
-      "topic": "dyn.fbd",
-      "outcome": "o2",
-      "prompt": "A horse pulls a cart forward, and the cart pulls back on the horse with an equal force. Explain why the cart can still accelerate.",
-      "model": "The forward pull of the horse on the cart and the backward pull of the cart on the horse are a third-law pair, so they act on different objects and do not cancel. The cart's acceleration depends only on the forces on the cart: the horse's pull forwards and friction backwards. If the pull is bigger than the friction, the cart accelerates. The horse moves forward because the ground pushes its hooves forward harder than the cart pulls it back.",
+      "topic": "kin.relative",
+      "outcome": "o4",
+      "prompt": "Explain why it is easier to work out when a fast car catches a slow one by using the slow car's frame of reference.",
+      "model": "In the slow car's frame, the slow car is at rest, so there is only one moving object: the fast car, approaching at the difference of the two speeds. The time to catch up is then just the gap divided by that relative speed. In the ground's frame you would have to follow both cars and find when their positions are equal.",
       "rubric": [
-        "The equal forces act on different objects.",
-        "Only forces on the cart decide the cart's acceleration.",
-        "The cart accelerates if the horse's pull exceeds friction on the cart.",
-        "The ground's forward push on the hooves explains the horse's motion."
+        "Says the slow car is at rest in its own frame.",
+        "Says the fast car moves at the difference of the speeds in that frame.",
+        "Gives time = gap ÷ relative speed.",
+        "Compares with the harder ground-frame method."
       ],
       "hints": [
-        "Which object does each of the two equal forces act on?",
-        "To find the cart's acceleration, which forces do you add?",
-        "What opposes the horse's pull on the cart?",
-        "What pushes the horse forward?"
+        "What does the slow car do in its own frame?",
+        "How fast does the fast car approach it there?",
+        "With one object moving, how do you get the time?",
+        "Slow car at rest; fast car approaches at the difference; time = gap ÷ relative speed."
       ],
-      "solution": "Third-law forces act on different bodies; add only the forces on the cart."
+      "solution": "In the slow car's frame only one object moves, at the relative speed, so time = gap ÷ relative speed.",
+      "day": 3
+    },
+    {
+      "id": "g9-w04-p16",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two express trains pass each other on parallel tracks, each going at about 120 km/h. Estimate their closing speed in m/s.",
+      "answer": {
+        "value": 67,
+        "unit": "m/s",
+        "factor": 1.3
+      },
+      "hints": [
+        "Opposite directions: add.",
+        "About 240 km/h.",
+        "Convert by dividing by 3.6.",
+        "$240 \\div 3.6 \\approx 67$ m/s."
+      ],
+      "solution": "About 240 km/h, which is about 67 m/s.",
+      "day": 3
+    },
+    {
+      "id": "g9-w04-p17",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Arjun walks at 1.4 m/s the wrong way along a walkway that moves at 1.0 m/s. What is his speed relative to the ground?",
+      "answer": {
+        "value": 0.4,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "1.4-1.0",
+      "hints": [
+        "His walking and the walkway point in opposite directions.",
+        "Subtract.",
+        "$1.4 - 1.0$.",
+        "0.4 m/s, in the direction he walks."
+      ],
+      "solution": "$1.4 - 1.0 = 0.4$ m/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-w04-p18",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o5",
+      "prompt": "In the model, set the push to 10 N, the friction to 1 N and the mass to 3 kg, and read the cart's acceleration. A 0.5 kg toy sits loose on the cart. Riding on the cart, how big is the pseudo force that seems to push the toy backwards?",
+      "answer": {
+        "value": 1.5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.5*(10-1)/3",
+      "hints": [
+        "Read the cart's acceleration from the model: a = 3.00 m/s².",
+        "A pseudo force is the object's mass × the frame's acceleration.",
+        "$0.5 \\times 3$.",
+        "1.5 N, pointing backwards, opposite to the cart's acceleration."
+      ],
+      "solution": "The model gives $a = 3$ m/s², so the pseudo force on the toy is $0.5 \\times 3 = 1.5$ N backwards.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w04-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o5",
+      "prompt": "Now set the push to 6 N and the friction to 6 N, so the model shows an acceleration of zero. Riding on the cart, what pseudo force acts on the toy?",
+      "options": [
+        {
+          "text": "None, because the cart's frame is no longer accelerating",
+          "correct": true,
+          "feedback": "Yes: a frame at rest or moving steadily has no pseudo force."
+        },
+        {
+          "text": "1.5 N backwards, the same as it was a moment ago",
+          "feedback": "That was for an acceleration of 3 m/s². With no acceleration there is none."
+        },
+        {
+          "text": "6 N backwards, equal to the friction on the cart",
+          "feedback": "Friction acts on the cart, and the pseudo force depends on acceleration, not on friction."
+        },
+        {
+          "text": "6 N forwards, equal to the push on the cart itself",
+          "feedback": "The push acts on the cart. The pseudo force depends on the frame's acceleration."
+        }
+      ],
+      "hints": [
+        "What does the model show for the acceleration now?",
+        "A pseudo force is mass × the frame's acceleration.",
+        "What is anything × 0?",
+        "With zero acceleration, there is no pseudo force."
+      ],
+      "solution": "The cart's acceleration is zero, so its frame has no pseudo force: mass × 0 = 0.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w04-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "A boat goes 12 km downstream in 1 hour and comes back upstream in 2 hours. How fast does the river flow?",
+      "answer": {
+        "value": 3,
+        "unit": "km/h",
+        "tolerance": 0.02
+      },
+      "check": "(12/1-12/2)/2",
+      "hints": [
+        "Downstream speed $= 12$ km/h $=$ boat $+$ current.",
+        "Upstream speed $= 12 \\div 2 = 6$ km/h $=$ boat $-$ current.",
+        "Subtract: $2 \\times$ current $= 12 - 6$.",
+        "Current $= 3$ km/h (and the boat's own speed is 9 km/h)."
+      ],
+      "solution": "Boat + current = 12, boat − current = 6, so the current is 3 km/h.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w04-p21",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Use your own table: what is the gradient of the best straight line through the origin for measured closing speed against predicted closing speed? If closing speeds really add, it is 1.",
+      "answer": {
+        "value": 0.974,
+        "unit": "",
+        "tolerance": 0.03,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot measured closing speed (up) against predicted closing speed (across).",
+        "Draw the best straight line through the origin, or use the notebook's proportional fit.",
+        "Gradient = measured ÷ predicted, read from the line.",
+        "The gradient of your best line through the origin is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}. Close to 1 means the gap really closes at the sum of the two speeds.",
+      "day": 4
+    },
+    {
+      "id": "g9-w04-p22",
+      "type": "multi",
+      "prompt": "Two walkers measured their speeds as 1.2 m/s and 1.5 m/s. Starting 20 m apart and walking towards each other, they met after 7.9 s.",
+      "table": {
+        "columns": [
+          [
+            "Walker",
+            ""
+          ],
+          [
+            "Speed",
+            "m/s"
+          ]
+        ],
+        "rows": [
+          [
+            "Asha",
+            1.2
+          ],
+          [
+            "Ben",
+            1.5
+          ]
+        ]
+      },
+      "day": 4,
+      "toolkit": true,
+      "parts": [
+        {
+          "id": "g9-w04-p22a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "kin.relative",
+          "outcome": "o2",
+          "prompt": "What closing speed do you predict?",
+          "answer": {
+            "value": 2.7,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "1.2+1.5",
+          "hints": [
+            "Towards each other: add.",
+            "$1.2 + 1.5$.",
+            "2.7 m/s.",
+            "Predicted closing speed $= 2.7$ m/s."
+          ],
+          "solution": "$1.2 + 1.5 = 2.7$ m/s."
+        },
+        {
+          "id": "g9-w04-p22b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.relative",
+          "outcome": "o2",
+          "prompt": "What closing speed did they actually achieve?",
+          "answer": {
+            "value": 2.53,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "20/7.9",
+          "hints": [
+            "Closing speed = gap ÷ time to meet.",
+            "$20 \\div 7.9$.",
+            "About 2.53 m/s.",
+            "Measured closing speed $\\approx 2.53$ m/s."
+          ],
+          "solution": "$20 \\div 7.9 \\approx 2.53$ m/s: a little less than predicted."
+        }
+      ]
+    },
+    {
+      "id": "g9-w04-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two walkers 20 m apart walk towards each other at 1.0 m/s and 1.5 m/s. How long until they meet?",
+      "answer": {
+        "value": 8,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "20/(1.0+1.5)",
+      "hints": [
+        "Closing speed $= 1.0 + 1.5$.",
+        "$= 2.5$ m/s.",
+        "Time = gap ÷ closing speed.",
+        "$20 \\div 2.5 = 8$ s."
+      ],
+      "solution": "$20 \\div 2.5 = 8$ s.",
+      "day": 4
+    },
+    {
+      "id": "g9-w04-p24",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "In the walkers' investigation, the measured closing speed was often a little less than predicted. Suggest two reasons, and how to reduce one of them.",
+      "model": "The walkers may slow down as they get close, because people naturally slow before meeting, so their speeds are not steady. Reaction time in starting and stopping the timer adds error, and judging the exact moment of meeting is hard. To reduce these, have each walker keep a steady pace by walking to a beat, and film the walk so that the time can be read from the video.",
+      "rubric": [
+        "Names slowing down near the end (speeds not steady).",
+        "Names a timing error: reaction time or judging when they meet.",
+        "Suggests a realistic way to reduce one of them.",
+        "Links the reasons to the measured speed being less than predicted."
+      ],
+      "hints": [
+        "Do people keep the same pace as they approach someone?",
+        "How accurate is starting and stopping a stopwatch by hand?",
+        "What could keep the pace steady, or make the timing better?",
+        "Slowing near the meeting point, and timing errors; keep the pace with a beat and time from a video."
+      ],
+      "solution": "They slow near the meeting point, and hand timing is imprecise; walk to a beat and time from a video.",
+      "day": 4
+    },
+    {
+      "id": "g9-w04-p25",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o4",
+      "prompt": "Put the steps for solving an overtaking problem in the slower vehicle's frame in order.",
+      "items": [
+        "Choose the slower vehicle as your frame: it is at rest.",
+        "Find the faster vehicle's speed relative to it: the difference of the speeds.",
+        "Find the gap the faster vehicle must gain in that frame.",
+        "Divide that gap by the relative speed to get the time.",
+        "Check by working out how far each vehicle goes relative to the ground."
+      ],
+      "hints": [
+        "Which frame are you working in?",
+        "What is the speed of the faster vehicle in that frame?",
+        "What distance must it cover in that frame?",
+        "Frame; relative speed; gap; time = gap ÷ speed; check in the ground frame."
+      ],
+      "solution": "Choose the frame, find the relative speed, find the gap, divide, then check.",
+      "day": 4
+    },
+    {
+      "id": "g9-w04-p26",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.relative",
+      "outcome": "o3",
+      "prompt": "Rain falls straight down at 6 m/s on a still day. A cyclist rides at 4.5 m/s. How fast does the rain hit her, relative to her?",
+      "answer": {
+        "value": 7.5,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(6^2+4.5^2)",
+      "hints": [
+        "In her frame, the rain moves down at 6 m/s and towards her at 4.5 m/s.",
+        "Those are at right angles.",
+        "$\\sqrt{6^2 + 4.5^2} = \\sqrt{56.25}$.",
+        "7.5 m/s."
+      ],
+      "solution": "$\\sqrt{36 + 20.25} = 7.5$ m/s, slanting towards her.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
     {
-      "id": "g9-w06-e1",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "dyn.fbd",
-      "outcome": "o3",
-      "prompt": "A 3 kg trolley has 18 N acting forwards and 6 N acting backwards. What is its acceleration?",
-      "answer": {
-        "value": 4,
-        "unit": "m/s^2",
-        "tolerance": 0.02
-      },
-      "check": "(18-6)/3",
-      "hints": [
-        "Resultant first: 18 − 6.",
-        "12 N.",
-        "a = 12/3 = 4 m/s².",
-        "a = 12/3 = 4 m/s²."
-      ],
-      "solution": "a = 12/3 = 4 m/s²."
-    },
-    {
-      "id": "g9-w06-e2",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "dyn.fbd",
-      "outcome": "o4",
-      "prompt": "A 60 kg person rides in a lift moving upwards at a constant velocity. What is the normal force from the floor? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 588,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "60*9.8",
-      "hints": [
-        "Constant velocity means zero acceleration.",
-        "So $R = mg$.",
-        "$60 \\times 9.8$.",
-        "588 N."
-      ],
-      "solution": "No acceleration, so R = mg = 588 N."
-    },
-    {
-      "id": "g9-w06-e3",
+      "id": "g9-w04-e1",
       "type": "choice",
-      "difficulty": 2,
-      "topic": "dyn.fbd",
-      "outcome": "o2",
-      "prompt": "Which of these is a Newton's third-law pair?",
+      "difficulty": 1,
+      "topic": "kin.relative",
+      "outcome": "o1",
+      "prompt": "Which statement gives a complete velocity?",
       "options": [
         {
-          "text": "Your foot pushes back on the ground; the ground pushes forward on your foot",
+          "text": "The bus moves at 15 m/s east relative to the road",
           "correct": true,
-          "feedback": "Yes: two objects, equal and opposite, same type (friction)."
+          "feedback": "Yes: a size, a direction and a frame of reference."
         },
         {
-          "text": "A cup's weight and the table's upward force on the cup",
-          "feedback": "Both act on the cup.",
-          "misconception": "A book's weight and the table's upward push on it are a third-law pair."
+          "text": "The bus moves at 15 m/s east",
+          "feedback": "Complete enough for everyday use, but relative to what?"
         },
         {
-          "text": "The thrust and drag on a plane",
-          "feedback": "Both act on the plane."
+          "text": "The bus moves at 15 m/s relative to the road",
+          "feedback": "Which direction?"
         },
         {
-          "text": "The tension in a rope pulling a box and the friction on the box",
-          "feedback": "Both act on the box."
+          "text": "The bus moves east relative to the road",
+          "feedback": "How fast?"
         }
       ],
       "hints": [
-        "A third-law pair involves two objects acting on each other.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "A velocity needs a size and a direction.",
+        "Strictly, it also needs a frame of reference.",
+        "Which statement has all three?",
+        "15 m/s east relative to the road."
       ],
-      "solution": "Foot on ground and ground on foot."
+      "solution": "Size, direction and frame: 15 m/s east relative to the road."
     },
     {
-      "id": "g9-w06-e4",
+      "id": "g9-w04-e2",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "dyn.fbd",
-      "outcome": "o3",
-      "prompt": "A 4 kg box hangs from a rope that pulls it up with 50 N. Taking up as positive, what is its acceleration? Take g = 9.8 m/s².",
+      "topic": "kin.relative",
+      "outcome": "o2",
+      "prompt": "Two runners on a straight track run the same way at 6.5 m/s and 5.0 m/s. How long does the faster one take to gain 30 m?",
       "answer": {
-        "value": 2.7,
-        "unit": "m/s^2",
+        "value": 20,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "(50-4*9.8)/4",
+      "check": "30/(6.5-5.0)",
       "hints": [
-        "Weight: $4 \\times 9.8 = 39.2$ N down.",
-        "Resultant: $50 - 39.2 = 10.8$ N up.",
-        "$a = 10.8/4$.",
-        "2.7 m/s² upwards."
+        "Same direction: subtract.",
+        "Relative speed $= 6.5 - 5.0 = 1.5$ m/s.",
+        "Time = gap ÷ relative speed.",
+        "$30 \\div 1.5 = 20$ s."
       ],
-      "solution": "a = (50 − 39.2)/4 = 2.7 m/s² upwards."
+      "solution": "$30 \\div 1.5 = 20$ s."
+    },
+    {
+      "id": "g9-w04-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o3",
+      "prompt": "A swimmer heads straight across a river at 0.9 m/s; the current flows at 1.2 m/s. What is her speed relative to the bank?",
+      "answer": {
+        "value": 1.5,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(0.9^2+1.2^2)",
+      "hints": [
+        "The two velocities are at right angles.",
+        "Add them tip to tail: Pythagoras.",
+        "$\\sqrt{0.81 + 1.44} = \\sqrt{2.25}$.",
+        "1.5 m/s."
+      ],
+      "solution": "$\\sqrt{0.9^2 + 1.2^2} = 1.5$ m/s."
+    },
+    {
+      "id": "g9-w04-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o4",
+      "prompt": "You want to know when a fast car catches a slow one ahead of it. Which frame makes this simplest?",
+      "options": [
+        {
+          "text": "The slow car's frame: it is at rest there",
+          "correct": true,
+          "feedback": "Yes: only the fast car moves, at the difference of the speeds."
+        },
+        {
+          "text": "The ground's frame: it is the usual one",
+          "feedback": "That works, but you must follow both cars."
+        },
+        {
+          "text": "The fast car's frame: it is at rest there",
+          "feedback": "That works too, but the slow car then moves backwards towards you, which is easy to get muddled."
+        },
+        {
+          "text": "Any frame moving at 50 km/h",
+          "feedback": "That makes both cars move."
+        }
+      ],
+      "hints": [
+        "In which frame does only one car move forwards towards the other?",
+        "The frame of the car being caught.",
+        "There the other car approaches at the difference of the speeds.",
+        "The slow car's frame."
+      ],
+      "solution": "In the slow car's frame it is at rest and the fast car approaches at the difference of the speeds."
+    },
+    {
+      "id": "g9-w04-e5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o5",
+      "prompt": "A bus brakes sharply. In the bus's frame, which way does the pseudo force on a standing passenger point?",
+      "options": [
+        {
+          "text": "Forwards, opposite to the bus's acceleration",
+          "correct": true,
+          "feedback": "Yes: braking means the acceleration points backwards, so the pseudo force points forwards."
+        },
+        {
+          "text": "Backwards, the same way as the bus's acceleration",
+          "feedback": "A pseudo force always points opposite to the frame's acceleration."
+        },
+        {
+          "text": "Downwards, adding to the passenger's weight",
+          "feedback": "Braking changes the horizontal motion; the pseudo force is horizontal."
+        },
+        {
+          "text": "Nowhere, as the bus is still moving forwards",
+          "feedback": "The bus is accelerating (slowing down), so its frame has a pseudo force."
+        }
+      ],
+      "hints": [
+        "Which way does the bus accelerate when it brakes?",
+        "Slowing down while moving forwards means the acceleration points backwards.",
+        "A pseudo force points opposite to the frame's acceleration.",
+        "Forwards: that is why standing passengers lurch forwards."
+      ],
+      "solution": "Braking gives a backward acceleration, so the pseudo force in the bus's frame points forwards."
     }
   ],
   "prediction": {
-    "control": "push",
-    "setup": "Draw a free-body diagram of the cart: push forwards, friction backwards, weight down, normal force up. You will increase the push.",
-    "explain": "Friction on a sliding cart depends on the two surfaces, not on how hard you push, so it stays at 3 N. Only the push grows, so the resultant $F_{\\text{push}} - F_{\\text{friction}}$ and the acceleration rise. Weight and the normal force still cancel each other.",
-    "look": "The arrows on the cart make a free-body diagram: push (blue), friction (orange), normal force (purple) and weight (grey). The labels give the size of the push and the friction.",
-    "output": "friction",
-    "caption": "Free-body diagram: the up and down forces cancel, so only the push and friction decide the motion.",
-    "from": 5,
-    "to": 9
+    "control": "friction",
+    "setup": "A jogger runs beside the track at a steady 2 m/s. The push and mass stay fixed; you will increase the friction. Think about the cart's speed relative to the jogger, 4 s after it starts.",
+    "explain": "More friction means a smaller net force, so the cart speeds up more slowly: its speed after 4 s falls from about 5.3 m/s to about 1.3 m/s. Relative to the jogger it is $v_{\\text{cart}} - 2$, which falls from about +3.3 m/s to about −0.7 m/s. With the most friction, the jogger sees the cart drift backwards, even though it is moving forwards along the track.",
+    "look": "The cart starts from rest and speeds up along the track. The reading under the model shows its speed relative to the ground 4 s after it starts. A jogger at a steady 2 m/s would see the cart moving at that reading minus 2 m/s.",
+    "output": "speed4",
+    "caption": "A jogger at 2 m/s sees the cart moving at its ground speed minus 2 m/s.",
+    "from": 3,
+    "to": 6
   },
   "investigation": {
-    "question": "Do two spring balances pulling on each other always read the same?",
-    "independent": "Reading on balance A (N)",
-    "dependent": "Reading on balance B (N)",
+    "question": "Do closing speeds really add?",
+    "independent": "Predicted closing speed (m/s): the sum of two walkers' separately measured speeds",
+    "dependent": "Measured closing speed (m/s): starting gap ÷ time to meet",
     "controlled": [
-      "Balances hooked directly together",
-      "Both held level",
-      "Readings taken while still"
+      "The same 20 m starting gap",
+      "Each walker keeps a steady pace, for example by walking to a beat",
+      "The same flat surface"
     ],
     "method": [
-      "Hook two newton-meters (spring balances or luggage scales) together.",
-      "Hold one still and pull the other gently.",
-      "Read both at the same moment. Swap hands and repeat.",
-      "Repeat for at least 6 different pulls."
+      "Time each walker separately over 10 m at a steady pace and work out their speeds.",
+      "Mark two points 20 m apart. The walkers start together at the two ends and walk towards each other.",
+      "Time how long they take to meet, or film it and read the time from the video. Measured closing speed = 20 m ÷ time.",
+      "Repeat with different pace combinations: slow–slow, slow–fast, fast–fast."
     ],
-    "safety": "Pull gently and never let a stretched spring snap back towards anyone's face.",
+    "safety": "Walk, don't run, and stop before you collide: meeting means reaching arm's length.",
     "columns": [
       {
-        "name": "Reading A",
-        "unit": "N"
+        "name": "Predicted closing speed",
+        "unit": "m/s"
       },
       {
-        "name": "Reading B",
-        "unit": "N"
+        "name": "Measured closing speed",
+        "unit": "m/s"
       }
     ],
-    "analysis": "Fit a straight line through the origin. A gradient close to 1 shows the two forces are equal, as Newton's third law predicts, whichever balance does the pulling."
+    "analysis": "Plot measured against predicted closing speed and fit a straight line through the origin. A gradient close to 1 means the gap closes at the sum of the two speeds, as relative velocity predicts. Which source of error is largest?",
+    "sample": [
+      [
+        2.4,
+        2.3
+      ],
+      [
+        2.9,
+        2.85
+      ],
+      [
+        3.4,
+        3.3
+      ],
+      [
+        2.6,
+        2.55
+      ],
+      [
+        3.8,
+        3.7
+      ]
+    ]
   },
   "vocabulary": [
     [
-      "Free-body diagram",
-      "A sketch of one object showing every force acting on it."
+      "Frame of reference",
+      "An observer, with rulers and clocks, from whose point of view positions and velocities are measured."
     ],
     [
-      "Normal force",
-      "The push of a surface on an object, at right angles to the surface."
+      "Relative velocity",
+      "The velocity of one object as measured by another: $v_A - v_B$."
     ],
     [
-      "Tension",
-      "The pulling force in a stretched string, rope or cable."
+      "Closing speed",
+      "How fast the gap between two objects shrinks."
     ],
     [
-      "Newton's third law",
-      "If A exerts a force on B, B exerts an equal and opposite force of the same type on A."
+      "Pseudo force",
+      "The apparent force in an accelerating frame: mass × the frame’s acceleration, opposite to that acceleration."
     ],
     [
-      "Weight",
-      "The gravitational force on an object, $mg$."
+      "Resultant velocity",
+      "The vector sum of two or more velocities."
     ],
     [
-      "Interaction pair",
-      "The two forces in a third-law pair, acting on two different objects."
+      "Current",
+      "The flow of water in a river, which carries a boat along with it."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why you feel heavier as a lift starts moving upwards.",
-    "a": "Asha: \"The floor must push up harder than my weight to give me an upward acceleration, and that bigger push is what I feel.\"",
-    "b": "Ben: \"My weight increases when the lift accelerates upwards.\"",
+    "situation": "Two students explain why raindrops falling straight down look slanted to a passenger in a moving car.",
+    "a": "Asha: “Relative to the car, each drop moves down and also backwards, because the car moves forwards. Its velocity relative to the car points down and back, so the streaks slant.”",
+    "b": "Ben: “The air rushing over the car blows the raindrops sideways.”",
     "better": "a",
-    "why": "Asha is right. Your weight, $mg$, doesn't change. What you feel is the normal force from the floor, which must exceed your weight to give an upward resultant force: $R = m(g + a)$."
+    "why": "Asha is right. Even in still air the streaks slant: the drop's velocity relative to the car is its velocity relative to the ground minus the car's velocity. Wind can add an effect, but it is not the cause."
   },
   "puzzle": {
-    "question": "If you stood on bathroom scales in a lift whose cable snapped, what would the scales read? And why do astronauts in orbit feel weightless, even though gravity there is about 90% as strong as on the ground?",
-    "approach": "In free fall, you and the scales accelerate down together at $g$, so the scales don't need to push on you: $R = m(g - g) = 0$. Astronauts in orbit are also in continuous free fall: gravity supplies exactly the centripetal force for their circular path, and the station falls with them, so nothing pushes on them. 'Weightless' means no normal force, not no gravity."
+    "question": "On a still day, rain falls straight down at 8 m/s. How fast would you have to run for the rain to hit you at 45°? On a 100 m dash to shelter, do you get less wet by running or walking?",
+    "approach": "Relative to you, the rain has a sideways part equal to your speed, so it comes in at 45° when the sideways and downward parts are equal: when you run at 8 m/s. Rain landing on your head depends on how long you are out, which is less when you run. Rain hitting your front depends on how much rain-filled air you sweep through, which is the same 100 m either way. So running keeps you drier overall."
+  },
+  "toolkit": {
+    "skill": "Handling information",
+    "text": "Physics problems arrive as words, tables, graphs and equations, and you often have to move between them. Read the words and pick out each quantity with its unit and direction; sketch the situation; then choose the equation that links what you know to what you want. Finally, check the answer against the words. Today, turn the walkers' story into a relative-speed equation before you calculate."
   }
 }

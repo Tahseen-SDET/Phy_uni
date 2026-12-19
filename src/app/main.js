@@ -27,9 +27,9 @@ loadContent();
 
 // Grade 9's new week order (19 December 2026): a save from before it moves its Grade 9 records to the new
 // weeks before the first page is drawn. The untouched save is kept as a safety copy once storage is open.
-const preReorder = !IS_FIRST_RUN && STORED.g9Order !== G9_ORDER ? JSON.parse(JSON.stringify(STORED)) : null;
+const preReorder = !IS_FIRST_RUN && (Number(STORED.g9Order) || 1) < G9_ORDER ? JSON.parse(JSON.stringify(STORED)) : null;
 if (preReorder) {
-  const s = reorderLegacy({ year: state.year, week: STORED.week, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, quiz: XS.quiz, lab: XS.lab });
+  const s = reorderLegacy({ g9Order: STORED.g9Order, year: state.year, week: STORED.week, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, quiz: XS.quiz, lab: XS.lab });
   Object.assign(state, { done: s.done, notes: s.notes, ratings: s.ratings, attendance: s.attendance });
   XS.quiz = s.quiz; XS.lab = s.lab;
   if (state.year === 'g9' && s.week >= 1) state.week = s.week;
@@ -42,7 +42,8 @@ const PU = window.PU = {
   renderClass: () => renderPackClass(),
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
-  reorderBackup: data => reorderLegacy(data),   // a backup made before the new week order (its v4 part moves on import)
+  reorderBackup: data => reorderLegacy(data),   // a backup made in an earlier week order (its v4 part moves on import)
+  g9Order: G9_ORDER,   // the order every save is now written in (legacy persist() and export use it)
   problems: { instance: problemInstance },
   figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack
   tutor, family, sync, problemSets,
@@ -179,7 +180,7 @@ Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week),
     await store.keepSafetyCopy('v3.6-save', { fromVersion: STORED.schemaVersion || 2, data: JSON.parse(JSON.stringify(STORED)) });
     persist();
   }
-  if (preReorder) { await store.keepSafetyCopy('pre-reorder', { fromVersion: 3, data: preReorder }); persist(); }
+  if (preReorder) { const from = Number(preReorder.g9Order) || 1; await store.keepSafetyCopy(from > 1 ? 'pre-reorder-' + from : 'pre-reorder', { fromVersion: 3, data: preReorder }); persist(); }
   applyElectives();
   sync.installSyncHooks();
   // Problems due for spaced review may come from other years: load those years too (hosted site only).

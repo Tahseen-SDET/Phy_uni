@@ -4,7 +4,7 @@ import pathlib
 # Usage: python3 e2e/migration.py dist/Pocket_Uni.html [tools/v3.6-original.html]
 import sys, os, json
 from playwright.sync_api import sync_playwright
-from g9order import NEW   # Grade 9's new week order: the v3.6 save's week 1 is now week NEW[1]
+from g9order import NEW, ORDER   # Grade 9's week order: the v3.6 save's week 1 is now week NEW[1]
 
 app = pathlib.Path(sys.argv[1]).resolve().as_uri()
 old = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '..', 'tools', 'v3.6-original.html')).resolve().as_uri()
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     saved = json.loads(pg.evaluate("localStorage.getItem('pu-academy-v2')"))
     check(saved.get('schemaVersion') == 3, 'v4 converted the save to schemaVersion 3')
     W = NEW[1]
-    check(saved['notes'].get(f'g9:{W}:1') == 'Speed is distance over time.' and saved.get('g9Order') == 2, 'the note survived the conversion and moved with its week to the new order')
+    check(saved['notes'].get(f'g9:{W}:1') == 'Speed is distance over time.' and saved.get('g9Order') == ORDER, 'the note survived the conversion and moved with its week to the new order')
     check(saved['done'].get(f'g9:{W}:2') is True and 'g9:1:1' not in saved['done'], 'completed days moved to the new week numbers')
     copies = pg.evaluate("PU.store.getSafetyCopies()")
     check(sorted(c['kind'] for c in copies) == ['pre-reorder', 'v3.6-save'], 'one safety copy of the v3.6 save was kept, and one from before the new week order')
@@ -96,6 +96,15 @@ with sync_playwright() as pw:
     check(len(v4c) == 1 and v4c[0]['data'] == old_v4 and not any(c['kind'] == 'pre-reorder-v4' for c in c2), 'older problem-set data is kept once before its format upgrade')
     check(p2.evaluate("state.week") == NEW[1], 'the learner\'s current Grade 9 week moved with its content')
     check(p2.evaluate("PU.store.get().attempts.length") == 1, 'the upgraded problem-set data still has its attempt')
+
+    # 8. A save made in the CBSE order of 19 December (order 2) moves only by the step that put A3 after C6.
+    p3 = b.new_context().new_page(); p3.on('pageerror', lambda e: errs.append(str(e)))
+    p3.goto(app); p3.wait_for_timeout(400)
+    p3.evaluate("localStorage.setItem('pu-academy-v2', JSON.stringify({schemaVersion: 3, g9Order: 2, year: 'g9', week: 8, day: 2, done: {'g9:8:1': true, 'g9:3:1': true}, notes: {'g9:11:2': 'Newton 2'}, ratings: {}}))")
+    p3.reload(); p3.wait_for_timeout(900)
+    got3 = p3.evaluate("({week: state.week, done: Object.keys(state.done).sort(), notes: state.notes, order: JSON.parse(localStorage.getItem('pu-academy-v2')).g9Order})")
+    check(got3['week'] == 11 and got3['done'] == ['g9:11:1', 'g9:3:1'] and got3['notes'] == {'g9:10:2': 'Newton 2'} and got3['order'] == ORDER, 'a save in the 19 December order moves A3 to week 11 and C6 to week 10, and nothing else')
+    check([c['kind'] for c in p3.evaluate("PU.store.getSafetyCopies()")] == ['pre-reorder-2'], 'it keeps its own safety copy from before that step')
 
     check(not errs, f'no page errors ({errs[:3]})')
     b.close()

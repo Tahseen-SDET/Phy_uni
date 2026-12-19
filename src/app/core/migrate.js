@@ -4,40 +4,45 @@
 // v3 adds schemaVersion: 3 to that object (written by persist()).
 // v4 learner data lives in IndexedDB (see store.js) with schemaVersion 4.
 
-import { map as G9_OLD_TO_NEW } from '../../../content/years/g9-order.json';   // only the map is bundled
+import { steps as G9_STEPS } from '../../../content/years/g9-order.json';   // only the steps are bundled
 
 export const LEGACY_VERSION = 3;
 export const V4_VERSION = 4;
 
-// ---------- Grade 9's new week order (19 December 2026) ----------
-// Saves written before then use the old week numbers. Every record keyed by a Grade 9 week ("g9:5:2",
-// "g9:5", "g9:5:class") moves to that week's new slot, or to 100 + its old number for a week that left the
-// main path (an Extra week). A save is stamped with g9Order so this happens once.
-export const G9_ORDER = 2;
-const G9_MAP = Object.fromEntries(Object.entries(G9_OLD_TO_NEW).map(([k, v]) => [Number(k), v]));
-export const newG9Week = w => G9_MAP[w] || w;
+// ---------- Grade 9's week order ----------
+// Saves written in an earlier order use its week numbers. Every record keyed by a Grade 9 week ("g9:5:2", "g9:5",
+// "g9:5:class") moves through each later step of content/years/g9-order.json in turn: order 2 (19 December 2026)
+// put the old weeks into the CBSE order, sending weeks that left the main path to 100 + their old number (Extra
+// weeks); order 3 (the same night) moved A3 after C6. A save is stamped with g9Order, the order it is written in,
+// so each step happens once. No stamp means order 1.
+const STEPS = G9_STEPS.map(s => ({ order: s.order, map: Object.fromEntries(Object.entries(s.map).map(([k, v]) => [Number(k), v])) }));
+export const G9_ORDER = STEPS[STEPS.length - 1].order;
+export const newG9Week = (w, from = 1) => STEPS.filter(s => s.order > from).reduce((x, s) => s.map[x] || x, w);
 const G9_KEY = /^g9:(\d+)(:.*)?$/;
-const moveKey = k => { const m = G9_KEY.exec(k); return m ? `g9:${newG9Week(Number(m[1]))}${m[2] || ''}` : k; };
+const moveKey = (k, from) => { const m = G9_KEY.exec(k); return m ? `g9:${newG9Week(Number(m[1]), from)}${m[2] || ''}` : k; };
+const orderOf = s => Number(s.g9Order) || 1;
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
-export function reorderKeys(obj) {
+export function reorderKeys(obj, from = 1) {
   if (!isObj(obj)) return obj;
   const out = {};
-  for (const [k, v] of Object.entries(obj)) out[moveKey(k)] = v;   // the map is one-to-one, so nothing collides
+  for (const [k, v] of Object.entries(obj)) out[moveKey(k, from)] = v;   // each step is one-to-one, so nothing collides
   return out;
 }
 // A legacy save, the legacy block of a sync file, or a backup file. Changes it in place and returns it.
 export function reorderLegacy(s) {
-  if (!isObj(s) || s.g9Order === G9_ORDER) return s;
-  for (const k of ['done', 'notes', 'ratings', 'attendance', 'quiz', 'lab']) if (isObj(s[k])) s[k] = reorderKeys(s[k]);
-  if (s.year === 'g9' && Number.isFinite(Number(s.week))) s.week = newG9Week(Number(s.week));
+  if (!isObj(s) || orderOf(s) >= G9_ORDER) return s;
+  const from = orderOf(s);
+  for (const k of ['done', 'notes', 'ratings', 'attendance', 'quiz', 'lab']) if (isObj(s[k])) s[k] = reorderKeys(s[k], from);
+  if (s.year === 'g9' && Number.isFinite(Number(s.week))) s.week = newG9Week(Number(s.week), from);
   s.g9Order = G9_ORDER;
   return s;
 }
 // The v4 data: Day 3 predictions are keyed by week; problem-set records carry their week.
 export function reorderV4(d) {
-  if (!isObj(d) || d.g9Order === G9_ORDER) return d;
-  if (Array.isArray(d.predictions)) d.predictions = d.predictions.map(x => isObj(x) && typeof x.key === 'string' ? { ...x, key: moveKey(x.key) } : x);
-  if (isObj(d.problemSets)) d.problemSets = Object.fromEntries(Object.entries(d.problemSets).map(([k, r]) => [k, isObj(r) && r.year === 'g9' && Number.isFinite(r.week) ? { ...r, week: newG9Week(r.week) } : r]));
+  if (!isObj(d) || orderOf(d) >= G9_ORDER) return d;
+  const from = orderOf(d);
+  if (Array.isArray(d.predictions)) d.predictions = d.predictions.map(x => isObj(x) && typeof x.key === 'string' ? { ...x, key: moveKey(x.key, from) } : x);
+  if (isObj(d.problemSets)) d.problemSets = Object.fromEntries(Object.entries(d.problemSets).map(([k, r]) => [k, isObj(r) && r.year === 'g9' && Number.isFinite(r.week) ? { ...r, week: newG9Week(r.week, from) } : r]));
   d.g9Order = G9_ORDER;
   return d;
 }
@@ -70,7 +75,7 @@ export function migrateV4(obj) {
   const base = emptyV4();
   if (!obj || typeof obj !== 'object') return base;
   const o = { ...base, ...obj };
-  if (obj.g9Order !== G9_ORDER) { delete o.g9Order; reorderV4(o); }
+  if (orderOf(obj) < G9_ORDER) { o.g9Order = obj.g9Order; reorderV4(o); }
   o.settings = { ...base.settings, ...(obj.settings || {}) };
   o.notebook = { ...base.notebook, ...(obj.notebook || {}) };
   if (!Array.isArray(o.attempts)) o.attempts = [];
