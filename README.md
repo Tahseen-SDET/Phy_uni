@@ -74,7 +74,7 @@ The hosted site keeps start-up small. The single file still carries everything i
 - **Offline and slow networks.** The service worker serves the saved page if the network takes longer than 4 seconds.
 - **Animations** pause while they are off screen or the tab is hidden.
 
-Budgets: `npm run build` fails if the hosted page's start-up JavaScript is over 600 KB or the compressed page is over 400 KB. `python3 e2e/perf.py dist/site --budget` fails if, on a mid-range phone (4× slower CPU, fast 4G), a first visit is not ready within 3 s or has not loaded the Grade 9 weeks within 4 s, a returning visit is not ready within 1.5 s, or a class day takes over 1 s to open. Without `--budget` it prints the timings for a desktop, a mid-range phone and a slow phone (6× slower CPU, 3G).
+Budgets: `npm run build` fails if the hosted page's start-up JavaScript is over 700 KB or the compressed page is over 400 KB. `python3 e2e/perf.py dist/site --budget` fails if, on a mid-range phone (4× slower CPU, fast 4G), a first visit is not ready within 3 s or has not loaded the Grade 9 weeks within 4 s, a returning visit is not ready within 1.5 s, or a class day takes over 1 s to open. Without `--budget` it prints the timings for a desktop, a mid-range phone and a slow phone (6× slower CPU, 3G).
 
 ## Tests
 

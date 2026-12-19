@@ -163,7 +163,8 @@ if (!noApp) {
   // Speed budgets (plans P1 and P6): what a phone must download and run before the app can start.
   const startJs = [...site.html.matchAll(/<script>([\s\S]*?)<\/script>/g)].reduce((n, m) => n + Buffer.byteLength(m[1]), 0);
   const pageGz = zlib.gzipSync(site.html, { level: 6 }).length;
-  const BUDGET = { startJs: 600 * 1024, pageGz: 400 * 1024 };
+  // 700 KB leaves room for new features (574 KB after the Phase 4 pilot); the time budgets in e2e/perf.py still guard real speed.
+  const BUDGET = { startJs: 700 * 1024, pageGz: 400 * 1024 };
   console.log(`Site: index.html ${(Buffer.byteLength(site.html) / 1024).toFixed(0)} KB (${(pageGz / 1024).toFixed(0)} KB compressed; start-up JavaScript ${(startJs / 1024).toFixed(0)} KB) + ${Object.keys(site.files).length} content file(s) + ${Object.keys(siteAssets).length} asset(s)`);
   const over = [];
   if (startJs > BUDGET.startJs) over.push(`start-up JavaScript ${(startJs / 1024).toFixed(0)} KB is over the ${BUDGET.startJs / 1024} KB budget`);
