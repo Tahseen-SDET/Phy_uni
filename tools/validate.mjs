@@ -20,6 +20,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const years = J('content/legacy/SCHOOL_YEARS.json');
 const simControls = J('content/legacy/SIM_CONTROLS.json');
 const weekSim = J('content/legacy/WEEK_SIM.json');
+const toolkitSeen = [];
 const toolkitSkills = has('content/toolkit.json') ? J('content/toolkit.json').skills.map(s => s.name) : [];
 const orders = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-order.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
 // Where a week sits in a year's outline: units of any length, plus the year's Extra weeks (numbered above 100).
@@ -202,7 +203,6 @@ if (has('content/weeks')) {
 }
 
 // ---------- the deeper standard's extras (CONTENT_GUIDE.md, "Advanced tier, Toolkit skill, model problems") ----------
-const toolkitSeen = [];
 function checkExtras(where, pk, slot) {
   const flat = pk.problems.flatMap(q => q.type === 'multi' ? [q, ...q.parts] : [q]);
   if (!pk.toolkit) err(where, 'a deeper main-path week needs a Day 4 Toolkit skill (toolkit)');

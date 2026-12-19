@@ -36,6 +36,10 @@
     {
       "id": "o4",
       "text": "I can choose a frame of reference that makes a problem simpler."
+    },
+    {
+      "id": "o5",
+      "text": "I can explain the pseudo force that seems to act in an accelerating frame, and find its size and direction."
     }
   ],
   "hook": {
@@ -48,7 +52,8 @@
     "Along a line: velocity of A relative to B $= v_A - v_B$.",
     "Opposite directions: closing speed = sum of the speeds. Same direction: the difference.",
     "Velocities in different directions add tip to tail, as vectors.",
-    "Choose the frame that makes the problem simplest."
+    "Choose the frame that makes the problem simplest.",
+    "In an accelerating frame, an object seems to feel a pseudo force: its mass times the frame’s acceleration, pointing the opposite way."
   ],
   "keyEquations": [
     {
@@ -496,6 +501,72 @@
     {
       "heading": "Choosing a frame",
       "text": "Any frame moving at a steady velocity gives correct answers, so pick the one that makes the problem easiest. To find when a car catches a lorry, sit in the lorry's frame: the lorry is at rest and the car creeps up at the difference of their speeds. Drop a ball in a smoothly moving train and, in the train's frame, it simply falls straight down, just as it would on the platform."
+    },
+    {
+      "heading": "Accelerating frames and pseudo force",
+      "text": "So far every frame has moved at a steady velocity. Inside a frame that is **accelerating**, such as a bus pulling away, odd things seem to happen: a ball on the floor rolls backwards, and you feel pressed back into your seat, though nothing is pushing you. Seen from the road, the ball simply stays put while the bus speeds up underneath it. Seen from inside the bus, it looks as if a force pushes the ball backwards. This apparent force is called a **pseudo force**. Its size is the object's mass times the frame's acceleration, and it points opposite to that acceleration. (You will see why when you meet $F = ma$ in week 11.) When the bus brakes, the pseudo force points forwards, which is why standing passengers lurch forwards. A frame moving at a steady velocity has no pseudo force.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.9,
+          9.6,
+          3.8
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              8,
+              2.4
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              5.4,
+              0.35
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                2.2,
+                3.2
+              ],
+              [
+                6.4,
+                3.2
+              ]
+            ],
+            "c": 1,
+            "label": "the bus accelerates",
+            "at": "mid"
+          },
+          {
+            "arrow": [
+              [
+                5.1,
+                0.35
+              ],
+              [
+                2.4,
+                0.35
+              ]
+            ],
+            "c": 2,
+            "label": "pseudo force on the ball",
+            "at": "mid",
+            "dash": true
+          }
+        ],
+        "alt": "A bus seen from the side. An arrow above it points forwards, labelled the bus accelerates. Inside, a ball on the floor has a dashed arrow pointing backwards, labelled pseudo force on the ball.",
+        "caption": "Inside the bus, the ball seems to be pushed backwards. From the road, it just stays where it was.",
+        "w": 330,
+        "h": 150
+      }
     }
   ],
   "workedExamples": [
@@ -1459,10 +1530,69 @@
         "0.4 m/s, in the direction he walks."
       ],
       "solution": "$1.4 - 1.0 = 0.4$ m/s.",
-      "day": 3
+      "day": 4
     },
     {
       "id": "g9-w04-p18",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o5",
+      "prompt": "In the model, set the push to 10 N, the friction to 1 N and the mass to 3 kg, and read the cart's acceleration. A 0.5 kg toy sits loose on the cart. Riding on the cart, how big is the pseudo force that seems to push the toy backwards?",
+      "answer": {
+        "value": 1.5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.5*(10-1)/3",
+      "hints": [
+        "Read the cart's acceleration from the model: a = 3.00 m/s².",
+        "A pseudo force is the object's mass × the frame's acceleration.",
+        "$0.5 \\times 3$.",
+        "1.5 N, pointing backwards, opposite to the cart's acceleration."
+      ],
+      "solution": "The model gives $a = 3$ m/s², so the pseudo force on the toy is $0.5 \\times 3 = 1.5$ N backwards.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w04-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.relative",
+      "outcome": "o5",
+      "prompt": "Now set the push to 6 N and the friction to 6 N, so the model shows an acceleration of zero. Riding on the cart, what pseudo force acts on the toy?",
+      "options": [
+        {
+          "text": "None, because the cart's frame is no longer accelerating",
+          "correct": true,
+          "feedback": "Yes: a frame at rest or moving steadily has no pseudo force."
+        },
+        {
+          "text": "1.5 N backwards, the same as it was a moment ago",
+          "feedback": "That was for an acceleration of 3 m/s². With no acceleration there is none."
+        },
+        {
+          "text": "6 N backwards, equal to the friction on the cart",
+          "feedback": "Friction acts on the cart, and the pseudo force depends on acceleration, not on friction."
+        },
+        {
+          "text": "6 N forwards, equal to the push on the cart itself",
+          "feedback": "The push acts on the cart. The pseudo force depends on the frame's acceleration."
+        }
+      ],
+      "hints": [
+        "What does the model show for the acceleration now?",
+        "A pseudo force is mass × the frame's acceleration.",
+        "What is anything × 0?",
+        "With zero acceleration, there is no pseudo force."
+      ],
+      "solution": "The cart's acceleration is zero, so its frame has no pseudo force: mass × 0 = 0.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w04-p20",
       "type": "numeric",
       "difficulty": 3,
       "topic": "kin.relative",
@@ -1485,7 +1615,7 @@
       "challenge": true
     },
     {
-      "id": "g9-w04-p19",
+      "id": "g9-w04-p21",
       "type": "numeric",
       "difficulty": 2,
       "topic": "kin.relative",
@@ -1511,7 +1641,7 @@
       "day": 4
     },
     {
-      "id": "g9-w04-p20",
+      "id": "g9-w04-p22",
       "type": "multi",
       "prompt": "Two walkers measured their speeds as 1.2 m/s and 1.5 m/s. Starting 20 m apart and walking towards each other, they met after 7.9 s.",
       "table": {
@@ -1537,9 +1667,10 @@
         ]
       },
       "day": 4,
+      "toolkit": true,
       "parts": [
         {
-          "id": "g9-w04-p20a",
+          "id": "g9-w04-p22a",
           "type": "numeric",
           "difficulty": 1,
           "topic": "kin.relative",
@@ -1560,7 +1691,7 @@
           "solution": "$1.2 + 1.5 = 2.7$ m/s."
         },
         {
-          "id": "g9-w04-p20b",
+          "id": "g9-w04-p22b",
           "type": "numeric",
           "difficulty": 2,
           "topic": "kin.relative",
@@ -1583,7 +1714,7 @@
       ]
     },
     {
-      "id": "g9-w04-p21",
+      "id": "g9-w04-p23",
       "type": "numeric",
       "difficulty": 1,
       "topic": "kin.relative",
@@ -1605,7 +1736,7 @@
       "day": 4
     },
     {
-      "id": "g9-w04-p22",
+      "id": "g9-w04-p24",
       "type": "explain",
       "difficulty": 3,
       "topic": "kin.relative",
@@ -1628,7 +1759,7 @@
       "day": 4
     },
     {
-      "id": "g9-w04-p23",
+      "id": "g9-w04-p25",
       "type": "order",
       "difficulty": 2,
       "topic": "kin.relative",
@@ -1651,7 +1782,7 @@
       "day": 4
     },
     {
-      "id": "g9-w04-p24",
+      "id": "g9-w04-p26",
       "type": "numeric",
       "difficulty": 3,
       "topic": "kin.relative",
@@ -1787,24 +1918,37 @@
     },
     {
       "id": "g9-w04-e5",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 2,
       "topic": "kin.relative",
-      "outcome": "o2",
-      "prompt": "Two boats 500 m apart head towards each other at 4 m/s and 6 m/s. After how long do they meet?",
-      "answer": {
-        "value": 50,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "500/(4+6)",
-      "hints": [
-        "Towards each other: add.",
-        "Closing speed $= 10$ m/s.",
-        "Time = gap ÷ closing speed.",
-        "$500 \\div 10 = 50$ s."
+      "outcome": "o5",
+      "prompt": "A bus brakes sharply. In the bus's frame, which way does the pseudo force on a standing passenger point?",
+      "options": [
+        {
+          "text": "Forwards, opposite to the bus's acceleration",
+          "correct": true,
+          "feedback": "Yes: braking means the acceleration points backwards, so the pseudo force points forwards."
+        },
+        {
+          "text": "Backwards, the same way as the bus's acceleration",
+          "feedback": "A pseudo force always points opposite to the frame's acceleration."
+        },
+        {
+          "text": "Downwards, adding to the passenger's weight",
+          "feedback": "Braking changes the horizontal motion; the pseudo force is horizontal."
+        },
+        {
+          "text": "Nowhere, as the bus is still moving forwards",
+          "feedback": "The bus is accelerating (slowing down), so its frame has a pseudo force."
+        }
       ],
-      "solution": "$500 \\div 10 = 50$ s."
+      "hints": [
+        "Which way does the bus accelerate when it brakes?",
+        "Slowing down while moving forwards means the acceleration points backwards.",
+        "A pseudo force points opposite to the frame's acceleration.",
+        "Forwards: that is why standing passengers lurch forwards."
+      ],
+      "solution": "Braking gives a backward acceleration, so the pseudo force in the bus's frame points forwards."
     }
   ],
   "prediction": {
@@ -1881,8 +2025,8 @@
       "How fast the gap between two objects shrinks."
     ],
     [
-      "Observer",
-      "The person or instrument doing the measuring."
+      "Pseudo force",
+      "The apparent force in an accelerating frame: mass × the frame’s acceleration, opposite to that acceleration."
     ],
     [
       "Resultant velocity",
@@ -1904,293 +2048,8 @@
     "question": "On a still day, rain falls straight down at 8 m/s. How fast would you have to run for the rain to hit you at 45°? On a 100 m dash to shelter, do you get less wet by running or walking?",
     "approach": "Relative to you, the rain has a sideways part equal to your speed, so it comes in at 45° when the sideways and downward parts are equal: when you run at 8 m/s. Rain landing on your head depends on how long you are out, which is less when you run. Rain hitting your front depends on how much rain-filled air you sweep through, which is the same 100 m either way. So running keeps you drier overall."
   },
-  "unitSet": {
-    "title": "Unit 1 review: motion",
-    "intro": "Mixed problems from all four weeks of the unit: vectors, the equations of motion, graphs and relative motion. Several need ideas from more than one week.",
-    "problems": [
-      {
-        "id": "g9-w04-u1",
-        "type": "multi",
-        "prompt": "A car accelerates from rest at 2 m/s² for 8 s, then brakes steadily to rest in 4 s.",
-        "parts": [
-          {
-            "id": "g9-w04-u1a",
-            "type": "numeric",
-            "difficulty": 1,
-            "topic": "kin.suvat",
-            "outcome": "unit",
-            "prompt": "What is its top speed?",
-            "answer": {
-              "value": 16,
-              "unit": "m/s",
-              "tolerance": 0.02
-            },
-            "check": "2*8",
-            "hints": [
-              "$v = u + at$ for the first stage.",
-              "$u = 0$, $a = 2$ m/s², $t = 8$ s.",
-              "$v = 0 + 2 \\times 8$.",
-              "16 m/s."
-            ],
-            "solution": "$v = 2 \\times 8 = 16$ m/s."
-          },
-          {
-            "id": "g9-w04-u1b",
-            "type": "numeric",
-            "difficulty": 2,
-            "topic": "kin.graphs",
-            "outcome": "unit",
-            "prompt": "How far does it travel in total?",
-            "answer": {
-              "value": 96,
-              "unit": "m",
-              "tolerance": 0.02
-            },
-            "check": "0.5*8*16+0.5*4*16",
-            "hints": [
-              "Sketch the velocity–time graph: a triangle.",
-              "Area = displacement.",
-              "$\\tfrac12 \\times 12 \\times 16$ (the whole triangle).",
-              "96 m."
-            ],
-            "solution": "Area of the triangle $= \\tfrac12 \\times 12 \\times 16 = 96$ m."
-          }
-        ]
-      },
-      {
-        "id": "g9-w04-u2",
-        "type": "numeric",
-        "difficulty": 3,
-        "topic": "kin.relative",
-        "outcome": "unit",
-        "prompt": "A swimmer heads straight across a river 50 m wide at 1.0 m/s; the current flows at 0.6 m/s. How far from her starting point does she land?",
-        "answer": {
-          "value": 58.3,
-          "unit": "m",
-          "tolerance": 0.02
-        },
-        "check": "sqrt(50^2+(0.6*50/1.0)^2)",
-        "hints": [
-          "Crossing time $= 50 \\div 1.0 = 50$ s.",
-          "Downstream drift $= 0.6 \\times 50 = 30$ m.",
-          "Her displacement is the hypotenuse of a 50 m by 30 m triangle.",
-          "$\\sqrt{50^2 + 30^2} = \\sqrt{3400} \\approx 58.3$ m."
-        ],
-        "solution": "50 s to cross, 30 m drift, so $\\sqrt{50^2 + 30^2} \\approx 58.3$ m from the start."
-      },
-      {
-        "id": "g9-w04-u3",
-        "type": "numeric",
-        "difficulty": 2,
-        "topic": "kin.graphs",
-        "outcome": "unit",
-        "prompt": "How far does the metro train travel between the stations?",
-        "answer": {
-          "value": 2280,
-          "unit": "m",
-          "tolerance": 0.02
-        },
-        "check": "0.5*30*24+60*24+0.5*40*24",
-        "hints": [
-          "The distance is the area under the velocity–time graph.",
-          "Triangle + rectangle + triangle.",
-          "$\\tfrac12 \\times 30 \\times 24 + 60 \\times 24 + \\tfrac12 \\times 40 \\times 24$.",
-          "$360 + 1440 + 480 = 2280$ m."
-        ],
-        "solution": "Area $= 360 + 1440 + 480 = 2280$ m.",
-        "figure": {
-          "type": "plot",
-          "x": {
-            "min": 0,
-            "max": 140,
-            "label": "time t (s)",
-            "step": 20
-          },
-          "y": {
-            "min": 0,
-            "max": 30,
-            "label": "velocity v (m/s)",
-            "step": 6
-          },
-          "items": [
-            {
-              "line": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  30,
-                  24
-                ],
-                [
-                  90,
-                  24
-                ],
-                [
-                  130,
-                  0
-                ]
-              ],
-              "c": 1
-            }
-          ],
-          "alt": "A velocity–time graph: rising to 24 m/s in 30 s, steady until 90 s, then falling to zero at 130 s.",
-          "w": 300,
-          "h": 200
-        }
-      },
-      {
-        "id": "g9-w04-u4",
-        "type": "choice",
-        "difficulty": 2,
-        "topic": "kin.relative",
-        "outcome": "unit",
-        "prompt": "Two cars drive side by side at the same steady speed. A passenger in one tosses a ball straight across to the passenger in the other. Seen from the roadside, the ball's path is:",
-        "options": [
-          {
-            "text": "Slanted forwards, because the ball also moves forwards with the cars",
-            "correct": true,
-            "feedback": "Yes: relative to the ground it has the cars' forward velocity too."
-          },
-          {
-            "text": "Straight across the road, at right angles to the cars",
-            "feedback": "That's what the passengers see, in the cars' frame."
-          },
-          {
-            "text": "Slanted backwards, because the cars move on without it",
-            "feedback": "It keeps the cars' forward velocity, so it doesn't fall behind."
-          },
-          {
-            "text": "Impossible to say without knowing the speed of the cars",
-            "feedback": "Whatever the speed, the path slants forwards."
-          }
-        ],
-        "hints": [
-          "In the cars' frame, which way does the ball go?",
-          "Straight across.",
-          "Relative to the ground, add the cars' forward velocity.",
-          "Across plus forwards: a path slanting forwards."
-        ],
-        "solution": "Across (in the cars' frame) plus the cars' forward velocity: slanting forwards."
-      },
-      {
-        "id": "g9-w04-u5",
-        "type": "multi",
-        "prompt": "A lift rises at a steady 3 m/s. A child in the lift throws a ball straight up at 12 m/s relative to the lift.",
-        "parts": [
-          {
-            "id": "g9-w04-u5a",
-            "type": "numeric",
-            "difficulty": 2,
-            "topic": "kin.relative",
-            "outcome": "unit",
-            "prompt": "What is the ball's velocity relative to the ground just after it is thrown?",
-            "answer": {
-              "value": 15,
-              "unit": "m/s",
-              "tolerance": 0.02
-            },
-            "check": "12+3",
-            "hints": [
-              "Same direction: add.",
-              "$12 + 3$.",
-              "15 m/s upwards.",
-              "15 m/s."
-            ],
-            "solution": "$12 + 3 = 15$ m/s upwards."
-          },
-          {
-            "id": "g9-w04-u5b",
-            "type": "numeric",
-            "difficulty": 3,
-            "topic": "kin.suvat",
-            "outcome": "unit",
-            "prompt": "How far above the point of release does it rise, relative to the ground?",
-            "answer": {
-              "value": 11.5,
-              "unit": "m",
-              "tolerance": 0.02
-            },
-            "check": "15^2/(2*9.8)",
-            "hints": [
-              "Use the ground frame: $u = 15$ m/s, $a = -9.8$ m/s², $v = 0$ at the top.",
-              "$v^2 = u^2 + 2as$.",
-              "$0 = 225 - 19.6s$.",
-              "$s = 225 \\div 19.6 \\approx 11.5$ m."
-            ],
-            "solution": "$s = 15^2 / 19.6 \\approx 11.5$ m."
-          }
-        ]
-      },
-      {
-        "id": "g9-w04-u6",
-        "type": "explain",
-        "difficulty": 3,
-        "topic": "kin.graphs",
-        "outcome": "unit",
-        "prompt": "A cyclist rides at a steady speed. At the same moment a bus starts from rest beside her and accelerates steadily. Using distance–time graphs, explain who is ahead at first, why the bus overtakes, and when their speeds are equal.",
-        "model": "The cyclist's distance–time graph is a straight line; the bus's is a curve that starts flat and gets steeper. At first the cyclist's line is steeper, so she pulls ahead. The bus keeps speeding up, so its curve becomes steeper than her line and eventually crosses it: that is where it overtakes. Their speeds are equal when the bus's curve has the same gradient as her line, which happens before the overtaking, when she is furthest ahead.",
-        "rubric": [
-          "Describes the cyclist's graph as a straight line and the bus's as a curve getting steeper.",
-          "Says she is ahead at first because her gradient (speed) is larger.",
-          "Says the bus overtakes where the curve crosses the line.",
-          "Says the speeds are equal where the gradients match, when the gap is biggest."
-        ],
-        "hints": [
-          "What shapes are the two distance–time graphs?",
-          "Which gradient is bigger at the start?",
-          "Where on the graphs does the bus overtake?",
-          "Equal speeds where the gradients match: the moment the gap is largest, before the overtaking."
-        ],
-        "solution": "Straight line versus steepening curve: she leads, the bus overtakes where they cross, and their speeds match where the gradients are equal."
-      },
-      {
-        "id": "g9-w04-u7",
-        "type": "vector",
-        "difficulty": 2,
-        "topic": "kin.vectors",
-        "outcome": "unit",
-        "prompt": "A robot moves 5 m east, then 2 m south. Draw its displacement from the start (1 square = 1 m).",
-        "grid": {
-          "min": [
-            -1,
-            -3
-          ],
-          "max": [
-            6,
-            1
-          ],
-          "step": 1,
-          "unit": "m",
-          "names": [
-            "east",
-            "west",
-            "north",
-            "south"
-          ]
-        },
-        "answer": {
-          "x": 5,
-          "y": -2,
-          "tol": 0.01
-        },
-        "hints": [
-          "The displacement goes straight from start to finish.",
-          "Follow 5 m east, then 2 m south.",
-          "That point is 5 squares east and 2 squares south of the start.",
-          "Draw the arrow from the green dot to 5 east, 2 south."
-        ],
-        "solution": "5 m east and 2 m south: a displacement of $\\sqrt{29} \\approx 5.4$ m.",
-        "wrongs": [
-          {
-            "x": 5,
-            "y": 2,
-            "feedback": "South is downwards on this grid."
-          }
-        ],
-        "alt": "An empty grid for drawing the robot's displacement."
-      }
-    ]
+  "toolkit": {
+    "skill": "Handling information",
+    "text": "Physics problems arrive as words, tables, graphs and equations, and you often have to move between them. Read the words and pick out each quantity with its unit and direction; sketch the situation; then choose the equation that links what you know to what you want. Finally, check the answer against the words. Today, turn the walkers' story into a relative-speed equation before you calculate."
   }
 }

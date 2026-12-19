@@ -85,7 +85,7 @@ with sync_playwright() as pw:
     parent_setup(pa)
     check(pa.locator('[data-sync-now]').is_enabled(), 'after the parent adds a client ID, "Connect Google Drive" is available')
     pa.evaluate("setYear('g9'); state.done['g9:1:1'] = true; state.notes['g9:1:1'] = 'from A'; persist();")
-    pa.evaluate("jump(1,2,'class')"); pa.wait_for_timeout(400)
+    pa.evaluate("jump(3,2,'class')"); pa.wait_for_timeout(400)
     iid = pa.evaluate("[...document.querySelectorAll('[data-pu-prob]')].find(c => c.dataset.type === 'numeric').dataset.puProb")
     pa.fill(f'[data-pu-prob="{iid}"] [data-pu-input]', '1 m'); pa.click(f'[data-pu-prob="{iid}"] [data-pu-check="unsure"]'); pa.wait_for_timeout(300)
     sync(pa)

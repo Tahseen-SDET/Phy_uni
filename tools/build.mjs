@@ -151,7 +151,7 @@ async function siteContent() {
       partSizes.push([name, zlib.gzipSync(json, { level: 6 }).length]);
     }
   }
-  const weekIndex = Object.values(content.weeks).map(p => ({ id: p.id, year: p.year, week: p.week, title: p.title, covers: p.covers || [], status: (p.review && p.review.status) || 'draft' }));
+  const weekIndex = Object.values(content.weeks).map(p => ({ id: p.id, year: p.year, week: p.week, title: p.title, ...(p.code ? { code: p.code } : {}), covers: p.covers || [], status: (p.review && p.review.status) || 'draft' }));
   const templatesFile = `content/templates.${hash(templatesJson)}.json`;
   files[templatesFile] = templatesJson;
   const katexJs = fs.readFileSync(path.join(ROOT, 'node_modules/katex/dist/katex.min.js'), 'utf8');

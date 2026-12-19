@@ -1,6 +1,6 @@
 // Pocket Uni v4 entry point. Runs after the legacy v3.6 app code and before the first draw().
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
-import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templatesReady, ensureTemplates, visibleIndexed } from './core/content.js';
+import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templatesReady, ensureTemplates, visibleIndexed, unwrittenSlot } from './core/content.js';
 import * as store from './core/store.js';
 import { tex } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
@@ -16,7 +16,6 @@ import { enhanceYear } from './features/yearView.js';
 import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
 import { migrateLegacySave, validateBackup, reorderLegacy, G9_ORDER } from './core/migrate.js';
-import { slotOf } from './core/yearplan.js';
 import { instance as problemInstance } from './engine/problems.js';
 import { figureHtml } from './engine/figure.js';
 import * as tutor from './features/tutor.js';
@@ -51,7 +50,7 @@ const PU = window.PU = {
   simCaption: captionFor,
   ensureTemplates, templatesReady,
   // This week has a pack (loaded or still downloading), so the template quick check is not built.
-  weekHasPack: () => !!visibleIndexed(state.year, state.week) || !!slotOf(state.year, state.week)
+  weekHasPack: () => !!visibleIndexed(state.year, state.week) || unwrittenSlot(state.year, state.week)
 };
 
 // The learner's chosen electives change the syllabus of BSc Year 3 and MSc Year 2.
@@ -130,7 +129,7 @@ function after(view) {
 function needsTemplates(view) {
   if (view === 'lab' || view === 'atlas') return true;
   // A Grade 9 week that is still being written, or an open week, has its own short page.
-  return (view === 'class' || view === 'book') && !visibleIndexed(state.year, state.week) && !slotOf(state.year, state.week);
+  return (view === 'class' || view === 'book') && !visibleIndexed(state.year, state.week) && !unwrittenSlot(state.year, state.week);
 }
 function waitForTemplates() {
   progressHeader();

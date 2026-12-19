@@ -14,12 +14,12 @@
   },
   "version": 2,
   "covers": [
-    "kin.vectors"
+    "kin.vectors",
+    "kin.speed"
   ],
   "prerequisites": [
     "kin.distance",
-    "kin.speed",
-    "math.pythag"
+    "meth.units"
   ],
   "outcomes": [
     {
@@ -28,283 +28,131 @@
     },
     {
       "id": "o2",
-      "text": "I can add vectors that act along one line, using + and − signs for direction."
+      "text": "I can find the distance travelled and the displacement for a journey, using + and − for direction along a line."
     },
     {
       "id": "o3",
-      "text": "I can add two perpendicular vectors by drawing them tip to tail and using Pythagoras."
+      "text": "I can calculate an average speed and convert between km/h and m/s."
     },
     {
       "id": "o4",
-      "text": "I can split a vector drawn on a grid into two perpendicular components."
+      "text": "I can calculate an average velocity and explain how it differs from an average speed."
     },
     {
       "id": "o5",
-      "text": "I can explain the difference between distance and displacement, and between speed and velocity."
+      "text": "I can tell uniform from non-uniform motion using distances and times."
     }
   ],
   "hook": {
-    "question": "You walk 3 km east, then 4 km north. How far are you from where you started? Write your guess, and your reason, before reading on.",
-    "reveal": "5 km, not 7 km. You walked 7 km, but how far you are from the start is the length of the straight arrow from start to finish. The two legs and that arrow make a right-angled triangle, so Pythagoras gives $\\sqrt{3^2 + 4^2} = 5$ km.",
+    "question": "A girl cycles 2 km to school and 2 km home again. How far has she travelled? How far is she from where she started? Write your guesses, and your reasons, before reading on.",
+    "reveal": "She has travelled 4 km, but she is 0 km from where she started, because she ends at home. “How far” can mean two different things: the length of the path, called the **distance**, and the straight-line change in position, called the **displacement**.",
     "figure": {
       "type": "diagram",
       "view": [
-        -0.6,
-        -0.6,
-        4.6,
-        4.6
+        -0.8,
+        -1.4,
+        6.8,
+        1.6
       ],
       "items": [
-        {
-          "line": [
-            [
-              0,
-              0
-            ],
-            [
-              0,
-              4
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              1,
-              0
-            ],
-            [
-              1,
-              4
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              2,
-              0
-            ],
-            [
-              2,
-              4
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              3,
-              0
-            ],
-            [
-              3,
-              4
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              4,
-              0
-            ],
-            [
-              4,
-              4
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              0,
-              0
-            ],
-            [
-              4,
-              0
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              0,
-              1
-            ],
-            [
-              4,
-              1
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              0,
-              2
-            ],
-            [
-              4,
-              2
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              0,
-              3
-            ],
-            [
-              4,
-              3
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "line": [
-            [
-              0,
-              4
-            ],
-            [
-              4,
-              4
-            ]
-          ],
-          "cls": "grid"
-        },
-        {
-          "arrow": [
-            [
-              0,
-              0
-            ],
-            [
-              3,
-              0
-            ]
-          ],
-          "c": 1,
-          "label": "3 km east"
-        },
-        {
-          "arrow": [
-            [
-              3,
-              0
-            ],
-            [
-              3,
-              4
-            ]
-          ],
-          "c": 2,
-          "side": "right",
-          "label": "4 km north"
-        },
-        {
-          "arrow": [
-            [
-              0,
-              0
-            ],
-            [
-              3,
-              4
-            ]
-          ],
-          "c": 3,
-          "label": "5 km"
-        },
         {
           "dot": [
             0,
             0
           ],
-          "c": 3,
-          "label": "start",
-          "at": [
-            0,
-            0
-          ],
-          "dy": 20
+          "c": 4,
+          "label": "home",
+          "dx": -4,
+          "dy": 22
         },
         {
-          "line": [
+          "dot": [
+            6,
+            0
+          ],
+          "c": 4,
+          "label": "school",
+          "dx": 4,
+          "dy": 22
+        },
+        {
+          "arrow": [
             [
-              2.65,
-              0
+              0.2,
+              0.45
             ],
             [
-              2.65,
-              0.35
-            ],
-            [
-              3,
-              0.35
+              5.8,
+              0.45
             ]
           ],
           "c": 1,
-          "w": 1.4
+          "label": "2 km there",
+          "at": "mid",
+          "dy": -10
+        },
+        {
+          "arrow": [
+            [
+              5.8,
+              -0.45
+            ],
+            [
+              0.2,
+              -0.45
+            ]
+          ],
+          "c": 2,
+          "label": "2 km back",
+          "at": "mid",
+          "dy": 24
         }
       ],
-      "alt": "The walk drawn on a grid: an arrow 3 squares east, then 4 squares north from its tip. A third arrow runs straight from the start to the finish and is 5 squares long.",
-      "caption": "1 square = 1 km. The straight arrow is your displacement: 5 km.",
-      "w": 300,
-      "h": 280
+      "alt": "Home on the left and school on the right. One arrow goes from home to school, labelled 2 km there; a second arrow comes back from school to home, labelled 2 km back.",
+      "caption": "Distance: 4 km. Displacement: 0 km.",
+      "w": 320,
+      "h": 150
     }
   },
-  "coreIdea": "A **scalar** has only a size; a **vector** has a size and a direction. Vectors are drawn as arrows and added tip to tail, so two vectors can add up to anything from their difference to their sum. Two perpendicular vectors add by Pythagoras.",
+  "coreIdea": "**Distance** is the length of the path travelled; **displacement** is the straight-line change in position, with a direction. **Speed** is distance ÷ time; **velocity** is displacement ÷ time, so it has a direction too. Quantities with a direction are **vectors**; those with a size only are **scalars**.",
   "explanation": [
     "Scalars have size only; vectors have size and direction.",
-    "Draw vectors as arrows to scale, and add them tip to tail.",
     "Along one line, give opposite directions opposite signs, then add.",
-    "Two perpendicular vectors add by Pythagoras: $R = \\sqrt{a^2 + b^2}$.",
-    "Displacement and velocity are the vector partners of distance and speed."
+    "Distance is the length of the path; displacement is the straight line from start to finish, with a direction.",
+    "Average speed = total distance ÷ total time; divide km/h by 3.6 to get m/s.",
+    "Average velocity = displacement ÷ time, so it has a direction."
   ],
   "keyEquations": [
     {
-      "tex": "R = \\sqrt{a^2 + b^2}",
-      "meaning": "Size of the resultant of two perpendicular vectors $a$ and $b$."
+      "tex": "\\text{average speed} = \\dfrac{\\text{total distance}}{\\text{total time}}",
+      "meaning": "Divide km/h by 3.6 to get m/s, or multiply m/s by 3.6 to get km/h."
     },
     {
-      "tex": "v_{\\text{avg}} = \\dfrac{\\text{displacement}}{\\text{time}}",
-      "meaning": "Average velocity. Average speed uses distance instead."
+      "tex": "\\text{average velocity} = \\dfrac{\\text{displacement}}{\\text{time}}",
+      "meaning": "It points the same way as the displacement."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Adding a 3 N force and a 4 N force always gives 7 N.",
-      "whyWrong": "Only if they point the same way. Opposite directions give 1 N, and at right angles they give $\\sqrt{9+16} = 5$ N. Any answer from 1 N to 7 N is possible, as the slider in the chapter shows."
-    },
-    {
-      "id": "m2",
       "claim": "Speed and velocity mean the same thing.",
       "whyWrong": "Velocity includes direction. A car going round a bend at a steady 20 m/s has a constant speed but a changing velocity."
     },
     {
+      "id": "m2",
+      "claim": "Distance and displacement are always the same size.",
+      "whyWrong": "Only for motion in a straight line that never turns back. Walk 2 km to school and 2 km home: the distance is 4 km and the displacement is zero."
+    },
+    {
       "id": "m3",
-      "claim": "A negative velocity means the object is slowing down.",
-      "whyWrong": "The sign only shows direction compared with the positive direction you chose. A car reversing faster and faster has a negative velocity and is speeding up."
+      "claim": "Average speed is the average of the speeds.",
+      "whyWrong": "It is total distance ÷ total time. Drive 30 km at 60 km/h and then 30 km at 30 km/h: the trip takes 1.5 h, so the average speed is 40 km/h, not 45 km/h, because more of the time is spent going slowly."
     }
   ],
   "chapter": [
     {
       "heading": "Size, or size and direction",
-      "text": "Some quantities are complete once you know how big they are. A mass of 5 kg, a time of 20 s and a temperature of 30 °C need nothing more. These are **scalars**.\n\nOthers are not complete without a direction. If a friend says the shop is 2 km away, you still don't know where to walk. \"2 km north-east\" tells you. Quantities that need a direction are **vectors**: displacement, velocity, acceleration and force are the ones you will meet most. Distance and speed are their scalar partners: they say how far and how fast, but not which way."
+      "text": "Some quantities are complete once you know how big they are. A mass of 5 kg, a time of 20 s and a temperature of 30 °C need nothing more. These are **scalars**.\n\nOthers are not complete without a direction. If a friend says the shop is 2 km away, you still don't know where to walk. “2 km north” tells you. Quantities that need a direction are **vectors**: displacement, velocity, acceleration and force are the ones you will meet most. Distance and speed are their scalar partners: they say how far and how fast, but not which way."
     },
     {
       "heading": "Arrows show vectors",
@@ -519,7 +367,7 @@
     },
     {
       "heading": "Adding along a line",
-      "text": "When vectors act along one line, choose one direction as positive. Vectors that point the other way get a minus sign, and then you simply add. If you push a book right with 5 N while friction pulls left with 3 N, the resultant force is $(+5) + (-3) = +2$ N, so 2 N to the right. The **resultant** is the single vector that has the same effect as all of them together.",
+      "text": "When vectors act along one line, choose one direction as positive. Vectors that point the other way get a minus sign, and then you simply add. If you push a book right with 5 N while friction pulls left with 3 N, the resultant force is $(+5) + (-3) = +2$ N, so 2 N to the right. The **resultant** is the single vector that has the same effect as all of them together. Displacements along a road or a corridor add in the same way.",
       "figure": {
         "type": "diagram",
         "view": [
@@ -587,293 +435,113 @@
       }
     },
     {
-      "heading": "Adding at right angles",
-      "text": "For vectors in different directions, draw them **tip to tail**: start the second arrow where the first one ends. The resultant runs from the tail of the first arrow to the tip of the last. When the two vectors are perpendicular, the arrows make a right-angled triangle, so the size of the resultant is the hypotenuse: $R = \\sqrt{a^2 + b^2}$. Its direction is measured from your drawing with a protractor.",
-      "figure": {
-        "type": "diagram",
-        "view": [
-          -0.6,
-          -0.8,
-          5.6,
-          3.8
-        ],
-        "items": [
-          {
-            "arrow": [
-              [
-                0,
-                0
-              ],
-              [
-                4,
-                0
-              ]
-            ],
-            "c": 1,
-            "label": "a"
-          },
-          {
-            "arrow": [
-              [
-                4,
-                0
-              ],
-              [
-                4,
-                3
-              ]
-            ],
-            "c": 2,
-            "side": "right",
-            "label": "b"
-          },
-          {
-            "arrow": [
-              [
-                0,
-                0
-              ],
-              [
-                4,
-                3
-              ]
-            ],
-            "c": 3,
-            "label": "R"
-          },
-          {
-            "line": [
-              [
-                3.65,
-                0
-              ],
-              [
-                3.65,
-                0.35
-              ],
-              [
-                4,
-                0.35
-              ]
-            ],
-            "c": 1,
-            "w": 1.4
-          },
-          {
-            "text": "R = √(a² + b²)",
-            "at": [
-              1.4,
-              2.6
-            ],
-            "c": 3
-          }
-        ],
-        "alt": "Arrow a points right, arrow b starts at the tip of a and points up, and arrow R goes from the tail of a to the tip of b, forming a right-angled triangle.",
-        "caption": "Tip to tail: the resultant closes the triangle.",
-        "w": 300,
-        "h": 200
-      }
-    },
-    {
-      "heading": "Any angle between two vectors",
-      "text": "If the angle is not 90°, a scale drawing still works: draw the arrows tip to tail and measure the resultant with a ruler. Try it below with forces of 3 N and 4 N. When they point the same way they give 7 N; when they point opposite ways they give only 1 N. At right angles they give 5 N. A 3 N force and a 4 N force can add to anything from 1 N to 7 N.",
+      "heading": "Distance and displacement",
+      "text": "**Distance** is the length of the path you travel. It never goes down, whichever way you turn. **Displacement** is the straight line from where you started to where you are now, with its direction. Run once round a 400 m track and your distance is 400 m, but your displacement is zero: you end where you began. Half a lap gives a distance of 200 m but a displacement of only about 127 m, straight across the track. Move the slider and watch the two separate.",
       "explore": {
         "params": [
           {
-            "id": "a",
-            "label": "Angle between the forces",
-            "min": 0,
-            "max": 180,
-            "step": 5,
-            "value": 60,
-            "unit": "°"
+            "id": "f",
+            "label": "Laps run",
+            "min": 0.1,
+            "max": 2.5,
+            "step": 0.05,
+            "value": 0.5
           }
         ],
         "figure": {
           "type": "diagram",
           "view": [
-            -3.4,
-            -0.8,
-            9.6,
-            4.8
+            -90,
+            -82,
+            90,
+            82
           ],
           "items": [
             {
-              "arrow": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ]
+              "circle": [
+                0,
+                0,
+                63.66
               ],
-              "c": 1,
-              "label": "3 N"
+              "c": 4
             },
             {
-              "arrow": [
-                [
-                  3,
-                  0
-                ],
-                [
-                  "=3+4*cos(a)",
-                  "=4*sin(a)"
-                ]
+              "dot": [
+                63.66,
+                0
               ],
-              "c": 2,
-              "label": "4 N",
-              "at": "mid",
-              "dx": 5
+              "c": 4,
+              "label": "start",
+              "dx": 8,
+              "dy": 16
             },
             {
-              "arrow": [
+              "line": [
                 [
-                  0,
+                  63.66,
                   0
                 ],
                 [
-                  "=3+4*cos(a)",
-                  "=4*sin(a)"
+                  "=63.66*cos(360*f)",
+                  "=63.66*sin(360*f)"
                 ]
               ],
               "c": 3,
-              "label": "R = {sqrt(25+24*cos(a))} N",
-              "at": "end"
+              "dash": true
+            },
+            {
+              "dot": [
+                "=63.66*cos(360*f)",
+                "=63.66*sin(360*f)"
+              ],
+              "c": 1
             }
           ],
-          "alt": "A 3 N arrow pointing right, a 4 N arrow drawn from its tip at the chosen angle, and the resultant arrow from start to finish.",
-          "w": 340,
-          "h": 200
+          "alt": "A circular running track seen from above. A dot marks the start on the right of the circle; a second dot is the runner, and a dashed straight line joins the start to the runner.",
+          "w": 300,
+          "h": 280
         },
         "readout": [
           {
-            "label": "Resultant",
-            "expr": "sqrt(25+24*cos(a))",
-            "unit": "N"
+            "label": "Distance run",
+            "expr": "400*f",
+            "unit": "m"
+          },
+          {
+            "label": "Displacement",
+            "expr": "sqrt((63.66*cos(360*f)-63.66)^2+(63.66*sin(360*f))^2)",
+            "unit": "m"
           }
         ],
-        "title": "Turn the second force",
-        "text": "Move the slider and watch the resultant change size and direction."
+        "title": "Run round the track",
+        "text": "The dashed line is the runner's displacement from the start."
       }
     },
     {
-      "heading": "Splitting a vector into components",
-      "text": "Adding works backwards too. Any vector can be split into two perpendicular parts called **components**, usually across and up, or east and north. On a grid you can read them straight off: an arrow that goes 6 squares east and 8 squares north has components of 6 and 8, and its size is $\\sqrt{6^2 + 8^2} = 10$. Components are useful because perpendicular directions don't affect each other: a sideways push does nothing to how fast something rises.",
+      "heading": "Speed",
+      "text": "**Average speed** is the total distance travelled divided by the total time taken. A bus that covers 120 km in 3 h has an average speed of 40 km/h, even if it sometimes stopped and sometimes went faster. The SI unit is metres per second; because 1 km/h is 1000 m in 3600 s, you divide a speed in km/h by 3.6 to get m/s. When an object covers equal distances in equal times, its motion is **uniform**; when the distances in equal times change, it is **non-uniform**.",
       "figure": {
         "type": "diagram",
         "view": [
           -0.6,
-          -0.6,
-          7.6,
-          8.6
+          -0.9,
+          10.6,
+          2.6
         ],
         "items": [
           {
             "line": [
               [
                 0,
-                0
+                1.6
               ],
               [
-                0,
-                8
+                10,
+                1.6
               ]
             ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                1,
-                0
-              ],
-              [
-                1,
-                8
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                2,
-                0
-              ],
-              [
-                2,
-                8
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                3,
-                0
-              ],
-              [
-                3,
-                8
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                4,
-                0
-              ],
-              [
-                4,
-                8
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                5,
-                0
-              ],
-              [
-                5,
-                8
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                6,
-                0
-              ],
-              [
-                6,
-                8
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                7,
-                0
-              ],
-              [
-                7,
-                8
-              ]
-            ],
-            "cls": "grid"
+            "c": 4,
+            "w": 1.2
           },
           {
             "line": [
@@ -882,189 +550,112 @@
                 0
               ],
               [
-                7,
+                10,
                 0
               ]
             ],
-            "cls": "grid"
+            "c": 4,
+            "w": 1.2
           },
           {
-            "line": [
-              [
-                0,
-                1
-              ],
-              [
-                7,
-                1
-              ]
+            "dot": [
+              0,
+              1.6
             ],
-            "cls": "grid"
+            "c": 1
           },
           {
-            "line": [
-              [
-                0,
-                2
-              ],
-              [
-                7,
-                2
-              ]
+            "dot": [
+              2.5,
+              1.6
             ],
-            "cls": "grid"
+            "c": 1
           },
           {
-            "line": [
-              [
-                0,
-                3
-              ],
-              [
-                7,
-                3
-              ]
+            "dot": [
+              5,
+              1.6
             ],
-            "cls": "grid"
+            "c": 1
           },
           {
-            "line": [
-              [
-                0,
-                4
-              ],
-              [
-                7,
-                4
-              ]
+            "dot": [
+              7.5,
+              1.6
             ],
-            "cls": "grid"
+            "c": 1
           },
           {
-            "line": [
-              [
-                0,
-                5
-              ],
-              [
-                7,
-                5
-              ]
+            "dot": [
+              10,
+              1.6
             ],
-            "cls": "grid"
+            "c": 1
           },
           {
-            "line": [
-              [
-                0,
-                6
-              ],
-              [
-                7,
-                6
-              ]
+            "dot": [
+              0,
+              0
             ],
-            "cls": "grid"
+            "c": 2
           },
           {
-            "line": [
-              [
-                0,
-                7
-              ],
-              [
-                7,
-                7
-              ]
+            "dot": [
+              0.6,
+              0
             ],
-            "cls": "grid"
+            "c": 2
           },
           {
-            "line": [
-              [
-                0,
-                8
-              ],
-              [
-                7,
-                8
-              ]
+            "dot": [
+              2.5,
+              0
             ],
-            "cls": "grid"
+            "c": 2
           },
           {
-            "arrow": [
-              [
-                0,
-                0
-              ],
-              [
-                6,
-                0
-              ]
+            "dot": [
+              5.6,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "dot": [
+              10,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "uniform: equal steps",
+            "at": [
+              0,
+              2.2
             ],
             "c": 1,
-            "label": "6 m east",
-            "dash": true
+            "anchor": "start"
           },
           {
-            "arrow": [
-              [
-                6,
-                0
-              ],
-              [
-                6,
-                8
-              ]
+            "text": "non-uniform: growing steps",
+            "at": [
+              0,
+              0.6
             ],
             "c": 2,
-            "side": "right",
-            "label": "8 m north",
-            "dash": true
-          },
-          {
-            "arrow": [
-              [
-                0,
-                0
-              ],
-              [
-                6,
-                8
-              ]
-            ],
-            "c": 3,
-            "label": "10 m"
-          },
-          {
-            "line": [
-              [
-                5.65,
-                0
-              ],
-              [
-                5.65,
-                0.35
-              ],
-              [
-                6,
-                0.35
-              ]
-            ],
-            "c": 1,
-            "w": 1.4
+            "anchor": "start"
           }
         ],
-        "alt": "A grid showing an arrow from the origin to 6 squares east and 8 squares north, with dashed arrows along the bottom (6 m east) and up the right side (8 m north).",
-        "caption": "1 square = 1 m. The dashed arrows are the components of the 10 m displacement.",
-        "w": 280,
-        "h": 300
+        "alt": "Two rows of five dots marking a car's position once every second. In the top row the dots are equally spaced; in the bottom row the gaps get bigger and bigger.",
+        "stretch": true,
+        "caption": "A car's position every second. Top: uniform motion. Bottom: the car speeds up.",
+        "w": 360,
+        "h": 150
       }
     },
     {
-      "heading": "Distance or displacement? Speed or velocity?",
-      "text": "**Distance** is the length of the path you travel. **Displacement** is the straight-line change in position, with a direction. Run once round a 400 m track and your distance is 400 m, but your displacement is zero: you end where you began. In the same way, **speed** is distance ÷ time, while **velocity** is displacement ÷ time and includes the direction. A car going round a roundabout at a steady 30 km/h has a constant speed, but its velocity keeps changing because its direction does."
+      "heading": "Velocity",
+      "text": "**Velocity** is speed in a stated direction. Average velocity is displacement divided by time, so after one lap of the track the runner's average velocity is zero, even though her average speed is not. Along a line, velocities carry signs just like displacements: with right as positive, 3 m/s to the left is −3 m/s. A car going round a roundabout at a steady 30 km/h has a constant speed, but its velocity keeps changing because its direction does."
     }
   ],
   "workedExamples": [
@@ -1155,677 +746,165 @@
       "commonSlip": "Writing 560 N by adding the sizes and forgetting that the teams pull opposite ways."
     },
     {
-      "title": "A plane in a crosswind",
-      "situation": "A plane flies north at 200 m/s through air that is moving east at 50 m/s. What is the plane's speed relative to the ground?",
+      "title": "A bus journey",
+      "situation": "A bus travels 40 km in 1 hour, stops at a station for 30 minutes, then travels another 20 km in 30 minutes. What is its average speed for the whole trip?",
       "steps": [
         {
           "kind": "plan",
-          "text": "The two velocities are perpendicular, so draw them tip to tail and use Pythagoras for the resultant."
-        },
-        {
-          "kind": "draw",
-          "text": "Use a scale of 1 square = 50 m/s: 4 squares north, then 1 square east.",
-          "figure": {
-            "type": "diagram",
-            "view": [
-              -0.6,
-              -0.4,
-              2.6,
-              4.4
-            ],
-            "items": [
-              {
-                "line": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    0,
-                    4
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    1,
-                    0
-                  ],
-                  [
-                    1,
-                    4
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    2,
-                    0
-                  ],
-                  [
-                    2,
-                    4
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    2,
-                    0
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    1
-                  ],
-                  [
-                    2,
-                    1
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    2
-                  ],
-                  [
-                    2,
-                    2
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    3
-                  ],
-                  [
-                    2,
-                    3
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    4
-                  ],
-                  [
-                    2,
-                    4
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    0,
-                    4
-                  ]
-                ],
-                "c": 1,
-                "label": "200 m/s",
-                "at": "mid"
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    4
-                  ],
-                  [
-                    1,
-                    4
-                  ]
-                ],
-                "c": 2,
-                "label": "50 m/s",
-                "at": "end"
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    1,
-                    4
-                  ]
-                ],
-                "c": 3,
-                "side": "right",
-                "label": "ground velocity",
-                "at": "mid"
-              }
-            ],
-            "alt": "A grid with an arrow 4 squares north, then 1 square east, and the resultant arrow from start to finish, leaning slightly east of north.",
-            "w": 230,
-            "h": 250
-          }
+          "text": "Average speed is the total distance divided by the total time, and the stop counts as part of the time."
         },
         {
           "kind": "choose",
-          "text": "$R = \\sqrt{a^2 + b^2}$ with $a = 200$ m/s and $b = 50$ m/s."
+          "text": "Total distance $= 40 + 20 = 60$ km. Total time $= 1 + 0.5 + 0.5 = 2$ h."
         },
         {
           "kind": "solve",
-          "text": "$R = \\sqrt{200^2 + 50^2} = \\sqrt{42\\,500} \\approx 206$ m/s."
+          "text": "Average speed $= 60 \\div 2 = 30$ km/h."
         },
         {
           "kind": "check",
-          "text": "The answer is a little more than 200 m/s and much less than 200 + 50 = 250 m/s, which makes sense for a small sideways wind. A protractor on the drawing shows the direction: about 14° east of north."
+          "text": "While moving, the bus went at 40 km/h on both parts. The stop pulls the average down, so 30 km/h makes sense."
         }
       ],
-      "answer": "About 206 m/s, a little east of north"
+      "answer": "30 km/h",
+      "commonSlip": "Leaving out the 30-minute stop and getting 40 km/h."
     },
     {
-      "title": "Pulling a cart with a rope",
-      "situation": "A rope pulls a cart with a force of 13 N. Drawn to scale (1 square = 1 N), the rope's arrow goes 12 squares forwards and 5 squares up. How much of the pull moves the cart forwards, and how much lifts it?",
+      "title": "From km/h to m/s",
+      "situation": "A cheetah can run at 108 km/h for a short sprint. How fast is that in m/s, and how far does it run in 5 s at that speed?",
       "steps": [
         {
           "kind": "plan",
-          "text": "Split the arrow into a forwards component and an upwards component, and read each off the grid."
+          "text": "Change the speed to m/s first, so that it matches the time in seconds."
+        },
+        {
+          "kind": "choose",
+          "text": "1 km/h is 1000 m in 3600 s, so divide by 3.6: speed in m/s $= 108 \\div 3.6$."
+        },
+        {
+          "kind": "solve",
+          "text": "$108 \\div 3.6 = 30$ m/s. In 5 s it runs $30 \\times 5 = 150$ m."
+        },
+        {
+          "kind": "check",
+          "text": "A fast human sprinter manages about 10 m/s (36 km/h), so a cheetah at three times that is believable."
+        }
+      ],
+      "answer": "30 m/s; 150 m in 5 s",
+      "commonSlip": "Multiplying 108 by 3.6 instead of dividing, which gives a speed bigger than the km/h number."
+    },
+    {
+      "title": "There and back: speed and velocity",
+      "situation": "Riya walks 600 m east to a shop in 8 minutes, then walks 200 m back west to meet a friend, which takes 2 minutes more. Find her average speed and her average velocity, in m/s.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Speed uses the total distance; velocity uses the displacement. Both use the same total time."
         },
         {
           "kind": "draw",
-          "text": "Draw the dashed components along the grid lines.",
+          "text": "Draw the walk along a line, with east as positive.",
           "figure": {
             "type": "diagram",
             "view": [
-              -0.6,
-              -0.6,
-              12.6,
-              5.6
+              -0.5,
+              -2.2,
+              6.6,
+              1.2
             ],
             "items": [
               {
-                "line": [
+                "arrow": [
                   [
                     0,
-                    0
+                    0.5
                   ],
                   [
-                    0,
-                    5
+                    6,
+                    0.5
                   ]
                 ],
-                "cls": "grid"
+                "c": 1,
+                "label": "600 m east",
+                "at": "mid",
+                "dy": -8
               },
               {
-                "line": [
-                  [
-                    1,
-                    0
-                  ],
-                  [
-                    1,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    2,
-                    0
-                  ],
-                  [
-                    2,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    3,
-                    0
-                  ],
-                  [
-                    3,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    4,
-                    0
-                  ],
-                  [
-                    4,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    5,
-                    0
-                  ],
-                  [
-                    5,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
+                "arrow": [
                   [
                     6,
                     0
                   ],
                   [
-                    6,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    7,
+                    4,
                     0
-                  ],
-                  [
-                    7,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    8,
-                    0
-                  ],
-                  [
-                    8,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    9,
-                    0
-                  ],
-                  [
-                    9,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    10,
-                    0
-                  ],
-                  [
-                    10,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    11,
-                    0
-                  ],
-                  [
-                    11,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    12,
-                    0
-                  ],
-                  [
-                    12,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    12,
-                    0
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    1
-                  ],
-                  [
-                    12,
-                    1
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    2
-                  ],
-                  [
-                    12,
-                    2
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    3
-                  ],
-                  [
-                    12,
-                    3
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    4
-                  ],
-                  [
-                    12,
-                    4
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    5
-                  ],
-                  [
-                    12,
-                    5
-                  ]
-                ],
-                "cls": "grid"
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    12,
-                    0
-                  ]
-                ],
-                "c": 1,
-                "label": "12 N",
-                "at": "mid",
-                "dash": true
-              },
-              {
-                "arrow": [
-                  [
-                    12,
-                    0
-                  ],
-                  [
-                    12,
-                    5
                   ]
                 ],
                 "c": 2,
+                "label": "200 m west",
+                "at": "end",
+                "dx": -14,
+                "dy": 4
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    -1.0
+                  ],
+                  [
+                    4,
+                    -1.0
+                  ]
+                ],
+                "c": 3,
                 "side": "right",
-                "label": "5 N",
+                "label": "displacement: 400 m east",
                 "at": "mid",
                 "dash": true
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    12,
-                    5
-                  ]
-                ],
-                "c": 3,
-                "label": "13 N",
-                "at": "mid"
-              },
-              {
-                "line": [
-                  [
-                    11.65,
-                    0
-                  ],
-                  [
-                    11.65,
-                    0.35
-                  ],
-                  [
-                    12,
-                    0.35
-                  ]
-                ],
-                "c": 1,
-                "w": 1.4
               }
             ],
-            "alt": "A grid with a 13 N arrow rising to 12 squares across and 5 squares up, and its two dashed components.",
-            "w": 340,
-            "h": 170
+            "alt": "A 600 m arrow pointing east, a 200 m arrow pointing back west from its tip, and a dashed 400 m arrow from the start to where she ends.",
+            "w": 320,
+            "h": 150
           }
         },
         {
           "kind": "choose",
-          "text": "Each component is the number of squares along that direction times the scale."
+          "text": "Distance $= 600 + 200 = 800$ m. Displacement $= (+600) + (-200) = +400$ m. Time $= 10$ min $= 600$ s."
         },
         {
           "kind": "solve",
-          "text": "Forwards: 12 squares × 1 N = 12 N. Upwards: 5 squares × 1 N = 5 N."
+          "text": "Average speed $= 800 \\div 600 \\approx 1.33$ m/s. Average velocity $= 400 \\div 600 \\approx 0.67$ m/s east."
         },
         {
           "kind": "check",
-          "text": "Pythagoras should give back the whole pull: $\\sqrt{12^2 + 5^2} = \\sqrt{169} = 13$ N. It does."
+          "text": "The velocity is smaller than the speed because part of the walk undid the rest. It points east, the way she ended up."
         }
       ],
-      "answer": "12 N forwards and 5 N upwards",
-      "commonSlip": "Adding the components (12 + 5 = 17 N) and expecting to get the whole force."
-    },
-    {
-      "title": "Where is the hiker?",
-      "situation": "A hiker walks 9 km west and then 12 km north. How far is she from her starting point?",
-      "steps": [
-        {
-          "kind": "plan",
-          "text": "The legs are perpendicular: draw them tip to tail, and the distance from the start is the hypotenuse."
-        },
-        {
-          "kind": "draw",
-          "text": "Sketch the triangle (not to scale is fine for a calculation).",
-          "figure": {
-            "type": "diagram",
-            "view": [
-              -10.5,
-              -1.5,
-              1.5,
-              13
-            ],
-            "items": [
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    -9,
-                    0
-                  ]
-                ],
-                "c": 1,
-                "label": "9 km west",
-                "at": "mid"
-              },
-              {
-                "arrow": [
-                  [
-                    -9,
-                    0
-                  ],
-                  [
-                    -9,
-                    12
-                  ]
-                ],
-                "c": 2,
-                "label": "12 km north",
-                "at": "mid"
-              },
-              {
-                "arrow": [
-                  [
-                    0,
-                    0
-                  ],
-                  [
-                    -9,
-                    12
-                  ]
-                ],
-                "c": 3,
-                "label": "?",
-                "at": "mid",
-                "dash": true
-              },
-              {
-                "line": [
-                  [
-                    -8.2,
-                    0
-                  ],
-                  [
-                    -8.2,
-                    0.8
-                  ],
-                  [
-                    -9,
-                    0.8
-                  ]
-                ],
-                "c": 1,
-                "w": 1.4
-              }
-            ],
-            "alt": "A right-angled triangle: 9 km west along the bottom, 12 km north up the left side, and a dashed hypotenuse marked with a question mark.",
-            "w": 220,
-            "h": 240
-          }
-        },
-        {
-          "kind": "choose",
-          "text": "$R = \\sqrt{a^2 + b^2}$ with $a = 9$ km and $b = 12$ km."
-        },
-        {
-          "kind": "solve",
-          "text": "$R = \\sqrt{81 + 144} = \\sqrt{225} = 15$ km."
-        },
-        {
-          "kind": "check",
-          "text": "15 km is longer than either leg and shorter than 9 + 12 = 21 km. The direction is between west and north, nearer north."
-        }
-      ],
-      "answer": "15 km",
+      "answer": "Average speed about 1.33 m/s; average velocity about 0.67 m/s east",
       "yourTurn": {
         "after": 3,
         "problem": {
           "id": "g9-w01-y1",
           "type": "numeric",
-          "difficulty": 1,
-          "topic": "kin.vectors",
-          "outcome": "o3",
-          "prompt": "Finish the calculation: how far is the hiker from her starting point?",
+          "difficulty": 2,
+          "topic": "kin.speed",
+          "outcome": "o4",
+          "prompt": "Finish the calculation: what is the size of Riya's average velocity, in m/s?",
           "answer": {
-            "value": 15,
-            "unit": "km",
+            "value": 0.667,
+            "unit": "m/s",
             "tolerance": 0.02
           },
-          "check": "sqrt(9^2+12^2)",
+          "check": "(600-200)/600",
           "hints": [
-            "Use $R = \\sqrt{a^2 + b^2}$.",
-            "Square each leg: $9^2 = 81$ and $12^2 = 144$.",
-            "Add them, then take the square root: $\\sqrt{225}$.",
-            "$R = \\sqrt{81 + 144} = \\sqrt{225} = 15$ km."
+            "Velocity uses displacement, not distance.",
+            "Displacement $= (+600) + (-200) = +400$ m.",
+            "The total time is 10 minutes, which is 600 s.",
+            "$400 \\div 600 \\approx 0.67$ m/s, pointing east."
           ],
-          "solution": "$R = \\sqrt{9^2 + 12^2} = \\sqrt{225} = 15$ km."
+          "solution": "Average velocity $= 400\\ \\text{m} \\div 600\\ \\text{s} \\approx 0.67$ m/s east."
         }
       }
     }
@@ -1975,7 +1054,7 @@
     {
       "id": "g9-w01-p4",
       "type": "numeric",
-      "difficulty": 2,
+      "difficulty": 1,
       "topic": "kin.vectors",
       "outcome": "o2",
       "prompt": "Two people push a broken-down car forwards with 300 N and 250 N. Friction acts backwards with 400 N. What is the resultant force on the car?",
@@ -2024,7 +1103,7 @@
       "hints": [
         "Look for a statement that says which way.",
         "Is a direction given in any of them?",
-        "\"From the west\" is a direction.",
+        "“From the west” is a direction.",
         "Only the wind statement has a size and a direction, so only it describes a vector (a velocity)."
       ],
       "solution": "The wind statement gives a size and a direction, so it describes a vector.",
@@ -2032,6 +1111,57 @@
     },
     {
       "id": "g9-w01-p6",
+      "type": "multi",
+      "prompt": "A lift starts at the ground floor. It goes up 12 floors, down 7 floors, then up 4 floors. Each floor is 3.2 m high.",
+      "day": 1,
+      "tier": "advanced",
+      "parts": [
+        {
+          "id": "g9-w01-p6a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.vectors",
+          "outcome": "o2",
+          "prompt": "What is the lift's displacement from the ground floor, in metres? Take up as positive.",
+          "answer": {
+            "value": 28.8,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "(12-7+4)*3.2",
+          "hints": [
+            "Add the floors with signs first: up is $+$, down is $-$.",
+            "$+12 - 7 + 4 = +9$ floors.",
+            "Each floor is 3.2 m.",
+            "$9 \\times 3.2 = 28.8$ m above the ground floor."
+          ],
+          "solution": "$(+12 - 7 + 4) \\times 3.2 = +28.8$ m: 28.8 m up."
+        },
+        {
+          "id": "g9-w01-p6b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "kin.vectors",
+          "outcome": "o2",
+          "prompt": "What distance has the lift travelled, in metres?",
+          "answer": {
+            "value": 73.6,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "(12+7+4)*3.2",
+          "hints": [
+            "Distance counts every floor travelled, whichever way.",
+            "$12 + 7 + 4 = 23$ floors.",
+            "Each floor is 3.2 m.",
+            "$23 \\times 3.2 = 73.6$ m."
+          ],
+          "solution": "$(12 + 7 + 4) \\times 3.2 = 73.6$ m."
+        }
+      ]
+    },
+    {
+      "id": "g9-w01-p7",
       "type": "numeric",
       "difficulty": 3,
       "topic": "kin.vectors",
@@ -2054,554 +1184,182 @@
       "challenge": true
     },
     {
-      "id": "g9-w01-p7",
+      "id": "g9-w01-p8",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "kin.vectors",
+      "topic": "kin.speed",
       "outcome": "o3",
-      "prompt": "A hiker walks 6 km south, then 8 km west. How far is she from her starting point?",
+      "prompt": "A bus travels 120 km in 2.5 h. What is its average speed in km/h?",
       "answer": {
-        "value": 10,
-        "unit": "km",
+        "value": 48,
+        "unit": "km/h",
         "tolerance": 0.02
       },
-      "check": "sqrt(6^2+8^2)",
+      "check": "120/2.5",
       "hints": [
-        "Sketch the two legs tip to tail. What shape do they make with the resultant?",
-        "A right-angled triangle, so use Pythagoras.",
-        "$R = \\sqrt{6^2 + 8^2}$.",
-        "$R = \\sqrt{36 + 64} = \\sqrt{100} = 10$ km."
+        "Average speed = total distance ÷ total time.",
+        "Distance 120 km; time 2.5 h.",
+        "$120 \\div 2.5$.",
+        "$120 \\div 2.5 = 48$ km/h."
       ],
-      "solution": "The legs are perpendicular, so $R = \\sqrt{6^2 + 8^2} = 10$ km.",
-      "day": 2
-    },
-    {
-      "id": "g9-w01-p8",
-      "type": "vector",
-      "difficulty": 2,
-      "topic": "kin.vectors",
-      "outcome": "o3",
-      "prompt": "A walker goes 5 m east and then 2 m north (shown tip to tail). Draw her displacement, starting at the green dot.",
-      "grid": {
-        "min": [
-          -1,
-          -1
-        ],
-        "max": [
-          6,
-          4
-        ],
-        "step": 1,
-        "unit": "m",
-        "names": [
-          "east",
-          "west",
-          "north",
-          "south"
-        ]
-      },
-      "answer": {
-        "x": 5,
-        "y": 2,
-        "tol": 0.01
-      },
-      "hints": [
-        "The displacement goes straight from the start to the finish.",
-        "Where does the 2 m arrow end?",
-        "Count: 5 squares east and 2 squares north of the start.",
-        "Draw the arrow from the green dot to the point 5 east, 2 north."
-      ],
-      "solution": "From the start straight to the finish: 5 m east and 2 m north, a displacement of $\\sqrt{29} \\approx 5.4$ m.",
-      "given": [
-        {
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            5,
-            0
-          ],
-          "label": "5 m",
-          "c": 1
-        },
-        {
-          "from": [
-            5,
-            0
-          ],
-          "to": [
-            5,
-            2
-          ],
-          "label": "2 m",
-          "c": 2,
-          "side": "right"
-        }
-      ],
-      "wrongs": [
-        {
-          "x": 2,
-          "y": 5,
-          "feedback": "You swapped the east and north parts. Count the squares along each direction again."
-        }
-      ],
-      "alt": "A grid with a 5 m arrow pointing east and a 2 m arrow pointing north from its tip.",
+      "solution": "Average speed $= 120 \\div 2.5 = 48$ km/h.",
       "day": 2
     },
     {
       "id": "g9-w01-p9",
-      "type": "multi",
-      "prompt": "A delivery drone's journey is drawn on the grid (1 square = 1 m). It starts at A and ends at B.",
-      "figure": {
-        "type": "diagram",
-        "view": [
-          -0.5,
-          -0.5,
-          8.5,
-          10.5
-        ],
-        "items": [
-          {
-            "line": [
-              [
-                0,
-                0
-              ],
-              [
-                0,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                1,
-                0
-              ],
-              [
-                1,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                2,
-                0
-              ],
-              [
-                2,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                3,
-                0
-              ],
-              [
-                3,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                4,
-                0
-              ],
-              [
-                4,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                5,
-                0
-              ],
-              [
-                5,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                6,
-                0
-              ],
-              [
-                6,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                7,
-                0
-              ],
-              [
-                7,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                8,
-                0
-              ],
-              [
-                8,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                0
-              ],
-              [
-                8,
-                0
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                1
-              ],
-              [
-                8,
-                1
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                2
-              ],
-              [
-                8,
-                2
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                3
-              ],
-              [
-                8,
-                3
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                4
-              ],
-              [
-                8,
-                4
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                5
-              ],
-              [
-                8,
-                5
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                6
-              ],
-              [
-                8,
-                6
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                7
-              ],
-              [
-                8,
-                7
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                8
-              ],
-              [
-                8,
-                8
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                9
-              ],
-              [
-                8,
-                9
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "line": [
-              [
-                0,
-                10
-              ],
-              [
-                8,
-                10
-              ]
-            ],
-            "cls": "grid"
-          },
-          {
-            "dot": [
-              1,
-              1
-            ],
-            "c": 1,
-            "label": "A",
-            "dx": -20,
-            "dy": 14
-          },
-          {
-            "dot": [
-              7,
-              9
-            ],
-            "c": 2,
-            "label": "B",
-            "dx": 8,
-            "dy": -4
-          },
-          {
-            "arrow": [
-              [
-                1,
-                1
-              ],
-              [
-                7,
-                9
-              ]
-            ],
-            "c": 3
-          }
-        ],
-        "alt": "A grid with point A at 1 across, 1 up and point B at 7 across, 9 up, joined by an arrow.",
-        "w": 260,
-        "h": 300
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.speed",
+      "outcome": "o3",
+      "prompt": "Convert 72 km/h to m/s.",
+      "answer": {
+        "value": 20,
+        "unit": "m/s",
+        "tolerance": 0.02
       },
-      "day": 2,
-      "parts": [
-        {
-          "id": "g9-w01-p9a",
-          "type": "numeric",
-          "difficulty": 1,
-          "topic": "kin.vectors",
-          "outcome": "o4",
-          "prompt": "What is the east component of its displacement?",
-          "answer": {
-            "value": 6,
-            "unit": "m",
-            "tolerance": 0.02
-          },
-          "check": "7-1",
-          "hints": [
-            "Count squares along the east direction only.",
-            "A is at 1 across; B is at 7 across.",
-            "Subtract: $7 - 1$.",
-            "The east component is $7 - 1 = 6$ m."
-          ],
-          "solution": "East component $= 7 - 1 = 6$ m."
-        },
-        {
-          "id": "g9-w01-p9b",
-          "type": "numeric",
-          "difficulty": 1,
-          "topic": "kin.vectors",
-          "outcome": "o4",
-          "prompt": "What is the north component?",
-          "answer": {
-            "value": 8,
-            "unit": "m",
-            "tolerance": 0.02
-          },
-          "check": "9-1",
-          "hints": [
-            "Count squares in the north direction only.",
-            "A is at 1 up; B is at 9 up.",
-            "Subtract: $9 - 1$.",
-            "The north component is $9 - 1 = 8$ m."
-          ],
-          "solution": "North component $= 9 - 1 = 8$ m."
-        },
-        {
-          "id": "g9-w01-p9c",
-          "type": "numeric",
-          "difficulty": 2,
-          "topic": "kin.vectors",
-          "outcome": "o3",
-          "prompt": "How far is B from A in a straight line?",
-          "answer": {
-            "value": 10,
-            "unit": "m",
-            "tolerance": 0.02
-          },
-          "check": "sqrt(6^2+8^2)",
-          "hints": [
-            "The components are perpendicular.",
-            "Use $R = \\sqrt{a^2 + b^2}$ with the two components.",
-            "$\\sqrt{6^2 + 8^2}$.",
-            "$\\sqrt{36 + 64} = 10$ m."
-          ],
-          "solution": "$\\sqrt{6^2 + 8^2} = 10$ m."
-        }
-      ]
+      "check": "72/3.6",
+      "hints": [
+        "1 km/h is 1000 m in 3600 s.",
+        "So divide a speed in km/h by 3.6.",
+        "$72 \\div 3.6$.",
+        "$72 \\div 3.6 = 20$ m/s."
+      ],
+      "solution": "$72 \\div 3.6 = 20$ m/s.",
+      "day": 2
     },
     {
       "id": "g9-w01-p10",
       "type": "numeric",
-      "difficulty": 1,
-      "topic": "kin.vectors",
+      "difficulty": 2,
+      "topic": "kin.speed",
       "outcome": "o3",
-      "prompt": "A drone flies east at 9 m/s relative to the air, while the wind carries it north at 12 m/s. How fast does it move relative to the ground?",
+      "prompt": "A sprinter runs 100 m in 10.0 s. What is her average speed in km/h?",
       "answer": {
-        "value": 15,
-        "unit": "m/s",
+        "value": 36,
+        "unit": "km/h",
         "tolerance": 0.02
       },
-      "check": "sqrt(9^2+12^2)",
+      "check": "100/10*3.6",
       "hints": [
-        "The two velocities are at right angles.",
-        "Draw them tip to tail and use Pythagoras.",
-        "$\\sqrt{9^2 + 12^2}$.",
-        "$\\sqrt{81 + 144} = \\sqrt{225} = 15$ m/s."
+        "First find the speed in m/s.",
+        "$100 \\div 10.0 = 10$ m/s.",
+        "To change m/s into km/h, multiply by 3.6.",
+        "$10 \\times 3.6 = 36$ km/h."
       ],
-      "solution": "$\\sqrt{9^2 + 12^2} = 15$ m/s.",
+      "solution": "$100 \\div 10.0 = 10$ m/s, and $10 \\times 3.6 = 36$ km/h.",
       "day": 2
     },
     {
       "id": "g9-w01-p11",
-      "type": "spot",
+      "type": "choice",
       "difficulty": 2,
-      "topic": "kin.vectors",
+      "topic": "kin.speed",
       "outcome": "o3",
-      "prompt": "Ravi adds a 5 N force pointing east and a 12 N force pointing north. Which line of his working is wrong?",
-      "lines": [
-        "The forces are perpendicular, so I draw them tip to tail.",
-        "The resultant is the hypotenuse of a right-angled triangle.",
-        "$R = 5 + 12 = 17$ N.",
-        "So the resultant points between east and north."
+      "prompt": "Which of these is moving fastest?",
+      "options": [
+        {
+          "text": "A cheetah running at 30 m/s",
+          "correct": true,
+          "feedback": "Yes: 30 m/s is 108 km/h, faster than all the others."
+        },
+        {
+          "text": "A car driving along at 90 km/h",
+          "feedback": "90 km/h is only 25 m/s."
+        },
+        {
+          "text": "A train covering 1.5 km each minute",
+          "feedback": "1.5 km a minute is 90 km/h, which is 25 m/s."
+        },
+        {
+          "text": "A falcon flying 2.4 km in 2 minutes",
+          "feedback": "2.4 km in 2 minutes is 72 km/h, which is 20 m/s."
+        }
       ],
-      "wrong": 2,
-      "feedback": "Line 3 adds the sizes. For perpendicular forces, $R = \\sqrt{5^2 + 12^2} = \\sqrt{169} = 13$ N.",
       "hints": [
-        "Which line has a calculation?",
-        "Do perpendicular forces add like ordinary numbers?",
-        "The hypotenuse needs Pythagoras, not addition.",
-        "Line 3 is wrong: $R = \\sqrt{5^2 + 12^2} = 13$ N, not 17 N."
+        "Put every speed into the same unit before comparing.",
+        "Change each one into m/s (or each into km/h).",
+        "Divide km/h by 3.6 to get m/s; for “per minute”, first find the distance in an hour.",
+        "In m/s: cheetah 30, car 25, train 25, falcon 20, so the cheetah is fastest."
       ],
-      "solution": "Line 3: the resultant is $\\sqrt{5^2 + 12^2} = 13$ N.",
+      "solution": "In m/s: cheetah 30, car 25, train 25 and falcon 20. The cheetah is fastest.",
       "day": 2
     },
     {
       "id": "g9-w01-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "kin.speed",
+      "outcome": "o3",
+      "prompt": "A family drives 30 km at 60 km/h, then 30 km at 30 km/h. Which line of Arjun's working is wrong?",
+      "lines": [
+        "The first 30 km at 60 km/h takes 0.5 h.",
+        "The next 30 km at 30 km/h takes 1 h.",
+        "Average speed $= (60 + 30) \\div 2 = 45$ km/h.",
+        "So the 60 km trip took $60 \\div 45 \\approx 1.33$ h."
+      ],
+      "wrong": 2,
+      "feedback": "Average speed is total distance ÷ total time $= 60 \\div 1.5 = 40$ km/h, not the average of the two speeds.",
+      "hints": [
+        "Which line has a definition of average speed in it?",
+        "Is average speed the average of the speeds?",
+        "Use total distance ÷ total time: 60 km in 1.5 h.",
+        "Line 3 is wrong: the average speed is $60 \\div 1.5 = 40$ km/h."
+      ],
+      "solution": "Line 3: average speed $= 60\\ \\text{km} \\div 1.5\\ \\text{h} = 40$ km/h.",
+      "day": 2
+    },
+    {
+      "id": "g9-w01-p13",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "kin.vectors",
-      "outcome": "o4",
-      "prompt": "A displacement of 25 m has an east component of 7 m and a component to the north. How big is the north component?",
+      "topic": "kin.speed",
+      "outcome": "o3",
+      "prompt": "A car covers the first half of a 120 km trip at 40 km/h and the second half at 60 km/h. What is its average speed for the whole trip?",
       "answer": {
-        "value": 24,
-        "unit": "m",
+        "value": 48,
+        "unit": "km/h",
         "tolerance": 0.02
       },
-      "check": "sqrt(25^2-7^2)",
+      "check": "120/(60/40+60/60)",
       "hints": [
-        "The two components and the 25 m displacement make a right-angled triangle.",
-        "25 m is the hypotenuse, so $25^2 = 7^2 + b^2$.",
-        "$b^2 = 625 - 49 = 576$.",
-        "$b = \\sqrt{576} = 24$ m."
+        "Each half is 60 km. Find the time for each half.",
+        "First half: $60 \\div 40 = 1.5$ h. Second half: $60 \\div 60 = 1$ h.",
+        "Average speed = total distance ÷ total time.",
+        "$120 \\div 2.5 = 48$ km/h."
       ],
-      "solution": "$b = \\sqrt{25^2 - 7^2} = \\sqrt{576} = 24$ m.",
+      "solution": "Times: $60 \\div 40 = 1.5$ h and $60 \\div 60 = 1$ h. Average speed $= 120 \\div 2.5 = 48$ km/h, not 50 km/h.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w01-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.speed",
+      "outcome": "o3",
+      "prompt": "Sound travels through air at 340 m/s. Lightning flashes, and the thunder arrives 4.5 s later. How far away was the lightning, in km? (The light arrives almost at once.)",
+      "answer": {
+        "value": 1.53,
+        "unit": "km",
+        "tolerance": 0.02
+      },
+      "check": "340*4.5/1000",
+      "hints": [
+        "The thunder took 4.5 s to reach you.",
+        "Distance = speed × time.",
+        "$340 \\times 4.5 = 1530$ m.",
+        "$1530$ m $= 1.53$ km."
+      ],
+      "solution": "Distance $= 340 \\times 4.5 = 1530$ m, which is 1.53 km.",
       "day": 2,
       "challenge": true
     },
     {
-      "id": "g9-w01-p13",
+      "id": "g9-w01-p15",
       "type": "spot",
       "difficulty": 2,
-      "topic": "kin.vectors",
-      "outcome": "o5",
+      "topic": "kin.speed",
+      "outcome": "o4",
       "prompt": "Maya runs one lap of a 400 m track in 80 s and finishes where she started. Which line of her working is wrong?",
       "lines": [
         "Distance travelled = 400 m.",
@@ -2621,33 +1379,11 @@
       "day": 3
     },
     {
-      "id": "g9-w01-p14",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "kin.vectors",
-      "outcome": "o5",
-      "prompt": "A runner completes 2.5 laps of a 400 m track. What distance has she run?",
-      "answer": {
-        "value": 1000,
-        "unit": "m",
-        "tolerance": 0.02
-      },
-      "check": "2.5*400",
-      "hints": [
-        "Distance is the length of the whole path.",
-        "Each lap is 400 m.",
-        "Multiply the number of laps by the lap length.",
-        "$2.5 \\times 400 = 1000$ m."
-      ],
-      "solution": "$2.5 \\times 400 = 1000$ m.",
-      "day": 3
-    },
-    {
-      "id": "g9-w01-p15",
+      "id": "g9-w01-p16",
       "type": "choice",
       "difficulty": 3,
       "topic": "kin.vectors",
-      "outcome": "o5",
+      "outcome": "o2",
       "prompt": "A cyclist rides 2.5 laps of a circular track whose circumference is 400 m. What is her displacement from the start?",
       "options": [
         {
@@ -2678,40 +1414,39 @@
       "day": 3
     },
     {
-      "id": "g9-w01-p16",
+      "id": "g9-w01-p17",
       "type": "explain",
       "difficulty": 2,
-      "topic": "kin.vectors",
-      "outcome": "o5",
-      "prompt": "A car drives round a roundabout at a steady 30 km/h. Explain why it is accelerating even though its speed does not change.",
-      "model": "Velocity is a vector, so it has a direction as well as a size. Going round the roundabout, the car's direction keeps changing, so its velocity keeps changing. Acceleration is the rate of change of velocity, so the car is accelerating, even though its speed stays at 30 km/h.",
+      "topic": "kin.speed",
+      "outcome": "o4",
+      "prompt": "A car drives round a roundabout at a steady 30 km/h. Explain why its velocity is changing even though its speed does not change.",
+      "model": "Velocity is a vector, so it has a direction as well as a size. Going round the roundabout, the car's direction keeps changing, so its velocity keeps changing, even though its speed stays at 30 km/h.",
       "rubric": [
         "States that velocity is a vector (it includes direction).",
         "Says that the direction of motion keeps changing.",
-        "Links a change in velocity to acceleration.",
-        "Notes that speed can stay constant while velocity changes."
+        "Concludes that the velocity changes while the speed stays the same."
       ],
       "hints": [
         "Is speed a scalar or a vector? What about velocity?",
         "What happens to the car's direction on the roundabout?",
-        "What is acceleration the rate of change of?",
-        "A change in direction is a change in velocity, so there is an acceleration even at constant speed."
+        "If the direction changes, does the velocity change?",
+        "A change in direction is a change in velocity, even at constant speed."
       ],
-      "solution": "The direction of the velocity changes, so the velocity changes; that is acceleration, even at constant speed.",
+      "solution": "The direction of the velocity changes, so the velocity changes, even though the speed stays constant.",
       "day": 3
     },
     {
-      "id": "g9-w01-p17",
+      "id": "g9-w01-p18",
       "type": "multi",
       "prompt": "A cyclist rides 6 km east in 20 minutes, then turns round and rides 2 km west in 10 minutes.",
       "day": 3,
       "parts": [
         {
-          "id": "g9-w01-p17a",
+          "id": "g9-w01-p18a",
           "type": "numeric",
           "difficulty": 2,
-          "topic": "kin.vectors",
-          "outcome": "o5",
+          "topic": "kin.speed",
+          "outcome": "o3",
           "prompt": "What is her average speed for the whole ride, in km/h?",
           "answer": {
             "value": 16,
@@ -2728,11 +1463,11 @@
           "solution": "Average speed $= 8\\ \\text{km} \\div 0.5\\ \\text{h} = 16$ km/h."
         },
         {
-          "id": "g9-w01-p17b",
+          "id": "g9-w01-p18b",
           "type": "numeric",
           "difficulty": 3,
-          "topic": "kin.vectors",
-          "outcome": "o5",
+          "topic": "kin.speed",
+          "outcome": "o4",
           "prompt": "What is the size of her average velocity, in km/h?",
           "answer": {
             "value": 8,
@@ -2751,11 +1486,57 @@
       ]
     },
     {
-      "id": "g9-w01-p18",
+      "id": "g9-w01-p19",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.vectors",
+      "outcome": "o2",
+      "prompt": "In the model above, set the push to 9 N and the friction to 4 N. Taking right as positive, what resultant (net) force does the model show?",
+      "answer": {
+        "value": 5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "9-4",
+      "hints": [
+        "The push points right (+) and friction points left (−).",
+        "Resultant $= (+9) + (-4)$.",
+        "Check the “Net force” reading at the top of the model.",
+        "$9 - 4 = 5$ N to the right."
+      ],
+      "solution": "$(+9) + (-4) = +5$ N: the model's net force reads 5.0 N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w01-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.vectors",
+      "outcome": "o2",
+      "prompt": "In the model, set the friction to 6 N. What push gives a resultant force of 4 N to the right? Set it, and check the model's reading.",
+      "answer": {
+        "value": 10,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6+4",
+      "hints": [
+        "The resultant is push − friction, with right positive.",
+        "You want push − 6 = 4.",
+        "So the push must be 4 N more than the friction.",
+        "Push $= 6 + 4 = 10$ N; the model then reads a net force of 4.0 N."
+      ],
+      "solution": "Push − friction = 4 N, so push = 6 + 4 = 10 N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w01-p21",
       "type": "choice",
       "difficulty": 3,
-      "topic": "kin.vectors",
-      "outcome": "o5",
+      "topic": "kin.speed",
+      "outcome": "o4",
       "prompt": "Which of these is possible?",
       "options": [
         {
@@ -2787,198 +1568,255 @@
       "challenge": true
     },
     {
-      "id": "g9-w01-p19",
+      "id": "g9-w01-p22",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "kin.vectors",
+      "topic": "kin.speed",
       "outcome": "o3",
-      "prompt": "Use your own table: what is the gradient of the best straight line through the origin for measured distance plotted against predicted distance? If Pythagoras works perfectly, it is 1.",
+      "prompt": "Use your own table: plot distance (up) against time (across) and find the gradient of the best straight line through the origin. That gradient is the car's average speed. What is it?",
       "answer": {
-        "value": 1.006,
-        "unit": "",
-        "tolerance": 0.03,
+        "value": 0.779,
+        "unit": "m/s",
+        "tolerance": 0.04,
         "fromData": {
           "fn": "slope0",
-          "x": 0,
-          "y": 1
+          "x": 1,
+          "y": 0
         }
       },
       "hints": [
-        "Plot measured distance (up) against predicted distance (across).",
+        "Plot distance on the vertical axis and time on the horizontal axis.",
         "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
-        "Gradient = measured ÷ predicted, read from the line.",
-        "The gradient of the best line through the origin is {value}."
+        "Gradient = distance ÷ time, read from the line.",
+        "The gradient of the best line through the origin is {value} m/s."
       ],
-      "solution": "From the data, the gradient of the best line through the origin is {value}. A value close to 1 means Pythagoras predicts the walk well.",
+      "solution": "From the data, the best line through the origin has a gradient of {value} m/s: that is the average speed.",
       "day": 4
     },
     {
-      "id": "g9-w01-p20",
+      "id": "g9-w01-p23",
       "type": "multi",
-      "prompt": "A student walked a first leg of 4 m, turned through a right angle and walked a second leg, then measured her straight-line distance from the start. Here are her results.",
+      "prompt": "A toy car's distance from the start line was recorded every second.",
       "table": {
         "columns": [
           [
-            "Second leg",
-            "m"
+            "Time",
+            "s"
           ],
           [
-            "Measured distance",
+            "Distance",
             "m"
           ]
         ],
         "rows": [
           [
+            0,
+            0.0
+          ],
+          [
+            1,
+            0.8
+          ],
+          [
             2,
-            4.5
+            1.6
+          ],
+          [
+            3,
+            2.4
           ],
           [
             4,
-            5.6
+            3.2
           ],
           [
-            6,
-            7.35
-          ],
-          [
-            8,
-            8.9
+            5,
+            4.0
           ]
         ]
       },
       "day": 4,
       "parts": [
         {
-          "id": "g9-w01-p20a",
+          "id": "g9-w01-p23a",
           "type": "numeric",
           "difficulty": 1,
-          "topic": "kin.vectors",
+          "topic": "kin.speed",
           "outcome": "o3",
-          "prompt": "What does Pythagoras predict for the straight-line distance when the second leg is 6 m?",
+          "prompt": "What is its average speed over the 5 seconds?",
           "answer": {
-            "value": 7.21,
-            "unit": "m",
+            "value": 0.8,
+            "unit": "m/s",
             "tolerance": 0.02
           },
-          "check": "sqrt(4^2+6^2)",
+          "check": "4.0/5",
           "hints": [
-            "The legs are 4 m and 6 m, at right angles.",
-            "$R = \\sqrt{4^2 + 6^2}$.",
-            "$\\sqrt{16 + 36} = \\sqrt{52}$.",
-            "$\\sqrt{52} \\approx 7.21$ m."
+            "Average speed = total distance ÷ total time.",
+            "At 5 s it is 4.0 m from the start.",
+            "$4.0 \\div 5$.",
+            "$4.0 \\div 5 = 0.8$ m/s."
           ],
-          "solution": "$\\sqrt{4^2 + 6^2} = \\sqrt{52} \\approx 7.21$ m."
+          "solution": "$4.0\\ \\text{m} \\div 5\\ \\text{s} = 0.8$ m/s."
         },
         {
-          "id": "g9-w01-p20b",
-          "type": "numeric",
-          "difficulty": 3,
-          "topic": "kin.vectors",
-          "outcome": "o3",
-          "prompt": "By how much is her measurement for that row larger than the prediction?",
-          "answer": {
-            "value": 0.14,
-            "unit": "m",
-            "tolerance": 0.08
-          },
-          "check": "7.35-7.21",
-          "hints": [
-            "Find her measured distance for the 6 m row in the table.",
-            "It is 7.35 m.",
-            "Subtract the prediction: $7.35 - 7.21$.",
-            "$7.35 - 7.21 = 0.14$ m, about 14 cm."
+          "id": "g9-w01-p23b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "kin.speed",
+          "outcome": "o5",
+          "prompt": "Is the car's motion uniform or non-uniform?",
+          "options": [
+            {
+              "text": "Uniform: it covers 0.8 m in every second",
+              "correct": true,
+              "feedback": "Yes: equal distances in equal times."
+            },
+            {
+              "text": "Non-uniform: its distance keeps growing",
+              "feedback": "The distance from the start always grows when moving. Look at the distance gained each second."
+            },
+            {
+              "text": "Non-uniform: it starts from zero at 0 s",
+              "feedback": "Starting at zero says nothing about how the gaps change."
+            },
+            {
+              "text": "Uniform: it moves in one straight line",
+              "feedback": "Uniform motion is about equal distances in equal times, not the shape of the path."
+            }
           ],
-          "solution": "$7.35 - 7.21 \\approx 0.14$ m: a difference of about 14 cm."
+          "hints": [
+            "Work out the distance gained in each second.",
+            "0 to 0.8, 0.8 to 1.6, 1.6 to 2.4 m, and so on.",
+            "Are the gains the same each second?",
+            "Each second it gains 0.8 m, so the motion is uniform."
+          ],
+          "solution": "It gains 0.8 m every second: equal distances in equal times, so the motion is uniform."
         }
       ]
     },
     {
-      "id": "g9-w01-p21",
+      "id": "g9-w01-p24",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "kin.speed",
+      "outcome": "o3",
+      "prompt": "A student writes her four timings as 1.6, 2.45, 3.3 and 4.10 s. What should she change in her results table?",
+      "options": [
+        {
+          "text": "Record every time to the same precision, such as 1.60, 2.45 and 3.30 s",
+          "correct": true,
+          "feedback": "Yes. A stopwatch that reads to 0.01 s gives every time to two decimal places."
+        },
+        {
+          "text": "Round every time to a whole number of seconds, such as 2, 3 and 4 s",
+          "feedback": "That throws away the precision of the stopwatch."
+        },
+        {
+          "text": "Write the unit “s” after every number in the column instead of the heading",
+          "feedback": "The unit belongs once, in the heading: Time / s."
+        },
+        {
+          "text": "Leave out the column heading, since every number in it is already a time",
+          "feedback": "A table needs a heading with the quantity and its unit."
+        }
+      ],
+      "hints": [
+        "Look at how many decimal places each time has.",
+        "Are they all recorded in the same way?",
+        "A stopwatch reading to 0.01 s gives two decimal places.",
+        "Record every time to the same precision: 1.60, 2.45, 3.30 and 4.10 s."
+      ],
+      "solution": "Readings from one instrument should all be recorded to the same precision: 1.60, 2.45, 3.30, 4.10 s.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w01-p25",
       "type": "estimate",
       "difficulty": 2,
-      "topic": "kin.vectors",
+      "topic": "kin.speed",
       "outcome": "o3",
-      "prompt": "Estimate the straight-line distance between opposite corners of a square park that is 100 m on each side.",
+      "prompt": "Estimate how long it takes to walk 1 km at an ordinary walking pace, in seconds.",
       "answer": {
-        "value": 141,
-        "unit": "m",
-        "factor": 1.3
+        "value": 720,
+        "unit": "s",
+        "factor": 1.6
       },
       "hints": [
-        "Walking along two sides is 200 m. The diagonal is shorter than that.",
-        "The diagonal is the hypotenuse of a right-angled triangle with legs of 100 m.",
-        "$\\sqrt{100^2 + 100^2} = \\sqrt{20\\,000}$.",
-        "$\\sqrt{20\\,000} \\approx 141$ m."
+        "A comfortable walking speed is about 1.4 m/s.",
+        "1 km is 1000 m.",
+        "Time = distance ÷ speed.",
+        "$1000 \\div 1.4 \\approx 700$ s, about 12 minutes."
       ],
-      "solution": "The diagonal is $\\sqrt{100^2 + 100^2} \\approx 141$ m.",
+      "solution": "At about 1.4 m/s, $1000 \\div 1.4 \\approx 700$ s, roughly 12 minutes.",
       "day": 4
     },
     {
-      "id": "g9-w01-p22",
+      "id": "g9-w01-p26",
       "type": "explain",
       "difficulty": 3,
-      "topic": "kin.vectors",
-      "outcome": "o3",
-      "prompt": "Your measured distances are rarely exactly what Pythagoras predicts. Give two reasons, and say which one you could reduce most easily.",
-      "model": "The corner may not be exactly a right angle, so the legs aren't perpendicular and Pythagoras doesn't apply exactly. The tape may sag or not be pulled straight, and the start, corner and finish marks have a width of a few centimetres. The easiest to reduce is the angle: line the corner up with a large set square or the edge of a path or tile.",
+      "topic": "kin.speed",
+      "outcome": "o5",
+      "prompt": "Another toy car covers 0.8 m in the first second, then 0.8 m, 0.7 m and 0.5 m in the next three seconds. Is its motion uniform? Explain using the data, and say what is happening to its speed.",
+      "model": "Its motion is non-uniform, because it covers different distances in equal times: 0.8, 0.8, 0.7 and then 0.5 m in successive seconds. The distance per second is falling, so the car is slowing down: its speed falls from about 0.8 m/s to about 0.5 m/s.",
       "rubric": [
-        "Names the corner not being exactly 90°.",
-        "Names a measuring error: a sagging tape, the width of the marks or reading the tape.",
-        "Says which error is easiest to reduce, and how.",
-        "Links the reasons to why the result differs from the prediction."
+        "Says the motion is non-uniform.",
+        "Uses the data: unequal distances in equal time intervals.",
+        "Says the car is slowing down.",
+        "Gives the speed falling, from about 0.8 m/s to about 0.5 m/s."
       ],
       "hints": [
-        "What does Pythagoras assume about the corner?",
-        "How exactly can you place a mark or read a tape?",
-        "Which of these can you fix with simple equipment?",
-        "Angle not exactly 90°; tape sag and mark widths; the angle is easiest to improve with a set square or a straight edge."
+        "What does uniform motion mean?",
+        "Are the distances covered each second the same?",
+        "What does a smaller distance each second tell you about the speed?",
+        "Non-uniform: the distance per second falls, so it is slowing from 0.8 to 0.5 m/s."
       ],
-      "solution": "A corner that isn't exactly 90° and small measuring errors; the corner is easiest to fix with a set square.",
+      "solution": "Non-uniform: unequal distances in equal times; it slows from about 0.8 m/s to 0.5 m/s.",
       "day": 4
     },
     {
-      "id": "g9-w01-p23",
-      "type": "order",
-      "difficulty": 2,
-      "topic": "kin.vectors",
-      "outcome": "o3",
-      "prompt": "Put the steps for adding two perpendicular vectors by scale drawing in the right order.",
-      "items": [
-        "Choose a scale, such as 1 cm = 1 N.",
-        "Draw the first vector as an arrow to scale.",
-        "Draw the second vector starting at the tip of the first.",
-        "Draw the resultant from the tail of the first to the tip of the second.",
-        "Measure the resultant and convert it back with the scale."
-      ],
-      "hints": [
-        "What must you decide before you can draw anything to scale?",
-        "Tip to tail: where does the second arrow start?",
-        "Where does the resultant start and end?",
-        "Scale; first arrow; second arrow from its tip; resultant from tail to tip; measure and convert."
-      ],
-      "solution": "Scale, first arrow, second arrow from its tip, resultant from the first tail to the last tip, then measure and convert.",
-      "day": 4
-    },
-    {
-      "id": "g9-w01-p24",
+      "id": "g9-w01-p27",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "kin.vectors",
+      "topic": "kin.speed",
       "outcome": "o3",
-      "prompt": "A box is 12 cm long, 4 cm wide and 3 cm tall. A fly flies in a straight line from one bottom corner to the opposite top corner. How far does it fly?",
+      "prompt": "A train 150 m long crosses a bridge 450 m long at a steady 54 km/h. How long does it take, from the moment the engine reaches the bridge until the last carriage leaves it?",
       "answer": {
-        "value": 13,
-        "unit": "cm",
+        "value": 40,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "sqrt(12^2+4^2+3^2)",
+      "check": "(150+450)/(54/3.6)",
       "hints": [
-        "First find the diagonal across the bottom of the box.",
-        "Bottom diagonal $= \\sqrt{12^2 + 4^2} = \\sqrt{160}$ cm.",
-        "That diagonal and the 3 cm height are perpendicular: use Pythagoras again.",
-        "$\\sqrt{160 + 3^2} = \\sqrt{169} = 13$ cm."
+        "The train has to move its own length as well as the bridge's length.",
+        "Distance $= 450 + 150 = 600$ m.",
+        "Change the speed to m/s: $54 \\div 3.6 = 15$ m/s.",
+        "Time $= 600 \\div 15 = 40$ s."
       ],
-      "solution": "Bottom diagonal $\\sqrt{12^2 + 4^2} = \\sqrt{160}$; then $\\sqrt{160 + 9} = 13$ cm.",
+      "solution": "Distance $= 450 + 150 = 600$ m; speed $= 54 \\div 3.6 = 15$ m/s; time $= 600 \\div 15 = 40$ s.",
+      "day": 4,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w01-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.speed",
+      "outcome": "o3",
+      "prompt": "Two friends start 3 km apart on a straight road and walk towards each other, one at 5 km/h and the other at 4 km/h. After how many minutes do they meet?",
+      "answer": {
+        "value": 20,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "3/(5+4)*60",
+      "hints": [
+        "Each hour, the gap between them closes by both distances together.",
+        "The gap closes at $5 + 4 = 9$ km/h.",
+        "Time = gap ÷ closing speed $= 3 \\div 9$ h.",
+        "$3 \\div 9 = 1/3$ h $= 20$ minutes."
+      ],
+      "solution": "They close the gap at $5 + 4 = 9$ km/h, so they meet after $3 \\div 9 = 1/3$ h, which is 20 minutes.",
       "day": 4,
       "challenge": true
     }
@@ -3041,82 +1879,31 @@
     },
     {
       "id": "g9-w01-e3",
-      "type": "vector",
-      "difficulty": 2,
-      "topic": "kin.vectors",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.speed",
       "outcome": "o3",
-      "prompt": "A ball rolls east at 4 m/s across the floor of a tray that is carried north at 2 m/s. Draw the ball's velocity relative to the room (1 square = 1 m/s).",
-      "grid": {
-        "min": [
-          -1,
-          -1
-        ],
-        "max": [
-          6,
-          4
-        ],
-        "step": 1,
-        "unit": "m/s",
-        "names": [
-          "east",
-          "west",
-          "north",
-          "south"
-        ]
-      },
+      "prompt": "Convert 90 km/h to m/s.",
       "answer": {
-        "x": 4,
-        "y": 2,
-        "tol": 0.01
+        "value": 25,
+        "unit": "m/s",
+        "tolerance": 0.02
       },
+      "check": "90/3.6",
       "hints": [
-        "The two velocities add tip to tail.",
-        "Draw 4 east, then 2 north from its tip.",
-        "The resultant goes from the start to that point.",
-        "The arrow should end 4 squares east and 2 squares north of the green dot."
+        "1 km/h is 1000 m in 3600 s.",
+        "Divide km/h by 3.6 to get m/s.",
+        "$90 \\div 3.6$.",
+        "$90 \\div 3.6 = 25$ m/s."
       ],
-      "solution": "Adding 4 m/s east and 2 m/s north gives an arrow 4 squares east and 2 north: about 4.5 m/s, north of east.",
-      "wrongs": [
-        {
-          "x": 2,
-          "y": 4,
-          "feedback": "You swapped east and north. The ball rolls east; the tray moves north."
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "feedback": "Velocities in different directions don't add like numbers. Keep the north part separate."
-        }
-      ],
-      "alt": "An empty grid for drawing the ball's velocity."
+      "solution": "$90 \\div 3.6 = 25$ m/s."
     },
     {
       "id": "g9-w01-e4",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "kin.vectors",
-      "outcome": "o4",
-      "prompt": "On a map grid (1 square = 1 km), a ship's displacement arrow goes from (0, 0) to the point 9 squares east and 12 squares north. What is the north component of the displacement?",
-      "answer": {
-        "value": 12,
-        "unit": "km",
-        "tolerance": 0.02
-      },
-      "check": "12",
-      "hints": [
-        "A component is the part of the vector along one direction.",
-        "Count squares in the north direction only.",
-        "The arrow rises 12 squares.",
-        "The north component is 12 km."
-      ],
-      "solution": "The north component is 12 squares × 1 km = 12 km. (The whole displacement is $\\sqrt{9^2 + 12^2} = 15$ km.)"
-    },
-    {
-      "id": "g9-w01-e5",
       "type": "choice",
       "difficulty": 2,
-      "topic": "kin.vectors",
-      "outcome": "o5",
+      "topic": "kin.speed",
+      "outcome": "o4",
       "prompt": "A swimmer swims two lengths of a 50 m pool, there and back, in 80 s. Which is correct?",
       "options": [
         {
@@ -3145,6 +1932,40 @@
         "Average speed $= 100 \\div 80 = 1.25$ m/s; average velocity $= 0 \\div 80 = 0$."
       ],
       "solution": "Average speed = 100/80 = 1.25 m/s; average velocity = 0/80 = 0."
+    },
+    {
+      "id": "g9-w01-e5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "kin.speed",
+      "outcome": "o5",
+      "prompt": "A cart's distance from the start is recorded once a second. Which set of distances shows uniform motion?",
+      "options": [
+        {
+          "text": "0, 2, 4, 6 and 8 m",
+          "correct": true,
+          "feedback": "Yes: it covers 2 m in every second."
+        },
+        {
+          "text": "0, 1, 3, 6 and 10 m",
+          "feedback": "The gaps grow (1, 2, 3, 4 m): it is speeding up."
+        },
+        {
+          "text": "0, 3, 5, 6 and 6.5 m",
+          "feedback": "The gaps shrink (3, 2, 1, 0.5 m): it is slowing down."
+        },
+        {
+          "text": "0, 2, 4, 4 and 4 m",
+          "feedback": "It moves steadily, then stops: the motion is non-uniform."
+        }
+      ],
+      "hints": [
+        "Work out the distance gained in each second for every set.",
+        "Uniform motion means equal distances in equal times.",
+        "Which set gains the same distance every second?",
+        "Only 0, 2, 4, 6, 8 m gains 2 m every second."
+      ],
+      "solution": "Only 0, 2, 4, 6, 8 m has equal distances in equal times, so only it is uniform."
     }
   ],
   "prediction": {
@@ -3158,95 +1979,95 @@
     "to": 6
   },
   "investigation": {
-    "question": "How well does Pythagoras predict how far you end up after walking two perpendicular legs?",
-    "independent": "Length of the second leg (m), with the first leg fixed at 4 m",
-    "dependent": "Straight-line distance from start to finish, measured with a tape (m)",
+    "question": "How fast does a toy car roll across the floor, and does its speed stay the same?",
+    "independent": "Distance from the start line to each mark (m): 1, 2, 3, 4 and 5 m",
+    "dependent": "Time for the car to reach each mark, measured with a stopwatch (s)",
     "controlled": [
-      "The same first leg of 4 m",
-      "A true right angle between the legs (use the edge of a path, a line of tiles or a large set square)",
-      "The same measuring tape, pulled straight"
+      "The same car, released the same way each time (from the same low ramp)",
+      "The same smooth, level floor",
+      "The same person timing, starting the watch as the car crosses the start line"
     ],
     "method": [
-      "In a park or hall, mark a start point. Walk 4 m in one direction and mark the corner.",
-      "Turn through a right angle and walk a second leg of 1 m. Mark the finish.",
-      "Before measuring, work out the Pythagoras prediction $\\sqrt{4^2 + b^2}$ and write it in the first column.",
-      "Measure the straight-line distance from start to finish and write it in the second column.",
-      "Repeat for second legs of 2, 3, 4, 5 and 6 m."
+      "Mark a start line on the floor, then marks at 1, 2, 3, 4 and 5 m with tape.",
+      "Release the car from a low ramp, so that it is already moving when it crosses the start line.",
+      "Start the stopwatch as the car crosses the start line and stop it as it reaches the 1 m mark. Record the time.",
+      "Repeat for each mark, timing each one three times, and record the average time.",
+      "Work out the average speed to each mark: distance ÷ time."
     ],
-    "safety": "Work in a clear, flat space away from roads. Take care when walking backwards with a tape.",
+    "safety": "Keep the floor clear so that no one trips over the tape, the ramp or the car.",
     "columns": [
       {
-        "name": "Predicted distance",
+        "name": "Distance",
         "unit": "m"
       },
       {
-        "name": "Measured distance",
-        "unit": "m"
+        "name": "Time",
+        "unit": "s"
       }
     ],
-    "analysis": "Plot measured distance against predicted distance and fit a straight line through the origin. If Pythagoras is exact, every point lies on the line with gradient 1. How far are your points from it? That spread is your measurement uncertainty.",
+    "analysis": "Plot distance (up) against time (across). If the points lie on a straight line through the origin, the motion is uniform and the gradient is the speed. If the line curves, the car is speeding up or slowing down, and its motion is non-uniform.",
     "sample": [
       [
-        4.12,
-        4.15
+        1,
+        1.15
       ],
       [
-        4.47,
-        4.45
+        2,
+        2.38
       ],
       [
-        5.0,
-        5.05
+        3,
+        3.7
       ],
       [
-        5.66,
-        5.62
+        4,
+        5.12
       ],
       [
-        6.4,
-        6.45
-      ],
-      [
-        7.21,
-        7.3
+        5,
+        6.6
       ]
     ]
   },
   "vocabulary": [
     [
       "Scalar",
-      "A quantity with size only, such as mass, time or energy."
+      "A quantity with size only, such as mass, time or distance."
     ],
     [
       "Vector",
-      "A quantity with size and direction, such as force or velocity."
-    ],
-    [
-      "Magnitude",
-      "The size of a vector, ignoring its direction."
-    ],
-    [
-      "Resultant",
-      "The single vector that has the same effect as two or more vectors added together."
-    ],
-    [
-      "Component",
-      "The part of a vector along one chosen direction, such as east or north."
+      "A quantity with size and direction, such as displacement, velocity or force."
     ],
     [
       "Displacement",
       "The straight-line change in position, with a direction."
+    ],
+    [
+      "Average speed",
+      "Total distance travelled divided by total time taken."
+    ],
+    [
+      "Velocity",
+      "Speed in a stated direction: displacement divided by time."
+    ],
+    [
+      "Uniform motion",
+      "Motion in which equal distances are covered in equal intervals of time."
     ]
   ],
   "judge": {
-    "situation": "Two students explain how a crosswind affects a plane flying north at 200 m/s while the air moves east at 50 m/s.",
-    "a": "Asha: “The plane's velocity relative to the ground is the vector sum of its velocity through the air, north, and the wind's velocity, east. Added tip to tail, they give about 206 m/s, a little east of north, so the plane drifts east of its target.”",
-    "b": "Ben: “The wind adds its 50 m/s to the plane's 200 m/s, so the plane flies at 250 m/s towards its target and arrives early.”",
+    "situation": "A taxi drives 12 km across town in 20 minutes along winding roads. Its destination is 8 km away from the start in a straight line. Two students describe the trip.",
+    "a": "Asha: “The average speed is 12 km ÷ ⅓ h = 36 km/h. The average velocity is 8 km ÷ ⅓ h = 24 km/h, pointing from the start towards the destination.”",
+    "b": "Ben: “The average speed and the average velocity are both 36 km/h, because the speedometer showed about 36 km/h the whole way.”",
     "better": "a",
-    "why": "Asha is right. The wind is at right angles to the plane's heading, so the velocities add tip to tail, not like ordinary numbers: $\\sqrt{200^2 + 50^2} \\approx 206$ m/s, pointing a little east of north. Ben adds the sizes as if both pointed the same way, and he ignores the change of direction."
+    "why": "Asha is right. Average speed uses the 12 km the taxi actually drove; average velocity uses the 8 km straight-line displacement, so it is smaller and has a direction. A speedometer shows speed at each moment, not velocity, and says nothing about the winding route."
   },
   "puzzle": {
-    "question": "A swimmer crosses a river 40 m wide. She swims at 2 m/s through the water and the current flows at 1 m/s. If she aims straight across, how long does the crossing take and how far downstream does she land? Could she land exactly opposite her start instead? How?",
-    "approach": "Aiming straight across, her across-velocity is 2 m/s, so the crossing takes $40 \\div 2 = 20$ s; in that time the current carries her $1 \\times 20 = 20$ m downstream. To land exactly opposite, she must aim partly upstream so that the upstream part of her swimming cancels the 1 m/s current. Draw it tip to tail: her 2 m/s swimming arrow is the hypotenuse, the 1 m/s current is one side, so her speed straight across is the other side, $\\sqrt{2^2 - 1^2} \\approx 1.73$ m/s, and the crossing takes about $40 \\div 1.73 \\approx 23$ s. Landing opposite costs her about 3 s."
+    "question": "A snail climbs a wall 10 m high. Each day it climbs 3 m, and each night it slides back 2 m. On which day does it reach the top? After the first day and night, what is its displacement, and what distance has it moved?",
+    "approach": "Each full day and night it gains 1 m of displacement but moves 5 m of distance. After 7 days and nights it is 7 m up; on the 8th day it climbs 3 m and reaches the top before it can slide back, so it gets there on day 8 (not day 10, as dividing 10 by 1 suggests). After the first day and night its displacement is 1 m up the wall, while the distance it has moved is 3 + 2 = 5 m."
+  },
+  "toolkit": {
+    "skill": "Tables of results",
+    "text": "A results table has one column for each quantity, headed with its name and unit, such as Time / s, so the numbers underneath are plain numbers. Write every reading in a column to the same precision, set by the instrument: a stopwatch that reads to 0.01 s gives 1.60 s, not 1.6 s. Today, set out your distances and times this way before you plot them."
   }
 }

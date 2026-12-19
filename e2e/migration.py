@@ -4,6 +4,7 @@ import pathlib
 # Usage: python3 e2e/migration.py dist/Pocket_Uni.html [tools/v3.6-original.html]
 import sys, os, json
 from playwright.sync_api import sync_playwright
+from g9order import NEW   # Grade 9's new week order: the v3.6 save's week 1 is now week NEW[1]
 
 app = pathlib.Path(sys.argv[1]).resolve().as_uri()
 old = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '..', 'tools', 'v3.6-original.html')).resolve().as_uri()
@@ -33,21 +34,24 @@ with sync_playwright() as pw:
     if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
     saved = json.loads(pg.evaluate("localStorage.getItem('pu-academy-v2')"))
     check(saved.get('schemaVersion') == 3, 'v4 converted the save to schemaVersion 3')
-    check(saved['notes'].get('g9:1:1') == 'Speed is distance over time.', 'the note survived the conversion')
+    W = NEW[1]
+    check(saved['notes'].get(f'g9:{W}:1') == 'Speed is distance over time.' and saved.get('g9Order') == 2, 'the note survived the conversion and moved with its week to the new order')
+    check(saved['done'].get(f'g9:{W}:2') is True and 'g9:1:1' not in saved['done'], 'completed days moved to the new week numbers')
     copies = pg.evaluate("PU.store.getSafetyCopies()")
-    check(len(copies) == 1 and copies[0]['kind'] == 'v3.6-save', 'one safety copy of the v3.6 save was kept')
+    check(sorted(c['kind'] for c in copies) == ['pre-reorder', 'v3.6-save'], 'one safety copy of the v3.6 save was kept, and one from before the new week order')
+    copies = [c for c in copies if c['kind'] == 'v3.6-save']
     check(copies and copies[0]['data'] == json.loads(v36), 'the safety copy is the untouched v3.6 save')
     first_at = copies[0]['at'] if copies else None
 
     # 3. Later reloads keep the original copy.
-    pg.evaluate("state.notes['g9:1:1'] = 'changed later'; persist();")
+    pg.evaluate(f"state.notes['g9:{W}:1'] = 'changed later'; persist();")
     pg.reload(); pg.wait_for_timeout(700)
-    copies = pg.evaluate("PU.store.getSafetyCopies()")
+    copies = [c for c in pg.evaluate("PU.store.getSafetyCopies()") if c['kind'] == 'v3.6-save']
     check(len(copies) == 1 and copies[0]['at'] == first_at and copies[0]['data']['notes']['g9:1:1'] == 'Speed is distance over time.', 'the safety copy is not overwritten later')
 
     # 4. Settings offers it as a download that is a valid backup.
     pg.evaluate("navigate('settings')"); pg.wait_for_timeout(400)
-    check(pg.locator('[data-pu-safety]').count() == 1, 'Settings lists the copy saved before the upgrade')
+    check(pg.locator('[data-pu-safety]').count() == 2, 'Settings lists the copies saved before the upgrades')
     with pg.expect_download() as dl:
         pg.click('[data-pu-safety="0"]')
     data = json.load(open(dl.value.path(), encoding='utf-8'))
@@ -55,7 +59,7 @@ with sync_playwright() as pw:
 
     # 5. Importing it restores the v3.6 progress.
     pg.set_input_files('#importFile', dl.value.path()); pg.wait_for_timeout(600)
-    check(pg.evaluate("state.notes['g9:1:1']") == 'Speed is distance over time.' and pg.evaluate("state.done['g9:1:2']") is True, 'importing the copy restores the v3.6 progress')
+    check(pg.evaluate(f"state.notes['g9:{W}:1']") == 'Speed is distance over time.' and pg.evaluate(f"state.done['g9:{W}:2']") is True, 'importing the copy restores the v3.6 progress, in the new week order')
 
     # 5b. A backup file exported by the real v3.6 app imports into v4 with nothing lost.
     pg.goto(old); pg.wait_for_timeout(600)
@@ -72,7 +76,9 @@ with sync_playwright() as pw:
     pg.set_input_files('#importFile', dl36.value.path()); pg.wait_for_timeout(700)
     got = pg.evaluate("({year: state.year, week: state.week, day: state.day, done: state.done, notes: state.notes, ratings: state.ratings})")
     check(got['year'] == 'g10' and got['week'] == 7 and got['day'] == 3, 'import restores the year, week and day')
-    check(all(got['done'].get(k) == v for k, v in exp['done'].items()) and got['notes'] == exp['notes'] and got['ratings'] == exp['ratings'], 'import restores every completed day, note and rating')
+    # The old app's storage still has the Grade 9 progress made above, so its backup has old Grade 9 keys: they move.
+    moved = lambda k: (lambda p: f"g9:{NEW[int(p[1])]}" + (':' + p[2] if len(p) > 2 else ''))(k.split(':')) if k.startswith('g9:') else k
+    check(all(got['done'].get(moved(k)) == v for k, v in exp['done'].items()) and got['notes'] == {moved(k): v for k, v in exp['notes'].items()} and got['ratings'] == {moved(k): v for k, v in exp['ratings'].items()}, 'import restores every completed day, note and rating')
     pg.reload(); pg.wait_for_timeout(800)
     check(pg.evaluate("state.notes['g10:7:1']") == 'Momentum is conserved in every collision.', 'the imported progress is still there after a reload')
 
@@ -86,7 +92,9 @@ with sync_playwright() as pw:
     p2.evaluate("d => { localStorage.setItem('pu-academy-v2', JSON.stringify({schemaVersion: 3, year: 'g9', week: 1, day: 1, done: {}, notes: {}, ratings: {}})); localStorage.setItem('pu-v4:main', JSON.stringify(d)); }", old_v4)
     p2.reload(); p2.wait_for_timeout(800)
     c2 = p2.evaluate("PU.store.getSafetyCopies()")
-    check(len(c2) == 1 and c2[0]['kind'] == 'v4-data' and c2[0]['data'] == old_v4, 'older problem-set data is kept before its format upgrade')
+    v4c = [c for c in c2 if c['kind'] == 'v4-data']
+    check(len(v4c) == 1 and v4c[0]['data'] == old_v4 and not any(c['kind'] == 'pre-reorder-v4' for c in c2), 'older problem-set data is kept once before its format upgrade')
+    check(p2.evaluate("state.week") == NEW[1], 'the learner\'s current Grade 9 week moved with its content')
     check(p2.evaluate("PU.store.get().attempts.length") == 1, 'the upgraded problem-set data still has its attempt')
 
     check(not errs, f'no page errors ({errs[:3]})')

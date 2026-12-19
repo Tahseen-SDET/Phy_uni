@@ -10,17 +10,18 @@ AXE = pathlib.Path(__file__).resolve().parent.parent / 'node_modules/axe-core/ax
 TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 VIEWS = [
     ('home', "state.view='home'; draw()"), ('year', "state.view='year'; draw()"),
-    ('day 1', "jump(9,1,'class')"), ('day 2', "jump(9,2,'class')"), ('day 3', "jump(9,3,'class')"),
-    ('day 4', "jump(9,4,'class')"), ('day 5', "jump(9,5,'class')"),
-    ('chapter', "jump(9,1,'book')"), ('audio', "state.bookTab='listen'; draw()"), ('animation', "state.bookTab='animate'; draw()"),
+    ('day 1', "jump(17,1,'class')"), ('day 2', "jump(17,2,'class')"), ('day 3', "jump(17,3,'class')"),
+    ('day 4', "jump(17,4,'class')"), ('day 5', "jump(17,5,'class')"),
+    ('chapter', "jump(17,1,'book')"), ('audio', "state.bookTab='listen'; draw()"), ('animation', "state.bookTab='animate'; draw()"),
     ('examples', "state.bookTab='examples'; draw()"), ('study', "state.bookTab='study'; draw()"), ('slides', "state.bookTab='present'; draw()"),
     ('report card', "state.view='grades'; draw()"), ('settings', "state.view='settings'; draw()"),
     # Deeper weeks (pack version 2): chapter figures and sliders, drawn arrows, picture options, worked
     # examples with a "your turn" problem, data tables and the unit's mixed set.
-    ('v2 day 1', "jump(1,1,'class')"), ('v2 day 2', "jump(1,2,'class')"), ('v2 day 4', "jump(1,4,'class')"),
-    ('v2 picture options', "jump(3,1,'class')"), ('v2 unit set', "jump(4,5,'class')"),
-    ('v2 your turn', "(()=>{jump(2,2,'class'); const p=PU.pack('g9',2); PU.store.update(x=>{x.worked[p.id]=x.worked[p.id]||{}; p.workedExamples.forEach((w,i)=>{ x.worked[p.id][i]=w.yourTurn ? w.yourTurn.after : w.steps.length; });}); draw();})()"),
-    ('v2 chapter', "jump(1,1,'book')"), ('v2 examples', "state.bookTab='examples'; draw()"),
+    ('v2 day 1', "jump(3,1,'class')"), ('v2 day 2', "jump(3,2,'class')"), ('v2 day 4', "jump(3,4,'class')"),
+    ('v2 picture options', "jump(5,1,'class')"), ('v2 unit set', "jump(5,5,'class')"),
+    ('being written', "jump(1,1,'class')"), ('open week', "jump(16,1,'class')"), ('extra week', "jump(114,2,'class')"), ('being written, textbook', "jump(2,1,'book')"),
+    ('v2 your turn', "(()=>{jump(4,2,'class'); const p=PU.pack('g9',4); PU.store.update(x=>{x.worked[p.id]=x.worked[p.id]||{}; p.workedExamples.forEach((w,i)=>{ x.worked[p.id][i]=w.yourTurn ? w.yourTurn.after : w.steps.length; });}); draw();})()"),
+    ('v2 chapter', "jump(3,1,'book')"), ('v2 examples', "state.bookTab='examples'; draw()"),
 ]
 # Folded steps and closed panels are opened, so everything a learner can reach is checked.
 OPEN = "document.querySelectorAll('details').forEach(d => d.open = true)"

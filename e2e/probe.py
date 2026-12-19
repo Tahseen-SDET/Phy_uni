@@ -8,7 +8,7 @@ with sync_playwright() as p:
     pg.goto(pathlib.Path(path).resolve().as_uri()); pg.wait_for_timeout(800)
     print('first-run modal:', pg.locator('.pu-modal').count())
     pg.click('[data-pl-pick]'); pg.wait_for_timeout(200)
-    pg.evaluate("setYear('g9'); jump(2,1,'class')"); pg.wait_for_timeout(300)
+    pg.evaluate("setYear('g9'); jump(4,1,'class')"); pg.wait_for_timeout(300)
     print('day1 text:', pg.inner_text('#view-class')[:300].replace('\n',' | '))
     pg.screenshot(path='/home/claude/shots/d1.png', full_page=False)
     errs and print('ERRORS', errs[:5])

@@ -13,10 +13,10 @@ def check(cond, msg):
 FIXTURE = """() => {
   const C = PU.content();
   for (const w of [1, 2]) {
-    const src = C.weeks['g9:' + w];
+    const src = C.weeks['g9:' + (w + 2)];   // Grade 9's C1 and C2 (weeks 3 and 4) stand in for BSc weeks 1 and 2
     const p = JSON.parse(JSON.stringify(src));
     const re = id => id.replace(/^g9-/, 'ug1-');
-    p.id = re(p.id); p.year = 'ug1';
+    p.id = re(p.id); p.year = 'ug1'; p.week = w; delete p.code;
     for (const x of [...p.problems, ...p.exit]) x.id = re(x.id);
     C.weeks['ug1:' + w] = p;
     C.weekIndex.push({ id: p.id, year: 'ug1', week: w, title: p.title, covers: p.covers, status: 'draft' });
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     pg.evaluate("PU.family.set({tutor: {enabled: true, key: 'sk-ant-x', model: 'claude-haiku-5-5', limit: 20}})")
 
     # Grade 9 has no problem set
-    pg.evaluate("setYear('g9'); jump(2,5,'class')"); pg.wait_for_timeout(300)
+    pg.evaluate("setYear('g9'); jump(4,5,'class')"); pg.wait_for_timeout(300)
     check(pg.locator('#puPset').count() == 0, 'school years have no weekly problem set')
 
     # BSc Year 1, week 2, Friday

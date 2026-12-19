@@ -1,7 +1,7 @@
 // The year planner ("Plan your year") for a year with its own order (Grade 9): each week's slot code, which
 // weeks are still being written or open, and the shelf of Extra weeks that left the main path.
 import { esc } from '../core/dom.js';
-import { visibleIndexed } from '../core/content.js';
+import { visibleIndexed, indexed } from '../core/content.js';
 import { slotOf, extrasOf, slotLine } from '../core/yearplan.js';
 
 export function enhanceYear(v) {
@@ -11,7 +11,7 @@ export function enhanceYear(v) {
     if (!s || b.querySelector('.pu-slot-tag')) return;
     const tag = document.createElement('small');
     tag.className = 'pu-slot-tag';
-    tag.textContent = s.track === 'open' ? 'Open week' : s.code + (visibleIndexed(state.year, w) ? '' : ' · being written');
+    tag.textContent = s.track === 'open' ? 'Open week' : s.code + (indexed(state.year, w) ? '' : ' · being written');
     const strong = b.querySelector('strong'); if (strong) strong.after(tag);
   });
   // The selected week: its slot line, and no "earlier/later week" stepping from an Extra week.

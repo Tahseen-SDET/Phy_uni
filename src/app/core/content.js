@@ -1,11 +1,12 @@
 // Access to v4 content. The single-file build embeds every week pack. The hosted site embeds only a small
 // index and loads each year's packs on first use (plan 0.3); the service worker then keeps them for offline use.
 import * as store from './store.js';
+import { slotOf } from './yearplan.js';
 
 let C = { weeks: {}, weekIndex: null, weekFiles: {}, graph: null, placement: null, labs: null, historic: {}, research: null, electives: null, formulaTex: {} };
 const loaded = new Set();
 const loading = {};
-const indexEntry = p => ({ id: p.id, year: p.year, week: p.week, title: p.title, covers: p.covers || [], status: (p.review && p.review.status) || 'draft' });
+const indexEntry = p => ({ id: p.id, year: p.year, week: p.week, title: p.title, ...(p.code ? { code: p.code } : {}), covers: p.covers || [], status: (p.review && p.review.status) || 'draft' });
 
 export function loadContent() {
   const el = document.getElementById('pu-content');
@@ -80,6 +81,9 @@ const visible = status => status === 'published' || showDrafts();
 // The index entry for a week, whether or not its year has loaded.
 export const indexed = (year, week) => (C.weekIndex || []).find(e => e.year === year && e.week === week) || null;
 export const visibleIndexed = (year, week) => { const e = indexed(year, week); return e && visible(e.status) ? e : null; };
+// A main-path week of an ordered year (Grade 9) that has no pack at all yet: still being written, or open.
+// A written week hidden because drafts are hidden is not one of these.
+export const unwrittenSlot = (year, week) => !!slotOf(year, week) && !indexed(year, week);
 
 // A week pack is shown if it is published, or if it is a draft and the learner's settings allow drafts.
 // If the pack exists but its year has not loaded yet, loading starts and the page redraws when it arrives.

@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         check('POCKET UNI' in pg.inner_text('body').upper(), f'{tag} the app loads')
         over = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(over <= 1, f'{tag} the page fits the screen width (overflow {over}px)')
-        pg.evaluate("setYear('g9'); jump(1,2,'class')"); pg.wait_for_timeout(300)
+        pg.evaluate("setYear('g9'); jump(3,2,'class')"); pg.wait_for_timeout(300)
         over = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(over <= 1, f'{tag} a Grade 9 lesson fits the screen width (overflow {over}px)')
         if shots: pg.screenshot(path=f'{shots}/phone-{name.replace(" ", "")}-lesson.png')
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
         if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
         body = pg.inner_text('body').upper()
         check('POCKET UNI' in body, f'{tag} the app starts in airplane mode')
-        pg.evaluate("setYear('g9'); jump(5,2,'class')"); pg.wait_for_timeout(300)
+        pg.evaluate("setYear('g9'); jump(10,2,'class')"); pg.wait_for_timeout(300)
         check(pg.locator('[data-pu-prob]').count() > 0, f'{tag} Grade 9 problems work offline')
         ctx.set_offline(False)
 
@@ -78,11 +78,11 @@ with sync_playwright() as pw:
         fresh = b.new_context(**dev, service_workers='allow'); fp = fresh.new_page()
         fp.goto(URL); fp.wait_for_timeout(300)
         if fp.locator('[data-pl-close]').count(): fp.click('[data-pl-close]')
-        fp.evaluate("setYear('g9'); jump(3,2,'class')")   # opened straight away, before the offline worker takes over
+        fp.evaluate("setYear('g9'); jump(5,2,'class')")   # opened straight away, before the offline worker takes over
         fp.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000); fp.wait_for_timeout(1500)
         fresh.set_offline(True); fp.reload(); fp.wait_for_timeout(1200)
         if fp.locator('[data-pl-close]').count(): fp.click('[data-pl-close]')
-        fp.evaluate("setYear('g9'); jump(3,2,'class')"); fp.wait_for_timeout(500)
+        fp.evaluate("setYear('g9'); jump(5,2,'class')"); fp.wait_for_timeout(500)
         check(fp.locator('[data-pu-prob]').count() > 0, f'{tag} after a single first visit, Grade 9 lessons work offline')
         fresh.close()
 

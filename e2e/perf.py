@@ -48,7 +48,9 @@ URL = f'http://127.0.0.1:{httpd.server_address[1]}/index.html'
 DAY = """async ([w, d]) => { const t0 = performance.now(); jump(w, d, 'class');
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); return performance.now() - t0; }"""
 READY = "performance.getEntriesByName('pu:ready').length > 0"
-PACKS = "(()=>{try{return !!PU.pack('g9', state.week)}catch(e){return false}})()"
+# Grade 9's weeks have arrived: the term file holding the learner's week (week 1 may still be being written,
+# so any Grade 9 pack counts).
+PACKS = "(()=>{try{return Object.keys(PU.content().weeks).some(k => k.startsWith('g9:'))}catch(e){return false}})()"
 
 def throttle(ctx, pg, prof):
     cdp = ctx.new_cdp_session(pg)

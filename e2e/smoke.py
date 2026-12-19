@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     shot(pg, '03-home')
 
     # 2. A week: struggle on a problem to trigger the bridge offer
-    pg.evaluate("jump(14,1,'class')"); pg.wait_for_timeout(200)
+    pg.evaluate("jump(114,1,'class')"); pg.wait_for_timeout(200)
     pg.fill('#puHookText', 'I think they land at the same time'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(100)
     iid = pg.evaluate("[...document.querySelectorAll('#view-class [data-pu-prob]')].map(e=>e.dataset.puProb).find(i=>PU.problems.instance(i).problem.type==='numeric')")
     sel = f'[data-pu-prob="{iid}"]'
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
     shot(pg, '04-bridge')
 
     # 3. Spaced review: make an item due and see the warm-up
-    pg.evaluate("jump(2,2,'class')"); pg.wait_for_timeout(100)
+    pg.evaluate("jump(4,2,'class')"); pg.wait_for_timeout(100)
     pg.evaluate("PU.store.update(d=>{d.reviewQueue={'g9-w01-p2':{box:0,due:Date.now()-1000,last:Date.now()-86400000}}})")
     pg.evaluate("draw()"); pg.wait_for_timeout(100)
     check(pg.locator('.pu-warmup [data-pu-prob]').count() == 1, 'a due review question appears as a warm-up in class')
@@ -92,7 +92,7 @@ with sync_playwright() as pw:
     pg.evaluate("navigate('atlas')"); pg.wait_for_timeout(150)
     pg.click('[data-pu-node="kin.freefall"]'); pg.wait_for_timeout(150)
     t = pg.inner_text('#puTopicMap')
-    check('Needs first' in t and 'Unlocks' in t and 'Week 14' in t, 'topic map focus shows needs, unlocks and the teaching week')
+    check('Needs first' in t and 'Unlocks' in t and 'Extra week' in t, 'topic map focus shows needs, unlocks and the teaching week')
     shot(pg, '08-topic-map')
 
     # 6. Labs: notebook CSV import, sensor lab, historic experiment
@@ -141,7 +141,7 @@ with sync_playwright() as pw:
     # 8. Settings: hide drafts, then backup round-trip
     pg.evaluate("setYear('g9'); navigate('settings')"); pg.wait_for_timeout(150)
     pg.click('[data-pu-set="showDrafts"]'); pg.wait_for_timeout(100)
-    pg.evaluate("jump(3,1,'class')"); pg.wait_for_timeout(100)
+    pg.evaluate("jump(5,1,'class')"); pg.wait_for_timeout(100)
     check(pg.locator('.pu-preview-banner').count() == 1, 'with drafts hidden, Grade 9 weeks fall back to the labelled preview')
     pg.evaluate("navigate('settings')"); pg.wait_for_timeout(100)
     pg.click('[data-pu-set="showDrafts"]'); pg.wait_for_timeout(100)
@@ -164,11 +164,11 @@ with sync_playwright() as pw:
     m.on('pageerror', lambda e: errs.append('mobile: ' + str(e)))
     m.goto(pathlib.Path(path).resolve().as_uri()); m.wait_for_timeout(500)
     if m.locator('[data-pl-close]').count(): m.click('[data-pl-close]')
-    m.evaluate("setYear('g9'); jump(5,2,'class')"); m.wait_for_timeout(200)
+    m.evaluate("setYear('g9'); jump(10,2,'class')"); m.wait_for_timeout(200)
     if shots: m.screenshot(path=f'{shots}/14-phone-class.png', full_page=False)
     for v in ['home', 'exams', 'labs', 'studio', 'transcript', 'grades', 'atlas', 'settings', 'book']:
         m.evaluate(f"navigate('{v}')"); m.wait_for_timeout(80)
-    m.evaluate("document.documentElement.dataset.theme='dark'; jump(2,1,'class')"); m.wait_for_timeout(150)
+    m.evaluate("document.documentElement.dataset.theme='dark'; jump(4,1,'class')"); m.wait_for_timeout(150)
     if shots: m.screenshot(path=f'{shots}/15-phone-dark.png', full_page=False)
 
     check(not errs, f'no page errors ({errs[:3]})')

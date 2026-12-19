@@ -1,6 +1,7 @@
 import pathlib
 # Answers every problem in every week pack with its own correct answer, through the real UI, and checks the app accepts it.
 import sys, json
+from g9order import NEW, PACKED, UNWRITTEN   # Grade 9's week order (stage 4b)
 from playwright.sync_api import sync_playwright
 path = sys.argv[1]
 JS_SOLVE = r"""
@@ -25,7 +26,7 @@ with sync_playwright() as pw:
     if pg.locator('[data-pl-pick]').count(): pg.click('[data-pl-pick]')
     pg.evaluate("setYear('g9')")
     total = 0; bad = []
-    for w in range(1, 37):
+    for w in PACKED:
         for d in [1, 2, 3, 4, 5]:
             pg.evaluate(f"jump({w},{d},'class')"); pg.wait_for_timeout(30)
             if d == 1 and pg.locator('#puHookText').count():

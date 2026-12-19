@@ -1,10 +1,10 @@
 # Writing and reviewing week packs
 
-Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 has all 36. Every other year shows a labelled "Syllabus preview" until packs are written.
+Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 20 of its weeks have packs, 10 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
 
 ## Status of the Grade 9 packs
 
-All 36 are **drafts**, written with AI help. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
@@ -39,6 +39,15 @@ npm run check                         # validate, test, build
 ```
 
 You can also edit the JSON files directly; if you do, stop using `build_packs.py` for that unit, or your edits will be overwritten.
+
+### Grade 9's order
+
+`content/years/g9-order.json` is the one place the order lives: its 36 `slots` (code such as C1, A3 or T2, track, CBSE source, and what a new week will cover), its 9 `units`, its 4 `terms`, its `extras` and a `map` from the week number each pack was first written as to its slot. `build_packs.py` writes the year's outline into `content/legacy/SCHOOL_YEARS.json` from it and names each pack file by its current week (`w03.json` for C1, `w114.json` for an Extra week).
+
+- A pack keeps its id for ever, so learners' answers stay with it: C1 is still `g9-w01`, because it was first written as week 1. The unit files still use those first week numbers.
+- A week that left the main path is an Extra week, numbered 100 + its first week number, and marked `"extra": true`.
+- A pack written for a new slot (stages 4c–4e: T1, A1, T2, T3, A6, C12, C13, A7, A8, C16) will take the slot's code as its id, such as `g9-t1`; the builder and validator get that support with the first such week.
+- Saved progress keyed by week number moved once when the order changed (`reorderLegacy` and `reorderV4` in `src/app/core/migrate.js`); any further change to the order needs another such step.
 
 ## Writing a new year
 
@@ -105,8 +114,19 @@ Phase 4 of the Grade 9 audit rewrites weeks to a deeper standard. A pack with `"
 | Hints | Exactly four on every problem; the fourth is the full solution |
 | Day 4 | The investigation has `sample` rows for learners who could not measure. 1–2 problems use `DATA(...)`: their answer is worked out from the learner's own table (mean, ratio, slope, slope through the origin or intercept), or from the sample until they have entered two rows. Give the sample's value as `value`; the validator recomputes it, and `{value}` in the solution shows the learner's own result |
 | Exit check | 4–6 questions; every outcome is tested at least once, and none is a practice problem with new numbers |
-| Unit set | The last week of each unit has `unit_set=dict(title=…, intro=…, problems=[…])`: 6–8 mixed problems that connect the unit's weeks, shown on Day 5 as optional |
+| Unit set | Each unit ends in a mixed set, carried by its last week that is neither Toolkit nor open (the validator names the week): `unit_set=dict(title=…, intro=…, problems=[…])`, 6–8 mixed problems that connect the unit's weeks, shown on Day 5 as optional |
 | Maths | No trigonometry up to Grade 9 (NCERT teaches it in Class 10): perpendicular vectors by Pythagoras, other angles by scale drawing. The validator rejects sin, cos and tan in Grade 9 text |
+
+### The extras (stage 4b, from the Syllabus plan)
+
+Every deeper week on Grade 9's main path also has these. The validator checks them.
+
+| Extra | Which weeks | How |
+| --- | --- | --- |
+| Advanced tier | Core weeks (C codes): at least 3 problems | `ADV(day, problem)`: a problem at CBSE Science Advanced level, part of that day's practice, labelled "Advanced tier". Mark the whole of a multi-part problem. Advanced and Toolkit weeks have none, being at that level already |
+| Two Day 3 problems that use the model | Every deeper main-path week | `MODEL(problem)`: the prompt says which sliders to set and what to read from the animation (the motion model shows the net force and the acceleration). Not challenges. Labelled "🔬 Uses the model" |
+| A named Toolkit skill on Day 4 | Every deeper main-path week | `toolkit=(skill, text)`: one of the skills in `content/toolkit.json`, with 2–4 sentences on how to use it this week, shown as a card above Day 4's problems. Mark at least one Day 4 problem with `TOOL(problem)`. The skills rotate: the validator warns when the next week repeats one |
+| Additional sections | Where the Syllabus plan lists them (C2, T2, A2, C5, A4, A5, C10, A6, C12–C13, A7, C14–C15) | `additional=[ADD(title, source, body, figure=…, problems=[…])]`: an ICSE or IGCSE topic CBSE leaves out, folded under the chapter and marked optional. Its problems have no day, never block finishing a day, and get ids ending `-aN` |
 
 ### Figures
 

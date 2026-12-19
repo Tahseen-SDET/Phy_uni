@@ -1985,7 +1985,8 @@
         "A straight line from positive through zero to negative."
       ],
       "solution": "Gravity reduces the velocity steadily: from positive, through zero at the top, to negative.",
-      "day": 3
+      "day": 3,
+      "tier": "advanced"
     },
     {
       "id": "g9-w03-p14",
@@ -2039,7 +2040,7 @@
         "Line 3 is wrong: use the gradient of the tangent at 4 s, not $16 \\div 4$."
       ],
       "solution": "Line 3 gives the average speed; the speed at 4 s is the gradient of the tangent.",
-      "day": 3,
+      "day": 2,
       "figure": {
         "type": "plot",
         "x": {
@@ -2109,6 +2110,7 @@
       ],
       "solution": "$10 - 4 = 6$ m forwards (it travelled 14 m in all).",
       "day": 3,
+      "tier": "advanced",
       "figure": {
         "type": "plot",
         "x": {
@@ -2195,6 +2197,52 @@
     },
     {
       "id": "g9-w03-p18",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.graphs",
+      "outcome": "o3",
+      "prompt": "In the model, set the push to 8 N, the friction to 2 N and the mass to 3 kg. The cart starts from rest. What is the gradient of its velocity–time graph?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s²",
+        "tolerance": 0.02
+      },
+      "check": "(8-2)/3",
+      "hints": [
+        "The gradient of a velocity–time graph is the acceleration.",
+        "Read the acceleration from the model.",
+        "It shows a = 2.00 m/s².",
+        "So the gradient is 2 m/s²: the velocity rises by 2 m/s every second."
+      ],
+      "solution": "The gradient of a velocity–time graph is the acceleration, which the model shows as 2.00 m/s².",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w03-p19",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.graphs",
+      "outcome": "o4",
+      "prompt": "With the same settings, the cart's velocity–time graph is a straight line from the origin. What is the area under it from 0 to 3 s, and so how far does the cart travel in those 3 s?",
+      "answer": {
+        "value": 9,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*3*((8-2)/3*3)",
+      "hints": [
+        "At 3 s the velocity is $2 \\times 3 = 6$ m/s.",
+        "The area under the line is a triangle with base 3 s and height 6 m/s.",
+        "Area $= \\tfrac12 \\times 3 \\times 6$.",
+        "Area $= 9$ m, so the cart travels 9 m."
+      ],
+      "solution": "The graph reaches $2 \\times 3 = 6$ m/s at 3 s; the triangle's area is $\\tfrac12 \\times 3 \\times 6 = 9$ m, the displacement.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w03-p20",
       "type": "choice",
       "difficulty": 3,
       "topic": "kin.graphs",
@@ -2386,7 +2434,7 @@
       "challenge": true
     },
     {
-      "id": "g9-w03-p19",
+      "id": "g9-w03-p21",
       "type": "numeric",
       "difficulty": 2,
       "topic": "kin.graphs",
@@ -2409,10 +2457,11 @@
         "The gradient of your best line is {value} m/s."
       ],
       "solution": "From the data, the car's speed along the floor is {value} m/s: the gradient of the best straight line.",
-      "day": 4
+      "day": 4,
+      "toolkit": true
     },
     {
-      "id": "g9-w03-p20",
+      "id": "g9-w03-p22",
       "type": "multi",
       "prompt": "A student filmed a toy car rolling down a ramp from rest and read these positions from the video.",
       "table": {
@@ -2452,7 +2501,7 @@
       "day": 4,
       "parts": [
         {
-          "id": "g9-w03-p20a",
+          "id": "g9-w03-p22a",
           "type": "numeric",
           "difficulty": 1,
           "topic": "kin.graphs",
@@ -2473,7 +2522,7 @@
           "solution": "$0.64 - 0.28 = 0.36$ m."
         },
         {
-          "id": "g9-w03-p20b",
+          "id": "g9-w03-p22b",
           "type": "choice",
           "difficulty": 2,
           "topic": "kin.graphs",
@@ -2505,7 +2554,7 @@
       ]
     },
     {
-      "id": "g9-w03-p21",
+      "id": "g9-w03-p23",
       "type": "estimate",
       "difficulty": 2,
       "topic": "kin.graphs",
@@ -2549,7 +2598,7 @@
       }
     },
     {
-      "id": "g9-w03-p22",
+      "id": "g9-w03-p24",
       "type": "explain",
       "difficulty": 3,
       "topic": "kin.graphs",
@@ -2569,10 +2618,11 @@
         "Nearly constant speed, slowly decreasing because friction and air resistance act on it."
       ],
       "solution": "Nearly constant speed, slowly falling because of friction and air resistance.",
-      "day": 4
+      "day": 4,
+      "tier": "advanced"
     },
     {
-      "id": "g9-w03-p23",
+      "id": "g9-w03-p25",
       "type": "order",
       "difficulty": 2,
       "topic": "kin.graphs",
@@ -2595,7 +2645,7 @@
       "day": 4
     },
     {
-      "id": "g9-w03-p24",
+      "id": "g9-w03-p26",
       "type": "multi",
       "prompt": "Runner A starts at time 0 and runs at a steady 4 m/s. Runner B starts from the same line 10 s later and runs at a steady 6 m/s.",
       "figure": {
@@ -2653,7 +2703,7 @@
       "challenge": true,
       "parts": [
         {
-          "id": "g9-w03-p24a",
+          "id": "g9-w03-p26a",
           "type": "numeric",
           "difficulty": 3,
           "topic": "kin.graphs",
@@ -2674,7 +2724,7 @@
           "solution": "$4t = 6(t - 10)$ gives $t = 30$ s."
         },
         {
-          "id": "g9-w03-p24b",
+          "id": "g9-w03-p26b",
           "type": "numeric",
           "difficulty": 3,
           "topic": "kin.graphs",
@@ -3210,5 +3260,252 @@
     "question": "A lift's velocity–time graph is a trapezium: it speeds up to 3 m/s in 2 s, moves steadily for 10 s, then slows to rest in 2 s. How high does it go? How would the graph change for a lift that must cover the same height in less time, with the same maximum acceleration?",
     "approach": "The height is the area: $\\tfrac12 \\times 2 \\times 3 + 10 \\times 3 + \\tfrac12 \\times 2 \\times 3 = 36$ m. A faster lift reaches a higher top speed. With the same acceleration its sloping sides keep the same steepness but run for longer, so the trapezium is taller and narrower; the flat part gets shorter because the area must still be 36 m. A taller, narrower trapezium covers the same height in less time. Try it with the trip designer in the chapter."
   },
-  "focus": "graphs and data"
+  "focus": "graphs and data",
+  "unitSet": {
+    "title": "Unit 2 review: describing motion",
+    "intro": "Mixed problems from the three weeks of the unit: distance and speed, the equations of motion, and motion graphs. Several need ideas from more than one week.",
+    "problems": [
+      {
+        "id": "g9-w03-u1",
+        "type": "multi",
+        "prompt": "A car accelerates from rest at 2 m/s² for 8 s, then brakes steadily to rest in 4 s.",
+        "parts": [
+          {
+            "id": "g9-w03-u1a",
+            "type": "numeric",
+            "difficulty": 1,
+            "topic": "kin.suvat",
+            "outcome": "unit",
+            "prompt": "What is its top speed?",
+            "answer": {
+              "value": 16,
+              "unit": "m/s",
+              "tolerance": 0.02
+            },
+            "check": "2*8",
+            "hints": [
+              "$v = u + at$ for the first stage.",
+              "$u = 0$, $a = 2$ m/s², $t = 8$ s.",
+              "$v = 0 + 2 \\times 8$.",
+              "16 m/s."
+            ],
+            "solution": "$v = 2 \\times 8 = 16$ m/s."
+          },
+          {
+            "id": "g9-w03-u1b",
+            "type": "numeric",
+            "difficulty": 2,
+            "topic": "kin.graphs",
+            "outcome": "unit",
+            "prompt": "How far does it travel in total?",
+            "answer": {
+              "value": 96,
+              "unit": "m",
+              "tolerance": 0.02
+            },
+            "check": "0.5*8*16+0.5*4*16",
+            "hints": [
+              "Sketch the velocity–time graph: a triangle.",
+              "Area = displacement.",
+              "$\\tfrac12 \\times 12 \\times 16$ (the whole triangle).",
+              "96 m."
+            ],
+            "solution": "Area of the triangle $= \\tfrac12 \\times 12 \\times 16 = 96$ m."
+          }
+        ]
+      },
+      {
+        "id": "g9-w03-u2",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "kin.graphs",
+        "outcome": "unit",
+        "prompt": "How far does the metro train travel between the stations?",
+        "answer": {
+          "value": 2280,
+          "unit": "m",
+          "tolerance": 0.02
+        },
+        "check": "0.5*30*24+60*24+0.5*40*24",
+        "hints": [
+          "The distance is the area under the velocity–time graph.",
+          "Triangle + rectangle + triangle.",
+          "$\\tfrac12 \\times 30 \\times 24 + 60 \\times 24 + \\tfrac12 \\times 40 \\times 24$.",
+          "$360 + 1440 + 480 = 2280$ m."
+        ],
+        "solution": "Area $= 360 + 1440 + 480 = 2280$ m.",
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 140,
+            "label": "time t (s)",
+            "step": 20
+          },
+          "y": {
+            "min": 0,
+            "max": 30,
+            "label": "velocity v (m/s)",
+            "step": 6
+          },
+          "items": [
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  30,
+                  24
+                ],
+                [
+                  90,
+                  24
+                ],
+                [
+                  130,
+                  0
+                ]
+              ],
+              "c": 1
+            }
+          ],
+          "alt": "A velocity–time graph: rising to 24 m/s in 30 s, steady until 90 s, then falling to zero at 130 s.",
+          "w": 300,
+          "h": 200
+        }
+      },
+      {
+        "id": "g9-w03-u3",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "kin.speed",
+        "outcome": "unit",
+        "prompt": "A train travels 60 km at 90 km/h, then another 60 km at 60 km/h. What is its average speed for the whole journey?",
+        "answer": {
+          "value": 72,
+          "unit": "km/h",
+          "tolerance": 0.02
+        },
+        "check": "120/(60/90+60/60)",
+        "hints": [
+          "Average speed = total distance ÷ total time, not the average of the speeds.",
+          "First part: $60 \\div 90 = \\tfrac23$ h. Second part: $60 \\div 60 = 1$ h.",
+          "Total: 120 km in $1\\tfrac23$ h.",
+          "$120 \\div 1\\tfrac23 = 72$ km/h."
+        ],
+        "solution": "Total time $= \\tfrac23 + 1 = 1\\tfrac23$ h, so the average speed is $120 \\div 1\\tfrac23 = 72$ km/h."
+      },
+      {
+        "id": "g9-w03-u4",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "kin.speed",
+        "outcome": "unit",
+        "prompt": "A ball is thrown straight up and caught at the same height 2 s later. Which is true for the whole flight?",
+        "options": [
+          {
+            "text": "Its average velocity is zero, but its average speed is not",
+            "correct": true,
+            "feedback": "Yes: it ends where it started, so its displacement is zero, but it has travelled up and down."
+          },
+          {
+            "text": "Its average speed is zero, but its average velocity is not zero",
+            "feedback": "Speed uses the distance travelled, which is not zero."
+          },
+          {
+            "text": "Both its average speed and its average velocity are zero",
+            "feedback": "It has moved, so its average speed is not zero."
+          },
+          {
+            "text": "Neither can be worked out without knowing how high it went",
+            "feedback": "The displacement is zero whatever the height, so the average velocity is zero."
+          }
+        ],
+        "hints": [
+          "Where does the ball end up, compared with where it started?",
+          "What is its displacement? What distance has it travelled?",
+          "Velocity uses displacement; speed uses distance.",
+          "Displacement zero, distance not zero: average velocity zero, average speed not."
+        ],
+        "solution": "Zero displacement but a non-zero distance: the average velocity is zero and the average speed is not."
+      },
+      {
+        "id": "g9-w03-u5",
+        "type": "multi",
+        "prompt": "A car starts from rest and accelerates at 2.5 m/s² for 6 s, then travels at a steady speed for 10 s.",
+        "parts": [
+          {
+            "id": "g9-w03-u5a",
+            "type": "numeric",
+            "difficulty": 1,
+            "topic": "kin.suvat",
+            "outcome": "unit",
+            "prompt": "What is its top speed, in km/h?",
+            "answer": {
+              "value": 54,
+              "unit": "km/h",
+              "tolerance": 0.02
+            },
+            "check": "2.5*6*3.6",
+            "hints": [
+              "$v = u + at = 0 + 2.5 \\times 6$.",
+              "That gives 15 m/s.",
+              "Multiply m/s by 3.6 to get km/h.",
+              "$15 \\times 3.6 = 54$ km/h."
+            ],
+            "solution": "$v = 2.5 \\times 6 = 15$ m/s $= 54$ km/h."
+          },
+          {
+            "id": "g9-w03-u5b",
+            "type": "numeric",
+            "difficulty": 2,
+            "topic": "kin.graphs",
+            "outcome": "unit",
+            "prompt": "How far does it travel in the 16 s?",
+            "answer": {
+              "value": 195,
+              "unit": "m",
+              "tolerance": 0.02
+            },
+            "check": "0.5*6*15+10*15",
+            "hints": [
+              "Sketch the velocity–time graph: a triangle, then a rectangle.",
+              "Triangle: $\\tfrac12 \\times 6 \\times 15 = 45$ m.",
+              "Rectangle: $10 \\times 15 = 150$ m.",
+              "$45 + 150 = 195$ m."
+            ],
+            "solution": "Area $= 45 + 150 = 195$ m."
+          }
+        ]
+      },
+      {
+        "id": "g9-w03-u6",
+        "type": "explain",
+        "difficulty": 3,
+        "topic": "kin.graphs",
+        "outcome": "unit",
+        "prompt": "A cyclist rides at a steady speed. At the same moment a bus starts from rest beside her and accelerates steadily. Using distance–time graphs, explain who is ahead at first, why the bus overtakes, and when their speeds are equal.",
+        "model": "The cyclist's distance–time graph is a straight line; the bus's is a curve that starts flat and gets steeper. At first the cyclist's line is steeper, so she pulls ahead. The bus keeps speeding up, so its curve becomes steeper than her line and eventually crosses it: that is where the bus overtakes. Their speeds are equal where the curve's gradient matches the line's gradient, which is when the gap between them is largest, before the overtaking.",
+        "rubric": [
+          "Describes the cyclist's graph as a straight line and the bus's as a curve getting steeper.",
+          "Says she is ahead at first because her gradient (speed) is larger.",
+          "Says the bus overtakes where the curve crosses the line.",
+          "Says the speeds are equal where the gradients are equal, when the gap is largest."
+        ],
+        "hints": [
+          "What shapes are the two distance–time graphs?",
+          "Which gradient is bigger at the start?",
+          "Where on the graphs does the bus overtake?",
+          "Equal speeds where the gradients match: the moment the gap is largest, before the overtaking."
+        ],
+        "solution": "Straight line versus steepening curve: she leads, the bus overtakes where they cross, and their speeds match where the gradients are equal."
+      }
+    ]
+  },
+  "toolkit": {
+    "skill": "Graphs and gradients",
+    "text": "Choose scales that use most of the grid, with the quantity you changed across the bottom. Draw one smooth best-fit line rather than joining the dots. To find a gradient, draw a large triangle under the line, at least half its length, and read both sides from the axes, with their units: gradient = change up ÷ change across. Today, find the car's speed this way."
+  }
 }

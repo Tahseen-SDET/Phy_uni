@@ -47,7 +47,8 @@ export async function initStore(pid) {
   }
   // Grade 9's new week order moves records keyed by week (see migrate.js); keep the data as it was first.
   const reordered = !!raw && typeof raw === 'object' && raw.g9Order !== G9_ORDER;
-  if (reordered) await keepSafetyCopy('pre-reorder-v4', { fromVersion: raw.schemaVersion || 0, data: raw });
+  // (Data from before v4 already has its own copy, the same data, so no second one.)
+  if (reordered && (raw.schemaVersion || 0) >= V4_VERSION) await keepSafetyCopy('pre-reorder-v4', { fromVersion: raw.schemaVersion || 0, data: raw });
   data = migrateV4(raw);
   if (reordered) await flush();
   ready = true;

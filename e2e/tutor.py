@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     check('sk-ant' not in open(dl.value.path(), encoding='utf-8').read(), 'the API key is not in the exported backup')
 
     # ---- a practice problem ----
-    pg.evaluate("setYear('g9'); jump(1,2,'class')"); pg.wait_for_timeout(500)
+    pg.evaluate("setYear('g9'); jump(3,2,'class')"); pg.wait_for_timeout(500)
     cards = pg.evaluate("""[...document.querySelectorAll('[data-pu-prob]')].map(c => ({iid: c.dataset.puProb, type: c.dataset.type}))""")
     num = next(c for c in cards if c['type'] == 'numeric' and c['iid'].startswith('practice'))
     prob = pg.evaluate("iid => PU.problems.instance(iid).problem", num['iid'])
@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     sysp = body['system']
     check(prob['prompt'][:40] in sysp and str(wrong) in sysp, 'the tutor sees the problem and the learner\'s wrong attempt')
     check('Grade 9 (age 14–15 years)' in sysp, 'the tutor is told the learner\'s year and age')
-    check('Course week: Week 1:' in sysp, 'the tutor is told which course week the problem is from')
+    check('Course week: Week 3 · C1:' in sysp, 'the tutor is told which course week the problem is from')
     check('Never state the final answer' in sysp and 'trusted adult' in sysp and 'personal details' in sysp, 'the tutor gets the no-answers and child-safety rules')
     check('Which quantity did you divide by?' in pg.inner_text('.pu-chat'), 'the tutor\'s reply appears in the chat')
 
@@ -133,7 +133,7 @@ with sync_playwright() as pw:
     pg.evaluate("navigate('settings')"); pg.wait_for_timeout(300)
     pg.click('[data-fam-forgot]'); pg.wait_for_timeout(300)
     check(not pg.evaluate("PU.tutor.tutorReady()") and pg.evaluate("PU.store.get().tutor.sessions.length") == 1, '"Forgot the PIN" removes the key but keeps the conversations')
-    pg.evaluate("setYear('g9'); jump(1,2,'class')"); pg.wait_for_timeout(400)
+    pg.evaluate("setYear('g9'); jump(3,2,'class')"); pg.wait_for_timeout(400)
     check(pg.locator('[data-pu-tutor]').count() == 0, 'with the tutor off, problems show no tutor button')
 
     check(not errs, f'no page errors ({errs[:3]})')

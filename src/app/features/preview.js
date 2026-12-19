@@ -1,17 +1,16 @@
 // Honest labelling: years and weeks without a written week pack are marked "Syllabus preview",
 // and their generic template text is folded away rather than presented as the chapter.
 import { esc } from '../core/dom.js';
-import { coverage, hasAnyPack, pack, content, packYears, visibleIndexed } from '../core/content.js';
+import { coverage, hasAnyPack, pack, content, packYears, visibleIndexed, unwrittenSlot } from '../core/content.js';
 import * as store from '../core/store.js';
 import { dueCount } from './review.js';
 import { backupCardHtml } from './settingsExtra.js';
 import { exitStatus } from './weekPack.js';
 import { whoFieldsHtml, saveWhoFrom } from './placement.js';
-import { slotOf } from '../core/yearplan.js';
 
 export function enhancePreview(v, view) {
   // Weeks with a pack, and Grade 9 weeks still being written or open (they have their own page), need no banner.
-  if (visibleIndexed(state.year, state.week) || slotOf(state.year, state.week)) return;
+  if (visibleIndexed(state.year, state.week) || unwrittenSlot(state.year, state.week)) return;
   if (v.querySelector('.pu-preview-banner')) return;
   const banner = document.createElement('div');
   banner.className = 'alert pu-preview-banner';

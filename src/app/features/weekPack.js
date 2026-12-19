@@ -1,6 +1,6 @@
 // The class and textbook pages for weeks that have a written week pack.
 import { esc, rich, para, tex, toast } from '../core/dom.js';
-import { pack, packById, visibleIndexed, yearReady, yearLoading } from '../core/content.js';
+import { pack, packById, indexed, visibleIndexed, unwrittenSlot, yearReady, yearLoading } from '../core/content.js';
 import { slotOf, isExtraWeek, unitsOf, extrasOf, slotLine } from '../core/yearplan.js';
 import * as store from '../core/store.js';
 import { problemList, renderProblem, setDataProvider, tableHtml } from '../engine/problems.js';
@@ -293,7 +293,7 @@ function stageBodies(p, day) {
 export function renderPackClass() {
   const p = currentPack();
   if (!p && isPending()) { $('#view-class').innerHTML = pendingHtml(); return true; }
-  if (!p && slotOf(state.year, state.week)) { $('#view-class').innerHTML = slotPageHtml(); return true; }
+  if (!p && unwrittenSlot(state.year, state.week)) { $('#view-class').innerHTML = slotPageHtml(); return true; }
   if (!p) return false;
   const day = state.day;
   const bodies = stageBodies(p, day);          // builds the prediction state before the steps are counted
@@ -394,10 +394,10 @@ function readHtml(p) {
 export function renderPackBook() {
   const p = currentPack();
   if (!p && isPending()) { $('#view-book').innerHTML = pendingHtml(); return true; }
-  const slotOnly = !p && !!slotOf(state.year, state.week);
+  const slotOnly = !p && unwrittenSlot(state.year, state.week);
   if (!p && !slotOnly) return false;
   const y = currentYear();
-  const chapter = (w, title, slot) => `<button class="${w === state.week ? 'active' : ''}" data-chapter="${w}"><span>${w > 100 ? '+' : w}</span>${slot && slot.code ? `<b class="pu-code">${esc(slot.code)}</b> ` : ''}${esc(title)}${pack(state.year, w) ? ' <span class="pu-dot" title="Full week pack"></span>' : slot && slot.track === 'open' ? ' <span class="small muted">· open</span>' : slot && !visibleIndexed(state.year, w) ? ' <span class="small muted">· being written</span>' : ''}</button>`;
+  const chapter = (w, title, slot) => `<button class="${w === state.week ? 'active' : ''}" data-chapter="${w}"><span>${w > 100 ? '+' : w}</span>${slot && slot.code ? `<b class="pu-code">${esc(slot.code)}</b> ` : ''}${esc(title)}${pack(state.year, w) ? ' <span class="pu-dot" title="Full week pack"></span>' : slot && slot.track === 'open' ? ' <span class="small muted">· open</span>' : slot && !indexed(state.year, w) ? ' <span class="small muted">· being written</span>' : ''}</button>`;
   const extras = extrasOf(state.year);
   const contents = unitsOf(state.year).map(u => `<h4>UNIT ${u.number}: ${esc(u.title)}</h4>${u.weeks.map(x => chapter(x.week, x.title, x.slot)).join('')}`).join('')
     + (extras.length ? `<h4>EXTRA WEEKS</h4>${extras.map(e => chapter(e.week, e.title, null)).join('')}` : '');

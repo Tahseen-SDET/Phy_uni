@@ -10,7 +10,7 @@ with sync_playwright() as p:
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append('console:'+m.text) if m.type=='error' else None)
     pg.goto(pathlib.Path(path).resolve().as_uri()); pg.wait_for_timeout(700)
     pg.click('[data-pl-pick]')
-    pg.evaluate("setYear('g9'); jump(2,1,'class')"); pg.wait_for_timeout(300)
+    pg.evaluate("setYear('g9'); jump(4,1,'class')"); pg.wait_for_timeout(300)
     # Day 1: hook
     pg.fill('#puHookText','I think twice as far because it goes twice as fast'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(200)
     assert pg.locator('text=What physics says').count()==1, 'hook reveal missing'
@@ -32,14 +32,14 @@ with sync_playwright() as p:
     pg.fill(sel+' .pu-num','50.4 km/h'); pg.click(sel+' [data-pu-check="sure"]'); pg.wait_for_timeout(80)
     print('p2 km/h:', pg.locator(sel+' .pu-feedback').inner_text())
     assert pg.locator(sel+'.is-solved').count()==1, 'an answer in km/h is accepted for m/s'
-    pg.evaluate("jump(2,2,'class')"); pg.wait_for_timeout(200)
+    pg.evaluate("jump(4,2,'class')"); pg.wait_for_timeout(200)
     sel3='[data-pu-prob="practice:g9-w02-p8"]'
     pg.fill(sel3+' .pu-num','200 m/s'); pg.click(sel3+' [data-pu-check="guess"]'); pg.wait_for_timeout(80)
     print('p3 x10:', pg.locator(sel3+' .pu-feedback').inner_text())
     pg.click('[data-pu-step="g9-w02:0"]'); pg.wait_for_timeout(100)
     shot(pg,'d2')
     # Day 3: prediction lock
-    pg.evaluate("jump(2,3,'class')"); pg.wait_for_timeout(500)
+    pg.evaluate("jump(4,3,'class')"); pg.wait_for_timeout(500)
     print('sliders disabled before predict:', pg.evaluate("[...document.querySelectorAll('#view-class .sim-shell [data-param]')].map(i=>i.disabled)"))
     pg.click('[data-pu-pchoice="up"]'); pg.click('[data-pu-plock]'); pg.wait_for_timeout(100)
     print('sliders after lock:', pg.evaluate("[...document.querySelectorAll('#view-class .sim-shell [data-param]')].map(i=>i.disabled)"))
@@ -48,7 +48,7 @@ with sync_playwright() as p:
     print('prediction result:', pg.locator('.pu-predict').inner_text()[:220].replace('\n',' '))
     shot(pg,'d3')
     # Day 4: notebook
-    pg.evaluate("jump(2,4,'class')"); pg.wait_for_timeout(200)
+    pg.evaluate("jump(4,4,'class')"); pg.wait_for_timeout(200)
     pg.click('[data-pu-judge="g9-w02:a"]'); pg.wait_for_timeout(100)
     pg.click('[data-pu-notebook]'); pg.wait_for_timeout(200)
     vals=[(0.5,0.12),(1.0,0.5),(1.5,1.1),(2.0,2.0),(2.5,3.1)]
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     print('fit:', pg.locator('#nbFit').inner_text()[:200].replace('\n',' '))
     shot(pg,'notebook')
     # Day 5: exit check all correct
-    pg.evaluate("jump(2,5,'class')"); pg.wait_for_timeout(200)
+    pg.evaluate("jump(4,5,'class')"); pg.wait_for_timeout(200)
     pg.click('[data-pu-prob="exit:g9-w02-e1"] [data-pu-opt="0"]'); pg.click('[data-pu-prob="exit:g9-w02-e1"] [data-pu-check="sure"]')
     pg.fill('[data-pu-prob="exit:g9-w02-e2"] .pu-num','48 m'); pg.click('[data-pu-prob="exit:g9-w02-e2"] [data-pu-check="sure"]')
     pg.fill('[data-pu-prob="exit:g9-w02-e3"] .pu-num','20.6 m/s'); pg.click('[data-pu-prob="exit:g9-w02-e3"] [data-pu-check="sure"]')

@@ -2,6 +2,7 @@
 # (Hook, Learn, Practise, Reflect), with one prediction, one Save, and "Mark class complete" only when the work is done.
 # Usage: python3 e2e/day.py dist/Pocket_Uni.html
 import pathlib, sys, json
+from g9order import NEW, PACKED, UNWRITTEN   # Grade 9's week order (stage 4b)
 from playwright.sync_api import sync_playwright
 
 APP = pathlib.Path(sys.argv[1]).resolve().as_uri()
@@ -22,17 +23,24 @@ with sync_playwright() as pw:
 
     # ---- every day of every Grade 9 week: no template blocks, four steps, no early "complete" button ----
     bad = []
-    for w in range(1, 37):
+    for w in PACKED:
         for d in range(1, 6):
             pg.evaluate(f"setYear('g9'); jump({w},{d},'class')")
             r = pg.evaluate("""(()=>{const v=document.getElementById('view-class');return {text:v.innerText, steps:v.querySelectorAll('.pu-daybar .pu-step').length, stages:v.querySelectorAll('details.pu-stage').length, mark:v.querySelectorAll('[data-mark]').length, story:!!v.querySelector('.weekly-animation,#weeklyCanvas,#labSlider,.teaching-story,.sim-explanation,#classNote'), predict:v.querySelectorAll('.pu-predict').length, saves:[...v.querySelectorAll('button')].filter(x=>/^\\W*save\\b/i.test(x.innerText.trim())).length}})()""")
             probs = [t for t in TEMPLATE if t in r['text']]
             if probs or r['steps'] != 4 or r['stages'] != 4 or r['mark'] or r['story'] or r['saves'] != 1 or r['predict'] != (1 if d == 3 else 0):
                 bad.append((w, d, probs, r['steps'], r['stages'], r['mark'], r['story'], r['saves'], r['predict']))
-    check(not bad, f'all 180 Grade 9 days: four steps, one Save, one prediction on Day 3, no template text or storyboard, no early complete button {bad[:3]}')
+    check(not bad, f'all {5 * len(PACKED)} Grade 9 days with a pack: four steps, one Save, one prediction on Day 3, no template text or storyboard, no early complete button {bad[:3]}')
+    # ---- weeks still being written, and open weeks: their own short page, never a template lesson ----
+    slot_bad = []
+    for w in UNWRITTEN:
+        pg.evaluate(f"setYear('g9'); jump({w},1,'class')")
+        r = pg.evaluate("(()=>{const v=document.getElementById('view-class');return {slot:!!v.querySelector('.pu-slot-page'), bar:!!v.querySelector('.pu-daybar'), banner:!!v.querySelector('.pu-preview-banner'), quick:!!v.querySelector('#quickCheck')}})()")
+        if not r['slot'] or r['bar'] or r['banner'] or r['quick']: slot_bad.append((w, r))
+    check(not slot_bad, f'the {len(UNWRITTEN)} weeks still being written or open have their own page and no template lesson {slot_bad[:2]}')
 
     # ---- Day 1, week 1: work through the four steps ----
-    pg.evaluate("setYear('g9'); jump(1,1,'class')"); pg.wait_for_timeout(300)
+    pg.evaluate("setYear('g9'); jump(3,1,'class')"); pg.wait_for_timeout(300)
     pg.fill('#puHookText', 'I think about seven kilometres away'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(200)
     check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=0'), 'locking in the first idea ticks the Hook step')
     check(pg.evaluate("document.getElementById('puStage-hook').open"), 'a step just finished stays open, so its reveal can be read')
@@ -72,13 +80,13 @@ with sync_playwright() as pw:
     check(pg.locator('#puFinish [data-mark]').count() == 1 and 'All four steps are done' in pg.inner_text('#puFinish'), '"Mark class complete" appears once all four steps are done')
     pg.click('#puFinish [data-mark]'); pg.wait_for_timeout(250)
     check(pg.evaluate("state.done[key()]") is True and 'Class complete' in pg.inner_text('#puFinish'), 'the class is marked complete')
-    pg.evaluate("jump(1,2,'class')"); pg.wait_for_timeout(150); pg.evaluate("jump(1,1,'class')"); pg.wait_for_timeout(250)
+    pg.evaluate("jump(3,2,'class')"); pg.wait_for_timeout(150); pg.evaluate("jump(3,1,'class')"); pg.wait_for_timeout(250)
     check(pg.evaluate("[...document.querySelectorAll('details.pu-stage')].every(d=>!d.open)"), 'coming back to a finished day, its steps are folded away')
     pg.click('.pu-daybar [data-pu-goto="learn"]'); pg.wait_for_timeout(300)
     check(pg.evaluate("document.getElementById('puStage-learn').open"), 'the step bar opens a folded step')
 
     # ---- Day 3, week 1: one prediction card, week-specific question and values ----
-    pg.evaluate("jump(1,3,'class')"); pg.wait_for_timeout(500)
+    pg.evaluate("jump(3,3,'class')"); pg.wait_for_timeout(500)
     q = pg.inner_text('.pu-predict .question')
     check('Friction' in q and '3 N' in q and '6 N' in q and 'resultant force on the cart' in q, f'week 1 asks its own question: {q}')
     check(pg.evaluate("document.querySelector('#view-class [data-param=\"friction\"]').value") == '3', 'the friction slider starts at the value the question names')
@@ -96,9 +104,9 @@ with sync_playwright() as pw:
     check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=1'), 'testing the prediction ticks the Learn step')
 
     # ---- every week's Day 3 prediction runs and gives the intended answer ----
-    expected = {6: 'same', 18: 'same', 23: 'same', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 24: 'down', 34: 'down', 36: 'down', 32: 'up', 27: 'up'}
-    got = {1: 'down'}; broken = []; questions = {q}   # week 1 was tested above
-    for w in range(2, 37):
+    expected = {NEW[o]: v for o, v in {6: 'same', 18: 'same', 23: 'same', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 24: 'down', 34: 'down', 36: 'down', 32: 'up', 27: 'up'}.items()}
+    got = {3: 'down'}; broken = []; questions = {q}   # C1 (week 3) was tested above
+    for w in [x for x in PACKED if x != 3]:
         pg.evaluate(f"jump({w},3,'class')"); pg.wait_for_timeout(120)
         info = pg.evaluate("""(()=>{const pk=PU.currentPack(),pr=pk.prediction;return {control:pr.control,to:pr.to,q:document.querySelector('.pu-predict .question').innerText}})()""")
         questions.add(info['q'])
@@ -113,20 +121,20 @@ with sync_playwright() as pw:
     wrong = {w: (got.get(w), e) for w, e in expected.items() if got.get(w) != e}
     check(not wrong, f'predictions give the answers the packs explain {wrong}')
 
-    too_wide = pg.evaluate("""(()=>{const c=document.createElement('canvas').getContext('2d');c.font='700 14px system-ui, sans-serif';const out=[];for(let w=1;w<=36;w++){const t=PU.pack('g9',w).prediction.caption;if(!t||c.measureText(t).width>880)out.push(w)}return out})()""")
+    too_wide = pg.evaluate("""(()=>{const c=document.createElement('canvas').getContext('2d');c.font='700 14px system-ui, sans-serif';const out=[];for(const w of Object.values(PU.content().weeks).filter(p=>p.year==='g9').map(p=>p.week)){const t=PU.pack('g9',w).prediction.caption;if(!t||c.measureText(t).width>880)out.push(w)}return out})()""")
     check(not too_wide, f'every week has a caption that fits under its animation {too_wide}')
 
     # ---- Day 5 needs the exit check passed ----
-    pg.evaluate("jump(1,5,'class')"); pg.wait_for_timeout(200)
+    pg.evaluate("jump(3,5,'class')"); pg.wait_for_timeout(200)
     check('80%' not in pg.inner_text('#puFinish') and 'exit questions' in pg.inner_text('#puFinish'), 'Day 5 lists the exit check among the work to do')
 
     # ---- textbook tabs come from the pack (U2) ----
-    pk = pg.evaluate("(()=>{const p=PU.pack('g9',1);return {core:p.coreIdea.slice(0,30),steps:(p.chapter||p.explanation).length,eqs:(p.keyEquations||[]).length,mis:p.misconceptions.length,vocab:p.vocabulary.length,worked:p.workedExamples.map(w=>w.title)}})()")
-    pg.evaluate("jump(1,1,'book')"); pg.wait_for_timeout(150)
+    pk = pg.evaluate("(()=>{const p=PU.pack('g9',3);return {core:p.coreIdea.slice(0,30),steps:(p.chapter||p.explanation).length,eqs:(p.keyEquations||[]).length,mis:p.misconceptions.length,vocab:p.vocabulary.length,worked:p.workedExamples.map(w=>w.title)}})()")
+    pg.evaluate("jump(3,1,'book')"); pg.wait_for_timeout(150)
     def tab(t): pg.click(f'[data-booktab="{t}"]'); pg.wait_for_timeout(350); return pg.inner_text('#view-book')
     txt = tab('listen')
     parts = pg.locator('.pu-apart').count()
-    check(parts == 1 + pk['steps'] + pk['eqs'] + pk['mis'] + 1 and 'Scalars and vectors' in txt, f'audio lesson reads the pack in {parts} parts')
+    check(parts == 1 + pk['steps'] + pk['eqs'] + pk['mis'] + 1 and 'Distance, displacement, speed and velocity' in txt, f'audio lesson reads the pack in {parts} parts')
     say = pg.evaluate("(()=>{let said=[];window.speakParts=a=>{said=a};document.querySelector('[data-pu-speak=\"all\"]').click();return said})()")
     check(len(say) == parts and '$' not in ''.join(say) and '\\\\' not in ''.join(say), 'the voice gets plain words, with no TeX left in them')
     txt = tab('animate')
