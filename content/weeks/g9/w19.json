@@ -12,6 +12,7 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
     "en.conservation"
   ],
@@ -22,92 +23,510 @@
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can state the principle of conservation of energy."
+      "text": "I can state the law of conservation of energy and use it to follow energy between stores."
     },
     {
       "id": "o2",
-      "text": "I can use $mgh = \\tfrac12 mv^2$ to find speeds and heights when friction is negligible."
+      "text": "I can use $mgh = \\tfrac12 mv^2$ to find speeds and heights when friction is small enough to ignore."
     },
     {
       "id": "o3",
-      "text": "I can account for energy transferred by friction or air resistance."
+      "text": "I can account for the energy that friction and air resistance transfer to the surroundings as heat."
     },
     {
       "id": "o4",
-      "text": "I can explain why the speed at the bottom of a smooth slope doesn't depend on mass."
+      "text": "I can explain why the speed at the bottom of a smooth slope depends on neither the mass nor the shape of the slope."
     }
   ],
   "hook": {
-    "question": "A heavy ball and a light ball roll down the same smooth slide from the same height. Which one is moving faster at the bottom?",
-    "reveal": "Ignoring friction, they reach the bottom at the same speed. The heavy ball has more potential energy, but it also needs more kinetic energy for each m/s, and the mass cancels: $v = \\sqrt{2gh}$."
+    "question": "On every roller coaster, the first hill is the highest. Why can no later hill be taller than the first one? Write your answer before reading on.",
+    "reveal": "The car gets its energy from being hauled up the first hill. After that, nothing adds energy: gravitational energy and kinetic energy swap back and forth, while friction and air resistance steadily take some away as heat. So the car can never again climb as high as it started."
   },
-  "coreIdea": "Energy cannot be created or destroyed; it can only be transferred from one store to another. In a closed system the total energy stays the same.\n\nWhen something falls or slides down, its **gravitational potential energy** $mgh$ is transferred to **kinetic energy** $\\tfrac12 mv^2$. Without friction, $mgh = \\tfrac12 mv^2$, so $v = \\sqrt{2gh}$. With friction or air resistance, some energy is dissipated to the thermal store of the surroundings, so the speed at the bottom is lower: $mgh = \\tfrac12 mv^2 + E_{\\text{dissipated}}$.",
+  "coreIdea": "Energy cannot be created or destroyed; it can only move from one store to another, so the total stays the same. That is the **law of conservation of energy**. For a falling or sliding object with no friction, the gravitational energy it loses becomes kinetic energy: $mgh = \\tfrac12 mv^2$, so $v = \\sqrt{2gh}$, whatever its mass. Friction and air resistance move some energy into the surroundings as heat, where it spreads out and is hard to use again.",
   "explanation": [
-    "List the energy stores at the start and at the end.",
-    "Total energy at the start = total energy at the end (plus anything dissipated).",
-    "Without losses: $mgh = \\tfrac12 mv^2$. The mass cancels, so $v = \\sqrt{2gh}$ and $h = v^2/2g$.",
-    "With losses: energy dissipated = (energy at start) − (useful energy at end). It goes mainly into the thermal store of the object and its surroundings.",
-    "Energy is never 'used up'; it spreads out into stores where it is less useful, such as slightly warmer air."
+    "Energy cannot be created or destroyed, only moved between stores: the total stays the same.",
+    "Falling with no friction, gravitational energy becomes kinetic energy: $mgh = \\tfrac12 mv^2$.",
+    "So $v = \\sqrt{2gh}$, whatever the mass or the shape of a smooth slope.",
+    "A pendulum swaps gravitational and kinetic energy on every swing.",
+    "Friction and air resistance spread energy into the surroundings as heat."
   ],
   "keyEquations": [
     {
-      "tex": "mgh = \\tfrac12 mv^2",
-      "meaning": "No losses."
+      "tex": "E_{\\text{total}} = E_k + E_p = \\text{constant}",
+      "meaning": "With no friction or air resistance."
     },
     {
-      "tex": "v = \\sqrt{2gh}",
-      "meaning": "Speed after falling height $h$ from rest."
+      "tex": "mgh = \\tfrac12 mv^2 \\;\\Rightarrow\\; v = \\sqrt{2gh}",
+      "meaning": "Speed after falling a height $h$ from rest."
     },
     {
-      "tex": "E_{\\text{start}} = E_{\\text{end}} + E_{\\text{dissipated}}",
-      "meaning": "With friction or air resistance."
+      "tex": "E_p \\text{ lost} = E_k \\text{ gained} + \\text{heat}",
+      "meaning": "When friction acts."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Energy is used up when a moving ball slows down and stops.",
-      "whyWrong": "The energy is transferred, mainly to the thermal store of the ball, the floor and the air, and as sound. The total stays the same."
+      "claim": "Energy is used up, or destroyed, when things slow down and stop.",
+      "whyWrong": "Energy is never destroyed. A stopping car's kinetic energy warms its brakes and the air; it is still there, just spread out as heat."
     },
     {
       "id": "m2",
-      "claim": "A heavier object always reaches the bottom of a slope faster.",
-      "whyWrong": "Without friction, $mgh = \\tfrac12 mv^2$ and the mass cancels: every object reaches $v = \\sqrt{2gh}$."
+      "claim": "A heavier object reaches the bottom of a smooth slope faster.",
+      "whyWrong": "The mass cancels in $mgh = \\tfrac12 mv^2$. With no friction, heavy and light objects reach the bottom of the same slope at the same speed."
     },
     {
       "id": "m3",
-      "claim": "At the top of its swing, a pendulum has no energy.",
-      "whyWrong": "At the top it is momentarily at rest, so it has no kinetic energy, but its gravitational potential energy is at its maximum."
+      "claim": "A longer or more curved slope gives a different speed at the bottom, even when it is smooth.",
+      "whyWrong": "Only the height dropped matters on a smooth slope. A steep slide and a long winding one of the same height give the same speed at the bottom."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Energy is conserved",
+      "text": "In every change we have ever measured, the total energy before equals the total after. Energy cannot be created or destroyed; it can only be transferred from one store to another. This is the **law of conservation of energy**. When a moving car stops, its kinetic energy hasn't vanished: it has warmed the brakes, the tyres and the air. To follow any change, ask where the energy starts and where it ends up. Nobody has ever found an exception, and the law lets you solve problems without knowing every detail of how something moves."
+    },
+    {
+      "heading": "A falling ball",
+      "text": "Drop a 2.0 kg ball from 5.0 m. At the top it has $mgh = 98$ J of gravitational energy and no kinetic energy. As it falls, the gravitational store empties and the kinetic store fills, but, ignoring air resistance, the total stays 98 J. Halfway down it has 49 J of each; just before it lands, 98 J of kinetic energy. At any height, its gravitational energy is $mgh$ and its kinetic energy is whatever is left of the 98 J.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "label": "distance fallen (m)",
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 110,
+          "label": "energy (J)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                98
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                5,
+                98
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                98
+              ],
+              [
+                5,
+                98
+              ]
+            ],
+            "c": 3,
+            "dash": true
+          },
+          {
+            "text": "gravitational",
+            "at": [
+              0.2,
+              42
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "kinetic",
+            "at": [
+              3.6,
+              42
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "total, 98 J",
+            "at": [
+              0.3,
+              104
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Two straight lines crossing: gravitational energy falling from 98 J to 0 and kinetic energy rising from 0 to 98 J as the ball falls 5 m. A dashed flat line at 98 J shows the total.",
+        "caption": "As the ball falls, gravitational energy becomes kinetic energy; the total stays at 98 J.",
+        "w": 300,
+        "h": 210
+      }
+    },
+    {
+      "heading": "Speed from height",
+      "text": "With no friction, the energy lost equals the energy gained: $mgh = \\tfrac12 mv^2$. The mass cancels, so $v = \\sqrt{2gh}$: a heavy and a light ball dropped from the same height land at the same speed. The shape of a smooth slope doesn't matter either: a steep slide and a long, winding one of the same height give the same speed at the bottom. Try changing the height below.",
+      "explore": {
+        "params": [
+          {
+            "id": "h",
+            "label": "Height",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.5,
+            "value": 2,
+            "unit": "m"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -1.4,
+            -0.6,
+            8.6,
+            5.4
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6.6,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  0,
+                  "=h"
+                ],
+                [
+                  "=1.2*h",
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 3
+            },
+            {
+              "dot": [
+                0.2,
+                "=h+0.25"
+              ],
+              "c": 1
+            },
+            {
+              "arrow": [
+                [
+                  -0.3,
+                  0
+                ],
+                [
+                  -0.3,
+                  "=h"
+                ]
+              ],
+              "c": 2,
+              "label": "h",
+              "at": "mid",
+              "dx": -14
+            },
+            {
+              "arrow": [
+                [
+                  "=1.2*h+0.2",
+                  0.3
+                ],
+                [
+                  "=1.2*h+0.2+0.15*sqrt(2*9.8*h)",
+                  0.3
+                ]
+              ],
+              "c": 1,
+              "label": "v",
+              "at": "end",
+              "dy": -12
+            }
+          ],
+          "alt": "A straight smooth slope whose top follows the height slider, with a ball at the top and an arrow at the bottom whose length follows the speed.",
+          "w": 300,
+          "h": 220
+        },
+        "readout": [
+          {
+            "label": "Speed at the bottom",
+            "expr": "sqrt(2*9.8*h)",
+            "unit": "m/s"
+          }
+        ],
+        "title": "Height and speed",
+        "text": "Four times the height gives only twice the speed: $v = \\sqrt{2gh}$."
+      }
+    },
+    {
+      "heading": "The pendulum",
+      "text": "A pendulum swings energy back and forth. At each end of its swing it stops for an instant: all its energy is gravitational. At the bottom it moves fastest: its gravitational energy has become kinetic. Without friction it would rise to exactly its starting height on each side, for ever. A child on a swing feels this: almost weightless for an instant at the top, rushing fastest past the bottom. A push at the right moment adds energy, which is the only way she can swing higher.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -5.2,
+          -3.4,
+          5.2,
+          0.6
+        ],
+        "items": [
+          {
+            "dot": [
+              0,
+              0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                -1.67,
+                -1.99
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -2.6
+              ]
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                1.67,
+                -1.99
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "dot": [
+              -1.67,
+              -1.99
+            ],
+            "c": 2
+          },
+          {
+            "dot": [
+              0,
+              -2.6
+            ],
+            "c": 1
+          },
+          {
+            "dot": [
+              1.67,
+              -1.99
+            ],
+            "c": 2
+          },
+          {
+            "text": "all gravitational",
+            "at": [
+              -1.95,
+              -1.75
+            ],
+            "c": 2,
+            "anchor": "end"
+          },
+          {
+            "text": "all gravitational",
+            "at": [
+              1.95,
+              -1.75
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "all kinetic",
+            "at": [
+              0,
+              -3.1
+            ],
+            "c": 1,
+            "anchor": "middle"
+          }
+        ],
+        "alt": "A pendulum from a pivot, drawn at the left end of its swing, at the bottom and at the right end. Both ends are marked all gravitational; the bottom is marked all kinetic.",
+        "caption": "At the ends the bob stops: all gravitational. At the bottom it is fastest: all kinetic.",
+        "w": 320,
+        "h": 125
+      }
+    },
+    {
+      "heading": "Where does the energy go?",
+      "text": "Real pendulums slow down, and bouncing balls bounce lower. Friction and air resistance do negative work, moving energy into the **thermal** store of the surroundings: the air, the pivot, the ball and the floor warm up a tiny bit, and a little leaves as sound. The total is still conserved, but the energy is now spread thinly, and it can't easily be gathered back: we say it has been **dissipated**. That is why a roller coaster's later hills must be lower than the first."
     }
   ],
   "workedExamples": [
     {
-      "title": "A dropped ball",
-      "situation": "A ball is dropped from 5 m. How fast is it moving just before it lands? Ignore air resistance. Take g = 9.8 m/s².",
+      "title": "A falling apple",
+      "situation": "An apple falls 2.5 m from a branch. Ignoring air resistance, how fast is it moving as it reaches the ground?",
       "steps": [
-        "$v = \\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 5}$.",
-        "$= \\sqrt{98} \\approx 9.9$ m/s."
+        {
+          "kind": "plan",
+          "text": "Gravitational energy becomes kinetic energy: $mgh = \\tfrac12 mv^2$."
+        },
+        {
+          "kind": "choose",
+          "text": "The mass cancels: $v = \\sqrt{2gh}$."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = \\sqrt{2 \\times 9.8 \\times 2.5} = \\sqrt{49} = 7.0$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "The apple's mass wasn't needed: a heavier apple would land at the same speed."
+        }
       ],
-      "answer": "About 9.9 m/s"
+      "answer": "7.0 m/s",
+      "commonSlip": "Forgetting the square root and giving 49 m/s."
     },
     {
-      "title": "A roller coaster",
-      "situation": "A roller-coaster car moves at 20 m/s at the bottom of a dip. Ignoring friction, how high can it climb?",
+      "title": "An energy table",
+      "situation": "A 2.0 kg ball is dropped from 5.0 m. Ignoring air resistance, what are its gravitational and kinetic energies 3.0 m above the ground?",
       "steps": [
-        "$\\tfrac12 mv^2 = mgh$, so $h = v^2/2g$.",
-        "$h = 400/19.6 \\approx 20.4$ m."
+        {
+          "kind": "plan",
+          "text": "Find the total at the top, then the gravitational energy at 3.0 m; the rest is kinetic."
+        },
+        {
+          "kind": "choose",
+          "text": "Total $= mgh = 2.0 \\times 9.8 \\times 5.0 = 98$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "At 3.0 m: $E_p = 2.0 \\times 9.8 \\times 3.0 = 58.8$ J, so $E_k = 98 - 58.8 = 39.2$ J."
+        },
+        {
+          "kind": "check",
+          "text": "$58.8 + 39.2 = 98$ J: the total is unchanged, as it must be."
+        }
       ],
-      "answer": "About 20 m"
+      "answer": "58.8 J gravitational, 39.2 J kinetic"
     },
     {
       "title": "A sledge with friction",
-      "situation": "A 40 kg sledge slides down a 10 m high hill from rest and reaches the bottom at 12 m/s. How much energy was dissipated?",
+      "situation": "A 40 kg sledge starts at rest at the top of a hill 6.0 m high and reaches the bottom at 9.0 m/s. How much energy went to the surroundings as heat?",
       "steps": [
-        "Start: $mgh = 40 \\times 9.8 \\times 10 = 3920$ J.",
-        "End: $\\tfrac12 \\times 40 \\times 144 = 2880$ J.",
-        "Dissipated: $3920 - 2880 = 1040$ J."
+        {
+          "kind": "plan",
+          "text": "Gravitational energy lost = kinetic energy gained + heat."
+        },
+        {
+          "kind": "choose",
+          "text": "Lost: $40 \\times 9.8 \\times 6.0 = 2352$ J. Gained: $\\tfrac12 \\times 40 \\times 9.0^2 = 1620$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "Heat $= 2352 - 1620 = 732$ J."
+        },
+        {
+          "kind": "check",
+          "text": "Without friction it would reach $\\sqrt{2 \\times 9.8 \\times 6.0} \\approx 10.8$ m/s; 9.0 m/s is less, as expected."
+        }
       ],
-      "answer": "1040 J"
+      "answer": "About 730 J",
+      "commonSlip": "Saying the missing energy was destroyed."
+    },
+    {
+      "title": "How high does it swing?",
+      "situation": "A pendulum bob passes through its lowest point at 2.0 m/s. Ignoring friction, how high above that point does it rise?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "At the top of its swing it stops: all its kinetic energy is gravitational."
+        },
+        {
+          "kind": "choose",
+          "text": "$\\tfrac12 mv^2 = mgh$, and the mass cancels."
+        },
+        {
+          "kind": "choose",
+          "text": "$h = v^2/2g = 2.0^2/(2 \\times 9.8)$."
+        },
+        {
+          "kind": "solve",
+          "text": "$h = 4.0/19.6 \\approx 0.20$ m."
+        },
+        {
+          "kind": "check",
+          "text": "A bob that passes the bottom twice as fast would rise four times as high."
+        }
+      ],
+      "answer": "About 0.20 m",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w10-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.conservation",
+          "outcome": "o2",
+          "prompt": "Finish the calculation: how high does the bob rise?",
+          "answer": {
+            "value": 0.204,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "2^2/(2*9.8)",
+          "hints": [
+            "$h = v^2/2g$.",
+            "$v^2 = 4.0$.",
+            "$2g = 19.6$.",
+            "$4.0/19.6 \\approx 0.20$ m."
+          ],
+          "solution": "$h = 4.0/19.6 \\approx 0.20$ m."
+        }
+      }
     }
   ],
   "problems": [
@@ -117,40 +536,240 @@
       "difficulty": 1,
       "topic": "en.conservation",
       "outcome": "o1",
-      "prompt": "Which statement is the principle of conservation of energy?",
+      "prompt": "Which statement is the law of conservation of energy?",
       "options": [
         {
-          "text": "Energy cannot be created or destroyed, only transferred between stores",
+          "text": "Energy can't be made or destroyed, only moved between stores",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: the total stays the same in any change."
         },
         {
-          "text": "Energy is used up when things stop moving",
-          "feedback": "It's transferred, not used up.",
-          "misconception": "Energy is used up when a moving ball slows down and stops."
+          "text": "Energy is slowly used up whenever anything moves",
+          "feedback": "Energy is never used up: it ends up in other stores.",
+          "misconception": "Energy is used up, or destroyed, when things slow down and stop."
         },
         {
-          "text": "Kinetic energy always equals potential energy",
-          "feedback": "Only their total is conserved."
+          "text": "Kinetic energy always stays the same in any change",
+          "feedback": "Kinetic energy can change; it is the total that stays the same."
         },
         {
-          "text": "Energy is conserved only when there is no friction",
-          "feedback": "Friction transfers energy to thermal stores, but the total is still conserved."
+          "text": "Energy can be made by machines but never destroyed",
+          "feedback": "No machine can make energy; it only transfers it."
         }
       ],
       "hints": [
-        "Does friction destroy energy, or move it somewhere?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What happens to the total energy in any change?",
+        "It stays the same.",
+        "Can energy be created? Destroyed?",
+        "Neither: it only moves between stores."
       ],
-      "solution": "Energy is never created or destroyed."
+      "solution": "Energy can't be created or destroyed, only transferred: the total stays constant.",
+      "day": 1
     },
     {
       "id": "g9-w10-p2",
       "type": "numeric",
       "difficulty": 1,
       "topic": "en.conservation",
+      "outcome": "o1",
+      "prompt": "A ball has 30 J of gravitational energy and no kinetic energy at the top of a smooth slope. Partway down, its gravitational energy is 12 J. How much kinetic energy does it have there?",
+      "answer": {
+        "value": 18,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "30-12",
+      "hints": [
+        "The total energy stays 30 J.",
+        "Kinetic + gravitational = 30 J.",
+        "$30 - 12$.",
+        "18 J."
+      ],
+      "solution": "Total 30 J, so $E_k = 30 - 12 = 18$ J.",
+      "day": 1
+    },
+    {
+      "id": "g9-w10-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.conservation",
+      "outcome": "o1",
+      "prompt": "At one moment a falling stone has 12 J of gravitational energy and 28 J of kinetic energy. Ignoring air resistance, how much kinetic energy does it have just before it lands?",
+      "answer": {
+        "value": 40,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "12+28",
+      "hints": [
+        "Find the total energy.",
+        "$12 + 28 = 40$ J.",
+        "Just before it lands, all of it is kinetic.",
+        "40 J."
+      ],
+      "solution": "The total, 40 J, is all kinetic just before landing.",
+      "day": 1
+    },
+    {
+      "id": "g9-w10-p4",
+      "type": "multi",
+      "prompt": "A 2.0 kg ball is dropped from 4.0 m. The table gives its gravitational energy at different heights. Ignore air resistance.",
+      "table": {
+        "columns": [
+          [
+            "Height",
+            "m"
+          ],
+          [
+            "Gravitational energy",
+            "J"
+          ]
+        ],
+        "rows": [
+          [
+            4.0,
+            78.4
+          ],
+          [
+            3.0,
+            58.8
+          ],
+          [
+            2.0,
+            39.2
+          ],
+          [
+            1.0,
+            19.6
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "day": 1,
+      "parts": [
+        {
+          "id": "g9-w10-p4a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.conservation",
+          "outcome": "o1",
+          "prompt": "What is its kinetic energy 1.0 m above the ground?",
+          "answer": {
+            "value": 58.8,
+            "unit": "J",
+            "tolerance": 0.02
+          },
+          "check": "78.4-19.6",
+          "hints": [
+            "The total is the gravitational energy at the top: 78.4 J.",
+            "At 1.0 m, the gravitational energy is 19.6 J.",
+            "Kinetic = total − gravitational.",
+            "$78.4 - 19.6 = 58.8$ J."
+          ],
+          "solution": "$E_k = 78.4 - 19.6 = 58.8$ J."
+        },
+        {
+          "id": "g9-w10-p4b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.conservation",
+          "outcome": "o2",
+          "prompt": "How fast is it moving 1.0 m above the ground?",
+          "answer": {
+            "value": 7.67,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "sqrt(2*58.8/2)",
+          "hints": [
+            "Use $E_k = \\tfrac12 mv^2$ with $E_k = 58.8$ J.",
+            "$\\tfrac12 \\times 2.0 \\times v^2 = 58.8$.",
+            "$v^2 = 58.8$.",
+            "$v \\approx 7.7$ m/s."
+          ],
+          "solution": "$v^2 = 58.8$, so $v \\approx 7.7$ m/s."
+        }
+      ]
+    },
+    {
+      "id": "g9-w10-p5",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o1",
+      "prompt": "A pendulum is pulled to one side and released. Put the stages of its energy story in order.",
+      "items": [
+        "Still at one side: all its energy is gravitational",
+        "Swinging down: gravitational energy becomes kinetic",
+        "At the bottom: moving fastest, mostly kinetic",
+        "Swinging up: kinetic energy becomes gravitational",
+        "Still at the other side, a little lower than it started"
+      ],
+      "hints": [
+        "Where is the bob when it is momentarily still?",
+        "At the ends of its swing.",
+        "Where is it fastest?",
+        "At the bottom; friction makes each swing a little lower."
+      ],
+      "solution": "Gravitational → kinetic (fastest at the bottom) → gravitational, a little lower each time.",
+      "day": 1
+    },
+    {
+      "id": "g9-w10-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.conservation",
       "outcome": "o2",
-      "prompt": "A ball is dropped from 3.2 m. How fast is it moving just before it lands? Ignore air resistance. Take g = 9.8 m/s².",
+      "prompt": "A 500 kg roller-coaster car starts at rest on top of a 40 m hill. Ignoring friction, how fast is it moving when it is 15 m above the ground?",
+      "answer": {
+        "value": 22.1,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*9.8*25)",
+      "hints": [
+        "Only the height dropped counts: $40 - 15 = 25$ m.",
+        "$mg \\times 25 = \\tfrac12 mv^2$: the mass cancels.",
+        "$v = \\sqrt{2 \\times 9.8 \\times 25}$.",
+        "About 22 m/s."
+      ],
+      "solution": "It has dropped 25 m, so $v = \\sqrt{2 \\times 9.8 \\times 25} \\approx 22$ m/s.",
+      "day": 1,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w10-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.conservation",
+      "outcome": "o2",
+      "prompt": "A ball is thrown straight down from a 10 m high window at 5.0 m/s. Ignoring air resistance, how fast does it hit the ground?",
+      "answer": {
+        "value": 14.9,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(5^2+2*9.8*10)",
+      "hints": [
+        "It starts with kinetic energy as well as gravitational energy.",
+        "For each kilogram: $\\tfrac12 v^2 = \\tfrac12 \\times 5.0^2 + 9.8 \\times 10$.",
+        "$v^2 = 25 + 196 = 221$.",
+        "$v \\approx 14.9$ m/s."
+      ],
+      "solution": "$v^2 = 5.0^2 + 2 \\times 9.8 \\times 10 = 221$, so $v \\approx 14.9$ m/s.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w10-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.conservation",
+      "outcome": "o2",
+      "prompt": "A child slides down a smooth slide 3.2 m high. Ignoring friction, how fast is she going at the bottom?",
       "answer": {
         "value": 7.92,
         "unit": "m/s",
@@ -158,95 +777,105 @@
       },
       "check": "sqrt(2*9.8*3.2)",
       "hints": [
-        "$mgh = \\tfrac12 mv^2$.",
-        "$v = \\sqrt{2gh}$.",
-        "$\\sqrt{2 \\times 9.8 \\times 3.2} = \\sqrt{62.7}$.",
+        "Use $v = \\sqrt{2gh}$.",
+        "$2 \\times 9.8 \\times 3.2 = 62.7$.",
+        "Take the square root.",
         "About 7.9 m/s."
       ],
-      "solution": "$v = \\sqrt{2gh} \\approx 7.9$ m/s."
+      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 3.2} \\approx 7.9$ m/s.",
+      "day": 2
     },
     {
-      "id": "g9-w10-p3",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "en.conservation",
-      "outcome": "o2",
-      "prompt": "A skateboarder moving at 7 m/s rolls up a smooth ramp. How high does she rise? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 2.5,
-        "unit": "m",
-        "tolerance": 0.02
-      },
-      "check": "7^2/(2*9.8)",
-      "hints": [
-        "$\\tfrac12 mv^2 = mgh$.",
-        "$h = v^2/2g$.",
-        "$49/19.6$.",
-        "2.5 m."
-      ],
-      "solution": "h = 49/19.6 = 2.5 m."
-    },
-    {
-      "id": "g9-w10-p4",
+      "id": "g9-w10-p9",
       "type": "numeric",
       "difficulty": 2,
       "topic": "en.conservation",
-      "outcome": "o3",
-      "prompt": "A 0.5 kg ball falls from 10 m and hits the ground at 12 m/s. How much energy was transferred by air resistance? Take g = 9.8 m/s².",
+      "outcome": "o2",
+      "prompt": "From what height must a ball be dropped to hit the ground at 10 m/s? Ignore air resistance.",
       "answer": {
-        "value": 13,
-        "unit": "J",
+        "value": 5.1,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "0.5*9.8*10 - 0.5*0.5*12^2",
+      "check": "10^2/(2*9.8)",
       "hints": [
-        "Energy at the start: $mgh$.",
-        "$0.5 \\times 9.8 \\times 10 = 49$ J.",
-        "Energy at the end: $\\tfrac12 \\times 0.5 \\times 144 = 36$ J.",
-        "49 − 36 = 13 J."
+        "Rearrange $v = \\sqrt{2gh}$ for $h$.",
+        "$h = v^2/2g$.",
+        "$100/19.6$.",
+        "About 5.1 m."
       ],
-      "solution": "49 J − 36 J = 13 J."
+      "solution": "$h = 10^2/(2 \\times 9.8) \\approx 5.1$ m.",
+      "day": 2
     },
     {
-      "id": "g9-w10-p5",
+      "id": "g9-w10-p10",
       "type": "choice",
       "difficulty": 2,
       "topic": "en.conservation",
       "outcome": "o4",
-      "prompt": "A 1 kg ball and a 5 kg ball are dropped from the same height, with no air resistance. Just before landing:",
+      "prompt": "A water park has a steep straight slide and a long winding slide, both 8 m high and both very smooth. Which gives the faster speed at the bottom?",
       "options": [
         {
-          "text": "Both have the same speed; the 5 kg ball has 5 times the kinetic energy",
+          "text": "They give the same speed",
           "correct": true,
-          "feedback": "Yes: speed is $\\sqrt{2gh}$ for both; energy is proportional to mass."
+          "feedback": "Yes: on smooth slides only the height dropped matters."
         },
         {
-          "text": "The 5 kg ball is faster",
-          "feedback": "Mass cancels in $mgh = \\tfrac12 mv^2$.",
-          "misconception": "A heavier object always reaches the bottom of a slope faster."
+          "text": "The steep straight slide, as it drops more quickly",
+          "feedback": "It gets there sooner, but not faster.",
+          "misconception": "A longer or more curved slope gives a different speed at the bottom, even when it is smooth."
         },
         {
-          "text": "Both have the same kinetic energy",
-          "feedback": "The heavier ball started with 5 times the potential energy."
+          "text": "The long winding slide, as it lasts longer",
+          "feedback": "A longer ride doesn't add energy.",
+          "misconception": "A longer or more curved slope gives a different speed at the bottom, even when it is smooth."
         },
         {
-          "text": "The 1 kg ball is faster",
-          "feedback": "Mass cancels."
+          "text": "It depends on which rider is heavier",
+          "feedback": "The mass cancels.",
+          "misconception": "A heavier object reaches the bottom of a smooth slope faster."
         }
       ],
       "hints": [
-        "What does $v = \\sqrt{2gh}$ depend on?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What energy does each rider lose?",
+        "$mgh$, with the same height.",
+        "Where does it all go on a smooth slide?",
+        "Into kinetic energy: the same speed, $\\sqrt{2gh}$."
       ],
-      "solution": "Same speed; kinetic energy proportional to mass."
+      "solution": "Same height dropped, same speed at the bottom: about 12.5 m/s.",
+      "day": 2
     },
     {
-      "id": "g9-w10-p6",
-      "type": "numeric",
-      "difficulty": 3,
+      "id": "g9-w10-p11",
+      "type": "spot",
+      "difficulty": 2,
       "topic": "en.conservation",
       "outcome": "o2",
-      "prompt": "A pendulum bob is pulled aside until it is 0.2 m above its lowest point, then released. How fast does it move at the bottom? Take g = 9.8 m/s².",
+      "prompt": "Kavya finds the speed of a ball dropped from 5.0 m. Which line is wrong?",
+      "lines": [
+        "Energy lost: $mgh$; energy gained: $\\tfrac12 mv^2$.",
+        "So $mgh = \\tfrac12 mv^2$, and $v^2 = 2gh$.",
+        "$v = 2gh = 2 \\times 9.8 \\times 5.0$.",
+        "$v = 98$ m/s."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 forgets the square root: $v^2 = 98$, so $v = \\sqrt{98} \\approx 9.9$ m/s.",
+      "hints": [
+        "Check each step against the one before.",
+        "Line 2 gives $v^2$, not $v$.",
+        "What must you do to $v^2$ to get $v$?",
+        "Line 3: $v = \\sqrt{2gh} \\approx 9.9$ m/s."
+      ],
+      "solution": "Line 3: take the square root; $v \\approx 9.9$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w10-p12",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.conservation",
+      "outcome": "o2",
+      "prompt": "A pendulum bob is pulled aside so that it is 0.20 m above its lowest point, then released. How fast does it pass through the lowest point?",
       "answer": {
         "value": 1.98,
         "unit": "m/s",
@@ -254,55 +883,400 @@
       },
       "check": "sqrt(2*9.8*0.2)",
       "hints": [
-        "Only the change in height matters, not the length of the string.",
-        "$v = \\sqrt{2gh}$ with $h = 0.2$ m.",
-        "$\\sqrt{3.92}$.",
-        "About 1.98 m/s."
+        "Use $v = \\sqrt{2gh}$.",
+        "$2 \\times 9.8 \\times 0.20 = 3.92$.",
+        "Take the square root.",
+        "About 2.0 m/s."
       ],
-      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 0.2} \\approx 1.98$ m/s."
+      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 0.20} \\approx 2.0$ m/s.",
+      "day": 2
     },
     {
-      "id": "g9-w10-p7",
-      "type": "spot",
-      "difficulty": 2,
+      "id": "g9-w10-p13",
+      "type": "numeric",
+      "difficulty": 3,
       "topic": "en.conservation",
       "outcome": "o2",
-      "prompt": "Which line of this working is wrong? \"How fast is a roller coaster moving after dropping 20 m from rest? Ignore friction.\"",
-      "lines": [
-        "At the top: $E_p = mgh$ and $E_k = 0$.",
-        "At the bottom, all the potential energy has become kinetic energy.",
-        "So $mgh = \\tfrac12 mv^2$, giving $v = 2gh$.",
-        "With $h = 20$ m, $v = 392$ m/s."
-      ],
-      "wrong": 2,
-      "feedback": "Solving $mgh = \\tfrac12 mv^2$ gives $v^2 = 2gh$, so $v = \\sqrt{2gh} \\approx 19.8$ m/s. The square root was missed; 392 m/s (faster than sound) was the warning sign.",
+      "prompt": "A 0.50 kg ball is thrown straight up at 12 m/s from a balcony 2.0 m above the ground. It rises, falls past the balcony and lands. Ignoring air resistance, how fast does it hit the ground?",
+      "answer": {
+        "value": 13.5,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(12^2+2*9.8*2)",
       "hints": [
-        "Rearrange $gh = \\tfrac12 v^2$ carefully.",
-        "Is 392 m/s a sensible answer for a roller coaster?"
+        "Energy doesn't care about the route: compare the start and the landing.",
+        "Start, for each kilogram: $\\tfrac12 \\times 12^2 + 9.8 \\times 2.0$.",
+        "Landing: $\\tfrac12 v^2$, so $v^2 = 144 + 39.2 = 183.2$.",
+        "$v \\approx 13.5$ m/s."
       ],
-      "solution": "Line 3: $v = \\sqrt{2gh}$."
+      "solution": "$v^2 = 12^2 + 2 \\times 9.8 \\times 2.0 = 183.2$, so $v \\approx 13.5$ m/s.",
+      "day": 2,
+      "tier": "advanced"
     },
     {
-      "id": "g9-w10-p8",
+      "id": "g9-w10-p14",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.conservation",
+      "outcome": "o4",
+      "prompt": "Ignoring air resistance, a 1 kg ball and a 5 kg ball dropped from the same height land at the same speed. Explain why, using energy.",
+      "model": "The 5 kg ball loses five times as much gravitational energy, $mgh$, as the 1 kg ball. But it also needs five times as much kinetic energy, $\\tfrac12 mv^2$, to reach any given speed. Setting $mgh = \\tfrac12 mv^2$, the mass cancels: $v = \\sqrt{2gh}$ for both. So they land at the same speed.",
+      "rubric": [
+        "Says the heavier ball loses more gravitational energy.",
+        "Says it also needs more kinetic energy for the same speed.",
+        "Shows the mass cancels in $mgh = \\tfrac12 mv^2$.",
+        "Concludes $v = \\sqrt{2gh}$ for both."
+      ],
+      "hints": [
+        "How much gravitational energy does each ball lose?",
+        "How much kinetic energy does each need to reach a speed $v$?",
+        "Both depend on the mass in the same way.",
+        "So what happens to the mass in $mgh = \\tfrac12 mv^2$?"
+      ],
+      "solution": "More energy lost, but more needed: the mass cancels, so $v = \\sqrt{2gh}$ for both.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w10-p15",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o3",
+      "prompt": "In the model, set the start height to 5 m and the energy loss to 20%. Only 80% of the gravitational energy becomes kinetic energy. Work out the speed at the bottom, then check the model.",
+      "answer": {
+        "value": 8.85,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(0.8*2*9.8*5)",
+      "hints": [
+        "For each kilogram, the gravitational energy is $9.8 \\times 5 = 49$ J.",
+        "80% of it becomes kinetic: 39.2 J.",
+        "$\\tfrac12 v^2 = 39.2$, so $v^2 = 78.4$.",
+        "$v \\approx 8.9$ m/s, as the model shows."
+      ],
+      "solution": "$\\tfrac12 v^2 = 0.80 \\times 49 = 39.2$, so $v \\approx 8.9$ m/s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w10-p16",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o3",
+      "prompt": "Set the energy loss to 30% and watch the ball roll back and forth for a while. What happens?",
+      "options": [
+        {
+          "text": "It rises a little lower each time, as the heat bar grows",
+          "correct": true,
+          "feedback": "Yes: each trip moves more energy to the surroundings."
+        },
+        {
+          "text": "It rises to the same height each time, for ever",
+          "feedback": "That only happens with no energy loss at all."
+        },
+        {
+          "text": "It stops at once, because its energy is used up",
+          "feedback": "Energy isn't used up; it moves gradually into heat.",
+          "misconception": "Energy is used up, or destroyed, when things slow down and stop."
+        },
+        {
+          "text": "It rises higher each time, as it builds up speed",
+          "feedback": "Nothing adds energy to the ball."
+        }
+      ],
+      "hints": [
+        "What happens to the grey bar as the ball rolls?",
+        "It grows: more energy has gone to heat.",
+        "What does that leave for the ball?",
+        "Less each time: so it rises lower and lower."
+      ],
+      "solution": "Each trip moves more energy into heat, so the ball rises lower each time.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w10-p17",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o3",
+      "prompt": "A 30 kg child slides down a 4.0 m high slide from rest and reaches the bottom at 6.0 m/s. How much energy went to the surroundings as heat?",
+      "answer": {
+        "value": 636,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "30*9.8*4-0.5*30*6^2",
+      "hints": [
+        "Gravitational energy lost: $30 \\times 9.8 \\times 4.0 = 1176$ J.",
+        "Kinetic energy gained: $\\tfrac12 \\times 30 \\times 36 = 540$ J.",
+        "The difference went to heat.",
+        "$1176 - 540 = 636$ J."
+      ],
+      "solution": "Heat $= 1176 - 540 = 636$ J.",
+      "day": 3
+    },
+    {
+      "id": "g9-w10-p18",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o3",
+      "prompt": "Why can no hill on a roller coaster be higher than the first one?",
+      "options": [
+        {
+          "text": "Friction and air resistance keep taking energy away",
+          "correct": true,
+          "feedback": "Yes: with no motor to add energy, the car can never regain its starting height."
+        },
+        {
+          "text": "The car's energy is destroyed bit by bit on each hill",
+          "feedback": "Energy isn't destroyed; it goes into the surroundings as heat.",
+          "misconception": "Energy is used up, or destroyed, when things slow down and stop."
+        },
+        {
+          "text": "A heavier car would be needed to climb a higher hill",
+          "feedback": "The mass cancels out.",
+          "misconception": "A heavier object reaches the bottom of a smooth slope faster."
+        },
+        {
+          "text": "The car goes too slowly on later hills to climb them",
+          "feedback": "Speed comes from height; the car has less energy, not just less speed."
+        }
+      ],
+      "hints": [
+        "Where does the car's energy come from?",
+        "Being hauled up the first hill.",
+        "Does anything add energy after that?",
+        "No, and friction keeps removing some."
+      ],
+      "solution": "Nothing adds energy after the first hill, and friction keeps removing some.",
+      "day": 3
+    },
+    {
+      "id": "g9-w10-p19",
       "type": "explain",
       "difficulty": 2,
       "topic": "en.conservation",
-      "outcome": "o4",
-      "prompt": "Explain why the speed at the bottom of a frictionless slide does not depend on the mass of the person sliding.",
-      "model": "The potential energy at the top is $mgh$, which is proportional to the mass. The kinetic energy at the bottom is $\\tfrac12 mv^2$, which is also proportional to the mass. Setting them equal, the mass cancels: $v = \\sqrt{2gh}$. A heavier child has more energy, but also needs more energy for each m/s of speed, so everyone reaches the same speed.",
+      "outcome": "o3",
+      "prompt": "A ball dropped onto a hard floor bounces lower each time, then stops. Where has its energy gone? Is energy still conserved?",
+      "model": "Each bounce squashes the ball and the floor, and they don't spring back perfectly: some energy warms the ball and the floor. Some goes into sound, which also ends up as heat, and air resistance warms the air. Energy is still conserved: all the gravitational energy the ball started with is now in the thermal store of the ball, the floor and the air, spread out too thinly to be useful.",
       "rubric": [
-        "Potential energy is proportional to mass.",
-        "Kinetic energy is also proportional to mass.",
-        "Setting them equal, the mass cancels.",
-        "The speed $v = \\sqrt{2gh}$ depends only on the height."
+        "Says energy warms the ball and the floor at each bounce.",
+        "Mentions sound and/or air resistance.",
+        "Says energy is still conserved.",
+        "Says it ends up spread out as heat in the surroundings."
       ],
       "hints": [
-        "Write the potential energy at the top.",
-        "Write the kinetic energy at the bottom.",
-        "Set them equal. What happens to $m$?",
-        "$v = \\sqrt{2gh}$."
+        "What happens to the ball and floor at each bounce?",
+        "What do you hear?",
+        "What does air resistance do?",
+        "Where is the energy now, and has any been destroyed?"
       ],
-      "solution": "Mass cancels in $mgh = \\tfrac12 mv^2$."
+      "solution": "Into heat in the ball, floor and air (some via sound): conserved, but spread out.",
+      "day": 3
+    },
+    {
+      "id": "g9-w10-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.conservation",
+      "outcome": "o3",
+      "prompt": "The 30 kg child's slide is 8.0 m long, and 636 J went to heat on the way down. What was the average friction force on her?",
+      "answer": {
+        "value": 79.5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "636/8",
+      "hints": [
+        "Friction's work along the slide turned into heat.",
+        "Work = force × distance: $F \\times 8.0 = 636$.",
+        "$F = 636/8.0$.",
+        "About 80 N."
+      ],
+      "solution": "$F = 636/8.0 \\approx 80$ N.",
+      "day": 3,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w10-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.conservation",
+      "outcome": "o2",
+      "prompt": "A pendulum bob is released 0.45 m above its lowest point. Ignoring friction, how high above the lowest point is it when its speed is half its speed at the bottom?",
+      "answer": {
+        "value": 0.3375,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.45-0.45/4",
+      "hints": [
+        "At the bottom, all 0.45 m worth of energy is kinetic.",
+        "Half the speed means a quarter of the kinetic energy.",
+        "So three quarters is gravitational: $0.75 \\times 0.45$.",
+        "About 0.34 m."
+      ],
+      "solution": "Half the speed is a quarter of the kinetic energy, so the bob is at $0.75 \\times 0.45 \\approx 0.34$ m.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w10-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o2",
+      "prompt": "Use your own table: plot the speed squared (up) against the height (across) and find the gradient of the best straight line through the origin. With no energy losses it would be $2g = 19.6$. What is yours?",
+      "answer": {
+        "value": 17.6,
+        "unit": "m/s^2",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot $v^2$ on the vertical axis and the height on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = $v^2/h$, from the line.",
+        "The gradient is {value} m/s²."
+      ],
+      "solution": "From the data, the gradient is {value} m/s², a little less than $2g = 19.6$ m/s²: some energy went to heat on the way down.",
+      "day": 4
+    },
+    {
+      "id": "g9-w10-p23",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o2",
+      "prompt": "Two students time the car over the same 0.50 m. A stopwatch gives 0.32 s, 0.25 s and 0.29 s; a light gate gives 0.281 s, 0.283 s and 0.282 s. Which statement is true?",
+      "options": [
+        {
+          "text": "The light gate's times are more precise: closer together",
+          "correct": true,
+          "feedback": "Yes: precision is about how close repeat readings are."
+        },
+        {
+          "text": "The stopwatch's times are more precise: they vary more",
+          "feedback": "Readings that vary more are less precise."
+        },
+        {
+          "text": "Both are equally precise, as they have similar means",
+          "feedback": "Similar means don't make the spread the same."
+        },
+        {
+          "text": "The stopwatch's times must be more accurate",
+          "feedback": "Its spread of 0.07 s makes any one reading less trustworthy."
+        }
+      ],
+      "hints": [
+        "What does precision mean?",
+        "How close repeat readings are to each other.",
+        "Compare the spreads: 0.07 s and 0.002 s.",
+        "The light gate is far more precise."
+      ],
+      "solution": "The light gate's readings agree to within 0.002 s, so they are far more precise.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w10-p24",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.conservation",
+      "outcome": "o3",
+      "prompt": "With no energy losses the gradient would be 19.6. If your gradient is 17.6, what percentage of the gravitational energy became kinetic energy?",
+      "answer": {
+        "value": 89.8,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*17.6/19.6",
+      "hints": [
+        "The gradient is $v^2/h$, which is proportional to the kinetic energy per metre of drop.",
+        "Compare yours with the ideal: $17.6/19.6$.",
+        "$0.898$.",
+        "About 90%."
+      ],
+      "solution": "$17.6/19.6 \\approx 0.90$: about 90% became kinetic energy, and about 10% went to heat.",
+      "day": 4
+    },
+    {
+      "id": "g9-w10-p25",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.conservation",
+      "outcome": "o2",
+      "prompt": "With no energy losses, what value of $v^2$ would you expect for a release height of 0.40 m?",
+      "answer": {
+        "value": 7.84,
+        "unit": "m^2/s^2",
+        "tolerance": 0.02
+      },
+      "check": "2*9.8*0.4",
+      "hints": [
+        "With no losses, $v^2 = 2gh$.",
+        "$2 \\times 9.8 \\times 0.40$.",
+        "7.84.",
+        "7.84 m²/s²."
+      ],
+      "solution": "$v^2 = 2 \\times 9.8 \\times 0.40 = 7.84$ m²/s².",
+      "day": 4
+    },
+    {
+      "id": "g9-w10-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.conservation",
+      "outcome": "o1",
+      "prompt": "Your car reached the bottom a little slower than $v = \\sqrt{2gh}$ predicts. Explain where the 'missing' energy went, and why energy is still conserved.",
+      "model": "As the car rolled, friction in its axles and between its wheels and the ramp, and air resistance, did negative work on it. That moved some of its gravitational energy into the thermal store of the car, the ramp and the air, and a little into sound, instead of into kinetic energy. Energy is still conserved: the gravitational energy lost equals the kinetic energy gained plus the energy that went to the surroundings.",
+      "rubric": [
+        "Names friction and/or air resistance.",
+        "Says they moved energy into heat (and sound) in the surroundings.",
+        "Says less energy became kinetic, so the speed was lower.",
+        "Says lost gravitational = gained kinetic + heat, so energy is conserved."
+      ],
+      "hints": [
+        "Which forces acted against the car's motion?",
+        "What did they do with energy?",
+        "So how much was left for the kinetic store?",
+        "Add up where all the energy went: is any missing?"
+      ],
+      "solution": "Friction and air resistance moved some energy to heat; gravitational lost = kinetic gained + heat.",
+      "day": 4
+    },
+    {
+      "id": "g9-w10-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.conservation",
+      "outcome": "o3",
+      "prompt": "A ski jumper starts from rest 60 m above the take-off point. Friction and air resistance take 25% of the energy on the way down. How fast is she moving at take-off?",
+      "answer": {
+        "value": 29.7,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(0.75*2*9.8*60)",
+      "hints": [
+        "For each kilogram, gravitational energy lost: $9.8 \\times 60 = 588$ J.",
+        "75% becomes kinetic: 441 J.",
+        "$\\tfrac12 v^2 = 441$, so $v^2 = 882$.",
+        "$v \\approx 29.7$ m/s."
+      ],
+      "solution": "$\\tfrac12 v^2 = 0.75 \\times 588 = 441$, so $v \\approx 29.7$ m/s (about 107 km/h).",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
@@ -311,172 +1285,283 @@
       "type": "numeric",
       "difficulty": 1,
       "topic": "en.conservation",
-      "outcome": "o2",
-      "prompt": "A ball is dropped from 20 m. How fast is it moving just before it lands? Ignore air resistance. Take g = 9.8 m/s².",
+      "outcome": "o1",
+      "prompt": "A swinging pendulum bob has 0.50 J of kinetic energy as it passes its lowest point. Ignoring friction, how much gravitational energy does it have at the highest point of its swing, measured from the lowest point?",
       "answer": {
-        "value": 19.8,
-        "unit": "m/s",
+        "value": 0.5,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "sqrt(2*9.8*20)",
+      "check": "0.5",
       "hints": [
-        "$v = \\sqrt{2gh}$.",
-        "$\\sqrt{392}$.",
-        "About 19.8 m/s.",
-        "$v = \\sqrt{392} \\approx 19.8$ m/s."
+        "At the highest point it is momentarily still.",
+        "So all its energy is gravitational there.",
+        "The total is conserved.",
+        "0.50 J."
       ],
-      "solution": "$v = \\sqrt{392} \\approx 19.8$ m/s."
+      "solution": "All 0.50 J becomes gravitational energy at the top of the swing."
     },
     {
       "id": "g9-w10-e2",
       "type": "numeric",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "en.conservation",
       "outcome": "o2",
-      "prompt": "A ball is thrown straight up at 14 m/s. How high does it rise? Ignore air resistance. Take g = 9.8 m/s².",
+      "prompt": "A stone falls 1.8 m from a wall. Ignoring air resistance, how fast is it moving when it lands?",
       "answer": {
-        "value": 10,
-        "unit": "m",
+        "value": 5.94,
+        "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "14^2/(2*9.8)",
+      "check": "sqrt(2*9.8*1.8)",
       "hints": [
-        "$h = v^2/2g$.",
-        "196/19.6.",
-        "10 m.",
-        "h = 196/19.6 = 10 m."
+        "Use $v = \\sqrt{2gh}$.",
+        "$2 \\times 9.8 \\times 1.8 = 35.3$.",
+        "Take the square root.",
+        "About 5.9 m/s."
       ],
-      "solution": "h = 196/19.6 = 10 m."
+      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 1.8} \\approx 5.9$ m/s."
     },
     {
       "id": "g9-w10-e3",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 2,
       "topic": "en.conservation",
       "outcome": "o3",
-      "prompt": "A 60 kg cyclist freewheels from rest down a hill 15 m high and reaches 14 m/s at the bottom. How much energy was transferred to the surroundings? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 2940,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "60*9.8*15 - 0.5*60*14^2",
-      "hints": [
-        "Start: $mgh = 60 \\times 9.8 \\times 15 = 8820$ J.",
-        "End: $\\tfrac12 \\times 60 \\times 196 = 5880$ J.",
-        "8820 − 5880.",
-        "2940 J."
+      "prompt": "A ball rolls down a ramp, across a carpet, and stops. Where has its energy gone?",
+      "options": [
+        {
+          "text": "Into heat in the carpet, the ball and the air",
+          "correct": true,
+          "feedback": "Yes: friction and air resistance spread it into the surroundings."
+        },
+        {
+          "text": "Nowhere: it was destroyed as the ball stopped",
+          "feedback": "Energy can't be destroyed.",
+          "misconception": "Energy is used up, or destroyed, when things slow down and stop."
+        },
+        {
+          "text": "Back into the ball's gravitational store",
+          "feedback": "The ball didn't rise, so its gravitational energy didn't grow."
+        },
+        {
+          "text": "It is still kinetic energy, stored in the ball",
+          "feedback": "The ball has stopped, so it has no kinetic energy."
+        }
       ],
-      "solution": "8820 − 5880 = 2940 J."
+      "hints": [
+        "Which forces slowed the ball?",
+        "Friction and air resistance.",
+        "What do they do with energy?",
+        "Move it into heat in the surroundings."
+      ],
+      "solution": "Friction and air resistance moved it into heat in the surroundings."
     },
     {
       "id": "g9-w10-e4",
       "type": "choice",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "en.conservation",
-      "outcome": "o1",
-      "prompt": "A ball bounces a little lower each time. What happened to the 'missing' energy?",
+      "outcome": "o4",
+      "prompt": "A heavy trolley and a light trolley are released from the same height on the same smooth ramp. How do their speeds at the bottom compare?",
       "options": [
         {
-          "text": "It was transferred to thermal energy and sound in the ball, floor and air",
+          "text": "They are the same",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: the mass cancels, so $v = \\sqrt{2gh}$ for both."
         },
         {
-          "text": "It was destroyed",
-          "feedback": "Energy can't be destroyed.",
-          "misconception": "Energy is used up when a moving ball slows down and stops."
+          "text": "The heavy trolley is faster, with more energy",
+          "feedback": "It has more energy, but needs more for the same speed.",
+          "misconception": "A heavier object reaches the bottom of a smooth slope faster."
         },
         {
-          "text": "It is stored as extra potential energy",
-          "feedback": "The ball rises less, so it has less potential energy."
+          "text": "The light trolley is faster, being easier to move",
+          "feedback": "Easier to speed up, but it has less energy to do it."
         },
         {
-          "text": "It turned into mass",
-          "feedback": "Not in an everyday bounce."
+          "text": "It depends on the length of the ramp",
+          "feedback": "On a smooth ramp only the height matters.",
+          "misconception": "A longer or more curved slope gives a different speed at the bottom, even when it is smooth."
         }
       ],
       "hints": [
-        "Energy is conserved. Where could it go?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Write $mgh = \\tfrac12 mv^2$.",
+        "What happens to $m$?",
+        "It cancels.",
+        "So both reach $\\sqrt{2gh}$."
       ],
-      "solution": "Thermal energy and sound."
+      "solution": "The mass cancels: the same speed, $\\sqrt{2gh}$."
     }
   ],
   "prediction": {
     "control": "friction",
-    "setup": "The starting height stays at 4 m. You will increase the energy loss.",
-    "explain": "With more energy dissipated to the thermal store, less is left as kinetic energy at the bottom, so the speed is lower: $mgh = \\tfrac12 mv^2 + E_{\\text{dissipated}}$.",
-    "look": "A ball rolls down a curved track. Watch the bars: potential energy turns into kinetic energy and back, and some is lost as heat each time. The pill shows the speed at the bottom.",
-    "caption": "Potential and kinetic energy swap back and forth; energy lost as heat makes each swing a little lower.",
+    "setup": "The start height stays at 4 m. You will increase the energy loss from 5% to 30%.",
+    "explain": "Energy is conserved, but more of it now goes into heat on the way down, so less is left for the kinetic store. The speed at the bottom falls, from about 8.6 m/s to 7.4 m/s.",
+    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading at the top shows its speed at the bottom.",
+    "caption": "More energy to heat on the way down leaves less for speed at the bottom.",
     "from": 5,
     "to": 30
   },
   "investigation": {
-    "question": "How does the speed of a ball at the bottom of a ramp depend on the height it starts from?",
-    "independent": "Starting height (m)",
-    "dependent": "Speed at the bottom (m/s): time it over a short marked distance on the flat",
+    "question": "How does the speed of a toy car at the bottom of a ramp depend on the height it starts from?",
+    "independent": "Starting height (m), measured straight up from the floor",
+    "dependent": "Speed squared at the bottom (m²/s²): time the car over a marked 0.50 m, find the speed, then square it",
     "controlled": [
-      "Same ball and ramp",
-      "Released from rest",
-      "Same timing distance on the flat (e.g. 0.5 m)"
+      "The same car and ramp",
+      "The car released from rest",
+      "The same 0.50 m timing zone just after the bottom"
     ],
     "method": [
-      "Set up a ramp leading onto a flat, smooth floor. Mark a 0.5 m timing zone just after the bottom.",
-      "Release the ball from a measured height and time it through the zone. Speed = 0.5 ÷ time.",
-      "Repeat three times at each height.",
-      "Use at least five heights."
+      "Set up a ramp leading onto a flat, smooth floor. Mark a 0.50 m timing zone just after the bottom.",
+      "Release the car from rest at a measured height.",
+      "Time it across the 0.50 m zone, three times, and take the mean time.",
+      "Work out the speed (0.50 m ÷ mean time) and square it.",
+      "Repeat for at least five heights up to about 0.30 m."
     ],
-    "safety": "Keep the ramp low and put a soft barrier at the end of the run.",
+    "safety": "Keep the ramp low and stop the car with a soft barrier, away from feet.",
     "columns": [
       {
-        "name": "Starting height",
+        "name": "Height",
         "unit": "m"
       },
       {
-        "name": "Speed at bottom",
-        "unit": "m/s"
+        "name": "Speed squared",
+        "unit": "m^2/s^2"
       }
     ],
-    "analysis": "Fit a power law: the exponent should be close to 0.5, since $v \\propto \\sqrt{h}$. A rolling ball arrives slower than $\\sqrt{2gh}$ because some energy goes into spinning; for a solid ball, theory gives $v = \\sqrt{10gh/7}$. Which formula fits your data better?",
-    "sensorLab": "stopwatch"
+    "analysis": "Plot speed squared against height. If all the gravitational energy became kinetic, $v^2 = 2gh$: a straight line through the origin with gradient $2g = 19.6$ m/s². A smaller gradient shows how much energy went to heat.",
+    "sample": [
+      [
+        0.05,
+        0.86
+      ],
+      [
+        0.1,
+        1.78
+      ],
+      [
+        0.15,
+        2.6
+      ],
+      [
+        0.2,
+        3.55
+      ],
+      [
+        0.25,
+        4.38
+      ],
+      [
+        0.3,
+        5.31
+      ]
+    ]
   },
   "vocabulary": [
     [
       "Conservation of energy",
-      "Energy is never created or destroyed; the total in a closed system stays the same."
+      "Energy can't be created or destroyed, only transferred; the total stays the same."
     ],
     [
-      "Gravitational potential energy",
-      "Energy stored because of height in a gravitational field: $mgh$."
+      "Energy store",
+      "A way energy is held: kinetic, gravitational, elastic, chemical or thermal."
     ],
     [
-      "Closed system",
-      "A set of objects with no energy flowing in or out."
+      "Thermal energy",
+      "The energy in a hot object's store; friction and air resistance add to it."
     ],
     [
-      "Dissipation",
-      "Energy spreading into less useful stores, such as the thermal store of the surroundings."
+      "Dissipated energy",
+      "Energy spread thinly into the surroundings, mostly as heat, and hard to use again."
     ],
     [
-      "Mechanical energy",
-      "Kinetic energy plus potential energy."
+      "Precision",
+      "How close repeat measurements are to each other."
     ],
     [
-      "Thermal energy store",
-      "Energy stored in the random motion of particles; heating increases it."
+      "Accuracy",
+      "How close a measurement is to the true value."
     ]
   ],
   "judge": {
     "situation": "Two students explain why a swing never rises higher than its starting point unless someone pushes it.",
-    "a": "Asha: \"Energy is conserved. At best, all the kinetic energy turns back into potential energy at the same height, and friction transfers some energy away, so it actually rises a little lower each time.\"",
-    "b": "Ben: \"The swing uses up energy as it moves, so it gradually runs out.\"",
+    "a": "Asha: “Energy is conserved. At best, all the kinetic energy turns back into gravitational energy at the same height, and friction moves some energy into heat, so it rises a little lower each time.”",
+    "b": "Ben: “The swing uses up its energy as it moves, so it gradually runs out and stops.”",
     "better": "a",
-    "why": "Asha is right. Ben's 'uses up' is wrong: the energy is transferred to the thermal store of the air and the swing's pivot, not destroyed.",
-    "misconception": "Energy is used up when a moving ball slows down and stops."
+    "why": "Asha is right. No energy is used up: it moves between gravitational and kinetic stores, and friction and air resistance slowly move it into heat. A push adds energy, which is the only way to swing higher.",
+    "misconception": "Energy is used up, or destroyed, when things slow down and stop."
   },
   "puzzle": {
-    "question": "A pole vaulter sprints at 9.5 m/s. Ignoring all losses, how high could she raise her centre of mass using only her running kinetic energy? World-class vaults clear about 6 m. Where could the rest come from?",
-    "approach": "$h = v^2/2g = 9.5^2/19.6 \\approx 4.6$ m. Her centre of mass already starts about 1 m above the ground, giving 5.6 m. The rest comes from the work she does with her arms and body on the pole during the vault, part of which is stored as elastic energy in the bending pole and returned as it straightens."
-  }
+    "question": "A roller coaster's first hill is 50 m high. Could a frictionless car that starts from rest at the top get over a 55 m hill later? What if it starts over the top of the first hill already moving at 10 m/s?",
+    "approach": "From rest: no. With no friction, the car can at best regain its starting height, 50 m. Moving at 10 m/s, it has an extra $\\tfrac12 v^2 = 50$ J for each kilogram, enough to climb a further $50/9.8 \\approx 5.1$ m. So it could just scrape over a 55 m hill, by about 10 cm. Real coasters lose energy to friction, so designers keep later hills well below the first."
+  },
+  "toolkit": {
+    "skill": "Accuracy and precision",
+    "text": "**Precision** is how closely repeat readings agree; **accuracy** is how close they are to the true value. Hand timing of a short run is imprecise because your reaction time varies by about 0.1 s. Time over a longer zone, take several readings, or use a light gate or slow-motion video to improve precision."
+  },
+  "additional": [
+    {
+      "title": "Energy stores and a first Sankey diagram",
+      "from": "IGCSE 1.7.1",
+      "body": "IGCSE names energy **stores**: kinetic, gravitational, chemical, elastic, nuclear, electrostatic and internal (thermal). Energy is **transferred** between them mechanically (by forces), electrically, by heating, and by waves such as light and sound.\n\nA **Sankey diagram** shows a transfer with arrows whose widths are proportional to the energy. A filament bulb taking in 100 J each second sends a narrow 10 J arrow onward as light and a wide 90 J arrow off as heat. The widths of the arrows out always add up to the width of the arrow in.",
+      "problems": [
+        {
+          "id": "g9-w10-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.conservation",
+          "outcome": "o1",
+          "prompt": "A motor takes in 500 J of electrical energy, and 350 J becomes kinetic energy of the load. The rest heats the motor and its surroundings. How much energy goes to heat?",
+          "answer": {
+            "value": 150,
+            "unit": "J",
+            "tolerance": 0.02
+          },
+          "check": "500-350",
+          "hints": [
+            "Energy is conserved.",
+            "Energy out = energy in.",
+            "$500 - 350$.",
+            "150 J."
+          ],
+          "solution": "$500 - 350 = 150$ J."
+        },
+        {
+          "id": "g9-w10-a2",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "en.conservation",
+          "outcome": "o1",
+          "prompt": "In a Sankey diagram, what does the width of each arrow show?",
+          "options": [
+            {
+              "text": "The amount of energy it carries",
+              "correct": true,
+              "feedback": "Yes: wider arrows carry more energy."
+            },
+            {
+              "text": "How fast the energy is moving",
+              "feedback": "Width shows amount, not speed."
+            },
+            {
+              "text": "How useful the energy is to us",
+              "feedback": "Useful and wasted energy are shown by direction, not width."
+            },
+            {
+              "text": "How long the transfer takes",
+              "feedback": "Width shows the amount of energy."
+            }
+          ],
+          "hints": [
+            "Compare the 90 J and 10 J arrows for a bulb.",
+            "Which is wider?",
+            "The 90 J arrow.",
+            "Width shows the amount of energy."
+          ],
+          "solution": "Arrow width is proportional to the energy it carries."
+        }
+      ]
+    }
+  ]
 }

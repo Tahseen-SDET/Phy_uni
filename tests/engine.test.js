@@ -39,10 +39,12 @@ describe('units', () => {
     expect(convert(25, '°C', 'K')).toBeCloseTo(298.15);
     expect(convert(1, 'kg', 'm')).toBeNull();
   });
-  it('knows the older force units ICSE uses', () => {
+  it('knows the older units ICSE uses (force, work, power)', () => {
     expect(convert(1, 'kgf', 'N')).toBeCloseTo(9.8);
     expect(convert(500, 'gf', 'N')).toBeCloseTo(4.9);
     expect(convert(1, 'N', 'dyne')).toBeCloseTo(1e5);
+    expect(convert(1, 'J', 'erg')).toBeCloseTo(1e7);
+    expect(convert(2, 'hp', 'W')).toBeCloseTo(1492);
     expect(checkNumeric({ answer: { value: 2, unit: 'kgf' } }, '19.6 N').correct).toBe(true);
   });
   it('splits a number from its unit', () => {

@@ -12,102 +12,526 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
     "en.power",
     "en.efficiency"
   ],
   "prerequisites": [
-    "en.work"
+    "en.work",
+    "en.conservation"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can calculate power as the rate of energy transfer, $P = E/t$."
+      "text": "I can calculate power as the rate of doing work, $P = W/t$, in watts."
     },
     {
       "id": "o2",
-      "text": "I can calculate efficiency as useful output energy ÷ total input energy."
+      "text": "I can use kilowatts and kilowatt hours to work out the energy an appliance uses, and what it costs."
     },
     {
       "id": "o3",
-      "text": "I can use $P = Fv$ for a vehicle moving at constant speed."
+      "text": "I can work out and compare the average power of people and machines from the work they do and the time taken."
     },
     {
       "id": "o4",
-      "text": "I can explain why no real machine is 100% efficient."
+      "text": "I can calculate efficiency as useful energy out ÷ total energy in, and explain why no real machine is 100% efficient."
     }
   ],
   "hook": {
-    "question": "Two students of the same mass climb the same stairs. One runs, one walks. Who does more work? Who is more powerful?",
-    "reveal": "They do the same work, because each gains the same $mgh$. The runner is more powerful: she transfers that energy in less time."
+    "question": "Two students of the same mass climb the same flight of stairs. One walks up in 20 s; the other runs up in 8 s. Who does more work? Who is more powerful?",
+    "reveal": "They do the same work, $mgh$, because they have the same mass and climb the same height. But the runner does it two and a half times as fast, so her power is two and a half times as great. Power is how fast work is done."
   },
-  "coreIdea": "**Power** is the rate at which energy is transferred: $P = E/t$, measured in watts (1 W = 1 J/s). A 2000 W kettle transfers energy twice as fast as a 1000 W one. For a vehicle moving at constant speed against a resistive force $F$, the power needed is $P = Fv$.\n\n**Efficiency** compares useful output with total input: efficiency = useful energy out ÷ total energy in. No real device reaches 100%: some energy is always dissipated, usually as heat from friction or electrical resistance.",
+  "coreIdea": "**Power** is the rate of doing work, or of transferring energy: $P = W/t$. It is measured in **watts**: 1 W = 1 J/s. A kilowatt is 1000 W. Electricity is sold by the **kilowatt hour** (kWh), the energy a 1 kW appliance uses in one hour: $3.6 \\times 10^6$ J. No real machine turns all its input energy into useful output: its **efficiency** is useful energy out ÷ total energy in.",
   "explanation": [
-    "Power = energy transferred ÷ time: $P = E/t$. Rearranged, $E = Pt$.",
-    "For lifting: $P = mgh/t$.",
-    "For moving at constant speed against a force $F$: in one second the force acts over $v$ metres, so $P = Fv$.",
-    "Efficiency = useful output ÷ total input. Multiply by 100 for a percentage. You can use energies or powers.",
-    "Total input = useful output + wasted energy. The wasted part is never zero, because of friction, resistance and heating."
+    "Power is the rate of doing work: $P = W/t$, in watts (1 W = 1 J/s).",
+    "Average power = total work ÷ total time.",
+    "Energy used = power × time; 1 kWh = 1 kW for 1 hour = $3.6 \\times 10^6$ J.",
+    "Electricity is sold by the kWh, or “unit”.",
+    "Efficiency = useful energy out ÷ total energy in; no real machine reaches 100%."
   ],
   "keyEquations": [
     {
-      "tex": "P = \\dfrac{E}{t}",
-      "meaning": "Power in W, energy in J, time in s."
+      "tex": "P = \\dfrac{W}{t}",
+      "meaning": "Power in W, work in J, time in s."
     },
     {
-      "tex": "P = Fv",
-      "meaning": "Power to move at constant speed against force $F$."
+      "tex": "E = Pt",
+      "meaning": "Energy used by an appliance: in J with W and s, or in kWh with kW and h."
     },
     {
-      "tex": "\\text{efficiency} = \\dfrac{\\text{useful output}}{\\text{total input}}",
-      "meaning": "As a fraction, or × 100 for a percentage."
+      "tex": "\\text{efficiency} = \\dfrac{\\text{useful energy out}}{\\text{total energy in}} \\times 100\\%",
+      "meaning": ""
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Power and energy are the same thing.",
-      "whyWrong": "Energy is an amount (J); power is how fast it is transferred (J/s, or W). A small battery and a big one can deliver the same power for different lengths of time."
+      "claim": "A more powerful appliance always uses more energy.",
+      "whyWrong": "Energy used = power × time. A 2 kW kettle running for 2 minutes uses less energy than a 1 kW microwave running for 5 minutes."
     },
     {
       "id": "m2",
-      "claim": "A more powerful machine always uses more energy.",
-      "whyWrong": "It uses energy faster. A 2000 W kettle running for 2 minutes uses less energy than a 1000 W microwave running for 5 minutes."
+      "claim": "Power and energy are the same thing.",
+      "whyWrong": "Energy is how much work can be done, in joules; power is how fast it is done, in watts (joules each second)."
     },
     {
       "id": "m3",
-      "claim": "A clever enough design could be more than 100% efficient.",
-      "whyWrong": "That would create energy, breaking conservation of energy. Real machines always waste some."
+      "claim": "A well-made machine can be 100% efficient.",
+      "whyWrong": "Every real machine has some friction, resistance or air resistance, so some input energy always ends up as heat. Efficiency is always below 100%."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Power: how fast work is done",
+      "text": "Two machines can do the same work, but one may do it faster. **Power** is the rate of doing work: $P = W/t$, the work done divided by the time taken. Its unit is the **watt** (W): 1 W is 1 joule each second. A student who climbs 3 m in 4 s does the same work as one who takes 12 s, but with three times the power. Large powers are given in **kilowatts** (kW): 1 kW = 1000 W.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.6,
+          9.6,
+          3.6
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                9.2,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                3
+              ],
+              [
+                9.2,
+                3
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                0.4,
+                0
+              ],
+              [
+                0.4,
+                0.75
+              ],
+              [
+                1.0,
+                0.75
+              ],
+              [
+                1.0,
+                1.5
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                1.6,
+                2.25
+              ],
+              [
+                2.2,
+                2.25
+              ],
+              [
+                2.2,
+                3
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "walks: 12 s",
+            "at": [
+              2.6,
+              1.2
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                5.4,
+                0
+              ],
+              [
+                5.4,
+                0.75
+              ],
+              [
+                6.0,
+                0.75
+              ],
+              [
+                6.0,
+                1.5
+              ],
+              [
+                6.6,
+                1.5
+              ],
+              [
+                6.6,
+                2.25
+              ],
+              [
+                7.2,
+                2.25
+              ],
+              [
+                7.2,
+                3
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "runs: 4 s",
+            "at": [
+              7.6,
+              1.2
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "same height, same work",
+            "at": [
+              4.6,
+              3.35
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Two identical flights of stairs up to the same height. One climber walks up in 12 s, the other runs up in 4 s.",
+        "stretch": true,
+        "caption": "The same work done: in a third of the time, it takes three times the power.",
+        "w": 320,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Average power",
+      "text": "Power often changes from moment to moment: a cyclist pushes harder uphill than on the flat. The **average power** is the total work done divided by the total time. A pump that lifts 120 kg of water through 15 m every minute does $120 \\times 9.8 \\times 15 = 17\\,640$ J of work each 60 s, so its average power is about 290 W. A fit person can keep up about 100 W for hours, and reach over 1 kW for a few seconds. A car engine delivers tens of kilowatts, and a large power station about a thousand megawatts. The same idea works for any machine: measure the work it does, measure the time, and divide."
+    },
+    {
+      "heading": "Kilowatts and kilowatt hours",
+      "text": "Every appliance has a power rating: a kettle 2 kW, a fan 60 W, an LED lamp 9 W. The energy it uses is power × time, $E = Pt$. Electricity boards count energy in **kilowatt hours** (kWh), often just called “units”: a 1 kW heater running for one hour uses 1 kWh. Since 1 kW is 1000 J each second and an hour is 3600 s, $1 \\text{ kWh} = 3.6 \\times 10^6$ J. Try it below, at ₹8 a unit.",
+      "explore": {
+        "params": [
+          {
+            "id": "P",
+            "label": "Power rating",
+            "min": 100,
+            "max": 3000,
+            "step": 100,
+            "value": 1500,
+            "unit": "W"
+          },
+          {
+            "id": "t",
+            "label": "Time switched on",
+            "min": 0.5,
+            "max": 8,
+            "step": 0.5,
+            "value": 2,
+            "unit": "h"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -0.4,
+            -0.8,
+            8.4,
+            3.0
+          ],
+          "items": [
+            {
+              "box": [
+                0,
+                1.9,
+                "=P/375",
+                0.45
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "text": "power",
+              "at": [
+                0,
+                2.75
+              ],
+              "c": 1,
+              "anchor": "start"
+            },
+            {
+              "box": [
+                0,
+                0.3,
+                "=P*t/3000",
+                0.45
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "text": "energy used",
+              "at": [
+                0,
+                1.15
+              ],
+              "c": 2,
+              "anchor": "start"
+            }
+          ],
+          "alt": "Two bars: the top one's length follows the power rating, the bottom one's follows the energy used, power × time.",
+          "w": 320,
+          "h": 120
+        },
+        "readout": [
+          {
+            "label": "Energy used",
+            "expr": "P*t/1000",
+            "unit": "kWh"
+          },
+          {
+            "label": "Cost at ₹8 a unit",
+            "expr": "8*P*t/1000",
+            "unit": "₹"
+          }
+        ],
+        "title": "Power, time and cost",
+        "text": "A 2 kW appliance for 1 hour uses the same energy as a 1 kW appliance for 2 hours."
+      }
+    },
+    {
+      "heading": "Efficiency",
+      "text": "No real machine turns all the energy it takes in into the energy we want. Friction, air resistance and electrical resistance always spread some into the surroundings as heat, and some is lost as sound. The **efficiency** compares the two: useful energy out ÷ total energy in, often given as a percentage. A motor that takes in 100 J and lifts a load with 70 J is 70% efficient; the other 30 J warms it and its surroundings.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.4,
+          -2.6,
+          10.8,
+          1.4
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              -0.5,
+              4.2,
+              1.0
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "100 J in",
+            "at": [
+              0.2,
+              0.85
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              4.2,
+              -0.2,
+              3.8,
+              0.7
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "70 J useful",
+            "at": [
+              8.2,
+              0.05
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              4.2,
+              -2.2,
+              0.3,
+              1.7
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "30 J heat",
+            "at": [
+              4.8,
+              -1.7
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A Sankey-style diagram: a wide band labelled 100 J in splits into a 70 J useful band going straight on and a narrower 30 J band bending down, labelled heat.",
+        "caption": "70 J of every 100 J becomes useful work: 70% efficient.",
+        "w": 320,
+        "h": 130
+      }
+    },
+    {
+      "heading": "Your own power",
+      "text": "You can measure your own power. Climbing stairs, you do work $mgh$ against gravity; time the climb and $P = mgh/t$. A 50 kg learner climbing 3 m in 5 s develops about 300 W. Your body is far from 100% efficient: for every joule of work your muscles do, about three more warm you up, which is why climbing makes you hot."
     }
   ],
   "workedExamples": [
     {
-      "title": "Running upstairs",
-      "situation": "A 60 kg student climbs 4 m of stairs in 5 s. What is her power? Take g = 9.8 m/s².",
+      "title": "Running up the stairs",
+      "situation": "A 50 kg student runs up a flight of stairs 4.0 m high in 8.0 s. What is her average power?",
       "steps": [
-        "Work done: $mgh = 60 \\times 9.8 \\times 4 = 2352$ J.",
-        "$P = 2352/5 \\approx 470$ W."
+        {
+          "kind": "plan",
+          "text": "Find the work done against gravity, then divide by the time."
+        },
+        {
+          "kind": "choose",
+          "text": "$W = mgh = 50 \\times 9.8 \\times 4.0 = 1960$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "$P = W/t = 1960/8.0 = 245$ W."
+        },
+        {
+          "kind": "check",
+          "text": "Walking up in 16 s would take the same work but half the power, about 120 W."
+        }
       ],
-      "answer": "About 470 W"
+      "answer": "About 245 W",
+      "commonSlip": "Dividing the time by the work instead of the work by the time."
     },
     {
-      "title": "A car at cruising speed",
-      "situation": "A car cruises at 25 m/s against 800 N of resistive force. What power does the engine deliver to the wheels?",
+      "title": "A kettle's energy and cost",
+      "situation": "A 2.0 kW kettle runs for 6 minutes. How much energy does it use, in kWh and in joules? What does it cost at ₹8 a unit?",
       "steps": [
-        "$P = Fv = 800 \\times 25$.",
-        "$= 20\\,000$ W = 20 kW."
+        {
+          "kind": "plan",
+          "text": "Use $E = Pt$ in kW and hours for kWh, then multiply by the price."
+        },
+        {
+          "kind": "choose",
+          "text": "6 minutes $= 6/60 = 0.10$ h."
+        },
+        {
+          "kind": "solve",
+          "text": "$E = 2.0 \\times 0.10 = 0.20$ kWh $= 0.20 \\times 3.6 \\times 10^6 = 7.2 \\times 10^5$ J. Cost $= 0.20 \\times 8 = ₹1.60$."
+        },
+        {
+          "kind": "check",
+          "text": "In joules directly: $2000 \\times 360 = 720\\,000$ J. The same."
+        }
       ],
-      "answer": "20 kW"
+      "answer": "0.20 kWh, $7.2 \\times 10^5$ J, ₹1.60",
+      "commonSlip": "Multiplying 2.0 kW by 6, the minutes, instead of 0.10 h."
     },
     {
-      "title": "An electric motor",
-      "situation": "A motor uses 500 J of electrical energy to lift a 10 kg load by 3 m. What is its efficiency?",
+      "title": "How efficient is the motor?",
+      "situation": "An electric motor takes in 400 W for 5.0 s while it lifts a 20 kg load through 6.0 m. How efficient is it?",
       "steps": [
-        "Useful output: $mgh = 10 \\times 9.8 \\times 3 = 294$ J.",
-        "Efficiency $= 294/500 = 0.588$, or 58.8%."
+        {
+          "kind": "plan",
+          "text": "Compare the useful work with the energy taken in."
+        },
+        {
+          "kind": "choose",
+          "text": "Energy in $= Pt = 400 \\times 5.0 = 2000$ J. Useful work $= mgh = 20 \\times 9.8 \\times 6.0 = 1176$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "Efficiency $= 1176/2000 \\approx 0.59$, or 59%."
+        },
+        {
+          "kind": "check",
+          "text": "Less than 100%, as it must be: the other 824 J warmed the motor and its surroundings."
+        }
       ],
-      "answer": "About 59%",
-      "commonSlip": "Dividing input by output, giving more than 100%."
+      "answer": "About 59%"
+    },
+    {
+      "title": "A crane's power",
+      "situation": "A crane lifts a 500 kg load through 12 m at a steady speed in 30 s. What is its useful power?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Work against gravity ÷ time."
+        },
+        {
+          "kind": "choose",
+          "text": "$W = mgh = 500 \\times 9.8 \\times 12 = 58\\,800$ J."
+        },
+        {
+          "kind": "choose",
+          "text": "The time is 30 s."
+        },
+        {
+          "kind": "solve",
+          "text": "$P = 58\\,800/30 = 1960$ W, about 2.0 kW."
+        },
+        {
+          "kind": "check",
+          "text": "Lifting it in 15 s would need twice the power."
+        }
+      ],
+      "answer": "About 2.0 kW",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w12-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.power",
+          "outcome": "o1",
+          "prompt": "Finish the calculation: what is the crane's useful power?",
+          "answer": {
+            "value": 1960,
+            "unit": "W",
+            "tolerance": 0.02
+          },
+          "check": "58800/30",
+          "hints": [
+            "$P = W/t$.",
+            "$W = 58\\,800$ J.",
+            "$t = 30$ s.",
+            "$58\\,800/30 = 1960$ W."
+          ],
+          "solution": "$P = 58\\,800/30 = 1960$ W."
+        }
+      }
     }
   ],
   "problems": [
@@ -117,179 +541,757 @@
       "difficulty": 1,
       "topic": "en.power",
       "outcome": "o1",
-      "prompt": "A 1200 W kettle runs for 150 s. How much energy does it transfer?",
+      "prompt": "A machine does 3000 J of work in 15 s. What is its power?",
       "answer": {
-        "value": 180000,
-        "unit": "J",
+        "value": 200,
+        "unit": "W",
         "tolerance": 0.02
       },
-      "check": "1200*150",
+      "check": "3000/15",
       "hints": [
-        "$E = Pt$.",
-        "$1200 \\times 150$.",
-        "180 000 J.",
-        "E = 180 kJ."
+        "Use $P = W/t$.",
+        "$W = 3000$ J and $t = 15$ s.",
+        "$3000/15$.",
+        "200 W."
       ],
-      "solution": "E = 180 kJ."
+      "solution": "$P = 3000/15 = 200$ W.",
+      "day": 1
     },
     {
       "id": "g9-w12-p2",
       "type": "numeric",
-      "difficulty": 2,
+      "difficulty": 1,
       "topic": "en.power",
       "outcome": "o1",
-      "prompt": "A crane lifts a 500 kg load through 12 m in 20 s. What useful power does it deliver? Take g = 9.8 m/s².",
+      "prompt": "A 60 W fan runs for 5.0 minutes. How much energy does it transfer?",
       "answer": {
-        "value": 2940,
-        "unit": "W",
+        "value": 18000,
+        "unit": "J",
         "tolerance": 0.02
       },
-      "check": "500*9.8*12/20",
+      "check": "60*300",
       "hints": [
-        "Energy: $mgh$.",
-        "$500 \\times 9.8 \\times 12 = 58\\,800$ J.",
-        "Power = energy ÷ time.",
-        "58 800/20 = 2940 W."
+        "Use $E = Pt$, with the time in seconds.",
+        "5.0 minutes = 300 s.",
+        "$60 \\times 300$.",
+        "$18\\,000$ J."
       ],
-      "solution": "P = 58 800/20 = 2940 W."
+      "solution": "$E = 60 \\times 300 = 18\\,000$ J.",
+      "day": 1
     },
     {
       "id": "g9-w12-p3",
       "type": "numeric",
       "difficulty": 1,
       "topic": "en.power",
-      "outcome": "o2",
-      "prompt": "A light bulb uses 60 J of electrical energy every second and gives out 9 J of light. What is its efficiency, as a percentage?",
+      "outcome": "o1",
+      "prompt": "How long does a 1500 W heater take to transfer 90 000 J?",
       "answer": {
-        "value": 15,
-        "unit": "%",
+        "value": 60,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "9/60*100",
+      "check": "90000/1500",
       "hints": [
-        "Efficiency = useful ÷ total.",
-        "9/60 = 0.15.",
-        "× 100 for a percentage.",
-        "15%."
+        "Rearrange $P = E/t$ for $t$.",
+        "$t = E/P$.",
+        "$90\\,000/1500$.",
+        "60 s."
       ],
-      "solution": "9/60 = 15%."
+      "solution": "$t = 90\\,000/1500 = 60$ s.",
+      "day": 1
     },
     {
       "id": "g9-w12-p4",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 2,
       "topic": "en.power",
-      "outcome": "o3",
-      "prompt": "A cyclist rides at a steady 8 m/s against a total resistive force of 25 N. What power must she supply?",
-      "answer": {
-        "value": 200,
-        "unit": "W",
-        "tolerance": 0.02
-      },
-      "check": "25*8",
-      "hints": [
-        "At constant speed, $P = Fv$.",
-        "$25 \\times 8$.",
-        "200 W.",
-        "P = 25 × 8 = 200 W."
-      ],
-      "solution": "P = 25 × 8 = 200 W."
-    },
-    {
-      "id": "g9-w12-p5",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "en.power",
-      "outcome": "o4",
-      "prompt": "Why can't a car engine be 100% efficient?",
+      "outcome": "o1",
+      "prompt": "Two cranes lift identical loads to the same height. Crane A takes 20 s and crane B takes 40 s. Which is true?",
       "options": [
         {
-          "text": "Some energy is always dissipated as heat through friction and hot exhaust gases",
+          "text": "They do the same work, but A has twice the power",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: same work, half the time."
         },
         {
-          "text": "The engine destroys some of the energy",
-          "feedback": "Energy can't be destroyed."
+          "text": "A does twice as much work as B, in half the time",
+          "feedback": "The loads and heights are the same, so the work is the same.",
+          "misconception": "Power and energy are the same thing."
         },
         {
-          "text": "Fuel contains less energy than it should",
-          "feedback": "The fuel's energy is all accounted for: some useful, some wasted."
+          "text": "B does more work, because it works for longer",
+          "feedback": "Working for longer doesn't add work if the job is the same."
         },
         {
-          "text": "It could be 100% efficient if driven slowly",
-          "feedback": "Losses never fall to zero.",
-          "misconception": "A clever enough design could be more than 100% efficient."
+          "text": "They have the same power, as they do the same job",
+          "feedback": "Power depends on the time taken too."
         }
       ],
       "hints": [
-        "Where does the wasted energy go?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What does the work depend on here?",
+        "The load's weight and the height: the same for both.",
+        "What does power depend on?",
+        "Work ÷ time: A takes half the time, so twice the power."
       ],
-      "solution": "Some energy is always dissipated as heat."
+      "solution": "Same work; A does it in half the time, so it has twice the power.",
+      "day": 1
+    },
+    {
+      "id": "g9-w12-p5",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.power",
+      "outcome": "o3",
+      "prompt": "A 60 kg student runs up a flight of stairs 3.0 m high in 4.0 s. What is her average power?",
+      "answer": {
+        "value": 441,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "60*9.8*3/4",
+      "hints": [
+        "Find the work done against gravity first.",
+        "$W = mgh = 60 \\times 9.8 \\times 3.0 = 1764$ J.",
+        "$P = W/t = 1764/4.0$.",
+        "441 W."
+      ],
+      "solution": "$W = 1764$ J, so $P = 1764/4.0 = 441$ W.",
+      "day": 1
     },
     {
       "id": "g9-w12-p6",
       "type": "numeric",
       "difficulty": 2,
       "topic": "en.power",
-      "outcome": "o2",
-      "prompt": "A motor is 80% efficient. How much electrical energy must it take in to deliver 400 J of useful work?",
+      "outcome": "o1",
+      "prompt": "A vehicle moving at a steady speed $v$ against a resistive force $F$ needs a power $P = Fv$. A car moves at a steady 25 m/s against 600 N of resistance. What power does its engine deliver to the wheels?",
       "answer": {
-        "value": 500,
-        "unit": "J",
+        "value": 15000,
+        "unit": "W",
         "tolerance": 0.02
       },
-      "check": "400/0.8",
+      "check": "600*25",
       "hints": [
-        "Efficiency = useful ÷ input.",
-        "Input = useful ÷ efficiency.",
-        "400/0.8.",
-        "500 J."
+        "At a steady speed, the driving force equals the resistance: 600 N.",
+        "Each second the car moves 25 m, so the work each second is $600 \\times 25$.",
+        "$P = Fv = 600 \\times 25$.",
+        "$15\\,000$ W, or 15 kW."
       ],
-      "solution": "Input = 400/0.8 = 500 J."
+      "solution": "$P = Fv = 600 \\times 25 = 15\\,000$ W.",
+      "day": 1,
+      "tier": "advanced"
     },
     {
       "id": "g9-w12-p7",
-      "type": "estimate",
-      "difficulty": 2,
+      "type": "numeric",
+      "difficulty": 3,
       "topic": "en.power",
-      "outcome": "o1",
-      "prompt": "Estimate the power you develop running up a flight of stairs 3 m high in 3 s. Use a sensible mass for a teenager.",
+      "outcome": "o3",
+      "prompt": "A pump lifts 120 kg of water through 15 m every minute. What is its average power output?",
       "answer": {
-        "value": 588,
+        "value": 294,
         "unit": "W",
-        "factor": 3
+        "tolerance": 0.02
       },
+      "check": "120*9.8*15/60",
       "hints": [
-        "Assume a mass, for example 60 kg.",
-        "Energy gained: $mgh$.",
-        "$60 \\times 9.8 \\times 3 \\approx 1760$ J.",
-        "Divide by 3 s."
+        "Find the work done each minute.",
+        "$W = mgh = 120 \\times 9.8 \\times 15 = 17\\,640$ J.",
+        "One minute is 60 s.",
+        "$P = 17\\,640/60 = 294$ W."
       ],
-      "solution": "About 600 W (for 60 kg): roughly the power of a small kitchen appliance."
+      "solution": "$17\\,640$ J each 60 s: $P = 294$ W.",
+      "day": 1,
+      "challenge": true
     },
     {
       "id": "g9-w12-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A 2.0 kW heater runs for 3.0 hours. How much energy does it use, in kWh?",
+      "answer": {
+        "value": 6,
+        "unit": "kWh",
+        "tolerance": 0.02
+      },
+      "check": "2*3",
+      "hints": [
+        "Use $E = Pt$ with kW and hours.",
+        "$2.0 \\times 3.0$.",
+        "6.0.",
+        "6.0 kWh."
+      ],
+      "solution": "$E = 2.0 \\times 3.0 = 6.0$ kWh.",
+      "day": 2
+    },
+    {
+      "id": "g9-w12-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "How many joules is 5.0 kWh?",
+      "answer": {
+        "value": 18000000.0,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "5*3.6e6",
+      "hints": [
+        "$1 \\text{ kWh} = 3.6 \\times 10^6$ J.",
+        "Multiply by 5.0.",
+        "$5.0 \\times 3.6 \\times 10^6$.",
+        "$1.8 \\times 10^7$ J."
+      ],
+      "solution": "$5.0 \\times 3.6 \\times 10^6 = 1.8 \\times 10^7$ J.",
+      "day": 2
+    },
+    {
+      "id": "g9-w12-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A 1.5 kW iron is used for 40 minutes. At ₹8 a unit, what does that cost, in rupees?",
+      "answer": {
+        "value": 8,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1.5*40/60*8",
+      "hints": [
+        "Change the time to hours: 40 min $= 2/3$ h.",
+        "$E = 1.5 \\times 2/3 = 1.0$ kWh.",
+        "Cost = units × price.",
+        "$1.0 \\times 8 = ₹8$."
+      ],
+      "solution": "$E = 1.5 \\times \\tfrac23 = 1.0$ kWh, so it costs ₹8.",
+      "day": 2
+    },
+    {
+      "id": "g9-w12-p11",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A family runs a 1.2 kW air cooler for 5 hours a day. How many units does it use in a 30-day month?",
+      "answer": {
+        "value": 180,
+        "unit": "kWh",
+        "tolerance": 0.02
+      },
+      "check": "1.2*5*30",
+      "hints": [
+        "Find the hours in a month: $5 \\times 30 = 150$ h.",
+        "$E = Pt = 1.2 \\times 150$.",
+        "180.",
+        "180 kWh, or 180 units."
+      ],
+      "solution": "$1.2 \\times 150 = 180$ kWh.",
+      "day": 2
+    },
+    {
+      "id": "g9-w12-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "Meera works out the energy a 100 W bulb uses in 10 hours. Which line is wrong?",
+      "lines": [
+        "Energy = power × time.",
+        "Power = 100 W, time = 10 h.",
+        "Energy $= 100 \\times 10 = 1000$ kWh.",
+        "So it uses 1000 units."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 forgets to change watts to kilowatts. 100 W is 0.1 kW, so $E = 0.1 \\times 10 = 1.0$ kWh, one unit.",
+      "hints": [
+        "What unit must the power be in to get kWh?",
+        "Kilowatts.",
+        "100 W is how many kW?",
+        "Line 3: $0.1 \\times 10 = 1.0$ kWh."
+      ],
+      "solution": "Line 3: 100 W = 0.1 kW, so the energy is 1.0 kWh.",
+      "day": 2
+    },
+    {
+      "id": "g9-w12-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A household's meter shows 250 units used in a 30-day month. What is the household's average power, in watts?",
+      "answer": {
+        "value": 347,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "250/(30*24)*1000",
+      "hints": [
+        "Find the hours in the month: $30 \\times 24 = 720$ h.",
+        "Average power = energy ÷ time $= 250/720$ kW.",
+        "$0.347$ kW.",
+        "About 350 W."
+      ],
+      "solution": "$250 \\text{ kWh}/720 \\text{ h} \\approx 0.35$ kW, about 350 W on average.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w12-p14",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "en.power",
+      "outcome": "o2",
+      "prompt": "A phone charger left plugged in draws about 5 W, even with no phone attached. Estimate what that costs in a year, at ₹8 a unit.",
+      "answer": {
+        "value": 350,
+        "unit": "",
+        "factor": 3
+      },
+      "hints": [
+        "A year is about $365 \\times 24 \\approx 8800$ h.",
+        "$E = 0.005 \\text{ kW} \\times 8800 \\text{ h} \\approx 44$ kWh.",
+        "Cost $= 44 \\times 8$.",
+        "About ₹350."
+      ],
+      "solution": "$0.005 \\times 8760 \\approx 44$ kWh a year, about ₹350: switching off at the wall saves it.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w12-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "In the model, set the energy loss to 20%. What percentage of the gravitational energy becomes kinetic energy by the bottom? That is the efficiency of the energy transfer.",
+      "answer": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100-20",
+      "hints": [
+        "The loss is the share that goes to heat.",
+        "The rest becomes kinetic energy.",
+        "$100\\% - 20\\%$.",
+        "80%."
+      ],
+      "solution": "80% becomes kinetic energy: the transfer is 80% efficient.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w12-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "Keep the loss at 20% and set the height to 4 m. For a 2.0 kg ball, how much useful kinetic energy does it have at the bottom?",
+      "answer": {
+        "value": 62.7,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.8*2*9.8*4",
+      "hints": [
+        "Energy in: $mgh = 2.0 \\times 9.8 \\times 4 = 78.4$ J.",
+        "80% of it is useful.",
+        "$0.80 \\times 78.4$.",
+        "About 63 J."
+      ],
+      "solution": "$0.80 \\times 78.4 \\approx 63$ J; the other 16 J went to heat.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w12-p17",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A motor takes in 500 J and does 400 J of useful work. What is its efficiency?",
+      "answer": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*400/500",
+      "hints": [
+        "Efficiency = useful out ÷ total in.",
+        "$400/500 = 0.80$.",
+        "As a percentage, × 100.",
+        "80%."
+      ],
+      "solution": "$400/500 = 0.80$, or 80%.",
+      "day": 3
+    },
+    {
+      "id": "g9-w12-p18",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A motor is 60% efficient. Which statement is true?",
+      "options": [
+        {
+          "text": "60 J of every 100 J becomes useful work; 40 J becomes heat",
+          "correct": true,
+          "feedback": "Yes: efficiency is the useful share of the input."
+        },
+        {
+          "text": "It wastes 60 J of every 100 J it takes in",
+          "feedback": "60% is the useful share, not the wasted share."
+        },
+        {
+          "text": "It makes 60 J of extra energy for every 100 J",
+          "feedback": "No machine makes energy.",
+          "misconception": "A well-made machine can be 100% efficient."
+        },
+        {
+          "text": "It works at 60% of its power rating all the time",
+          "feedback": "Efficiency is about energy shares, not how hard it runs."
+        }
+      ],
+      "hints": [
+        "What does efficiency compare?",
+        "Useful energy out with total energy in.",
+        "What is 60% of 100 J?",
+        "60 J useful, 40 J wasted as heat."
+      ],
+      "solution": "60% efficient: 60 J useful and 40 J heat for every 100 J in.",
+      "day": 3
+    },
+    {
+      "id": "g9-w12-p19",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A 25% efficient engine does 5000 J of useful work. How much energy did it take in from its fuel?",
+      "answer": {
+        "value": 20000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "5000/0.25",
+      "hints": [
+        "Efficiency = useful out ÷ total in.",
+        "$0.25 = 5000/E_{\\text{in}}$.",
+        "$E_{\\text{in}} = 5000/0.25$.",
+        "$20\\,000$ J."
+      ],
+      "solution": "$E_{\\text{in}} = 5000/0.25 = 20\\,000$ J: 15 000 J became heat.",
+      "day": 3
+    },
+    {
+      "id": "g9-w12-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "An electric motor that is 75% efficient lifts a 30 kg load through 8.0 m in 12 s. What electrical power does it take in?",
+      "answer": {
+        "value": 261,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "30*9.8*8/12/0.75",
+      "hints": [
+        "Useful work: $mgh = 30 \\times 9.8 \\times 8.0 = 2352$ J.",
+        "Useful power: $2352/12 = 196$ W.",
+        "Only 75% of the input is useful: $P_{\\text{in}} = 196/0.75$.",
+        "About 260 W."
+      ],
+      "solution": "Useful power 196 W, so the input is $196/0.75 \\approx 260$ W.",
+      "day": 3,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w12-p21",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A 60 W filament bulb and a 9 W LED lamp give out about the same amount of light. Explain, using efficiency, why the LED is better.",
+      "model": "Both give out about the same useful light energy each second. The filament bulb takes in 60 J each second to do it, so most of its input, over 50 J, becomes heat: its efficiency is very low, under 10%. The LED takes in only 9 J each second for the same light, so far less is wasted as heat and its efficiency is much higher. It uses about a seventh of the energy, so it costs about a seventh as much to run.",
+      "rubric": [
+        "Says the useful output (light) is about the same.",
+        "Says the filament bulb wastes most of its input as heat.",
+        "Compares the efficiencies: the LED's is much higher.",
+        "Links this to using less energy and costing less."
+      ],
+      "hints": [
+        "What useful energy do both give out?",
+        "How much energy does each take in every second?",
+        "Where does the filament bulb's extra energy go?",
+        "What does that mean for the cost?"
+      ],
+      "solution": "Same light from far less input: the LED wastes much less as heat, so it is far more efficient and cheaper.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w12-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the height climbed (up) against the time (across) and find the gradient of the best straight line through the origin. It is how fast you rise. What is it?",
+      "answer": {
+        "value": 0.25,
+        "unit": "m/s",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot height on the vertical axis and time on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = height ÷ time.",
+        "You rise {value} m/s."
+      ],
+      "solution": "From the data, you rise {value} m each second: each second you lift your weight through {value} m.",
+      "day": 4
+    },
+    {
+      "id": "g9-w12-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o3",
+      "prompt": "Using a rising speed of 0.25 m/s, what is the power of a 50 kg learner climbing the stairs?",
+      "answer": {
+        "value": 122.5,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "50*9.8*0.25",
+      "hints": [
+        "Each second, the work is $mg \\times$ (height risen each second).",
+        "$mg = 50 \\times 9.8 = 490$ N.",
+        "$P = 490 \\times 0.25$.",
+        "About 120 W."
+      ],
+      "solution": "$P = mg \\times 0.25 = 490 \\times 0.25 \\approx 120$ W.",
+      "day": 4
+    },
+    {
+      "id": "g9-w12-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.power",
+      "outcome": "o3",
+      "prompt": "Which is the safest way to measure your power climbing stairs?",
+      "options": [
+        {
+          "text": "Walk up briskly, holding the rail, while a partner times you",
+          "correct": true,
+          "feedback": "Yes: a steady pace, a hand on the rail and someone else on the stopwatch."
+        },
+        {
+          "text": "Race up two steps at a time, as fast as you possibly can",
+          "feedback": "Rushing and skipping steps risks a fall."
+        },
+        {
+          "text": "Time yourself while carrying a heavy bag in both hands",
+          "feedback": "With both hands full you can't hold the rail."
+        },
+        {
+          "text": "Run up and down again and again until you are tired out",
+          "feedback": "Tiredness makes slips and falls more likely."
+        }
+      ],
+      "hints": [
+        "What could go wrong on stairs?",
+        "A trip or a fall.",
+        "What makes that less likely?",
+        "A steady pace, a hand on the rail, and a partner to time."
+      ],
+      "solution": "Walk briskly with a hand on the rail, and let a partner do the timing.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w12-p25",
+      "type": "multi",
+      "prompt": "A class measured their power running up the same 3.0 m flight of stairs.",
+      "table": {
+        "columns": [
+          [
+            "Learner",
+            ""
+          ],
+          [
+            "Mass",
+            "kg"
+          ],
+          [
+            "Time",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            "Asha",
+            45,
+            6.0
+          ],
+          [
+            "Ben",
+            60,
+            9.0
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-w12-p25a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.power",
+          "outcome": "o3",
+          "prompt": "What was Asha's power?",
+          "answer": {
+            "value": 220.5,
+            "unit": "W",
+            "tolerance": 0.02
+          },
+          "check": "45*9.8*3/6",
+          "hints": [
+            "Work against gravity: $mgh = 45 \\times 9.8 \\times 3.0$.",
+            "That is 1323 J.",
+            "$P = 1323/6.0$.",
+            "About 220 W."
+          ],
+          "solution": "$P = 45 \\times 9.8 \\times 3.0/6.0 \\approx 220$ W."
+        },
+        {
+          "id": "g9-w12-p25b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "en.power",
+          "outcome": "o3",
+          "prompt": "Who was more powerful, Asha or Ben?",
+          "options": [
+            {
+              "text": "Asha: about 220 W to Ben's 196 W",
+              "correct": true,
+              "feedback": "Yes: Ben did more work, but took longer."
+            },
+            {
+              "text": "Ben: he did more work, so he was more powerful",
+              "feedback": "More work, but over a longer time.",
+              "misconception": "Power and energy are the same thing."
+            },
+            {
+              "text": "Ben: he is heavier, so he is always more powerful",
+              "feedback": "Mass alone doesn't decide power; time matters too."
+            },
+            {
+              "text": "Neither: they climbed the same stairs, so it's equal",
+              "feedback": "They took different times and have different masses."
+            }
+          ],
+          "hints": [
+            "Work out Ben's power the same way.",
+            "$60 \\times 9.8 \\times 3.0/9.0 = 196$ W.",
+            "Compare it with Asha's 220 W.",
+            "Asha was more powerful."
+          ],
+          "solution": "Asha about 220 W, Ben 196 W: Asha was more powerful, though Ben did more work."
+        }
+      ]
+    },
+    {
+      "id": "g9-w12-p26",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "Why can no real machine be 100% efficient?",
+      "options": [
+        {
+          "text": "Some energy always becomes heat, through friction or resistance",
+          "correct": true,
+          "feedback": "Yes: there is always some friction, air resistance or resistance."
+        },
+        {
+          "text": "Energy is used up a little each time the machine runs",
+          "feedback": "Energy isn't used up; it goes to heat.",
+          "misconception": "A well-made machine can be 100% efficient."
+        },
+        {
+          "text": "Machines need more energy than they give out to work",
+          "feedback": "That just restates it; the reason is friction and resistance."
+        },
+        {
+          "text": "Useful energy is always smaller because machines are slow",
+          "feedback": "Speed isn't the reason."
+        }
+      ],
+      "hints": [
+        "Where does the wasted energy go?",
+        "Into heat in the machine and its surroundings, and some sound.",
+        "Which forces cause that?",
+        "Friction, air resistance and electrical resistance: always present."
+      ],
+      "solution": "Friction and resistance always turn some energy into heat.",
+      "day": 4
+    },
+    {
+      "id": "g9-w12-p27",
       "type": "explain",
       "difficulty": 2,
       "topic": "en.power",
-      "outcome": "o4",
-      "prompt": "Explain, using efficiency, why LED bulbs are better than old filament bulbs.",
-      "model": "A filament bulb is only about 5% efficient: most of the electrical energy heats the filament and the room rather than producing light. An LED is many times more efficient (often over 30%), so it gives the same light for much less electrical power. That means less energy wasted as heat, lower electricity bills, and less fuel burned at power stations.",
+      "outcome": "o1",
+      "prompt": "Explain why a lift motor needs a higher power rating to carry the same load up the same height in half the time.",
+      "model": "The work needed is the same, $mgh$, because the load and the height are the same. Power is work ÷ time, so doing the same work in half the time needs twice the power. So the motor must be able to transfer energy twice as fast.",
       "rubric": [
-        "Filament bulbs have low efficiency; most energy becomes heat.",
-        "LEDs are much more efficient.",
-        "The same light needs much less input power.",
-        "Less waste means lower cost and less environmental impact."
+        "Says the work is the same, $mgh$.",
+        "Uses power = work ÷ time.",
+        "Says half the time needs twice the power.",
+        "Links it to transferring energy faster."
       ],
       "hints": [
-        "What fraction of a filament bulb's energy becomes light?",
-        "Where does the rest go?",
-        "How does an LED compare?",
-        "What does that mean for the electricity needed?"
+        "Does the work change if the time changes?",
+        "What is power?",
+        "What happens to work ÷ time if the time halves?",
+        "So what must the motor be able to do?"
       ],
-      "solution": "LEDs give the same light with far less wasted energy."
+      "solution": "Same work in half the time needs twice the power.",
+      "day": 4
+    },
+    {
+      "id": "g9-w12-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.power",
+      "outcome": "o3",
+      "prompt": "A 70 kg cyclist (with her bike) rides up a hill road that rises 150 m in 10 minutes. What is her average power against gravity?",
+      "answer": {
+        "value": 171.5,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "70*9.8*150/600",
+      "hints": [
+        "Work against gravity: $mgh = 70 \\times 9.8 \\times 150$.",
+        "That is $102\\,900$ J.",
+        "10 minutes is 600 s.",
+        "$P = 102\\,900/600 \\approx 170$ W."
+      ],
+      "solution": "$P = 102\\,900/600 \\approx 170$ W, and more in fact, since she also works against friction and air resistance.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
@@ -299,41 +1301,41 @@
       "difficulty": 1,
       "topic": "en.power",
       "outcome": "o1",
-      "prompt": "A 2 kW heater runs for 10 minutes. How much energy does it transfer?",
+      "prompt": "A motor does 4800 J of work in 60 s. What is its power?",
       "answer": {
-        "value": 1200000,
-        "unit": "J",
+        "value": 80,
+        "unit": "W",
         "tolerance": 0.02
       },
-      "check": "2000*600",
+      "check": "4800/60",
       "hints": [
-        "Convert: 2 kW = 2000 W; 10 min = 600 s.",
-        "$E = Pt$.",
-        "2000 × 600 = 1 200 000 J.",
-        "E = 1.2 MJ."
+        "$P = W/t$.",
+        "$4800/60$.",
+        "80.",
+        "80 W."
       ],
-      "solution": "E = 1.2 MJ."
+      "solution": "$P = 4800/60 = 80$ W."
     },
     {
       "id": "g9-w12-e2",
       "type": "numeric",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "en.power",
       "outcome": "o2",
-      "prompt": "A machine takes in 800 J and gives out 200 J of useful energy. What is its efficiency, as a percentage?",
+      "prompt": "A 1.2 kW microwave runs for 15 minutes a day for 30 days. How much energy does it use, in kWh?",
       "answer": {
-        "value": 25,
-        "unit": "%",
+        "value": 9,
+        "unit": "kWh",
         "tolerance": 0.02
       },
-      "check": "200/800*100",
+      "check": "1.2*0.25*30",
       "hints": [
-        "Useful ÷ total.",
-        "200/800 = 0.25.",
-        "25%.",
-        "25%."
+        "15 minutes is 0.25 h.",
+        "Each day: $1.2 \\times 0.25 = 0.30$ kWh.",
+        "For 30 days: $0.30 \\times 30$.",
+        "9.0 kWh."
       ],
-      "solution": "25%."
+      "solution": "$1.2 \\times 0.25 \\times 30 = 9.0$ kWh."
     },
     {
       "id": "g9-w12-e3",
@@ -341,129 +1343,199 @@
       "difficulty": 2,
       "topic": "en.power",
       "outcome": "o3",
-      "prompt": "A boat's engine pushes with 1500 N at a steady 6 m/s. What power does it deliver?",
+      "prompt": "A 600 W motor runs at full power. How long does it take to lift a 300 kg load through 10 m?",
       "answer": {
-        "value": 9000,
-        "unit": "W",
+        "value": 49,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "1500*6",
+      "check": "300*9.8*10/600",
       "hints": [
-        "$P = Fv$.",
-        "1500 × 6.",
-        "9000 W.",
-        "P = 9 kW."
+        "Work needed: $mgh = 300 \\times 9.8 \\times 10 = 29\\,400$ J.",
+        "$t = W/P$.",
+        "$29\\,400/600$.",
+        "49 s."
       ],
-      "solution": "P = 9 kW."
+      "solution": "$t = 29\\,400/600 = 49$ s."
     },
     {
       "id": "g9-w12-e4",
-      "type": "choice",
+      "type": "numeric",
       "difficulty": 1,
-      "topic": "en.power",
-      "outcome": "o1",
-      "prompt": "Which of these is a unit of power?",
-      "options": [
-        {
-          "text": "Watt (W)",
-          "correct": true,
-          "feedback": "Yes: 1 W = 1 J/s."
-        },
-        {
-          "text": "Joule (J)",
-          "feedback": "That's a unit of energy.",
-          "misconception": "Power and energy are the same thing."
-        },
-        {
-          "text": "Newton (N)",
-          "feedback": "That's a unit of force."
-        },
-        {
-          "text": "Kilowatt-hour (kWh)",
-          "feedback": "That's an amount of energy (power × time)."
-        }
-      ],
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A kettle takes in 2000 J, and 1700 J of it heats the water. What is its efficiency?",
+      "answer": {
+        "value": 85,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*1700/2000",
       "hints": [
-        "Power is energy per second.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Efficiency = useful out ÷ total in.",
+        "$1700/2000 = 0.85$.",
+        "As a percentage, × 100.",
+        "85%."
       ],
-      "solution": "The watt."
+      "solution": "$1700/2000 = 0.85$, or 85%."
     }
   ],
   "prediction": {
     "control": "friction",
-    "setup": "The starting height stays fixed. You will increase the energy loss from 10% to 40%.",
-    "explain": "More energy is dissipated as heat on the way down, so less arrives as useful kinetic energy. Efficiency $= \\dfrac{\\text{useful energy out}}{\\text{total energy in}} \\times 100\\%$, so it falls from 90% to 60%.",
-    "look": "The grey bar shows the energy lost as heat on the way down. The reading under the model shows the efficiency: the share of the starting energy that arrives as useful kinetic energy.",
+    "setup": "The start height stays fixed. You will increase the energy loss from 10% to 40%.",
+    "explain": "Efficiency is the useful share of the energy: here, the share of the gravitational energy that becomes kinetic energy. With more friction, more goes to heat, so the efficiency falls, from 90% to 60%.",
+    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat.",
     "output": "eff",
-    "caption": "Efficiency = useful energy out ÷ energy in. Energy lost as heat lowers it.",
+    "caption": "More friction means more energy to heat and a less efficient transfer.",
     "from": 10,
     "to": 40
   },
   "investigation": {
-    "question": "How efficient is a bouncing ball?",
-    "independent": "Drop height (m)",
-    "dependent": "Height of the first bounce (m)",
+    "question": "How fast can you lift your own weight up a staircase?",
+    "independent": "Time spent climbing at a steady, brisk walk (s): stop at 4, 8, 12, 16, 20 and 24 s",
+    "dependent": "Height climbed (m), found from the number of steps × the height of one step",
     "controlled": [
-      "Same ball and floor",
-      "Measure to the bottom of the ball each time",
-      "Drop, don't throw"
+      "The same staircase, climbed at the same steady pace",
+      "Height measured straight up, using the step height from week 18",
+      "A partner starting and stopping the stopwatch"
     ],
     "method": [
-      "Stand a metre rule (or a tape on the wall) upright beside a hard floor.",
-      "Drop the ball from a measured height and note the top of the first bounce. Filming in slow motion helps.",
-      "Repeat three times at each height.",
-      "Use at least five drop heights."
+      "Measure the height of one step, or use your result from week 18.",
+      "Walk up briskly, holding the rail, while a partner times you.",
+      "When the partner calls a time, note the step you are on.",
+      "Repeat for each time, and work out the height climbed.",
+      "Weigh yourself, or use your mass in kg."
     ],
-    "safety": "Use a ball that won't damage anything, and clear the area.",
+    "safety": "Walk, don't run; hold the rail; stop at once if you feel unwell or dizzy.",
     "columns": [
       {
-        "name": "Drop height",
-        "unit": "m"
+        "name": "Time",
+        "unit": "s"
       },
       {
-        "name": "Bounce height",
+        "name": "Height climbed",
         "unit": "m"
       }
     ],
-    "analysis": "Fit a straight line through the origin. The gradient is the fraction of energy kept in each bounce: the bounce's efficiency (bounce GPE ÷ drop GPE). Compare different balls, or the same ball on different floors."
+    "analysis": "Plot height against time. A straight line through the origin means a steady pace: its gradient is how many metres you rise each second. Your power is then $mg \\times$ gradient.",
+    "sample": [
+      [
+        4,
+        1.0
+      ],
+      [
+        8,
+        2.05
+      ],
+      [
+        12,
+        2.95
+      ],
+      [
+        16,
+        4.0
+      ],
+      [
+        20,
+        5.1
+      ],
+      [
+        24,
+        6.0
+      ]
+    ]
   },
   "vocabulary": [
     [
       "Power",
-      "The rate of energy transfer: energy ÷ time."
+      "The rate of doing work or transferring energy: $P = W/t$."
     ],
     [
       "Watt (W)",
-      "The unit of power: one joule per second."
+      "The unit of power: 1 W = 1 J each second."
+    ],
+    [
+      "Kilowatt hour (kWh)",
+      "The energy used by a 1 kW appliance in 1 hour: $3.6 \\times 10^6$ J; one “unit” of electricity."
+    ],
+    [
+      "Average power",
+      "Total work done ÷ total time taken."
     ],
     [
       "Efficiency",
-      "Useful energy out ÷ total energy in."
+      "Useful energy out ÷ total energy in, often as a percentage."
     ],
     [
-      "Useful energy",
-      "Energy transferred to the store you want, such as light from a bulb."
-    ],
-    [
-      "Wasted energy",
-      "Energy transferred to stores you don't want, usually heat."
-    ],
-    [
-      "Rate",
-      "How much of something happens per second."
+      "Power rating",
+      "The power an appliance takes in when it runs normally."
     ]
   ],
   "judge": {
-    "situation": "Two students compare a 1000 W microwave and a 2000 W kettle.",
-    "a": "Asha: \"The kettle always uses more energy because it is more powerful.\"",
-    "b": "Ben: \"The kettle transfers energy twice as fast. How much energy each one uses depends on how long it runs: the kettle for 2 minutes uses less than the microwave for 5.\"",
+    "situation": "Two students suggest how a family can cut its electricity bill.",
+    "a": "Asha: “Only buy appliances with a low power rating. Low-power appliances always use less energy.”",
+    "b": "Ben: “Energy used is power × time. Use efficient appliances and run them for less time: a 2 kW heater for 15 minutes uses less than a 1 kW heater for an hour.”",
     "better": "b",
-    "why": "Ben is right. Energy = power × time: 2000 W × 120 s = 240 kJ, while 1000 W × 300 s = 300 kJ.",
-    "misconception": "A more powerful machine always uses more energy."
+    "why": "Ben is right. The bill depends on the energy used, in kWh, which is power × time. A high-power appliance used briefly can cost less than a low-power one left on for hours, and an efficient appliance wastes less as heat.",
+    "misconception": "A more powerful appliance always uses more energy."
   },
   "puzzle": {
-    "question": "A fit person can keep up about 100 W of mechanical power for hours. How long would you have to pedal a generator to produce 1 kWh of electrical energy, which typically costs only a few rupees? What does that tell you about the value of electricity?",
-    "approach": "1 kWh = 1000 W × 3600 s = 3.6 MJ. At 100 W, that takes 36 000 s = 10 hours of hard pedalling, and more once you allow for the generator's efficiency. Electricity delivers, for a few rupees, energy that would take a whole day of human labour. That is why access to energy transforms lives."
-  }
+    "question": "A fit person can keep up about 100 W of mechanical power for hours. How long would you have to pedal a generator to produce 1 kWh, which costs about ₹8 from the electricity board?",
+    "approach": "$t = E/P = 3.6 \\times 10^6/100 = 36\\,000$ s, which is 10 hours of hard pedalling, and longer still because the generator isn't 100% efficient. A whole day's hard work buys about ₹8 of electricity. That is why electrical energy is so remarkably cheap, and why switching things off adds up."
+  },
+  "toolkit": {
+    "skill": "Working safely",
+    "text": "Before any practical, spot the hazards and plan how to reduce them. On stairs the hazard is a fall: walk at a steady pace, hold the rail, keep your hands free, and let a partner do the timing. Stop at once if you feel dizzy or unwell."
+  },
+  "additional": [
+    {
+      "title": "Horsepower",
+      "from": "ICSE 10 Work, Energy and Power",
+      "body": "Engines and pumps are often rated in **horsepower** (hp), an older unit from the days of steam engines. $1 \\text{ hp} = 746$ W. A small motorcycle engine gives about 10 hp; a water pump at home may be rated at 1 hp.",
+      "problems": [
+        {
+          "id": "g9-w12-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.power",
+          "outcome": "o1",
+          "prompt": "What is 2.0 hp in watts?",
+          "answer": {
+            "value": 1492,
+            "unit": "W",
+            "tolerance": 0.02
+          },
+          "check": "2*746",
+          "hints": [
+            "$1 \\text{ hp} = 746$ W.",
+            "Multiply by 2.0.",
+            "$2.0 \\times 746$.",
+            "1492 W, about 1.5 kW."
+          ],
+          "solution": "$2.0 \\times 746 = 1492$ W."
+        },
+        {
+          "id": "g9-w12-a2",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.power",
+          "outcome": "o1",
+          "prompt": "A pump is rated at 7.5 kW. About how many horsepower is that?",
+          "answer": {
+            "value": 10.05,
+            "unit": "hp",
+            "tolerance": 0.02
+          },
+          "check": "7500/746",
+          "hints": [
+            "Change kW to W: 7500 W.",
+            "Divide by 746.",
+            "$7500/746$.",
+            "About 10 hp."
+          ],
+          "solution": "$7500/746 \\approx 10$ hp."
+        }
+      ]
+    }
+  ]
 }

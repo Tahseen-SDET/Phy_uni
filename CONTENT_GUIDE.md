@@ -4,7 +4,7 @@ Every week of the syllabus can have a **week pack**: its own lesson, problems, i
 
 ## Status of the Grade 9 packs
 
-All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Eight main-path weeks are written to the deeper standard: C1–C7 and A3. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Twelve main-path weeks are written to the deeper standard: C1–C11 and A3. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 

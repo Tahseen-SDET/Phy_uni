@@ -12,9 +12,10 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
-    "en.potential",
-    "en.elastic"
+    "en.kinetic",
+    "en.potential"
   ],
   "prerequisites": [
     "en.work",
@@ -23,93 +24,680 @@
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can calculate changes in gravitational potential energy, $\\Delta E_p = mg\\Delta h$."
+      "text": "I can calculate kinetic energy, $E_k = \\tfrac12 mv^2$, and explain why it depends on the square of the speed."
     },
     {
       "id": "o2",
-      "text": "I can use Hooke's law $F = kx$ and calculate elastic energy $E_e = \\tfrac12 kx^2$."
+      "text": "I can calculate gravitational potential energy, $E_p = mgh$, and how it changes when an object moves up or down."
     },
     {
       "id": "o3",
-      "text": "I can explain why only the change in height matters for gravitational potential energy."
+      "text": "I can explain why only the height gained counts for gravitational potential energy, measured from a chosen level."
     },
     {
       "id": "o4",
-      "text": "I can explain how energy is stored and released by springs, bows and reservoirs."
+      "text": "I can describe how energy moves between kinetic, gravitational and elastic stores in everyday examples."
     }
   ],
   "hook": {
-    "question": "You lift a book from the floor to a shelf: once by a direct route, and once by a long, winding route. Does the route change the energy stored? Decide before reading on.",
-    "reveal": "No. Gravitational potential energy depends only on the change in height, $mg\\Delta h$, not on the path. Gravity is a 'conservative' force: whatever route you take, the same energy is stored."
+    "question": "A hammer raised high above a nail can drive it in when you let it drop. A hammer swung fast can drive it in too. Where does the hammer get its energy in each case?",
+    "reveal": "The raised hammer has gravitational potential energy: you did work lifting it, and that energy is stored by its height. The swung hammer has kinetic energy: your arm did work speeding it up. Either store can do work on the nail."
   },
-  "coreIdea": "**Gravitational potential energy (GPE)** is the energy stored when an object is raised against gravity. Near Earth's surface, the change is $\\Delta E_p = mg\\Delta h$. Only changes matter, so you can choose any convenient zero level, such as the floor or the ground.\n\n**Elastic potential energy** is stored when a spring or elastic object is stretched or squashed. Within the limit of proportionality, **Hooke's law** says the force is proportional to the extension, $F = kx$, where $k$ is the spring constant. The energy stored is the area under the force–extension graph: $E_e = \\tfrac12 kx^2$.",
+  "coreIdea": "A moving object has **kinetic energy**, $E_k = \\tfrac12 mv^2$: the work needed to speed it up from rest. A raised object has **gravitational potential energy**, $E_p = mgh$: the work done lifting it a height $h$ above a chosen level. Only the height gained counts, not the route. Stretched and squashed objects store **elastic potential energy**. Energy moves between these stores, but its total doesn't change.",
   "explanation": [
-    "Lifting at a steady speed, you do work equal to weight × height: $W = mg\\Delta h$. That work is stored as GPE.",
-    "Choose a zero level. Only differences in GPE are physically meaningful, so the choice never changes an answer.",
-    "For a spring, measure the extension $x$ from its natural length. Hooke's law: $F = kx$.",
-    "The energy stored is the area under the force–extension graph: a triangle with area $\\tfrac12 \\times x \\times kx = \\tfrac12 kx^2$.",
-    "Beyond the limit of proportionality the graph curves and the spring may be permanently stretched; the simple formulas no longer apply."
+    "Kinetic energy: $E_k = \\tfrac12 mv^2$, the work needed to reach that speed from rest.",
+    "Doubling the speed makes the kinetic energy four times as big.",
+    "Gravitational potential energy: $E_p = mgh$, with $h$ measured from a chosen level.",
+    "Only the height gained counts, not the route taken.",
+    "Stretched or squashed objects store elastic potential energy; energy moves between stores."
   ],
   "keyEquations": [
     {
+      "tex": "E_k = \\tfrac12 mv^2",
+      "meaning": "Kinetic energy, in J, with $m$ in kg and $v$ in m/s."
+    },
+    {
+      "tex": "E_p = mgh",
+      "meaning": "Gravitational potential energy above a chosen level; $g = 9.8$ N/kg."
+    },
+    {
       "tex": "\\Delta E_p = mg\\Delta h",
-      "meaning": "Change in gravitational potential energy."
-    },
-    {
-      "tex": "F = kx",
-      "meaning": "Hooke's law."
-    },
-    {
-      "tex": "E_e = \\tfrac12 kx^2",
-      "meaning": "Elastic potential energy."
+      "meaning": "The change in potential energy when the height changes by $\\Delta h$."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Gravitational potential energy depends on the route taken.",
-      "whyWrong": "Only the change in height matters: $mg\\Delta h$. A ramp needs less force than stairs but over a longer distance, so the work is the same."
+      "claim": "If speed doubles, kinetic energy doubles.",
+      "whyWrong": "Kinetic energy depends on $v^2$: doubling the speed makes it four times as big, and tripling it, nine times."
     },
     {
       "id": "m2",
-      "claim": "Stretching a spring twice as far stores twice the energy.",
-      "whyWrong": "$E_e = \\tfrac12 kx^2$: twice the extension stores four times the energy, because the force doubles as well as the distance."
+      "claim": "Gravitational potential energy depends on the route taken to get up there.",
+      "whyWrong": "Only the height gained counts. Stairs, a ramp and a lift to the same floor all give the same $mgh$."
     },
     {
       "id": "m3",
-      "claim": "An object on the ground always has zero potential energy.",
-      "whyWrong": "Zero is a choice. A ball on a table has GPE relative to the floor; the floor itself has GPE relative to the basement. Only changes matter."
+      "claim": "A heavier object always has more kinetic energy.",
+      "whyWrong": "Speed counts for more than mass. A 50 g bullet at 400 m/s has more kinetic energy than a 1000 kg car rolling at 2 m/s."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Kinetic energy",
+      "text": "Last week's work–energy theorem says that the work needed to speed an object of mass $m$ up from rest to a speed $v$ is $\\tfrac12 mv^2$. That is its **kinetic energy**, the energy it has because it moves: $E_k = \\tfrac12 mv^2$, in joules. A 0.16 kg cricket ball bowled at 30 m/s has $\\tfrac12 \\times 0.16 \\times 30^2 = 72$ J. Try changing the mass and the speed below.",
+      "explore": {
+        "params": [
+          {
+            "id": "m",
+            "label": "Mass",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 4,
+            "unit": "kg"
+          },
+          {
+            "id": "v",
+            "label": "Speed",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 4,
+            "unit": "m/s"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -4.6,
+            -1.8,
+            4.6,
+            2.2
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  -4.4,
+                  -0.6
+                ],
+                [
+                  4.4,
+                  -0.6
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "box": [
+                -3.6,
+                -0.6,
+                1.6,
+                1.0
+              ],
+              "c": 4,
+              "fill": true,
+              "label": "{m} kg"
+            },
+            {
+              "arrow": [
+                [
+                  -2.0,
+                  -0.1
+                ],
+                [
+                  "=-2.0+0.45*v",
+                  -0.1
+                ]
+              ],
+              "c": 1,
+              "label": "v",
+              "at": "end",
+              "dy": -12
+            },
+            {
+              "box": [
+                -4.2,
+                1.4,
+                "=0.032*0.5*m*v^2",
+                0.4
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "text": "kinetic energy",
+              "at": [
+                -4.2,
+                1.0
+              ],
+              "c": 2,
+              "anchor": "start"
+            }
+          ],
+          "alt": "A trolley labelled with its mass, a velocity arrow whose length follows the speed, and above it a bar whose length follows the kinetic energy.",
+          "w": 320,
+          "h": 150
+        },
+        "readout": [
+          {
+            "label": "Kinetic energy",
+            "expr": "0.5*m*v^2",
+            "unit": "J"
+          }
+        ],
+        "title": "Mass and speed",
+        "text": "Double the mass: the energy doubles. Double the speed: it becomes four times as big."
+      }
+    },
+    {
+      "heading": "Speed matters most",
+      "text": "Because the speed is squared, it matters far more than the mass. Double the mass and the kinetic energy doubles; double the speed and it becomes four times as big. A 1000 kg car at 10 m/s has 50 kJ; at 20 m/s it has 200 kJ; at 30 m/s, 450 kJ. That is why a small rise in speed makes a crash so much more dangerous, and why braking distances grow so quickly. Mass still matters: a loaded lorry at 20 m/s carries ten times the energy of a car at the same speed if it is ten times as heavy.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 30,
+          "label": "speed (m/s)",
+          "step": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 500,
+          "label": "kinetic energy (kJ)",
+          "step": 100
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0.0
+              ],
+              [
+                2,
+                2.0
+              ],
+              [
+                4,
+                8.0
+              ],
+              [
+                6,
+                18.0
+              ],
+              [
+                8,
+                32.0
+              ],
+              [
+                10,
+                50.0
+              ],
+              [
+                12,
+                72.0
+              ],
+              [
+                14,
+                98.0
+              ],
+              [
+                16,
+                128.0
+              ],
+              [
+                18,
+                162.0
+              ],
+              [
+                20,
+                200.0
+              ],
+              [
+                22,
+                242.0
+              ],
+              [
+                24,
+                288.0
+              ],
+              [
+                26,
+                338.0
+              ],
+              [
+                28,
+                392.0
+              ],
+              [
+                30,
+                450.0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "points": [
+              [
+                10,
+                50
+              ],
+              [
+                20,
+                200
+              ],
+              [
+                30,
+                450
+              ]
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A rising curve that gets steeper: the kinetic energy of a 1000 kg car against its speed, with points at 10, 20 and 30 m/s.",
+        "caption": "Kinetic energy of a 1000 kg car: twice the speed, four times the energy.",
+        "w": 300,
+        "h": 210
+      }
+    },
+    {
+      "heading": "Gravitational potential energy",
+      "text": "Lifting an object of mass $m$ up a height $h$ takes work $mgh$, and that energy is stored: the object can give it back by falling. This is its **gravitational potential energy**, $E_p = mgh$. The height is measured from a level you choose, such as the floor or a table top. A book on a shelf has more potential energy measured from the floor than from the table, but the *change* when it falls a given distance is the same either way.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.6,
+          -0.4,
+          5.0,
+          4.0
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -3.4,
+                0
+              ],
+              [
+                4.8,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              -3.0,
+              0,
+              2.4,
+              0.93
+            ],
+            "c": 4
+          },
+          {
+            "text": "table",
+            "at": [
+              -1.8,
+              0.4
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0.6,
+                2.8
+              ],
+              [
+                3.0,
+                2.8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              1.1,
+              2.8,
+              1.4,
+              0.6
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "book"
+          },
+          {
+            "line": [
+              [
+                -1.0,
+                2.8
+              ],
+              [
+                0.6,
+                2.8
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                3.5,
+                0
+              ],
+              [
+                3.5,
+                2.8
+              ]
+            ],
+            "c": 2,
+            "label": "1.8 m",
+            "at": "mid",
+            "dx": 46
+          },
+          {
+            "arrow": [
+              [
+                -1.0,
+                0.93
+              ],
+              [
+                -1.0,
+                2.8
+              ]
+            ],
+            "c": 3,
+            "label": "1.2 m",
+            "at": "mid",
+            "dx": -44
+          }
+        ],
+        "alt": "A book on a shelf 1.8 m above the floor, beside a table 0.6 m high: the book is 1.8 m above the floor and 1.2 m above the table top.",
+        "caption": "The same book is 1.8 m above the floor but 1.2 m above the table.",
+        "w": 280,
+        "h": 190
+      }
+    },
+    {
+      "heading": "Only the height counts",
+      "text": "Climb to the first floor by the stairs, by a ramp, or in a lift: you gain the same potential energy, $mgh$, because only the height gained counts. A ramp lets you push with a smaller force, but over a longer distance, so the work against gravity comes out the same. Walking along a level corridor changes your potential energy not at all. Coming back down, you lose exactly what you gained, whichever way you take: the energy goes into your kinetic store or, if you walk slowly, warms your muscles.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.4,
+          9.6,
+          3.6
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                9.2,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                3
+              ],
+              [
+                9.2,
+                3
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                0.2,
+                0
+              ],
+              [
+                0.2,
+                3
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "lift",
+            "at": [
+              0.6,
+              1.5
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                2.4,
+                0
+              ],
+              [
+                2.4,
+                0.75
+              ],
+              [
+                3.0,
+                0.75
+              ],
+              [
+                3.0,
+                1.5
+              ],
+              [
+                3.6,
+                1.5
+              ],
+              [
+                3.6,
+                2.25
+              ],
+              [
+                4.2,
+                2.25
+              ],
+              [
+                4.2,
+                3
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "stairs",
+            "at": [
+              3.9,
+              1.1
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                5.4,
+                0
+              ],
+              [
+                9.0,
+                3
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "ramp",
+            "at": [
+              7.9,
+              1.0
+            ],
+            "c": 3
+          },
+          {
+            "text": "same height, same mgh",
+            "at": [
+              4.6,
+              3.35
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Three ways up to the same height: straight up in a lift, up a staircase, and along a long ramp. A dashed line marks the common height.",
+        "stretch": true,
+        "caption": "Lift, stairs or ramp: the same height gained, the same potential energy.",
+        "w": 320,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Elastic energy, and changing stores",
+      "text": "A stretched rubber band, a drawn bow and a squashed spring store **elastic potential energy**: work was done to change their shape, and they give it back as they spring back. You will calculate it in week 21. Energy keeps moving between stores. A falling apple's gravitational store empties as its kinetic store fills; a bow's elastic store fills the arrow's kinetic store; a ball thrown up turns kinetic energy into gravitational energy as it slows."
     }
   ],
   "workedExamples": [
     {
-      "title": "Lifting a suitcase",
-      "situation": "You lift a 12 kg suitcase 1.5 m onto a rack. How much GPE does it gain? Take g = 9.8 m/s².",
+      "title": "A cricket ball",
+      "situation": "A 0.16 kg cricket ball is bowled at 30 m/s. How much kinetic energy does it have?",
       "steps": [
-        "$\\Delta E_p = mg\\Delta h = 12 \\times 9.8 \\times 1.5$.",
-        "$\\approx 176$ J."
+        {
+          "kind": "plan",
+          "text": "Use $E_k = \\tfrac12 mv^2$, with the mass in kg."
+        },
+        {
+          "kind": "choose",
+          "text": "$m = 0.16$ kg, $v = 30$ m/s, so $v^2 = 900$."
+        },
+        {
+          "kind": "solve",
+          "text": "$E_k = \\tfrac12 \\times 0.16 \\times 900 = 72$ J."
+        },
+        {
+          "kind": "check",
+          "text": "Square the speed before multiplying: forgetting gives only 2.4 J."
+        }
       ],
-      "answer": "About 176 J"
+      "answer": "72 J",
+      "commonSlip": "Forgetting to square the speed."
     },
     {
-      "title": "Stretching a spring",
-      "situation": "A spring with $k = 200$ N/m is stretched by 0.15 m. Find the force and the energy stored.",
+      "title": "A book on a shelf",
+      "situation": "A 2.0 kg book sits on a shelf 1.8 m above the floor. A table top is 0.60 m above the floor. What is the book's potential energy measured from the floor, and from the table top?",
       "steps": [
-        "$F = kx = 200 \\times 0.15 = 30$ N.",
-        "$E_e = \\tfrac12 kx^2 = \\tfrac12 \\times 200 \\times 0.0225 = 2.25$ J."
+        {
+          "kind": "plan",
+          "text": "Use $E_p = mgh$, measuring $h$ from each level in turn."
+        },
+        {
+          "kind": "choose",
+          "text": "Above the floor $h = 1.8$ m; above the table $h = 1.8 - 0.60 = 1.2$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "From the floor: $2.0 \\times 9.8 \\times 1.8 \\approx 35$ J. From the table: $2.0 \\times 9.8 \\times 1.2 \\approx 24$ J."
+        },
+        {
+          "kind": "check",
+          "text": "The two differ by $2.0 \\times 9.8 \\times 0.60 \\approx 12$ J, the energy the book would lose falling from table height to the floor: changes are what matter."
+        }
       ],
-      "answer": "30 N; 2.25 J",
-      "commonSlip": "Using $E = Fx = 4.5$ J, which is twice too big; the force grows from zero."
+      "answer": "About 35 J from the floor, 24 J from the table",
+      "commonSlip": "Thinking there is one true value: potential energy is always measured from a chosen level."
     },
     {
-      "title": "A catapult",
-      "situation": "A catapult with $k = 400$ N/m is pulled back 0.2 m and launches a 0.05 kg stone. Ignoring losses, how fast does the stone leave?",
+      "title": "Twice as fast",
+      "situation": "A cyclist and her bike have a mass of 80 kg. How much kinetic energy do they have at 5.0 m/s, and at 10 m/s?",
       "steps": [
-        "$E_e = \\tfrac12 \\times 400 \\times 0.04 = 8$ J.",
-        "$\\tfrac12 \\times 0.05 \\times v^2 = 8$, so $v^2 = 320$.",
-        "v ≈ 17.9 m/s."
+        {
+          "kind": "plan",
+          "text": "Use $E_k = \\tfrac12 mv^2$ twice."
+        },
+        {
+          "kind": "choose",
+          "text": "At 5.0 m/s: $\\tfrac12 \\times 80 \\times 25$."
+        },
+        {
+          "kind": "solve",
+          "text": "1000 J at 5.0 m/s; $\\tfrac12 \\times 80 \\times 100 = 4000$ J at 10 m/s."
+        },
+        {
+          "kind": "check",
+          "text": "Twice the speed, four times the energy: her brakes need four times the distance to stop her."
+        }
       ],
-      "answer": "About 18 m/s"
+      "answer": "1000 J, then 4000 J"
+    },
+    {
+      "title": "How fast is the sprinter?",
+      "situation": "A 60 kg sprinter has 2700 J of kinetic energy. How fast is she running?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Rearrange $E_k = \\tfrac12 mv^2$ for $v$."
+        },
+        {
+          "kind": "choose",
+          "text": "$\\tfrac12 \\times 60 \\times v^2 = 2700$, so $30v^2 = 2700$."
+        },
+        {
+          "kind": "choose",
+          "text": "$v^2 = 2700/30 = 90$."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = \\sqrt{90} \\approx 9.5$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "About 34 km/h: a fast sprint, as expected."
+        }
+      ],
+      "answer": "About 9.5 m/s",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w11-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.kinetic",
+          "outcome": "o1",
+          "prompt": "Finish the calculation: how fast is the sprinter running?",
+          "answer": {
+            "value": 9.49,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "sqrt(90)",
+          "hints": [
+            "$v^2 = 90$.",
+            "Take the square root.",
+            "$\\sqrt{90}$.",
+            "About 9.5 m/s."
+          ],
+          "solution": "$v = \\sqrt{90} \\approx 9.5$ m/s."
+        }
+      }
     }
   ],
   "problems": [
@@ -117,188 +705,691 @@
       "id": "g9-w11-p1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "en.potential",
+      "topic": "en.kinetic",
       "outcome": "o1",
-      "prompt": "You lift a 2 kg book 1.5 m onto a shelf. How much GPE does it gain? Take g = 9.8 m/s².",
+      "prompt": "What is the kinetic energy of a 70 kg runner moving at 6.0 m/s?",
       "answer": {
-        "value": 29.4,
+        "value": 1260,
         "unit": "J",
         "tolerance": 0.02
       },
-      "check": "2*9.8*1.5",
+      "check": "0.5*70*6^2",
       "hints": [
-        "$\\Delta E_p = mg\\Delta h$.",
-        "$2 \\times 9.8 \\times 1.5$.",
-        "29.4 J.",
-        "29.4 J."
+        "Use $E_k = \\tfrac12 mv^2$.",
+        "Square the speed: $6.0^2 = 36$.",
+        "$\\tfrac12 \\times 70 \\times 36$.",
+        "1260 J."
       ],
-      "solution": "29.4 J."
+      "solution": "$E_k = \\tfrac12 \\times 70 \\times 36 = 1260$ J.",
+      "day": 1
     },
     {
       "id": "g9-w11-p2",
       "type": "numeric",
-      "difficulty": 2,
-      "topic": "en.potential",
+      "difficulty": 1,
+      "topic": "en.kinetic",
       "outcome": "o1",
-      "prompt": "A 65 kg hiker climbs 400 m vertically. How much GPE does she gain? Take g = 9.8 m/s².",
+      "prompt": "What is the kinetic energy of a 0.40 kg football moving at 10 m/s?",
       "answer": {
-        "value": 254800,
+        "value": 20,
         "unit": "J",
         "tolerance": 0.02
       },
-      "check": "65*9.8*400",
+      "check": "0.5*0.4*10^2",
       "hints": [
-        "$\\Delta E_p = mg\\Delta h$.",
-        "$65 \\times 9.8 \\times 400$.",
-        "254 800 J, about 255 kJ.",
-        "≈ 255 kJ."
+        "Use $E_k = \\tfrac12 mv^2$.",
+        "$10^2 = 100$.",
+        "$\\tfrac12 \\times 0.40 \\times 100$.",
+        "20 J."
       ],
-      "solution": "≈ 255 kJ."
+      "solution": "$E_k = \\tfrac12 \\times 0.40 \\times 100 = 20$ J.",
+      "day": 1
     },
     {
       "id": "g9-w11-p3",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "en.potential",
-      "outcome": "o3",
-      "prompt": "A boy climbs to the next floor (3 m up) once by the stairs and once by a long ramp. How does his gain in GPE compare?",
-      "options": [
-        {
-          "text": "It is the same both ways",
-          "correct": true,
-          "feedback": "Yes: only the change in height matters."
-        },
-        {
-          "text": "It is bigger on the ramp, because it is longer",
-          "feedback": "The ramp needs less force over a longer distance.",
-          "misconception": "Gravitational potential energy depends on the route taken."
-        },
-        {
-          "text": "It is bigger on the stairs, because they are steeper",
-          "feedback": "Steepness doesn't matter, only height."
-        },
-        {
-          "text": "It depends on how fast he climbs",
-          "feedback": "Speed changes power, not GPE."
-        }
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o1",
+      "prompt": "Which graph shows how a car's kinetic energy depends on its speed?",
+      "axes": "kinetic energy (up) against speed (across)",
+      "shapes": [
+        "rising-curve-up",
+        "rising-line",
+        "rising-curve-down",
+        "flat"
       ],
+      "answer": "rising-curve-up",
+      "feedback": "Correct. $E_k \\propto v^2$: a curve that gets steeper and steeper.",
+      "shapeFeedback": {
+        "rising-line": "A straight line would mean doubling the speed doubles the energy. It actually makes it four times as big.",
+        "rising-curve-down": "That shape would mean each extra m/s adds less energy. It adds more.",
+        "flat": "Kinetic energy depends on speed."
+      },
       "hints": [
-        "What does $mg\\Delta h$ depend on?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What happens to $E_k$ when the speed doubles?",
+        "It becomes four times as big.",
+        "So each extra m/s adds more energy than the last.",
+        "A curve that gets steeper."
       ],
-      "solution": "The same: Δh is 3 m either way."
+      "solution": "Kinetic energy grows with the square of the speed: a curve that gets steeper.",
+      "day": 1
     },
     {
       "id": "g9-w11-p4",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "en.potential",
-      "outcome": "o2",
-      "prompt": "A spring with $k = 50$ N/m is stretched by 0.08 m. What force is needed?",
-      "answer": {
-        "value": 4,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "50*0.08",
-      "hints": [
-        "$F = kx$.",
-        "$50 \\times 0.08$.",
-        "4 N.",
-        "F = 4 N."
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o1",
+      "prompt": "A cyclist doubles her speed. What happens to her kinetic energy?",
+      "options": [
+        {
+          "text": "It becomes four times as big",
+          "correct": true,
+          "feedback": "Yes: kinetic energy depends on the square of the speed."
+        },
+        {
+          "text": "It doubles, like the speed",
+          "feedback": "Kinetic energy depends on $v^2$, not $v$.",
+          "misconception": "If speed doubles, kinetic energy doubles."
+        },
+        {
+          "text": "It stays the same, as her mass is the same",
+          "feedback": "The speed changed, so the energy changes."
+        },
+        {
+          "text": "It becomes eight times as big",
+          "feedback": "Only the speed is squared, not cubed."
+        }
       ],
-      "solution": "F = 4 N."
+      "hints": [
+        "Write $E_k = \\tfrac12 mv^2$.",
+        "Replace $v$ by $2v$.",
+        "$(2v)^2 = 4v^2$.",
+        "Four times as big."
+      ],
+      "solution": "$(2v)^2 = 4v^2$: four times the kinetic energy.",
+      "day": 1
     },
     {
       "id": "g9-w11-p5",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "en.potential",
-      "outcome": "o2",
-      "prompt": "A spring with $k = 300$ N/m is compressed by 0.1 m. How much energy does it store?",
+      "topic": "en.kinetic",
+      "outcome": "o1",
+      "prompt": "A ball moving at 4.0 m/s has 12 J of kinetic energy. What is its mass?",
       "answer": {
         "value": 1.5,
-        "unit": "J",
+        "unit": "kg",
         "tolerance": 0.02
       },
-      "check": "0.5*300*0.1^2",
+      "check": "2*12/4^2",
       "hints": [
-        "$E_e = \\tfrac12 kx^2$.",
-        "$\\tfrac12 \\times 300 \\times 0.01$.",
-        "1.5 J.",
-        "Ee = 1.5 J."
+        "Rearrange $E_k = \\tfrac12 mv^2$ for $m$.",
+        "$m = 2E_k/v^2$.",
+        "$2 \\times 12/16$.",
+        "1.5 kg."
       ],
-      "solution": "Ee = 1.5 J."
+      "solution": "$m = 2 \\times 12/4.0^2 = 1.5$ kg.",
+      "day": 1
     },
     {
       "id": "g9-w11-p6",
-      "type": "sketch",
-      "difficulty": 1,
-      "topic": "en.potential",
-      "outcome": "o2",
-      "prompt": "Which graph shows force against extension for a spring obeying Hooke's law?",
-      "axes": "force (up) against extension (across)",
-      "shapes": [
-        "through-origin",
-        "rising-curve-up",
-        "flat",
-        "step"
-      ],
-      "answer": "through-origin",
-      "feedback": "Correct: force is proportional to extension, a straight line through the origin with gradient k.",
-      "shapeFeedback": {
-        "rising-curve-up": "That curve means each extra centimetre needs more extra force: not proportional.",
-        "flat": "The force does change with extension.",
-        "step": "Springs stretch smoothly."
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o1",
+      "prompt": "A 1200 kg car speeds up from 10 m/s to 20 m/s. How much net work was done on it?",
+      "answer": {
+        "value": 180000,
+        "unit": "J",
+        "tolerance": 0.02
       },
+      "check": "0.5*1200*(20^2-10^2)",
       "hints": [
-        "Hooke's law: $F = kx$. What does a proportional graph look like?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Use the work–energy theorem: net work = change in kinetic energy.",
+        "At 10 m/s: $\\tfrac12 \\times 1200 \\times 100 = 60\\,000$ J.",
+        "At 20 m/s: $\\tfrac12 \\times 1200 \\times 400 = 240\\,000$ J.",
+        "Change $= 180\\,000$ J."
       ],
-      "solution": "A straight line through the origin."
+      "solution": "$\\Delta E_k = 240\\,000 - 60\\,000 = 180\\,000$ J: three times the energy needed to reach 10 m/s.",
+      "day": 1,
+      "tier": "advanced"
     },
     {
       "id": "g9-w11-p7",
       "type": "numeric",
       "difficulty": 3,
-      "topic": "en.potential",
-      "outcome": "o4",
-      "prompt": "A toy launcher has a spring with $k = 600$ N/m compressed by 0.05 m. It fires a 0.02 kg ball straight up. Ignoring losses, how high does the ball rise? Take g = 9.8 m/s².",
+      "topic": "en.kinetic",
+      "outcome": "o1",
+      "prompt": "A 2.0 g raindrop falls at 9.0 m/s and a 60 g hailstone at 20 m/s. How many times as much kinetic energy has the hailstone?",
       "answer": {
-        "value": 3.83,
-        "unit": "m",
+        "value": 148,
+        "unit": "",
         "tolerance": 0.02
       },
-      "check": "0.5*600*0.05^2/(0.02*9.8)",
+      "check": "(0.5*0.06*20^2)/(0.5*0.002*9^2)",
       "hints": [
-        "Elastic energy becomes GPE at the top.",
-        "$E_e = \\tfrac12 \\times 600 \\times 0.0025 = 0.75$ J.",
-        "$mgh = 0.75$, so $h = 0.75/(0.02 \\times 9.8)$.",
-        "About 3.8 m."
+        "Find each kinetic energy in joules, with the masses in kg.",
+        "Raindrop: $\\tfrac12 \\times 0.0020 \\times 81 = 0.081$ J.",
+        "Hailstone: $\\tfrac12 \\times 0.060 \\times 400 = 12$ J.",
+        "$12/0.081 \\approx 148$."
       ],
-      "solution": "h = 0.75/0.196 ≈ 3.8 m."
+      "solution": "Raindrop 0.081 J, hailstone 12 J: about 148 times as much.",
+      "day": 1,
+      "challenge": true
     },
     {
       "id": "g9-w11-p8",
-      "type": "explain",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A 3.0 kg box sits on a shelf 2.0 m above the floor. What is its gravitational potential energy, measured from the floor?",
+      "answer": {
+        "value": 58.8,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "3*9.8*2",
+      "hints": [
+        "Use $E_p = mgh$.",
+        "$g = 9.8$ N/kg.",
+        "$3.0 \\times 9.8 \\times 2.0$.",
+        "About 59 J."
+      ],
+      "solution": "$E_p = 3.0 \\times 9.8 \\times 2.0 \\approx 59$ J.",
+      "day": 2
+    },
+    {
+      "id": "g9-w11-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A 50 kg girl climbs a flight of stairs 4.0 m high. How much gravitational potential energy does she gain?",
+      "answer": {
+        "value": 1960,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "50*9.8*4",
+      "hints": [
+        "Use $\\Delta E_p = mg\\Delta h$.",
+        "$50 \\times 9.8 \\times 4.0$.",
+        "1960 J.",
+        "About 2000 J."
+      ],
+      "solution": "$\\Delta E_p = 50 \\times 9.8 \\times 4.0 = 1960$ J.",
+      "day": 2
+    },
+    {
+      "id": "g9-w11-p10",
+      "type": "numeric",
       "difficulty": 2,
       "topic": "en.potential",
-      "outcome": "o4",
-      "prompt": "Explain how a pumped-storage hydroelectric plant stores energy and gives it back.",
-      "model": "When there is spare electricity, pumps lift water from a low reservoir to a high one, increasing its gravitational potential energy ($mg\\Delta h$). When demand is high, the water flows back down through turbines: its GPE becomes kinetic energy and then electrical energy from the generators. Some energy is lost to friction and heating each way, so less comes out than went in, but the energy can be stored for hours and released within minutes.",
-      "rubric": [
-        "Spare electricity pumps water up to a higher reservoir.",
-        "This increases the water's GPE.",
-        "Water flowing down turns turbines and generators.",
-        "Some energy is dissipated, so less comes back out."
+      "outcome": "o2",
+      "prompt": "How high must a 0.50 kg ball be lifted to gain 10 J of gravitational potential energy?",
+      "answer": {
+        "value": 2.04,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "10/(0.5*9.8)",
+      "hints": [
+        "Rearrange $E_p = mgh$ for $h$.",
+        "$h = E_p/(mg)$.",
+        "$10/(0.50 \\times 9.8)$.",
+        "About 2.0 m."
+      ],
+      "solution": "$h = 10/4.9 \\approx 2.0$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-w11-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o3",
+      "prompt": "A 2.0 kg pot stands on a table 1.0 m high, in a room whose ceiling is 3.0 m above the floor. Which statement is true?",
+      "options": [
+        {
+          "text": "Its potential energy depends on the level we measure from",
+          "correct": true,
+          "feedback": "Yes: about 20 J above the floor, 0 J measured from the table top."
+        },
+        {
+          "text": "It has exactly 20 J, whichever level we choose",
+          "feedback": "That is from the floor; from the table top it is zero."
+        },
+        {
+          "text": "It has no potential energy, since it isn't moving",
+          "feedback": "Potential energy is stored by height, not motion."
+        },
+        {
+          "text": "It has negative energy, measured from the ceiling",
+          "feedback": "A value below the chosen level can be negative, but that's only one choice of level."
+        }
       ],
       "hints": [
-        "What does the plant do with spare electricity?",
-        "What energy store increases?",
-        "What happens when electricity is needed?",
-        "Is the process 100% efficient?"
+        "Potential energy is measured above a chosen level.",
+        "From the floor, $h = 1.0$ m; from the table top, $h = 0$.",
+        "Different levels give different values.",
+        "Only changes in height have a fixed meaning."
       ],
-      "solution": "Water is pumped up (storing GPE) and released through turbines later."
+      "solution": "The value depends on the chosen level; changes in potential energy don't.",
+      "day": 2
+    },
+    {
+      "id": "g9-w11-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "Arjun works out the potential energy a 2.0 kg bag gains when he lifts it 50 cm. Which line is wrong?",
+      "lines": [
+        "The bag gains potential energy $mgh$.",
+        "$m = 2.0$ kg and $g = 9.8$ N/kg.",
+        "$h = 50$, so $E_p = 2.0 \\times 9.8 \\times 50$.",
+        "$E_p = 980$ J."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 uses the height in centimetres. In metres, $h = 0.50$, so $E_p = 2.0 \\times 9.8 \\times 0.50 = 9.8$ J.",
+      "hints": [
+        "Check every quantity is in SI units.",
+        "What units must the height be in?",
+        "50 cm is how many metres?",
+        "Line 3: $h = 0.50$ m, so $E_p = 9.8$ J."
+      ],
+      "solution": "Line 3: the height must be 0.50 m, giving 9.8 J.",
+      "day": 2
+    },
+    {
+      "id": "g9-w11-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "At a hydroelectric station, 2000 kg of water falls 50 m every second. How much gravitational potential energy does the water lose each second?",
+      "answer": {
+        "value": 980000,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "2000*9.8*50",
+      "hints": [
+        "Use $\\Delta E_p = mg\\Delta h$.",
+        "$2000 \\times 9.8 \\times 50$.",
+        "$980\\,000$ J.",
+        "About 1 MJ every second."
+      ],
+      "solution": "$2000 \\times 9.8 \\times 50 = 980\\,000$ J each second: almost a megawatt.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w11-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.potential",
+      "outcome": "o3",
+      "prompt": "A 0.50 kg ball rolls off a 1.2 m table onto the floor. A child then lifts it onto a 0.70 m chair. By how much has its gravitational potential energy fallen overall?",
+      "answer": {
+        "value": 2.45,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*9.8*(1.2-0.7)",
+      "hints": [
+        "Only the overall change in height counts, not the route.",
+        "It ends 0.50 m lower than it started: $1.2 - 0.70$.",
+        "$\\Delta E_p = 0.50 \\times 9.8 \\times 0.50$.",
+        "About 2.5 J."
+      ],
+      "solution": "Overall it is 0.50 m lower: $0.50 \\times 9.8 \\times 0.50 \\approx 2.5$ J.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w11-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "In the model, set the start height to 3 m. How much gravitational potential energy does each kilogram of the ball have at the start, measured from the bottom of the track?",
+      "answer": {
+        "value": 29.4,
+        "unit": "J/kg",
+        "tolerance": 0.02
+      },
+      "check": "9.8*3",
+      "hints": [
+        "For each kilogram, $E_p = gh$.",
+        "$9.8 \\times 3$.",
+        "29.4 J for each kilogram.",
+        "The orange bar starts full."
+      ],
+      "solution": "$9.8 \\times 3 = 29.4$ J for each kilogram.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w11-p16",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "Watch the bars as the ball rolls down to the bottom of the track. What happens to its energy stores?",
+      "options": [
+        {
+          "text": "Its potential store empties as its kinetic store fills",
+          "correct": true,
+          "feedback": "Yes: at the bottom its kinetic energy is largest and its potential energy smallest."
+        },
+        {
+          "text": "Its potential and kinetic stores both empty together",
+          "feedback": "The kinetic bar grows as the ball speeds up."
+        },
+        {
+          "text": "Its kinetic store fills, and its potential store stays full",
+          "feedback": "The ball loses height, so its potential energy falls."
+        },
+        {
+          "text": "Both stores stay the same, as energy is conserved",
+          "feedback": "The total is conserved, but it moves between stores."
+        }
+      ],
+      "hints": [
+        "Which bar shrinks as the ball loses height?",
+        "The potential energy bar.",
+        "Which grows as it speeds up?",
+        "The kinetic energy bar: energy moves from one store to the other."
+      ],
+      "solution": "Gravitational energy becomes kinetic energy on the way down, and back on the way up.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w11-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o3",
+      "prompt": "Three equal 60 kg students reach the first floor, 3 m up: one by the stairs, one by a long ramp, one in a lift. Who gains the most gravitational potential energy?",
+      "options": [
+        {
+          "text": "They all gain the same, about 1800 J",
+          "correct": true,
+          "feedback": "Yes: same mass, same height gained."
+        },
+        {
+          "text": "The student on the ramp, who goes furthest",
+          "feedback": "The ramp's distance is longer, but the height is the same.",
+          "misconception": "Gravitational potential energy depends on the route taken to get up there."
+        },
+        {
+          "text": "The student on the stairs, who works hardest",
+          "feedback": "Effort used doesn't change the potential energy gained.",
+          "misconception": "Gravitational potential energy depends on the route taken to get up there."
+        },
+        {
+          "text": "The student in the lift, who goes straight up",
+          "feedback": "The route doesn't matter; the height does.",
+          "misconception": "Gravitational potential energy depends on the route taken to get up there."
+        }
+      ],
+      "hints": [
+        "What two things does $mgh$ depend on, apart from $g$?",
+        "The mass and the height gained.",
+        "Are they the same for all three?",
+        "Yes: the same energy, $60 \\times 9.8 \\times 3 \\approx 1800$ J."
+      ],
+      "solution": "Only mass and height gained count: they all gain about 1800 J.",
+      "day": 3
+    },
+    {
+      "id": "g9-w11-p18",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "An archer draws her bow and shoots an arrow straight up. Describe the energy changes, from her muscles to the arrow's highest point.",
+      "model": "Chemical energy in her muscles does work pulling the string back, filling the bow's elastic store. When she lets go, the bow springs back and does work on the arrow, so its elastic energy becomes the arrow's kinetic energy. As the arrow rises, gravity slows it and its kinetic energy becomes gravitational potential energy, until at the highest point it is momentarily still. A little energy is lost to the surroundings as heat and sound along the way.",
+      "rubric": [
+        "Chemical energy in her muscles fills the bow's elastic store.",
+        "The elastic energy becomes the arrow's kinetic energy.",
+        "As it rises, kinetic energy becomes gravitational potential energy.",
+        "Notes that some energy goes to heat or sound."
+      ],
+      "hints": [
+        "Where does the energy come from as she draws the bow?",
+        "What store does the drawn bow have?",
+        "What store does the flying arrow have?",
+        "What happens to that energy as it rises and slows?"
+      ],
+      "solution": "Chemical → elastic → kinetic → gravitational, with a little lost as heat and sound.",
+      "day": 3
+    },
+    {
+      "id": "g9-w11-p19",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A 0.20 kg ball is thrown straight up at 15 m/s. Ignoring air resistance, all its kinetic energy has become gravitational potential energy at the top. How high does it rise?",
+      "answer": {
+        "value": 11.48,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "15^2/(2*9.8)",
+      "hints": [
+        "At the top, $mgh = \\tfrac12 mv^2$.",
+        "The mass cancels: $gh = \\tfrac12 v^2$.",
+        "$h = v^2/2g = 225/19.6$.",
+        "About 11 m."
+      ],
+      "solution": "$h = v^2/2g = 225/19.6 \\approx 11$ m, whatever the mass.",
+      "day": 3,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w11-p20",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o1",
+      "prompt": "Put these in order of kinetic energy, from least to most.",
+      "items": [
+        "A 0.16 kg cricket ball at 30 m/s",
+        "A 60 kg runner at 8.0 m/s",
+        "A 1000 kg car rolling at 2.0 m/s",
+        "A 0.050 kg bullet at 400 m/s"
+      ],
+      "hints": [
+        "Work out $\\tfrac12 mv^2$ for each.",
+        "Ball 72 J; runner 1920 J.",
+        "Car 2000 J; bullet 4000 J.",
+        "Speed matters more than mass."
+      ],
+      "solution": "Ball 72 J < runner 1920 J < car 2000 J < bullet 4000 J.",
+      "day": 3
+    },
+    {
+      "id": "g9-w11-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A 65 kg pole vaulter's centre of mass rises from 1.0 m to 5.8 m. If all her running kinetic energy became gravitational potential energy, how fast would she need to run?",
+      "answer": {
+        "value": 9.7,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*9.8*4.8)",
+      "hints": [
+        "Find the height gained: $5.8 - 1.0 = 4.8$ m.",
+        "Set $\\tfrac12 mv^2 = mgh$: the mass cancels.",
+        "$v = \\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 4.8}$.",
+        "About 9.7 m/s, a top sprinter's speed."
+      ],
+      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 4.8} \\approx 9.7$ m/s.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w11-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "Use your own table: plot the height risen (up) against the number of steps climbed (across) and find the gradient of the best straight line through the origin. How high is each step?",
+      "answer": {
+        "value": 0.17,
+        "unit": "m",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot height on the vertical axis and steps on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = height ÷ number of steps.",
+        "Each step is {value} m."
+      ],
+      "solution": "From the data, each step rises {value} m.",
+      "day": 4
+    },
+    {
+      "id": "g9-w11-p23",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A climber's mass is 49 kg and she climbs 2.1 m. Which line of her working is wrong?",
+      "lines": [
+        "Both values have 2 significant figures.",
+        "$E_p = mgh = 49 \\times 9.8 \\times 2.1$.",
+        "My calculator shows 1008.42.",
+        "So $E_p = 1008.42$ J."
+      ],
+      "wrong": 3,
+      "feedback": "Line 4 keeps six significant figures, far more than the data justify. Rounded to 2, to match the data, $E_p = 1.0 \\times 10^3$ J.",
+      "hints": [
+        "How many significant figures do the data have?",
+        "Two each.",
+        "How many does the final answer have?",
+        "Line 4: round to 2 significant figures, $1.0 \\times 10^3$ J."
+      ],
+      "solution": "Line 4: round to 2 significant figures: $1.0 \\times 10^3$ J.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w11-p24",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "Using your gradient of 0.17 m for each step, how much gravitational potential energy does a 50 kg learner gain climbing 12 steps?",
+      "answer": {
+        "value": 999.6,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "50*9.8*12*0.17",
+      "hints": [
+        "Find the height: $12 \\times 0.17 = 2.04$ m.",
+        "Use $\\Delta E_p = mg\\Delta h$.",
+        "$50 \\times 9.8 \\times 2.04$.",
+        "About 1000 J."
+      ],
+      "solution": "$h = 2.04$ m, so $\\Delta E_p = 50 \\times 9.8 \\times 2.04 \\approx 1000$ J.",
+      "day": 4
+    },
+    {
+      "id": "g9-w11-p25",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "When you walk slowly back down the stairs, where does most of your gravitational potential energy go?",
+      "options": [
+        {
+          "text": "It warms your muscles and the stairs",
+          "correct": true,
+          "feedback": "Yes: your legs brake each step, so the energy ends up as heat."
+        },
+        {
+          "text": "It becomes your kinetic energy",
+          "feedback": "You walk down slowly, so you don't speed up."
+        },
+        {
+          "text": "It is destroyed as you reach the bottom",
+          "feedback": "Energy is never destroyed, only moved to other stores."
+        },
+        {
+          "text": "It stays in your body for the next climb",
+          "feedback": "Your gravitational store really does empty as you go down."
+        }
+      ],
+      "hints": [
+        "Does your speed rise as you walk down?",
+        "No, so your kinetic store hardly changes.",
+        "What do your leg muscles do at each step?",
+        "They brake you, warming up: the energy ends as heat."
+      ],
+      "solution": "Your muscles brake each step, so the energy becomes heat.",
+      "day": 4
+    },
+    {
+      "id": "g9-w11-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.kinetic",
+      "outcome": "o1",
+      "prompt": "Explain, using kinetic energy, why lowering the speed limit outside a school from 50 km/h to 30 km/h makes a big difference to safety.",
+      "model": "Kinetic energy depends on the square of the speed. At 50 km/h a car has $(50/30)^2 \\approx 2.8$ times the kinetic energy it has at 30 km/h. With the same brakes, its braking distance is about 2.8 times as long, and if it does hit someone, far more energy is transferred to them. A small cut in speed gives a large cut in energy.",
+      "rubric": [
+        "Says kinetic energy depends on the square of the speed.",
+        "Works out the ratio: about 2.8 times as much energy at 50 km/h.",
+        "Links more energy to a longer braking distance.",
+        "Links more energy to more harm in a collision."
+      ],
+      "hints": [
+        "How does kinetic energy depend on speed?",
+        "What is $(50/30)^2$?",
+        "What does that do to the braking distance?",
+        "And to the harm done if the car hits someone?"
+      ],
+      "solution": "Energy goes with speed squared: about 2.8 times as much at 50 km/h, so longer stops and worse injuries.",
+      "day": 4
+    },
+    {
+      "id": "g9-w11-p27",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "en.potential",
+      "outcome": "o2",
+      "prompt": "A chocolate bar stores about 1.0 MJ. Roughly how many times would a 50 kg learner have to climb a 3 m staircase to gain that much gravitational potential energy?",
+      "answer": {
+        "value": 680,
+        "unit": "",
+        "factor": 3
+      },
+      "hints": [
+        "One climb: $\\Delta E_p = 50 \\times 9.8 \\times 3 \\approx 1500$ J.",
+        "1.0 MJ is $1\\,000\\,000$ J.",
+        "Divide: $1\\,000\\,000/1500$.",
+        "About 700 climbs."
+      ],
+      "solution": "Each climb gains about 1500 J, so about $10^6/1500 \\approx 700$ climbs. (Your body is only about 25% efficient, so really far fewer bars burn off than this suggests.)",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
@@ -306,22 +1397,22 @@
       "id": "g9-w11-e1",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "en.potential",
+      "topic": "en.kinetic",
       "outcome": "o1",
-      "prompt": "A 0.5 kg ball is raised 4 m. How much GPE does it gain? Take g = 9.8 m/s².",
+      "prompt": "What is the kinetic energy of a 1200 kg car moving at 15 m/s?",
       "answer": {
-        "value": 19.6,
+        "value": 135000,
         "unit": "J",
         "tolerance": 0.02
       },
-      "check": "0.5*9.8*4",
+      "check": "0.5*1200*15^2",
       "hints": [
-        "$mg\\Delta h$.",
-        "$0.5 \\times 9.8 \\times 4$.",
-        "19.6 J.",
-        "19.6 J."
+        "$E_k = \\tfrac12 mv^2$.",
+        "$15^2 = 225$.",
+        "$\\tfrac12 \\times 1200 \\times 225$.",
+        "$135\\,000$ J."
       ],
-      "solution": "19.6 J."
+      "solution": "$E_k = 600 \\times 225 = 135\\,000$ J."
     },
     {
       "id": "g9-w11-e2",
@@ -329,150 +1420,272 @@
       "difficulty": 1,
       "topic": "en.potential",
       "outcome": "o2",
-      "prompt": "A spring with $k = 80$ N/m is stretched by 0.25 m. How much energy does it store?",
+      "prompt": "A 0.50 kg flowerpot sits on a windowsill 6.0 m above the ground. What is its gravitational potential energy, measured from the ground?",
       "answer": {
-        "value": 2.5,
+        "value": 29.4,
         "unit": "J",
         "tolerance": 0.02
       },
-      "check": "0.5*80*0.25^2",
+      "check": "0.5*9.8*6",
       "hints": [
-        "$\\tfrac12 kx^2$.",
-        "$\\tfrac12 \\times 80 \\times 0.0625$.",
-        "2.5 J.",
-        "Ee = 2.5 J."
+        "$E_p = mgh$.",
+        "$0.50 \\times 9.8 \\times 6.0$.",
+        "29.4 J.",
+        "About 29 J."
       ],
-      "solution": "Ee = 2.5 J."
+      "solution": "$E_p = 0.50 \\times 9.8 \\times 6.0 \\approx 29$ J."
     },
     {
       "id": "g9-w11-e3",
       "type": "choice",
       "difficulty": 2,
       "topic": "en.potential",
-      "outcome": "o2",
-      "prompt": "A spring's extension is doubled (still within the limit of proportionality). What happens to the energy stored?",
+      "outcome": "o3",
+      "prompt": "Two walkers of equal mass reach the same hilltop, one by a steep path and one by a long, gentle path. Who gains more gravitational potential energy?",
       "options": [
         {
-          "text": "It becomes four times as big",
+          "text": "They gain the same: the height gained is the same",
           "correct": true,
-          "feedback": "Yes: $E_e \\propto x^2$."
+          "feedback": "Yes: only the height gained counts."
         },
         {
-          "text": "It doubles",
-          "feedback": "The force doubles too, so the area under the graph quadruples.",
-          "misconception": "Stretching a spring twice as far stores twice the energy."
+          "text": "The walker on the long, gentle path",
+          "feedback": "A longer route doesn't add potential energy.",
+          "misconception": "Gravitational potential energy depends on the route taken to get up there."
         },
         {
-          "text": "It stays the same",
-          "feedback": "More stretch stores more energy."
+          "text": "The walker on the steep path, who climbs faster",
+          "feedback": "Speed of climbing doesn't change $mgh$.",
+          "misconception": "Gravitational potential energy depends on the route taken to get up there."
         },
         {
-          "text": "It halves",
-          "feedback": "It increases."
+          "text": "Neither: walking doesn't change potential energy",
+          "feedback": "They both gain height, so they both gain it."
         }
       ],
       "hints": [
-        "$E_e = \\tfrac12 kx^2$.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What does $mgh$ depend on?",
+        "Mass, $g$ and the height gained.",
+        "Which of these differ between the walkers?",
+        "None: they gain the same."
       ],
-      "solution": "Four times as big."
+      "solution": "Same mass, same height gained: the same potential energy."
     },
     {
       "id": "g9-w11-e4",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 2,
-      "topic": "en.potential",
-      "outcome": "o1",
-      "prompt": "A 1200 kg lift goes from 6 m above the ground to 30 m above the ground. How much GPE does it gain? Take g = 9.8 m/s².",
-      "answer": {
-        "value": 282240,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "1200*9.8*(30-6)",
-      "hints": [
-        "Only the change in height matters: 24 m.",
-        "$1200 \\times 9.8 \\times 24$.",
-        "282 240 J.",
-        "≈ 282 kJ."
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A child pulls back a catapult and lets go of a stone. Which energy change happens as the stone is launched?",
+      "options": [
+        {
+          "text": "Elastic energy in the band becomes the stone's kinetic energy",
+          "correct": true,
+          "feedback": "Yes: the band springs back and speeds the stone up."
+        },
+        {
+          "text": "The stone's kinetic energy becomes elastic energy in the band",
+          "feedback": "That happens as a band is stretched by something moving, not at launch."
+        },
+        {
+          "text": "Gravitational energy becomes the stone's kinetic energy",
+          "feedback": "The stone is launched sideways, not by falling."
+        },
+        {
+          "text": "The band's elastic energy is destroyed as it goes slack",
+          "feedback": "Energy isn't destroyed: it goes into the stone."
+        }
       ],
-      "solution": "≈ 282 kJ."
+      "hints": [
+        "Which store does the stretched band have?",
+        "Elastic potential energy.",
+        "What does the stone gain as it is launched?",
+        "Kinetic energy: elastic becomes kinetic."
+      ],
+      "solution": "The band's elastic energy becomes the stone's kinetic energy."
     }
   ],
   "prediction": {
     "control": "height",
-    "setup": "Energy loss stays fixed. You will raise the starting height from 2 m to 4 m.",
-    "explain": "The potential energy at the start is $mgh$, so it is proportional to the height: from 2 m to 4 m it doubles, from about 20 J to 39 J for each kilogram. More stored energy means more kinetic energy at the bottom.",
-    "look": "The orange bar shows the ball's gravitational potential energy: it is largest at the top of the track. The reading under the model shows the potential energy at the start for each kilogram.",
-    "output": "pe",
-    "caption": "Gravitational potential energy (mgh) is largest at the top and turns into kinetic energy on the way down.",
-    "from": 2,
+    "setup": "The energy loss stays at 5%. You will raise the starting height from 1 m to 4 m, four times as high.",
+    "explain": "At four times the height, the ball has four times the potential energy at the start, so about four times the kinetic energy at the bottom. But kinetic energy goes with the square of the speed, so four times the energy means only twice the speed: from about 4.3 m/s to 8.6 m/s.",
+    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading at the top shows its speed at the bottom.",
+    "caption": "Four times the height: four times the energy, but only twice the speed.",
+    "from": 1,
     "to": 4
   },
   "investigation": {
-    "question": "How does the extension of a spring depend on the load hanging from it?",
-    "independent": "Load (N): weight of the hanging masses",
-    "dependent": "Extension (m) from the spring's natural length",
+    "question": "How much gravitational potential energy do you gain climbing a staircase?",
+    "independent": "Number of steps climbed: 2, 4, 6, 8, 10 and 12",
+    "dependent": "Height risen (m), measured with a tape from the bottom step",
     "controlled": [
-      "Same spring",
-      "Read the ruler at eye level",
-      "Don't exceed the spring's limit"
+      "The same staircase and the same tape",
+      "The tape held straight up, not along the stairs",
+      "Height read to the top of each step"
     ],
     "method": [
-      "Hang a spring from a clamp beside a ruler and note the position of its bottom.",
-      "Add masses one at a time (for example 50 g, about 0.49 N each) and record the new position.",
-      "Extension = new position − starting position.",
-      "Remove the masses at the end and check the spring returns to its original length."
+      "Hook the end of a tape measure to the floor at the foot of the stairs.",
+      "Climb two steps and measure the height of that step's top above the floor.",
+      "Repeat after 4, 6, 8, 10 and 12 steps.",
+      "Weigh yourself, or use your mass in kg."
     ],
-    "safety": "Put a soft pad beneath the masses and keep feet clear. Wear eye protection with springs under tension.",
+    "safety": "Hold the handrail and take your time: never measure while standing on the edge of a step.",
     "columns": [
       {
-        "name": "Load",
-        "unit": "N"
+        "name": "Steps climbed",
+        "unit": ""
       },
       {
-        "name": "Extension",
+        "name": "Height risen",
         "unit": "m"
       }
     ],
-    "analysis": "Fit a straight line through the origin. The gradient is $1/k$, so $k = 1/\\text{gradient}$. Then work out the energy stored at your largest load: $\\tfrac12 kx^2$."
+    "analysis": "Plot height against steps. A straight line through the origin shows every step rises by the same amount: its gradient is the height of one step. Then $\\Delta E_p = mg\\Delta h$ gives the energy you gain for any number of steps.",
+    "sample": [
+      [
+        2,
+        0.34
+      ],
+      [
+        4,
+        0.69
+      ],
+      [
+        6,
+        1.02
+      ],
+      [
+        8,
+        1.37
+      ],
+      [
+        10,
+        1.7
+      ],
+      [
+        12,
+        2.05
+      ]
+    ]
   },
   "vocabulary": [
     [
+      "Kinetic energy",
+      "The energy an object has because it moves: $\\tfrac12 mv^2$."
+    ],
+    [
       "Gravitational potential energy",
-      "Energy stored by raising an object against gravity: $mg\\Delta h$."
+      "The energy an object has because of its height above a chosen level: $mgh$."
+    ],
+    [
+      "Reference level",
+      "The level from which heights, and so potential energies, are measured."
     ],
     [
       "Elastic potential energy",
-      "Energy stored in a stretched or squashed elastic object: $\\tfrac12 kx^2$."
+      "The energy stored in a stretched, squashed or bent object."
     ],
     [
-      "Spring constant (k)",
-      "The force per metre of extension, in N/m: a measure of stiffness."
+      "Energy store",
+      "A way energy is held: kinetic, gravitational, elastic, chemical or thermal."
     ],
     [
-      "Hooke's law",
-      "Force is proportional to extension, $F = kx$, up to the limit of proportionality."
-    ],
-    [
-      "Limit of proportionality",
-      "The point beyond which extension is no longer proportional to force."
-    ],
-    [
-      "Zero level",
-      "The height chosen as zero GPE; only changes in GPE matter."
+      "Significant figures",
+      "The digits of a value that carry meaning about its precision."
     ]
   ],
   "judge": {
-    "situation": "Two students compare stretching a spring by 2 cm and by 4 cm.",
-    "a": "Asha: \"Stretching it 4 cm stores twice the energy, because it's twice as far.\"",
-    "b": "Ben: \"It stores four times the energy. At 4 cm the force is also twice as big, so the area under the force–extension graph is four times larger.\"",
+    "situation": "Two 60 kg students reach the same floor of a building: one by the stairs, the other in a lift.",
+    "a": "Asha: “The student on the stairs gains more potential energy, because she did all the hard work herself.”",
+    "b": "Ben: “They both gain the same potential energy, $mgh$. The stair climber's body also used extra energy, which ended up as heat.”",
     "better": "b",
-    "why": "Ben is right: $E_e = \\tfrac12 kx^2$, so doubling $x$ quadruples the energy.",
-    "misconception": "Stretching a spring twice as far stores twice the energy."
+    "why": "Ben is right. Gravitational potential energy depends only on the mass and the height gained, not on the route or who does the work. The extra energy the climber's muscles used warmed her up.",
+    "misconception": "Gravitational potential energy depends on the route taken to get up there."
   },
   "puzzle": {
-    "question": "A compound bow uses pulleys so that the pull feels lighter near full draw. For the same maximum pulling force, does it store more or less energy than a simple bow? Use the force–draw graph to decide.",
-    "approach": "Energy stored is the area under the force–draw graph. A simple bow's force rises in a straight line, so its area is a triangle, $\\tfrac12 F_{\\max} d$. A compound bow's force climbs quickly to a high plateau and then drops near full draw, so its graph encloses more area for the same maximum force. It stores more energy, and the archer can hold it at full draw with less effort."
-  }
+    "question": "How fast would you need to run to have as much kinetic energy as the gravitational potential energy you gain climbing a 3 m staircase? Does it depend on your mass?",
+    "approach": "Set $\\tfrac12 mv^2 = mgh$. The mass cancels, so it doesn't matter how heavy you are: $v = \\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 3} \\approx 7.7$ m/s. That's a fast sprint, about 28 km/h. A single flight of stairs stores as much energy as running flat out."
+  },
+  "toolkit": {
+    "skill": "Significant figures",
+    "text": "Give an answer to the same number of significant figures as the least precise data, usually 2 or 3. Keep all the digits while you calculate, then round once at the end. A climber's mass of 49 kg and height of 2.1 m give $E_p \\approx 1.0 \\times 10^3$ J, not 1008.42 J."
+  },
+  "additional": [
+    {
+      "title": "Energy changes in everyday devices",
+      "from": "ICSE 10 Work, Energy and Power",
+      "body": "Many devices exist to change energy from one form to another. An electric motor turns electrical energy into kinetic energy; a loudspeaker, electrical energy into sound; a microphone, sound into electrical energy; a solar cell, light into electrical energy; a battery, chemical energy into electrical energy. In every one, some energy also becomes heat that isn't wanted.",
+      "problems": [
+        {
+          "id": "g9-w11-a1",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "en.kinetic",
+          "outcome": "o4",
+          "prompt": "Which device changes sound energy into electrical energy?",
+          "options": [
+            {
+              "text": "A microphone",
+              "correct": true,
+              "feedback": "Yes: sound waves move a part inside it, making an electrical signal."
+            },
+            {
+              "text": "A loudspeaker",
+              "feedback": "A loudspeaker does the reverse: electrical energy into sound."
+            },
+            {
+              "text": "An electric motor",
+              "feedback": "A motor turns electrical energy into kinetic energy."
+            },
+            {
+              "text": "A solar cell",
+              "feedback": "A solar cell turns light into electrical energy."
+            }
+          ],
+          "hints": [
+            "What goes in, and what comes out?",
+            "Sound goes in.",
+            "Electrical energy comes out.",
+            "A microphone."
+          ],
+          "solution": "A microphone: sound in, electrical energy out."
+        },
+        {
+          "id": "g9-w11-a2",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "en.kinetic",
+          "outcome": "o4",
+          "prompt": "In a torch, which chain of energy changes happens?",
+          "options": [
+            {
+              "text": "Chemical → electrical → light",
+              "correct": true,
+              "feedback": "Yes: the battery's chemical energy drives a current that lights the bulb."
+            },
+            {
+              "text": "Light → electrical → chemical",
+              "feedback": "That is the reverse of a torch."
+            },
+            {
+              "text": "Electrical → chemical → light",
+              "feedback": "The battery starts the chain with chemical energy."
+            },
+            {
+              "text": "Heat → electrical → light",
+              "feedback": "A torch's energy comes from its battery, not from heat."
+            }
+          ],
+          "hints": [
+            "Where is a torch's energy stored?",
+            "In the battery, as chemical energy.",
+            "What carries it to the bulb?",
+            "An electric current; the bulb gives light and heat."
+          ],
+          "solution": "Chemical → electrical → light (and some heat)."
+        }
+      ]
+    }
+  ]
 }

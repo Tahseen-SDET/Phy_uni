@@ -12,105 +12,728 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
-    "en.work",
-    "en.kinetic"
+    "en.work"
   ],
   "prerequisites": [
     "en.forms",
-    "dyn.force",
+    "dyn.newton2",
     "kin.suvat"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can calculate the work done by a force, $W = Fd\\cos\\theta$."
+      "text": "I can calculate the work done by a force along the direction of motion, $W = Fs$, in joules."
     },
     {
       "id": "o2",
-      "text": "I can calculate kinetic energy, $E_k = \\tfrac12 mv^2$."
+      "text": "I can tell whether a force does positive, negative or zero work on a moving object."
     },
     {
       "id": "o3",
-      "text": "I can use the work–energy theorem: the net work done equals the change in kinetic energy."
+      "text": "I can calculate the work done against gravity in lifting an object, $W = mgh$."
     },
     {
       "id": "o4",
-      "text": "I can explain when a force does no work."
+      "text": "I can use the work–energy theorem: the net work done on an object equals its change in kinetic energy, $\\tfrac12 mv^2$."
     }
   ],
   "hook": {
     "question": "You carry a heavy bag along a flat corridor at a steady speed, and your arms ache. Have you done any work on the bag, in the physics sense? Decide before reading on.",
-    "reveal": "No. Your upward force is at right angles to the bag's motion, so it does no work on the bag: $W = Fd\\cos 90° = 0$. Your muscles still use energy (their fibres keep twitching to hold the load), but none of it goes into the bag."
+    "reveal": "No. Your upward push is at right angles to the bag's motion, so it does no work on the bag, and the bag gains no energy. Your muscles still use energy, because their fibres keep twitching to hold the load, but none of it goes into the bag."
   },
-  "coreIdea": "**Work** is energy transferred by a force. When a force $F$ moves its point of action a distance $d$, the work done is $W = Fd\\cos\\theta$, where $\\theta$ is the angle between the force and the movement. Work is measured in joules: 1 J = 1 N m.\n\nA moving object has **kinetic energy** $E_k = \\tfrac12 mv^2$. The **work–energy theorem** links the two: the net work done on an object equals its change in kinetic energy. Push something forwards and you give it kinetic energy; brakes do negative work and take it away.",
+  "coreIdea": "**Work** is done when a force moves an object in the direction of the force: $W = Fs$, measured in **joules** (1 J = 1 N m). A force along the motion does positive work and gives the object energy; a force against the motion does negative work and takes energy away; a force at right angles to the motion does none. The **work–energy theorem** says the net work done on an object equals its change in **kinetic energy**, $\\tfrac12 mv^2$.",
   "explanation": [
-    "Work needs both a force and a movement: no movement, no work.",
-    "Only the part of the force along the movement does work: $W = Fd\\cos\\theta$. At 90°, $\\cos\\theta = 0$, so a perpendicular force does no work.",
-    "Kinetic energy depends on the square of the speed: $E_k = \\tfrac12 mv^2$. Double the speed and the kinetic energy becomes four times as big.",
-    "Work–energy theorem: $W_{\\text{net}} = \\Delta E_k = \\tfrac12 mv^2 - \\tfrac12 mu^2$.",
-    "Braking: the brakes do negative work equal to the kinetic energy lost. With a fixed braking force, $F d = \\tfrac12 mu^2$, so the braking distance grows with $u^2$."
+    "Work is done when a force moves an object along the force: $W = Fs$, in joules.",
+    "A force along the motion does positive work; against it, negative work; at right angles, none.",
+    "Lifting an object a height $h$ at a steady speed takes work $mgh$.",
+    "Doing work transfers energy from one store to another.",
+    "Work–energy theorem: net work = change in kinetic energy, $\\tfrac12 mv^2 - \\tfrac12 mu^2$."
   ],
   "keyEquations": [
     {
-      "tex": "W = Fd\\cos\\theta",
-      "meaning": "Work done by a force at angle $\\theta$ to the movement."
+      "tex": "W = Fs",
+      "meaning": "Work done by a force along the motion: N × m = J."
     },
     {
-      "tex": "E_k = \\tfrac12 mv^2",
-      "meaning": "Kinetic energy."
+      "tex": "W = mgh",
+      "meaning": "Work done lifting a mass $m$ up a height $h$ at a steady speed."
     },
     {
-      "tex": "W_{\\text{net}} = \\Delta E_k",
-      "meaning": "Work–energy theorem."
+      "tex": "W_{\\text{net}} = \\tfrac12 mv^2 - \\tfrac12 mu^2",
+      "meaning": "The work–energy theorem."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "Holding something still is doing work on it.",
-      "whyWrong": "With no movement, $d = 0$ and the work done on the object is zero. Your body uses energy, but it doesn't go into the object."
+      "claim": "Any effort, such as holding something up, is work in the physics sense.",
+      "whyWrong": "Work needs a force and a movement along it. Holding a bag still, or pushing a wall that doesn't move, does no work on it, however tiring it feels."
     },
     {
       "id": "m2",
-      "claim": "If speed doubles, kinetic energy doubles.",
-      "whyWrong": "$E_k = \\tfrac12 mv^2$ depends on $v^2$: doubling the speed makes the kinetic energy four times as big."
+      "claim": "Every force acting on a moving object does work on it.",
+      "whyWrong": "A force at right angles to the motion does no work: the floor's push on a sliding box, or the thread pulling a whirled stone towards the centre."
     },
     {
       "id": "m3",
-      "claim": "Any force acting on a moving object does work on it.",
-      "whyWrong": "A force at right angles to the motion does no work: the normal force on a sliding box, or the tension in a string whirling a ball in a circle."
+      "claim": "To find the work done lifting something, multiply its mass by the height.",
+      "whyWrong": "Work is force × distance. The force needed to lift something is its weight, $mg$, in newtons, so the work is $mgh$, not $mh$."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Work in physics",
+      "text": "In everyday speech, anything tiring is work. In physics, **work** is done only when a force moves an object in the direction of the force. The work done is the force times the distance moved along it: $W = Fs$. Force is in newtons and distance in metres, so work is in newton metres, called **joules** (J). Push hard on a wall that doesn't move, and you do no work on it at all: $s = 0$. Work has a size but no direction: it is a scalar, like energy.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -4.6,
+          -2.0,
+          4.6,
+          1.8
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -4.4,
+                -0.6
+              ],
+              [
+                4.4,
+                -0.6
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              -3.8,
+              -0.6,
+              1.4,
+              1.1
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "box": [
+              1.6,
+              -0.6,
+              1.4,
+              1.1
+            ],
+            "c": 4,
+            "fill": true,
+            "label": "box"
+          },
+          {
+            "arrow": [
+              [
+                3.0,
+                0.0
+              ],
+              [
+                4.3,
+                0.0
+              ]
+            ],
+            "c": 1,
+            "label": "F",
+            "at": "end",
+            "dy": -12
+          },
+          {
+            "arrow": [
+              [
+                -3.1,
+                -1.5
+              ],
+              [
+                2.3,
+                -1.5
+              ]
+            ],
+            "c": 2,
+            "label": "distance s",
+            "at": "mid",
+            "dy": 2
+          }
+        ],
+        "alt": "A box pushed along a floor by a force F, from a dashed starting position on the left to its new position on the right; an arrow below marks the distance s.",
+        "caption": "Work done = force × distance moved in the direction of the force.",
+        "w": 320,
+        "h": 130
+      }
+    },
+    {
+      "heading": "Positive, negative and zero work",
+      "text": "A force along the motion does **positive work**: it gives the object energy, as your push gives a trolley. A force against the motion does **negative work**: it takes energy away, as friction does on a sliding box, or brakes on a car. A force at right angles to the motion does **no work**: the floor's upward push on a sliding box, your upward push on a bag carried along a corridor, or the thread pulling a whirled stone towards the centre. The sign tells you which way energy flows: into the object for positive work, out of it for negative work.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -6.0,
+          -1.6,
+          6.0,
+          2.2
+        ],
+        "items": [
+          {
+            "box": [
+              -5.4,
+              -0.5,
+              1.6,
+              1.0
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                -3.8,
+                0
+              ],
+              [
+                -2.6,
+                0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "text": "positive",
+            "at": [
+              -4.6,
+              1.4
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              -0.8,
+              -0.5,
+              1.6,
+              1.0
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                -0.8,
+                0
+              ],
+              [
+                -2.0,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "negative",
+            "at": [
+              0,
+              1.4
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              3.8,
+              -0.5,
+              1.6,
+              1.0
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                4.6,
+                0.5
+              ],
+              [
+                4.6,
+                1.5
+              ]
+            ],
+            "c": 3
+          },
+          {
+            "text": "zero",
+            "at": [
+              5.6,
+              1.7
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                -5.4,
+                -1.1
+              ],
+              [
+                -3.8,
+                -1.1
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                -0.8,
+                -1.1
+              ],
+              [
+                0.8,
+                -1.1
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                3.8,
+                -1.1
+              ],
+              [
+                5.4,
+                -1.1
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          }
+        ],
+        "alt": "Three boxes, each moving to the right (dashed arrows underneath). The first has a force pointing right, labelled positive; the second a force pointing left, labelled negative; the third a force pointing up, labelled zero.",
+        "caption": "The same motion to the right: the force along it, against it, or at right angles.",
+        "w": 340,
+        "h": 130
+      }
+    },
+    {
+      "heading": "Lifting: work against gravity",
+      "text": "To lift an object at a steady speed, you push up with a force equal to its weight, $mg$. Moving it up a height $h$, you do work $W = mgh$. Lifting a 2 kg bag onto a 1.5 m shelf takes $2 \\times 9.8 \\times 1.5 \\approx 29$ J. Only the height gained matters, not the route: a ramp needs a smaller force over a longer distance. Try it below.",
+      "explore": {
+        "params": [
+          {
+            "id": "m",
+            "label": "Mass",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": "kg"
+          },
+          {
+            "id": "h",
+            "label": "Height lifted",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.5,
+            "value": 1.5,
+            "unit": "m"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -3.4,
+            -0.6,
+            3.4,
+            5.0
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  -3.2,
+                  0
+                ],
+                [
+                  3.2,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "box": [
+                -1.6,
+                0,
+                1.0,
+                0.7
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "box": [
+                0.6,
+                "=h",
+                1.0,
+                0.7
+              ],
+              "c": 4,
+              "fill": true,
+              "label": "{m} kg"
+            },
+            {
+              "arrow": [
+                [
+                  2.2,
+                  0
+                ],
+                [
+                  2.2,
+                  "=h"
+                ]
+              ],
+              "c": 2,
+              "label": "h",
+              "at": "mid",
+              "dx": 10
+            },
+            {
+              "arrow": [
+                [
+                  1.1,
+                  "=h+0.7"
+                ],
+                [
+                  1.1,
+                  "=h+1.4"
+                ]
+              ],
+              "c": 1,
+              "label": "mg",
+              "at": "end",
+              "dx": 10
+            }
+          ],
+          "alt": "A box on the floor (dashed) and the same box lifted up by a height h, with an upward force arrow labelled mg above it.",
+          "w": 260,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Weight",
+            "expr": "9.8*m",
+            "unit": "N"
+          },
+          {
+            "label": "Work done lifting",
+            "expr": "9.8*m*h",
+            "unit": "J"
+          }
+        ],
+        "title": "Work done lifting",
+        "text": "Double the mass or double the height, and the work doubles."
+      }
+    },
+    {
+      "heading": "Energy: the ability to do work",
+      "text": "Doing work transfers **energy**, and energy is measured in joules too. When you do work on a trolley, it gains energy; when a moving trolley does work pushing something else, it loses energy. Energy sits in different **stores**: kinetic (moving things), gravitational (things raised up), elastic (stretched springs), chemical (food and fuel) and thermal (hot things). Work is one way energy moves from store to store. A falling apple shows it: gravity does work on the apple, and the apple's kinetic store fills up as it speeds up."
+    },
+    {
+      "heading": "The work–energy theorem",
+      "text": "Push a trolley of mass $m$ with a resultant force $F$ over a distance $s$, and it speeds up from $u$ to $v$. Newton's second law gives $a = F/m$, and from week 4, $v^2 = u^2 + 2as$. Put them together: $Fs = \\tfrac12 mv^2 - \\tfrac12 mu^2$. The quantity $\\tfrac12 mv^2$ is the trolley's **kinetic energy**. So the net work done on an object equals its change in kinetic energy: that is the **work–energy theorem**.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -5.0,
+          -2.0,
+          5.0,
+          1.8
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -4.8,
+                -0.6
+              ],
+              [
+                4.8,
+                -0.6
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              -4.4,
+              -0.6,
+              1.4,
+              1.0
+            ],
+            "c": 4,
+            "fill": true,
+            "label": "u"
+          },
+          {
+            "box": [
+              2.6,
+              -0.6,
+              1.4,
+              1.0
+            ],
+            "c": 4,
+            "fill": true,
+            "label": "v"
+          },
+          {
+            "arrow": [
+              [
+                -3.0,
+                -0.1
+              ],
+              [
+                -1.4,
+                -0.1
+              ]
+            ],
+            "c": 1,
+            "label": "F",
+            "at": "end",
+            "dx": 8
+          },
+          {
+            "arrow": [
+              [
+                -3.7,
+                -1.5
+              ],
+              [
+                3.3,
+                -1.5
+              ]
+            ],
+            "c": 2,
+            "label": "s",
+            "at": "mid",
+            "dy": 2
+          }
+        ],
+        "alt": "A trolley at the left moving at speed u and later at the right moving at speed v, pushed by a force F over a distance s.",
+        "caption": "The resultant force F acts over the distance s: Fs = ½mv² − ½mu².",
+        "w": 320,
+        "h": 130
+      }
     }
   ],
   "workedExamples": [
     {
       "title": "Pushing a trolley",
-      "situation": "You push a trolley with 30 N along 12 m of corridor, in the direction it moves. How much work do you do?",
+      "situation": "You push a supermarket trolley along a 12 m aisle with a steady force of 30 N, in the direction it moves. How much work do you do?",
       "steps": [
-        "$W = Fd = 30 \\times 12$.",
-        "$= 360$ J."
+        {
+          "kind": "plan",
+          "text": "The force is along the motion, so use $W = Fs$."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark the force and the distance moved along it.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -4.4,
+              -2.0,
+              4.4,
+              1.4
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -4.2,
+                    -0.6
+                  ],
+                  [
+                    4.2,
+                    -0.6
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "box": [
+                  -1.0,
+                  -0.6,
+                  2.0,
+                  1.1
+                ],
+                "c": 4,
+                "fill": true,
+                "label": "trolley"
+              },
+              {
+                "arrow": [
+                  [
+                    1.0,
+                    0
+                  ],
+                  [
+                    2.8,
+                    0
+                  ]
+                ],
+                "c": 1,
+                "label": "30 N",
+                "at": "end",
+                "dy": -12
+              },
+              {
+                "arrow": [
+                  [
+                    -3.8,
+                    -1.5
+                  ],
+                  [
+                    3.8,
+                    -1.5
+                  ]
+                ],
+                "c": 2,
+                "label": "12 m",
+                "at": "mid",
+                "dy": 2
+              }
+            ],
+            "alt": "A trolley with a 30 N force arrow to the right and a 12 m distance arrow underneath.",
+            "w": 300,
+            "h": 120
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "$F = 30$ N and $s = 12$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$W = 30 \\times 12 = 360$ J."
+        },
+        {
+          "kind": "check",
+          "text": "Newtons times metres gives joules. Pushing twice as far would take twice the work."
+        }
       ],
-      "answer": "360 J"
+      "answer": "360 J",
+      "commonSlip": "Multiplying the force by the time taken instead of the distance."
     },
     {
-      "title": "A car's kinetic energy",
-      "situation": "What is the kinetic energy of a 1200 kg car moving at 25 m/s?",
+      "title": "Lifting a box onto a shelf",
+      "situation": "You lift a 5.0 kg box from the floor onto a shelf 1.6 m high, at a steady speed. How much work do you do? Use $g = 9.8$ N/kg.",
       "steps": [
-        "$E_k = \\tfrac12 \\times 1200 \\times 25^2$.",
-        "$= 600 \\times 625 = 375\\,000$ J."
+        {
+          "kind": "plan",
+          "text": "At a steady speed, your upward push equals the box's weight. Then $W = Fs$ with $s$ the height."
+        },
+        {
+          "kind": "choose",
+          "text": "Weight $= mg = 5.0 \\times 9.8 = 49$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "$W = 49 \\times 1.6 \\approx 78$ J. In one step: $W = mgh = 5.0 \\times 9.8 \\times 1.6$."
+        },
+        {
+          "kind": "check",
+          "text": "Using the mass, $5.0 \\times 1.6 = 8$, would give far too little: the force is the weight, in newtons."
+        }
       ],
-      "answer": "375 kJ",
-      "commonSlip": "Forgetting to square the speed."
+      "answer": "About 78 J",
+      "commonSlip": "Multiplying the mass, not the weight, by the height."
     },
     {
-      "title": "Work done by brakes",
-      "situation": "A 1000 kg car slows from 20 m/s to 10 m/s. How much work do the brakes do? With a braking force of 5000 N, over what distance?",
+      "title": "Friction on a sliding box",
+      "situation": "A box slides 4.0 m across a floor and friction of 15 N acts on it. How much work does friction do on the box?",
       "steps": [
-        "$\\Delta E_k = \\tfrac12 \\times 1000 \\times (10^2 - 20^2) = -150\\,000$ J.",
-        "The brakes do −150 kJ of work: they remove 150 kJ.",
-        "$d = 150\\,000/5000 = 30$ m."
+        {
+          "kind": "plan",
+          "text": "Friction acts against the motion, so its work is negative."
+        },
+        {
+          "kind": "choose",
+          "text": "Size: $Fs = 15 \\times 4.0 = 60$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "Friction does $-60$ J of work: it takes 60 J of energy from the box."
+        },
+        {
+          "kind": "check",
+          "text": "That energy isn't destroyed: it warms the box and the floor a little."
+        }
       ],
-      "answer": "150 kJ removed, over 30 m"
+      "answer": "−60 J (60 J taken away)",
+      "commonSlip": "Giving +60 J, as if friction gave the box energy."
+    },
+    {
+      "title": "Speeding up a trolley",
+      "situation": "A 2.0 kg trolley starts at rest. A resultant force of 10 N acts on it over 5.0 m. How fast is it moving then?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the net work, then use the work–energy theorem."
+        },
+        {
+          "kind": "choose",
+          "text": "Net work $= Fs = 10 \\times 5.0 = 50$ J."
+        },
+        {
+          "kind": "choose",
+          "text": "It starts at rest, so $\\tfrac12 mv^2 = 50$ J, and $\\tfrac12 \\times 2.0 \\times v^2 = 50$."
+        },
+        {
+          "kind": "solve",
+          "text": "$v^2 = 50$, so $v \\approx 7.1$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "With $a = F/m = 5$ m/s² and $v^2 = 2as = 2 \\times 5 \\times 5 = 50$: the same answer."
+        }
+      ],
+      "answer": "About 7.1 m/s",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w09-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.kinetic",
+          "outcome": "o4",
+          "prompt": "Finish the calculation: how fast is the trolley moving after 5.0 m?",
+          "answer": {
+            "value": 7.07,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "sqrt(50)",
+          "hints": [
+            "The net work is 50 J.",
+            "It all becomes kinetic energy: $\\tfrac12 \\times 2.0 \\times v^2 = 50$.",
+            "So $v^2 = 50$.",
+            "$v \\approx 7.1$ m/s."
+          ],
+          "solution": "$v^2 = 50$, so $v \\approx 7.1$ m/s."
+        }
+      }
     }
   ],
   "problems": [
@@ -120,7 +743,7 @@
       "difficulty": 1,
       "topic": "en.work",
       "outcome": "o1",
-      "prompt": "A force of 50 N pushes a box 8 m along the floor, in the direction of the force. How much work does the force do?",
+      "prompt": "A force of 50 N pushes a box 8.0 m along the floor, in the direction of the force. How much work does the force do?",
       "answer": {
         "value": 400,
         "unit": "J",
@@ -128,66 +751,73 @@
       },
       "check": "50*8",
       "hints": [
-        "$W = Fd$ when the force is along the motion.",
-        "$50 \\times 8$.",
-        "400 J.",
-        "W = 50 × 8 = 400 J."
+        "Which equation gives work?",
+        "$W = Fs$, with the force along the motion.",
+        "$50 \\times 8.0$.",
+        "400 J."
       ],
-      "solution": "W = 50 × 8 = 400 J."
+      "solution": "$W = 50 \\times 8.0 = 400$ J.",
+      "day": 1
     },
     {
       "id": "g9-w09-p2",
       "type": "numeric",
       "difficulty": 1,
       "topic": "en.work",
-      "outcome": "o2",
-      "prompt": "What is the kinetic energy of a 70 kg runner moving at 6 m/s?",
+      "outcome": "o1",
+      "prompt": "Pulling a sledge 15 m along flat snow, with the rope's pull along the motion, takes 600 J of work. How big is the pull?",
       "answer": {
-        "value": 1260,
-        "unit": "J",
+        "value": 40,
+        "unit": "N",
         "tolerance": 0.02
       },
-      "check": "0.5*70*6^2",
+      "check": "600/15",
       "hints": [
-        "$E_k = \\tfrac12 mv^2$.",
-        "$\\tfrac12 \\times 70 \\times 36$.",
-        "1260 J.",
-        "Ek = ½ × 70 × 36 = 1260 J."
+        "Rearrange $W = Fs$ for $F$.",
+        "$F = W/s$.",
+        "$600/15$.",
+        "40 N."
       ],
-      "solution": "Ek = ½ × 70 × 36 = 1260 J."
+      "solution": "$F = 600/15 = 40$ N.",
+      "day": 1
     },
     {
       "id": "g9-w09-p3",
       "type": "choice",
-      "difficulty": 2,
+      "difficulty": 1,
       "topic": "en.work",
-      "outcome": "o4",
-      "prompt": "In which case does the force do zero work?",
+      "outcome": "o1",
+      "prompt": "Which of these does work on the object, in the physics sense?",
       "options": [
         {
-          "text": "The tension in a string keeping a ball moving in a circle",
+          "text": "Lifting a bag from the floor onto a table",
           "correct": true,
-          "feedback": "Yes: the tension is always at 90° to the ball's motion."
+          "feedback": "Yes: your upward force moves the bag upwards."
         },
         {
-          "text": "Gravity on a falling apple",
-          "feedback": "Gravity is along the motion, so it does positive work."
+          "text": "Pushing hard on a wall that doesn't move",
+          "feedback": "The wall doesn't move, so no work is done on it.",
+          "misconception": "Any effort, such as holding something up, is work in the physics sense."
         },
         {
-          "text": "Friction on a sliding box",
-          "feedback": "Friction does negative work, taking energy away.",
-          "misconception": "Any force acting on a moving object does work on it."
+          "text": "Holding a heavy bag still for a whole minute",
+          "feedback": "The bag doesn't move, so no work is done on it.",
+          "misconception": "Any effort, such as holding something up, is work in the physics sense."
         },
         {
-          "text": "Your push on a door as it swings open",
-          "feedback": "Your push is along the door's motion."
+          "text": "Carrying a bag across a flat room at one height",
+          "feedback": "Your upward force is at right angles to the motion.",
+          "misconception": "Every force acting on a moving object does work on it."
         }
       ],
       "hints": [
-        "When is $\\cos\\theta = 0$?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Work needs a force and a movement along it.",
+        "In which case does the object move?",
+        "In which of those is the movement along your force?",
+        "Lifting the bag: an upward force, an upward movement."
       ],
-      "solution": "A force at 90° to the motion does no work."
+      "solution": "Only lifting the bag moves it along your force.",
+      "day": 1
     },
     {
       "id": "g9-w09-p4",
@@ -195,75 +825,448 @@
       "difficulty": 2,
       "topic": "en.work",
       "outcome": "o1",
-      "prompt": "A girl pulls a sled 20 m along flat snow with a rope at 30° above the horizontal. The tension is 60 N. How much work does the rope do?",
+      "prompt": "Two friends push a broken-down car 20 m along a flat road. One pushes with 150 N and the other with 250 N, both along the motion. How much work do they do altogether?",
       "answer": {
-        "value": 1039.2,
+        "value": 8000,
         "unit": "J",
         "tolerance": 0.02
       },
-      "check": "60*20*cos(30)",
+      "check": "(150+250)*20",
       "hints": [
-        "Only the horizontal part of the pull does work.",
-        "$W = Fd\\cos\\theta$.",
-        "$60 \\times 20 \\times \\cos 30°$.",
-        "About 1040 J."
+        "Find their total push first.",
+        "$150 + 250 = 400$ N.",
+        "$W = Fs = 400 \\times 20$.",
+        "8000 J."
       ],
-      "solution": "W = 60 × 20 × cos 30° ≈ 1040 J."
+      "solution": "Total push 400 N, so $W = 400 \\times 20 = 8000$ J.",
+      "day": 1
     },
     {
       "id": "g9-w09-p5",
-      "type": "numeric",
+      "type": "estimate",
       "difficulty": 2,
       "topic": "en.work",
-      "outcome": "o3",
-      "prompt": "A 2 kg trolley starts at rest. A resultant force of 10 N acts on it over 5 m. What is its final speed?",
+      "outcome": "o1",
+      "prompt": "Estimate the work you do pushing a loaded supermarket trolley along a 30 m aisle at a steady speed.",
       "answer": {
-        "value": 7.07,
-        "unit": "m/s",
-        "tolerance": 0.02
+        "value": 600,
+        "unit": "J",
+        "factor": 3
       },
-      "check": "sqrt(2*10*5/2)",
       "hints": [
-        "Net work = change in kinetic energy.",
-        "$W = 10 \\times 5 = 50$ J.",
-        "$50 = \\tfrac12 \\times 2 \\times v^2$, so $v^2 = 50$.",
-        "v ≈ 7.07 m/s."
+        "How big a push keeps a loaded trolley rolling steadily?",
+        "About 20 N: a gentle push.",
+        "$W = Fs$.",
+        "$20 \\times 30 \\approx 600$ J."
       ],
-      "solution": "$\\tfrac12 mv^2 = Fd = 50$ J, so $v = \\sqrt{50} \\approx 7.07$ m/s."
+      "solution": "About $20 \\times 30 \\approx 600$ J.",
+      "day": 1
     },
     {
       "id": "g9-w09-p6",
-      "type": "sketch",
+      "type": "numeric",
       "difficulty": 2,
       "topic": "en.work",
-      "outcome": "o2",
-      "prompt": "Which graph shows how a car's kinetic energy depends on its speed?",
-      "axes": "kinetic energy (up) against speed (across)",
-      "shapes": [
-        "rising-curve-up",
-        "rising-line",
-        "rising-curve-down",
-        "flat"
-      ],
-      "answer": "rising-curve-up",
-      "feedback": "Correct. $E_k \\propto v^2$: a curve that gets steeper, a parabola.",
-      "shapeFeedback": {
-        "rising-line": "A straight line would mean doubling the speed doubles the energy. It actually quadruples it.",
-        "rising-curve-down": "That shape would mean each extra m/s adds less energy. It adds more.",
-        "flat": "Kinetic energy depends on speed."
+      "outcome": "o1",
+      "prompt": "A girl pulls a sledge 20 m with a slanted rope. The rope's pull can be split into a part along the ground, 52 N, and a part straight up, 30 N. How much work does the rope do?",
+      "answer": {
+        "value": 1040,
+        "unit": "J",
+        "tolerance": 0.02
       },
+      "check": "52*20",
       "hints": [
-        "What happens to $E_k$ when the speed doubles?",
-        "Four times as much: the graph gets steeper."
+        "Only the part of the force along the motion does work.",
+        "The upward part is at right angles to the motion: it does no work.",
+        "$W = 52 \\times 20$.",
+        "1040 J."
       ],
-      "solution": "A parabola: rising and getting steeper."
+      "solution": "Only the 52 N along the ground does work: $W = 52 \\times 20 = 1040$ J.",
+      "day": 1,
+      "tier": "advanced"
     },
     {
       "id": "g9-w09-p7",
       "type": "numeric",
       "difficulty": 3,
       "topic": "en.work",
+      "outcome": "o1",
+      "prompt": "A spring balance pulls a block 0.50 m, with a force that grows steadily from 0 to 8.0 N as it goes. How much work does it do?",
+      "answer": {
+        "value": 2,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "0.5*(0+8)*0.5",
+      "hints": [
+        "The force isn't constant: use its average over the distance.",
+        "It grows steadily, so the average is $(0 + 8.0)/2 = 4.0$ N.",
+        "$W = 4.0 \\times 0.50$.",
+        "2.0 J: the area of the triangle under the force–distance graph."
+      ],
+      "solution": "Average force 4.0 N, so $W = 4.0 \\times 0.50 = 2.0$ J, the area under the force–distance graph.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w09-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.work",
       "outcome": "o3",
+      "prompt": "How much work do you do lifting a 2.0 kg book 1.5 m onto a shelf, at a steady speed? Use $g = 9.8$ N/kg.",
+      "answer": {
+        "value": 29.4,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "2*9.8*1.5",
+      "hints": [
+        "Your push equals the book's weight, $mg$.",
+        "$W = mgh$.",
+        "$2.0 \\times 9.8 \\times 1.5$.",
+        "About 29 J."
+      ],
+      "solution": "$W = mgh = 2.0 \\times 9.8 \\times 1.5 \\approx 29$ J.",
+      "day": 2
+    },
+    {
+      "id": "g9-w09-p9",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "A box slides across a floor and slows down. What kind of work does friction do on it?",
+      "options": [
+        {
+          "text": "Negative work: it acts against the motion",
+          "correct": true,
+          "feedback": "Yes: it takes energy from the box."
+        },
+        {
+          "text": "Positive work: it acts while the box moves",
+          "feedback": "Positive work needs a force along the motion."
+        },
+        {
+          "text": "Zero work, because friction isn't a push",
+          "feedback": "Friction is a force, and it acts along the line of motion."
+        },
+        {
+          "text": "Zero work, as the box is slowing down",
+          "feedback": "Slowing down is exactly what negative work does."
+        }
+      ],
+      "hints": [
+        "Which way does friction point compared with the motion?",
+        "Against it.",
+        "A force against the motion does which kind of work?",
+        "Negative work: it takes energy away."
+      ],
+      "solution": "Friction acts against the motion, so it does negative work.",
+      "day": 2
+    },
+    {
+      "id": "g9-w09-p10",
+      "type": "multi",
+      "prompt": "A crane lifts a 400 kg load 12 m straight up at a steady speed. Use $g = 9.8$ N/kg.",
+      "day": 2,
+      "parts": [
+        {
+          "id": "g9-w09-p10a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.work",
+          "outcome": "o3",
+          "prompt": "How much work does the crane do on the load?",
+          "answer": {
+            "value": 47040,
+            "unit": "J",
+            "tolerance": 0.02
+          },
+          "check": "400*9.8*12",
+          "hints": [
+            "At a steady speed, the crane's pull equals the load's weight.",
+            "Weight $= 400 \\times 9.8 = 3920$ N.",
+            "$W = 3920 \\times 12$.",
+            "About 47 000 J."
+          ],
+          "solution": "$W = mgh = 400 \\times 9.8 \\times 12 \\approx 47\\,000$ J."
+        },
+        {
+          "id": "g9-w09-p10b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "en.work",
+          "outcome": "o2",
+          "prompt": "How much work does gravity do on the load while it rises?",
+          "options": [
+            {
+              "text": "About −47 000 J: it acts against the upward motion",
+              "correct": true,
+              "feedback": "Yes: gravity points down while the load moves up."
+            },
+            {
+              "text": "About +47 000 J: it acts on the load all the way",
+              "feedback": "Gravity acts against the motion here, so its work is negative."
+            },
+            {
+              "text": "None, because the load moves at a steady speed",
+              "feedback": "Gravity still acts against the motion; the crane's work balances it."
+            },
+            {
+              "text": "About −4800 J, the mass times the height",
+              "feedback": "Use the weight in newtons, not the mass.",
+              "misconception": "To find the work done lifting something, multiply its mass by the height."
+            }
+          ],
+          "hints": [
+            "Which way does gravity act? Which way does the load move?",
+            "Down, and up.",
+            "A force against the motion does negative work.",
+            "Same size as the crane's work: about −47 000 J."
+          ],
+          "solution": "Gravity does about −47 000 J: it acts against the motion."
+        }
+      ]
+    },
+    {
+      "id": "g9-w09-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "A stone whirls round on a thread in a flat circle at a steady speed. How much work does the thread's pull do on the stone?",
+      "options": [
+        {
+          "text": "None: the pull is always at right angles to the motion",
+          "correct": true,
+          "feedback": "Yes: it pulls towards the centre while the stone moves along the tangent."
+        },
+        {
+          "text": "Positive work, because it keeps the stone moving",
+          "feedback": "No force is needed to keep it moving; the pull only turns it.",
+          "misconception": "Every force acting on a moving object does work on it."
+        },
+        {
+          "text": "Negative work, because it pulls the stone inwards",
+          "feedback": "Negative work needs a force against the motion."
+        },
+        {
+          "text": "It depends on how fast the stone is going round",
+          "feedback": "The pull is at right angles to the motion at every speed."
+        }
+      ],
+      "hints": [
+        "Which way does the thread pull?",
+        "Towards the centre.",
+        "Which way does the stone move?",
+        "Along the tangent, at right angles to the pull: no work."
+      ],
+      "solution": "The pull is at right angles to the motion, so it does no work, and the speed stays the same.",
+      "day": 2
+    },
+    {
+      "id": "g9-w09-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "Neha works out the work done lifting a 3.0 kg bag 2.0 m at a steady speed. Which line is wrong?",
+      "lines": [
+        "The bag moves up, the way I push.",
+        "So I use $W = Fs$.",
+        "$W = 3.0 \\times 2.0$.",
+        "$W = 6.0$ J."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 uses the mass as the force. The force is the bag's weight, $3.0 \\times 9.8 = 29.4$ N, so $W \\approx 59$ J.",
+      "hints": [
+        "What force does she push with?",
+        "The bag's weight.",
+        "Is 3.0 the weight in newtons?",
+        "Line 3: the force is $3.0 \\times 9.8 = 29.4$ N."
+      ],
+      "solution": "Line 3: use the weight, 29.4 N, not the mass; $W \\approx 59$ J.",
+      "day": 2
+    },
+    {
+      "id": "g9-w09-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 60 kg walker climbs a hill 300 m high by a winding path 1.5 km long. How much work does she do against gravity? Use $g = 9.8$ N/kg.",
+      "answer": {
+        "value": 176400,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "60*9.8*300",
+      "hints": [
+        "Work against gravity depends on the height gained, not the route.",
+        "$W = mgh$.",
+        "$60 \\times 9.8 \\times 300$.",
+        "About 176 000 J."
+      ],
+      "solution": "Only the height counts: $W = 60 \\times 9.8 \\times 300 \\approx 176\\,000$ J.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w09-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.work",
+      "outcome": "o3",
+      "prompt": "A 12 kg bucket of water is pulled up a 15 m well on a rope. The rope has a mass of 0.50 kg for each metre, and all 15 m of it comes up too. How much work is done altogether? Use $g = 9.8$ N/kg.",
+      "answer": {
+        "value": 2315,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "12*9.8*15+7.5*9.8*7.5",
+      "hints": [
+        "The water rises 15 m: $12 \\times 9.8 \\times 15 = 1764$ J.",
+        "The rope's mass is $15 \\times 0.50 = 7.5$ kg.",
+        "On average the rope rises only half the depth, 7.5 m: $7.5 \\times 9.8 \\times 7.5 \\approx 551$ J.",
+        "Total $\\approx 2315$ J."
+      ],
+      "solution": "Water: 1764 J. Rope: 7.5 kg rising 7.5 m on average, about 551 J. Total about 2300 J.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w09-p15",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "In the model, set the start height to 4 m and the energy loss to 0%. Gravity does $9.8 \\times 4 = 39.2$ J of work on each kilogram of the ball as it comes down. Use $\\tfrac12 v^2 = 39.2$ to find its speed at the bottom, then check the model.",
+      "answer": {
+        "value": 8.85,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*9.8*4)",
+      "hints": [
+        "For each kilogram, $\\tfrac12 v^2 = 39.2$.",
+        "So $v^2 = 78.4$.",
+        "$v = \\sqrt{78.4}$.",
+        "About 8.9 m/s, as the model shows."
+      ],
+      "solution": "$v^2 = 2 \\times 39.2 = 78.4$, so $v \\approx 8.9$ m/s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w09-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.work",
+      "outcome": "o2",
+      "prompt": "Keep the height at 4 m and set the energy loss to 25%. Friction now takes a quarter of gravity's work. How much energy does friction take from each kilogram by the bottom? Check that the speed in the model fits.",
+      "answer": {
+        "value": 9.8,
+        "unit": "J/kg",
+        "tolerance": 0.02
+      },
+      "check": "0.25*39.2",
+      "hints": [
+        "Gravity does 39.2 J of work on each kilogram.",
+        "Friction does negative work, taking 25% of it.",
+        "$0.25 \\times 39.2$.",
+        "9.8 J for each kilogram; the remaining 29.4 J gives $v = \\sqrt{58.8} \\approx 7.7$ m/s."
+      ],
+      "solution": "Friction takes $0.25 \\times 39.2 = 9.8$ J/kg, leaving 29.4 J/kg: $v \\approx 7.7$ m/s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w09-p17",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A 0.50 kg ball's kinetic energy rises from 4.0 J to 25 J. How much net work was done on it?",
+      "answer": {
+        "value": 21,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "25-4",
+      "hints": [
+        "Use the work–energy theorem.",
+        "Net work = change in kinetic energy.",
+        "$25 - 4.0$.",
+        "21 J."
+      ],
+      "solution": "Net work $= 25 - 4.0 = 21$ J.",
+      "day": 3
+    },
+    {
+      "id": "g9-w09-p18",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A car drives along a level road at a steady speed. The engine's driving force does positive work. Why doesn't the car's kinetic energy rise?",
+      "options": [
+        {
+          "text": "Friction and air resistance do equal negative work",
+          "correct": true,
+          "feedback": "Yes: the net work is zero, so the kinetic energy stays the same."
+        },
+        {
+          "text": "The driving force does no work at a steady speed",
+          "feedback": "It acts along the motion while the car moves, so it does work."
+        },
+        {
+          "text": "Kinetic energy only changes when the car turns",
+          "feedback": "Changing speed changes kinetic energy too."
+        },
+        {
+          "text": "The car's weight does negative work on it",
+          "feedback": "Weight acts at right angles to a level road: no work.",
+          "misconception": "Every force acting on a moving object does work on it."
+        }
+      ],
+      "hints": [
+        "What does the work–energy theorem say changes the kinetic energy?",
+        "The net work.",
+        "Which forces act against the motion?",
+        "Friction and air resistance: their negative work cancels the engine's."
+      ],
+      "solution": "The resistive forces do equal negative work, so the net work, and the change in kinetic energy, is zero.",
+      "day": 3
+    },
+    {
+      "id": "g9-w09-p19",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A resultant force does 90 J of work on a trolley that starts at rest. How much kinetic energy does the trolley have afterwards?",
+      "answer": {
+        "value": 90,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "90",
+      "hints": [
+        "Use the work–energy theorem.",
+        "Net work = change in kinetic energy.",
+        "It started with none.",
+        "90 J."
+      ],
+      "solution": "It starts with no kinetic energy and gains 90 J.",
+      "day": 3
+    },
+    {
+      "id": "g9-w09-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.kinetic",
+      "outcome": "o4",
       "prompt": "A 1500 kg car brakes from 20 m/s to rest with a steady braking force of 6000 N. What is its braking distance?",
       "answer": {
         "value": 50,
@@ -272,34 +1275,284 @@
       },
       "check": "0.5*1500*20^2/6000",
       "hints": [
-        "The brakes must remove all the kinetic energy.",
-        "$E_k = \\tfrac12 \\times 1500 \\times 400 = 300\\,000$ J.",
-        "Work by brakes $= Fd$, so $d = E_k/F$.",
-        "300 000/6000 = 50 m."
+        "The brakes' negative work removes all the kinetic energy.",
+        "$\\tfrac12 \\times 1500 \\times 20^2 = 300\\,000$ J.",
+        "$Fs = 300\\,000$, so $s = 300\\,000/6000$.",
+        "50 m."
       ],
-      "solution": "d = ½mu²/F = 300 000/6000 = 50 m."
+      "solution": "$\\tfrac12 mu^2 = 300\\,000$ J $= 6000 \\times s$, so $s = 50$ m.",
+      "day": 3,
+      "tier": "advanced"
     },
     {
-      "id": "g9-w09-p8",
+      "id": "g9-w09-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "With the same braking force, a car stops in 12 m from 36 km/h. How far does it need to stop from 72 km/h?",
+      "answer": {
+        "value": 48,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "12*4",
+      "hints": [
+        "Braking distance × braking force = kinetic energy.",
+        "Kinetic energy depends on the square of the speed.",
+        "Doubling the speed makes it four times as big.",
+        "$4 \\times 12 = 48$ m."
+      ],
+      "solution": "Twice the speed, four times the kinetic energy, so four times the distance: 48 m.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w09-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "Use your own table: plot the stopping distance (up) against the release height (across) and find the gradient of the best straight line through the origin. How many metres does the car roll on the carpet for each metre of height?",
+      "answer": {
+        "value": 8.3,
+        "unit": "",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot stopping distance on the vertical axis and height on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = distance ÷ height, from the line.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}: each metre of height gives about {value} m of rolling. Gravity's work ($\\propto h$) equals friction's work ($\\propto s$), so they are proportional.",
+      "day": 4
+    },
+    {
+      "id": "g9-w09-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.work",
+      "outcome": "o1",
+      "prompt": "Rearrange $W = Fs$ to find the distance. How far must a 25 N force move along its own direction to do 450 J of work?",
+      "answer": {
+        "value": 18,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "450/25",
+      "hints": [
+        "Divide both sides of $W = Fs$ by $F$.",
+        "$s = W/F$.",
+        "$450/25$.",
+        "18 m."
+      ],
+      "solution": "$s = W/F = 450/25 = 18$ m.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w09-p24",
+      "type": "multi",
+      "prompt": "Another group's mean results for the same toy car and carpet are below.",
+      "table": {
+        "columns": [
+          [
+            "Release height",
+            "m"
+          ],
+          [
+            "Stopping distance",
+            "m"
+          ]
+        ],
+        "rows": [
+          [
+            0.1,
+            0.9
+          ],
+          [
+            0.2,
+            1.8
+          ],
+          [
+            0.3,
+            2.7
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-w09-p24a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.kinetic",
+          "outcome": "o4",
+          "prompt": "Predict the stopping distance for a release height of 0.25 m.",
+          "answer": {
+            "value": 2.25,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "0.25*9",
+          "hints": [
+            "Find the distance for each metre of height.",
+            "$0.9/0.1 = 9$ m per metre.",
+            "Multiply by 0.25.",
+            "About 2.3 m."
+          ],
+          "solution": "Distance is proportional to height: $9 \\times 0.25 \\approx 2.3$ m."
+        },
+        {
+          "id": "g9-w09-p24b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "en.kinetic",
+          "outcome": "o4",
+          "prompt": "Why is the stopping distance proportional to the release height?",
+          "options": [
+            {
+              "text": "Gravity's work grows with height, and friction's with distance",
+              "correct": true,
+              "feedback": "Yes: on the carpet, friction's negative work must cancel the work gravity did."
+            },
+            {
+              "text": "A car released higher is heavier when it reaches the carpet",
+              "feedback": "Its mass doesn't change."
+            },
+            {
+              "text": "Friction on the carpet gets weaker for a faster car",
+              "feedback": "Rolling friction stays about the same."
+            },
+            {
+              "text": "The car always takes the same time to stop on the carpet",
+              "feedback": "A faster car takes longer to stop."
+            }
+          ],
+          "hints": [
+            "How much work does gravity do on the car on the ramp?",
+            "$mgh$: proportional to the height.",
+            "How much work does friction do on the carpet?",
+            "Friction × distance: so the distance is proportional to the height."
+          ],
+          "solution": "Gravity's work, $mgh$, equals friction's work, $F s$, so $s \\propto h$."
+        }
+      ]
+    },
+    {
+      "id": "g9-w09-p25",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.work",
+      "outcome": "o1",
+      "prompt": "The graph shows the force on a trolley as it moves along a track. How much work does the force do over the whole 10 m?",
+      "answer": {
+        "value": 160,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "20*6+10*4",
+      "hints": [
+        "Work is the area under the force–distance graph.",
+        "First 6 m: $20 \\times 6 = 120$ J.",
+        "Next 4 m: $10 \\times 4 = 40$ J.",
+        "160 J in all."
+      ],
+      "solution": "Area under the graph: $20 \\times 6 + 10 \\times 4 = 160$ J.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "label": "distance (m)",
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "label": "force (N)",
+          "step": 5
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                20
+              ],
+              [
+                6,
+                20
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                10
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A force–distance graph: the force is 20 N for the first 6 m, then 10 N for the next 4 m.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w09-p26",
       "type": "explain",
       "difficulty": 2,
       "topic": "en.work",
-      "outcome": "o4",
-      "prompt": "Treat the Moon's orbit as a circle. Gravity acts on the Moon all the time, so why doesn't its kinetic energy change?",
-      "model": "In a circular orbit, Earth's gravitational pull on the Moon always points towards the centre, at right angles to the Moon's velocity. A force at 90° to the motion does no work ($W = Fd\\cos 90° = 0$), so no energy is transferred to or from the Moon's kinetic store. Gravity changes the Moon's direction, but not its speed.",
+      "outcome": "o2",
+      "prompt": "A weightlifter holds a barbell still above her head for 5 seconds. Explain why she does no work on the barbell, even though she gets tired.",
+      "model": "Work is done only when a force moves an object along the force. The barbell doesn't move while she holds it, so the distance is zero and the work done on it is zero: it gains no energy. She gets tired because her muscles use chemical energy to keep their fibres contracted, and that energy ends up as heat in her body, not in the barbell.",
       "rubric": [
-        "Gravity points towards the centre of the orbit.",
-        "That is at right angles to the Moon's velocity.",
-        "A perpendicular force does no work.",
-        "So the kinetic energy and the speed stay constant; only the direction changes."
+        "Says work needs the object to move along the force.",
+        "Says the barbell doesn't move, so the work on it is zero.",
+        "Says the barbell gains no energy.",
+        "Explains the tiredness: her muscles use energy that becomes heat."
       ],
       "hints": [
-        "Which way does gravity point, and which way does the Moon move?",
-        "What is the angle between them?",
-        "What is $\\cos 90°$?",
-        "No work means no change in kinetic energy."
+        "What two things does work need?",
+        "Does the barbell move?",
+        "So how much energy does it gain?",
+        "Where does the energy her muscles use go?"
       ],
-      "solution": "Gravity is perpendicular to the motion, so it does no work."
+      "solution": "The barbell doesn't move, so no work is done on it; her muscles' energy becomes heat.",
+      "day": 4
+    },
+    {
+      "id": "g9-w09-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A 0.050 kg toy car leaves the ramp at 1.2 m/s and rolls 1.8 m on the carpet before stopping. What is the average friction force on it?",
+      "answer": {
+        "value": 0.02,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.5*0.05*1.2^2/1.8",
+      "hints": [
+        "Find its kinetic energy at the bottom of the ramp.",
+        "$\\tfrac12 \\times 0.050 \\times 1.2^2 = 0.036$ J.",
+        "Friction's work removes it: $F \\times 1.8 = 0.036$.",
+        "$F = 0.020$ N."
+      ],
+      "solution": "$\\tfrac12 mv^2 = 0.036$ J $= F \\times 1.8$, so $F = 0.020$ N.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
@@ -309,7 +1562,7 @@
       "difficulty": 1,
       "topic": "en.work",
       "outcome": "o1",
-      "prompt": "A force of 120 N moves its point of action 3 m in the direction of the force. How much work is done?",
+      "prompt": "A force of 120 N moves a crate 3.0 m in the direction of the force. How much work does it do?",
       "answer": {
         "value": 360,
         "unit": "J",
@@ -317,115 +1570,117 @@
       },
       "check": "120*3",
       "hints": [
-        "$W = Fd$.",
-        "$120 \\times 3$.",
-        "360 J.",
-        "W = 360 J."
+        "$W = Fs$.",
+        "Force 120 N, distance 3.0 m.",
+        "$120 \\times 3.0$.",
+        "360 J."
       ],
-      "solution": "W = 360 J."
+      "solution": "$W = 120 \\times 3.0 = 360$ J."
     },
     {
       "id": "g9-w09-e2",
-      "type": "numeric",
-      "difficulty": 1,
+      "type": "choice",
+      "difficulty": 2,
       "topic": "en.work",
       "outcome": "o2",
-      "prompt": "What is the kinetic energy of a 0.4 kg ball moving at 10 m/s?",
-      "answer": {
-        "value": 20,
-        "unit": "J",
-        "tolerance": 0.02
-      },
-      "check": "0.5*0.4*10^2",
-      "hints": [
-        "$E_k = \\tfrac12 mv^2$.",
-        "$\\tfrac12 \\times 0.4 \\times 100$.",
-        "20 J.",
-        "Ek = 20 J."
+      "prompt": "A ball is thrown straight up. While it rises, what work does gravity do on it?",
+      "options": [
+        {
+          "text": "Negative work: gravity points down while the ball rises",
+          "correct": true,
+          "feedback": "Yes: so the ball loses kinetic energy and slows."
+        },
+        {
+          "text": "Positive work: gravity acts on the ball the whole time",
+          "feedback": "Gravity acts against the motion here, so its work is negative."
+        },
+        {
+          "text": "No work, because gravity doesn't touch the ball",
+          "feedback": "Gravity acts at a distance, and it can still do work."
+        },
+        {
+          "text": "No work, because the ball is moving upwards",
+          "feedback": "A force against the motion does negative work."
+        }
       ],
-      "solution": "Ek = 20 J."
+      "hints": [
+        "Which way does gravity act? Which way does the ball move?",
+        "Down, and up.",
+        "A force against the motion does which kind of work?",
+        "Negative work: the ball slows."
+      ],
+      "solution": "Gravity acts against the motion, so it does negative work."
     },
     {
       "id": "g9-w09-e3",
       "type": "numeric",
-      "difficulty": 2,
+      "difficulty": 1,
       "topic": "en.work",
       "outcome": "o3",
-      "prompt": "A 0.5 kg ball's kinetic energy rises from 4 J to 25 J. How much net work was done on it?",
+      "prompt": "How much work does it take to lift an 8.0 kg bag of rice 0.50 m onto a table, at a steady speed? Use $g = 9.8$ N/kg.",
       "answer": {
-        "value": 21,
+        "value": 39.2,
         "unit": "J",
         "tolerance": 0.02
       },
-      "check": "25-4",
+      "check": "8*9.8*0.5",
       "hints": [
-        "Net work = change in kinetic energy.",
-        "$25 - 4$.",
-        "21 J.",
-        "W = ΔEk = 21 J."
+        "The force needed is the weight, $mg$.",
+        "$W = mgh$.",
+        "$8.0 \\times 9.8 \\times 0.50$.",
+        "About 39 J."
       ],
-      "solution": "W = ΔEk = 21 J."
+      "solution": "$W = 8.0 \\times 9.8 \\times 0.50 \\approx 39$ J."
     },
     {
       "id": "g9-w09-e4",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "en.work",
-      "outcome": "o2",
-      "prompt": "A cyclist doubles her speed. What happens to her kinetic energy?",
-      "options": [
-        {
-          "text": "It becomes four times as big",
-          "correct": true,
-          "feedback": "Yes: kinetic energy depends on the square of the speed."
-        },
-        {
-          "text": "It doubles",
-          "feedback": "Kinetic energy depends on v², not v.",
-          "misconception": "If speed doubles, kinetic energy doubles."
-        },
-        {
-          "text": "It stays the same",
-          "feedback": "Faster means more kinetic energy."
-        },
-        {
-          "text": "It halves",
-          "feedback": "It goes up, not down."
-        }
-      ],
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.kinetic",
+      "outcome": "o4",
+      "prompt": "A footballer's kick does 20 J of work on a 0.40 kg ball at rest. How fast does the ball leave her foot?",
+      "answer": {
+        "value": 10,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*20/0.4)",
       "hints": [
-        "$E_k = \\tfrac12 mv^2$. What is $2^2$?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Net work = change in kinetic energy.",
+        "$\\tfrac12 \\times 0.40 \\times v^2 = 20$.",
+        "$v^2 = 100$.",
+        "$v = 10$ m/s."
       ],
-      "solution": "Four times as big."
+      "solution": "$\\tfrac12 \\times 0.40 \\times v^2 = 20$, so $v^2 = 100$ and $v = 10$ m/s."
     }
   ],
   "prediction": {
     "control": "height",
-    "setup": "Energy loss stays at 1%. You will raise the starting height from 2 m to 4 m.",
-    "explain": "Gravity does work $mgh$ on the ball as it descends, and by the work–energy theorem that work becomes kinetic energy. Double the height and the work done doubles, so the kinetic energy at the bottom doubles, from about 19 J to 39 J for each kilogram. The speed rises only as $\\sqrt{h}$.",
-    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading under the model shows the kinetic energy at the bottom for each kilogram.",
+    "setup": "The energy loss stays at 5%. You will raise the starting height from 2 m to 4 m.",
+    "explain": "Gravity does work $mgh$ on the ball as it comes down, and by the work–energy theorem most of that work becomes kinetic energy at the bottom. Double the height and gravity's work doubles, so the kinetic energy at the bottom doubles too, from about 19 J to 37 J for each kilogram.",
+    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat.",
     "output": "ke",
-    "caption": "Gravity does work on the ball as it falls, and that work becomes kinetic energy at the bottom.",
+    "caption": "Gravity does work on the ball as it comes down, and that work becomes kinetic energy at the bottom.",
     "from": 2,
     "to": 4
   },
   "investigation": {
     "question": "How far does a toy car roll across carpet after coming down a ramp from different heights?",
-    "independent": "Release height on the ramp (m)",
+    "independent": "Release height on the ramp (m), measured straight up from the floor",
     "dependent": "Distance rolled on the carpet before stopping (m)",
     "controlled": [
-      "Same car, ramp angle and carpet",
-      "Released from rest",
-      "Measure height vertically, not along the ramp"
+      "The same car, ramp and carpet",
+      "The car released from rest, never pushed",
+      "Height measured straight up, not along the ramp"
     ],
     "method": [
-      "Put a ramp at the edge of a carpet so the car runs smoothly onto it.",
-      "Release the car from rest at a measured height and measure how far it rolls on the carpet.",
+      "Set a ramp at the edge of a carpet so the car runs smoothly onto it.",
+      "Release the car from rest at a measured height.",
+      "Measure how far it rolls on the carpet before it stops.",
       "Repeat three times at each height and take the mean.",
-      "Use at least five heights."
+      "Use at least five heights, up to about 0.3 m."
     ],
-    "safety": "Keep the ramp low and stable. Clear the floor of trip hazards.",
+    "safety": "Keep the ramp low and firmly supported, and clear the floor so that nobody trips.",
     "columns": [
       {
         "name": "Release height",
@@ -436,44 +1691,125 @@
         "unit": "m"
       }
     ],
-    "analysis": "Fit a straight line through the origin. By the work–energy theorem, the friction force × stopping distance equals the energy gained, which is proportional to the height. So stopping distance should be proportional to height."
+    "analysis": "Plot stopping distance against height. Gravity does work $mgh$ on the car on the ramp, and on the carpet friction does the same amount of negative work, $F s$. So a straight line through the origin is expected: the stopping distance is proportional to the height.",
+    "sample": [
+      [
+        0.05,
+        0.42
+      ],
+      [
+        0.1,
+        0.83
+      ],
+      [
+        0.15,
+        1.27
+      ],
+      [
+        0.2,
+        1.66
+      ],
+      [
+        0.25,
+        2.08
+      ],
+      [
+        0.3,
+        2.52
+      ]
+    ]
   },
   "vocabulary": [
     [
       "Work",
-      "Energy transferred when a force moves its point of action: $Fd\\cos\\theta$."
+      "Energy transferred when a force moves an object along the force: $W = Fs$."
     ],
     [
       "Joule (J)",
-      "The unit of energy and work: 1 J = 1 N m."
+      "The unit of work and energy: 1 J = 1 N m."
+    ],
+    [
+      "Negative work",
+      "Work done by a force acting against the motion; it takes energy away."
     ],
     [
       "Kinetic energy",
-      "Energy stored because an object is moving: $\\tfrac12 mv^2$."
+      "The energy an object has because it is moving: $\\tfrac12 mv^2$."
     ],
     [
       "Work–energy theorem",
       "The net work done on an object equals its change in kinetic energy."
     ],
     [
-      "Energy transfer",
-      "Energy moving from one store to another, by a force or by heating."
-    ],
-    [
-      "Perpendicular",
-      "At right angles; a perpendicular force does no work."
+      "Energy store",
+      "A way energy is held: kinetic, gravitational, elastic, chemical or thermal."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why a car's braking distance becomes four times longer when its speed doubles.",
-    "a": "Asha: \"Kinetic energy is ½mv², so doubling the speed gives four times the kinetic energy. The brakes remove a fixed amount of energy per metre (W = Fd), so they need four times the distance.\"",
-    "b": "Ben: \"At double the speed the car is going twice as fast, so it needs twice the distance to stop.\"",
+    "situation": "Two students explain why a car's braking distance becomes four times as long when its speed doubles, with the same braking force.",
+    "a": "Asha: “At double the speed, $\\tfrac12 mv^2$ is four times as big. The brakes take away the same energy for each metre, $Fs$, so they need four times the distance. It matches $v^2 = u^2 + 2as$ from week 4.”",
+    "b": "Ben: “At double the speed the car goes twice as far every second, so it needs twice the distance to stop.”",
     "better": "a",
-    "why": "Asha is right. With a fixed braking force, braking distance is proportional to kinetic energy, which depends on the square of the speed.",
-    "misconception": "If speed doubles, kinetic energy doubles."
+    "why": "Asha is right. With a steady braking force, the braking distance is proportional to the kinetic energy, which depends on the square of the speed. Week 4's $v^2 = u^2 + 2as$ says the same: with $v = 0$, $s = u^2/2a$.",
+    "misconception": "Every force acting on a moving object does work on it."
   },
   "puzzle": {
-    "question": "Which has more kinetic energy: a 50 g bullet at 400 m/s, or a 1000 kg car rolling at 2 m/s? If you had to be hit by one, which would hurt less, and why isn't kinetic energy the whole story?",
-    "approach": "The bullet has $\\tfrac12 \\times 0.05 \\times 400^2 = 4000$ J; the car has $\\tfrac12 \\times 1000 \\times 2^2 = 2000$ J. But the car has far more momentum (2000 kg m/s against 20 kg m/s) and would push you along, while the bullet delivers its energy into a tiny area in a tiny time, which is what makes it deadly. Damage depends on how energy and momentum are delivered, not just on the total energy. (Neither is a good choice.)"
-  }
+    "question": "A 50 g bullet travels at 400 m/s; a 1000 kg car rolls at 2.0 m/s. Which has more kinetic energy? Then: which would need the bigger braking force to stop in 1 m?",
+    "approach": "The bullet has $\\tfrac12 \\times 0.050 \\times 400^2 = 4000$ J; the car has $\\tfrac12 \\times 1000 \\times 2.0^2 = 2000$ J. The bullet has twice the kinetic energy despite its tiny mass, because energy grows with the square of the speed. To stop either in 1 m, the work–energy theorem says the force must be (kinetic energy) ÷ (1 m): 4000 N for the bullet and 2000 N for the car. Speed matters far more than mass."
+  },
+  "toolkit": {
+    "skill": "Maths for physics",
+    "text": "Rearrange an equation before putting numbers in: from $W = Fs$, divide both sides by $F$ to get $s = W/F$. Keep track of squares: in $\\tfrac12 mv^2$, square the speed first, then multiply. And check units: newtons times metres give joules."
+  },
+  "additional": [
+    {
+      "title": "The erg, and the kilowatt hour",
+      "from": "ICSE 10 Work, Energy and Power",
+      "body": "ICSE also uses the **erg**, the cgs unit of work: the work done when a force of 1 dyne moves its point of action 1 cm. Since $1 \\text{ N} = 10^5$ dyne and $1 \\text{ m} = 100$ cm, $1 \\text{ J} = 10^7$ erg.\n\nA much bigger unit, the **kilowatt hour** (kWh), measures the energy we buy as electricity: $1 \\text{ kWh} = 3.6 \\times 10^6$ J. You will meet it again with power.",
+      "problems": [
+        {
+          "id": "g9-w09-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.work",
+          "outcome": "o1",
+          "prompt": "How many ergs is 5.0 J?",
+          "answer": {
+            "value": 50000000.0,
+            "unit": "erg",
+            "tolerance": 0.02
+          },
+          "check": "5*1e7",
+          "hints": [
+            "$1 \\text{ J} = 10^7$ erg.",
+            "Multiply by $10^7$.",
+            "$5.0 \\times 10^7$.",
+            "$5 \\times 10^7$ erg."
+          ],
+          "solution": "$5.0 \\times 10^7$ erg."
+        },
+        {
+          "id": "g9-w09-a2",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.work",
+          "outcome": "o1",
+          "prompt": "How many joules is 2.0 kWh?",
+          "answer": {
+            "value": 7200000.0,
+            "unit": "J",
+            "tolerance": 0.02
+          },
+          "check": "2*3.6e6",
+          "hints": [
+            "$1 \\text{ kWh} = 3.6 \\times 10^6$ J.",
+            "Multiply by 2.0.",
+            "$2.0 \\times 3.6 \\times 10^6$.",
+            "$7.2 \\times 10^6$ J."
+          ],
+          "solution": "$7.2 \\times 10^6$ J."
+        }
+      ]
+    }
+  ]
 }
