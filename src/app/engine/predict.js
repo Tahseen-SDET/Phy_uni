@@ -1,4 +1,4 @@
-// Locked-in predictions for the 26 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 28 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -20,6 +20,9 @@ export const MODELS = {
   // Machines (stage 4c): the ideal lever, and a pulley system whose friction lowers its efficiency.
   lever: { control: 'effortArm', output: 'Effort needed', unit: 'N', f: p => p.load * p.loadArm / p.effortArm },
   pulley: { control: 'strands', output: 'Effort needed', unit: 'N', f: p => p.load / (Math.round(p.strands) * (1 - p.friction / 100)) },
+  // Sound and the Sun (stage 4c): an echo's round trip, and sunlight spread over the ground (100% when the Sun is overhead).
+  echo: { control: 'distance', output: 'Echo time', unit: 's', f: p => 2 * p.distance / p.speed },
+  sun: { control: 'height', output: 'Sunshine on each square metre of ground', unit: '% of the overhead value', f: p => 100 * sin(rad(p.height)) },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -68,6 +71,15 @@ export const OUTPUTS = {
     ma: O('mechanical advantage of the pulley system', '', p => Math.round(p.strands) * (1 - p.friction / 100)),
     dist: O('length of rope pulled for each metre the load rises', 'm', p => Math.round(p.strands)),
     eff: O('efficiency of the pulley system', '%', p => 100 - p.friction)
+  },
+  echo: {
+    trip: O('distance the sound travels, there and back', 'm', p => 2 * p.distance)
+  },
+  sun: {
+    patch: O('width of ground lit by a beam 1 m wide', 'm', p => 1 / sin(rad(p.height))),
+    land: O('temperature rise of the land', '°C', p => 2.5 * p.hours * sin(rad(p.height))),
+    sea: O('temperature rise of the sea', '°C', p => 0.5 * p.hours * sin(rad(p.height))),
+    diff: O('difference between the land and sea temperature rises', '°C', p => 2 * p.hours * sin(rad(p.height)))
   },
   projectile: { time: O('time the ball spends in the air', 's', p => 2 * p.speed * sin(rad(p.angle)) / p.gravity) },
   buoyancy: { upthrust: O('upthrust on the block (a 1-litre block)', 'N', p => 9.8 * (p.rho <= p.fluid ? p.rho : p.fluid)) },

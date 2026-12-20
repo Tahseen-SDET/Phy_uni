@@ -1,10 +1,10 @@
 # Writing and reviewing week packs
 
-Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 22 of its weeks have packs, 8 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
+Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 23 of its weeks have packs, 7 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
 
 ## Status of the Grade 9 packs
 
-All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Fourteen main-path weeks are written to the deeper standard: C1–C13 and A3. C12 and C13 are the first weeks written for new slots, with the lever and pulley animations made for them. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 39 Grade 9 packs (23 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Seventeen main-path weeks are written to the deeper standard: C1–C16 and A3. C12, C13 and C16 are the weeks written for new slots, with the lever, pulley and Sunshine and winds animations made for them; C15 has a new echo and sonar animation too. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
@@ -126,7 +126,7 @@ Every deeper week on Grade 9's main path also has these. The validator checks th
 | Advanced tier | Core weeks (C codes): at least 3 problems | `ADV(day, problem)`: a problem at CBSE Science Advanced level, part of that day's practice, labelled "Advanced tier". Mark the whole of a multi-part problem. Advanced and Toolkit weeks have none, being at that level already |
 | Two Day 3 problems that use the model | Every deeper main-path week | `MODEL(problem)`: the prompt says which sliders to set and what to read from the animation (the motion model shows the net force and the acceleration). Not challenges. Labelled "🔬 Uses the model" |
 | A named Toolkit skill on Day 4 | Every deeper main-path week | `toolkit=(skill, text)`: one of the skills in `content/toolkit.json`, with 2–4 sentences on how to use it this week, shown as a card above Day 4's problems. Mark at least one Day 4 problem with `TOOL(problem)`. The skills rotate: the validator warns when the next week repeats one |
-| Additional sections | Where the Syllabus plan lists them (C2, T2, A2, C5, A4, A5, C10, A6, C12–C13, A7, C14–C15) | `additional=[ADD(title, source, body, figure=…, problems=[…])]`: an ICSE or IGCSE topic CBSE leaves out, folded under the chapter and marked optional. Its problems have no day, never block finishing a day, and get ids ending `-aN` |
+| Additional sections | Where the Syllabus plan lists them (C2, T2, A2, C5, A4, A5, C10, A6, C12–C13, A7, C14–C16) | `additional=[ADD(title, source, body, figure=…, problems=[…])]`: an ICSE or IGCSE topic CBSE leaves out, folded under the chapter and marked optional. Its problems have no day, never block finishing a day, and get ids ending `-aN` |
 
 ### Figures
 

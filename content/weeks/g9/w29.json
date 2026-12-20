@@ -5,69 +5,75 @@
   "title": "Echo, reverberation and echolocation",
   "unit": "Sound and the Sun's energy",
   "code": "C15",
-  "sim": "sound",
+  "sim": "echo",
   "review": {
     "status": "draft",
     "reviewer": null,
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
     "snd.echo"
   ],
   "prerequisites": [
-    "wave.speed"
+    "wave.speed",
+    "snd.characteristics"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can explain an echo as reflected sound."
+      "text": "I can explain an echo as reflected sound, and why a separate echo needs a reflector at least about 17 m away."
     },
     {
       "id": "o2",
-      "text": "I can calculate distances from echo timings using $d = vt/2$."
+      "text": "I can use echo timings to find distances, times and the speed of sound, from $2d = vt$."
     },
     {
       "id": "o3",
-      "text": "I can describe how sonar and ultrasound imaging use echoes."
+      "text": "I can describe how sonar, echolocation and ultrasound scans use echoes."
     },
     {
       "id": "o4",
-      "text": "I can explain why hard, smooth surfaces reflect sound well and soft surfaces absorb it."
+      "text": "I can explain reverberation, and how hard and soft surfaces control it."
     }
   ],
   "hook": {
-    "question": "You clap in front of a tall wall and hear the echo 0.4 s later. How far away is the wall?",
-    "reveal": "About 68 m. The sound travelled to the wall and back, $2d$, in 0.4 s: $2d = 340 \\times 0.4 = 136$ m, so $d = 68$ m."
+    "question": "Survey ships in the Bay of Bengal map a seabed thousands of metres down, without anyone going below the surface. How do they measure the depth?",
+    "reveal": "They send short pulses of sound down and time the echoes from the seabed. Sound travels about 1500 m/s in sea water, so an echo that returns after 4.0 s has travelled 6000 m: 3000 m down and 3000 m back up."
   },
-  "coreIdea": "Sound reflects from surfaces, just like light from a mirror: the angle of incidence equals the angle of reflection. A reflected sound heard separately from the original is an **echo**. Your ear can only separate two sounds more than about 0.1 s apart, so you need a surface at least 17 m away to hear a distinct echo; closer reflections blend into **reverberation**.\n\nBecause an echo travels there and back, the distance to the reflector is $d = vt/2$. Ships (**sonar**), bats and dolphins (**echolocation**) and hospital scanners (**ultrasound**, above 20 kHz) all measure distances this way. Hard, smooth surfaces reflect sound well; soft, porous materials absorb it.",
+  "coreIdea": "Sound reflects from surfaces just as light does. A reflection heard separately from the original sound is an **echo**; it needs a reflector at least about 17 m away in air. An echo travels there and back, so $2d = vt$. Many quick reflections blend into **reverberation**, which soft, porous surfaces reduce. Bats and dolphins (**echolocation**), ships (**sonar**) and hospital scanners (**ultrasound**) all find distances by timing echoes.",
   "explanation": [
-    "Measure the time $t$ between sending a sound and hearing its echo.",
-    "The sound covers twice the distance to the reflector: $2d = vt$.",
-    "So $d = vt/2$, with $v$ for the medium (340 m/s in air, about 1500 m/s in water).",
-    "Ultrasound echoes from boundaries between different tissues; the timing gives their depth, and a scanner builds a picture.",
-    "Soft, porous surfaces turn sound energy into heat, reducing echoes; concert halls balance reflection and absorption."
+    "An echo is a reflected sound, heard separately only if it arrives at least 0.1 s after the original.",
+    "So in air a reflector must be at least about 17 m away.",
+    "An echo travels there and back: $2d = vt$.",
+    "Reverberation is many reflections blending together; soft, porous materials absorb sound and reduce it.",
+    "Sonar, echolocation and ultrasound scans find distances by timing echoes."
   ],
   "keyEquations": [
     {
-      "tex": "d = \\dfrac{vt}{2}",
-      "meaning": "Distance to a reflector from the echo time."
+      "tex": "2d = vt",
+      "meaning": "An echo from a reflector at distance $d$ returns after time $t$."
     },
     {
-      "tex": "v = f\\lambda",
-      "meaning": "The wave equation."
+      "tex": "d = \\dfrac{vt}{2}",
+      "meaning": "The distance to the reflector."
+    },
+    {
+      "tex": "t = \\dfrac{2d}{v}",
+      "meaning": "The time for the echo to return."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
       "claim": "In echo calculations, distance = speed × time.",
-      "whyWrong": "That gives the total distance travelled, there and back. The distance to the reflector is half of it."
+      "whyWrong": "Speed × time is the whole journey, there and back. The distance to the reflector is half of it."
     },
     {
       "id": "m2",
       "claim": "Every reflected sound is heard as a separate echo.",
-      "whyWrong": "Your ear merges sounds less than about 0.1 s apart. Close reflections blend into reverberation, which makes a room sound 'live' rather than producing a distinct echo."
+      "whyWrong": "Your ear merges sounds less than about 0.1 s apart. Close reflections blend into reverberation instead of separate echoes."
     },
     {
       "id": "m3",
@@ -75,39 +81,910 @@
       "whyWrong": "Soft, porous materials absorb sound energy. Hard, smooth surfaces reflect it best."
     }
   ],
+  "chapter": [
+    {
+      "heading": "Sound reflects",
+      "text": "Sound bounces off surfaces, just as light does from a mirror. Point two long tubes at a hard, smooth board, with a ticking clock at the end of one and your ear at the end of the other. You hear the clock most clearly when the two tubes make equal angles with the normal: the angle of reflection equals the angle of incidence. Hard, smooth surfaces such as walls, cliffs and metal sheets reflect sound well. Megaphones, stethoscopes and the curved ceilings of halls all use this reflection to send sound where it is wanted.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -4.0,
+          -0.75,
+          4.0,
+          3.55
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -2.608,
+                2.792
+              ],
+              [
+                -0.158,
+                0.342
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                -2.792,
+                2.608
+              ],
+              [
+                -0.342,
+                0.158
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0.158,
+                0.342
+              ],
+              [
+                2.608,
+                2.792
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0.342,
+                0.158
+              ],
+              [
+                2.792,
+                2.608
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                -3.4,
+                0
+              ],
+              [
+                3.4,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2.4
+              ]
+            ],
+            "c": 4,
+            "w": 1,
+            "dash": true
+          },
+          {
+            "dot": [
+              -2.85,
+              2.85
+            ],
+            "c": 3
+          },
+          {
+            "dot": [
+              2.85,
+              2.85
+            ],
+            "c": 2
+          },
+          {
+            "text": "ticking clock",
+            "at": [
+              -2.6,
+              3.3
+            ],
+            "c": 3
+          },
+          {
+            "text": "ear",
+            "at": [
+              2.85,
+              3.3
+            ],
+            "c": 2
+          },
+          {
+            "text": "normal",
+            "at": [
+              0.15,
+              2.55
+            ],
+            "anchor": "start"
+          },
+          {
+            "arc": [
+              [
+                0,
+                0
+              ],
+              90,
+              135,
+              0.8
+            ],
+            "c": 3,
+            "label": "i"
+          },
+          {
+            "arc": [
+              [
+                0,
+                0
+              ],
+              45,
+              90,
+              0.8
+            ],
+            "c": 2,
+            "label": "r"
+          },
+          {
+            "text": "hard, smooth board",
+            "at": [
+              0,
+              -0.45
+            ]
+          }
+        ],
+        "alt": "Two tubes meeting at a hard board, one from a ticking clock and one to an ear, each making the same angle with a dashed normal line: angle i and angle r are equal.",
+        "caption": "The angle of reflection, r, equals the angle of incidence, i.",
+        "w": 320,
+        "h": 175
+      }
+    },
+    {
+      "heading": "Echoes",
+      "text": "Shout towards a distant cliff and the sound returns a moment later as an **echo**. Your brain keeps the impression of a sound for about 0.1 s, so the echo is heard separately only if it arrives at least 0.1 s after the original. In that time sound travels $340 \\times 0.1 = 34$ m in air: to the cliff and back. So the cliff must be at least 17 m away. Because the echo goes there and back, the distance it travels is $2d$, so $2d = vt$. This links three quantities: given any two, you can find the third.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.8,
+          -1.3,
+          7.6,
+          3.0
+        ],
+        "items": [
+          {
+            "circle": [
+              0,
+              2.15,
+              0.25
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0,
+                1.9
+              ],
+              [
+                0,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0.8
+              ],
+              [
+                -0.3,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0.8
+              ],
+              [
+                0.3,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              6.0,
+              0,
+              1.3,
+              2.8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                -0.6,
+                0
+              ],
+              [
+                7.4,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "arrow": [
+              [
+                0.6,
+                1.6
+              ],
+              [
+                5.8,
+                1.6
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                5.8,
+                1.0
+              ],
+              [
+                0.6,
+                1.0
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "sound out",
+            "at": [
+              3.2,
+              1.95
+            ],
+            "c": 3
+          },
+          {
+            "text": "echo back",
+            "at": [
+              3.2,
+              0.62
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                0,
+                -0.45
+              ],
+              [
+                6.0,
+                -0.45
+              ]
+            ],
+            "c": 1,
+            "w": 2,
+            "label": "d",
+            "at": "mid",
+            "dy": 26
+          },
+          {
+            "arrow": [
+              [
+                3.0,
+                -0.45
+              ],
+              [
+                0,
+                -0.45
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          }
+        ],
+        "alt": "A person facing a cliff a distance d away. An arrow shows the sound going out to the cliff, and a second arrow shows the echo coming back.",
+        "caption": "The echo travels to the cliff and back: a total distance of 2d.",
+        "w": 320,
+        "h": 160
+      }
+    },
+    {
+      "heading": "Reverberation",
+      "text": "In a large hall, sound reflects again and again from the walls, ceiling and floor. These reflections arrive too soon to be heard as separate echoes, so they blend together and the sound seems to linger. This is **reverberation**. A little makes music sound full, but too much blurs speech. Soft, porous materials such as curtains, carpets, padded seats, fibre boards, and the audience itself absorb sound energy instead of reflecting it, so halls use them to keep reverberation under control."
+    },
+    {
+      "heading": "Echolocation and sonar",
+      "text": "Bats hunt in the dark by **echolocation**: they send out high-pitched squeaks and listen for the echoes from moths and walls. Dolphins do the same under water. Ships use **sonar** (sound navigation and ranging). A transmitter sends a pulse of ultrasound down; the pulse reflects from the seabed, a shoal of fish or a submarine, and a detector on the ship picks up the echo. Knowing the speed of sound in sea water, about 1500 m/s, the depth is half of speed × time. Try it below.",
+      "explore": {
+        "params": [
+          {
+            "id": "d",
+            "label": "Depth of the sea",
+            "min": 1000,
+            "max": 4000,
+            "step": 500,
+            "value": 3000,
+            "unit": "m"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -4.6,
+            -4.6,
+            4.6,
+            1.2
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  -4.6,
+                  0
+                ],
+                [
+                  4.6,
+                  0
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "box": [
+                -1.4,
+                0,
+                2.8,
+                0.6
+              ],
+              "c": 4,
+              "fill": true
+            },
+            {
+              "line": [
+                [
+                  -4.6,
+                  "=-d/1000"
+                ],
+                [
+                  4.6,
+                  "=-d/1000"
+                ]
+              ],
+              "c": 4,
+              "w": 4
+            },
+            {
+              "arrow": [
+                [
+                  -1.0,
+                  -0.1
+                ],
+                [
+                  -1.0,
+                  "=-d/1000+0.1"
+                ]
+              ],
+              "c": 3
+            },
+            {
+              "arrow": [
+                [
+                  1.0,
+                  "=-d/1000+0.1"
+                ],
+                [
+                  1.0,
+                  -0.1
+                ]
+              ],
+              "c": 2
+            },
+            {
+              "text": "pulse",
+              "at": [
+                -1.3,
+                "=-d/2000"
+              ],
+              "c": 3,
+              "anchor": "end"
+            },
+            {
+              "text": "echo",
+              "at": [
+                1.3,
+                "=-d/2000"
+              ],
+              "c": 2,
+              "anchor": "start"
+            },
+            {
+              "arrow": [
+                [
+                  3.0,
+                  0
+                ],
+                [
+                  3.0,
+                  "=-d/1000"
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "text": "depth",
+              "at": [
+                3.25,
+                "=-d/2000"
+              ],
+              "anchor": "start"
+            }
+          ],
+          "alt": "A ship on the sea surface sends a pulse straight down to the seabed, and the echo returns to it. The depth follows the slider.",
+          "w": 300,
+          "h": 220
+        },
+        "readout": [
+          {
+            "label": "Echo time, 2d ÷ 1500",
+            "expr": "2*d/1500",
+            "unit": "s"
+          }
+        ],
+        "title": "Sonar depth",
+        "text": "Double the depth and the echo takes twice as long: the pulse goes down and back up."
+      }
+    },
+    {
+      "heading": "Ultrasound scans",
+      "text": "**Ultrasound** is sound above 20 000 Hz, too high for us to hear. Its short wavelength lets it pick out small details. A scanner presses a probe against the skin and sends pulses into the body. Some of each pulse reflects at every boundary between different tissues, such as between fluid and bone. The time each echo takes tells the scanner how deep that boundary is, and a computer builds a picture. Ultrasound is not harmful like X-rays, so it is used to check on unborn babies. Factories use it too, to find cracks hidden inside metal.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 100,
+          "label": "time after the pulse (µs)",
+          "step": 20
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "label": "echo strength",
+          "step": 1
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                3.6
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                25,
+                0
+              ],
+              [
+                26,
+                2.4
+              ],
+              [
+                27,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                64,
+                0
+              ],
+              [
+                65,
+                1.5
+              ],
+              [
+                66,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "pulse sent",
+            "at": [
+              5,
+              3.6
+            ],
+            "anchor": "start"
+          },
+          {
+            "text": "first echo",
+            "at": [
+              29,
+              2.5
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "second echo",
+            "at": [
+              68,
+              1.6
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "An ultrasound echo trace: a tall spike for the pulse at 0 µs, then two smaller echo spikes at 26 µs and 65 µs.",
+        "caption": "Each echo comes from a boundary between two kinds of tissue.",
+        "w": 320,
+        "h": 190
+      }
+    }
+  ],
   "workedExamples": [
     {
       "title": "Clap and wall",
-      "situation": "An echo from a wall arrives 0.4 s after a clap. How far away is the wall? Take the speed of sound in air as 340 m/s.",
+      "situation": "An echo from a large wall arrives 0.60 s after a clap. How far away is the wall? Take the speed of sound in air as 340 m/s.",
       "steps": [
-        "Total distance: $340 \\times 0.4 = 136$ m.",
-        "Halve it for the one-way distance: 68 m."
+        {
+          "kind": "plan",
+          "text": "The echo goes to the wall and back, so the sound travels $2d$."
+        },
+        {
+          "kind": "choose",
+          "text": "$2d = vt = 340 \\times 0.60 = 204$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$d = 204/2 = 102$ m."
+        },
+        {
+          "kind": "check",
+          "text": "0.60 s is well over 0.1 s, so a clear echo; and 102 m is well over 17 m."
+        }
       ],
-      "answer": "68 m",
-      "commonSlip": "Forgetting to halve, giving 136 m."
+      "answer": "About 100 m",
+      "commonSlip": "Forgetting to halve, and giving 204 m."
     },
     {
-      "title": "Ship's sonar",
-      "situation": "A ship's sonar pulse returns from the seabed after 2.4 s. Sound travels at 1500 m/s in sea water. How deep is the sea?",
+      "title": "Speed from an echo",
+      "situation": "Kavya stands 170 m from a tall wall and claps. Her timer shows the echo 1.0 s later. What speed of sound does this give?",
       "steps": [
-        "$d = vt/2 = 1500 \\times 2.4/2$.",
-        "= 1800 m."
+        {
+          "kind": "plan",
+          "text": "Find the distance the sound travelled, then divide by the time."
+        },
+        {
+          "kind": "draw",
+          "text": "The sound goes to the wall and back.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -0.6,
+              -1.15,
+              7.4,
+              2.4
+            ],
+            "items": [
+              {
+                "circle": [
+                  0,
+                  1.75,
+                  0.22
+                ],
+                "c": 4
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    1.53
+                  ],
+                  [
+                    0,
+                    0.6
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0.6
+                  ],
+                  [
+                    -0.25,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0.6
+                  ],
+                  [
+                    0.25,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "box": [
+                  6.0,
+                  0,
+                  1.1,
+                  2.2
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    -0.5,
+                    0
+                  ],
+                  [
+                    7.2,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 1
+              },
+              {
+                "arrow": [
+                  [
+                    0.5,
+                    1.3
+                  ],
+                  [
+                    5.8,
+                    1.3
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    5.8,
+                    0.8
+                  ],
+                  [
+                    0.5,
+                    0.8
+                  ]
+                ],
+                "c": 2,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    -0.4
+                  ],
+                  [
+                    6.0,
+                    -0.4
+                  ]
+                ],
+                "c": 1,
+                "w": 2,
+                "label": "170 m",
+                "at": "mid",
+                "dy": 26
+              },
+              {
+                "arrow": [
+                  [
+                    3.0,
+                    -0.4
+                  ],
+                  [
+                    0,
+                    -0.4
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              }
+            ],
+            "alt": "Kavya 170 m from a wall, with arrows for the clap going out and the echo coming back.",
+            "w": 280,
+            "h": 135
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Distance travelled $= 2d = 2 \\times 170 = 340$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = 2d/t = 340/1.0 = 340$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "That matches the usual speed of sound in air."
+        }
       ],
-      "answer": "1800 m"
+      "answer": "340 m/s",
+      "commonSlip": "Using 170 m instead of 340 m, and getting half the true speed."
     },
     {
       "title": "A hunting bat",
-      "situation": "A bat is 3.0 m from an insect. How long after its squeak does the echo return?",
+      "situation": "A bat is 3.4 m from a moth. How long after its squeak does the echo return? Take the speed of sound in air as 340 m/s.",
       "steps": [
-        "The sound travels 6.0 m in total.",
-        "$t = 6.0/340 \\approx 0.018$ s."
+        {
+          "kind": "plan",
+          "text": "Rearrange $2d = vt$ for the time."
+        },
+        {
+          "kind": "choose",
+          "text": "$t = 2d/v$, with $d = 3.4$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$t = 6.8/340 = 0.020$ s."
+        },
+        {
+          "kind": "check",
+          "text": "20 thousandths of a second: bats' hearing is quick enough to use echoes that close together."
+        }
       ],
-      "answer": "About 18 ms"
+      "answer": "0.020 s"
+    },
+    {
+      "title": "How deep is the boundary?",
+      "situation": "An ultrasound echo from a boundary inside the body returns 40 µs after the pulse. Sound travels at 1540 m/s in tissue. How deep is the boundary?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use $d = vt/2$, with the time in seconds."
+        },
+        {
+          "kind": "choose",
+          "text": "40 µs $= 40 \\times 10^{-6}$ s."
+        },
+        {
+          "kind": "solve",
+          "text": "$d = 1540 \\times 40 \\times 10^{-6}/2 = 0.0308$ m."
+        },
+        {
+          "kind": "check",
+          "text": "About 3 cm under the skin: a sensible depth for something inside the body."
+        }
+      ],
+      "answer": "About 3.1 cm",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-w23-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "snd.echo",
+          "outcome": "o2",
+          "prompt": "Finish it: how deep is the boundary, in metres?",
+          "answer": {
+            "value": 0.0308,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "1540*40e-6/2",
+          "hints": [
+            "Use $d = vt/2$.",
+            "$t = 40 \\times 10^{-6}$ s.",
+            "$1540 \\times 40 \\times 10^{-6} = 0.0616$ m there and back.",
+            "Halve it: 0.0308 m."
+          ],
+          "solution": "$d = 1540 \\times 40 \\times 10^{-6}/2 = 0.0308$ m."
+        }
+      }
     }
   ],
   "problems": [
     {
       "id": "g9-w23-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.echo",
+      "outcome": "o1",
+      "prompt": "What is an echo?",
+      "options": [
+        {
+          "text": "A reflected sound, heard on its own",
+          "correct": true,
+          "feedback": "Yes: a reflection that arrives late enough to be heard separately."
+        },
+        {
+          "text": "A sound that gets louder as it goes",
+          "feedback": "Sounds get fainter as they spread out."
+        },
+        {
+          "text": "A sound that only travels through rock",
+          "feedback": "Echoes come from any good reflector, through air or water."
+        },
+        {
+          "text": "Two sounds made at exactly the same time",
+          "feedback": "An echo is one sound, heard again after reflecting."
+        }
+      ],
+      "hints": [
+        "What happens to sound at a hard surface?",
+        "It reflects.",
+        "When do you hear the reflection as a separate sound?",
+        "When it arrives at least 0.1 s after the original."
+      ],
+      "solution": "A reflected sound, heard separately from the original.",
+      "day": 1
+    },
+    {
+      "id": "g9-w23-p2",
       "type": "numeric",
       "difficulty": 1,
       "topic": "snd.echo",
@@ -120,74 +997,179 @@
       },
       "check": "340*2.0/2",
       "hints": [
-        "$d = vt/2$.",
-        "Total distance: 340 × 2.0 = 680 m.",
-        "Halve it.",
+        "The echo travels to the cliff and back.",
+        "$2d = vt = 340 \\times 2.0 = 680$ m.",
+        "Halve it for the distance to the cliff.",
         "340 m."
       ],
-      "solution": "d = 340 m."
+      "solution": "$d = 340 \\times 2.0/2 = 340$ m.",
+      "day": 1
     },
     {
-      "id": "g9-w23-p2",
+      "id": "g9-w23-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o1",
+      "prompt": "On a hot day sound travels at 346 m/s. Your ear needs at least 0.1 s between a sound and its echo. What is the shortest distance to a wall for a clear echo?",
+      "answer": {
+        "value": 17.3,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "346*0.1/2",
+      "hints": [
+        "The echo must take at least 0.1 s.",
+        "In 0.1 s sound travels $346 \\times 0.1 = 34.6$ m.",
+        "That is there and back.",
+        "$d = 34.6/2 = 17.3$ m."
+      ],
+      "solution": "At least $346 \\times 0.1/2 = 17.3$ m.",
+      "day": 1
+    },
+    {
+      "id": "g9-w23-p4",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o1",
+      "prompt": "You clap in a small classroom, 5 m from the back wall. Explain why you don't hear a separate echo.",
+      "model": "The clap reflects from the back wall, but the echo travels only $2 \\times 5 = 10$ m, which takes about $10/340 \\approx 0.03$ s. Your brain keeps the impression of a sound for about 0.1 s, so a reflection arriving sooner than that merges with the original clap. For a separate echo the wall would need to be at least 17 m away.",
+      "rubric": [
+        "Says the sound does reflect from the wall.",
+        "Works out (or estimates) that the echo returns in much less than 0.1 s.",
+        "Says reflections arriving within 0.1 s merge with the original.",
+        "Says a separate echo needs about 17 m or more."
+      ],
+      "hints": [
+        "Does the clap reflect from the wall?",
+        "How long does the echo take to come back from 5 m?",
+        "How far apart in time must two sounds be to be heard separately?",
+        "So what happens to such a quick reflection?"
+      ],
+      "solution": "The echo returns in about 0.03 s, well inside 0.1 s, so it merges with the clap.",
+      "day": 1
+    },
+    {
+      "id": "g9-w23-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "Priya hears the echo of a shout 1.5 s later and works out the distance to the wall. Which line is wrong?",
+      "lines": [
+        "Speed of sound in air: 340 m/s.",
+        "The echo arrives after 1.5 s.",
+        "Distance to the wall $= 340 \\times 1.5$.",
+        "So the wall is 510 m away."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 forgets that the echo went there and back. $340 \\times 1.5 = 510$ m is the whole journey; the wall is half that, 255 m away.",
+      "hints": [
+        "What journey does the echo make?",
+        "To the wall and back.",
+        "So what does speed × time give?",
+        "The whole journey: line 3 should halve it, giving 255 m."
+      ],
+      "solution": "Line 3: speed × time is there and back, so the wall is $510/2 = 255$ m away.",
+      "day": 1
+    },
+    {
+      "id": "g9-w23-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "A girl stands between two tall cliffs and claps once. She hears the first echo after 1.0 s and the second after 1.5 s. How far apart are the cliffs? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 425,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "340*1.0/2+340*1.5/2",
+      "hints": [
+        "Each echo comes from a different cliff.",
+        "Nearer cliff: $340 \\times 1.0/2 = 170$ m.",
+        "Further cliff: $340 \\times 1.5/2 = 255$ m.",
+        "She is between them: $170 + 255 = 425$ m."
+      ],
+      "solution": "$170 + 255 = 425$ m.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w23-p7",
       "type": "numeric",
       "difficulty": 1,
       "topic": "snd.echo",
       "outcome": "o2",
-      "prompt": "A sonar echo from the seabed returns after 0.8 s. Sound travels at 1500 m/s in water. How deep is the water?",
+      "prompt": "A sonar echo from the seabed returns 0.80 s after the pulse. Sound travels at 1500 m/s in sea water. How deep is the water?",
       "answer": {
         "value": 600,
         "unit": "m",
         "tolerance": 0.02
       },
-      "check": "1500*0.8/2",
+      "check": "1500*0.80/2",
       "hints": [
-        "$d = vt/2$.",
-        "1500 × 0.8 = 1200 m there and back.",
+        "Use $2d = vt$.",
+        "$vt = 1500 \\times 0.80 = 1200$ m, there and back.",
         "Halve it.",
         "600 m."
       ],
-      "solution": "Depth = 600 m."
+      "solution": "Depth $= 1500 \\times 0.80/2 = 600$ m.",
+      "day": 2
     },
     {
-      "id": "g9-w23-p3",
-      "type": "choice",
+      "id": "g9-w23-p8",
+      "type": "numeric",
       "difficulty": 1,
       "topic": "snd.echo",
       "outcome": "o2",
-      "prompt": "Why is the time divided by 2 when calculating distance from an echo?",
-      "options": [
-        {
-          "text": "The sound travels to the reflector and back",
-          "correct": true,
-          "feedback": "Yes: the echo time covers a round trip."
-        },
-        {
-          "text": "Sound slows down after reflecting",
-          "feedback": "Its speed stays the same.",
-          "misconception": "In echo calculations, distance = speed × time."
-        },
-        {
-          "text": "Half the sound is absorbed",
-          "feedback": "Absorption reduces loudness, not travel time."
-        },
-        {
-          "text": "Echoes travel twice as fast",
-          "feedback": "No."
-        }
-      ],
+      "prompt": "How long after a shout does the echo come back from a cliff 510 m away? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 3,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*510/340",
       "hints": [
-        "Trace the sound's journey.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Use $t = 2d/v$.",
+        "The sound travels $2 \\times 510 = 1020$ m.",
+        "$1020/340$.",
+        "3.0 s."
       ],
-      "solution": "It's a round trip."
+      "solution": "$t = 2 \\times 510/340 = 3.0$ s.",
+      "day": 2
     },
     {
-      "id": "g9-w23-p4",
+      "id": "g9-w23-p9",
       "type": "numeric",
       "difficulty": 2,
       "topic": "snd.echo",
-      "outcome": "o3",
-      "prompt": "An ultrasound echo from an organ boundary returns 65 µs after the pulse is sent. Sound travels at 1540 m/s in tissue. How deep is the boundary?",
+      "outcome": "o2",
+      "prompt": "A student stands 85 m from a wall, claps, and hears the echo 0.50 s later. What speed of sound does this give?",
+      "answer": {
+        "value": 340,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*85/0.50",
+      "hints": [
+        "Find the distance the sound travelled.",
+        "There and back: $2 \\times 85 = 170$ m.",
+        "$v = 170/0.50$.",
+        "340 m/s."
+      ],
+      "solution": "$v = 2d/t = 170/0.50 = 340$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w23-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "An ultrasound echo from an organ boundary returns 65 µs after the pulse. Sound travels at 1540 m/s in tissue. How deep is the boundary?",
       "answer": {
         "value": 0.05005,
         "unit": "m",
@@ -196,134 +1178,485 @@
       "check": "1540*65e-6/2",
       "hints": [
         "Convert: 65 µs $= 65 \\times 10^{-6}$ s.",
-        "$d = vt/2$.",
+        "Use $d = vt/2$.",
         "$1540 \\times 65 \\times 10^{-6}/2$.",
-        "About 0.050 m (5 cm)."
+        "About 0.050 m (5.0 cm)."
       ],
-      "solution": "d ≈ 5.0 cm."
+      "solution": "$d = 1540 \\times 65 \\times 10^{-6}/2 \\approx 0.050$ m.",
+      "day": 2,
+      "tier": "advanced"
     },
     {
-      "id": "g9-w23-p5",
+      "id": "g9-w23-p11",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "Meera stands 100 m from a tall wall and claps so that each clap sounds at the same moment as the echo of the one before. She counts 21 claps, from the first to the last, in 12.0 s. What speed of sound does she find?",
+      "answer": {
+        "value": 333,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*100/(12.0/20)",
+      "hints": [
+        "21 claps have 20 gaps between them.",
+        "Each gap is $12.0/20 = 0.60$ s: the echo time.",
+        "In that time the sound goes $2 \\times 100 = 200$ m.",
+        "$v = 200/0.60 \\approx 333$ m/s."
+      ],
+      "solution": "Each gap is 0.60 s, so $v = 200/0.60 \\approx 333$ m/s. Timing 20 gaps at once makes the reaction-time error 20 times smaller per gap.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-w23-p12",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "You shout down a deep, dry well and hear the echo from the bottom after about 0.4 s. Roughly how deep is the well? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 68,
+        "unit": "m",
+        "factor": 3
+      },
+      "hints": [
+        "The echo goes down and back up.",
+        "In 0.4 s sound travels about $340 \\times 0.4$.",
+        "That is about 140 m, there and back.",
+        "So the well is about 70 m deep."
+      ],
+      "solution": "About $340 \\times 0.4/2 \\approx 70$ m deep.",
+      "day": 2
+    },
+    {
+      "id": "g9-w23-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "A ship's sonar gets an echo from a shoal of fish 0.20 s after a pulse, and from the seabed 1.20 s after it. Sound travels at 1500 m/s in sea water. How far above the seabed are the fish?",
+      "answer": {
+        "value": 750,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1500*1.20/2-1500*0.20/2",
+      "hints": [
+        "Find each depth with $d = vt/2$.",
+        "Fish: $1500 \\times 0.20/2 = 150$ m down.",
+        "Seabed: $1500 \\times 1.20/2 = 900$ m down.",
+        "$900 - 150 = 750$ m."
+      ],
+      "solution": "The fish are 150 m down and the seabed 900 m: 750 m apart.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w23-p14",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "In the model, set the distance to 170 m and the speed of sound to 340 m/s. What echo time does the timer show? Check it with $t = 2d/v$.",
+      "answer": {
+        "value": 1,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*170/340",
+      "hints": [
+        "The sound travels to the wall and back.",
+        "$2d = 340$ m.",
+        "$t = 340/340$.",
+        "1.0 s."
+      ],
+      "solution": "$t = 2 \\times 170/340 = 1.0$ s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w23-p15",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o3",
+      "prompt": "Now set the speed to 1500 m/s, as in sea water, and the distance to 300 m. What echo time does the model show? Would the echo from 300 m in air come back sooner or later?",
+      "answer": {
+        "value": 0.4,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*300/1500",
+      "hints": [
+        "$t = 2d/v$.",
+        "$2 \\times 300 = 600$ m.",
+        "$600/1500 = 0.40$ s.",
+        "In air it would take $600/340 \\approx 1.8$ s: later."
+      ],
+      "solution": "$t = 600/1500 = 0.40$ s. In air the same echo would take about 1.8 s, because sound is slower in air.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w23-p16",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o3",
+      "prompt": "Put the steps of a ship's sonar measurement in order.",
+      "items": [
+        "A transmitter sends a pulse of ultrasound down",
+        "The pulse reflects from the seabed",
+        "A detector on the ship picks up the echo",
+        "The depth is found as speed × time ÷ 2"
+      ],
+      "hints": [
+        "What has to happen first?",
+        "Where does the pulse turn back?",
+        "What is measured on the ship?",
+        "What is done with the time last?"
+      ],
+      "solution": "Send the pulse, it reflects from the seabed, detect the echo, then depth = speed × time ÷ 2.",
+      "day": 3
+    },
+    {
+      "id": "g9-w23-p17",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.echo",
+      "outcome": "o3",
+      "prompt": "Why do bats use ultrasound, rather than low sounds, to hunt moths?",
+      "options": [
+        {
+          "text": "Its short wavelength reflects from small insects",
+          "correct": true,
+          "feedback": "Yes: waves reflect well from objects bigger than their wavelength."
+        },
+        {
+          "text": "It travels much faster than low sounds do",
+          "feedback": "All sounds travel at the same speed in air."
+        },
+        {
+          "text": "It goes much further than low sounds can",
+          "feedback": "High frequencies are absorbed faster; they don't travel as far."
+        },
+        {
+          "text": "Moths can hear it and fly towards the bat",
+          "feedback": "Many moths can hear bats, but they fly away!"
+        }
+      ],
+      "hints": [
+        "What is the wavelength of a 50 000 Hz squeak in air?",
+        "About 7 mm.",
+        "How big is a moth?",
+        "Small: a wave reflects well from objects bigger than its wavelength."
+      ],
+      "solution": "A short wavelength reflects well from small insects.",
+      "day": 3
+    },
+    {
+      "id": "g9-w23-p18",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o3",
+      "prompt": "Why are unborn babies checked with ultrasound scans rather than X-rays?",
+      "options": [
+        {
+          "text": "It reflects at tissue boundaries and does no harm",
+          "correct": true,
+          "feedback": "Yes: the echoes build the picture, and ultrasound is not harmful like X-rays."
+        },
+        {
+          "text": "It passes straight through without any reflection",
+          "feedback": "It's the reflections that make the picture."
+        },
+        {
+          "text": "It is very loud, so it shows up the baby clearly",
+          "feedback": "Ultrasound is above the range of hearing; loudness isn't the point."
+        },
+        {
+          "text": "It travels faster than light, so it is quicker",
+          "feedback": "Sound is far slower than light."
+        }
+      ],
+      "hints": [
+        "How is an ultrasound picture made?",
+        "From echoes at boundaries between tissues.",
+        "Why might X-rays be avoided?",
+        "They can harm growing cells; ultrasound doesn't."
+      ],
+      "solution": "The echoes make the picture, and ultrasound is safe.",
+      "day": 3
+    },
+    {
+      "id": "g9-w23-p19",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "snd.echo",
+      "outcome": "o3",
+      "prompt": "The trace shows the pulse and two echoes from boundaries inside the body, at 26 µs and 65 µs. Sound travels at 1540 m/s in tissue. How far below the first boundary is the second?",
+      "answer": {
+        "value": 0.03003,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "(65-26)*1e-6*1540/2",
+      "hints": [
+        "The extra echo time is $65 - 26 = 39$ µs.",
+        "That is there and back between the two boundaries.",
+        "$d = vt/2 = 1540 \\times 39 \\times 10^{-6}/2$.",
+        "About 0.030 m (3.0 cm)."
+      ],
+      "solution": "The second echo is 39 µs later, so the boundaries are $1540 \\times 39 \\times 10^{-6}/2 \\approx 0.030$ m apart.",
+      "day": 3,
+      "tier": "advanced",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 100,
+          "label": "time after the pulse (µs)",
+          "step": 20
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "label": "echo strength",
+          "step": 1
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                3.6
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                25,
+                0
+              ],
+              [
+                26,
+                2.4
+              ],
+              [
+                27,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                64,
+                0
+              ],
+              [
+                65,
+                1.5
+              ],
+              [
+                66,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "pulse sent",
+            "at": [
+              5,
+              3.6
+            ],
+            "anchor": "start"
+          },
+          {
+            "text": "first echo",
+            "at": [
+              29,
+              2.5
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "second echo",
+            "at": [
+              68,
+              1.6
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "An ultrasound echo trace: a tall spike for the pulse at 0 µs, then two smaller echo spikes at 26 µs and 65 µs.",
+        "caption": "Each echo comes from a boundary between two kinds of tissue.",
+        "w": 320,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-w23-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "snd.echo",
+      "outcome": "o3",
+      "prompt": "A bat flies straight towards a wall at 5.0 m/s. It squeaks when it is 10 m from the wall. How far does the bat fly before it hears the echo? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 0.29,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "5*20/(340+5)",
+      "hints": [
+        "In time $t$ the bat flies $5t$ and the sound travels $340t$.",
+        "The sound goes 10 m to the wall and back to the bat, which is now $5t$ nearer.",
+        "So $340t + 5t = 20$, giving $t = 20/345 \\approx 0.058$ s.",
+        "The bat flies $5 \\times 0.058 \\approx 0.29$ m."
+      ],
+      "solution": "$345t = 20$, so $t \\approx 0.058$ s and the bat flies about 0.29 m: it barely moves before the echo arrives.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w23-p21",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "Use your own table: plot the round-trip distance (up) against the echo time (across), and draw the best straight line through the origin. Its gradient is the speed of sound. What is it?",
+      "answer": {
+        "value": 342,
+        "unit": "m/s",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 1,
+          "y": 2
+        }
+      },
+      "hints": [
+        "Plot round-trip distance on the vertical axis and echo time on the horizontal axis.",
+        "Draw the best straight line through the origin.",
+        "Gradient = distance ÷ time, from a large triangle on the line.",
+        "The gradient is {value} m/s."
+      ],
+      "solution": "From the data, the gradient is {value} m/s: close to the usual 340 m/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-w23-p22",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "Your echo times run from 0.12 s at 20 m to 0.35 s at 60 m, and your timing can be about 0.02 s out each time. Why is the 20 m reading the least reliable?",
+      "options": [
+        {
+          "text": "The same timing error is a bigger share of a short time",
+          "correct": true,
+          "feedback": "Yes: 0.02 s is about 17% of 0.12 s, but under 6% of 0.35 s."
+        },
+        {
+          "text": "Sound travels more slowly over shorter distances",
+          "feedback": "The speed of sound doesn't depend on the distance."
+        },
+        {
+          "text": "Echoes from near walls are always louder and longer",
+          "feedback": "Loudness doesn't change the timing error."
+        },
+        {
+          "text": "The nearest reading must be anomalous and left out",
+          "feedback": "It isn't anomalous, just less precise."
+        }
+      ],
+      "hints": [
+        "How big is the timing error?",
+        "About 0.02 s at every distance.",
+        "What fraction of 0.12 s is that? Of 0.35 s?",
+        "About 17% and under 6%: the short time is least reliable."
+      ],
+      "solution": "The same 0.02 s error is about 17% of 0.12 s but under 6% of 0.35 s.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w23-p23",
       "type": "choice",
       "difficulty": 1,
       "topic": "snd.echo",
       "outcome": "o4",
-      "prompt": "A school hall has too much echo. Which change would help most?",
+      "prompt": "A school hall has too much reverberation. Which change would help most?",
       "options": [
         {
-          "text": "Adding soft, porous materials such as curtains and padded seats",
+          "text": "Hang thick curtains and add padded seats",
           "correct": true,
-          "feedback": "Yes: they absorb sound energy."
+          "feedback": "Yes: soft, porous materials absorb sound energy."
         },
         {
-          "text": "Painting the walls a brighter colour",
+          "text": "Paint the walls a brighter, lighter colour",
           "feedback": "Colour doesn't affect sound."
         },
         {
-          "text": "Using louder speakers",
-          "feedback": "That makes the echoes louder too."
+          "text": "Turn up the speakers for every assembly",
+          "feedback": "That makes the reflections louder too."
         },
         {
-          "text": "Replacing the carpet with polished tiles",
+          "text": "Replace the carpet with polished tiles",
           "feedback": "Hard, smooth floors reflect more sound.",
           "misconception": "Soft materials reflect sound better because they're bouncy."
         }
       ],
       "hints": [
         "Which surfaces absorb sound?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Soft, porous ones.",
+        "Which choice adds soft, porous surfaces?",
+        "Curtains and padded seats."
       ],
-      "solution": "Soft, porous materials."
+      "solution": "Soft, porous materials such as curtains and padded seats.",
+      "day": 4
     },
     {
-      "id": "g9-w23-p6",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "snd.echo",
-      "outcome": "o2",
-      "prompt": "A bat hears an echo from a moth 0.010 s after its squeak. How far away is the moth? Take the speed of sound in air as 340 m/s.",
-      "answer": {
-        "value": 1.7,
-        "unit": "m",
-        "tolerance": 0.02
-      },
-      "check": "340*0.010/2",
-      "hints": [
-        "$d = vt/2$.",
-        "340 × 0.010 = 3.4 m round trip.",
-        "Halve it.",
-        "1.7 m."
-      ],
-      "solution": "1.7 m."
-    },
-    {
-      "id": "g9-w23-p7",
-      "type": "numeric",
-      "difficulty": 3,
-      "topic": "snd.echo",
-      "outcome": "o1",
-      "prompt": "Your ear needs at least 0.1 s between two sounds to hear them separately. What is the minimum distance to a wall for a clear echo? Take the speed of sound in air as 340 m/s.",
-      "answer": {
-        "value": 17,
-        "unit": "m",
-        "tolerance": 0.02
-      },
-      "check": "340*0.1/2",
-      "hints": [
-        "The echo must arrive at least 0.1 s after the original.",
-        "$d = vt/2$ with $t = 0.1$ s.",
-        "340 × 0.1/2.",
-        "17 m."
-      ],
-      "solution": "At least 17 m."
-    },
-    {
-      "id": "g9-w23-p8",
-      "type": "explain",
-      "difficulty": 2,
-      "topic": "snd.echo",
-      "outcome": "o3",
-      "prompt": "Explain how a ship's sonar measures the depth of the sea.",
-      "model": "The sonar sends a short pulse of high-frequency sound down into the water and starts a timer. The pulse reflects off the seabed and the echo returns to a detector on the ship, which stops the timer. Knowing the speed of sound in sea water (about 1500 m/s), the depth is the speed × time ÷ 2, because the pulse travelled down and back up.",
-      "rubric": [
-        "A pulse of (ultra)sound is sent downwards.",
-        "It reflects off the seabed and the echo is detected.",
-        "The time between sending and receiving is measured.",
-        "Depth = speed × time ÷ 2."
-      ],
-      "hints": [
-        "What does the ship send out?",
-        "What happens at the seabed?",
-        "What is measured?",
-        "How is the depth calculated?"
-      ],
-      "solution": "Time the echo; depth = vt/2."
-    }
-  ],
-  "exit": [
-    {
-      "id": "g9-w23-e1",
+      "id": "g9-w23-p24",
       "type": "numeric",
       "difficulty": 1,
       "topic": "snd.echo",
-      "outcome": "o2",
-      "prompt": "An echo returns 1.5 s after a shout. How far away is the reflecting surface? Take the speed of sound in air as 340 m/s.",
+      "outcome": "o1",
+      "prompt": "Sound travels at 1500 m/s in water. How far away must an underwater reflector be for a diver to hear a separate echo, 0.1 s after the original?",
       "answer": {
-        "value": 255,
+        "value": 75,
         "unit": "m",
         "tolerance": 0.02
       },
-      "check": "340*1.5/2",
+      "check": "1500*0.1/2",
       "hints": [
-        "$d = vt/2$.",
-        "340 × 1.5/2.",
-        "255 m.",
-        "255 m."
+        "The echo must take at least 0.1 s.",
+        "Use $d = vt/2$.",
+        "$1500 \\times 0.1/2$.",
+        "75 m."
       ],
-      "solution": "255 m."
+      "solution": "At least $1500 \\times 0.1/2 = 75$ m: much further than in air, because sound is faster in water.",
+      "day": 4
     },
     {
-      "id": "g9-w23-e2",
+      "id": "g9-w23-p25",
       "type": "choice",
       "difficulty": 1,
       "topic": "snd.echo",
@@ -336,23 +1669,132 @@
           "feedback": "Yes: hard and smooth."
         },
         {
-          "text": "A thick carpet",
-          "feedback": "Carpet absorbs sound."
+          "text": "A thick woollen carpet",
+          "feedback": "Carpet absorbs sound.",
+          "misconception": "Soft materials reflect sound better because they're bouncy."
         },
         {
-          "text": "Foam panels",
-          "feedback": "Foam is designed to absorb sound."
+          "text": "Foam panels in a studio",
+          "feedback": "Foam is made to absorb sound.",
+          "misconception": "Soft materials reflect sound better because they're bouncy."
         },
         {
-          "text": "Heavy curtains",
+          "text": "Heavy velvet curtains",
           "feedback": "Curtains absorb sound."
         }
       ],
       "hints": [
-        "Hard and smooth, or soft and porous?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Does the surface absorb sound, or bounce it back?",
+        "Soft, porous surfaces absorb.",
+        "Hard, smooth surfaces reflect.",
+        "So: the concrete wall."
       ],
-      "solution": "Smooth concrete."
+      "solution": "The smooth concrete wall.",
+      "day": 4
+    },
+    {
+      "id": "g9-w23-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "snd.echo",
+      "outcome": "o4",
+      "prompt": "An empty hall sounds booming and echoey, but the same hall full of people sounds clear. Explain why, and say why concert halls don't make their walls absorb all sound.",
+      "model": "In the empty hall, sound reflects many times from the hard walls, floor and seats, and the reflections blend into strong reverberation that blurs the sound. People's bodies and clothes are soft and absorb sound energy, so with an audience each reflection is weaker and the sound dies away sooner. A hall with no reflections at all would sound dull and quiet at the back, so designers keep some reflection to make music sound full and reach everyone.",
+      "rubric": [
+        "Says the empty hall's hard surfaces give many reflections (reverberation).",
+        "Says people and clothes absorb sound energy.",
+        "Says the reverberation then dies away sooner, so the sound is clearer.",
+        "Says some reflection is useful, making sound fuller or louder at the back."
+      ],
+      "hints": [
+        "What happens to sound in the empty hall?",
+        "What do people and their clothes do to sound?",
+        "So what happens to the reverberation?",
+        "Why keep some reflection?"
+      ],
+      "solution": "An audience absorbs sound, cutting reverberation; some reflection is kept to make sound full.",
+      "day": 4
+    },
+    {
+      "id": "g9-w23-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "snd.echo",
+      "outcome": "o1",
+      "prompt": "A man stands between two parallel walls 85 m apart, 25 m from the nearer wall, and claps once. How long after the clap does he hear the second echo? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 0.353,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*60/340",
+      "hints": [
+        "The second echo comes from the further wall.",
+        "It is $85 - 25 = 60$ m away.",
+        "The sound travels $2 \\times 60 = 120$ m.",
+        "$t = 120/340 \\approx 0.35$ s."
+      ],
+      "solution": "The far wall is 60 m away: $t = 120/340 \\approx 0.35$ s. (The first echo, from 25 m, arrives at 0.15 s.)",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-w23-e1",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "snd.echo",
+      "outcome": "o1",
+      "prompt": "You clap 8 m from a wall. Why don't you hear a separate echo?",
+      "options": [
+        {
+          "text": "It returns within 0.1 s, so it merges with the clap",
+          "correct": true,
+          "feedback": "Yes: it comes back after only about 0.05 s.",
+          "misconception": "Every reflected sound is heard as a separate echo."
+        },
+        {
+          "text": "Walls only reflect sound when they are far away",
+          "feedback": "The wall does reflect; the echo is just too quick to hear separately."
+        },
+        {
+          "text": "The sound is absorbed completely by the air",
+          "feedback": "Air absorbs only a little over such a short distance."
+        },
+        {
+          "text": "Sound slows down near a wall, so no echo forms",
+          "feedback": "The speed of sound doesn't change near a wall."
+        }
+      ],
+      "hints": [
+        "How long does the echo take from 8 m?",
+        "About $16/340 \\approx 0.05$ s.",
+        "How far apart must two sounds be to be heard separately?",
+        "About 0.1 s: so it merges."
+      ],
+      "solution": "It returns in about 0.05 s, within 0.1 s, so it merges with the clap."
+    },
+    {
+      "id": "g9-w23-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "snd.echo",
+      "outcome": "o2",
+      "prompt": "An echo returns 1.5 s after a shout. How far away is the reflecting surface? Take the speed of sound in air as 340 m/s.",
+      "answer": {
+        "value": 255,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "340*1.5/2",
+      "hints": [
+        "Use $d = vt/2$.",
+        "$340 \\times 1.5 = 510$ m there and back.",
+        "Halve it.",
+        "255 m."
+      ],
+      "solution": "$d = 340 \\times 1.5/2 = 255$ m."
     },
     {
       "id": "g9-w23-e3",
@@ -368,12 +1810,12 @@
       },
       "check": "2*3000/1500",
       "hints": [
-        "Round trip: 6000 m.",
-        "$t = 6000/1500$.",
-        "4 s.",
-        "4 s."
+        "Use $t = 2d/v$.",
+        "The pulse travels $2 \\times 3000 = 6000$ m.",
+        "$6000/1500$.",
+        "4.0 s."
       ],
-      "solution": "4 s."
+      "solution": "$t = 6000/1500 = 4.0$ s."
     },
     {
       "id": "g9-w23-e4",
@@ -381,59 +1823,100 @@
       "difficulty": 2,
       "topic": "snd.echo",
       "outcome": "o3",
-      "prompt": "Why is ultrasound used to scan unborn babies?",
+      "prompt": "Which of these does NOT use echoes to find where something is?",
       "options": [
         {
-          "text": "It reflects at boundaries between tissues and is not ionising, so it's safe",
+          "text": "A solar panel making electricity",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: it uses light from the Sun, not echoes."
         },
         {
-          "text": "It passes through the body without reflecting",
-          "feedback": "It's the reflections that build the picture."
+          "text": "A ship's sonar finding a shoal of fish",
+          "feedback": "Sonar times echoes."
         },
         {
-          "text": "It is very loud, so it shows up clearly",
-          "feedback": "Ultrasound is above the range of hearing."
+          "text": "A bat catching a moth in the dark",
+          "feedback": "Bats use echolocation."
         },
         {
-          "text": "It travels faster than light",
-          "feedback": "No."
+          "text": "An ultrasound scan of an unborn baby",
+          "feedback": "Scanners time echoes from tissue boundaries."
         }
       ],
       "hints": [
-        "How is the image made, and why is it safe?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Which ones send out a sound and listen for it to come back?",
+        "Sonar, bats and scanners all do.",
+        "Which one doesn't send out sound at all?",
+        "The solar panel."
       ],
-      "solution": "Reflections at tissue boundaries; not ionising."
+      "solution": "The solar panel."
+    },
+    {
+      "id": "g9-w23-e5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "snd.echo",
+      "outcome": "o4",
+      "prompt": "Why do recording studios cover their walls with foam panels?",
+      "options": [
+        {
+          "text": "To absorb sound and cut reverberation",
+          "correct": true,
+          "feedback": "Yes: soft, porous foam absorbs sound energy."
+        },
+        {
+          "text": "To reflect more sound onto the singer",
+          "feedback": "Foam absorbs sound; hard surfaces reflect it.",
+          "misconception": "Soft materials reflect sound better because they're bouncy."
+        },
+        {
+          "text": "To make the sound travel faster",
+          "feedback": "Foam doesn't change the speed of sound."
+        },
+        {
+          "text": "To raise the pitch of the music",
+          "feedback": "The surfaces don't change the frequency."
+        }
+      ],
+      "hints": [
+        "Is foam hard and smooth, or soft and porous?",
+        "Soft and porous.",
+        "What do soft, porous materials do to sound?",
+        "They absorb it, so fewer reflections."
+      ],
+      "solution": "To absorb sound and cut down reverberation."
     }
   ],
   "prediction": {
-    "control": "amp",
-    "setup": "The frequency stays fixed. You will change the amplitude: how big each vibration is.",
-    "explain": "Amplitude sets the loudness, but not the timing: the period $T = 1/f$ stays the same. That is why an echo has the same pitch as the original sound, even though it is quieter.",
-    "look": "A loudspeaker sends a sound wave through the air. A bigger amplitude makes the particles move further back and forth; the pill shows how many vibrations happen each second.",
-    "caption": "Amplitude sets the loudness and frequency sets the pitch, so an echo keeps its pitch but is quieter.",
-    "from": 0.5,
-    "to": 1.3
+    "control": "distance",
+    "setup": "The speed of sound stays at 340 m/s. You will move the wall from 100 m to 200 m away.",
+    "explain": "The sound has to go to the wall and back, so the echo time is $t = 2d/v$. Twice the distance means twice the journey, and twice the echo time: from about 0.59 s to about 1.18 s.",
+    "look": "A person claps in front of a wall. Orange arcs show the clap travelling out; blue arcs show the echo coming back. The timer stops when the echo returns, and the time line below marks when.",
+    "caption": "An echo travels to the wall and back, so the echo time is t = 2d ÷ v.",
+    "from": 100,
+    "to": 200
   },
   "investigation": {
     "question": "Can you measure the speed of sound from echoes off a wall?",
-    "independent": "Echo time (s): from clap to echo",
-    "dependent": "Round-trip distance (m): twice the distance to the wall",
+    "independent": "Distance to the wall (m): 20, 30, 40, 50 and 60 m",
+    "dependent": "Echo time (s): from the clap to its echo",
     "controlled": [
-      "Same large, flat wall with open space in front",
-      "Same clapping method",
+      "The same large, flat wall with open space in front",
+      "The same sharp clap each time",
       "Quiet surroundings"
     ],
     "method": [
-      "Stand at a measured distance from a tall wall: try 20, 30, 40, 50 and 60 m.",
+      "Stand at a measured distance from a tall wall.",
       "Arm the two-click timer (Data & Labs) and clap sharply: the clap starts it and the echo stops it.",
-      "Repeat several times at each distance and use the median.",
-      "Round-trip distance = 2 × distance to the wall."
+      "Repeat five times at each distance and record the median.",
+      "Work out the round-trip distance: twice the distance to the wall."
     ],
-    "safety": "Choose a safe open space away from traffic, such as a school field next to a building.",
+    "safety": "Choose a safe open space away from traffic, such as a school field beside a building.",
     "columns": [
+      {
+        "name": "Distance to the wall",
+        "unit": "m"
+      },
       {
         "name": "Echo time",
         "unit": "s"
@@ -443,8 +1926,35 @@
         "unit": "m"
       }
     ],
-    "analysis": "Fit a straight line through the origin. The gradient is the speed of sound. How close is it to 340 m/s? Which part of the timing is least reliable?",
-    "sensorLab": "drop"
+    "analysis": "Plot round-trip distance against echo time and draw the best straight line through the origin. The gradient is the speed of sound. Which readings are least reliable, and why?",
+    "sensorLab": "drop",
+    "sample": [
+      [
+        20,
+        0.12,
+        40
+      ],
+      [
+        30,
+        0.17,
+        60
+      ],
+      [
+        40,
+        0.24,
+        80
+      ],
+      [
+        50,
+        0.29,
+        100
+      ],
+      [
+        60,
+        0.35,
+        120
+      ]
+    ]
   },
   "vocabulary": [
     [
@@ -452,12 +1962,16 @@
       "A reflected sound heard separately from the original."
     ],
     [
-      "Reflection",
-      "The bouncing back of a wave from a surface."
+      "Reverberation",
+      "Many reflections blending together, so a sound seems to linger."
     ],
     [
       "Sonar",
-      "Using echoes of sound pulses to find distances under water."
+      "Finding distances under water by timing echoes of sound pulses."
+    ],
+    [
+      "Echolocation",
+      "Finding objects by the echoes of your own sounds, as bats and dolphins do."
     ],
     [
       "Ultrasound",
@@ -466,22 +1980,73 @@
     [
       "Absorption",
       "A material taking in a wave's energy instead of reflecting it."
-    ],
-    [
-      "Reverberation",
-      "Many reflections blending together, so a sound seems to linger."
     ]
   ],
   "judge": {
     "situation": "Two students explain why an empty room echoes but the same room full of furniture doesn't.",
-    "a": "Asha: \"Soft furniture absorbs sound energy instead of reflecting it, so less sound bounces back.\"",
-    "b": "Ben: \"The furniture stops my voice reaching the walls at all.\"",
+    "a": "Asha: “Soft furniture absorbs sound energy instead of reflecting it, so less sound bounces back.”",
+    "b": "Ben: “The furniture stops my voice reaching the walls at all.”",
     "better": "a",
-    "why": "Asha is right. Sound still reaches the walls, around and through gaps, but soft cushions, curtains and carpets absorb a lot of the energy, so reflections are much weaker.",
+    "why": "Asha is right. Sound still reaches the walls, around and between things, but cushions, curtains and carpets absorb much of its energy, so the reflections are weaker.",
     "misconception": "Soft materials reflect sound better because they're bouncy."
   },
   "puzzle": {
-    "question": "Bats and dolphins hunt using very high frequencies, tens of thousands of hertz. Why not use low frequencies, which travel further?",
-    "approach": "To detect a small object, the wavelength must be smaller than the object. At 50 kHz in air, $\\lambda = 340/50\\,000 \\approx 7$ mm, about the size of an insect. A low frequency such as 500 Hz has $\\lambda \\approx 0.7$ m, which would flow around a moth and barely reflect. The trade-off: high frequencies are absorbed faster, so bats only 'see' a few metres ahead."
-  }
+    "question": "Bats and dolphins hunt with very high frequencies, tens of thousands of hertz. Why not use low frequencies, which travel further?",
+    "approach": "To reflect well, a wave needs an object bigger than its wavelength. At 50 000 Hz in air, $\\lambda = 340/50\\,000 \\approx 7$ mm, about the size of an insect. At 500 Hz, $\\lambda \\approx 0.7$ m: the wave would wash round a moth and hardly reflect. The cost is range: high frequencies are absorbed faster, so a bat 'sees' only a few metres ahead."
+  },
+  "toolkit": {
+    "skill": "Errors and uncertainty",
+    "text": "Starting and stopping a timer by hand, or by sound, adds an error of a few hundredths of a second or more. The same error is a bigger share of a short time, so short timings are the least reliable. Make the measured time longer: use a more distant wall, or time many echoes in a row and divide."
+  },
+  "additional": [
+    {
+      "title": "Infrasound, ultrasound and thunder",
+      "from": "ICSE 9 Sound; IGCSE 3.4",
+      "body": "Sound below 20 Hz is **infrasound**. Elephants and whales call to each other with it over many kilometres, and earthquakes and volcanoes give it out before they strike. Sound above 20 000 Hz is **ultrasound**; dogs hear up to about 45 000 Hz and bats far higher. Besides scans and sonar, ultrasound cleans delicate parts and jewellery, finds hidden cracks in metal, and breaks up kidney stones. Thunder is the sound of air heated suddenly by lightning. It rolls on for several seconds because sound from different parts of the long lightning channel, and echoes from hills and clouds, reach you at different times.",
+      "problems": [
+        {
+          "id": "g9-w23-a1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "snd.echo",
+          "outcome": "o3",
+          "prompt": "An ultrasound pulse is sent into a steel bar. An echo comes back from a hidden crack after 4.0 µs. Sound travels at 5000 m/s in steel. How deep is the crack?",
+          "answer": {
+            "value": 0.01,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "5000*4.0e-6/2",
+          "hints": [
+            "Use $d = vt/2$.",
+            "4.0 µs $= 4.0 \\times 10^{-6}$ s.",
+            "$5000 \\times 4.0 \\times 10^{-6}/2$.",
+            "0.010 m (1.0 cm)."
+          ],
+          "solution": "$d = 5000 \\times 4.0 \\times 10^{-6}/2 = 0.010$ m."
+        },
+        {
+          "id": "g9-w23-a2",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "snd.echo",
+          "outcome": "o3",
+          "prompt": "An elephant's call has a frequency of 10 Hz. What is its wavelength in air? Take the speed of sound in air as 340 m/s.",
+          "answer": {
+            "value": 34,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "340/10",
+          "hints": [
+            "Use $\\lambda = v/f$.",
+            "$340/10$.",
+            "34.",
+            "34 m."
+          ],
+          "solution": "$\\lambda = 340/10 = 34$ m: infrasound has very long wavelengths."
+        }
+      ]
+    }
+  ]
 }
