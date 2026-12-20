@@ -54,7 +54,7 @@ W12 = pack2(12, sim="energy", covers=["en.power", "en.efficiency"], prereq=["en.
                 dict(box=[0, 1.9, "=P/375", 0.45], c=1, fill=True), text("power", [0, 2.75], c=1, anchor="start"),
                 dict(box=[0, 0.3, "=P*t/3000", 0.45], c=2, fill=True), text("energy used", [0, 1.15], c=2, anchor="start")],
                 "Two bars: the top one's length follows the power rating, the bottom one's follows the energy used, power × time.", w=320, h=120),
-            readout=[("Energy used", "P*t/1000", "kWh"), ("Cost at ₹8 a unit", "8*P*t/1000", "₹")],
+            readout=[("Energy used", "P*t/1000", "kWh"), ("Cost at ₹8 a unit", "8*P*t/1000", "rupees")],
             title="Power, time and cost", text="A 2 kW appliance for 1 hour uses the same energy as a 1 kW appliance for 2 hours.")),
     SEC("Efficiency",
         "No real machine turns all the energy it takes in into the energy we want. Friction, air resistance and electrical resistance always spread some into the surroundings as heat, and some is lost as sound. The **efficiency** compares the two: useful energy out ÷ total energy in, often given as a percentage. A motor that takes in 100 J and lifts a load with 70 J is 70% efficient; the other 30 J warms it and its surroundings.",
