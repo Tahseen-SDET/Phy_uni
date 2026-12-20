@@ -146,10 +146,14 @@ if (has('content/weeks')) {
       packCount++;
       if (!validatePack(pk)) { for (const e of validatePack.errors.slice(0, 8)) err(where, `${e.instancePath || '(root)'} ${e.message}`); continue; }
       // A pack keeps the id it was first written with; in a year with its own order, its week is that order's slot.
+      // A pack written for a new slot takes the slot's code as its id instead (g9-c12).
       const order = orders[pk.year], firstWeek = Number((/-w(\d+)$/.exec(pk.id) || [])[1]);
-      const expectWeek = order ? order.map[String(firstWeek)] : firstWeek;
-      if (!/^[a-z0-9]+-w\d{2}$/.test(pk.id) || !pk.id.startsWith(pk.year + '-')) err(where, `id should be ${pk.year}-wNN`);
-      else if (pk.week !== expectWeek) err(where, `week ${pk.week} should be ${expectWeek} (the ${order ? "year's order map" : 'week in its id'})`);
+      const codeId = /-([tac]\d{1,2})$/.exec(pk.id), slotOfCode = codeId && order ? order.slots.find(s => s.code.toLowerCase() === codeId[1]) : null;
+      const expectWeek = codeId ? (slotOfCode ? slotOfCode.week : null) : order ? order.map[String(firstWeek)] : firstWeek;
+      if (!/^[a-z0-9]+-(w\d{2}|[tac]\d{1,2})$/.test(pk.id) || !pk.id.startsWith(pk.year + '-')) err(where, `id should be ${pk.year}-wNN, or a new slot's code such as ${pk.year}-c12`);
+      else if (codeId && !slotOfCode) err(where, `no slot has the code ${codeId[1].toUpperCase()}`);
+      else if (codeId && slotOfCode.reuses) err(where, `slot ${slotOfCode.code} reuses week ${slotOfCode.reuses}'s pack, so it can't have a new one`);
+      else if (pk.week !== expectWeek) err(where, `week ${pk.week} should be ${expectWeek} (the ${codeId ? 'slot with its code' : order ? "year's order map" : 'week in its id'})`);
       if (f !== `w${String(pk.week).padStart(2, '0')}.json` || yr !== pk.year) err(where, 'file name or folder does not match year/week');
       const y = years.find(x => x.id === pk.year);
       if (!y) { err(where, 'unknown year ' + pk.year); continue; }

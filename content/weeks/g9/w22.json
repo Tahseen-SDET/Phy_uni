@@ -1,0 +1,1790 @@
+{
+  "id": "g9-c12",
+  "year": "g9",
+  "week": 22,
+  "title": "Levers and mechanical advantage",
+  "unit": "Machines and turning forces",
+  "code": "C12",
+  "sim": "lever",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "en.levers"
+  ],
+  "prerequisites": [
+    "en.work",
+    "dyn.force"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can identify the fulcrum, the load and the effort in a lever, and sort levers into three classes."
+    },
+    {
+      "id": "o2",
+      "text": "I can calculate mechanical advantage, load ÷ effort, and explain what a value above or below 1 means."
+    },
+    {
+      "id": "o3",
+      "text": "I can use the lever rule for an ideal lever: effort × effort arm = load × load arm."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain, using work, why a lever that reduces the force makes the effort move further."
+    }
+  ],
+  "hook": {
+    "question": "Archimedes is said to have boasted: “Give me a place to stand and a lever long enough, and I will move the Earth.” Could a lever really let a small push move something enormous? What would be the catch?",
+    "reveal": "In principle, yes: a long enough lever lets a small effort balance a huge load. The catch is distance. An ideal lever gives out exactly the work you put in, so a tiny force has to move an enormous distance. To shift the Earth by a centimetre, Archimedes would have had to push for longer than the age of the universe."
+  },
+  "coreIdea": "A **lever** is a rigid bar that turns about a fixed point, the **fulcrum**. The force you apply is the **effort**; the force it moves is the **load**. Its **mechanical advantage** is load ÷ effort. For an ideal lever, effort × effort arm = load × load arm, so a long effort arm means a small effort. But nothing is free: the effort end moves further than the load, and the work in equals the work out.",
+  "explanation": [
+    "A lever turns about a fulcrum; you apply the effort, and it moves the load.",
+    "Mechanical advantage = load ÷ effort; it has no unit.",
+    "Ideal lever rule: effort × effort arm = load × load arm.",
+    "Class 1: fulcrum in the middle; class 2: load in the middle; class 3: effort in the middle.",
+    "A smaller effort moves further: for an ideal lever, work in = work out."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{MA} = \\dfrac{\\text{load}}{\\text{effort}}",
+      "meaning": "Mechanical advantage, with no unit."
+    },
+    {
+      "tex": "\\text{effort} \\times \\text{effort arm} = \\text{load} \\times \\text{load arm}",
+      "meaning": "The rule for an ideal lever."
+    },
+    {
+      "tex": "\\text{effort} \\times \\text{effort distance} = \\text{load} \\times \\text{load distance}",
+      "meaning": "Work in = work out, for an ideal machine."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A lever gives you extra energy, because a small effort lifts a big load.",
+      "whyWrong": "No machine creates energy. The effort moves further than the load, so the work in is at least the work out."
+    },
+    {
+      "id": "m2",
+      "claim": "The fulcrum is always in the middle of a lever.",
+      "whyWrong": "Only class 1 levers have the fulcrum in the middle. A wheelbarrow's fulcrum is its wheel, at one end; your forearm's is your elbow."
+    },
+    {
+      "id": "m3",
+      "claim": "A machine with a mechanical advantage below 1 is useless.",
+      "whyWrong": "An MA below 1 trades force for distance and speed: your forearm moves your hand much further and faster than your biceps contracts."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Fulcrum, load and effort",
+      "text": "A **lever** is a rigid bar that turns about a fixed point called the **fulcrum**. You push or pull on it with the **effort**; it moves or holds the **load**. A crowbar levering up a rock, a see-saw, a bottle opener and your own forearm are all levers. The distance from the fulcrum to the load is the **load arm**, and to the effort, the **effort arm**. Each arm is measured to where its force acts, along the bar.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -5.0,
+          -1.4,
+          5.4,
+          2.6
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -4.4,
+                0.3
+              ],
+              [
+                4.6,
+                0.3
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "line": [
+              [
+                -1.6,
+                0.25
+              ],
+              [
+                -2.0500000000000003,
+                -0.55
+              ],
+              [
+                -1.1500000000000001,
+                -0.55
+              ],
+              [
+                -1.6,
+                0.25
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              -4.6,
+              0.35,
+              1.4,
+              1.0
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "load"
+          },
+          {
+            "arrow": [
+              [
+                4.2,
+                2.3
+              ],
+              [
+                4.2,
+                0.5
+              ]
+            ],
+            "c": 2,
+            "label": "effort",
+            "at": "start",
+            "dy": -12
+          },
+          {
+            "text": "fulcrum",
+            "at": [
+              -1.6,
+              -1.1
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A lever bar on a triangular fulcrum near its left end. A load box sits on the left end; an effort arrow pushes down on the right end.",
+        "caption": "The fulcrum near the load and the effort far away: a small push lifts a big load.",
+        "w": 320,
+        "h": 130
+      }
+    },
+    {
+      "heading": "Mechanical advantage",
+      "text": "How much a machine multiplies your force is its **mechanical advantage**: MA = load ÷ effort. It has no unit. A crowbar that lets a 50 N push lift a 600 N rock has an MA of 12. An MA above 1 multiplies force. An MA below 1 means the effort is bigger than the load, but the load moves further and faster than your hand: tweezers and your forearm work like this, trading force for speed and precision. Every machine you will meet, from a lever to a pulley or a ramp, is described by the same two questions: how much does it multiply the force, and how much further must the effort move?"
+    },
+    {
+      "heading": "The lever rule",
+      "text": "For an ideal lever, with no friction and a weightless bar, the effort and load balance when effort × effort arm = load × load arm. So the MA is effort arm ÷ load arm: put the fulcrum close to the load and push far from it. Try it below with a 60 N load.",
+      "explore": {
+        "params": [
+          {
+            "id": "la",
+            "label": "Load arm",
+            "min": 0.2,
+            "max": 1.0,
+            "step": 0.1,
+            "value": 0.4,
+            "unit": "m"
+          },
+          {
+            "id": "ea",
+            "label": "Effort arm",
+            "min": 0.2,
+            "max": 1.6,
+            "step": 0.1,
+            "value": 0.8,
+            "unit": "m"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -5.0,
+            -1.2,
+            8.4,
+            4.4
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  "=-4*la",
+                  0.3
+                ],
+                [
+                  "=4*ea",
+                  0.3
+                ]
+              ],
+              "c": 4,
+              "w": 6
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  -0.45,
+                  -0.55
+                ],
+                [
+                  0.45,
+                  -0.55
+                ],
+                [
+                  0,
+                  0.25
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "box": [
+                "=-4*la-0.8",
+                0.35,
+                1.6,
+                1.0
+              ],
+              "c": 1,
+              "fill": true,
+              "label": "60 N"
+            },
+            {
+              "arrow": [
+                [
+                  "=4*ea",
+                  "=1.0+0.01*60*la/ea"
+                ],
+                [
+                  "=4*ea",
+                  0.5
+                ]
+              ],
+              "c": 2,
+              "label": "effort",
+              "at": "start",
+              "dy": -12
+            }
+          ],
+          "alt": "A lever on a fulcrum with a 60 N load at the end of the load arm and an effort arrow at the end of the effort arm; the arms follow the sliders and the effort arrow's length follows the effort needed.",
+          "w": 340,
+          "h": 170
+        },
+        "readout": [
+          {
+            "label": "Effort needed",
+            "expr": "60*la/ea",
+            "unit": "N"
+          },
+          {
+            "label": "Mechanical advantage",
+            "expr": "ea/la"
+          }
+        ],
+        "title": "Effort arm and load arm",
+        "text": "Double the effort arm and the effort halves."
+      }
+    },
+    {
+      "heading": "Three classes of lever",
+      "text": "Levers come in three classes, by what sits in the middle. In a **class 1** lever the fulcrum is between the load and the effort: a see-saw, scissors, a crowbar. In a **class 2** lever the load is in the middle: a wheelbarrow, a nutcracker, a bottle opener; its effort arm is always longer, so its MA is always above 1. In a **class 3** lever the effort is in the middle: tweezers, a fishing rod, your forearm; its MA is always below 1.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -1.8,
+          15.6,
+          2.2
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0.3
+              ],
+              [
+                4.4,
+                0.3
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                2.2,
+                0.25
+              ],
+              [
+                1.7500000000000002,
+                -0.55
+              ],
+              [
+                2.6500000000000004,
+                -0.55
+              ],
+              [
+                2.2,
+                0.25
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              0,
+              0.35,
+              0.8,
+              0.7
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                4.1,
+                1.8
+              ],
+              [
+                4.1,
+                0.45
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "class 1",
+            "at": [
+              2.2,
+              -1.3
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                5.6,
+                0.3
+              ],
+              [
+                10.0,
+                0.3
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                5.8,
+                0.25
+              ],
+              [
+                5.35,
+                -0.55
+              ],
+              [
+                6.25,
+                -0.55
+              ],
+              [
+                5.8,
+                0.25
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              7.4,
+              0.35,
+              0.8,
+              0.7
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                9.7,
+                0.45
+              ],
+              [
+                9.7,
+                1.8
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "class 2",
+            "at": [
+              7.8,
+              -1.3
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                11.2,
+                0.3
+              ],
+              [
+                15.4,
+                0.3
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                11.4,
+                0.25
+              ],
+              [
+                10.950000000000001,
+                -0.55
+              ],
+              [
+                11.85,
+                -0.55
+              ],
+              [
+                11.4,
+                0.25
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              14.6,
+              0.35,
+              0.8,
+              0.7
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                13.0,
+                0.45
+              ],
+              [
+                13.0,
+                1.8
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "class 3",
+            "at": [
+              13.2,
+              -1.3
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Three levers. Class 1: fulcrum in the middle, load at one end, effort at the other. Class 2: fulcrum at one end, load in the middle, effort lifting at the other end. Class 3: fulcrum at one end, effort lifting in the middle, load at the far end.",
+        "stretch": true,
+        "caption": "Triangle: fulcrum. Box: load. Arrow: effort. What sits in the middle decides the class.",
+        "w": 340,
+        "h": 110
+      }
+    },
+    {
+      "heading": "Nothing for free",
+      "text": "A lever can't create energy. As it turns, every point on the bar turns through the same angle, so the effort end, further from the fulcrum, moves further than the load. With an MA of 4, a 50 N effort lifts a 200 N load, but your hand moves 20 cm to lift the load 5 cm: $50 \\times 0.20 = 200 \\times 0.05 = 10$ J. For an ideal lever, work in equals work out; a real lever loses a little to friction at the fulcrum."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A crowbar",
+      "situation": "A crowbar's fulcrum is 0.10 m from a 600 N rock. You push down 1.2 m from the fulcrum. What effort is needed, and what is the mechanical advantage?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use the lever rule, then MA = load ÷ effort."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark the arms.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -2.0,
+              -1.4,
+              6.2,
+              2.6
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -1.4,
+                    0.3
+                  ],
+                  [
+                    5.8,
+                    0.3
+                  ]
+                ],
+                "c": 4,
+                "w": 6
+              },
+              {
+                "line": [
+                  [
+                    -0.6,
+                    0.25
+                  ],
+                  [
+                    -1.05,
+                    -0.55
+                  ],
+                  [
+                    -0.14999999999999997,
+                    -0.55
+                  ],
+                  [
+                    -0.6,
+                    0.25
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "box": [
+                  -1.8,
+                  0.35,
+                  1.2,
+                  1.0
+                ],
+                "c": 1,
+                "fill": true,
+                "label": "600 N"
+              },
+              {
+                "arrow": [
+                  [
+                    5.5,
+                    2.3
+                  ],
+                  [
+                    5.5,
+                    0.5
+                  ]
+                ],
+                "c": 2,
+                "label": "effort",
+                "at": "start",
+                "dy": -12
+              },
+              {
+                "arrow": [
+                  [
+                    -0.6,
+                    -1.1
+                  ],
+                  [
+                    5.5,
+                    -1.1
+                  ]
+                ],
+                "c": 2,
+                "label": "1.2 m",
+                "at": "mid",
+                "dy": 2
+              }
+            ],
+            "alt": "A crowbar on a fulcrum close to a 600 N rock, with the effort pushing down at the far end, 1.2 m from the fulcrum.",
+            "w": 300,
+            "h": 120
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "effort × 1.2 = 600 × 0.10 = 60."
+        },
+        {
+          "kind": "solve",
+          "text": "Effort $= 60/1.2 = 50$ N; MA $= 600/50 = 12$."
+        },
+        {
+          "kind": "check",
+          "text": "MA is also effort arm ÷ load arm: $1.2/0.10 = 12$. The same."
+        }
+      ],
+      "answer": "50 N; MA 12",
+      "commonSlip": "Swapping the arms and getting an effort bigger than the load."
+    },
+    {
+      "title": "Which class?",
+      "situation": "Which class of lever is a wheelbarrow, and why is its mechanical advantage always above 1?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the fulcrum, the load and the effort, and see which is in the middle."
+        },
+        {
+          "kind": "choose",
+          "text": "The wheel is the fulcrum; the load sits in the barrow; you lift the handles at the far end."
+        },
+        {
+          "kind": "solve",
+          "text": "The load is in the middle, so it is a class 2 lever. The handles are always further from the wheel than the load is."
+        },
+        {
+          "kind": "check",
+          "text": "A longer effort arm than load arm means MA = effort arm ÷ load arm is above 1."
+        }
+      ],
+      "answer": "Class 2, with the effort arm always longer than the load arm"
+    },
+    {
+      "title": "A see-saw",
+      "situation": "A 300 N child sits 2.0 m from the middle of a see-saw. Where must a 500 N adult sit on the other side to balance her?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Treat the adult as the load and the child as the effort, and use the lever rule."
+        },
+        {
+          "kind": "choose",
+          "text": "$300 \\times 2.0 = 500 \\times d$."
+        },
+        {
+          "kind": "solve",
+          "text": "$d = 600/500 = 1.2$ m from the middle."
+        },
+        {
+          "kind": "check",
+          "text": "The heavier person sits nearer the fulcrum, as expected."
+        }
+      ],
+      "answer": "1.2 m from the middle",
+      "commonSlip": "Putting the heavier person further out."
+    },
+    {
+      "title": "The catch",
+      "situation": "A lever with a mechanical advantage of 4 lifts a 200 N load by 5.0 cm. What effort is needed, and how far does the effort end move? Treat the lever as ideal.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the effort from the MA, then use work in = work out."
+        },
+        {
+          "kind": "choose",
+          "text": "Effort $= 200/4 = 50$ N."
+        },
+        {
+          "kind": "choose",
+          "text": "Work out $= 200 \\times 0.050 = 10$ J, so the effort must also do 10 J: $50 \\times d = 10$."
+        },
+        {
+          "kind": "solve",
+          "text": "$d = 10/50 = 0.20$ m, or 20 cm: four times as far as the load."
+        },
+        {
+          "kind": "check",
+          "text": "A quarter of the force, four times the distance: the same work."
+        }
+      ],
+      "answer": "50 N, moving 20 cm",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-c12-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.levers",
+          "outcome": "o4",
+          "prompt": "Finish the calculation: how far does the effort end move?",
+          "answer": {
+            "value": 0.2,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "10/50",
+          "hints": [
+            "The effort does 10 J of work.",
+            "Work = force × distance.",
+            "$d = 10/50$.",
+            "0.20 m."
+          ],
+          "solution": "$d = 10/50 = 0.20$ m: four times as far as the load."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-c12-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o1",
+      "prompt": "In a pair of scissors, where is the fulcrum?",
+      "options": [
+        {
+          "text": "At the screw joining the two blades",
+          "correct": true,
+          "feedback": "Yes: the blades turn about it, between the handles and the cutting edges."
+        },
+        {
+          "text": "At the tips of the blades",
+          "feedback": "The tips are where the load (the paper) is cut, near the end."
+        },
+        {
+          "text": "In the finger holes of the handles",
+          "feedback": "That is where you apply the effort."
+        },
+        {
+          "text": "In the paper being cut",
+          "feedback": "The paper is the load."
+        }
+      ],
+      "hints": [
+        "What does each blade turn about?",
+        "A fixed point.",
+        "Where is that point on scissors?",
+        "The screw in the middle."
+      ],
+      "solution": "The screw: each blade turns about it.",
+      "day": 1
+    },
+    {
+      "id": "g9-c12-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o2",
+      "prompt": "A machine lifts a 400 N load with an effort of 100 N. What is its mechanical advantage?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "400/100",
+      "hints": [
+        "MA = load ÷ effort.",
+        "$400/100$.",
+        "4.",
+        "No unit."
+      ],
+      "solution": "MA $= 400/100 = 4$.",
+      "day": 1
+    },
+    {
+      "id": "g9-c12-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o2",
+      "prompt": "A machine with a mechanical advantage of 5 lifts a 750 N load. What effort does it need?",
+      "answer": {
+        "value": 150,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "750/5",
+      "hints": [
+        "MA = load ÷ effort, so effort = load ÷ MA.",
+        "$750/5$.",
+        "150.",
+        "150 N."
+      ],
+      "solution": "Effort $= 750/5 = 150$ N.",
+      "day": 1
+    },
+    {
+      "id": "g9-c12-p4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o2",
+      "prompt": "A pair of tweezers has a mechanical advantage of 0.5. What does that mean?",
+      "options": [
+        {
+          "text": "Your fingers push twice as hard as the tweezer tips grip",
+          "correct": true,
+          "feedback": "Yes: an MA below 1 means the effort is bigger than the load."
+        },
+        {
+          "text": "The tips grip twice as hard as your fingers push",
+          "feedback": "That would be an MA of 2."
+        },
+        {
+          "text": "The tweezers only work half of the time",
+          "feedback": "MA compares forces, not how often a tool works.",
+          "misconception": "A machine with a mechanical advantage below 1 is useless."
+        },
+        {
+          "text": "The tweezers waste half of the energy you put in",
+          "feedback": "MA isn't efficiency; it compares the forces."
+        }
+      ],
+      "hints": [
+        "MA = load ÷ effort.",
+        "0.5 means the load is half the effort.",
+        "So which force is bigger?",
+        "The effort: twice the grip at the tips."
+      ],
+      "solution": "MA 0.5: the effort is twice the load. Tweezers trade force for precision.",
+      "day": 1
+    },
+    {
+      "id": "g9-c12-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o2",
+      "prompt": "Riya works out the mechanical advantage of a jack that lifts a 2000 N load with a 50 N effort. Which line is wrong?",
+      "lines": [
+        "The load is 2000 N and the effort is 50 N.",
+        "Mechanical advantage compares the two forces.",
+        "MA = effort ÷ load = 50/2000.",
+        "So MA = 0.025."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 has the fraction upside down. MA = load ÷ effort = 2000/50 = 40.",
+      "hints": [
+        "What is the definition of MA?",
+        "Load ÷ effort.",
+        "Which way round did Riya divide?",
+        "Line 3: MA = 2000/50 = 40."
+      ],
+      "solution": "Line 3: MA = load ÷ effort = 40.",
+      "day": 1
+    },
+    {
+      "id": "g9-c12-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A bottle opener needs a 90 N force on the cap to lift it, and you push with 15 N. The cap is 1.5 cm from the opener's fulcrum. Treating it as ideal, how far from the fulcrum is your hand?",
+      "answer": {
+        "value": 9,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "90*1.5/15",
+      "hints": [
+        "Use the lever rule: effort × effort arm = load × load arm.",
+        "$15 \\times d = 90 \\times 1.5$.",
+        "$d = 135/15$.",
+        "9.0 cm."
+      ],
+      "solution": "$15 \\times d = 90 \\times 1.5$, so $d = 9.0$ cm.",
+      "day": 1,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-c12-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A 2.0 m plank rests on a fulcrum 0.50 m from the end where a 900 N load sits. What effort at the other end will balance the load?",
+      "answer": {
+        "value": 300,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "900*0.5/1.5",
+      "hints": [
+        "Find the effort arm: $2.0 - 0.50 = 1.5$ m.",
+        "Lever rule: effort × 1.5 = 900 × 0.50.",
+        "effort × 1.5 = 450.",
+        "Effort = 300 N."
+      ],
+      "solution": "Effort arm 1.5 m: effort $= 450/1.5 = 300$ N.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-c12-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A 120 N load is 0.30 m from a lever's fulcrum, and the effort acts 0.90 m from it. What effort balances the load?",
+      "answer": {
+        "value": 40,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "120*0.3/0.9",
+      "hints": [
+        "Lever rule: effort × effort arm = load × load arm.",
+        "effort × 0.90 = 120 × 0.30 = 36.",
+        "effort $= 36/0.90$.",
+        "40 N."
+      ],
+      "solution": "Effort $= 36/0.90 = 40$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-c12-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A 400 N child sits 1.5 m from the middle of a see-saw. Where must a 300 N child sit on the other side to balance?",
+      "answer": {
+        "value": 2,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "400*1.5/300",
+      "hints": [
+        "Use the lever rule with the middle as the fulcrum.",
+        "$300 \\times d = 400 \\times 1.5 = 600$.",
+        "$d = 600/300$.",
+        "2.0 m from the middle."
+      ],
+      "solution": "$300 \\times d = 600$, so $d = 2.0$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-c12-p10",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A 1.5 m crowbar has its fulcrum 0.10 m from the load end. You push with 60 N at the far end. What load can it lift?",
+      "answer": {
+        "value": 840,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "60*1.4/0.1",
+      "hints": [
+        "Effort arm: $1.5 - 0.10 = 1.4$ m.",
+        "Lever rule: load × 0.10 = 60 × 1.4 = 84.",
+        "Load $= 84/0.10$.",
+        "840 N."
+      ],
+      "solution": "Load $= 60 \\times 1.4/0.10 = 840$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-c12-p11",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A lever lifts the same load with the same load arm. Which graph shows how the effort needed depends on the effort arm?",
+      "axes": "effort (up) against effort arm (across)",
+      "shapes": [
+        "falling-curve",
+        "falling-line",
+        "rising-line",
+        "flat"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. effort = load × load arm ÷ effort arm: doubling the effort arm halves the effort, a curve that never reaches zero.",
+      "shapeFeedback": {
+        "falling-line": "A straight line would hit zero effort at some arm length, but the effort only ever halves when the arm doubles.",
+        "rising-line": "A longer effort arm needs less effort, not more.",
+        "flat": "The effort does depend on the effort arm."
+      },
+      "hints": [
+        "What happens to the effort if you double the effort arm?",
+        "It halves.",
+        "Double it again: it halves again, never reaching zero.",
+        "An inverse proportion: a falling curve."
+      ],
+      "solution": "Effort ∝ 1/effort arm: a falling curve.",
+      "day": 2
+    },
+    {
+      "id": "g9-c12-p12",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "You can't quite lever up a heavy stone with a crowbar. Which change would help most?",
+      "options": [
+        {
+          "text": "Push at the end, with the fulcrum nearer the stone",
+          "correct": true,
+          "feedback": "Yes: a longer effort arm and a shorter load arm both raise the MA."
+        },
+        {
+          "text": "Push nearer the fulcrum, so the bar bends less",
+          "feedback": "A shorter effort arm needs a bigger effort."
+        },
+        {
+          "text": "Move the fulcrum closer to your hands",
+          "feedback": "That lengthens the load arm and shortens the effort arm."
+        },
+        {
+          "text": "Use a shorter crowbar, which is easier to hold",
+          "feedback": "A shorter bar means a shorter effort arm."
+        }
+      ],
+      "hints": [
+        "What does MA depend on for an ideal lever?",
+        "Effort arm ÷ load arm.",
+        "How can you make that ratio bigger?",
+        "A longer effort arm, a shorter load arm."
+      ],
+      "solution": "Lengthen the effort arm and shorten the load arm.",
+      "day": 2
+    },
+    {
+      "id": "g9-c12-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o2",
+      "prompt": "A lever's arms give an ideal MA of 5, but a 600 N load actually needs 150 N of effort because of friction at the fulcrum. What is its efficiency, as a percentage?",
+      "answer": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*(600/150)/5",
+      "hints": [
+        "Find the actual MA: $600/150 = 4$.",
+        "Efficiency compares the actual MA with the ideal one.",
+        "$4/5 = 0.80$.",
+        "80%."
+      ],
+      "solution": "Actual MA 4, ideal 5: efficiency $= 4/5 = 80\\%$.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-c12-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A fishing rod is a class 3 lever. Your hand at the end of the handle is the fulcrum; your other hand pulls 0.40 m from it; the fish pulls with 10 N at the tip, 2.0 m from the fulcrum. What pull do you need to hold the rod still?",
+      "answer": {
+        "value": 50,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "10*2/0.4",
+      "hints": [
+        "Lever rule: effort × effort arm = load × load arm.",
+        "effort × 0.40 = 10 × 2.0 = 20.",
+        "effort $= 20/0.40$.",
+        "50 N: an MA of 0.2."
+      ],
+      "solution": "Effort $= 20/0.40 = 50$ N: five times the fish's pull, but the tip moves five times as far.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-c12-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "In the model, set the load to 60 N, the load arm to 0.4 m and the effort arm to 0.8 m. What effort does it show? Check it with the lever rule.",
+      "answer": {
+        "value": 30,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "60*0.4/0.8",
+      "hints": [
+        "Read the effort pill.",
+        "Lever rule: effort × 0.8 = 60 × 0.4 = 24.",
+        "$24/0.8$.",
+        "30 N, as the model shows."
+      ],
+      "solution": "effort $= 60 \\times 0.4/0.8 = 30$ N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-c12-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o4",
+      "prompt": "Keep the load arm at 0.4 m and set the effort arm to 1.6 m. The orange pill tells you how much further the effort end moves than the load. If the load rises 5.0 cm, how far does the effort end move?",
+      "answer": {
+        "value": 20,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "5*1.6/0.4",
+      "hints": [
+        "The pill shows 4.0× as far.",
+        "Every point turns through the same angle, so distance ∝ distance from the fulcrum.",
+        "$5.0 \\times 4.0$.",
+        "20 cm."
+      ],
+      "solution": "The effort end moves $1.6/0.4 = 4$ times as far: 20 cm.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-c12-p17",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A wheelbarrow carries a 600 N load 0.40 m from the wheel's axle. You lift the handles 1.2 m from the axle. What lifting force do you need?",
+      "answer": {
+        "value": 200,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "600*0.4/1.2",
+      "hints": [
+        "The axle is the fulcrum; the load is in the middle.",
+        "Lever rule: effort × 1.2 = 600 × 0.40.",
+        "$600 \\times 0.40 = 240$.",
+        "Effort $= 240/1.2 = 200$ N."
+      ],
+      "solution": "Effort $= 600 \\times 0.40/1.2 = 200$ N: an MA of 3.",
+      "day": 3
+    },
+    {
+      "id": "g9-c12-p18",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o1",
+      "prompt": "Which of these is a class 3 lever?",
+      "options": [
+        {
+          "text": "Your forearm lifting a cup, with the biceps pulling near the elbow",
+          "correct": true,
+          "feedback": "Yes: the effort (biceps) is between the fulcrum (elbow) and the load (cup)."
+        },
+        {
+          "text": "A crowbar lifting a stone, with the fulcrum near the stone",
+          "feedback": "The fulcrum is between the load and effort: class 1.",
+          "misconception": "The fulcrum is always in the middle of a lever."
+        },
+        {
+          "text": "A nutcracker squeezing a nut between its hinge and your hand",
+          "feedback": "The load is in the middle: class 2."
+        },
+        {
+          "text": "A see-saw with a child at each end and its pivot in the middle",
+          "feedback": "The fulcrum is in the middle: class 1."
+        }
+      ],
+      "hints": [
+        "What is in the middle of a class 3 lever?",
+        "The effort.",
+        "In which example is the effort between the fulcrum and the load?",
+        "The forearm: the biceps pulls between the elbow and the cup."
+      ],
+      "solution": "The forearm: elbow (fulcrum), biceps (effort), cup (load).",
+      "day": 3
+    },
+    {
+      "id": "g9-c12-p19",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o2",
+      "prompt": "Your forearm is a class 3 lever with a mechanical advantage well below 1. Explain why it is still useful.",
+      "model": "With an MA below 1, the biceps must pull with a much bigger force than the load in the hand. But the biceps attaches close to the elbow, so when it contracts a little, the hand, much further from the elbow, moves a long way and fast. The forearm trades force for distance and speed, which is what you need to throw, reach and move quickly.",
+      "rubric": [
+        "Says the effort (biceps) is bigger than the load.",
+        "Says the hand moves much further than the muscle contracts.",
+        "Says it gives speed or range of movement.",
+        "Concludes it trades force for distance or speed."
+      ],
+      "hints": [
+        "Which force is bigger: the biceps or the load?",
+        "How far does the hand move compared with the biceps?",
+        "What does that give you?",
+        "So what does the arm trade?"
+      ],
+      "solution": "It trades force for distance and speed: a small contraction moves the hand a long way, fast.",
+      "day": 3
+    },
+    {
+      "id": "g9-c12-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "Your biceps attaches 4.0 cm from your elbow, and you hold a 20 N ball 32 cm from the elbow. What force must the biceps exert to hold the forearm still? Ignore the forearm's own weight.",
+      "answer": {
+        "value": 160,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "20*32/4",
+      "hints": [
+        "The elbow is the fulcrum.",
+        "Lever rule: biceps × 4.0 = 20 × 32 = 640.",
+        "$640/4.0$.",
+        "160 N."
+      ],
+      "solution": "Biceps force $= 20 \\times 32/4.0 = 160$ N: eight times the ball's weight.",
+      "day": 3,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-c12-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.levers",
+      "outcome": "o4",
+      "prompt": "A car jack has a mechanical advantage of 40. It lifts one corner of a car, a load of 12 000 N, by 2.0 cm. Treating it as ideal, how far does the handle move in total?",
+      "answer": {
+        "value": 80,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "2*40",
+      "hints": [
+        "Ideal effort $= 12\\,000/40 = 300$ N.",
+        "Work out $= 12\\,000 \\times 0.020 = 240$ J.",
+        "The handle does 240 J: $300 \\times d = 240$.",
+        "$d = 0.80$ m, or 80 cm."
+      ],
+      "solution": "Work out = 240 J; with a 300 N effort the handle moves $240/300 = 0.80$ m: 40 times the load's 2 cm.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-c12-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the mechanical advantage (up) against effort arm ÷ load arm (across), and find the gradient of the best straight line through the origin. For an ideal lever it would be 1. What is yours?",
+      "answer": {
+        "value": 0.97,
+        "unit": "",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot MA on the vertical axis and the ratio of the arms on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = MA ÷ arm ratio.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}: the MA is very nearly the ratio of the arms, as the lever rule says. It is a little under 1 because of friction at the pivot.",
+      "day": 4
+    },
+    {
+      "id": "g9-c12-p23",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "You are planning an investigation into how the effort depends on the effort arm. Which variables must you keep the same?",
+      "options": [
+        {
+          "text": "The load and the load arm",
+          "correct": true,
+          "feedback": "Yes: change only the effort arm, and measure the effort."
+        },
+        {
+          "text": "The effort and the effort arm",
+          "feedback": "The effort arm is what you change, and the effort is what you measure."
+        },
+        {
+          "text": "The effort arm and the load",
+          "feedback": "The effort arm is the variable you change."
+        },
+        {
+          "text": "Nothing: change everything at once to save time",
+          "feedback": "Then you couldn't tell which change caused what."
+        }
+      ],
+      "hints": [
+        "What is the independent variable?",
+        "The effort arm.",
+        "What do you measure?",
+        "The effort; keep the load and the load arm fixed."
+      ],
+      "solution": "Keep the load and the load arm fixed; change the effort arm; measure the effort.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-c12-p24",
+      "type": "multi",
+      "prompt": "A student hung a 4.0 N load 0.10 m from the pivot of a metre rule, and measured the effort at different effort arms with a spring balance.",
+      "table": {
+        "columns": [
+          [
+            "Effort arm",
+            "m"
+          ],
+          [
+            "Effort",
+            "N"
+          ]
+        ],
+        "rows": [
+          [
+            0.2,
+            2.1
+          ],
+          [
+            0.3,
+            1.4
+          ],
+          [
+            0.4,
+            1.05
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-c12-p24a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.levers",
+          "outcome": "o2",
+          "prompt": "What is the mechanical advantage with the 0.40 m effort arm?",
+          "answer": {
+            "value": 3.81,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "4/1.05",
+          "hints": [
+            "MA = load ÷ effort.",
+            "Load 4.0 N, effort 1.05 N.",
+            "$4.0/1.05$.",
+            "About 3.8."
+          ],
+          "solution": "MA $= 4.0/1.05 \\approx 3.8$."
+        },
+        {
+          "id": "g9-c12-p24b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "en.levers",
+          "outcome": "o2",
+          "prompt": "The ideal MA with the 0.40 m arm is $0.40/0.10 = 4.0$. Why is the measured MA a little lower?",
+          "options": [
+            {
+              "text": "Friction at the pivot adds to the effort needed",
+              "correct": true,
+              "feedback": "Yes: the balance must also overcome friction, so the effort is a little bigger."
+            },
+            {
+              "text": "The load gets heavier as the lever turns",
+              "feedback": "The load's weight doesn't change."
+            },
+            {
+              "text": "The lever rule only works for class 2 levers",
+              "feedback": "It works for every class."
+            },
+            {
+              "text": "The spring balance always reads too low",
+              "feedback": "A low reading would make the MA come out too high."
+            }
+          ],
+          "hints": [
+            "Is the measured effort bigger or smaller than the ideal 1.0 N?",
+            "Bigger: 1.05 N.",
+            "What extra force must the effort overcome?",
+            "Friction at the pivot."
+          ],
+          "solution": "Friction at the pivot makes the effort a little bigger, so the MA is a little lower."
+        }
+      ]
+    },
+    {
+      "id": "g9-c12-p25",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o4",
+      "prompt": "In the same experiment, a 1.05 N effort moves 8.0 cm while the 4.0 N load rises 2.0 cm. What is the lever's efficiency?",
+      "answer": {
+        "value": 95.2,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*(4*2)/(1.05*8)",
+      "hints": [
+        "Work out = load × load distance $= 4.0 \\times 0.020 = 0.080$ J.",
+        "Work in = effort × effort distance $= 1.05 \\times 0.080 = 0.084$ J.",
+        "Efficiency = work out ÷ work in.",
+        "$0.080/0.084 \\approx 95\\%$."
+      ],
+      "solution": "$0.080/0.084 \\approx 95\\%$: a little energy warms the pivot.",
+      "day": 4
+    },
+    {
+      "id": "g9-c12-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.levers",
+      "outcome": "o4",
+      "prompt": "Explain why the effort end of a lever moves further than the load end when the effort arm is longer.",
+      "model": "The bar is rigid, so as it turns about the fulcrum, every point on it turns through the same angle. A point further from the fulcrum moves round a bigger circle, so it travels further. The distance each end moves is in proportion to its distance from the fulcrum: with an effort arm four times the load arm, the effort end moves four times as far.",
+      "rubric": [
+        "Says the rigid bar turns through the same angle all along.",
+        "Says points further from the fulcrum travel further.",
+        "Says distance moved is proportional to distance from the fulcrum.",
+        "Gives an example, such as four times the arm, four times the distance."
+      ],
+      "hints": [
+        "Does every part of a rigid bar turn through the same angle?",
+        "Which travels further when a wheel turns: a point near the axle or near the rim?",
+        "How do the distances compare?",
+        "In proportion to their distances from the fulcrum."
+      ],
+      "solution": "The bar turns through one angle; points further out move further, in proportion to their distance from the fulcrum.",
+      "day": 4
+    },
+    {
+      "id": "g9-c12-p27",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o4",
+      "prompt": "A lever with an MA of 3 lifts a load. Put these in order, from the smallest to the largest.",
+      "items": [
+        "The effort",
+        "The load",
+        "The distance the load moves",
+        "The distance the effort moves"
+      ],
+      "hints": [
+        "The effort is a third of the load.",
+        "The effort moves three times as far as the load.",
+        "Compare forces and distances separately, then together as numbers.",
+        "Effort < load; load distance < effort distance."
+      ],
+      "solution": "For MA 3: effort < load, and load distance < effort distance.",
+      "day": 4
+    },
+    {
+      "id": "g9-c12-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A uniform metre rule is pivoted at its 50 cm mark. A 3.0 N load hangs at the 20 cm mark. Where must a 2.0 N weight hang, on the other side, to balance it? Give the mark in cm.",
+      "answer": {
+        "value": 95,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "50+3*30/2",
+      "hints": [
+        "The load arm is $50 - 20 = 30$ cm.",
+        "Lever rule: $2.0 \\times d = 3.0 \\times 30 = 90$.",
+        "$d = 45$ cm from the pivot.",
+        "At the $50 + 45 = 95$ cm mark."
+      ],
+      "solution": "$d = 90/2.0 = 45$ cm from the pivot: the 95 cm mark.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-c12-e1",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o1",
+      "prompt": "Which class of lever is a pair of pliers?",
+      "options": [
+        {
+          "text": "Class 1: the joint is between your hand and the jaws",
+          "correct": true,
+          "feedback": "Yes: the fulcrum is in the middle."
+        },
+        {
+          "text": "Class 2: the object gripped is in the middle",
+          "feedback": "The object is at the jaws, at the end."
+        },
+        {
+          "text": "Class 3: your hand is in the middle",
+          "feedback": "Your hand is at the far end of the handles."
+        },
+        {
+          "text": "Pliers aren't a lever, as they have two arms",
+          "feedback": "Each arm is a lever turning about the joint."
+        }
+      ],
+      "hints": [
+        "Where is the fulcrum?",
+        "At the joint.",
+        "What lies on each side of it?",
+        "Your hand on one side, the jaws on the other: class 1."
+      ],
+      "solution": "Class 1: the joint is between the effort and the load."
+    },
+    {
+      "id": "g9-c12-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.levers",
+      "outcome": "o2",
+      "prompt": "A lever lifts an 800 N load with a 200 N effort. What is its mechanical advantage?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "800/200",
+      "hints": [
+        "MA = load ÷ effort.",
+        "$800/200$.",
+        "4.",
+        "No unit."
+      ],
+      "solution": "MA $= 800/200 = 4$."
+    },
+    {
+      "id": "g9-c12-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o3",
+      "prompt": "A 900 N load is 0.20 m from a lever's fulcrum, and the effort acts 1.2 m from it. What effort balances the load?",
+      "answer": {
+        "value": 150,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "900*0.2/1.2",
+      "hints": [
+        "Lever rule: effort × 1.2 = 900 × 0.20.",
+        "$900 \\times 0.20 = 180$.",
+        "effort $= 180/1.2$.",
+        "150 N."
+      ],
+      "solution": "Effort $= 180/1.2 = 150$ N."
+    },
+    {
+      "id": "g9-c12-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.levers",
+      "outcome": "o4",
+      "prompt": "A lever lets you lift a heavy box with a small effort. What is the catch?",
+      "options": [
+        {
+          "text": "Your hand must move further than the box rises",
+          "correct": true,
+          "feedback": "Yes: work in = work out, so a smaller force moves further."
+        },
+        {
+          "text": "The box becomes lighter, so it is easier to lift",
+          "feedback": "The box's weight doesn't change."
+        },
+        {
+          "text": "You must push for longer, but over the same distance",
+          "feedback": "The distance, not just the time, is greater."
+        },
+        {
+          "text": "There is no catch: the lever gives you free energy",
+          "feedback": "No machine gives free energy.",
+          "misconception": "A lever gives you extra energy, because a small effort lifts a big load."
+        }
+      ],
+      "hints": [
+        "What stays the same for an ideal lever?",
+        "The work: force × distance.",
+        "If the force is smaller, what must be bigger?",
+        "The distance your hand moves."
+      ],
+      "solution": "A smaller force must move further: work in = work out."
+    }
+  ],
+  "prediction": {
+    "control": "effortArm",
+    "setup": "The load stays at 60 N and the load arm at 0.4 m. You will lengthen the effort arm from 0.4 m to 1.2 m.",
+    "explain": "The lever rule says effort × effort arm = load × load arm = 24. Three times the effort arm needs a third of the effort: from 60 N down to 20 N. But the effort end now moves three times as far as the load.",
+    "look": "A lever rocks on its fulcrum. The orange arrow is the effort and the blue box is the load; the pills show the effort needed, the mechanical advantage, and how much further the effort end moves.",
+    "caption": "A longer effort arm needs a smaller effort, but the effort end moves further.",
+    "from": 0.4,
+    "to": 1.2
+  },
+  "investigation": {
+    "question": "How does the mechanical advantage of a metre-rule lever depend on its arms?",
+    "independent": "Effort arm ÷ load arm: move the spring balance along the rule, from 1 to 6 times the load arm",
+    "dependent": "Mechanical advantage: the load ÷ the effort read on the spring balance",
+    "controlled": [
+      "The same load and load arm (for example 4.0 N at 0.10 m)",
+      "The rule balanced at its middle, so its own weight doesn't count",
+      "The spring balance pulled straight down, and read with the rule level"
+    ],
+    "method": [
+      "Balance a metre rule at its 50 cm mark on a pivot.",
+      "Hang a 4.0 N load 10 cm from the pivot.",
+      "Hook a spring balance on the other side at 10 cm, and pull down until the rule is level. Read the effort.",
+      "Repeat with the balance at 20, 30, 40, 50 and 60 cm from the pivot.",
+      "Work out effort arm ÷ load arm and load ÷ effort for each."
+    ],
+    "safety": "Keep your feet clear of the hanging masses in case they slip off.",
+    "columns": [
+      {
+        "name": "Effort arm ÷ load arm",
+        "unit": ""
+      },
+      {
+        "name": "Mechanical advantage",
+        "unit": ""
+      }
+    ],
+    "analysis": "Plot MA against effort arm ÷ load arm. For an ideal lever, MA = effort arm ÷ load arm: a straight line through the origin with gradient 1. Friction at the pivot makes the gradient a little less than 1.",
+    "sample": [
+      [
+        1,
+        0.98
+      ],
+      [
+        2,
+        1.95
+      ],
+      [
+        3,
+        2.9
+      ],
+      [
+        4,
+        3.85
+      ],
+      [
+        5,
+        4.85
+      ],
+      [
+        6,
+        5.8
+      ]
+    ]
+  },
+  "vocabulary": [
+    [
+      "Lever",
+      "A rigid bar that turns about a fixed point."
+    ],
+    [
+      "Fulcrum",
+      "The fixed point a lever turns about."
+    ],
+    [
+      "Effort",
+      "The force applied to a machine."
+    ],
+    [
+      "Load",
+      "The force a machine moves or overcomes."
+    ],
+    [
+      "Mechanical advantage",
+      "Load ÷ effort; above 1, a machine multiplies force."
+    ],
+    [
+      "Effort arm",
+      "The distance from the fulcrum to where the effort acts."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students explain how a long crowbar helps a builder lift a heavy slab.",
+    "a": "Asha: “The long crowbar lets the builder lift the slab with almost no work at all.”",
+    "b": "Ben: “It lets him push with a much smaller force, but his hands move much further than the slab rises. The work he does is at least the work done on the slab.”",
+    "better": "b",
+    "why": "Ben is right. A lever multiplies force but not energy. A smaller effort moves through a bigger distance, so the work in is at least the work out; friction at the fulcrum makes it a little more.",
+    "misconception": "A lever gives you extra energy, because a small effort lifts a big load."
+  },
+  "puzzle": {
+    "question": "Archimedes wanted to move the Earth with a lever. Suppose he pushed with 500 N and wanted to lift something as heavy as the Earth, about $6 \\times 10^{25}$ N, by just 1 cm. Even with a perfect lever, how far would he have to push?",
+    "approach": "An ideal lever gives out the work put in: $500 \\times d = 6 \\times 10^{25} \\times 0.01$, so $d \\approx 1.2 \\times 10^{21}$ m. That is about 130 000 light-years, more than the width of our galaxy. Pushing at a brisk walk, it would take far longer than the age of the universe. The lever rule holds; the distance is the catch."
+  },
+  "toolkit": {
+    "skill": "Planning an investigation",
+    "text": "Before you start, name the variable you will change (the effort arm), the one you will measure (the effort), and the ones you must keep the same (the load and the load arm). Plan the range and the number of readings, at least five, and how you will make each one fair."
+  },
+  "additional": [
+    {
+      "title": "Velocity ratio and efficiency",
+      "from": "ICSE 10 Machines",
+      "body": "ICSE compares how far the effort and the load move. The **velocity ratio** (VR) is effort distance ÷ load distance; for a lever it equals effort arm ÷ load arm. The mechanical advantage is the *actual* force ratio, load ÷ effort, which friction makes a little smaller. The **efficiency** of a machine is MA ÷ VR, usually given as a percentage. For an ideal machine MA = VR and the efficiency is 100%.",
+      "problems": [
+        {
+          "id": "g9-c12-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.levers",
+          "outcome": "o2",
+          "prompt": "A lever has a velocity ratio of 6 and a mechanical advantage of 5. What is its efficiency, as a percentage?",
+          "answer": {
+            "value": 83.3,
+            "unit": "%",
+            "tolerance": 0.02
+          },
+          "check": "100*5/6",
+          "hints": [
+            "Efficiency = MA ÷ VR.",
+            "$5/6$.",
+            "0.833.",
+            "About 83%."
+          ],
+          "solution": "Efficiency $= 5/6 \\approx 83\\%$."
+        },
+        {
+          "id": "g9-c12-a2",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.levers",
+          "outcome": "o2",
+          "prompt": "A lever's effort arm is 1.2 m and its load arm 0.20 m. It is 90% efficient. What is its mechanical advantage?",
+          "answer": {
+            "value": 5.4,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "0.9*1.2/0.2",
+          "hints": [
+            "VR = effort arm ÷ load arm $= 1.2/0.20 = 6$.",
+            "Efficiency = MA ÷ VR.",
+            "MA $= 0.90 \\times 6$.",
+            "5.4."
+          ],
+          "solution": "VR 6, so MA $= 0.90 \\times 6 = 5.4$."
+        }
+      ]
+    }
+  ]
+}

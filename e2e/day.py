@@ -2,7 +2,7 @@
 # (Hook, Learn, Practise, Reflect), with one prediction, one Save, and "Mark class complete" only when the work is done.
 # Usage: python3 e2e/day.py dist/Pocket_Uni.html
 import pathlib, sys, json
-from g9order import NEW, PACKED, UNWRITTEN   # Grade 9's week order (stage 4b)
+from g9order import NEW, PACKED, UNWRITTEN, CODE   # Grade 9's week order (stage 4b)
 from playwright.sync_api import sync_playwright
 
 APP = pathlib.Path(sys.argv[1]).resolve().as_uri()
@@ -105,6 +105,7 @@ with sync_playwright() as pw:
 
     # ---- every week's Day 3 prediction runs and gives the intended answer ----
     expected = {NEW[o]: v for o, v in {5: 'down', 6: 'up', 7: 'down', 8: 'down', 9: 'up', 10: 'down', 11: 'up', 12: 'down', 18: 'same', 23: 'same', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 24: 'down', 34: 'down', 36: 'down', 32: 'up', 27: 'up'}.items()}
+    expected.update({CODE['C12']: 'down', CODE['C13']: 'down'})   # new-slot weeks: lever effort arm, pulley strands
     got = {3: 'down'}; broken = []; questions = {q}   # C1 (week 3) was tested above
     for w in [x for x in PACKED if x != 3]:
         pg.evaluate(f"jump({w},3,'class')"); pg.wait_for_timeout(120)
@@ -117,7 +118,7 @@ with sync_playwright() as pw:
         if 'PREDICTION VS RESULT' not in t: broken.append(w); continue
         got[w] = 'same' if 'stayed the same' in t.split('What the physics')[0] else 'up' if 'it increased' in t else 'down'
     check(not broken, f'every week\'s Day 3 prediction can be tested {broken}')
-    check(len(questions) == 36, f'all 36 weeks ask a different Day 3 question ({len(questions)} distinct)')
+    check(len(questions) == len(PACKED), f'all {len(PACKED)} weeks with a pack ask a different Day 3 question ({len(questions)} distinct)')
     wrong = {w: (got.get(w), e) for w, e in expected.items() if got.get(w) != e}
     check(not wrong, f'predictions give the answers the packs explain {wrong}')
 

@@ -1,4 +1,4 @@
-// Locked-in predictions for the 24 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 26 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -17,6 +17,9 @@ export const MODELS = {
   orbit: { control: 'radius', output: 'Time for one orbit (period)', unit: 'relative', f: p => Math.pow(p.radius, 1.5) },
   magnet: { control: 'strength', output: 'Force on a test magnet', unit: 'relative', f: p => p.strength },
   energy: { control: 'height', output: 'Speed at the bottom', unit: 'm/s', f: p => sqrt(2 * 9.8 * p.height * (1 - p.friction / 100)) },
+  // Machines (stage 4c): the ideal lever, and a pulley system whose friction lowers its efficiency.
+  lever: { control: 'effortArm', output: 'Effort needed', unit: 'N', f: p => p.load * p.loadArm / p.effortArm },
+  pulley: { control: 'strands', output: 'Effort needed', unit: 'N', f: p => p.load / (Math.round(p.strands) * (1 - p.friction / 100)) },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -56,6 +59,15 @@ export const OUTPUTS = {
     ke: O('kinetic energy at the bottom, for each kilogram', 'J/kg', p => 9.8 * p.height * (1 - p.friction / 100)),
     pe: O('potential energy at the start, for each kilogram', 'J/kg', p => 9.8 * p.height),
     eff: O('efficiency of the energy transfer', '%', p => 100 - p.friction)
+  },
+  lever: {
+    ma: O('mechanical advantage of the lever', '', p => p.effortArm / p.loadArm),
+    ratio: O('distance the effort end moves for each centimetre the load rises', 'cm', p => p.effortArm / p.loadArm)
+  },
+  pulley: {
+    ma: O('mechanical advantage of the pulley system', '', p => Math.round(p.strands) * (1 - p.friction / 100)),
+    dist: O('length of rope pulled for each metre the load rises', 'm', p => Math.round(p.strands)),
+    eff: O('efficiency of the pulley system', '%', p => 100 - p.friction)
   },
   projectile: { time: O('time the ball spends in the air', 's', p => 2 * p.speed * sin(rad(p.angle)) / p.gravity) },
   buoyancy: { upthrust: O('upthrust on the block (a 1-litre block)', 'N', p => 9.8 * (p.rho <= p.fluid ? p.rho : p.fluid)) },

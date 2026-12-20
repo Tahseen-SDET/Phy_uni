@@ -30,7 +30,8 @@ def place(p):
     if not o:
         u = y['units'][(p['week'] - 1) // 4]
         return p['week'], u['weeks'][(p['week'] - 1) % 4], u['title'], None
-    w = o['map'][str(p['week'])]
+    # A pack written for a new slot names the slot by its code ("C12"); every other pack its first week number.
+    w = next(s['week'] for s in o['slots'] if s['code'] == p['week']) if isinstance(p['week'], str) else o['map'][str(p['week'])]
     if w > 100:
         e = next(e for e in o['extras'] if e['week'] == w)
         return w, e['title'], e['unit'], None
@@ -39,7 +40,7 @@ def place(p):
     return w, s['title'], u['title'], s
 
 def finish(p):
-    pid = f"{p['year']}-w{p['week']:02d}"
+    pid = f"{p['year']}-{p['week'].lower()}" if isinstance(p['week'], str) else f"{p['year']}-w{p['week']:02d}"
     week, title, unit, slot = place(p)
     out = dict(id=pid, year=p['year'], week=week, title=title, unit=unit)
     if slot: out['code'] = slot['code']

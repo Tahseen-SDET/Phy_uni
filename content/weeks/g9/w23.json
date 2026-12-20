@@ -1,0 +1,1776 @@
+{
+  "id": "g9-c13",
+  "year": "g9",
+  "week": 23,
+  "title": "Pulleys and inclined planes",
+  "unit": "Machines and turning forces",
+  "code": "C13",
+  "sim": "pulley",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "en.machines"
+  ],
+  "prerequisites": [
+    "en.levers",
+    "en.efficiency"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain what a single fixed pulley and a single movable pulley do, and find the effort for each."
+    },
+    {
+      "id": "o2",
+      "text": "I can find the ideal effort, and the length of rope pulled, for a pulley system from its number of supporting strands."
+    },
+    {
+      "id": "o3",
+      "text": "I can find the effort needed to push a load up a smooth ramp, using effort × ramp length = weight × height."
+    },
+    {
+      "id": "o4",
+      "text": "I can calculate a machine's efficiency from the work in and the work out, and explain why it is below 100%."
+    }
+  ],
+  "hook": {
+    "question": "Two workers must load a 1200 N barrel onto a lorry 1.0 m high. They can't lift it, so they roll it up a plank 4.0 m long. How does the plank help, and what does it cost them?",
+    "reveal": "Lifting the barrel straight up takes a 1200 N force through 1.0 m: 1200 J of work. Up a smooth 4.0 m plank they need only $1200/4 = 300$ N, but they must push it four times as far. The work against gravity is the same; the plank just spreads it over a longer distance with a smaller force."
+  },
+  "coreIdea": "Every simple machine trades force for distance. A **single fixed pulley** only changes the direction of the effort. A **single movable pulley** halves the effort, but you pull twice as much rope. A pulley system with $n$ supporting strands needs an ideal effort of load ÷ $n$, pulled through $n$ metres for each metre the load rises. A smooth **ramp** of length $L$ and height $h$ needs an effort of weight × $h/L$. Friction makes every real machine less than 100% efficient.",
+  "explanation": [
+    "A single fixed pulley changes the direction of the effort, not its size.",
+    "A single movable pulley halves the effort, but you pull twice as much rope.",
+    "With $n$ supporting strands, ideal effort = load ÷ $n$, and the rope moves $n$ m for each 1 m of lift.",
+    "Up a smooth ramp: effort × length = weight × height.",
+    "Efficiency = work out ÷ work in; friction always keeps it below 100%."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{ideal effort} = \\dfrac{\\text{load}}{n}",
+      "meaning": "A pulley system with $n$ supporting strands."
+    },
+    {
+      "tex": "\\text{effort} \\times L = W \\times h",
+      "meaning": "Pushing a load of weight $W$ up a smooth ramp of length $L$ and height $h$."
+    },
+    {
+      "tex": "\\text{efficiency} = \\dfrac{\\text{load} \\times \\text{load distance}}{\\text{effort} \\times \\text{effort distance}}",
+      "meaning": "Work out ÷ work in."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A single fixed pulley halves the effort.",
+      "whyWrong": "Only one strand holds the load in a single fixed pulley, so the effort equals the load. It changes the direction, which is often handier."
+    },
+    {
+      "id": "m2",
+      "claim": "A machine reduces the work you have to do.",
+      "whyWrong": "No machine reduces the work: a smaller effort moves through a bigger distance. Friction means the work put in is always a little more than the work out."
+    },
+    {
+      "id": "m3",
+      "claim": "A short, steep ramp is easier, because the load travels less far.",
+      "whyWrong": "Up a steep ramp the load travels less far, but the effort is bigger. A longer, gentler ramp needs a smaller effort for the same height gained."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Machines trade force for distance",
+      "text": "Levers, pulleys and ramps are all **simple machines**. None of them can give out more work than is put in: at best, work out = work in. So a machine that lets you use a smaller force must make you move that force further. For an ideal machine, effort × distance the effort moves = load × distance the load moves. Real machines lose some energy to friction, so you put in a little more work than you get out."
+    },
+    {
+      "heading": "Single pulleys",
+      "text": "A **pulley** is a wheel with a grooved rim for a rope. A **single fixed pulley**, such as one at the top of a flagpole or a well, doesn't reduce the effort at all: the effort equals the load. But it changes the direction, so you can pull down, using your own weight, to lift something up. A **single movable pulley** hangs on the load, with the rope fixed at one end. Two strands hold the load, so each carries half: the effort is half the load, but you pull 2 m of rope for every 1 m the load rises.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -6.2,
+          -2.6,
+          6.2,
+          3.2
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -5.6,
+                2.8
+              ],
+              [
+                -1.6,
+                2.8
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                -3.6,
+                2.8
+              ],
+              [
+                -3.6,
+                2.1
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "circle": [
+              -3.6,
+              1.6,
+              0.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                -4.1,
+                1.6
+              ],
+              [
+                -4.1,
+                -0.9
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                -3.1,
+                1.6
+              ],
+              [
+                -3.1,
+                -0.6
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              -4.7,
+              -1.9,
+              1.2,
+              1.0
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "load"
+          },
+          {
+            "arrow": [
+              [
+                -3.1,
+                -0.6
+              ],
+              [
+                -3.1,
+                -1.9
+              ]
+            ],
+            "c": 2,
+            "label": "effort",
+            "at": "mid",
+            "dx": 52
+          },
+          {
+            "text": "fixed",
+            "at": [
+              -3.6,
+              -2.4
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                1.4,
+                2.8
+              ],
+              [
+                5.6,
+                2.8
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                2.4,
+                2.8
+              ],
+              [
+                2.4,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "circle": [
+              2.9,
+              0.5,
+              0.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                3.4,
+                0.5
+              ],
+              [
+                3.4,
+                1.6
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                3.4,
+                1.6
+              ],
+              [
+                3.4,
+                2.5
+              ]
+            ],
+            "c": 2,
+            "label": "effort",
+            "at": "mid",
+            "dx": 52
+          },
+          {
+            "line": [
+              [
+                2.9,
+                0.0
+              ],
+              [
+                2.9,
+                -0.6
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              2.3,
+              -1.6,
+              1.2,
+              1.0
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "load"
+          },
+          {
+            "text": "movable",
+            "at": [
+              2.9,
+              -2.4
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Left: a fixed pulley hanging from a beam, with the load on one end of the rope and the effort pulling down on the other. Right: a movable pulley hanging in a loop of rope fixed to the beam at one end, with the load hanging below it and the effort pulling up on the other end.",
+        "caption": "Fixed: effort = load, in a handier direction. Movable: two strands share the load, so effort = half the load.",
+        "w": 330,
+        "h": 160
+      }
+    },
+    {
+      "heading": "Pulley systems",
+      "text": "Combine pulleys in two blocks, one fixed at the top and one moving with the load, joined by one rope, and you have a **block and tackle**. Count the strands of rope holding up the moving block: with $n$ supporting strands, each carries load ÷ $n$ in an ideal system, so that is the effort. To lift the load 1 m, every one of those strands must shorten by 1 m, so you pull $n$ metres of rope. Cranes use many strands to lift huge loads with a modest winch.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.4,
+          -3.2,
+          3.8,
+          3.4
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -2.4,
+                3.0
+              ],
+              [
+                2.4,
+                3.0
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "box": [
+              -1.4,
+              1.8,
+              2.8,
+              0.9
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                -1.05,
+                1.8
+              ],
+              [
+                -1.05,
+                -0.4
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                -0.35,
+                1.8
+              ],
+              [
+                -0.35,
+                -0.4
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0.35,
+                1.8
+              ],
+              [
+                0.35,
+                -0.4
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                1.05,
+                1.8
+              ],
+              [
+                1.05,
+                -0.4
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              -1.4,
+              -1.2,
+              2.8,
+              0.8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0,
+                -1.2
+              ],
+              [
+                0,
+                -1.6
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              -0.8,
+              -2.8,
+              1.6,
+              1.2
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "load"
+          },
+          {
+            "line": [
+              [
+                1.4,
+                2.25
+              ],
+              [
+                2.5,
+                2.25
+              ],
+              [
+                2.5,
+                0.2
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                2.5,
+                0.2
+              ],
+              [
+                2.5,
+                -0.9
+              ]
+            ],
+            "c": 2,
+            "label": "effort",
+            "at": "end",
+            "dx": 10
+          },
+          {
+            "text": "4 strands",
+            "at": [
+              -2.9,
+              0.7
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A block and tackle: a fixed block under a beam and a moving block above the load, joined by four vertical strands of rope. A fifth length of rope leaves the top block and runs down to the effort.",
+        "caption": "Four strands hold the moving block, so the ideal effort is a quarter of the load.",
+        "w": 240,
+        "h": 210
+      }
+    },
+    {
+      "heading": "Inclined planes",
+      "text": "A ramp, or **inclined plane**, lets you raise a load by pushing it along a slope instead of lifting it straight up. Lifting a load of weight $W$ through a height $h$ takes work $Wh$. Pushing it up a smooth ramp of length $L$ takes the same work with a smaller effort: effort × $L$ = $W$ × $h$, so effort = $W \\times h/L$. A longer, gentler ramp needs less force over a longer distance. Try it below with the 1200 N barrel.",
+      "explore": {
+        "params": [
+          {
+            "id": "h",
+            "label": "Height",
+            "min": 0.5,
+            "max": 2.0,
+            "step": 0.25,
+            "value": 1.0,
+            "unit": "m"
+          },
+          {
+            "id": "L",
+            "label": "Ramp length",
+            "min": 2,
+            "max": 6,
+            "step": 0.5,
+            "value": 4,
+            "unit": "m"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -0.6,
+            -0.6,
+            7.0,
+            3.0
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=L",
+                  0
+                ],
+                [
+                  "=L",
+                  "=h"
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "circle": [
+                "=0.5*L-0.3*h/sqrt(L*L+h*h)",
+                "=0.5*h+0.3*L/sqrt(L*L+h*h)",
+                0.3
+              ],
+              "c": 1
+            },
+            {
+              "arrow": [
+                [
+                  "=0.5*L+0.3*L/sqrt(L*L+h*h)",
+                  "=0.5*h+0.3*h/sqrt(L*L+h*h)"
+                ],
+                [
+                  "=0.5*L+1.3*L/sqrt(L*L+h*h)",
+                  "=0.5*h+1.3*h/sqrt(L*L+h*h)"
+                ]
+              ],
+              "c": 2,
+              "label": "effort",
+              "at": "end",
+              "dy": -12
+            }
+          ],
+          "alt": "A ramp whose height and length follow the sliders, with a barrel halfway up and an effort arrow pushing it up the slope.",
+          "w": 300,
+          "h": 140
+        },
+        "readout": [
+          {
+            "label": "Effort up a smooth ramp",
+            "expr": "1200*h/L",
+            "unit": "N"
+          },
+          {
+            "label": "Work against gravity",
+            "expr": "1200*h",
+            "unit": "J"
+          }
+        ],
+        "title": "Height and length",
+        "text": "Double the length of the ramp and the effort halves; the work stays the same."
+      }
+    },
+    {
+      "heading": "Efficiency",
+      "text": "Real machines need more effort than the ideal. Friction in pulley axles and on a ramp's surface, and the weight of a moving pulley block, all add to the effort. The **efficiency** compares the useful work done on the load with the work put in: efficiency = (load × load distance) ÷ (effort × effort distance). A good block and tackle is 60–80% efficient; a smooth ramp, more. The rest of the energy warms the machine and its surroundings."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A movable pulley",
+      "situation": "A builder uses a single movable pulley to lift a 300 N bucket of cement. What is the ideal effort, and how much rope does he pull to lift the bucket 1.5 m?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Count the supporting strands: two."
+        },
+        {
+          "kind": "choose",
+          "text": "Ideal effort = load ÷ 2."
+        },
+        {
+          "kind": "solve",
+          "text": "Effort $= 300/2 = 150$ N. Both strands must shorten by 1.5 m, so he pulls $2 \\times 1.5 = 3.0$ m of rope."
+        },
+        {
+          "kind": "check",
+          "text": "Work in $= 150 \\times 3.0 = 450$ J; work out $= 300 \\times 1.5 = 450$ J. They match, as they must for an ideal machine."
+        }
+      ],
+      "answer": "150 N, pulling 3.0 m of rope"
+    },
+    {
+      "title": "A block and tackle",
+      "situation": "A block and tackle has 4 supporting strands. What is the ideal effort to lift an 800 N engine, and how much rope must be pulled to raise it 3.0 m?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use effort = load ÷ $n$ and rope pulled = $n$ × lift."
+        },
+        {
+          "kind": "choose",
+          "text": "$n = 4$."
+        },
+        {
+          "kind": "solve",
+          "text": "Effort $= 800/4 = 200$ N; rope $= 4 \\times 3.0 = 12$ m."
+        },
+        {
+          "kind": "check",
+          "text": "$200 \\times 12 = 2400$ J $= 800 \\times 3.0$: work in equals work out."
+        }
+      ],
+      "answer": "200 N, pulling 12 m of rope",
+      "commonSlip": "Counting the strand you pull on, which doesn't hold up the moving block."
+    },
+    {
+      "title": "Up the plank",
+      "situation": "The 1200 N barrel is rolled up a smooth 4.0 m plank onto a lorry 1.0 m high. What effort is needed?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Work along the plank equals the work against gravity."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark the height and the length.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -0.6,
+              -0.6,
+              6.0,
+              2.0
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.4,
+                    0
+                  ],
+                  [
+                    4.4,
+                    1.1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "circle": [
+                  2.1,
+                  0.85,
+                  0.3
+                ],
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    4.8,
+                    0
+                  ],
+                  [
+                    4.8,
+                    1.1
+                  ]
+                ],
+                "c": 3,
+                "label": "1.0 m",
+                "at": "mid",
+                "dx": 46
+              },
+              {
+                "text": "4.0 m",
+                "at": [
+                  1.3,
+                  0.95
+                ],
+                "c": 2,
+                "anchor": "end"
+              }
+            ],
+            "alt": "A ramp with a barrel halfway up it, marked 4.0 m along the slope and 1.0 m high.",
+            "w": 280,
+            "h": 110
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "effort × 4.0 = 1200 × 1.0."
+        },
+        {
+          "kind": "solve",
+          "text": "Effort $= 1200/4.0 = 300$ N."
+        },
+        {
+          "kind": "check",
+          "text": "A quarter of the weight, pushed four times as far: the same 1200 J."
+        }
+      ],
+      "answer": "300 N",
+      "commonSlip": "Using the plank's length for the height and getting 4800 N."
+    },
+    {
+      "title": "How efficient?",
+      "situation": "A real block and tackle with 4 strands needs an effort of 250 N to lift an 800 N load. How efficient is it?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Compare the work out with the work in for the same lift, say 1.0 m."
+        },
+        {
+          "kind": "choose",
+          "text": "Work out $= 800 \\times 1.0 = 800$ J."
+        },
+        {
+          "kind": "choose",
+          "text": "The effort moves 4.0 m: work in $= 250 \\times 4.0 = 1000$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "Efficiency $= 800/1000 = 80\\%$."
+        },
+        {
+          "kind": "check",
+          "text": "The ideal effort would be 200 N; the extra 50 N overcomes friction and lifts the bottom block."
+        }
+      ],
+      "answer": "80%",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-c13-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.machines",
+          "outcome": "o4",
+          "prompt": "Finish the calculation: how efficient is the block and tackle?",
+          "answer": {
+            "value": 80,
+            "unit": "%",
+            "tolerance": 0.02
+          },
+          "check": "100*800/1000",
+          "hints": [
+            "Work out = 800 J.",
+            "Work in = 1000 J.",
+            "Efficiency = work out ÷ work in.",
+            "$800/1000 = 80\\%$."
+          ],
+          "solution": "$800/1000 = 80\\%$."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-c13-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "What does a single fixed pulley at the top of a flagpole do?",
+      "options": [
+        {
+          "text": "It changes the direction of the pull, not its size",
+          "correct": true,
+          "feedback": "Yes: one strand holds the flag, so the effort equals the load."
+        },
+        {
+          "text": "It halves the force needed to raise the flag",
+          "feedback": "That needs a movable pulley, with two supporting strands.",
+          "misconception": "A single fixed pulley halves the effort."
+        },
+        {
+          "text": "It doubles the force you can put on the flag",
+          "feedback": "It doesn't multiply force at all."
+        },
+        {
+          "text": "It removes the work needed to raise the flag",
+          "feedback": "No machine removes the work.",
+          "misconception": "A machine reduces the work you have to do."
+        }
+      ],
+      "hints": [
+        "How many strands hold up the load?",
+        "One.",
+        "So what is the effort compared with the load?",
+        "The same: it only changes the direction."
+      ],
+      "solution": "It changes the direction: you pull down to raise the flag, with the same force.",
+      "day": 1
+    },
+    {
+      "id": "g9-c13-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "A single movable pulley lifts a 240 N load. What is the ideal effort?",
+      "answer": {
+        "value": 120,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "240/2",
+      "hints": [
+        "How many strands hold up a movable pulley?",
+        "Two.",
+        "Each carries half the load.",
+        "$240/2 = 120$ N."
+      ],
+      "solution": "Two strands share the load: effort $= 120$ N.",
+      "day": 1
+    },
+    {
+      "id": "g9-c13-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "With a single movable pulley, how much rope must you pull to lift a load 1.5 m?",
+      "answer": {
+        "value": 3,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "2*1.5",
+      "hints": [
+        "Both supporting strands must shorten by 1.5 m.",
+        "So you pull twice the lift.",
+        "$2 \\times 1.5$.",
+        "3.0 m."
+      ],
+      "solution": "Twice the lift: 3.0 m of rope.",
+      "day": 1
+    },
+    {
+      "id": "g9-c13-p4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "A single fixed pulley doesn't reduce the effort at all. Why use one to lift a bucket from a well?",
+      "options": [
+        {
+          "text": "You can pull down, using your weight",
+          "correct": true,
+          "feedback": "Yes: pulling down is easier and safer than heaving upwards."
+        },
+        {
+          "text": "It halves the bucket's weight as it rises",
+          "feedback": "One strand holds the bucket, so the effort equals its weight.",
+          "misconception": "A single fixed pulley halves the effort."
+        },
+        {
+          "text": "It means you don't need to do any work",
+          "feedback": "You still do at least the bucket's $mgh$ of work.",
+          "misconception": "A machine reduces the work you have to do."
+        },
+        {
+          "text": "It makes the bucket rise faster than you pull",
+          "feedback": "The bucket rises exactly as fast as you pull."
+        }
+      ],
+      "hints": [
+        "What does a fixed pulley change?",
+        "The direction of the effort.",
+        "Which direction is easier to pull in?",
+        "Down: you can use your own weight."
+      ],
+      "solution": "It lets you pull down, which is easier and lets you use your weight.",
+      "day": 1
+    },
+    {
+      "id": "g9-c13-p5",
+      "type": "fbd",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "A load hangs from a single movable pulley, held still by the two strands of rope round it. Draw the forces acting on the pulley and its load together.",
+      "object": "pulley and load",
+      "forces": [
+        {
+          "id": "left",
+          "label": "Pull of the left strand",
+          "dir": "up",
+          "size": 2
+        },
+        {
+          "id": "right",
+          "label": "Pull of the right strand",
+          "dir": "up",
+          "size": 2
+        },
+        {
+          "id": "weight",
+          "label": "Weight",
+          "dir": "down",
+          "size": 4
+        }
+      ],
+      "distractors": [
+        {
+          "id": "hand",
+          "label": "Your pull on the rope's free end",
+          "why": "That force acts on the rope at your hand. On the pulley, it shows up as the pull of a strand."
+        },
+        {
+          "id": "beam",
+          "label": "Push of the beam on the pulley",
+          "why": "The beam doesn't touch the moving pulley; the rope does."
+        }
+      ],
+      "hints": [
+        "What touches the pulley and its load?",
+        "Only the two strands of rope.",
+        "Which way do they pull? What pulls down?",
+        "Two equal strands pull up; the weight is twice either one."
+      ],
+      "solution": "Two equal strands pull up and the weight pulls down: each strand carries half the weight.",
+      "sizes": [
+        [
+          "left",
+          "=",
+          "right"
+        ],
+        [
+          "weight",
+          ">",
+          "left"
+        ]
+      ],
+      "surface": "rope",
+      "day": 1
+    },
+    {
+      "id": "g9-c13-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "A movable pulley itself weighs 20 N. What effort is needed to lift a 300 N load with it, ignoring friction?",
+      "answer": {
+        "value": 160,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "(300+20)/2",
+      "hints": [
+        "The two strands lift the load and the pulley.",
+        "Total weight $= 300 + 20 = 320$ N.",
+        "Each strand carries half.",
+        "Effort $= 160$ N."
+      ],
+      "solution": "The strands lift 320 N in all: effort $= 320/2 = 160$ N.",
+      "day": 1,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-c13-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "You weigh 500 N. With a single movable pulley, pulling straight up on the free end from a platform above, what is the heaviest load you could hold up by pulling with your whole weight? Ignore friction and the pulley's weight.",
+      "answer": {
+        "value": 1000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "2*500",
+      "hints": [
+        "Your greatest pull equals your weight: 500 N.",
+        "A movable pulley's two strands each carry the effort.",
+        "So the load can be twice the effort.",
+        "1000 N."
+      ],
+      "solution": "Two strands of 500 N each: a 1000 N load.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-c13-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o2",
+      "prompt": "A pulley system has 4 supporting strands. What is the ideal effort to lift a 600 N load?",
+      "answer": {
+        "value": 150,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "600/4",
+      "hints": [
+        "Ideal effort = load ÷ number of strands.",
+        "$600/4$.",
+        "150.",
+        "150 N."
+      ],
+      "solution": "Effort $= 600/4 = 150$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-c13-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o2",
+      "prompt": "A pulley system has 3 supporting strands. How far does the effort move when the load rises 2.0 m?",
+      "answer": {
+        "value": 6,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "3*2",
+      "hints": [
+        "Each supporting strand shortens by the lift.",
+        "So the rope pulled is $n$ × lift.",
+        "$3 \\times 2.0$.",
+        "6.0 m."
+      ],
+      "solution": "$3 \\times 2.0 = 6.0$ m of rope.",
+      "day": 2
+    },
+    {
+      "id": "g9-c13-p10",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o2",
+      "prompt": "Movers lift a piano to a window 9 m up with a block and tackle of 6 supporting strands. Roughly how much rope must they pull through?",
+      "answer": {
+        "value": 54,
+        "unit": "m",
+        "factor": 3
+      },
+      "hints": [
+        "Each supporting strand shortens by the lift.",
+        "Rope pulled = strands × lift.",
+        "$6 \\times 9$.",
+        "About 50 m."
+      ],
+      "solution": "About $6 \\times 9 = 54$ m of rope: a long pull for a light effort.",
+      "day": 2
+    },
+    {
+      "id": "g9-c13-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "A pulley system lifts an 800 N load 1.0 m while the effort, 200 N, moves 5.0 m. What is its efficiency?",
+      "answer": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*800/(200*5)",
+      "hints": [
+        "Work out $= 800 \\times 1.0 = 800$ J.",
+        "Work in $= 200 \\times 5.0 = 1000$ J.",
+        "Efficiency = work out ÷ work in.",
+        "80%."
+      ],
+      "solution": "$800/1000 = 80\\%$.",
+      "day": 2
+    },
+    {
+      "id": "g9-c13-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o2",
+      "prompt": "Kiran works out the effort for a block and tackle with 5 supporting strands lifting a 1000 N load. Which line is wrong?",
+      "lines": [
+        "There are 5 supporting strands.",
+        "The strands share the load between them.",
+        "So the ideal effort is $1000 \\times 5$.",
+        "Effort $= 5000$ N."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 multiplies instead of dividing. The strands share the load, so the effort is $1000/5 = 200$ N.",
+      "hints": [
+        "If strands share a load, is each force bigger or smaller than the load?",
+        "Smaller.",
+        "So multiply or divide by 5?",
+        "Line 3: effort $= 1000/5 = 200$ N."
+      ],
+      "solution": "Line 3: divide, $1000/5 = 200$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-c13-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "A block and tackle with 4 supporting strands is 75% efficient. What effort is needed to lift a 900 N load?",
+      "answer": {
+        "value": 300,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "900/4/0.75",
+      "hints": [
+        "Ideal effort $= 900/4 = 225$ N.",
+        "Only 75% of the work in is useful.",
+        "Real effort $= 225/0.75$.",
+        "300 N."
+      ],
+      "solution": "Ideal 225 N; at 75% efficiency, the effort is $225/0.75 = 300$ N.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-c13-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "A crane's hook hangs from 6 supporting strands. Its winch can pull with 5000 N, and the system is 80% efficient. What is the heaviest load it can lift?",
+      "answer": {
+        "value": 24000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "5000*6*0.8",
+      "hints": [
+        "Ideal load $= 6 \\times 5000 = 30\\,000$ N.",
+        "Only 80% of the work is useful.",
+        "Real load $= 0.80 \\times 30\\,000$.",
+        "$24\\,000$ N."
+      ],
+      "solution": "$0.80 \\times 6 \\times 5000 = 24\\,000$ N.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-c13-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o2",
+      "prompt": "In the model, set the load to 120 N, the supporting strands to 4 and the friction to 0%. What effort does it show? Check it.",
+      "answer": {
+        "value": 30,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "120/4",
+      "hints": [
+        "Ideal effort = load ÷ strands.",
+        "$120/4$.",
+        "30.",
+        "30 N, as the model shows."
+      ],
+      "solution": "$120/4 = 30$ N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-c13-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "Now set the friction to 20%, keeping 4 strands and 120 N. What effort does the model show? Explain it with the efficiency.",
+      "answer": {
+        "value": 37.5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "120/4/0.8",
+      "hints": [
+        "The efficiency is now 80%.",
+        "Ideal effort $= 30$ N.",
+        "Real effort $= 30/0.80$.",
+        "37.5 N."
+      ],
+      "solution": "At 80% efficiency the effort is $30/0.80 = 37.5$ N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-c13-p17",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "A 500 N box is pushed up a smooth ramp 5.0 m long to a height of 1.0 m. What effort is needed?",
+      "answer": {
+        "value": 100,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "500*1/5",
+      "hints": [
+        "effort × length = weight × height.",
+        "effort × 5.0 = 500 × 1.0.",
+        "$500/5.0$.",
+        "100 N."
+      ],
+      "solution": "Effort $= 500 \\times 1.0/5.0 = 100$ N.",
+      "day": 3
+    },
+    {
+      "id": "g9-c13-p18",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "What length of smooth ramp lets a 180 N push raise a 900 N load through 0.60 m?",
+      "answer": {
+        "value": 3,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "900*0.6/180",
+      "hints": [
+        "effort × $L$ = weight × $h$.",
+        "$180 \\times L = 900 \\times 0.60 = 540$.",
+        "$L = 540/180$.",
+        "3.0 m."
+      ],
+      "solution": "$L = 540/180 = 3.0$ m.",
+      "day": 3
+    },
+    {
+      "id": "g9-c13-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "Why do roads up steep mountains zigzag?",
+      "options": [
+        {
+          "text": "A longer, gentler road needs a smaller driving force",
+          "correct": true,
+          "feedback": "Yes: the same height gained over a longer distance needs less force."
+        },
+        {
+          "text": "A zigzag road means the climb needs less work",
+          "feedback": "The work against gravity is the same; it is spread out.",
+          "misconception": "A machine reduces the work you have to do."
+        },
+        {
+          "text": "A shorter, steeper road would be too long",
+          "feedback": "A direct road would be shorter, not longer."
+        },
+        {
+          "text": "Cars go faster on zigzags than on straight roads",
+          "feedback": "Bends slow cars down."
+        }
+      ],
+      "hints": [
+        "What is the same however the road goes up?",
+        "The height gained, so the work against gravity.",
+        "What does a longer path do to the force needed?",
+        "It reduces it: the road is a long ramp."
+      ],
+      "solution": "A zigzag is a long, gentle ramp: a smaller force over a longer distance.",
+      "day": 3
+    },
+    {
+      "id": "g9-c13-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "Pushing a 600 N crate up a 3.0 m ramp to a height of 0.80 m takes a 200 N effort, because of friction. What is the ramp's efficiency?",
+      "answer": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*600*0.8/(200*3)",
+      "hints": [
+        "Work out $= 600 \\times 0.80 = 480$ J.",
+        "Work in $= 200 \\times 3.0 = 600$ J.",
+        "Efficiency $= 480/600$.",
+        "80%."
+      ],
+      "solution": "$480/600 = 80\\%$: the rest warms the crate and the ramp.",
+      "day": 3,
+      "tier": "advanced"
+    },
+    {
+      "id": "g9-c13-p21",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "A screw is an inclined plane wrapped round a rod. Explain why turning a screwdriver can drive a screw into wood with only a small force.",
+      "model": "Each turn of the screw moves it forward only a short distance, the gap between its threads, while your hand on the handle moves a long way round. Like a long, gentle ramp, the thread lets a small force act over a long distance to do the work of pushing the screw a short distance into the wood. The wide handle helps too: it is a lever, so a small twist from your hand gives a large turning effect.",
+      "rubric": [
+        "Says the screw moves forward only a short distance each turn.",
+        "Says the effort moves a long distance round.",
+        "Compares the thread to a long, gentle ramp: small force, long distance.",
+        "Mentions work in = work out, or the handle acting as a lever."
+      ],
+      "hints": [
+        "How far does the screw go in for each turn?",
+        "How far does your hand move in one turn?",
+        "What does a long, gentle ramp do to the force needed?",
+        "So how does the screw act like a ramp?"
+      ],
+      "solution": "The thread is a long ramp: a small force moves a long way round to push the screw a short way in.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-c13-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the pulling force (up) against height ÷ length (across), and find the gradient of the best straight line. For a smooth ramp it would be the trolley's weight. What is it?",
+      "answer": {
+        "value": 4.99,
+        "unit": "N",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot force on the vertical axis and height ÷ length on the horizontal axis.",
+        "Draw the best straight line through the points; it needn't pass through the origin.",
+        "Gradient = rise ÷ run, from a large triangle on the line.",
+        "The gradient is {value} N."
+      ],
+      "solution": "From the data, the gradient is {value} N: close to the trolley's weight, since effort = $W \\times h/L$ on a smooth ramp.",
+      "day": 4
+    },
+    {
+      "id": "g9-c13-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "Read the intercept of your best straight line on the force axis. It is the force needed even on a flat track. What is it?",
+      "answer": {
+        "value": 0.254,
+        "unit": "N",
+        "tolerance": 0.15,
+        "fromData": {
+          "fn": "intercept",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Extend the line back to where height ÷ length is zero.",
+        "Read the force there.",
+        "That is the intercept.",
+        "It is {value} N."
+      ],
+      "solution": "The intercept is {value} N: the friction to overcome even when the track is flat. It is why the ramp isn't 100% efficient.",
+      "day": 4
+    },
+    {
+      "id": "g9-c13-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "Why should you measure a gradient from a large triangle drawn on the best-fit line, rather than from two neighbouring points?",
+      "options": [
+        {
+          "text": "A large triangle makes the reading errors a small part of each side",
+          "correct": true,
+          "feedback": "Yes: the same small reading error matters far less on long sides."
+        },
+        {
+          "text": "Two points are always enough, so the size doesn't matter",
+          "feedback": "Neighbouring points give short sides, where small errors matter a lot."
+        },
+        {
+          "text": "A large triangle always gives a gradient of exactly 1",
+          "feedback": "The size of the triangle doesn't fix the gradient's value."
+        },
+        {
+          "text": "Data points must never be used for measuring anything",
+          "feedback": "Points matter; the line averages them out."
+        }
+      ],
+      "hints": [
+        "How precisely can you read a value off a graph?",
+        "To about half a small square, whatever the size of the triangle.",
+        "Is that error a bigger share of a short side or a long one?",
+        "A short one: so use a large triangle on the line."
+      ],
+      "solution": "On long sides, the same reading error is a much smaller fraction.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-c13-p25",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "Using a best-fit line with gradient 5.0 N and intercept 0.25 N, what pulling force would you predict at height ÷ length = 0.50?",
+      "answer": {
+        "value": 2.75,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.25+5*0.5",
+      "hints": [
+        "The line is force = 5.0 × (h/L) + 0.25.",
+        "$5.0 \\times 0.50 = 2.5$.",
+        "Add the intercept.",
+        "2.75 N."
+      ],
+      "solution": "Force $= 5.0 \\times 0.50 + 0.25 = 2.75$ N.",
+      "day": 4
+    },
+    {
+      "id": "g9-c13-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "Explain why the best-fit line for pulling the trolley up the ramp doesn't pass through the origin.",
+      "model": "Even when the track is flat, so that height ÷ length is zero, you must pull a little to keep the trolley moving steadily, because friction in its wheels and axles acts against the motion. That pull is the intercept. On a sloping track you need that same force for friction plus $W \\times h/L$ to raise the trolley, so the whole line is lifted by the friction force.",
+      "rubric": [
+        "Says a force is needed even on a flat track.",
+        "Names friction in the wheels or axles as the cause.",
+        "Says this is the intercept.",
+        "Says the friction adds to $W \\times h/L$ at every slope."
+      ],
+      "hints": [
+        "What force would you need on a flat track?",
+        "Why isn't it zero?",
+        "Where does that force show on the graph?",
+        "How does it add to the force at every slope?"
+      ],
+      "solution": "Friction needs a force even on the flat: that is the intercept, added at every slope.",
+      "day": 4
+    },
+    {
+      "id": "g9-c13-p27",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "Two smooth ramps lead up to the same 1.0 m high platform: one 2.0 m long, the other 4.0 m long. Which is true?",
+      "options": [
+        {
+          "text": "The longer ramp needs half the effort, over twice the distance",
+          "correct": true,
+          "feedback": "Yes: effort × $L$ is the same for both."
+        },
+        {
+          "text": "The shorter ramp needs less effort, because it is shorter",
+          "feedback": "A shorter, steeper ramp needs more effort.",
+          "misconception": "A short, steep ramp is easier, because the load travels less far."
+        },
+        {
+          "text": "Both need the same effort, as the height is the same",
+          "feedback": "The work is the same, but not the effort."
+        },
+        {
+          "text": "The longer ramp needs more work, as the path is longer",
+          "feedback": "Smooth ramps need the same work, $Wh$.",
+          "misconception": "A machine reduces the work you have to do."
+        }
+      ],
+      "hints": [
+        "What stays the same: the effort or the work?",
+        "The work, $W \\times h$.",
+        "What is effort × length for each?",
+        "The same, so twice the length means half the effort."
+      ],
+      "solution": "Same work; the 4.0 m ramp needs half the effort over twice the distance.",
+      "day": 4
+    },
+    {
+      "id": "g9-c13-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "With a 5.0 N trolley, the pull was 1.75 N at height ÷ length = 0.30. What was the ramp's efficiency there?",
+      "answer": {
+        "value": 85.7,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*5*0.3/1.75",
+      "hints": [
+        "Work out per metre of ramp: $W \\times h/L = 5.0 \\times 0.30 = 1.5$ J.",
+        "Work in per metre: $1.75 \\times 1 = 1.75$ J.",
+        "Efficiency $= 1.5/1.75$.",
+        "About 86%."
+      ],
+      "solution": "$1.5/1.75 \\approx 86\\%$.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-c13-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o1",
+      "prompt": "A single movable pulley lifts a 500 N load. What is the ideal effort?",
+      "answer": {
+        "value": 250,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "500/2",
+      "hints": [
+        "Two strands hold a movable pulley.",
+        "Each carries half the load.",
+        "$500/2$.",
+        "250 N."
+      ],
+      "solution": "Effort $= 500/2 = 250$ N."
+    },
+    {
+      "id": "g9-c13-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.machines",
+      "outcome": "o2",
+      "prompt": "A block and tackle has 5 supporting strands. What is the ideal effort to lift a 1000 N load?",
+      "answer": {
+        "value": 200,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1000/5",
+      "hints": [
+        "Ideal effort = load ÷ strands.",
+        "$1000/5$.",
+        "200.",
+        "200 N."
+      ],
+      "solution": "Effort $= 1000/5 = 200$ N."
+    },
+    {
+      "id": "g9-c13-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o3",
+      "prompt": "An 800 N load is pushed up a smooth ramp 4.0 m long to a height of 1.2 m. What effort is needed?",
+      "answer": {
+        "value": 240,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "800*1.2/4",
+      "hints": [
+        "effort × length = weight × height.",
+        "effort × 4.0 = 800 × 1.2 = 960.",
+        "$960/4.0$.",
+        "240 N."
+      ],
+      "solution": "Effort $= 960/4.0 = 240$ N."
+    },
+    {
+      "id": "g9-c13-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.machines",
+      "outcome": "o4",
+      "prompt": "A machine takes in 1500 J of work and does 1200 J of useful work. What is its efficiency?",
+      "answer": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*1200/1500",
+      "hints": [
+        "Efficiency = work out ÷ work in.",
+        "$1200/1500$.",
+        "0.80.",
+        "80%."
+      ],
+      "solution": "$1200/1500 = 80\\%$."
+    }
+  ],
+  "prediction": {
+    "control": "strands",
+    "setup": "The load stays at 120 N and the friction at 0%. You will increase the number of supporting strands from 2 to 4.",
+    "explain": "Twice as many strands share the load, so each carries half as much: the ideal effort halves, from 60 N to 30 N. But the effort now moves 4 m of rope for each metre the load rises, instead of 2 m.",
+    "look": "A block and tackle lifts a load. The orange arrow is the effort; the pills show the effort needed, the mechanical advantage, how much rope is pulled, and the efficiency.",
+    "caption": "More supporting strands: a smaller effort, but more rope to pull.",
+    "from": 2,
+    "to": 4
+  },
+  "investigation": {
+    "question": "How does the force needed to pull a trolley up a ramp depend on how steep the ramp is?",
+    "independent": "Steepness: the height of the ramp's top ÷ its length (raise the top in steps, from 0.1 to 0.6 of the length)",
+    "dependent": "Force (N) to pull the trolley steadily up the ramp, read on a spring balance held along the slope",
+    "controlled": [
+      "The same trolley and ramp",
+      "The spring balance pulled parallel to the ramp",
+      "The trolley pulled at a slow, steady speed"
+    ],
+    "method": [
+      "Weigh the trolley with the spring balance.",
+      "Set up a ramp 1.0 m long with its top 0.10 m high.",
+      "Pull the trolley slowly and steadily up the ramp with the balance parallel to the slope; read the force.",
+      "Raise the top in steps to 0.60 m, repeating each reading three times.",
+      "Work out height ÷ length for each."
+    ],
+    "safety": "Put a soft stop at the bottom of the ramp, and keep the trolley clear of the table's edge.",
+    "columns": [
+      {
+        "name": "Height ÷ length",
+        "unit": ""
+      },
+      {
+        "name": "Pulling force",
+        "unit": "N"
+      }
+    ],
+    "analysis": "Plot the force against height ÷ length. On a smooth ramp, force = $W \\times h/L$: a straight line through the origin with gradient $W$. Friction adds a steady extra force, so the real line is lifted: its intercept is the friction.",
+    "sample": [
+      [
+        0.1,
+        0.75
+      ],
+      [
+        0.2,
+        1.26
+      ],
+      [
+        0.3,
+        1.74
+      ],
+      [
+        0.4,
+        2.25
+      ],
+      [
+        0.5,
+        2.76
+      ],
+      [
+        0.6,
+        3.24
+      ]
+    ]
+  },
+  "vocabulary": [
+    [
+      "Pulley",
+      "A wheel with a grooved rim for a rope."
+    ],
+    [
+      "Movable pulley",
+      "A pulley that moves with the load; it halves the effort."
+    ],
+    [
+      "Block and tackle",
+      "Two blocks of pulleys joined by one rope, giving several supporting strands."
+    ],
+    [
+      "Supporting strands",
+      "The strands of rope that hold up the moving block and the load."
+    ],
+    [
+      "Inclined plane",
+      "A ramp: a sloping surface that lets a smaller force raise a load."
+    ],
+    [
+      "Intercept",
+      "Where a graph's line crosses an axis."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students compare loading a barrel onto a lorry by lifting it straight up and by rolling it up a long plank.",
+    "a": "Asha: “The plank needs a much smaller force, but you push four times as far. The work against gravity is the same either way.”",
+    "b": "Ben: “The plank means you do less work, so it is easier in every way.”",
+    "better": "a",
+    "why": "Asha is right. A ramp, like every machine, trades force for distance. The work against gravity, $Wh$, is the same; with friction, the plank actually needs a little more work than lifting.",
+    "misconception": "A machine reduces the work you have to do."
+  },
+  "puzzle": {
+    "question": "Could a child lift an elephant with a big enough block and tackle? What would stop it in practice?",
+    "approach": "In principle, yes: with 100 supporting strands, a 300 N pull could hold up a 30 000 N elephant. But to raise it 1 m, the child would have to pull 100 m of rope. Worse, every extra pulley adds friction and weight, so the efficiency falls as the strands increase; with enough pulleys, the friction alone would take more than the child's whole pull. Real cranes use several strands and a motor."
+  },
+  "toolkit": {
+    "skill": "Graphs and gradients",
+    "text": "Draw the best straight line through the points, not through the first and last. Measure the gradient from a large triangle on the line, at least half the graph's width, so reading errors matter little. Where the line crosses an axis, read the intercept and say what it means: here, the friction."
+  },
+  "additional": [
+    {
+      "title": "Velocity ratio of a pulley system, and the weight of the block",
+      "from": "ICSE 10 Machines",
+      "body": "For a pulley system, the **velocity ratio** (VR) is the number of supporting strands, $n$: the effort moves $n$ times as far as the load. The mechanical advantage is always a little less than the VR, because of friction and because the effort must also lift the moving block. If the moving block weighs $w$, then with no friction the effort is $(\\text{load} + w)/n$, and the efficiency is MA ÷ VR.",
+      "problems": [
+        {
+          "id": "g9-c13-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.machines",
+          "outcome": "o4",
+          "prompt": "A pulley system has a velocity ratio of 4 and a mechanical advantage of 3.2. What is its efficiency, as a percentage?",
+          "answer": {
+            "value": 80,
+            "unit": "%",
+            "tolerance": 0.02
+          },
+          "check": "100*3.2/4",
+          "hints": [
+            "Efficiency = MA ÷ VR.",
+            "$3.2/4$.",
+            "0.80.",
+            "80%."
+          ],
+          "solution": "$3.2/4 = 80\\%$."
+        },
+        {
+          "id": "g9-c13-a2",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.machines",
+          "outcome": "o2",
+          "prompt": "A block and tackle has 4 supporting strands, and its moving block weighs 40 N. Ignoring friction, what effort lifts a 360 N load?",
+          "answer": {
+            "value": 100,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "(360+40)/4",
+          "hints": [
+            "The strands lift the load and the block.",
+            "$360 + 40 = 400$ N.",
+            "Share it among 4 strands.",
+            "100 N."
+          ],
+          "solution": "Effort $= (360 + 40)/4 = 100$ N."
+        }
+      ]
+    }
+  ]
+}

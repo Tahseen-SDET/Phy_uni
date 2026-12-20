@@ -1,10 +1,10 @@
 # Writing and reviewing week packs
 
-Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 20 of its weeks have packs, 10 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
+Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 22 of its weeks have packs, 8 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
 
 ## Status of the Grade 9 packs
 
-All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Twelve main-path weeks are written to the deeper standard: C1–C11 and A3. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 36 Grade 9 packs (20 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Fourteen main-path weeks are written to the deeper standard: C1–C13 and A3. C12 and C13 are the first weeks written for new slots, with the lever and pulley animations made for them. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
@@ -46,7 +46,7 @@ You can also edit the JSON files directly; if you do, stop using `build_packs.py
 
 - A pack keeps its id for ever, so learners' answers stay with it: C1 is still `g9-w01`, because it was first written as week 1. The unit files still use those first week numbers.
 - A week that left the main path is an Extra week, numbered 100 + its first week number, and marked `"extra": true`.
-- A pack written for a new slot (stages 4c–4e: T1, A1, T2, T3, A6, C12, C13, A7, A8, C16) will take the slot's code as its id, such as `g9-t1`; the builder and validator get that support with the first such week.
+- A pack written for a new slot (stages 4c–4e: T1, A1, T2, T3, A6, C12, C13, A7, A8, C16) takes the slot's code as its id, such as `g9-c12`: its unit file passes the code instead of a week number (`pack2("C12", ...)`), and its problems are `g9-c12-p1` and so on. The validator checks the code names a slot that reuses no older pack.
 - Saved progress keyed by week number moves with the order (`reorderLegacy` and `reorderV4` in `src/app/core/migrate.js`). Each change of order is a step in the file's `steps` list, with a map from old week to new; a save is stamped with the order it was written in (`g9Order`) and moved through every later step. The order is now 3: stage 4b brought in the new 36 weeks, and stage 4c moved A3 to after C6, so that frames and pseudo force build on Newton's second law. A further change only needs one more step.
 
 ## Writing a new year

@@ -1,0 +1,6 @@
+"""Grade 9 packs for the new slots of the main path, which reuse no older pack. Each takes its slot's code as its id
+(g9-c12, ...), so its unit file passes the code instead of a first week number."""
+from g9c12 import C12   # C12 Levers and mechanical advantage (stage 4c)
+from g9c13 import C13   # C13 Pulleys and inclined planes (stage 4c)
+
+PACKS = [C12, C13]
