@@ -43,7 +43,7 @@ with sync_playwright() as p:
     print('sliders disabled before predict:', pg.evaluate("[...document.querySelectorAll('#view-class .sim-shell [data-param]')].map(i=>i.disabled)"))
     pg.click('[data-pu-pchoice="up"]'); pg.click('[data-pu-plock]'); pg.wait_for_timeout(100)
     print('sliders after lock:', pg.evaluate("[...document.querySelectorAll('#view-class .sim-shell [data-param]')].map(i=>i.disabled)"))
-    pg.evaluate("""(()=>{const i=document.querySelector('#view-class [data-param="push"]');i.value=10;i.dispatchEvent(new Event('input',{bubbles:true}))})()""")
+    pg.evaluate("""(()=>{const i=document.querySelector('#view-class [data-param="u"]');i.value=8;i.dispatchEvent(new Event('input',{bubbles:true}))})()""")
     pg.click('[data-pu-pcheck]'); pg.wait_for_timeout(100)
     print('prediction result:', pg.locator('.pu-predict').inner_text()[:220].replace('\n',' '))
     shot(pg,'d3')

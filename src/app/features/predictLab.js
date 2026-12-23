@@ -64,7 +64,7 @@ export function predictionCard(where, pk) {
   const outName = esc(out.name);
   const head = guided ? stepStrip(st.phase) : '';
   if (st.phase === 'predict') {
-    const prev = guided && !st.free ? [...store.get().predictions].reverse().find(x => x.key === k) : null;
+    const prev = guided && !st.free ? [...store.get().predictions].reverse().find(x => x.key === k && x.sim === sim && x.control === st.control && (x.output || null) === st.output) : null;   // only a test of this same question
     const prevNote = prev ? `<p class="small muted">You tested this on ${esc(new Date(prev.at).toLocaleDateString([], { day: 'numeric', month: 'short' }))}: you predicted it would ${esc(DIR[prev.choice])}, and it ${esc(DID[prev.actual])}. You can try it again.</p>` : '';
     const question = guided && P.question && !st.free ? rich(P.question) : `If you change <strong>${label}</strong> from <strong>${fmt(st.from)}${esc(unit)}</strong> to <strong>${fmt(st.to)}${esc(unit)}</strong>, what happens to the <strong>${outName}</strong>?`;
     return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">${guided ? 'PREDICT, THEN TEST · ' : ''}THE SLIDERS UNLOCK AFTER YOU COMMIT</div>${head}${guided && P.look && !st.free ? `<div class="pu-look"><strong>Look first.</strong> ${rich(P.look)}</div>` : ''}${prevNote}${guided && !st.free ? `<p>${rich(P.setup)}</p>` : ''}<p class="question">${question}</p><div class="row" role="group" aria-label="Your prediction">${CHOICES.map(([id, txt]) => `<button type="button" class="btn sm ${st.choice === id ? '' : 'outline'}" data-pu-pchoice="${id}" aria-pressed="${st.choice === id}">${txt}</button>`).join('')}</div><textarea class="pu-text" data-pu-preason placeholder="Because… (optional, but it helps you learn)" aria-label="Your reason">${esc(st.reason || '')}</textarea><div class="row"><button type="button" class="btn" data-pu-plock ${st.choice ? '' : 'disabled'}>Lock in my prediction</button></div></div>`;
@@ -148,6 +148,23 @@ document.addEventListener('input', e => {
     const s = card.querySelector('[data-pu-psaved]'); if (s) s.textContent = 'Saved to your prediction log.';
   }, 600);
 });
+
+// A pack week's own model (Day 3, or the textbook's animation tab), or null anywhere else.
+function packModel(sim) {
+  if (!((state.view === 'class' && state.day === 3) || (state.view === 'book' && state.bookTab === 'animate'))) return null;
+  const pk = window.PU && window.PU.currentPack && window.PU.currentPack();
+  return pk && pk.prediction && currentWeek().sim === sim ? pk.prediction : null;
+}
+// The week's starting value for a slider: the prediction's "from" for its own control, or a value the pack sets.
+export function presetFor(sim, id) {
+  const P = packModel(sim); if (!P) return undefined;
+  return P.control === id && P.from !== undefined ? P.from : P.set && P.set[id];
+}
+// Which sliders the week shows: all of them, unless the pack lists the ones it needs.
+export function showsControl(sim, id) {
+  const P = packModel(sim);
+  return !P || !P.show || P.show.includes(id);
+}
 
 // The live reading under a pack week's model: the quantity the week's prediction is about.
 export function readoutFor(sim) {

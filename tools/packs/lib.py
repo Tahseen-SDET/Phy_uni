@@ -52,16 +52,20 @@ def pack(week, *, sim=None, covers, prereq, outcomes, hook, reveal, core, steps,
                 investigation=inv, vocabulary=[list(v) for v in vocab],
                 judge=judge, puzzle=dict(question=puzzle[0], approach=puzzle[1]))
 
-def PRED(control, setup, explain, look, output=None, frm=None, to=None, question=None, caption=None):
+def PRED(control, setup, explain, look, output=None, frm=None, to=None, question=None, caption=None, set=None, show=None):
     """Day 3 prediction. look: what the animation shows (read first). output: an id from OUTPUTS in predict.js
     (default: the animation's main result). frm/to: the control's starting value and the value to move it to.
-    caption: one plain line (no TeX, at most 110 characters) drawn under the animation."""
+    caption: one plain line (no TeX, at most 110 characters) drawn under the animation.
+    set: starting values for the other sliders, when the animation's own don't suit the week. show: the sliders to show
+    (default: all of them)."""
     d = dict(control=control, setup=setup, explain=explain, look=look)
     if output: d['output'] = output
     if question: d['question'] = question
     if caption: d['caption'] = caption
     if frm is not None: d['from'] = frm
     if to is not None: d['to'] = to
+    if set: d['set'] = set
+    if show: d['show'] = show
     return d
 
 def INV(question, independent, dependent, controlled, method, safety, columns, analysis, sensorLab=None):

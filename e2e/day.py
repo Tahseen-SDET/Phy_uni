@@ -88,28 +88,40 @@ with sync_playwright() as pw:
     # ---- Day 3, week 1: one prediction card, week-specific question and values ----
     pg.evaluate("jump(3,3,'class')"); pg.wait_for_timeout(500)
     q = pg.inner_text('.pu-predict .question')
-    check('Friction' in q and '3 N' in q and '6 N' in q and 'resultant force on the cart' in q, f'week 1 asks its own question: {q}')
-    check(pg.evaluate("document.querySelector('#view-class [data-param=\"friction\"]').value") == '3', 'the friction slider starts at the value the question names')
+    check('Starting velocity' in q and '3 m/s' in q and 'distance the cart travels' in q, f'C1 asks its own question: {q}')
+    check(pg.evaluate("document.querySelector('#view-class [data-param=\"u\"]').value") == '3', 'the velocity slider starts at the value the question names')
+    check(pg.evaluate("[...document.querySelectorAll('#view-class [data-param]')].map(i=>i.dataset.param).join()") == 'u' and pg.evaluate("param('graphs','a')") == 0, 'C1 shows only the slider it needs and starts the cart at a steady velocity')
     check(pg.evaluate("[...document.querySelectorAll('#view-class .sim-shell [data-param]')].every(i=>i.disabled)"), 'the sliders are locked until a prediction is made')
     check('What the physics says' not in pg.inner_text('#view-class'), 'the explanation is not shown before the test')
     check('make your prediction' in pg.evaluate("PU.simCaption()"), 'before the prediction is locked in, the caption does not give the answer away')
-    pg.click('[data-pu-pchoice="down"]'); pg.click('[data-pu-plock]'); pg.wait_for_timeout(250)
+    pg.click('[data-pu-pchoice="same"]'); pg.click('[data-pu-plock]'); pg.wait_for_timeout(250)
     check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=0'), 'locking in the prediction ticks the Hook step')
-    check(pg.locator('#puStage-learn .pu-predict').count() == 1 and 'You predicted the resultant force on the cart would decrease' in pg.inner_text('#puStage-hook'), 'once locked, the card moves beside the model and the Hook keeps a summary')
+    check(pg.locator('#puStage-learn .pu-predict').count() == 1 and 'You predicted the distance the cart travels in the 4 s would stay the same' in pg.inner_text('#puStage-hook'), 'once locked, the card moves beside the model and the Hook keeps a summary')
     check(pg.evaluate("PU.simCaption()") == pg.evaluate("PU.currentPack().prediction.caption"), 'the animation draws the week\'s own caption')
-    pg.evaluate("""(()=>{const i=document.querySelector('#view-class [data-param="friction"]');i.value=6;i.dispatchEvent(new Event('input',{bubbles:true}))})()"""); pg.wait_for_timeout(250)
-    check('Resultant force on the cart: 1 N' in pg.inner_text('#simReadout'), f'the reading under the model shows the quantity in the question: {pg.inner_text("#simReadout")}')
+    pg.evaluate("""(()=>{const i=document.querySelector('#view-class [data-param="u"]');i.value=-3;i.dispatchEvent(new Event('input',{bubbles:true}))})()"""); pg.wait_for_timeout(250)
+    check('Distance the cart travels in the 4 s: 12 m' in pg.inner_text('#simReadout'), f'the reading under the model shows the quantity in the question: {pg.inner_text("#simReadout")}')
     pg.click('[data-pu-pcheck]'); pg.wait_for_timeout(200)
     res = pg.inner_text('.pu-predict')
-    check('went from 4 to 1' in res and 'decreased' in res and 'What the physics says' in res, 'the result compares the prediction with the model and then shows the explanation')
+    pg.click('#view-class [data-animation="reset"]'); pg.wait_for_timeout(200)
+    check(pg.evaluate("[param('graphs','u'),param('graphs','a')].join()") == '3,0', 'Reset values goes back to the week\'s own starting values')
+    check('from 3 m/s to -3 m/s' in res.replace('−', '-') and 'went from 12 to 12' in res and 'stayed the same' in res and 'What the physics says' in res, 'the result compares the prediction with the model and then shows the explanation')
     check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=1'), 'testing the prediction ticks the Learn step')
 
+    # A saved prediction is quoted only under the question it answered, not under a week's newer one.
+    pg.evaluate("PU.store.update(d=>d.predictions.push({key:'g9:5:class',sim:'motion',control:'push',output:'vtgrad',from:5,to:9,choice:'up',actual:'up',correct:true,at:Date.now()}))")
+    pg.evaluate("jump(5,3,'class')"); pg.wait_for_timeout(200)
+    check('You tested this on' not in pg.text_content('.pu-predict'), 'an old answer to a different question is not quoted')
+    pg.evaluate("PU.store.update(d=>d.predictions.push({key:'g9:4:class',sim:'graphs',control:'u',output:'far',from:4,to:8,choice:'up',actual:'up',correct:true,at:Date.now()}))")
+    pg.evaluate("jump(4,3,'class')"); pg.wait_for_timeout(200)
+    check('You tested this on' in pg.text_content('.pu-predict'), 'an earlier answer to the same question is')
+    pg.evaluate("PU.store.update(d=>{d.predictions=d.predictions.filter(x=>x.key!=='g9:5:class'&&x.key!=='g9:4:class')})")
+
     # ---- every week's Day 3 prediction runs and gives the intended answer ----
-    expected = {NEW[o]: v for o, v in {5: 'down', 6: 'up', 7: 'down', 8: 'down', 9: 'up', 10: 'down', 11: 'up', 12: 'down', 18: 'same', 22: 'down', 23: 'up', 33: 'down', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 15: 'down', 24: 'down', 34: 'down', 36: 'up', 32: 'up', 27: 'up'}.items()}
+    expected = {NEW[o]: v for o, v in {5: 'down', 6: 'up', 7: 'down', 8: 'down', 9: 'up', 10: 'down', 11: 'up', 12: 'down', 18: 'same', 22: 'down', 23: 'up', 33: 'down', 35: 'same', 1: 'same', 2: 'up', 3: 'down', 4: 'down', 13: 'down', 15: 'down', 24: 'down', 34: 'down', 36: 'up', 32: 'up', 27: 'up'}.items()}
     expected.update({CODE['A1']: 'down', CODE['C12']: 'down', CODE['C13']: 'down', CODE['C16']: 'up',
                      CODE['A6']: 'down', CODE['A7']: 'down', CODE['A8']: 'down',
                      CODE['T1']: 'down', CODE['T2']: 'up', CODE['T3']: 'down'})   # new-slot weeks: swings in a minute, lever effort arm, pulley strands, the Sun's height; a stiffer spring's energy, the resultant moment, a pulley's mechanical advantage with friction; a shadow's height, ten swings of a longer pendulum, a shadow graph's gradient
-    got = {3: 'down'}; broken = []; questions = {q}   # C1 (week 3) was tested above
+    got = {3: 'same'}; broken = []; questions = {q}   # C1 (week 3) was tested above
     for w in [x for x in PACKED if x != 3]:
         pg.evaluate(f"jump({w},3,'class')"); pg.wait_for_timeout(120)
         info = pg.evaluate("""(()=>{const pk=PU.currentPack(),pr=pk.prediction;return {control:pr.control,to:pr.to,q:document.querySelector('.pu-predict .question').innerText}})()""")
@@ -149,7 +161,7 @@ with sync_playwright() as pw:
     say = pg.evaluate("(()=>{let said=[];window.speakParts=a=>{said=a};document.querySelector('[data-pu-speak=\"all\"]').click();return said})()")
     check(len(say) == parts and '$' not in ''.join(say) and '\\\\' not in ''.join(say), 'the voice gets plain words, with no TeX left in them')
     txt = tab('animate')
-    check(pg.locator('#view-book .pu-packsim #simCanvas').count() == 1 and 'A cart on a flat track' in txt and pg.locator('#view-book .weekly-animation').count() == 0, 'visual animation shows the model with the pack\'s own description')
+    check(pg.locator('#view-book .pu-packsim #simCanvas').count() == 1 and 'A cart on a marked track' in txt and pg.locator('#view-book .weekly-animation').count() == 0, 'visual animation shows the model with the pack\'s own description')
     txt = tab('examples')
     check(all(t in txt for t in pk['worked']), 'worked examples are the pack\'s three examples')
     txt = tab('study')

@@ -67,6 +67,8 @@ Day 3 is one prediction card followed by the week's animation. Write it with `PR
 | `look` | What the animation shows, written for the learner's age. It is read before predicting |
 | `output` | Optional: which quantity to predict, from `OUTPUTS` in `src/app/engine/predict.js` (for example `net`, `speed4` or `friction` for the cart). Without it, the animation's main result is used |
 | `frm`, `to` | The slider's starting value and the value to move it to (both inside the slider's range). Sliders are in real units (newtons, metres, centimetres, percent) or, where the animation is a model, in multiples of a starting size (`×`), so the setup text should name the same values |
+| `set` | Optional: starting values for the animation's other sliders, when its own don't suit the week, for example `set=dict(a=0)` for a cart at a steady velocity. Reset values goes back to these |
+| `show` | Optional: the sliders this week needs, for example `show=["u"]`. The others are hidden. Default: all of them |
 | `caption` | One plain-text line (no TeX, at most 110 characters) drawn under the week's animation. The animation's own warnings, such as "no image forms", still show when they apply |
 
 Give each week its own question: the validator warns when two weeks of a year use the same animation, control and quantity. The reading under the animation shows the predicted quantity live, so the learner can watch it change.

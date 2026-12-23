@@ -5,7 +5,7 @@
   "title": "Acceleration and the equations of motion",
   "unit": "Describing motion",
   "code": "C2",
-  "sim": "motion",
+  "sim": "graphs",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -1268,20 +1268,20 @@
       "difficulty": 1,
       "topic": "kin.suvat",
       "outcome": "o3",
-      "prompt": "In the model, set the push to 9 N, the friction to 3 N and the mass to 3 kg, and read the cart's acceleration. Starting from rest, how fast is the cart moving after 4 s?",
+      "prompt": "In the model, set the starting velocity to 2 m/s and the acceleration to 1.5 m/s². Use an equation of motion to find the cart's velocity after 4 s, then check it on the velocity graph.",
       "answer": {
         "value": 8,
         "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "(9-3)/3*4",
+      "check": "2+1.5*4",
       "hints": [
-        "Read $a$ from the model: it shows a = 2.00 m/s².",
-        "You know $u = 0$, $a$ and $t = 4$ s, and want $v$.",
-        "Use $v = u + at$.",
-        "$v = 0 + 2 \\times 4 = 8$ m/s."
+        "You know $u = 2$ m/s, $a = 1.5$ m/s² and $t = 4$ s, and want $v$.",
+        "The equation without $s$ is $v = u + at$.",
+        "$v = 2 + 1.5 \\times 4$.",
+        "$v = 2 + 6 = 8$ m/s, which is where the model's velocity graph ends."
       ],
-      "solution": "The model gives $a = 2$ m/s², so $v = u + at = 0 + 2 \\times 4 = 8$ m/s.",
+      "solution": "$v = u + at = 2 + 1.5 \\times 4 = 8$ m/s, the end of the model's velocity graph.",
       "day": 3,
       "usesModel": true
     },
@@ -1291,20 +1291,20 @@
       "difficulty": 2,
       "topic": "kin.suvat",
       "outcome": "o3",
-      "prompt": "Keep the push at 9 N and the friction at 3 N, and change the mass to 2 kg. Read the new acceleration from the model. How far does the cart travel from rest in its first 2 s?",
+      "prompt": "Now set the starting velocity to 0 and the acceleration to 3 m/s². How far does the cart travel from rest in its first 2 s? Check your answer on the position graph.",
       "answer": {
         "value": 6,
         "unit": "m",
         "tolerance": 0.02
       },
-      "check": "0.5*((9-3)/2)*2^2",
+      "check": "0.5*3*2^2",
       "hints": [
-        "Read the new acceleration: the model shows a = 3.00 m/s².",
-        "You know $u = 0$, $a$ and $t = 2$ s, and want $s$.",
+        "You know $u = 0$, $a = 3$ m/s² and $t = 2$ s, and want $s$.",
         "Use $s = ut + \\tfrac12 at^2$.",
-        "$s = 0 + \\tfrac12 \\times 3 \\times 2^2 = 6$ m."
+        "$s = 0 + \\tfrac12 \\times 3 \\times 2^2$.",
+        "$s = 6$ m: the position graph passes through 6 m at 2 s."
       ],
-      "solution": "With $a = 3$ m/s² from the model, $s = \\tfrac12 \\times 3 \\times 2^2 = 6$ m.",
+      "solution": "$s = \\tfrac12 \\times 3 \\times 2^2 = 6$ m. The position graph shows the same 6 m at 2 s.",
       "day": 3,
       "usesModel": true
     },
@@ -1823,14 +1823,21 @@
     }
   ],
   "prediction": {
-    "control": "push",
-    "setup": "The cart starts from rest with friction and mass fixed. You will increase the push.",
-    "explain": "A bigger push gives a bigger net force, so the acceleration rises: $a = (F_{\\text{push}} - F_{\\text{friction}})/m$ goes from about 0.67 to 2.0 m/s². Starting from rest, $v = u + at$, so after 4 s the speed rises from about 2.7 m/s to 8.0 m/s.",
-    "look": "The cart starts from rest and speeds up along the track. The pill shows its acceleration, and the reading under the model shows its speed 4 s after it starts, from $v = u + at$.",
-    "output": "speed4",
-    "caption": "A constant net force gives a constant acceleration: the speed rises by the same amount every second.",
-    "from": 5,
-    "to": 9
+    "control": "u",
+    "setup": "The cart is pulled steadily backwards at 2 m/s² while it rolls forwards, so it slows, stops for an instant and then starts to come back. You will double its starting velocity.",
+    "explain": "At the farthest point $v = 0$, so $v^2 = u^2 + 2as$ gives $s = u^2 / (2 \\times 2)$. From 4 m/s the cart gets $16 \\div 4 = 4$ m; from 8 m/s it gets $64 \\div 4 = 16$ m. Doubling the starting velocity makes it go **four times** as far, just like the braking car in this week's hook.",
+    "look": "The cart leaves a dot on the track every second. The graphs under it are drawn as it moves. When the velocity graph crosses the time axis the cart stops for an instant, and its position graph reaches a peak.",
+    "output": "far",
+    "caption": "Twice the starting velocity takes the cart four times as far before it stops.",
+    "from": 4,
+    "to": 8,
+    "set": {
+      "a": -2
+    },
+    "show": [
+      "u",
+      "a"
+    ]
   },
   "investigation": {
     "question": "How does the distance a ball rolls from rest down a ramp depend on the time it has been rolling?",

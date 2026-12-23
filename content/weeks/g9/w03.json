@@ -5,7 +5,7 @@
   "title": "Distance, displacement, speed and velocity",
   "unit": "Describing motion",
   "code": "C1",
-  "sim": "motion",
+  "sim": "graphs",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -1491,20 +1491,20 @@
       "difficulty": 1,
       "topic": "kin.vectors",
       "outcome": "o2",
-      "prompt": "In the model above, set the push to 9 N and the friction to 4 N. Taking right as positive, what resultant (net) force does the model show?",
+      "prompt": "In the model, set the starting velocity to −3 m/s, so the cart runs backwards at a steady speed. What is its displacement after 4 s? Give it a sign.",
       "answer": {
-        "value": 5,
-        "unit": "N",
+        "value": -12,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "9-4",
+      "check": "-3*4",
       "hints": [
-        "The push points right (+) and friction points left (−).",
-        "Resultant $= (+9) + (-4)$.",
-        "Check the “Net force” reading at the top of the model.",
-        "$9 - 4 = 5$ N to the right."
+        "At a steady velocity, displacement = velocity × time.",
+        "The velocity is $-3$ m/s: 3 m every second, backwards.",
+        "Read the end of the model's position graph at 4 s, or work out $(-3) \\times 4$.",
+        "$(-3) \\times 4 = -12$ m: 12 m behind the start."
       ],
-      "solution": "$(+9) + (-4) = +5$ N: the model's net force reads 5.0 N.",
+      "solution": "$(-3) \\times 4 = -12$ m. The minus sign says the cart ends up behind the start; the distance it travelled is 12 m.",
       "day": 3,
       "usesModel": true
     },
@@ -1512,22 +1512,22 @@
       "id": "g9-w01-p20",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "kin.vectors",
-      "outcome": "o2",
-      "prompt": "In the model, set the friction to 6 N. What push gives a resultant force of 4 N to the right? Set it, and check the model's reading.",
+      "topic": "kin.speed",
+      "outcome": "o4",
+      "prompt": "In the model, the cart must be 20 m behind the start after 4 s. What starting velocity does it need? Work it out, set it, and check the position graph.",
       "answer": {
-        "value": 10,
-        "unit": "N",
+        "value": -5,
+        "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "6+4",
+      "check": "-20/4",
       "hints": [
-        "The resultant is push − friction, with right positive.",
-        "You want push − 6 = 4.",
-        "So the push must be 4 N more than the friction.",
-        "Push $= 6 + 4 = 10$ N; the model then reads a net force of 4.0 N."
+        "Behind the start means a negative displacement: $-20$ m.",
+        "Velocity = displacement ÷ time.",
+        "$-20 \\div 4$.",
+        "$-5$ m/s: the position graph then falls in a straight line to $-20$ m."
       ],
-      "solution": "Push − friction = 4 N, so push = 6 + 4 = 10 N.",
+      "solution": "Velocity = displacement ÷ time $= -20 \\div 4 = -5$ m/s. The minus sign gives the direction: backwards.",
       "day": 3,
       "usesModel": true
     },
@@ -1969,14 +1969,20 @@
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "The push stays at 7 N to the right. You will increase the friction, which acts to the left.",
-    "explain": "Friction points opposite to the push, so it counts as negative: the resultant force is $F_{\\text{push}} - F_{\\text{friction}}$, which falls from 4 N to 1 N. Vectors in opposite directions subtract; a scalar such as mass just adds.",
-    "look": "A cart on a flat track. The blue arrow is the push and the orange arrow is friction; each arrow's length shows the size of the force. The pill at the top left shows the resultant (net) force.",
-    "output": "net",
-    "caption": "Forces are vectors: the push and friction point opposite ways, so the resultant is their difference.",
+    "control": "u",
+    "setup": "The cart runs at a steady velocity for 4 s. At first it moves forwards at 3 m/s. You will reverse it, so that it moves backwards at the same speed. Think about how much ground it covers, whichever way it goes.",
+    "explain": "Either way the cart covers 3 m every second, so the distance is $3 \\times 4 = 12$ m both times: distance doesn't care about direction. Its **displacement** does. It changes from $+12$ m to $-12$ m, and the position graph slopes down instead of up. The speed stays 3 m/s while the velocity goes from $+3$ m/s to $-3$ m/s.",
+    "look": "A cart on a marked track leaves a dot every second. Under it, two graphs are drawn as it moves: its position, and its velocity. Positions behind the start and velocities pointing backwards are negative.",
+    "output": "dist",
+    "caption": "Same distance both ways; the displacement changes from +12 m to −12 m.",
     "from": 3,
-    "to": 6
+    "to": -3,
+    "set": {
+      "a": 0
+    },
+    "show": [
+      "u"
+    ]
   },
   "investigation": {
     "question": "How fast does a toy car roll across the floor, and does its speed stay the same?",

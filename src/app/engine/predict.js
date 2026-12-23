@@ -1,4 +1,4 @@
-// Locked-in predictions for the 32 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 33 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -7,10 +7,16 @@ const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d =>
 const resultant = p => sqrt(p.a * p.a + p.b * p.b + 2 * p.a * p.b * cos(rad(p.angle)));
 // Pendulum length in metres; the period matches the pill on the canvas.
 const periodOf = p => 2 * PI * sqrt(p.length / p.gravity);
+// Live motion graphs (Phase 5): a cart with starting velocity u and steady acceleration a, watched for 4 s.
+const LIVE = 4;
+const vEnd = p => p.u + p.a * LIVE;
+const sEnd = p => p.u * LIVE + p.a * LIVE * LIVE / 2;
+const turns = p => p.u * vEnd(p) < 0;   // the velocity changes sign, so the cart turns round (at u² ÷ 2a from the start)
 const accel = p => Math.max(0, (p.push - Math.min(p.friction, p.push)) / p.mass);
 
 export const MODELS = {
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
+  graphs: { control: 'a', output: 'Displacement of the cart after 4 s', unit: 'm', f: sEnd },
   shadow: { control: 'distance', output: 'Shadow height on the screen', unit: 'cm', f: p => p.height * 67.5 / p.distance },
   sound: { control: 'freq', output: 'Time for one vibration (period)', unit: 's', f: p => 1 / p.freq },
   buoyancy: { control: 'rho', output: 'Fraction of the object below the surface', unit: '', f: p => Math.min(1, p.rho / p.fluid) },
@@ -62,6 +68,12 @@ export const OUTPUTS = {
     vtgrad: O("gradient of the cart's velocity–time graph", 'm/s²', accel),
     accelBus: O('acceleration measured from a bus moving at a steady 10 m/s', 'm/s²', accel),
     friction: O('friction force on the cart', 'N', p => Math.min(p.friction, p.push))
+  },
+  graphs: {
+    dist: O('distance the cart travels in the 4 s', 'm', p => { const b = turns(p) ? -p.u * p.u / (2 * p.a) : 0; return Math.abs(b) + Math.abs(sEnd(p) - b); }),
+    far: O('farthest point forward that the cart reaches', 'm', p => p.u > 0 && turns(p) ? -p.u * p.u / (2 * p.a) : Math.max(0, sEnd(p))),
+    area: O('area under the velocity–time graph, from 0 to 4 s', 'm', sEnd),
+    rel: O("cart's velocity relative to the jogger, at the end of the run", 'm/s', p => vEnd(p) - p.obs)
   },
   orbit: {
     speed: O("planet's orbital speed", 'relative', p => sqrt(1 / p.radius)),

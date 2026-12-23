@@ -330,6 +330,21 @@
           "type": "string",
           "description": "Optional question wording; otherwise it is built from the control, the values and the output."
         },
+        "set": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Starting values for the animation's other sliders, when its own don't suit the week."
+        },
+        "show": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "The sliders this week shows. Default: all of the animation's sliders."
+        },
         "from": {
           "type": "number",
           "description": "Starting value of the control."

@@ -5,7 +5,7 @@
   "title": "Motion graphs",
   "unit": "Describing motion",
   "code": "C3",
-  "sim": "motion",
+  "sim": "graphs",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -2200,21 +2200,21 @@
       "type": "numeric",
       "difficulty": 1,
       "topic": "kin.graphs",
-      "outcome": "o3",
-      "prompt": "In the model, set the push to 8 N, the friction to 2 N and the mass to 3 kg. The cart starts from rest. What is the gradient of its velocity–time graph?",
+      "outcome": "o1",
+      "prompt": "In the model, set the starting velocity to −4 m/s and the acceleration to 2 m/s². Read the velocity graph: at what time does the cart stop for an instant and turn round?",
       "answer": {
         "value": 2,
-        "unit": "m/s²",
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "(8-2)/3",
+      "check": "4/2",
       "hints": [
-        "The gradient of a velocity–time graph is the acceleration.",
-        "Read the acceleration from the model.",
-        "It shows a = 2.00 m/s².",
-        "So the gradient is 2 m/s²: the velocity rises by 2 m/s every second."
+        "When the cart stops for an instant, its velocity is zero.",
+        "Zero velocity is where the velocity graph crosses the time axis.",
+        "The velocity starts at $-4$ m/s and rises by 2 m/s every second.",
+        "It reaches zero after $4 \\div 2 = 2$ s, where the position graph has its lowest point."
       ],
-      "solution": "The gradient of a velocity–time graph is the acceleration, which the model shows as 2.00 m/s².",
+      "solution": "The velocity graph crosses the time axis at 2 s. The position graph is at its lowest point then.",
       "day": 3,
       "usesModel": true
     },
@@ -2224,20 +2224,20 @@
       "difficulty": 2,
       "topic": "kin.graphs",
       "outcome": "o4",
-      "prompt": "With the same settings, the cart's velocity–time graph is a straight line from the origin. What is the area under it from 0 to 3 s, and so how far does the cart travel in those 3 s?",
+      "prompt": "Keep the same settings. The shaded area on the velocity graph has one part below the axis and one part above. What distance does the cart travel altogether in the 4 s?",
       "answer": {
-        "value": 9,
+        "value": 8,
         "unit": "m",
         "tolerance": 0.02
       },
-      "check": "0.5*3*((8-2)/3*3)",
+      "check": "0.5*2*4+0.5*2*4",
       "hints": [
-        "At 3 s the velocity is $2 \\times 3 = 6$ m/s.",
-        "The area under the line is a triangle with base 3 s and height 6 m/s.",
-        "Area $= \\tfrac12 \\times 3 \\times 6$.",
-        "Area $= 9$ m, so the cart travels 9 m."
+        "Each part is a triangle: area $= \\tfrac12 \\times$ base $\\times$ height.",
+        "Below the axis: $\\tfrac12 \\times 2 \\times 4 = 4$ m, going backwards.",
+        "Above the axis: another 4 m, coming forwards again.",
+        "Distance counts both: $4 + 4 = 8$ m. (The displacement is $4 - 4 = 0$.)"
       ],
-      "solution": "The graph reaches $2 \\times 3 = 6$ m/s at 3 s; the triangle's area is $\\tfrac12 \\times 3 \\times 6 = 9$ m, the displacement.",
+      "solution": "4 m back and 4 m forwards again: a distance of 8 m, with a displacement of zero.",
       "day": 3,
       "usesModel": true
     },
@@ -3161,14 +3161,21 @@
     }
   ],
   "prediction": {
-    "control": "push",
-    "setup": "Picture the cart's velocity–time graph as it runs. You will increase the push while friction and mass stay the same.",
-    "explain": "A bigger push gives a bigger net force and so a bigger acceleration. On the velocity–time graph that shows as a steeper straight line, because gradient $= a$: here it rises from about 0.67 to 2.0 m/s².",
-    "look": "The cart speeds up steadily, so its velocity–time graph is a straight line. The reading under the model shows the gradient of that line, which equals the acceleration.",
-    "output": "vtgrad",
-    "caption": "Steady acceleration makes a straight velocity–time graph, and its gradient is the acceleration.",
-    "from": 5,
-    "to": 9
+    "control": "a",
+    "setup": "The cart starts at 4 m/s. At first it speeds up by 1 m/s every second. You will change that, so that it slows down by 1 m/s every second instead. Picture the shape under its velocity–time graph.",
+    "explain": "At first the velocity graph slopes up from 4 to 8 m/s: the area under it is $\\tfrac12 (4 + 8) \\times 4 = 24$ m. With an acceleration of $-1$ m/s² it slopes down from 4 m/s to zero, and the area is only $\\tfrac12 \\times 4 \\times 4 = 8$ m. That area is the displacement, so the cart gets a third as far. It still moves forwards the whole time: the line slopes down but never goes below the axis.",
+    "look": "The cart leaves a dot on the track every second. On the position graph, the dashed line is the tangent, whose gradient is the velocity. On the velocity graph, the area under the line is shaded.",
+    "output": "area",
+    "caption": "The gradient of one graph is the height of the other; the shaded area is the displacement.",
+    "from": 1,
+    "to": -1,
+    "set": {
+      "u": 4
+    },
+    "show": [
+      "u",
+      "a"
+    ]
   },
   "investigation": {
     "question": "How does a toy car's position change as it rolls down a ramp and then along the floor?",

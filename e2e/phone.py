@@ -86,6 +86,11 @@ with sync_playwright() as pw:
         check(fp.locator('[data-pu-prob]').count() > 0, f'{tag} after a single first visit, Grade 9 lessons work offline')
         fresh.close()
 
+        # Motion graphs: on a phone the two graphs are stacked, so their numbers stay big enough to read.
+        pg.evaluate("setYear('g9'); jump(5,3,'class')"); pg.wait_for_timeout(500)
+        cv = pg.evaluate("(()=>{const c=document.querySelector('#simCanvas'),r=c.getBoundingClientRect();return {tall:r.height>r.width,ratio:Math.abs(r.height/r.width-c.height/c.width),px:13*r.width/480}})()")
+        check(cv['tall'] and cv['ratio'] < 0.02 and cv['px'] >= 8, f'{tag} the motion graphs use their taller phone layout {cv}')
+
         # Motion-sensor lab (turntable): permission on iPhone, readings, result
         pg.evaluate("navigate('labs')"); pg.wait_for_timeout(200)
         pg.click('[data-labs-tab="sensors"]'); pg.wait_for_timeout(200)

@@ -179,6 +179,15 @@ if (has('content/weeks')) {
         if ((pr.from === undefined) !== (pr.to === undefined)) err(where, 'prediction needs both "from" and "to", or neither');
         for (const k of ['from', 'to']) if (pr[k] !== undefined && (pr[k] < row[2] || pr[k] > row[3])) err(where, `prediction ${k} ${pr[k]} is outside the slider range ${row[2]}–${row[3]}`);
         if (pr.from !== undefined && pr.from === pr.to) err(where, 'prediction from and to are the same');
+        for (const [k, v] of Object.entries(pr.set || {})) {
+          const r = simControls[sim].find(r => r[0] === k);
+          if (!r || k === pr.control) err(where, `prediction sets "${k}", which is not another slider of the ${sim} animation`);
+          else if (v < r[2] || v > r[3]) err(where, `prediction sets ${k} to ${v}, outside its slider range ${r[2]}–${r[3]}`);
+        }
+        if (pr.show) {
+          for (const k of pr.show) if (!simControls[sim].some(r => r[0] === k)) err(where, `prediction shows "${k}", which is not a slider of the ${sim} animation`);
+          if (!pr.show.includes(pr.control)) err(where, `prediction hides its own slider "${pr.control}"`);
+        }
         if (!pr.look) warn(where, 'prediction has no "look" text describing the animation');
         if (!pr.caption) warn(where, 'prediction has no "caption" line for the animation');
         else if (/[$\\]/.test(pr.caption)) err(where, 'the animation caption cannot show TeX: write it as plain text');

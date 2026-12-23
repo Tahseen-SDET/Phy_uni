@@ -4,7 +4,7 @@ import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templat
 import * as store from './core/store.js';
 import { tex } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
-import { enhanceLab, applyLock, readoutFor, captionFor } from './features/predictLab.js';
+import { enhanceLab, applyLock, readoutFor, captionFor, presetFor, showsControl } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
 import { renderLabs } from './features/labsView.js';
 import { renderExams } from './features/exams.js';
@@ -49,6 +49,8 @@ const PU = window.PU = {
   tutor, family, sync, problemSets,
   simReadout: readoutFor,
   simCaption: captionFor,
+  simPreset: presetFor,
+  simShows: showsControl,
   ensureTemplates, templatesReady,
   // This week has a pack (loaded or still downloading), so the template quick check is not built.
   weekHasPack: () => !!visibleIndexed(state.year, state.week) || unwrittenSlot(state.year, state.week)

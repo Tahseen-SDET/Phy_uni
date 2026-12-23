@@ -92,4 +92,23 @@ describe('prediction quantities', () => {
     expect(f('heat', 'expand', { hot: 90 })).toBeCloseTo(0.84);
     expect(outputFor('motion', null).name).toBe('acceleration');
   });
+  it('live motion graphs: distance, displacement, turning point, area and relative velocity', () => {
+    const f = (id, u, a, obs = 0) => outputFor('graphs', id).f({ u, a, obs });
+    expect([f('dist', 3, 0), f('dist', -3, 0)]).toEqual([12, 12]);          // C1: same distance either way…
+    expect([f(null, 3, 0), f(null, -3, 0)]).toEqual([12, -12]);             // …opposite displacements
+    expect([f('far', 4, -2), f('far', 8, -2)]).toEqual([4, 16]);            // C2: twice the velocity, four times as far
+    expect([f('area', 4, 1), f('area', 4, -1)]).toEqual([24, 8]);           // C3: the area under the velocity graph
+    expect([f('rel', 4, 0, 1), f('rel', 4, 0, 6)]).toEqual([3, -2]);        // A3: as seen by the jogger
+    expect(f('dist', 4, -2)).toBe(8);                                       // out 4 m and back 4 m
+    expect(f('dist', -4, 2)).toBe(8);
+    expect(f(null, 4, -2)).toBe(0);
+    expect(f('far', 5, 1)).toBe(28);                                        // never turns: the end of the run is farthest
+    expect(f('far', -4, 0.5)).toBe(0);                                      // never gets in front of the start
+    // The closed forms agree with adding up the velocity in small steps, for every slider setting.
+    for (let u = -6; u <= 10; u++) for (let a = -3; a <= 3; a += 0.5) {
+      let x = 0, d = 0, far = 0; const n = 4000, dt = 4 / n;
+      for (let i = 0; i < n; i++) { const v = u + a * (i + 0.5) * dt; x += v * dt; d += Math.abs(v) * dt; far = Math.max(far, x); }
+      expect(Math.abs(f(null, u, a) - x) + Math.abs(f('dist', u, a) - d) + Math.abs(f('far', u, a) - far), `u=${u} a=${a}`).toBeLessThan(0.01);
+    }
+  });
 });
