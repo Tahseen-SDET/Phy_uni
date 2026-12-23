@@ -1,8 +1,11 @@
 """Grade 9 packs for the new slots of the main path, which reuse no older pack. Each takes its slot's code as its id
 (g9-c12, ...), so its unit file passes the code instead of a first week number."""
 from g9a01 import A1   # A1 Units, conversions and significant figures (stage 4d)
+from g9a06 import A6   # A6 Springs and elastic energy (stage 4d)
+from g9a07 import A7   # A7 Turning forces, moments and centre of gravity (stage 4d)
+from g9a08 import A8   # A8 Wheel and axle, gears, efficiency and tension (stage 4d)
 from g9c12 import C12   # C12 Levers and mechanical advantage (stage 4c)
 from g9c13 import C13   # C13 Pulleys and inclined planes (stage 4c)
 from g9c16 import C16   # C16 Energy from the Sun: the spectrum, uneven heating and winds (stage 4c)
 
-PACKS = [A1, C12, C13, C16]
+PACKS = [A1, A6, A7, A8, C12, C13, C16]

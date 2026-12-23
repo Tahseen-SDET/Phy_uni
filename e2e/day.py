@@ -92,6 +92,7 @@ with sync_playwright() as pw:
     check(pg.evaluate("document.querySelector('#view-class [data-param=\"friction\"]').value") == '3', 'the friction slider starts at the value the question names')
     check(pg.evaluate("[...document.querySelectorAll('#view-class .sim-shell [data-param]')].every(i=>i.disabled)"), 'the sliders are locked until a prediction is made')
     check('What the physics says' not in pg.inner_text('#view-class'), 'the explanation is not shown before the test')
+    check('make your prediction' in pg.evaluate("PU.simCaption()"), 'before the prediction is locked in, the caption does not give the answer away')
     pg.click('[data-pu-pchoice="down"]'); pg.click('[data-pu-plock]'); pg.wait_for_timeout(250)
     check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=0'), 'locking in the prediction ticks the Hook step')
     check(pg.locator('#puStage-learn .pu-predict').count() == 1 and 'You predicted the resultant force on the cart would decrease' in pg.inner_text('#puStage-hook'), 'once locked, the card moves beside the model and the Hook keeps a summary')
@@ -105,7 +106,8 @@ with sync_playwright() as pw:
 
     # ---- every week's Day 3 prediction runs and gives the intended answer ----
     expected = {NEW[o]: v for o, v in {5: 'down', 6: 'up', 7: 'down', 8: 'down', 9: 'up', 10: 'down', 11: 'up', 12: 'down', 18: 'same', 22: 'down', 23: 'up', 33: 'down', 35: 'same', 1: 'down', 2: 'up', 13: 'down', 15: 'down', 24: 'down', 34: 'down', 36: 'down', 32: 'up', 27: 'up'}.items()}
-    expected.update({CODE['A1']: 'down', CODE['C12']: 'down', CODE['C13']: 'down', CODE['C16']: 'up'})   # new-slot weeks: swings in a minute, lever effort arm, pulley strands, the Sun's height
+    expected.update({CODE['A1']: 'down', CODE['C12']: 'down', CODE['C13']: 'down', CODE['C16']: 'up',
+                     CODE['A6']: 'down', CODE['A7']: 'down', CODE['A8']: 'down'})   # new-slot weeks: swings in a minute, lever effort arm, pulley strands, the Sun's height; a stiffer spring's energy, the resultant moment, a pulley's mechanical advantage with friction
     got = {3: 'down'}; broken = []; questions = {q}   # C1 (week 3) was tested above
     for w in [x for x in PACKED if x != 3]:
         pg.evaluate(f"jump({w},3,'class')"); pg.wait_for_timeout(120)

@@ -1,0 +1,2455 @@
+{
+  "id": "g9-a7",
+  "year": "g9",
+  "week": 24,
+  "title": "Turning forces, moments and centre of gravity",
+  "unit": "Machines and turning forces",
+  "code": "A7",
+  "sim": "moments",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "dyn.moments",
+    "dyn.cog"
+  ],
+  "prerequisites": [
+    "en.levers",
+    "dyn.balanced"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate the moment of a force, force × perpendicular distance from the pivot, and say which way it turns."
+    },
+    {
+      "id": "o2",
+      "text": "I can use the principle of moments to find the force or the distance that balances a beam."
+    },
+    {
+      "id": "o3",
+      "text": "I can say what an object's centre of gravity is, and include a beam's own weight in a moments calculation."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain the two conditions for equilibrium and use them to find the pushes from two supports."
+    }
+  ],
+  "hook": {
+    "question": "Sit upright on a chair with your feet flat on the floor in front of you and your arms folded. Now try to stand up without leaning forward. Why can't you do it?",
+    "reveal": "Your weight acts at your centre of gravity, somewhere near your stomach. When you sit upright that point is behind your feet, so as soon as you lift off, your weight turns you backwards about your feet and you sit down again. Leaning forward moves your centre of gravity over your feet, and then you can stand."
+  },
+  "coreIdea": "The turning effect of a force is its **moment**: force × perpendicular distance from the pivot, in newton metres (N m). A beam balances when the clockwise moments equal the anticlockwise moments: the **principle of moments**. An object's whole weight seems to act at one point, its **centre of gravity**. An object is in **equilibrium** when there is no resultant force on it *and* no resultant moment.",
+  "explanation": [
+    "Moment = force × perpendicular distance from the pivot, in N m.",
+    "A force whose line passes through the pivot has no moment.",
+    "Principle of moments: when balanced, total clockwise moment = total anticlockwise moment.",
+    "An object's weight acts at its centre of gravity: the middle of a uniform beam.",
+    "Equilibrium needs both: no resultant force and no resultant moment."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{moment} = F \\times d",
+      "meaning": "Force × perpendicular distance from the pivot, in N m."
+    },
+    {
+      "tex": "F_1 d_1 = F_2 d_2",
+      "meaning": "Principle of moments for a beam with one force on each side."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "The heavier side of a beam always goes down.",
+      "whyWrong": "It is the moment that counts, not the weight alone. A 4 N weight 1.0 m from the pivot (4 N m) beats a 10 N weight at 0.3 m (3 N m)."
+    },
+    {
+      "id": "m2",
+      "claim": "An object's centre of gravity is always inside its material.",
+      "whyWrong": "The centre of gravity of a ring, a horseshoe or a hollow ball is in the empty space inside it."
+    },
+    {
+      "id": "m3",
+      "claim": "If the forces on an object add up to zero, it must be in equilibrium.",
+      "whyWrong": "Equal and opposite forces on different lines still turn an object. Equilibrium also needs the moments to balance."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "The turning effect of a force",
+      "text": "Push a door near its hinges and it barely moves; push at the handle and it swings easily. A force can turn an object about a **pivot**, and its turning effect depends on how big it is *and* how far from the pivot it acts. This turning effect is the **moment** of the force: moment = force × perpendicular distance from the pivot, measured in **newton metres** (N m). A moment can be **clockwise** or **anticlockwise**.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1.2,
+          -1.6,
+          5.2,
+          2.3
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4.2,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 8
+          },
+          {
+            "circle": [
+              0,
+              0,
+              0.55
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "dot": [
+              0,
+              0
+            ],
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                4.0,
+                1.9
+              ],
+              [
+                4.0,
+                0.15
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "30 N",
+            "at": [
+              4.2,
+              1.3
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                0,
+                -1.0
+              ],
+              [
+                4.0,
+                -1.0
+              ]
+            ],
+            "c": 1,
+            "label": "0.25 m",
+            "at": "mid",
+            "dy": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                -0.6
+              ],
+              [
+                0,
+                -1.2
+              ]
+            ],
+            "c": 1,
+            "w": 1.5
+          },
+          {
+            "text": "pivot",
+            "at": [
+              -0.1,
+              0.9
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A spanner on a nut. The nut is the pivot. A 30 N force pushes straight down on the end of the handle, 0.25 m from the nut.",
+        "caption": "The force and the distance to the pivot are at right angles.",
+        "w": 310,
+        "h": 150
+      }
+    },
+    {
+      "heading": "The perpendicular distance",
+      "text": "The distance that counts is measured from the pivot, at right angles to the line of the force. A 30 N push straight down on a level spanner 0.25 m long has a moment of $30 \\times 0.25 = 7.5$ N m. Push along the handle, straight at the nut, and nothing turns: the line of the force passes through the pivot, so the distance is zero. A newton metre isn't a joule, although both come from force × distance. In work the distance is *along* the force; in a moment it is at *right angles* to it."
+    },
+    {
+      "heading": "The principle of moments",
+      "text": "When an object is balanced, the total clockwise moment about any pivot equals the total anticlockwise moment. This is the **principle of moments**, and week 22's lever rule is one use of it. A small force can balance a big one if it acts further out. Below, a 6 N weight hangs 0.4 m to the left of the pivot, giving 2.4 N m anticlockwise. Find different ways to balance it.",
+      "explore": {
+        "params": [
+          {
+            "id": "w",
+            "label": "Right weight",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": "N"
+          },
+          {
+            "id": "d",
+            "label": "Right distance",
+            "min": 0.2,
+            "max": 1.0,
+            "step": 0.1,
+            "value": 0.4,
+            "unit": "m"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -5.0,
+            -4.0,
+            5.0,
+            1.6
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  "=-4.4*cos(max(-9,min(9,6*(2.4-w*d))))",
+                  "=-4.4*sin(max(-9,min(9,6*(2.4-w*d))))"
+                ],
+                [
+                  "=4.4*cos(max(-9,min(9,6*(2.4-w*d))))",
+                  "=4.4*sin(max(-9,min(9,6*(2.4-w*d))))"
+                ]
+              ],
+              "c": 4,
+              "w": 6
+            },
+            {
+              "line": [
+                [
+                  0,
+                  -0.1
+                ],
+                [
+                  -0.4,
+                  -1.5
+                ],
+                [
+                  0.4,
+                  -1.5
+                ],
+                [
+                  0,
+                  -0.1
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "arrow": [
+                [
+                  "=-1.6*cos(max(-9,min(9,6*(2.4-w*d))))",
+                  "=-1.6*sin(max(-9,min(9,6*(2.4-w*d))))"
+                ],
+                [
+                  "=-1.6*cos(max(-9,min(9,6*(2.4-w*d))))",
+                  "=-1.6*sin(max(-9,min(9,6*(2.4-w*d))))-1.5"
+                ]
+              ],
+              "c": 1
+            },
+            {
+              "text": "6 N",
+              "at": [
+                "=-1.6*cos(max(-9,min(9,6*(2.4-w*d))))",
+                "=-1.6*sin(max(-9,min(9,6*(2.4-w*d))))-2.05"
+              ],
+              "c": 1
+            },
+            {
+              "arrow": [
+                [
+                  "=4*d*cos(max(-9,min(9,6*(2.4-w*d))))",
+                  "=4*d*sin(max(-9,min(9,6*(2.4-w*d))))"
+                ],
+                [
+                  "=4*d*cos(max(-9,min(9,6*(2.4-w*d))))",
+                  "=4*d*sin(max(-9,min(9,6*(2.4-w*d))))-0.25*w"
+                ]
+              ],
+              "c": 2
+            },
+            {
+              "text": "{w} N",
+              "at": [
+                "=4*d*cos(max(-9,min(9,6*(2.4-w*d))))",
+                "=4*d*sin(max(-9,min(9,6*(2.4-w*d))))-0.25*w-0.55"
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "A beam on a pivot. A 6 N weight pulls down 0.4 m to the left; the chosen weight pulls down at the chosen distance to the right. The beam tilts towards the side with the bigger moment and is level when both are 2.4 N m.",
+          "w": 340,
+          "h": 190
+        },
+        "readout": [
+          {
+            "label": "Anticlockwise moment",
+            "expr": "2.4",
+            "unit": "N m"
+          },
+          {
+            "label": "Clockwise moment",
+            "expr": "w*d",
+            "unit": "N m"
+          }
+        ],
+        "title": "Balance the beam",
+        "text": "The beam is level only when the two moments are equal."
+      }
+    },
+    {
+      "heading": "Centre of gravity",
+      "text": "Gravity pulls on every part of an object, but the pulls add up to one weight that seems to act at a single point, the **centre of gravity**. For a uniform rule it is at the middle, which is why the rule balances there on one finger. For a hammer it is close to the heavy head. For a ring it is at the centre, where there is no metal at all. If the pivot isn't under the centre of gravity, the object's own weight has a moment too, and you must count it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -1.9,
+          8.6,
+          1.9
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "line": [
+              [
+                3.0,
+                -0.08
+              ],
+              [
+                2.6,
+                -0.7799999999999999
+              ],
+              [
+                3.4,
+                -0.7799999999999999
+              ],
+              [
+                3.0,
+                -0.08
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "dot": [
+              4,
+              0
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                4.0,
+                -0.1
+              ],
+              [
+                4.0,
+                -1.6
+              ]
+            ],
+            "c": 3
+          },
+          {
+            "text": "rule's weight",
+            "at": [
+              4.35,
+              -1.3
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                1.0,
+                1.7
+              ],
+              [
+                1.0,
+                0.12
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "load",
+            "at": [
+              1.2,
+              1.3
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                3.0,
+                0.65
+              ],
+              [
+                4.0,
+                0.65
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                3.0,
+                0.65
+              ],
+              [
+                1.0,
+                0.65
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "centre of gravity",
+            "at": [
+              5.7,
+              0.55
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A uniform rule balanced on a pivot to the left of its middle. The rule's weight acts at its middle, just to the right of the pivot, and a small load further out on the left balances it.",
+        "caption": "All of the rule's weight acts at its centre of gravity, so it has a moment about an off-centre pivot.",
+        "w": 330,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Equilibrium",
+      "text": "An object at rest that stays at rest is in **equilibrium**. Two things must be true. First, there is no resultant force, so it doesn't start to move off. Second, there is no resultant moment about any point, so it doesn't start to turn. You need both: push the two ends of a ruler with equal forces in opposite directions and the forces cancel, but the ruler spins. For a plank on two supports, the upward pushes add up to the total weight, and taking moments about one support gives the push from the other.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.9,
+          -2.3,
+          8.5,
+          2.6
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                7.6,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "arrow": [
+              [
+                0.3,
+                -1.9
+              ],
+              [
+                0.3,
+                -0.12
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                7.3,
+                -1.9
+              ],
+              [
+                7.3,
+                -0.12
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "text": "push from A",
+            "at": [
+              0.55,
+              -1.5
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "push from B",
+            "at": [
+              7.05,
+              -1.5
+            ],
+            "c": 1,
+            "anchor": "end"
+          },
+          {
+            "dot": [
+              3.8,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                3.8,
+                2.3
+              ],
+              [
+                3.8,
+                0.14
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "weight",
+            "at": [
+              4.05,
+              1.7
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A plank resting on two supports, A and B, at its ends. The plank's weight acts down at its middle; each support pushes up with half the weight.",
+        "caption": "In equilibrium the upward pushes add up to the weight, and the moments about any point balance.",
+        "w": 330,
+        "h": 160
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A tight nut",
+      "situation": "You push down with 30 N on a level spanner, 0.25 m from the nut. What is the moment? The nut needs 18 N m to turn. How far from the nut should you push with 60 N?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use moment = force × distance, then rearrange it to find a distance."
+        },
+        {
+          "kind": "solve",
+          "text": "Moment $= 30 \\times 0.25 = 7.5$ N m, clockwise. Not enough."
+        },
+        {
+          "kind": "choose",
+          "text": "For 18 N m with 60 N: $60 \\times d = 18$."
+        },
+        {
+          "kind": "solve",
+          "text": "$d = 18/60 = 0.30$ m."
+        },
+        {
+          "kind": "check",
+          "text": "Twice the force with a slightly longer distance gives a bit more than twice 7.5 N m. Sensible."
+        }
+      ],
+      "answer": "7.5 N m; 0.30 m from the nut",
+      "commonSlip": "Dividing the force by the distance."
+    },
+    {
+      "title": "A tower crane",
+      "situation": "A tower crane lifts a 20 000 N load at a distance of 30 m from its tower. The counterweight on the other side is 6.0 m from the tower. How heavy must it be to balance the load? Ignore the weight of the crane's arm.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Treat the tower as the pivot and make the two moments equal."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark each force and its distance.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -2.6,
+              -2.6,
+              8.4,
+              1.9
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -2.0,
+                    0
+                  ],
+                  [
+                    8.0,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 5
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    -2.4
+                  ]
+                ],
+                "c": 4,
+                "w": 6
+              },
+              {
+                "arrow": [
+                  [
+                    7.6,
+                    -0.1
+                  ],
+                  [
+                    7.6,
+                    -1.5
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "text": "20 000 N",
+                "at": [
+                  7.2,
+                  -1.1
+                ],
+                "c": 2,
+                "anchor": "end"
+              },
+              {
+                "arrow": [
+                  [
+                    -1.6,
+                    -0.1
+                  ],
+                  [
+                    -1.6,
+                    -2.3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "text": "?",
+                "at": [
+                  -2.1,
+                  -1.4
+                ],
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0.6
+                  ],
+                  [
+                    7.6,
+                    0.6
+                  ]
+                ],
+                "c": 2,
+                "label": "30 m",
+                "at": "mid",
+                "dy": 0,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0.6
+                  ],
+                  [
+                    -1.6,
+                    0.6
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              },
+              {
+                "text": "6.0 m",
+                "at": [
+                  -0.9,
+                  1.0
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A crane's arm on its tower. The load pulls down 30 m to the right of the tower, and the counterweight pulls down 6.0 m to the left.",
+            "w": 320,
+            "h": 150
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "$W \\times 6.0 = 20\\,000 \\times 30 = 600\\,000$ N m."
+        },
+        {
+          "kind": "solve",
+          "text": "$W = 600\\,000/6.0 = 100\\,000$ N."
+        },
+        {
+          "kind": "check",
+          "text": "The counterweight is five times nearer, so it must be five times heavier. Correct."
+        }
+      ],
+      "answer": "100 000 N",
+      "commonSlip": "Putting the lighter weight on the shorter side."
+    },
+    {
+      "title": "A plank with its own weight",
+      "situation": "A uniform plank 2.0 m long weighs 60 N. It rests on a pivot 0.40 m from its left end. What downward force on the left end keeps it level?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Put the plank's weight at its middle, then balance the moments about the pivot."
+        },
+        {
+          "kind": "choose",
+          "text": "The middle is 1.0 m from the left end, so it is $1.0 - 0.40 = 0.60$ m to the right of the pivot."
+        },
+        {
+          "kind": "choose",
+          "text": "Clockwise: $60 \\times 0.60 = 36$ N m. Anticlockwise: $F \\times 0.40$."
+        },
+        {
+          "kind": "solve",
+          "text": "$F = 36/0.40 = 90$ N."
+        },
+        {
+          "kind": "check",
+          "text": "The force acts nearer the pivot than the weight does, so it must be bigger than 60 N. It is."
+        }
+      ],
+      "answer": "90 N",
+      "commonSlip": "Leaving out the plank's own weight, or measuring from the end of the plank instead of the pivot."
+    },
+    {
+      "title": "A painter on a plank",
+      "situation": "A uniform 3.0 m plank weighs 120 N and rests on supports A and B at its ends. A 600 N painter stands 1.0 m from A. How hard does each support push up?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Take moments about A, so that the push from A drops out. Then use: total up = total down."
+        },
+        {
+          "kind": "choose",
+          "text": "Clockwise about A: $120 \\times 1.5 + 600 \\times 1.0 = 780$ N m. Anticlockwise: $B \\times 3.0$."
+        },
+        {
+          "kind": "solve",
+          "text": "$B = 780/3.0 = 260$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "Total down is 720 N, so $A = 720 - 260 = 460$ N."
+        },
+        {
+          "kind": "check",
+          "text": "The painter is nearer A, so A pushes harder. Correct."
+        }
+      ],
+      "answer": "460 N from A; 260 N from B",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-a7-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.moments",
+          "outcome": "o4",
+          "prompt": "Finish the calculation: how hard does support A push up?",
+          "answer": {
+            "value": 460,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "120+600-260",
+          "hints": [
+            "The plank is in equilibrium, so there is no resultant force.",
+            "Total down: $120 + 600 = 720$ N.",
+            "$A + 260 = 720$.",
+            "460 N."
+          ],
+          "solution": "$A = 720 - 260 = 460$ N."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-a7-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "A 12 N force acts at right angles to a lever, 0.40 m from its pivot. What is its moment?",
+      "answer": {
+        "value": 4.8,
+        "unit": "N m",
+        "tolerance": 0.02
+      },
+      "check": "12*0.4",
+      "hints": [
+        "Moment = force × perpendicular distance.",
+        "$12 \\times 0.40$.",
+        "4.8.",
+        "4.8 N m."
+      ],
+      "solution": "$12 \\times 0.40 = 4.8$ N m.",
+      "day": 1
+    },
+    {
+      "id": "g9-a7-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "A nut needs a moment of 18 N m to loosen it. Your spanner is 0.20 m long. What force must you use at its end?",
+      "answer": {
+        "value": 90,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "18/0.2",
+      "hints": [
+        "Force = moment ÷ distance.",
+        "$18/0.20$.",
+        "90.",
+        "90 N."
+      ],
+      "solution": "$F = 18/0.20 = 90$ N.",
+      "day": 1
+    },
+    {
+      "id": "g9-a7-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "You push a door with a steady 20 N. Where should you push to open it most easily?",
+      "options": [
+        {
+          "text": "At the edge furthest from the hinges",
+          "correct": true,
+          "feedback": "Yes: the longest distance gives the biggest moment."
+        },
+        {
+          "text": "Half-way between the hinges and the edge",
+          "feedback": "That gives half the moment."
+        },
+        {
+          "text": "As close to the hinges as you can",
+          "feedback": "A short distance gives a tiny moment."
+        },
+        {
+          "text": "Anywhere: 20 N is 20 N",
+          "feedback": "The force is the same, but its moment isn't."
+        }
+      ],
+      "hints": [
+        "What does the turning effect depend on?",
+        "The force and its distance from the pivot.",
+        "Where is the pivot of a door?",
+        "At the hinges, so push as far from them as you can."
+      ],
+      "solution": "Furthest from the hinges: the biggest distance gives the biggest moment.",
+      "day": 1
+    },
+    {
+      "id": "g9-a7-p4",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "Dev finds the moment of a 50 N push at the end of a 20 cm spanner. Which line is wrong?",
+      "lines": [
+        "Moment = force × distance.",
+        "The force is 50 N and the distance is 20 cm.",
+        "So the moment is $50 \\times 20 = 1000$ N m.",
+        "It turns the nut clockwise."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 mixes units. In metres the distance is 0.20 m, so the moment is $50 \\times 0.20 = 10$ N m.",
+      "hints": [
+        "What unit goes with N m?",
+        "Metres.",
+        "What is 20 cm in metres?",
+        "0.20 m, so the moment is 10 N m, not 1000."
+      ],
+      "solution": "Line 3: change 20 cm to 0.20 m first. The moment is 10 N m.",
+      "day": 1
+    },
+    {
+      "id": "g9-a7-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "Explain why a door's handle is put on the edge furthest from the hinges, and why pushing a door edge-on, straight towards its hinges, doesn't open it.",
+      "model": "The hinges are the pivot. The moment of a push is the force times its perpendicular distance from the hinges, so a handle far from the hinges gives a big moment from a small push. If you push edge-on, the line of your force goes straight through the hinges. Its perpendicular distance from the pivot is zero, so it has no moment, and the door doesn't turn however hard you push.",
+      "rubric": [
+        "Names the hinges as the pivot.",
+        "Says moment = force × perpendicular distance.",
+        "Says a bigger distance needs a smaller force.",
+        "Says a force through the pivot has zero distance, so no moment."
+      ],
+      "hints": [
+        "Where is the pivot?",
+        "How does the moment depend on the distance?",
+        "Where does the line of an edge-on push go?",
+        "Through the hinges: what is its distance from them?"
+      ],
+      "solution": "A big distance gives a big moment; a force through the hinges has no distance, so no moment.",
+      "day": 1
+    },
+    {
+      "id": "g9-a7-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "The graph shows the moment of one steady force at different distances from a pivot. How big is the force?",
+      "answer": {
+        "value": 25,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "10/0.4",
+      "hints": [
+        "Moment = force × distance, so the force is the gradient.",
+        "Pick a point far along the line, such as (0.40 m, 10 N m).",
+        "$10/0.40$.",
+        "25 N."
+      ],
+      "solution": "Gradient $= 10/0.40 = 25$ N.",
+      "day": 1,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 0.5,
+          "label": "distance (m)",
+          "step": 0.1
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "label": "moment (N m)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0.48,
+                12
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "points": [
+              [
+                0.08,
+                2
+              ],
+              [
+                0.16,
+                4
+              ],
+              [
+                0.24,
+                6
+              ],
+              [
+                0.32,
+                8
+              ],
+              [
+                0.4,
+                10
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Moment against distance from the pivot: a straight line from the origin through (0.40, 10).",
+        "w": 310,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-a7-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "Asha pushes a gate with 60 N at 1.2 m from its hinges. Ben pushes back on the other side with 90 N at 0.70 m from the hinges. What is the size of the resultant moment?",
+      "answer": {
+        "value": 9,
+        "unit": "N m",
+        "tolerance": 0.02
+      },
+      "check": "60*1.2-90*0.7",
+      "hints": [
+        "Find each moment.",
+        "Asha: $60 \\times 1.2 = 72$ N m.",
+        "Ben: $90 \\times 0.70 = 63$ N m the other way.",
+        "$72 - 63 = 9$ N m: Asha's way."
+      ],
+      "solution": "$72 - 63 = 9$ N m, so the gate moves the way Asha is pushing, though Ben pushes harder.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-a7-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o2",
+      "prompt": "A 6.0 N weight hangs 0.30 m to the left of a beam's pivot. How far to the right must a 4.5 N weight hang to balance it?",
+      "answer": {
+        "value": 0.4,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "6*0.3/4.5",
+      "hints": [
+        "Make the moments equal.",
+        "$4.5 \\times d = 6.0 \\times 0.30 = 1.8$.",
+        "$d = 1.8/4.5$.",
+        "0.40 m."
+      ],
+      "solution": "$d = 1.8/4.5 = 0.40$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-a7-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o2",
+      "prompt": "A small crane lifts a 15 000 N load 24 m from its tower. Its counterweight is 8.0 m from the tower. How heavy must the counterweight be?",
+      "answer": {
+        "value": 45000,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "15000*24/8",
+      "hints": [
+        "The tower is the pivot.",
+        "$W \\times 8.0 = 15\\,000 \\times 24$.",
+        "$360\\,000/8.0$.",
+        "45 000 N."
+      ],
+      "solution": "$W = 360\\,000/8.0 = 45\\,000$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-a7-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o2",
+      "prompt": "A 4 N weight hangs 1.0 m to the left of a beam's pivot, and a 10 N weight hangs 0.3 m to the right. What does the beam do when you let go?",
+      "options": [
+        {
+          "text": "Its left side goes down",
+          "correct": true,
+          "feedback": "Yes: 4 N m anticlockwise beats 3 N m clockwise."
+        },
+        {
+          "text": "Its right side goes down",
+          "feedback": "The right weight is heavier, but its moment is only 3 N m.",
+          "misconception": "The heavier side of a beam always goes down."
+        },
+        {
+          "text": "It stays level",
+          "feedback": "4 N m and 3 N m aren't equal."
+        },
+        {
+          "text": "It turns right round and round",
+          "feedback": "It turns until something stops it."
+        }
+      ],
+      "hints": [
+        "Work out each moment.",
+        "Left: $4 \\times 1.0 = 4$ N m.",
+        "Right: $10 \\times 0.3 = 3$ N m.",
+        "The left moment is bigger, so the left side goes down."
+      ],
+      "solution": "Left 4 N m, right 3 N m: the left side goes down.",
+      "day": 2
+    },
+    {
+      "id": "g9-a7-p11",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.cog",
+      "outcome": "o3",
+      "prompt": "You balance a hammer across one finger. Where is your finger?",
+      "options": [
+        {
+          "text": "Close to the heavy head",
+          "correct": true,
+          "feedback": "Yes: the hammer's centre of gravity is near its head."
+        },
+        {
+          "text": "Exactly half-way along",
+          "feedback": "Only a uniform object balances at its middle."
+        },
+        {
+          "text": "Close to the end of the handle",
+          "feedback": "Most of the weight is at the other end."
+        },
+        {
+          "text": "Anywhere: it balances at every point",
+          "feedback": "It balances only with your finger under its centre of gravity."
+        }
+      ],
+      "hints": [
+        "Where must your finger be for the weight to have no moment?",
+        "Directly under the centre of gravity.",
+        "Which end of a hammer is heavier?",
+        "The head, so the centre of gravity is close to it."
+      ],
+      "solution": "Close to the head, under the centre of gravity.",
+      "day": 2
+    },
+    {
+      "id": "g9-a7-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.cog",
+      "outcome": "o3",
+      "prompt": "A uniform metre rule weighs 1.2 N. It is pivoted at the 30 cm mark. What load at the 14 cm mark balances it?",
+      "answer": {
+        "value": 1.5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "1.2*20/16",
+      "hints": [
+        "The rule's weight acts at the 50 cm mark.",
+        "That is 20 cm from the pivot; the load is $30 - 14 = 16$ cm from it.",
+        "$W \\times 16 = 1.2 \\times 20 = 24$.",
+        "$24/16 = 1.5$ N."
+      ],
+      "solution": "$W = 1.2 \\times 20/16 = 1.5$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-a7-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.cog",
+      "outcome": "o3",
+      "prompt": "A uniform plank 4.0 m long weighs 200 N. It lies on a flat roof with 1.5 m sticking out over the edge. A 500 N roofer walks out along it. How far past the edge can she go before the plank tips?",
+      "answer": {
+        "value": 0.2,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "200*(2-1.5)/500",
+      "hints": [
+        "The edge of the roof is the pivot.",
+        "The plank's middle is 2.0 m from its outer end, so it is 0.50 m inside the edge.",
+        "$500 \\times d = 200 \\times 0.50 = 100$.",
+        "$d = 0.20$ m."
+      ],
+      "solution": "$d = 100/500 = 0.20$ m: hardly a step past the edge.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-a7-p14",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o2",
+      "prompt": "In the model, hang 6 N at 0.4 m on the left and 3 N on the right. At what distance does the 3 N weight balance the beam? Check it with the principle of moments.",
+      "answer": {
+        "value": 0.8,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "6*0.4/3",
+      "hints": [
+        "Move the right-hand weight until the last pill says Balanced.",
+        "Left moment: $6 \\times 0.4 = 2.4$ N m.",
+        "$3 \\times d = 2.4$.",
+        "0.8 m, as the model shows."
+      ],
+      "solution": "$d = 2.4/3 = 0.8$ m.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-a7-p15",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "Set 8 N at 0.3 m on the left and 2 N at 0.9 m on the right. What is the size of the resultant moment?",
+      "answer": {
+        "value": 0.6,
+        "unit": "N m",
+        "tolerance": 0.02
+      },
+      "check": "8*0.3-2*0.9",
+      "hints": [
+        "Read the two moments from the pills.",
+        "Left: 2.4 N m anticlockwise.",
+        "Right: 1.8 N m clockwise.",
+        "$2.4 - 1.8 = 0.6$ N m, anticlockwise."
+      ],
+      "solution": "$2.4 - 1.8 = 0.6$ N m anticlockwise, so the left side goes down.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-a7-p16",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o4",
+      "prompt": "A plank carrying a pile of bricks weighs 900 N in all. It rests on two supports. One pushes up with 380 N. How hard does the other push?",
+      "answer": {
+        "value": 520,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "900-380",
+      "hints": [
+        "The plank is in equilibrium, so there is no resultant force.",
+        "Total up = total down.",
+        "$900 - 380$.",
+        "520 N."
+      ],
+      "solution": "$900 - 380 = 520$ N.",
+      "day": 3
+    },
+    {
+      "id": "g9-a7-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o4",
+      "prompt": "Two hands push a ruler with 10 N each, in opposite directions, one at each end. Is the ruler in equilibrium?",
+      "options": [
+        {
+          "text": "No: the forces cancel, but both of them turn it the same way",
+          "correct": true,
+          "feedback": "Yes, that's right: there is no resultant force, but there is a resultant moment."
+        },
+        {
+          "text": "Yes: the two forces are equal and opposite, so they cancel out",
+          "feedback": "They cancel as forces, but their moments add up.",
+          "misconception": "If the forces on an object add up to zero, it must be in equilibrium."
+        },
+        {
+          "text": "Yes: the ruler is light, so its weight doesn't matter",
+          "feedback": "Its weight isn't the question: the pushes turn it."
+        },
+        {
+          "text": "No: two forces on one object can never balance each other",
+          "feedback": "They can, if they act along the same line."
+        }
+      ],
+      "hints": [
+        "What is the resultant force?",
+        "Zero.",
+        "Does each push turn the ruler about its middle?",
+        "Yes, and both the same way, so there is a resultant moment."
+      ],
+      "solution": "There is no resultant force, but a resultant moment: it spins, so it isn't in equilibrium.",
+      "day": 3
+    },
+    {
+      "id": "g9-a7-p18",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.moments",
+      "outcome": "o4",
+      "prompt": "A uniform shelf 2.0 m long weighs 40 N and rests on brackets at its two ends. A 60 N box stands 0.50 m from the left end. How hard does the right bracket push up?",
+      "answer": {
+        "value": 35,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "(40*1+60*0.5)/2",
+      "hints": [
+        "Take moments about the left bracket.",
+        "Clockwise: $40 \\times 1.0 + 60 \\times 0.50 = 70$ N m.",
+        "Anticlockwise: $R \\times 2.0$.",
+        "$R = 70/2.0 = 35$ N."
+      ],
+      "solution": "$R = 70/2.0 = 35$ N.",
+      "day": 3
+    },
+    {
+      "id": "g9-a7-p19",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.moments",
+      "outcome": "o4",
+      "prompt": "Two people carry a long ladder, one at each end. A bucket of paint hangs close to the front end. Explain, using moments, who carries more of the load.",
+      "model": "The ladder is in equilibrium, so the two upward pushes add up to the weight of the ladder and the bucket. Take moments about the front person's shoulder. The bucket is close to it, so its moment is small, and the back person needs only a small extra push, acting a whole ladder's length away, to balance it. Almost all of the bucket's weight is therefore carried by the front person. The uniform ladder's own weight acts at its middle, so the two share that equally.",
+      "rubric": [
+        "Says the two pushes add up to the total weight.",
+        "Takes moments about one of the people.",
+        "Says the bucket's moment about the front person is small, because it is close.",
+        "Concludes that the front person carries more, and that the ladder's own weight is shared equally."
+      ],
+      "hints": [
+        "What must the two pushes add up to?",
+        "Take moments about the front person. Is the bucket's moment big or small?",
+        "So how hard must the back person push because of the bucket?",
+        "Hardly at all: who carries the rest?"
+      ],
+      "solution": "The front person: the bucket is close to them, so its moment about them is small and the back person needs only a small extra push.",
+      "day": 3
+    },
+    {
+      "id": "g9-a7-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.moments",
+      "outcome": "o4",
+      "prompt": "A uniform 3.0 m plank weighs 120 N and rests on supports A and B at its ends. How far from A must a 600 N painter stand for A to push up twice as hard as B?",
+      "answer": {
+        "value": 0.9,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "(3*240-120*1.5)/600",
+      "hints": [
+        "The pushes add up to 720 N, so A is 480 N and B is 240 N.",
+        "Take moments about A: $240 \\times 3.0 = 720$ N m.",
+        "$120 \\times 1.5 + 600 \\times d = 720$.",
+        "$600d = 540$, so $d = 0.90$ m."
+      ],
+      "solution": "B = 240 N. About A: $180 + 600d = 720$, so $d = 0.90$ m.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-a7-p21",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.cog",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the load's distance from the pivot (up) against the distance from the pivot to the rule's centre of gravity (across), and find the gradient of the best straight line through the origin. Multiply it by the load, 2.0 N, to get the rule's weight.",
+      "answer": {
+        "value": 0.6,
+        "unit": "",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the load's distance on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Weight × distance to the centre of gravity = load × its distance, so gradient = weight ÷ load.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}. The rule's weight is the gradient times the load of 2.0 N.",
+      "day": 4
+    },
+    {
+      "id": "g9-a7-p22",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.cog",
+      "outcome": "o3",
+      "prompt": "The rule really weighs 1.20 N. Which group's results are precise but not accurate?",
+      "options": [
+        {
+          "text": "Group B",
+          "correct": true,
+          "feedback": "Yes: its results agree closely with each other, but all are too high."
+        },
+        {
+          "text": "Group A",
+          "feedback": "Close together and close to 1.20 N: precise and accurate."
+        },
+        {
+          "text": "Group C",
+          "feedback": "Spread out: not precise."
+        },
+        {
+          "text": "None of them",
+          "feedback": "One group's results agree with each other but miss the true value."
+        }
+      ],
+      "hints": [
+        "What does precise mean?",
+        "Repeated results are close together.",
+        "What does accurate mean?",
+        "Close to the true value. Which group is close together but far from 1.20 N?"
+      ],
+      "solution": "Group B: close together, but all about 0.11 N too high, perhaps because the pivot was misread each time.",
+      "day": 4,
+      "toolkit": true,
+      "table": {
+        "columns": [
+          [
+            "Group",
+            ""
+          ],
+          [
+            "Try 1",
+            "N"
+          ],
+          [
+            "Try 2",
+            "N"
+          ],
+          [
+            "Try 3",
+            "N"
+          ]
+        ],
+        "rows": [
+          [
+            "A",
+            1.19,
+            1.21,
+            1.2
+          ],
+          [
+            "B",
+            1.31,
+            1.32,
+            1.31
+          ],
+          [
+            "C",
+            1.08,
+            1.33,
+            1.19
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g9-a7-p23",
+      "type": "multi",
+      "prompt": "A student pivots a uniform metre rule at different places and balances it with a 2.0 N load on the short side.",
+      "table": {
+        "columns": [
+          [
+            "Pivot at",
+            "cm"
+          ],
+          [
+            "Centre of gravity to pivot",
+            "cm"
+          ],
+          [
+            "Load to pivot",
+            "cm"
+          ]
+        ],
+        "rows": [
+          [
+            40.0,
+            10.0,
+            6.0
+          ],
+          [
+            35.0,
+            15.0,
+            9.1
+          ],
+          [
+            30.0,
+            20.0,
+            12.0
+          ],
+          [
+            25.0,
+            25.0,
+            15.1
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-a7-p23a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.cog",
+          "outcome": "o3",
+          "prompt": "Use the last row of the table to find the weight of the rule.",
+          "answer": {
+            "value": 1.21,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "2*15.1/25",
+          "hints": [
+            "The rule's weight acts at the 50 cm mark, 25.0 cm from the pivot.",
+            "$W \\times 25.0 = 2.0 \\times 15.1$.",
+            "$W = 30.2/25.0$.",
+            "1.2 N."
+          ],
+          "solution": "$W = 30.2/25.0 = 1.21$ N, or 1.2 N to two significant figures."
+        },
+        {
+          "id": "g9-a7-p23b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "dyn.cog",
+          "outcome": "o3",
+          "prompt": "Why does she balance the rule on its own first, before using the load?",
+          "options": [
+            {
+              "text": "To check that its centre of gravity really is at the 50 cm mark",
+              "correct": true,
+              "feedback": "Yes: a worn or chipped rule isn't quite uniform."
+            },
+            {
+              "text": "To find how much the rule weighs before the load is added on",
+              "feedback": "Balancing it at its middle doesn't tell you its weight."
+            },
+            {
+              "text": "To make the wood bend, so that it will balance more easily later on",
+              "feedback": "A bent rule would be harder to use."
+            },
+            {
+              "text": "To make sure that the pivot is strong enough to carry the rule",
+              "feedback": "The rule is light; strength isn't the problem."
+            }
+          ],
+          "hints": [
+            "Where does a uniform rule balance?",
+            "At its middle, over its centre of gravity.",
+            "What if the rule isn't quite uniform?",
+            "It balances somewhere else, and that is the point to measure from."
+          ],
+          "solution": "It shows where the centre of gravity really is, which may not be exactly 50 cm."
+        }
+      ]
+    },
+    {
+      "id": "g9-a7-p24",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "Estimate the moment you use to push open an ordinary door. You push with roughly 20 N, near the handle.",
+      "answer": {
+        "value": 16,
+        "unit": "N m",
+        "factor": 3
+      },
+      "hints": [
+        "How wide is a door?",
+        "About 0.9 m, with the handle about 0.8 m from the hinges.",
+        "$20 \\times 0.8$.",
+        "About 16 N m."
+      ],
+      "solution": "$20 \\times 0.8 \\approx 16$ N m.",
+      "day": 4
+    },
+    {
+      "id": "g9-a7-p25",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "Put these moments in order, smallest first.",
+      "items": [
+        "4 N at 0.20 m",
+        "2 N at 0.60 m",
+        "10 N at 0.15 m",
+        "5 N at 0.40 m"
+      ],
+      "hints": [
+        "Work out force × distance for each.",
+        "$4 \\times 0.20 = 0.8$ and $2 \\times 0.60 = 1.2$.",
+        "$10 \\times 0.15 = 1.5$ and $5 \\times 0.40 = 2.0$.",
+        "0.8, 1.2, 1.5, 2.0 N m."
+      ],
+      "solution": "0.8, 1.2, 1.5 and 2.0 N m: the biggest force doesn't have the biggest moment.",
+      "day": 4
+    },
+    {
+      "id": "g9-a7-p26",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o2",
+      "prompt": "A 5.0 N weight hangs 0.24 m from a pivot. What force, 0.60 m from the pivot on the other side, balances it?",
+      "answer": {
+        "value": 2,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "5*0.24/0.6",
+      "hints": [
+        "Make the moments equal.",
+        "$F \\times 0.60 = 5.0 \\times 0.24 = 1.2$.",
+        "$1.2/0.60$.",
+        "2.0 N."
+      ],
+      "solution": "$F = 1.2/0.60 = 2.0$ N.",
+      "day": 4
+    },
+    {
+      "id": "g9-a7-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "A wheel weighs 80 N and has a radius of 0.50 m. It stands against a kerb 0.20 m high. What level push at its axle just lifts it off the ground, turning it about the edge of the kerb?",
+      "answer": {
+        "value": 107,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "80*sqrt(0.5^2-0.3^2)/0.3",
+      "hints": [
+        "The edge of the kerb is the pivot. Find the perpendicular distance of each force from it.",
+        "The axle is $0.50 - 0.20 = 0.30$ m above the edge: that is the push's distance.",
+        "By Pythagoras, the weight's line passes $\\sqrt{0.50^2 - 0.30^2} = 0.40$ m from the edge.",
+        "$F \\times 0.30 = 80 \\times 0.40$, so $F = 107$ N."
+      ],
+      "solution": "$F = 80 \\times 0.40/0.30 = 107$ N: more than the wheel's weight, which is why kerbs are hard for wheelchairs.",
+      "day": 4,
+      "challenge": true,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.2,
+          -0.5,
+          3.6,
+          5.6
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -3.0,
+                0
+              ],
+              [
+                2.0,
+                0
+              ],
+              [
+                2.0,
+                1.0
+              ],
+              [
+                3.4,
+                1.0
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "circle": [
+              0,
+              2.5,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              0,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              2.0,
+              1.0
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                -2.3,
+                2.5
+              ],
+              [
+                -0.15,
+                2.5
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "push",
+            "at": [
+              -1.3,
+              2.9
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                0,
+                2.35
+              ],
+              [
+                0,
+                0.7
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "text": "80 N",
+            "at": [
+              -0.2,
+              1.3
+            ],
+            "c": 1,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                0,
+                2.5
+              ],
+              [
+                2.0,
+                1.0
+              ]
+            ],
+            "c": 4,
+            "dash": true,
+            "w": 1.5
+          },
+          {
+            "text": "0.50 m",
+            "at": [
+              1.15,
+              2.2
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "kerb",
+            "at": [
+              2.75,
+              0.45
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A wheel of radius 0.50 m standing against a kerb 0.20 m high. Its 80 N weight acts down from the axle, and a level push acts at the axle towards the kerb.",
+        "w": 260,
+        "h": 230
+      }
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-a7-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.moments",
+      "outcome": "o1",
+      "prompt": "A 25 N force acts at right angles to a spanner, 0.30 m from the nut. What is its moment?",
+      "answer": {
+        "value": 7.5,
+        "unit": "N m",
+        "tolerance": 0.02
+      },
+      "check": "25*0.3",
+      "hints": [
+        "Moment = force × perpendicular distance.",
+        "$25 \\times 0.30$.",
+        "7.5.",
+        "7.5 N m."
+      ],
+      "solution": "$25 \\times 0.30 = 7.5$ N m."
+    },
+    {
+      "id": "g9-a7-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o2",
+      "prompt": "An 8.0 N weight hangs 0.25 m to the left of a pivot. How far to the right must a 5.0 N weight hang to balance it?",
+      "answer": {
+        "value": 0.4,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "8*0.25/5",
+      "hints": [
+        "Make the moments equal.",
+        "$5.0 \\times d = 8.0 \\times 0.25 = 2.0$.",
+        "$2.0/5.0$.",
+        "0.40 m."
+      ],
+      "solution": "$d = 2.0/5.0 = 0.40$ m."
+    },
+    {
+      "id": "g9-a7-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.cog",
+      "outcome": "o3",
+      "prompt": "A uniform rule is pivoted at its 40 cm mark with nothing hanging from it. What happens when you let go?",
+      "options": [
+        {
+          "text": "The long side goes down: its weight acts at 50 cm",
+          "correct": true,
+          "feedback": "Yes: the weight has a clockwise moment about the 40 cm mark."
+        },
+        {
+          "text": "It stays level, because no loads hang from it",
+          "feedback": "The rule's own weight still has a moment."
+        },
+        {
+          "text": "The short side goes down, because it is stiffer",
+          "feedback": "Stiffness doesn't decide it: moments do."
+        },
+        {
+          "text": "It stays level, because the rule is uniform",
+          "feedback": "A uniform rule balances only at its middle."
+        }
+      ],
+      "hints": [
+        "Where does the weight of a uniform metre rule act?",
+        "At the 50 cm mark.",
+        "Is that at the pivot?",
+        "No: it is 10 cm along the long side, so that side goes down."
+      ],
+      "solution": "The rule's weight acts at 50 cm, 10 cm from the pivot on the long side, so the long side goes down."
+    },
+    {
+      "id": "g9-a7-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.moments",
+      "outcome": "o4",
+      "prompt": "What must be true for an object to be in equilibrium?",
+      "options": [
+        {
+          "text": "No resultant force on it, and no resultant moment about any point",
+          "correct": true,
+          "feedback": "Yes: it then neither starts to move off nor starts to turn."
+        },
+        {
+          "text": "No resultant force on it; its moments don't matter",
+          "feedback": "Then it could still start to spin.",
+          "misconception": "If the forces on an object add up to zero, it must be in equilibrium."
+        },
+        {
+          "text": "No forces acting on it at all, anywhere",
+          "feedback": "Forces can act, as long as they balance."
+        },
+        {
+          "text": "Its weight is exactly equal to one other single force",
+          "feedback": "There may be many forces, and their moments must balance too."
+        }
+      ],
+      "hints": [
+        "What stops an object starting to move off?",
+        "No resultant force.",
+        "What stops it starting to turn?",
+        "No resultant moment. You need both."
+      ],
+      "solution": "No resultant force and no resultant moment."
+    }
+  ],
+  "prediction": {
+    "control": "d2",
+    "setup": "A 4 N weight hangs 0.5 m to the left of the pivot. A 5 N weight hangs on the right. You will move it outwards, from 0.2 m to 0.4 m.",
+    "explain": "On the left the moment is 4 × 0.5 = 2.0 N m anticlockwise all the time. On the right it grows from 5 × 0.2 = 1.0 to 5 × 0.4 = 2.0 N m clockwise. The two now cancel, so the resultant moment falls from 1.0 N m to zero and the beam stays level.",
+    "look": "Two weights hang from a beam on a pivot. The blue and orange bars show their moments. The beam is held level for a moment, then let go.",
+    "output": "net",
+    "caption": "Moving the weight outwards raises its moment until the two moments are equal.",
+    "from": 0.2,
+    "to": 0.4
+  },
+  "investigation": {
+    "question": "How heavy is a metre rule? Find out without a balance.",
+    "independent": "Distance from the pivot to the rule's centre of gravity (cm): 5.0 to 30.0 cm",
+    "dependent": "Distance from the pivot to the 2.0 N load when the rule balances (cm)",
+    "controlled": [
+      "The same 2.0 N load",
+      "The same rule",
+      "The load's thread hanging straight down, not touching the pivot"
+    ],
+    "method": [
+      "Balance the rule on its own on a pivot, such as the edge of a triangular block. This point is its centre of gravity; it should be close to 50 cm.",
+      "Move the pivot 5.0 cm from that point. The longer side goes down.",
+      "Hang the 2.0 N load (200 g) on the shorter side with a loop of thread, and slide it until the rule balances.",
+      "Measure from the pivot to the thread.",
+      "Repeat with the pivot 10, 15, 20, 25 and 30 cm from the centre of gravity."
+    ],
+    "safety": "Keep your feet clear of the load. No metre rule? A 30 cm ruler and a coin you have weighed work too.",
+    "columns": [
+      {
+        "name": "Centre of gravity to pivot",
+        "unit": "cm"
+      },
+      {
+        "name": "Load to pivot",
+        "unit": "cm"
+      }
+    ],
+    "analysis": "Balance means weight × (centre of gravity to pivot) = 2.0 N × (load to pivot). So a graph of the load's distance against the centre of gravity's is a straight line through the origin with gradient weight ÷ 2.0 N. Find the weight, then check it on kitchen scales (100 g weighs about 1 N).",
+    "sample": [
+      [
+        5.0,
+        3.1
+      ],
+      [
+        10.0,
+        5.9
+      ],
+      [
+        15.0,
+        9.1
+      ],
+      [
+        20.0,
+        12.0
+      ],
+      [
+        25.0,
+        14.9
+      ],
+      [
+        30.0,
+        18.1
+      ]
+    ]
+  },
+  "vocabulary": [
+    [
+      "Moment",
+      "The turning effect of a force: force × perpendicular distance from the pivot, in N m."
+    ],
+    [
+      "Pivot",
+      "The point an object turns about."
+    ],
+    [
+      "Principle of moments",
+      "When an object is balanced, clockwise moments = anticlockwise moments."
+    ],
+    [
+      "Centre of gravity",
+      "The point where all of an object's weight seems to act."
+    ],
+    [
+      "Uniform",
+      "The same all the way along, so its centre of gravity is in the middle."
+    ],
+    [
+      "Equilibrium",
+      "No resultant force and no resultant moment."
+    ]
+  ],
+  "judge": {
+    "situation": "A 3 N toy hangs 40 cm from a mobile's thread on one side, and a 6 N toy hangs 20 cm from it on the other side.",
+    "a": "Asha: “The 6 N toy is twice as heavy, so that side will drop.”",
+    "b": "Ben: “It will hang level. The heavier toy is only half as far out, so the two moments are the same.”",
+    "better": "b",
+    "why": "Ben is right. $3 \\times 40 = 120$ N cm and $6 \\times 20 = 120$ N cm, so the moments balance. It is the moment that counts, not the weight alone.",
+    "misconception": "The heavier side of a beam always goes down."
+  },
+  "puzzle": {
+    "question": "You balance a broom on one finger and mark the point. Then you saw the broom in two exactly at the mark. Do the two pieces weigh the same?",
+    "approach": "No: the short piece with the brush is heavier. When the broom balanced, the *moments* of its two sides were equal, not their weights. The brush end's weight acts close to your finger, while the long handle's weight acts far from it. To give the same moment at a smaller distance, the brush end must weigh more."
+  },
+  "toolkit": {
+    "skill": "Accuracy and precision",
+    "text": "**Precise** results agree closely with each other; **accurate** results are close to the true value. You can have one without the other. Repeat a balance point three times to see how precise you are, then compare your answer with the kitchen scales to see how accurate it is. If every result is off the same way, look for a systematic error, such as a pivot that isn't quite where you think."
+  },
+  "additional": [
+    {
+      "title": "Several forces, and an irregular card",
+      "from": "IGCSE 1.5.2–1.5.3",
+      "body": "With several forces on each side, add up all the clockwise moments and all the anticlockwise moments: the beam balances when the two totals are equal. To find the centre of gravity of an **irregular card**, make small holes near its edge and hang it from a pin so that it swings freely. When it stops, its centre of gravity is directly below the pin, because only then does its weight have no moment about the pin. Hang a plumb line (a weight on a thread) from the same pin and draw its line on the card. Do it again from another hole. The centre of gravity is where the lines cross; a third hole checks it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -3.4,
+          -2.9,
+          5.2,
+          2.6
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -2.4,
+                1.4
+              ],
+              [
+                -0.6,
+                2.2
+              ],
+              [
+                1.6,
+                1.5
+              ],
+              [
+                2.6,
+                -0.2
+              ],
+              [
+                1.4,
+                -2.0
+              ],
+              [
+                -0.8,
+                -1.4
+              ],
+              [
+                -2.0,
+                -2.2
+              ],
+              [
+                -2.8,
+                -0.4
+              ],
+              [
+                -2.4,
+                1.4
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "dot": [
+              -0.6,
+              1.9
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                -0.6,
+                1.9
+              ],
+              [
+                0.1,
+                -1.6
+              ]
+            ],
+            "c": 1,
+            "dash": true,
+            "w": 2
+          },
+          {
+            "dot": [
+              2.2,
+              -0.1
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                2.2,
+                -0.1
+              ],
+              [
+                -2.5,
+                -0.3
+              ]
+            ],
+            "c": 2,
+            "dash": true,
+            "w": 2
+          },
+          {
+            "dot": [
+              -0.18,
+              -0.2
+            ],
+            "c": 3,
+            "r": 6
+          },
+          {
+            "text": "centre of gravity",
+            "at": [
+              2.9,
+              -1.4
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                2.8,
+                -1.3
+              ],
+              [
+                0.05,
+                -0.3
+              ]
+            ],
+            "c": 3,
+            "w": 1.2
+          }
+        ],
+        "alt": "An irregular card with two holes near its edge. A dashed line runs from each hole to where the plumb line hung. The two lines cross at the centre of gravity.",
+        "caption": "Two plumb-line drawings cross at the centre of gravity.",
+        "w": 320,
+        "h": 180
+      },
+      "problems": [
+        {
+          "id": "g9-a7-a1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.moments",
+          "outcome": "o2",
+          "prompt": "On the left of a pivot, a 2.0 N weight hangs at 0.40 m and a 5.0 N weight at 0.20 m. How far to the right must a 3.0 N weight hang to balance both?",
+          "answer": {
+            "value": 0.6,
+            "unit": "m",
+            "tolerance": 0.02
+          },
+          "check": "(2*0.4+5*0.2)/3",
+          "hints": [
+            "Add up the anticlockwise moments.",
+            "$2.0 \\times 0.40 + 5.0 \\times 0.20 = 1.8$ N m.",
+            "$3.0 \\times d = 1.8$.",
+            "0.60 m."
+          ],
+          "solution": "$d = 1.8/3.0 = 0.60$ m."
+        },
+        {
+          "id": "g9-a7-a2",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "dyn.cog",
+          "outcome": "o3",
+          "prompt": "A card hangs freely from a pin and comes to rest. Why must its centre of gravity be directly below the pin?",
+          "options": [
+            {
+              "text": "Only there does its weight have no moment about the pin",
+              "correct": true,
+              "feedback": "Yes: anywhere else its weight would turn it."
+            },
+            {
+              "text": "Gravity is stronger on the lower half of a card",
+              "feedback": "Gravity is the same all over the card."
+            },
+            {
+              "text": "The pin pulls the centre of gravity down towards itself",
+              "feedback": "The pin pushes up on the card."
+            },
+            {
+              "text": "The centre of gravity is always at the bottom of a card",
+              "feedback": "It is somewhere in the middle, not at the edge."
+            }
+          ],
+          "hints": [
+            "What would the weight do if it acted to one side of the pin?",
+            "It would have a moment, and the card would turn.",
+            "When it is at rest there is no moment.",
+            "So the line of the weight passes through the pin."
+          ],
+          "solution": "Directly below the pin, the weight's line passes through the pivot, so it has no moment."
+        }
+      ]
+    },
+    {
+      "title": "Stability",
+      "from": "IGCSE 1.5.3; ICSE 10",
+      "body": "Tilt a box a little and let go: it drops back. Tilt it too far and it topples. What decides is the line of its weight. While the line from the centre of gravity straight down still passes through the **base**, the weight's moment about the edge brings the box back. Once the line passes outside the base, the moment tips it over. So an object is more **stable** with a **low centre of gravity** and a **wide base**: it must tilt further before the line leaves the base. Racing cars are low and wide, and heavy luggage goes at the bottom of a bus, not on its roof.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.9,
+          9.8,
+          3.4
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -0.4,
+                0
+              ],
+              [
+                9.6,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                2.4,
+                0.0
+              ],
+              [
+                0.758,
+                0.44
+              ],
+              [
+                1.431,
+                2.951
+              ],
+              [
+                3.073,
+                2.511
+              ],
+              [
+                2.4,
+                0.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "dot": [
+              1.915,
+              1.476
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                1.915,
+                1.476
+              ],
+              [
+                1.915,
+                0.06
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "text": "drops back",
+            "at": [
+              2.4,
+              -0.6
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                6.6,
+                0.0
+              ],
+              [
+                5.377,
+                1.181
+              ],
+              [
+                7.183,
+                3.051
+              ],
+              [
+                8.406,
+                1.87
+              ],
+              [
+                6.6,
+                0.0
+              ]
+            ],
+            "c": 3,
+            "w": 2.5
+          },
+          {
+            "dot": [
+              6.892,
+              1.526
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                6.892,
+                1.526
+              ],
+              [
+                6.892,
+                0.06
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "text": "topples",
+            "at": [
+              6.6,
+              -0.6
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two tilted boxes, each standing on its lower right edge. The first is tilted a little: the line of its weight falls on the base side of that edge. The second is tilted further: the line falls beyond the edge.",
+        "caption": "The arrow shows the line of the weight. Beyond the edge it stands on, the box topples.",
+        "w": 330,
+        "h": 165
+      },
+      "problems": [
+        {
+          "id": "g9-a7-a3",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "dyn.cog",
+          "outcome": "o3",
+          "prompt": "Why are racing cars built low and wide?",
+          "options": [
+            {
+              "text": "A low centre of gravity and a wide base make them hard to tip",
+              "correct": true,
+              "feedback": "Yes: they would have to tilt a long way before toppling."
+            },
+            {
+              "text": "It makes their weight smaller, so that they can go round bends",
+              "feedback": "The shape doesn't change the weight."
+            },
+            {
+              "text": "It raises the centre of gravity, which gives the tyres more grip",
+              "feedback": "Low means a lower centre of gravity."
+            },
+            {
+              "text": "It moves the centre of gravity outside the car, away from the driver",
+              "feedback": "It stays inside the car, close to the road."
+            }
+          ],
+          "hints": [
+            "When does an object topple?",
+            "When the line of its weight falls outside its base.",
+            "How does a low centre of gravity help? And a wide base?",
+            "Both let it tilt further before that happens."
+          ],
+          "solution": "A low centre of gravity and a wide base: the car would have to tilt a long way before toppling."
+        },
+        {
+          "id": "g9-a7-a4",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "dyn.cog",
+          "outcome": "o3",
+          "prompt": "A bus is carrying ten passengers. Where should they sit to make it most stable: all on the lower deck, or all on the upper deck?",
+          "options": [
+            {
+              "text": "All downstairs: the centre of gravity is lower",
+              "correct": true,
+              "feedback": "Yes: it can tilt further before it topples."
+            },
+            {
+              "text": "All upstairs: the centre of gravity is higher",
+              "feedback": "A higher centre of gravity makes it easier to topple."
+            },
+            {
+              "text": "It makes no difference: their weight is the same",
+              "feedback": "The weight is the same, but where it acts isn't."
+            },
+            {
+              "text": "All upstairs: they press the bus down harder",
+              "feedback": "They press down equally hard on either deck."
+            }
+          ],
+          "hints": [
+            "Does it change the total weight?",
+            "No.",
+            "Does it change where the weight acts?",
+            "Yes: downstairs lowers the centre of gravity."
+          ],
+          "solution": "Downstairs: a lower centre of gravity makes the bus more stable."
+        }
+      ]
+    }
+  ]
+}

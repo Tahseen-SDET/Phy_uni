@@ -161,9 +161,11 @@ export function readoutFor(sim) {
   return `${ucFirst(o.name)}: ${nice(v)}${o.unit === 'relative' ? ' (relative)' : o.unit ? ' ' + o.unit : ''}`;
 }
 
-// The caption line drawn on a pack week's animation (the animation's own warnings still show).
+// The caption line drawn on a pack week's animation (the animation's own warnings still show). The caption says
+// what happens, so on Day 3 it waits until the learner has committed a prediction.
 export function captionFor() {
   if (!((state.view === 'class' && state.day === 3) || (state.view === 'book' && state.bookTab === 'animate'))) return '';
+  if (state.view === 'class' && live[classKey()] && !predictionLocked(classKey())) return 'Watch the animation, then make your prediction above. The sliders unlock when you lock it in.';
   const pk = window.PU && window.PU.currentPack && window.PU.currentPack();
   return (pk && pk.prediction && pk.prediction.caption) || '';
 }

@@ -4,7 +4,7 @@ Every week of the syllabus can have a **week pack**: its own lesson, problems, i
 
 ## Status of the Grade 9 packs
 
-All 40 Grade 9 packs (24 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Twenty-one main-path weeks are written to the deeper standard: C1–C16 and A1–A5. A1, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley and Sunshine and winds animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 43 Grade 9 packs (27 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Twenty-four main-path weeks are written to the deeper standard: C1–C16 and A1–A8. A1, A6–A8, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley, Sunshine and winds, Stretching a spring, and Moments and balance animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
