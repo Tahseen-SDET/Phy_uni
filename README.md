@@ -30,7 +30,7 @@ The build writes two things to `dist/`:
 | 1A | All 36 Grade 9 week packs (586 checked problems), drafted and awaiting teacher review | `content/weeks/g9/`, sources in `tools/packs/` |
 | C9 | Grade 9 in the CBSE order of the Syllabus plan: 36 main-path weeks in 9 units, each with its slot code and CBSE chapter; 10 new weeks show a "being written" page until they are written; 16 older weeks on an Extra weeks shelf; saved progress, backups and synced copies move to the new week numbers once, with a safety copy kept | `content/years/g9-order.json`, `core/yearplan.js`, `core/migrate.js`, `features/yearView.js` |
 | 1B | Problem engine: 7 problem types (deeper weeks add arrows, free-body diagrams and multi-part problems), unit-aware checking, 4-rung hint ladder, confidence, model answers after an attempt, attempt log | `src/app/engine/` |
-| 1B | Locked-in predictions for all 28 animations (levers, pulleys, echoes and sunshine added in stage 4c) | `src/app/engine/predict.js`, `features/predictLab.js` |
+| 1B | Locked-in predictions for all 29 animations (levers, pulleys, echoes and sunshine added in stage 4c, adding vectors in stage 4d) | `src/app/engine/predict.js`, `features/predictLab.js` |
 | 2 | Prerequisite map (98 topics, 141 links), mastery tracking, exit checks that gate week completion, adaptive placement test, gap-repair bridges, spaced review, term exams and year final | `content/graph.json`, `content/placement.json`, `features/` |
 | 3 | Data notebook with linear, proportional and power-law fits; 7 phone-sensor labs; 8 historic experiments; weekly judge-the-explanation and open puzzle; research studio for BSc 3 to PhD | `features/notebook.js`, `sensors.js`, `labsView.js`, `research.js`, `content/labs.json`, `content/historic/` |
 | 4 | Credits and printable transcript, electives (BSc 3 and MSc 2), thesis milestones with file attachments | `features/credits.js`, `content/electives.json` |
@@ -82,7 +82,7 @@ Budgets: `npm run build` fails if the hosted page's start-up JavaScript is over 
 | Command | Checks |
 | --- | --- |
 | `npm run validate` | Schema, recomputes every numeric answer from its `check` expression, units, graph loops, ids, syllabus titles |
-| `npm test` | 78 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations (each change to Grade 9's order included), figures, the arrow and free-body diagram checkers, day plans |
+| `npm test` | 79 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations (each change to Grade 9's order included), figures, the arrow and free-body diagram checkers, day plans |
 | `python3 e2e/smoke.py dist/Pocket_Uni.html` | 33 end-to-end checks across every v4 feature, desktop and phone |
 | `python3 e2e/migration.py dist/Pocket_Uni.html` | Upgrade safety: a save made by the real v3.6 app is kept as a safety copy before conversion and restores through Import; a backup exported by the real v3.6 app imports with nothing lost; Grade 9 progress moves with its weeks to the new order, with its own safety copy |
 | `python3 e2e/phone.py dist/site` | Phone check of the hosted build, emulating an Android phone and an iPhone: fits the screen, installs to the home screen, starts offline, and records with the motion sensor (including the motion-permission prompt) |

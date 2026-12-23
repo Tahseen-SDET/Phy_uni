@@ -47,6 +47,14 @@ describe('units', () => {
     expect(convert(2, 'hp', 'W')).toBeCloseTo(1492);
     expect(checkNumeric({ answer: { value: 2, unit: 'kgf' } }, '19.6 N').correct).toBe(true);
   });
+  it('knows the fps units A1 converts (foot, inch, mile, pound, mph)', () => {
+    expect(convert(1, 'ft', 'm')).toBeCloseTo(0.3048);
+    expect(convert(12, 'inch', 'ft')).toBeCloseTo(1);
+    expect(convert(1, 'mile', 'km')).toBeCloseTo(1.609, 3);
+    expect(convert(1, 'lb', 'kg')).toBeCloseTo(0.4536, 4);
+    expect(convert(30, 'mph', 'm/s')).toBeCloseTo(13.41, 2);
+    expect(checkNumeric({ answer: { value: 20.1, unit: 'm' } }, '66 ft').correct).toBe(true);
+  });
   it('splits a number from its unit', () => {
     expect(splitQuantity('3.6e1 m')).toEqual({ value: 36, unit: 'm' });
     expect(splitQuantity('2,500 J')).toEqual({ value: 2500, unit: 'J' });

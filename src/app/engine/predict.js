@@ -1,8 +1,10 @@
-// Locked-in predictions for the 28 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 29 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
-const sqrt = Math.sqrt, sin = Math.sin, PI = Math.PI, rad = d => d * PI / 180;
+const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
+// Two forces A and B at an angle: the size of their resultant.
+const resultant = p => sqrt(p.a * p.a + p.b * p.b + 2 * p.a * p.b * cos(rad(p.angle)));
 // Pendulum length in metres; the period matches the pill on the canvas.
 const periodOf = p => 2 * PI * sqrt(p.length / p.gravity);
 const accel = p => Math.max(0, (p.push - Math.min(p.friction, p.push)) / p.mass);
@@ -23,6 +25,8 @@ export const MODELS = {
   // Sound and the Sun (stage 4c): an echo's round trip, and sunlight spread over the ground (100% when the Sun is overhead).
   echo: { control: 'distance', output: 'Echo time', unit: 's', f: p => 2 * p.distance / p.speed },
   sun: { control: 'height', output: 'Sunshine on each square metre of ground', unit: '% of the overhead value', f: p => 100 * sin(rad(p.height)) },
+  // Adding vectors (stage 4d): the resultant of A and B as the angle between them opens.
+  vectors: { control: 'angle', output: 'Size of the resultant', unit: 'N', f: resultant },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -75,6 +79,9 @@ export const OUTPUTS = {
   echo: {
     trip: O('distance the sound travels, there and back', 'm', p => 2 * p.distance)
   },
+  vectors: {
+    dir: O('angle between the resultant and A', '°', p => Math.atan2(p.b * sin(rad(p.angle)), p.a + p.b * cos(rad(p.angle))) * 180 / PI)
+  },
   sun: {
     patch: O('width of ground lit by a beam 1 m wide', 'm', p => 1 / sin(rad(p.height))),
     land: O('temperature rise of the land', '°C', p => 2.5 * p.hours * sin(rad(p.height))),
@@ -85,6 +92,7 @@ export const OUTPUTS = {
   buoyancy: { upthrust: O('upthrust on the block (a 1-litre block)', 'N', p => 9.8 * (p.rho <= p.fluid ? p.rho : p.fluid)) },
   pendulum: {
     freq: O('natural frequency (complete swings per second)', 'Hz', p => 1 / periodOf(p)),
+    perMin: O('number of complete swings in one minute', 'swings', p => 60 / periodOf(p)),
     pctErr: O('percentage uncertainty from a 0.1 s timing error', '%', p => 10 / periodOf(p)),
     t2grad: O('gradient of the T²–L graph', 's²/m', p => 4 * PI * PI / p.gravity)
   },

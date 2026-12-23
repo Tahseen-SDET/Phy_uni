@@ -1,0 +1,2857 @@
+{
+  "id": "g9-a1",
+  "year": "g9",
+  "week": 2,
+  "title": "Units, conversions and significant figures",
+  "unit": "How physics works",
+  "code": "A1",
+  "sim": "pendulum",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "meth.units",
+    "meth.sigfigs"
+  ],
+  "prerequisites": [
+    "math.sci-notation",
+    "math.ratio"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can use SI units and the prefixes from nano to giga, and write very large and very small numbers in standard form."
+    },
+    {
+      "id": "o2",
+      "text": "I can convert between units, including km/h and m/s, the cgs and fps units, and units of area and volume."
+    },
+    {
+      "id": "o3",
+      "text": "I can give an answer to a sensible number of significant figures, rounding only at the end."
+    },
+    {
+      "id": "o4",
+      "text": "I can estimate a quantity to the nearest order of magnitude."
+    }
+  ],
+  "hook": {
+    "question": "In 1999 the Mars Climate Orbiter, a spacecraft that had flown for nine months, burned up in the atmosphere of Mars. Nothing on board broke. What went wrong?",
+    "reveal": "One team's software gave the thrusters' push in pound-force seconds, an fps unit; the other team's expected newton seconds, an SI unit. Every number was about 4.45 times too small, the orbit dipped far too low, and the spacecraft was lost. This week: units, converting between them, and how many digits an answer deserves."
+  },
+  "coreIdea": "Every measurement is a number **and a unit**. Scientists use **SI units** (metre, kilogram, second and others) with prefixes such as kilo (10³) and milli (10⁻³), and write very large or small numbers in **standard form**. To **convert**, multiply by a factor equal to one, such as 1 km/1000 m; for areas square the factor and for volumes cube it. An answer can't be more precise than its data, so give it to the same number of **significant figures** as the least precise measurement, rounding only at the end. An **order of magnitude** is the nearest power of ten: a quick check on any answer.",
+  "explanation": [
+    "A measurement is a number and a unit; SI units are built from base units such as the metre, kilogram and second.",
+    "Prefixes scale units by powers of ten; standard form writes numbers as (1 to 10) × 10ⁿ.",
+    "Convert by multiplying by a factor equal to one; square it for areas, cube it for volumes; km/h ÷ 3.6 = m/s.",
+    "Give answers to the number of significant figures of the least precise data, rounding only at the end.",
+    "An order of magnitude is the nearest power of ten: a quick check on any answer."
+  ],
+  "keyEquations": [
+    {
+      "tex": "1 \\text{ km/h} = \\dfrac{1000 \\text{ m}}{3600 \\text{ s}} = \\dfrac{1}{3.6} \\text{ m/s}",
+      "meaning": "Changing a speed from km/h to m/s."
+    },
+    {
+      "tex": "1 \\text{ m}^2 = 10^4 \\text{ cm}^2, \\quad 1 \\text{ m}^3 = 10^6 \\text{ cm}^3",
+      "meaning": "Square the factor for areas, cube it for volumes."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Copying every digit from the calculator makes an answer more accurate.",
+      "whyWrong": "An answer can't be more precise than the measurements it came from. Give it to the same number of significant figures as the least precise one."
+    },
+    {
+      "id": "m2",
+      "claim": "1 m² is 100 cm², because 1 m is 100 cm.",
+      "whyWrong": "Each side of 1 m² is 100 cm, so 1 m² = 100 cm × 100 cm = 10 000 cm². Square the conversion factor for areas and cube it for volumes."
+    },
+    {
+      "id": "m3",
+      "claim": "To change km/h into m/s, multiply by 3.6.",
+      "whyWrong": "1 km/h is less than 1 m/s: a kilometre is 1000 m but an hour is 3600 s. So divide by 3.6 to go from km/h to m/s."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "A number and a unit",
+      "text": "\"The table is 2\" means nothing: 2 metres, 2 feet or 2 hands? A measurement needs a unit. Scientists everywhere use the **SI system**. Its base units include the metre (m) for length, the kilogram (kg) for mass, the second (s) for time, the ampere (A) for current and the kelvin (K) for temperature. Every other unit is built from these: speed in m/s, force in newtons, where 1 N = 1 kg m/s². Older systems are still met: the **cgs** system uses centimetres, grams and seconds, and the **fps** system feet, pounds and seconds."
+    },
+    {
+      "heading": "Prefixes and standard form",
+      "text": "A prefix scales a unit by a power of ten, so 3.2 km = 3.2 × 10³ m and 450 nm = 450 × 10⁻⁹ m. **Standard form** writes any number as a number from 1 to 10 times a power of ten: 0.000 52 m = 5.2 × 10⁻⁴ m, and 4 500 000 m = 4.5 × 10⁶ m. The power tells you at a glance how big or small a quantity is.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.3,
+          0.1,
+          14.1,
+          2.7
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              1.0,
+              1.8,
+              0.9
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "nano"
+          },
+          {
+            "text": "n",
+            "at": [
+              0.9,
+              2.3
+            ],
+            "c": 1
+          },
+          {
+            "text": "10⁻⁹",
+            "at": [
+              0.9,
+              0.55
+            ]
+          },
+          {
+            "box": [
+              2,
+              1.0,
+              1.8,
+              0.9
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "micro"
+          },
+          {
+            "text": "µ",
+            "at": [
+              2.9,
+              2.3
+            ],
+            "c": 1
+          },
+          {
+            "text": "10⁻⁶",
+            "at": [
+              2.9,
+              0.55
+            ]
+          },
+          {
+            "box": [
+              4,
+              1.0,
+              1.8,
+              0.9
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "milli"
+          },
+          {
+            "text": "m",
+            "at": [
+              4.9,
+              2.3
+            ],
+            "c": 1
+          },
+          {
+            "text": "10⁻³",
+            "at": [
+              4.9,
+              0.55
+            ]
+          },
+          {
+            "box": [
+              6,
+              1.0,
+              1.8,
+              0.9
+            ],
+            "c": 4,
+            "fill": true,
+            "label": "unit"
+          },
+          {
+            "text": "1",
+            "at": [
+              6.9,
+              0.55
+            ]
+          },
+          {
+            "box": [
+              8,
+              1.0,
+              1.8,
+              0.9
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "kilo"
+          },
+          {
+            "text": "k",
+            "at": [
+              8.9,
+              2.3
+            ],
+            "c": 1
+          },
+          {
+            "text": "10³",
+            "at": [
+              8.9,
+              0.55
+            ]
+          },
+          {
+            "box": [
+              10,
+              1.0,
+              1.8,
+              0.9
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "mega"
+          },
+          {
+            "text": "M",
+            "at": [
+              10.9,
+              2.3
+            ],
+            "c": 1
+          },
+          {
+            "text": "10⁶",
+            "at": [
+              10.9,
+              0.55
+            ]
+          },
+          {
+            "box": [
+              12,
+              1.0,
+              1.8,
+              0.9
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "giga"
+          },
+          {
+            "text": "G",
+            "at": [
+              12.9,
+              2.3
+            ],
+            "c": 1
+          },
+          {
+            "text": "10⁹",
+            "at": [
+              12.9,
+              0.55
+            ]
+          }
+        ],
+        "alt": "Seven boxes in a row: nano, micro, milli, the unit itself, kilo, mega and giga, with their symbols above and their powers of ten below, from 10 to the minus 9 up to 10 to the 9.",
+        "stretch": true,
+        "caption": "Each prefix is 1000 times the one before it. Centi (c, 10⁻²) is the odd one out.",
+        "w": 340,
+        "h": 110
+      }
+    },
+    {
+      "heading": "Converting units",
+      "text": "To convert, multiply by a fraction that equals one, such as 1000 m/1 km, so the old unit cancels. For a speed in km/h, 1 km/h = 1000 m ÷ 3600 s, so divide by 3.6 to get m/s. For areas, square the factor: 1 m = 100 cm, so 1 m² = 100 × 100 = 10 000 cm². For volumes, cube it: 1 m³ = 1 000 000 cm³. For fps units, 1 foot = 0.3048 m and 1 pound = 0.4536 kg. Try converting speeds below.",
+      "explore": {
+        "params": [
+          {
+            "id": "v",
+            "label": "Speed",
+            "min": 9,
+            "max": 144,
+            "step": 9,
+            "value": 72,
+            "unit": "km/h"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 150,
+            "label": "speed in km/h",
+            "step": 30
+          },
+          "y": {
+            "min": 0,
+            "max": 45,
+            "label": "speed in m/s",
+            "step": 10
+          },
+          "items": [
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  150,
+                  41.667
+                ]
+              ],
+              "c": 1
+            },
+            {
+              "line": [
+                [
+                  "=v",
+                  0
+                ],
+                [
+                  "=v",
+                  "=v/3.6"
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "line": [
+                [
+                  0,
+                  "=v/3.6"
+                ],
+                [
+                  "=v",
+                  "=v/3.6"
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "points": [
+                [
+                  "=v",
+                  "=v/3.6"
+                ]
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "A straight-line graph turning a speed in km/h into m/s, with the speed set by the slider marked on it.",
+          "w": 320,
+          "h": 190
+        },
+        "readout": [
+          {
+            "label": "In m/s, v ÷ 3.6",
+            "expr": "v/3.6",
+            "unit": "m/s"
+          },
+          {
+            "label": "Time to cover 100 m",
+            "expr": "360/v",
+            "unit": "s"
+          }
+        ],
+        "title": "km/h and m/s",
+        "text": "Every 36 km/h is 10 m/s. A speed in km/h is always the bigger number, because an hour is so much longer than a second."
+      }
+    },
+    {
+      "heading": "Significant figures",
+      "text": "Every measurement has a limit to its precision. A ruler marked in millimetres can give 4.35 cm: the 4 and the 3 are certain, and the 5 is your best estimate. That reading has three **significant figures**. Zeros at the front, as in 0.0052, only place the decimal point and are not significant; zeros between other digits, as in 4.05, are. When you calculate, keep every digit until the end, then round the answer to the same number of significant figures as the least precise measurement. A calculator showing 8.130081301 m/s from 100 m and 12.3 s is quoted as 8.13 m/s.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.4,
+          -0.15,
+          6.9,
+          1.9
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              6.5,
+              0.9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              0,
+              1.0,
+              4.35,
+              0.32
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0.0,
+                0.9
+              ],
+              [
+                0.0,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.1,
+                0.9
+              ],
+              [
+                0.1,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.2,
+                0.9
+              ],
+              [
+                0.2,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.3,
+                0.9
+              ],
+              [
+                0.3,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.4,
+                0.9
+              ],
+              [
+                0.4,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.5,
+                0.9
+              ],
+              [
+                0.5,
+                0.62
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.6,
+                0.9
+              ],
+              [
+                0.6,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.7,
+                0.9
+              ],
+              [
+                0.7,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.8,
+                0.9
+              ],
+              [
+                0.8,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0.9,
+                0.9
+              ],
+              [
+                0.9,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.0,
+                0.9
+              ],
+              [
+                1.0,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.1,
+                0.9
+              ],
+              [
+                1.1,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.2,
+                0.9
+              ],
+              [
+                1.2,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.3,
+                0.9
+              ],
+              [
+                1.3,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.4,
+                0.9
+              ],
+              [
+                1.4,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.5,
+                0.9
+              ],
+              [
+                1.5,
+                0.62
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.6,
+                0.9
+              ],
+              [
+                1.6,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.7,
+                0.9
+              ],
+              [
+                1.7,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.8,
+                0.9
+              ],
+              [
+                1.8,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1.9,
+                0.9
+              ],
+              [
+                1.9,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.0,
+                0.9
+              ],
+              [
+                2.0,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.1,
+                0.9
+              ],
+              [
+                2.1,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.2,
+                0.9
+              ],
+              [
+                2.2,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.3,
+                0.9
+              ],
+              [
+                2.3,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.4,
+                0.9
+              ],
+              [
+                2.4,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.5,
+                0.9
+              ],
+              [
+                2.5,
+                0.62
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.6,
+                0.9
+              ],
+              [
+                2.6,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.7,
+                0.9
+              ],
+              [
+                2.7,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.8,
+                0.9
+              ],
+              [
+                2.8,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2.9,
+                0.9
+              ],
+              [
+                2.9,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.0,
+                0.9
+              ],
+              [
+                3.0,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.1,
+                0.9
+              ],
+              [
+                3.1,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.2,
+                0.9
+              ],
+              [
+                3.2,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.3,
+                0.9
+              ],
+              [
+                3.3,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.4,
+                0.9
+              ],
+              [
+                3.4,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.5,
+                0.9
+              ],
+              [
+                3.5,
+                0.62
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.6,
+                0.9
+              ],
+              [
+                3.6,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.7,
+                0.9
+              ],
+              [
+                3.7,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.8,
+                0.9
+              ],
+              [
+                3.8,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3.9,
+                0.9
+              ],
+              [
+                3.9,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.0,
+                0.9
+              ],
+              [
+                4.0,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.1,
+                0.9
+              ],
+              [
+                4.1,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.2,
+                0.9
+              ],
+              [
+                4.2,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.3,
+                0.9
+              ],
+              [
+                4.3,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.4,
+                0.9
+              ],
+              [
+                4.4,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.5,
+                0.9
+              ],
+              [
+                4.5,
+                0.62
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.6,
+                0.9
+              ],
+              [
+                4.6,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.7,
+                0.9
+              ],
+              [
+                4.7,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.8,
+                0.9
+              ],
+              [
+                4.8,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4.9,
+                0.9
+              ],
+              [
+                4.9,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.0,
+                0.9
+              ],
+              [
+                5.0,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.1,
+                0.9
+              ],
+              [
+                5.1,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.2,
+                0.9
+              ],
+              [
+                5.2,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.3,
+                0.9
+              ],
+              [
+                5.3,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.4,
+                0.9
+              ],
+              [
+                5.4,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.5,
+                0.9
+              ],
+              [
+                5.5,
+                0.62
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.6,
+                0.9
+              ],
+              [
+                5.6,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.7,
+                0.9
+              ],
+              [
+                5.7,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.8,
+                0.9
+              ],
+              [
+                5.8,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                5.9,
+                0.9
+              ],
+              [
+                5.9,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                6.0,
+                0.9
+              ],
+              [
+                6.0,
+                0.5
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                6.1,
+                0.9
+              ],
+              [
+                6.1,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                6.2,
+                0.9
+              ],
+              [
+                6.2,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                6.3,
+                0.9
+              ],
+              [
+                6.3,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                6.4,
+                0.9
+              ],
+              [
+                6.4,
+                0.7
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                6.5,
+                0.9
+              ],
+              [
+                6.5,
+                0.62
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "text": "0",
+            "at": [
+              0,
+              0.18
+            ],
+            "size": 11
+          },
+          {
+            "text": "1",
+            "at": [
+              1,
+              0.18
+            ],
+            "size": 11
+          },
+          {
+            "text": "2",
+            "at": [
+              2,
+              0.18
+            ],
+            "size": 11
+          },
+          {
+            "text": "3",
+            "at": [
+              3,
+              0.18
+            ],
+            "size": 11
+          },
+          {
+            "text": "4",
+            "at": [
+              4,
+              0.18
+            ],
+            "size": 11
+          },
+          {
+            "text": "5",
+            "at": [
+              5,
+              0.18
+            ],
+            "size": 11
+          },
+          {
+            "text": "6",
+            "at": [
+              6,
+              0.18
+            ],
+            "size": 11
+          },
+          {
+            "line": [
+              [
+                4.35,
+                1.0
+              ],
+              [
+                4.35,
+                0.62
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "4.35 cm",
+            "at": [
+              4.35,
+              1.62
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A ruler marked in centimetres and millimetres, with a bar lying along it from 0 to just past 4.3 cm, about halfway between the 4.3 and 4.4 marks. The reading is labelled 4.35 cm.",
+        "caption": "Read to the nearest millimetre, then estimate one more digit: 4.35 cm has 3 significant figures.",
+        "w": 340,
+        "h": 110
+      }
+    },
+    {
+      "heading": "Orders of magnitude",
+      "text": "An **order of magnitude** is a quantity rounded to the nearest power of ten. An atom is about 10⁻¹⁰ m across and the Earth about 10⁷ m, so the Earth is 17 orders of magnitude bigger. Estimating to the nearest power of ten is a quick way to check an answer: if a calculation says a car weighs 10⁶ kg, something has gone wrong. To estimate, round every input to one significant figure, then multiply.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -12,
+          -1.0,
+          9,
+          1.0
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "dot": [
+              -10,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "atom",
+            "at": [
+              -10,
+              0.55
+            ]
+          },
+          {
+            "text": "10⁻¹⁰ m",
+            "at": [
+              -10,
+              -0.55
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              -6,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "bacterium",
+            "at": [
+              -6,
+              0.55
+            ]
+          },
+          {
+            "text": "10⁻⁶ m",
+            "at": [
+              -6,
+              -0.55
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              -3,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "ant",
+            "at": [
+              -3,
+              0.55
+            ]
+          },
+          {
+            "text": "10⁻³ m",
+            "at": [
+              -3,
+              -0.55
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              0,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "person",
+            "at": [
+              0,
+              0.55
+            ]
+          },
+          {
+            "text": "1 m",
+            "at": [
+              0,
+              -0.55
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              3,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "hill",
+            "at": [
+              3,
+              0.55
+            ]
+          },
+          {
+            "text": "10³ m",
+            "at": [
+              3,
+              -0.55
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              7,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "Earth",
+            "at": [
+              7,
+              0.55
+            ]
+          },
+          {
+            "text": "10⁷ m",
+            "at": [
+              7,
+              -0.55
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A line of powers of ten with six objects placed along it: an atom at 10 to the minus 10 metres, a bacterium at 10 to the minus 6, an ant at 10 to the minus 3, a person at 1 metre, a hill at 10 to the 3 and the Earth at 10 to the 7.",
+        "stretch": true,
+        "caption": "Sizes from an atom to the Earth, each placed at its order of magnitude.",
+        "w": 340,
+        "h": 90
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Kilometres per hour",
+      "situation": "A train runs at 72 km/h. What is its speed in m/s?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Change kilometres to metres and hours to seconds."
+        },
+        {
+          "kind": "choose",
+          "text": "72 km/h = 72 × 1000 m ÷ 3600 s."
+        },
+        {
+          "kind": "solve",
+          "text": "$72\\,000 \\div 3600 = 20$ m/s. (Or $72 \\div 3.6 = 20$.)"
+        },
+        {
+          "kind": "check",
+          "text": "The answer in m/s is smaller than in km/h, as it should be."
+        }
+      ],
+      "answer": "20 m/s",
+      "commonSlip": "Multiplying by 3.6 and getting 259 m/s."
+    },
+    {
+      "title": "How many figures?",
+      "situation": "A runner covers 100 m in 12.3 s. What is her average speed, to a sensible number of significant figures?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find speed = distance ÷ time, then decide how many figures the data allow."
+        },
+        {
+          "kind": "solve",
+          "text": "$100 \\div 12.3 = 8.130081\\ldots$ m/s on a calculator."
+        },
+        {
+          "kind": "choose",
+          "text": "The time is given to 3 significant figures (and the 100 m track is measured more precisely), so quote 3."
+        },
+        {
+          "kind": "check",
+          "text": "8.13 m/s: the extra digits would claim a precision the stopwatch never had."
+        }
+      ],
+      "answer": "8.13 m/s",
+      "commonSlip": "Writing down every digit from the calculator."
+    },
+    {
+      "title": "An area in square metres",
+      "situation": "A sheet of A4 paper is 21.0 cm by 29.7 cm. What is its area in m²?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the area in cm², then convert, remembering to square the factor."
+        },
+        {
+          "kind": "draw",
+          "text": "Sketch the sheet with its sides.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -0.7,
+              -0.75,
+              4.2,
+              3.35
+            ],
+            "items": [
+              {
+                "box": [
+                  0,
+                  0,
+                  2.1,
+                  2.97
+                ],
+                "c": 1,
+                "fill": true,
+                "label": "A4"
+              },
+              {
+                "text": "21.0 cm",
+                "at": [
+                  1.05,
+                  -0.38
+                ]
+              },
+              {
+                "text": "29.7 cm",
+                "at": [
+                  2.3,
+                  1.485
+                ],
+                "anchor": "start"
+              }
+            ],
+            "alt": "A rectangle labelled A4, 21.0 cm wide and 29.7 cm tall.",
+            "w": 200,
+            "h": 150
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "Area $= 21.0 \\times 29.7 = 623.7$ cm²."
+        },
+        {
+          "kind": "choose",
+          "text": "1 m² = 10 000 cm², so divide by 10 000: 0.06237 m²."
+        },
+        {
+          "kind": "check",
+          "text": "To 3 significant figures, 0.0624 m². Sixteen sheets cover about 1 m², which sounds right."
+        }
+      ],
+      "answer": "0.0624 m²",
+      "commonSlip": "Dividing by 100 instead of 10 000."
+    },
+    {
+      "title": "A density in SI units",
+      "situation": "Water's density is 1 g/cm³. What is it in kg/m³?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Convert the grams and the cubic centimetres separately."
+        },
+        {
+          "kind": "choose",
+          "text": "1 g = 10⁻³ kg, and 1 cm³ = 10⁻⁶ m³."
+        },
+        {
+          "kind": "solve",
+          "text": "1 g/cm³ = 10⁻³ kg ÷ 10⁻⁶ m³ = 10³ kg/m³ = 1000 kg/m³."
+        },
+        {
+          "kind": "check",
+          "text": "A cubic metre of water is a tonne: 1000 kg. That matches."
+        }
+      ],
+      "answer": "1000 kg/m³",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-a1-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "meth.units",
+          "outcome": "o2",
+          "prompt": "Finish it: what is 1 g/cm³ in kg/m³?",
+          "answer": {
+            "value": 1000,
+            "unit": "kg/m³",
+            "tolerance": 0.02
+          },
+          "check": "1e-3/1e-6",
+          "hints": [
+            "1 g = 10⁻³ kg.",
+            "1 cm³ = 10⁻⁶ m³.",
+            "Divide: 10⁻³ ÷ 10⁻⁶.",
+            "10³ = 1000 kg/m³."
+          ],
+          "solution": "$10^{-3} \\div 10^{-6} = 10^3$, so 1000 kg/m³."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-a1-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.units",
+      "outcome": "o1",
+      "prompt": "Which of these is an SI base unit?",
+      "options": [
+        {
+          "text": "The kilogram",
+          "correct": true,
+          "feedback": "Yes: mass is measured in kilograms."
+        },
+        {
+          "text": "The gram",
+          "feedback": "The base unit of mass is the kilogram, not the gram."
+        },
+        {
+          "text": "The newton",
+          "feedback": "The newton is built from base units: 1 N = 1 kg m/s²."
+        },
+        {
+          "text": "The kilometre per hour",
+          "feedback": "That is a unit of speed built from two units, neither of them SI base units."
+        }
+      ],
+      "hints": [
+        "SI has a small set of base units; the rest are built from them.",
+        "The base units include the metre, the second and one unit of mass.",
+        "Which unit of mass is the base unit?",
+        "The kilogram."
+      ],
+      "solution": "The kilogram.",
+      "day": 1
+    },
+    {
+      "id": "g9-a1-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.units",
+      "outcome": "o1",
+      "prompt": "A virus is 120 nm across. What is that in metres?",
+      "answer": {
+        "value": 1.2e-07,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "120e-9",
+      "hints": [
+        "n means nano, 10⁻⁹.",
+        "120 nm = 120 × 10⁻⁹ m.",
+        "Write it in standard form.",
+        "1.2 × 10⁻⁷ m."
+      ],
+      "solution": "$120 \\times 10^{-9} = 1.2 \\times 10^{-7}$ m.",
+      "day": 1
+    },
+    {
+      "id": "g9-a1-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.units",
+      "outcome": "o1",
+      "prompt": "The road distance from Delhi to Mumbai is about 1.4 × 10⁶ m. How far is that in kilometres?",
+      "answer": {
+        "value": 1400,
+        "unit": "km",
+        "tolerance": 0.02
+      },
+      "check": "1.4e6/1000",
+      "hints": [
+        "1 km = 1000 m = 10³ m.",
+        "Divide the metres by 1000.",
+        "$1.4 \\times 10^6 \\div 10^3 = 1.4 \\times 10^3$.",
+        "1400 km."
+      ],
+      "solution": "$1.4 \\times 10^6 \\div 10^3 = 1.4 \\times 10^3 = 1400$ km.",
+      "day": 1
+    },
+    {
+      "id": "g9-a1-p4",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "meth.units",
+      "outcome": "o1",
+      "prompt": "Put these prefixes in order, from the smallest to the largest.",
+      "items": [
+        "nano (n)",
+        "micro (µ)",
+        "milli (m)",
+        "centi (c)",
+        "kilo (k)",
+        "mega (M)"
+      ],
+      "hints": [
+        "Which prefixes are less than one?",
+        "Nano is 10⁻⁹ and micro 10⁻⁶.",
+        "Then milli, 10⁻³, and centi, 10⁻².",
+        "Kilo is 10³ and mega 10⁶."
+      ],
+      "solution": "Nano, micro, milli, centi, kilo, mega.",
+      "day": 1
+    },
+    {
+      "id": "g9-a1-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "meth.units",
+      "outcome": "o1",
+      "prompt": "Ravi writes 4500 km in metres, in standard form. Which line is wrong?",
+      "lines": [
+        "4500 km = 4500 × 1000 m",
+        "= 4 500 000 m",
+        "In standard form the point moves 6 places",
+        "= 4.5 × 10⁵ m"
+      ],
+      "wrong": 3,
+      "feedback": "Line 4 uses the wrong power. Moving the point 6 places gives 4.5 × 10⁶ m.",
+      "hints": [
+        "Count the zeros in 4 500 000.",
+        "How many places does the point move to give 4.5?",
+        "Six places means 10⁶.",
+        "Line 4 should say 4.5 × 10⁶ m."
+      ],
+      "solution": "Line 4: it should be 4.5 × 10⁶ m.",
+      "day": 1
+    },
+    {
+      "id": "g9-a1-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.units",
+      "outcome": "o1",
+      "prompt": "Your fingernails grow about 3 mm a month. How fast is that in nanometres per second? Take a month as 30 days.",
+      "answer": {
+        "value": 1.157,
+        "unit": "nm/s",
+        "tolerance": 0.02
+      },
+      "check": "3e6/(30*24*3600)",
+      "hints": [
+        "Change 3 mm into nanometres.",
+        "3 mm = 3 × 10⁶ nm.",
+        "A month is $30 \\times 24 \\times 3600 = 2.592 \\times 10^6$ s.",
+        "$3 \\times 10^6 \\div 2.592 \\times 10^6 \\approx 1.2$ nm/s."
+      ],
+      "solution": "$3 \\times 10^6$ nm in $2.59 \\times 10^6$ s: about 1.2 nm every second.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-a1-p7",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "A car travels at 90 km/h. What is its speed in m/s?",
+      "answer": {
+        "value": 25,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "90/3.6",
+      "hints": [
+        "1 km/h = 1000 m ÷ 3600 s.",
+        "So divide by 3.6.",
+        "$90 \\div 3.6$.",
+        "25 m/s."
+      ],
+      "solution": "$90 \\div 3.6 = 25$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-a1-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "A cheetah can run at 30 m/s. What is that in km/h?",
+      "answer": {
+        "value": 108,
+        "unit": "km/h",
+        "tolerance": 0.02
+      },
+      "check": "30*3.6",
+      "hints": [
+        "Going from m/s to km/h, multiply by 3.6.",
+        "$30 \\times 3.6$.",
+        "108.",
+        "108 km/h."
+      ],
+      "solution": "$30 \\times 3.6 = 108$ km/h.",
+      "day": 2
+    },
+    {
+      "id": "g9-a1-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "A cricket pitch is 66 feet long. 1 foot = 0.3048 m. How long is it in metres?",
+      "answer": {
+        "value": 20.12,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "66*0.3048",
+      "hints": [
+        "Multiply the feet by the metres in one foot.",
+        "$66 \\times 0.3048$.",
+        "20.12.",
+        "About 20.1 m."
+      ],
+      "solution": "$66 \\times 0.3048 \\approx 20.1$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-a1-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "Mercury has a density of 13.6 g/cm³. What is that in kg/m³?",
+      "answer": {
+        "value": 13600,
+        "unit": "kg/m³",
+        "tolerance": 0.02
+      },
+      "check": "13.6*1e-3/1e-6",
+      "hints": [
+        "1 g = 10⁻³ kg and 1 cm³ = 10⁻⁶ m³.",
+        "So 1 g/cm³ = 1000 kg/m³.",
+        "Multiply 13.6 by 1000.",
+        "13 600 kg/m³."
+      ],
+      "solution": "$13.6 \\times 1000 = 13\\,600$ kg/m³.",
+      "day": 2
+    },
+    {
+      "id": "g9-a1-p11",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "A floor is 4.0 m by 3.5 m. How many square tiles, each 25 cm by 25 cm, does it take to cover it?",
+      "answer": {
+        "value": 224,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(4.0*3.5)/(0.25*0.25)",
+      "hints": [
+        "Work in the same units: 25 cm = 0.25 m.",
+        "Floor: $4.0 \\times 3.5 = 14$ m².",
+        "One tile: $0.25 \\times 0.25 = 0.0625$ m².",
+        "$14 \\div 0.0625 = 224$ tiles."
+      ],
+      "solution": "Floor 14 m², tile 0.0625 m²: 224 tiles. (Along the sides: 16 tiles by 14 tiles.)",
+      "day": 2
+    },
+    {
+      "id": "g9-a1-p12",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "Why is 1 m² equal to 10 000 cm² and not 100 cm²?",
+      "options": [
+        {
+          "text": "Each of its two sides is 100 cm long",
+          "correct": true,
+          "feedback": "Yes: 100 cm × 100 cm = 10 000 cm²."
+        },
+        {
+          "text": "Square centimetres are smaller than centimetres",
+          "feedback": "Area and length can't be compared; they are different quantities."
+        },
+        {
+          "text": "A metre is 10 000 cm when it is squared",
+          "feedback": "A metre is always 100 cm; it's the area that is 10 000 cm².",
+          "misconception": "1 m² is 100 cm², because 1 m is 100 cm."
+        },
+        {
+          "text": "SI units always change by 10 000 at a time",
+          "feedback": "Prefixes step by powers of ten; areas square them."
+        }
+      ],
+      "hints": [
+        "Picture a square 1 m on each side.",
+        "How long is each side in centimetres?",
+        "What is 100 cm × 100 cm?",
+        "10 000 cm²."
+      ],
+      "solution": "Both sides are 100 cm, so the area is 100 × 100 = 10 000 cm².",
+      "day": 2
+    },
+    {
+      "id": "g9-a1-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "A cyclist in London rides at 15 miles per hour. 1 mile = 1609 m. What is her speed in m/s?",
+      "answer": {
+        "value": 6.704,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "15*1609/3600",
+      "hints": [
+        "Change miles to metres: $15 \\times 1609$.",
+        "That is 24 135 m in one hour.",
+        "An hour is 3600 s.",
+        "$24\\,135 \\div 3600 \\approx 6.70$ m/s."
+      ],
+      "solution": "$15 \\times 1609 \\div 3600 \\approx 6.70$ m/s.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-a1-p14",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "In the model, set the length to 0.50 m. The pill shows the period to three significant figures. What is the period to two significant figures?",
+      "answer": {
+        "value": 1.4,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "1.4",
+      "hints": [
+        "Read the pill: T ≈ 1.42 s.",
+        "Two significant figures keep the 1 and the 4.",
+        "The next digit is 2, so round down.",
+        "1.4 s."
+      ],
+      "solution": "1.42 s to two significant figures is 1.4 s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-a1-p15",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "Now set the length to 1.00 m. What period does the model show, in milliseconds?",
+      "answer": {
+        "value": 2007,
+        "unit": "ms",
+        "tolerance": 0.01
+      },
+      "check": "2.007*1000",
+      "hints": [
+        "Read the pill: T ≈ 2.01 s.",
+        "1 s = 1000 ms.",
+        "Multiply by 1000.",
+        "About 2010 ms."
+      ],
+      "solution": "2.01 s × 1000 = 2010 ms.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-a1-p16",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "How many significant figures does 0.00520 m have?",
+      "options": [
+        {
+          "text": "Three",
+          "correct": true,
+          "feedback": "Yes: 5, 2 and the final 0."
+        },
+        {
+          "text": "Two",
+          "feedback": "The final zero, after the 2, shows the reading was made to that place, so it counts."
+        },
+        {
+          "text": "Six",
+          "feedback": "Zeros at the front only place the decimal point."
+        },
+        {
+          "text": "Four",
+          "feedback": "Only the zero at the end counts, not those at the front."
+        }
+      ],
+      "hints": [
+        "Zeros at the front don't count.",
+        "Which digits are left?",
+        "5, 2 and a final 0.",
+        "A final zero after the decimal point counts: three."
+      ],
+      "solution": "Three: 5, 2 and the final 0.",
+      "day": 3
+    },
+    {
+      "id": "g9-a1-p17",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "A wooden block measures 2.5 cm by 3.1 cm by 4.25 cm. What is its volume, to a sensible number of significant figures?",
+      "answer": {
+        "value": 33,
+        "unit": "cm³",
+        "tolerance": 0.02
+      },
+      "check": "2.5*3.1*4.25",
+      "hints": [
+        "Volume = length × width × height.",
+        "$2.5 \\times 3.1 \\times 4.25 = 32.9375$ cm³.",
+        "The least precise measurements have 2 significant figures.",
+        "33 cm³."
+      ],
+      "solution": "$32.9375$ cm³ on a calculator; to 2 significant figures, 33 cm³.",
+      "day": 3
+    },
+    {
+      "id": "g9-a1-p18",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "A calculator gives a runner's speed as 8.130081301 m/s, from 100 m and 12.3 s. Explain why it should be written as 8.13 m/s.",
+      "model": "The time was measured to 3 significant figures, the tenth of a second, so it could be out by a few hundredths of a second. That limits the speed to about 3 significant figures too. Writing all the calculator's digits would claim a precision the stopwatch never had, so the answer is rounded at the end to 3 significant figures: 8.13 m/s.",
+      "rubric": [
+        "Says the time is given to 3 significant figures.",
+        "Says the measurement limits how precise the answer can be.",
+        "Says the extra digits claim a precision that isn't there.",
+        "Rounds once, at the end, to 3 significant figures."
+      ],
+      "hints": [
+        "How precisely was the time measured?",
+        "Can a calculated answer be more precise than the data?",
+        "What would all those digits claim?",
+        "When should you round, and to what?"
+      ],
+      "solution": "The data have 3 significant figures, so the answer gets 3.",
+      "day": 3
+    },
+    {
+      "id": "g9-a1-p19",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "Two lengths, 12.3 cm and 0.45 cm, are added. How should the total be written?",
+      "options": [
+        {
+          "text": "12.8 cm",
+          "correct": true,
+          "feedback": "Yes: 12.3 is known only to tenths, so the sum is too."
+        },
+        {
+          "text": "12.75 cm",
+          "feedback": "That claims hundredths, but 12.3 cm is known only to tenths.",
+          "misconception": "Copying every digit from the calculator makes an answer more accurate."
+        },
+        {
+          "text": "13 cm",
+          "feedback": "That throws away the tenths, which both lengths do tell you."
+        },
+        {
+          "text": "12.7 cm",
+          "feedback": "12.75 rounds up to 12.8."
+        }
+      ],
+      "hints": [
+        "For adding, what matters is the last decimal place each number is known to.",
+        "12.3 is known to tenths; 0.45 to hundredths.",
+        "The total can only be known to tenths.",
+        "12.75 rounds to 12.8 cm."
+      ],
+      "solution": "12.8 cm: when adding, keep the decimal places of the least precise number.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-a1-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the height of the stack (up) against the number of sheets (across), and draw the best straight line through the origin. Its gradient is the thickness of one sheet. What is it, in mm?",
+      "answer": {
+        "value": 0.1015,
+        "unit": "mm",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot height on the vertical axis and the number of sheets on the horizontal axis.",
+        "Draw the best straight line through the origin.",
+        "Gradient = height ÷ number of sheets, from a large triangle.",
+        "The gradient is {value} mm."
+      ],
+      "solution": "From the data, the gradient is {value} mm: about a tenth of a millimetre, or 100 µm.",
+      "day": 4
+    },
+    {
+      "id": "g9-a1-p21",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "Your calculator gives the gradient as 0.10145 mm, and your heights were read to 3 significant figures. How should you quote the thickness of one sheet?",
+      "options": [
+        {
+          "text": "0.101 mm, to 3 significant figures",
+          "correct": true,
+          "feedback": "Yes: the same as the heights it came from."
+        },
+        {
+          "text": "0.10145 mm, every digit shown",
+          "feedback": "The heights don't support five figures.",
+          "misconception": "Copying every digit from the calculator makes an answer more accurate."
+        },
+        {
+          "text": "0.1 mm, to 1 significant figure",
+          "feedback": "That throws away precision the data do have."
+        },
+        {
+          "text": "100 mm, after converting to µm",
+          "feedback": "0.101 mm is 101 µm, not 100 mm."
+        }
+      ],
+      "hints": [
+        "How many significant figures do the heights have?",
+        "Three.",
+        "So how many should the answer have?",
+        "Three: 0.101 mm."
+      ],
+      "solution": "0.101 mm: three significant figures, like the data.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-a1-p22",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "meth.sigfigs",
+      "outcome": "o4",
+      "prompt": "A grain of rice has a mass of about 0.02 g. Roughly how many grains are in a 1 kg bag?",
+      "answer": {
+        "value": 50000,
+        "unit": "",
+        "factor": 3
+      },
+      "hints": [
+        "Put both masses in grams.",
+        "1 kg = 1000 g.",
+        "Divide 1000 g by 0.02 g.",
+        "About 50 000 grains."
+      ],
+      "solution": "$1000 \\div 0.02 = 50\\,000$: about 5 × 10⁴ grains.",
+      "day": 4
+    },
+    {
+      "id": "g9-a1-p23",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.sigfigs",
+      "outcome": "o4",
+      "prompt": "Which is closest to the height of a three-storey building?",
+      "options": [
+        {
+          "text": "10 m",
+          "correct": true,
+          "feedback": "Yes: about 3 m a storey."
+        },
+        {
+          "text": "1 m",
+          "feedback": "That is about a child's height."
+        },
+        {
+          "text": "100 m",
+          "feedback": "That is a 30-storey tower."
+        },
+        {
+          "text": "1000 m",
+          "feedback": "That is taller than the world's tallest building."
+        }
+      ],
+      "hints": [
+        "How tall is one storey of a building?",
+        "About 3 m.",
+        "Three storeys are about 9 m.",
+        "To the nearest power of ten: 10 m."
+      ],
+      "solution": "About 10 m.",
+      "day": 4
+    },
+    {
+      "id": "g9-a1-p24",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "meth.sigfigs",
+      "outcome": "o4",
+      "prompt": "Estimate how many times your heart beats in a year. Show each step, and give your answer to the nearest order of magnitude.",
+      "model": "A resting heart beats about 70 times a minute; round it to 100 for an order of magnitude, or keep 70 for a better estimate. A year has about 60 × 24 × 365 ≈ 500 000 minutes. So the heart beats about 70 × 500 000 = 3.5 × 10⁷ times a year: to the nearest order of magnitude, 10⁷.",
+      "rubric": [
+        "Gives a sensible heart rate, about 60–100 beats a minute.",
+        "Finds the minutes in a year, about 5 × 10⁵.",
+        "Multiplies to get a few times 10⁷.",
+        "Gives the order of magnitude, 10⁷."
+      ],
+      "hints": [
+        "How many beats in a minute?",
+        "How many minutes in an hour, a day, a year?",
+        "Multiply the beats by the minutes.",
+        "Round to the nearest power of ten."
+      ],
+      "solution": "About 70 × 500 000 ≈ 3.5 × 10⁷: order of magnitude 10⁷.",
+      "day": 4
+    },
+    {
+      "id": "g9-a1-p25",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "meth.sigfigs",
+      "outcome": "o4",
+      "prompt": "India has about 1.4 billion people, and each drinks about 2 litres of water a day. Roughly how many litres of drinking water does India need each day?",
+      "answer": {
+        "value": 2800000000.0,
+        "unit": "L",
+        "factor": 3
+      },
+      "hints": [
+        "1.4 billion is 1.4 × 10⁹.",
+        "Multiply by 2 litres each.",
+        "About 2.8 × 10⁹ L.",
+        "Roughly 3 × 10⁹ litres."
+      ],
+      "solution": "$1.4 \\times 10^9 \\times 2 \\approx 3 \\times 10^9$ litres a day.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-a1-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.units",
+      "outcome": "o1",
+      "prompt": "Green light has a wavelength of 530 nm. What is that in metres?",
+      "answer": {
+        "value": 5.3e-07,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "530e-9",
+      "hints": [
+        "n means 10⁻⁹.",
+        "530 × 10⁻⁹ m.",
+        "Standard form: move the point two places.",
+        "5.3 × 10⁻⁷ m."
+      ],
+      "solution": "$530 \\times 10^{-9} = 5.3 \\times 10^{-7}$ m."
+    },
+    {
+      "id": "g9-a1-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "A bus travels at 54 km/h. How far does it go in 10 s?",
+      "answer": {
+        "value": 150,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "54/3.6*10",
+      "hints": [
+        "Change the speed to m/s first.",
+        "$54 \\div 3.6 = 15$ m/s.",
+        "Distance = speed × time.",
+        "$15 \\times 10 = 150$ m."
+      ],
+      "solution": "15 m/s × 10 s = 150 m."
+    },
+    {
+      "id": "g9-a1-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.units",
+      "outcome": "o2",
+      "prompt": "Which of these is the same as 1 m²?",
+      "options": [
+        {
+          "text": "10 000 cm²",
+          "correct": true,
+          "feedback": "Yes: 100 cm × 100 cm."
+        },
+        {
+          "text": "100 cm²",
+          "feedback": "That uses the length factor without squaring it.",
+          "misconception": "1 m² is 100 cm², because 1 m is 100 cm."
+        },
+        {
+          "text": "1000 cm²",
+          "feedback": "The factor for areas is 100², not 1000."
+        },
+        {
+          "text": "1 000 000 cm²",
+          "feedback": "That would be cubing the factor, as for volumes."
+        }
+      ],
+      "hints": [
+        "A square 1 m on each side.",
+        "Each side is 100 cm.",
+        "Multiply the sides.",
+        "10 000 cm²."
+      ],
+      "solution": "10 000 cm²."
+    },
+    {
+      "id": "g9-a1-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.sigfigs",
+      "outcome": "o3",
+      "prompt": "A calculation from data given to 2 significant figures shows 7.348 on the calculator. How should you write the answer?",
+      "options": [
+        {
+          "text": "7.3",
+          "correct": true,
+          "feedback": "Yes: two significant figures."
+        },
+        {
+          "text": "7.348",
+          "feedback": "That claims more precision than the data have.",
+          "misconception": "Copying every digit from the calculator makes an answer more accurate."
+        },
+        {
+          "text": "7.35",
+          "feedback": "That is three significant figures."
+        },
+        {
+          "text": "7",
+          "feedback": "That is only one significant figure."
+        }
+      ],
+      "hints": [
+        "How many significant figures did the data have?",
+        "Two.",
+        "Keep the first two figures: 7 and 3.",
+        "The next digit is 4, so round down: 7.3."
+      ],
+      "solution": "7.3."
+    },
+    {
+      "id": "g9-a1-e5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.sigfigs",
+      "outcome": "o4",
+      "prompt": "What is the order of magnitude of the mass of an apple?",
+      "options": [
+        {
+          "text": "10⁻¹ kg",
+          "correct": true,
+          "feedback": "Yes: about 0.1 kg, or 100 g."
+        },
+        {
+          "text": "10⁻³ kg",
+          "feedback": "That is a gram: about a paper clip."
+        },
+        {
+          "text": "10¹ kg",
+          "feedback": "That is 10 kg: a big bag of rice."
+        },
+        {
+          "text": "10³ kg",
+          "feedback": "That is a tonne: a small car."
+        }
+      ],
+      "hints": [
+        "About how many grams is an apple?",
+        "Roughly 100–200 g.",
+        "100 g = 0.1 kg.",
+        "0.1 kg = 10⁻¹ kg."
+      ],
+      "solution": "About 0.1 kg = 10⁻¹ kg."
+    }
+  ],
+  "prediction": {
+    "control": "length",
+    "setup": "Gravity stays at 9.8 m/s². You will change the length of the pendulum from 0.50 m to 1.00 m, and count the complete swings in one minute.",
+    "explain": "A longer pendulum swings more slowly: its period grows from 1.42 s to 2.01 s, about 1.4 times longer, not twice. A minute is 60 s, so the number of swings in it falls from 60 ÷ 1.42 ≈ 42 to 60 ÷ 2.01 ≈ 30. Changing minutes to seconds first is what makes the sum work.",
+    "look": "A pendulum swings from its pivot. The pill at the top shows its period, the time for one complete swing, to three significant figures.",
+    "output": "perMin",
+    "caption": "A longer pendulum takes longer over each swing, so fewer swings fit into a minute.",
+    "from": 0.5,
+    "to": 1.0
+  },
+  "investigation": {
+    "question": "How thick is one sheet of paper?",
+    "independent": "Number of sheets in the stack: 50, 100, 150, 200 and 250",
+    "dependent": "Height of the stack (mm), read on a ruler",
+    "controlled": [
+      "The same kind of paper, from one new pack",
+      "Sheets squeezed flat, with no gaps",
+      "The same ruler, read at eye level"
+    ],
+    "method": [
+      "Count out 50 sheets and squeeze them together between two books.",
+      "Read the height of the stack on a ruler to the nearest half millimetre.",
+      "Repeat for 100, 150, 200 and 250 sheets.",
+      "One sheet is far too thin to measure on its own; a stack of many is not."
+    ],
+    "safety": "No hazards, but paper edges can cut: handle stacks carefully.",
+    "columns": [
+      {
+        "name": "Number of sheets",
+        "unit": ""
+      },
+      {
+        "name": "Height of stack",
+        "unit": "mm"
+      }
+    ],
+    "analysis": "Plot height against the number of sheets and draw the best straight line through the origin. The gradient is the thickness of one sheet. Quote it to a sensible number of significant figures, in mm and in µm.",
+    "sample": [
+      [
+        50,
+        5.0
+      ],
+      [
+        100,
+        10.0
+      ],
+      [
+        150,
+        15.5
+      ],
+      [
+        200,
+        20.0
+      ],
+      [
+        250,
+        25.5
+      ]
+    ]
+  },
+  "vocabulary": [
+    [
+      "SI units",
+      "The international system of units, built from base units such as the metre, kilogram and second."
+    ],
+    [
+      "Prefix",
+      "A word or letter in front of a unit that multiplies it by a power of ten, such as kilo (10³)."
+    ],
+    [
+      "Standard form",
+      "A number written as a number from 1 to 10 times a power of ten, such as 4.5 × 10⁶."
+    ],
+    [
+      "Significant figures",
+      "The digits in a measurement that carry meaning about its precision."
+    ],
+    [
+      "Conversion factor",
+      "A fraction equal to one, such as 1000 m/1 km, used to change units."
+    ],
+    [
+      "Order of magnitude",
+      "A quantity rounded to the nearest power of ten."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students give the speed of a runner who ran 100 m in 12.3 s.",
+    "a": "Asha: “8.130081301 m/s. That's what the calculator says, so it's the most accurate answer.”",
+    "b": "Ben: “8.13 m/s. The time was only measured to 3 significant figures, so the speed can't be known any better.”",
+    "better": "b",
+    "why": "Ben is right. An answer can't be more precise than its data; the extra digits are noise from the calculator.",
+    "misconception": "Copying every digit from the calculator makes an answer more accurate."
+  },
+  "puzzle": {
+    "question": "A recipe from the USA says to bake a cake at 350 degrees. Why would setting an Indian oven to 350 °C be a disaster?",
+    "approach": "American recipes use the Fahrenheit scale. To convert, take away 32 and multiply by 5/9: (350 − 32) × 5/9 ≈ 177 °C. At 350 °C the cake would burn black long before its middle cooked. A number without its unit is only half a measurement."
+  },
+  "unitSet": {
+    "title": "Unit 1 review: how physics works",
+    "intro": "Mixed problems from the unit: asking questions and planning fair tests, units and conversions, and significant figures.",
+    "problems": [
+      {
+        "id": "g9-a1-u1",
+        "type": "choice",
+        "difficulty": 1,
+        "topic": "meth.fair-test",
+        "outcome": "unit",
+        "prompt": "Asha tests whether a pendulum's length changes its period. Which of these must she keep the same?",
+        "options": [
+          {
+            "text": "The mass of the bob and the size of the swing",
+            "correct": true,
+            "feedback": "Yes: they are the control variables."
+          },
+          {
+            "text": "The length of the pendulum",
+            "feedback": "That is what she is changing on purpose."
+          },
+          {
+            "text": "The period of the pendulum",
+            "feedback": "That is what she measures."
+          },
+          {
+            "text": "Nothing: a fair test changes everything",
+            "feedback": "A fair test changes one thing and keeps the rest the same."
+          }
+        ],
+        "hints": [
+          "What is she changing on purpose?",
+          "The length.",
+          "What is she measuring?",
+          "The period: everything else must stay the same."
+        ],
+        "solution": "The mass of the bob and the size of the swing."
+      },
+      {
+        "id": "g9-a1-u2",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "meth.fair-test",
+        "outcome": "unit",
+        "prompt": "Which of these is a question a science investigation can answer?",
+        "options": [
+          {
+            "text": "Does a ball bounce higher from a greater height?",
+            "correct": true,
+            "feedback": "Yes: it can be tested by measuring."
+          },
+          {
+            "text": "Is red the most beautiful colour in the rainbow?",
+            "feedback": "That is a matter of taste, not measurement."
+          },
+          {
+            "text": "Should everyone play cricket?",
+            "feedback": "That is a question of values, not of science."
+          },
+          {
+            "text": "Will people like my new invention?",
+            "feedback": "Opinions can be surveyed, but they aren't a physical measurement."
+          }
+        ],
+        "hints": [
+          "A scientific question can be answered by measuring.",
+          "Which choice names quantities you could measure?",
+          "Drop height and bounce height.",
+          "So the bouncing ball."
+        ],
+        "solution": "Does a ball bounce higher from a greater height?"
+      },
+      {
+        "id": "g9-a1-u3",
+        "type": "numeric",
+        "difficulty": 1,
+        "topic": "meth.units",
+        "outcome": "unit",
+        "prompt": "A scooter travels at 36 km/h. What is its speed in m/s?",
+        "answer": {
+          "value": 10,
+          "unit": "m/s",
+          "tolerance": 0.02
+        },
+        "check": "36/3.6",
+        "hints": [
+          "Divide km/h by 3.6.",
+          "$36 \\div 3.6$.",
+          "10.",
+          "10 m/s."
+        ],
+        "solution": "$36 \\div 3.6 = 10$ m/s."
+      },
+      {
+        "id": "g9-a1-u4",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "meth.sigfigs",
+        "outcome": "unit",
+        "prompt": "A pendulum makes 20 swings in 28.4 s. What is its period, to 3 significant figures?",
+        "answer": {
+          "value": 1.42,
+          "unit": "s",
+          "tolerance": 0.02
+        },
+        "check": "28.4/20",
+        "hints": [
+          "The period is the time for one swing.",
+          "Divide the total time by the number of swings.",
+          "$28.4 \\div 20 = 1.42$ s.",
+          "1.42 s, to 3 significant figures like the timing."
+        ],
+        "solution": "$28.4 \\div 20 = 1.42$ s."
+      },
+      {
+        "id": "g9-a1-u5",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "meth.fair-test",
+        "outcome": "unit",
+        "prompt": "In an investigation of how a ramp's height affects a ball's speed at the bottom, what is the dependent variable?",
+        "options": [
+          {
+            "text": "The ball's speed at the bottom",
+            "correct": true,
+            "feedback": "Yes: it is what you measure."
+          },
+          {
+            "text": "The height of the ramp",
+            "feedback": "That is the independent variable, the one you change."
+          },
+          {
+            "text": "The mass of the ball that rolls down the ramp",
+            "feedback": "That should be kept the same: a control variable."
+          },
+          {
+            "text": "The length of the ramp",
+            "feedback": "That should also be kept the same."
+          }
+        ],
+        "hints": [
+          "Which quantity do you change on purpose?",
+          "The ramp's height.",
+          "Which quantity do you measure as a result?",
+          "The ball's speed: the dependent variable."
+        ],
+        "solution": "The ball's speed at the bottom."
+      },
+      {
+        "id": "g9-a1-u6",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "meth.units",
+        "outcome": "unit",
+        "prompt": "A garden is 12.5 m by 8.4 m. What is its area in cm²?",
+        "answer": {
+          "value": 1050000.0,
+          "unit": "cm²",
+          "tolerance": 0.02
+        },
+        "check": "12.5*8.4*1e4",
+        "hints": [
+          "Find the area in m² first.",
+          "$12.5 \\times 8.4 = 105$ m².",
+          "1 m² = 10 000 cm².",
+          "$105 \\times 10\\,000 = 1.05 \\times 10^6$ cm²."
+        ],
+        "solution": "105 m² × 10 000 = 1.05 × 10⁶ cm²."
+      },
+      {
+        "id": "g9-a1-u7",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "meth.measure",
+        "outcome": "unit",
+        "prompt": "Why do scientists repeat a measurement several times and take the mean?",
+        "options": [
+          {
+            "text": "Random errors partly cancel, so the mean is more reliable",
+            "correct": true,
+            "feedback": "Yes."
+          },
+          {
+            "text": "The first reading is always wrong",
+            "feedback": "Not always; any single reading may be a little off."
+          },
+          {
+            "text": "Repeating makes every reading exactly the same",
+            "feedback": "Readings still vary; the mean averages that out."
+          },
+          {
+            "text": "It changes the true value of the quantity",
+            "feedback": "The true value stays the same; only our estimate improves."
+          }
+        ],
+        "hints": [
+          "Why don't repeated readings agree exactly?",
+          "Small random errors, such as reaction time.",
+          "What happens to random errors when you average?",
+          "They partly cancel."
+        ],
+        "solution": "Random errors partly cancel, so the mean is more reliable."
+      }
+    ]
+  },
+  "toolkit": {
+    "skill": "Significant figures",
+    "text": "Count the significant figures in each measurement: leading zeros don't count, zeros between digits and trailing zeros after a decimal point do. Keep every digit while you calculate, then round the final answer to the same number of significant figures as the least precise measurement."
+  }
+}

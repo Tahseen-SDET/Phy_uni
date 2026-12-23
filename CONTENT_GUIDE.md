@@ -1,10 +1,10 @@
 # Writing and reviewing week packs
 
-Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 23 of its weeks have packs, 7 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
+Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 24 of its weeks have packs, 6 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
 
 ## Status of the Grade 9 packs
 
-All 39 Grade 9 packs (23 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Seventeen main-path weeks are written to the deeper standard: C1–C16 and A3. C12, C13 and C16 are the weeks written for new slots, with the lever, pulley and Sunshine and winds animations made for them; C15 has a new echo and sonar animation too. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 40 Grade 9 packs (24 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Nineteen main-path weeks are written to the deeper standard: C1–C16 and A1–A3. A1, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley and Sunshine and winds animations made for them; C15 has a new echo and sonar animation, and A2 a new Adding vectors animation. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 

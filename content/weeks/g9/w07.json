@@ -5,111 +5,945 @@
   "title": "Vectors and graphical addition",
   "unit": "Measurement, vectors and circular motion",
   "code": "A2",
-  "sim": "motion",
+  "sim": "vectors",
   "review": {
     "status": "draft",
     "reviewer": null,
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
     "meth.vector-diagrams"
   ],
   "prerequisites": [
     "kin.vectors",
-    "math.trig"
+    "math.pythag"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can add vectors by scale drawing, tip to tail."
+      "text": "I can add vectors that act along one line, and add any two vectors tip to tail."
     },
     {
       "id": "o2",
-      "text": "I can resolve a vector into two perpendicular components."
+      "text": "I can find a resultant by scale drawing, choosing a sensible scale, and give its size and direction."
     },
     {
       "id": "o3",
-      "text": "I can add vectors using components and find the size and direction of the resultant."
+      "text": "I can use Pythagoras to find the resultant of two vectors at right angles."
     },
     {
       "id": "o4",
-      "text": "I can use a vector diagram to check whether forces are in equilibrium."
+      "text": "I can use a closed vector diagram to tell whether forces balance, and split a vector into two perpendicular parts by drawing."
     }
   ],
   "hook": {
-    "question": "Two people pull a heavy box with ropes: one pulls due east with 300 N, the other due north with 400 N. What single pull would have the same effect?",
-    "reveal": "A pull of 500 N, about 53° north of east. Drawn tip to tail to scale, the two pulls make a 3–4–5 right-angled triangle."
+    "question": "A boat heads straight across a river at 4 m/s, but the river carries it downstream at 3 m/s. How fast is the boat really moving, and does it land opposite where it started?",
+    "reveal": "The two velocities add as vectors. Drawn tip to tail they make a 3–4–5 right-angled triangle, so the boat moves at 5 m/s, slanting downstream; it lands well below the point opposite. This week: adding vectors by drawing and by Pythagoras."
   },
-  "coreIdea": "Vectors can be added by **scale drawing**: choose a scale (for example 1 cm = 50 N), draw the first vector as an arrow with the right length and direction, draw the second starting from the tip of the first, and the **resultant** runs from the tail of the first to the tip of the last. Measure its length and angle, then convert back with the scale.\n\nFor more precise answers, **resolve** each vector into perpendicular components ($F\\cos\\theta$ and $F\\sin\\theta$), add all the horizontal parts and all the vertical parts separately, then recombine: $R = \\sqrt{R_x^2 + R_y^2}$, $\\tan\\theta = R_y/R_x$. If an object is in **equilibrium**, the forces on it add to zero: drawn tip to tail, they form a closed shape (a triangle, for three forces).",
+  "coreIdea": "A **vector** has a size and a direction, so vectors don't add like ordinary numbers. Along one line, choose a positive direction: same-direction vectors add and opposite ones subtract. At any angle, draw them **tip to tail**: the **resultant** runs from the start of the first to the end of the last. A **scale drawing** measures its size and direction; at right angles, **Pythagoras** gives the size exactly. Forces that balance close into a triangle, and any vector can be replaced by two perpendicular parts that do the same job.",
   "explanation": [
-    "Choose a scale that makes the drawing large, for accuracy.",
-    "Draw vectors tip to tail with a ruler and protractor; the resultant goes from the first tail to the last tip.",
-    "Resolve: $F_x = F\\cos\\theta$, $F_y = F\\sin\\theta$ (angle measured from the horizontal).",
-    "Add components: $R_x = \\sum F_x$, $R_y = \\sum F_y$. Then $R = \\sqrt{R_x^2 + R_y^2}$ and $\\theta = \\tan^{-1}(R_y/R_x)$.",
-    "Equilibrium: $R_x = 0$ and $R_y = 0$; the force arrows close up into a polygon."
+    "Vectors have size and direction; along one line, add those pointing the same way and subtract the others.",
+    "Tip to tail: the resultant runs from the start of the first vector to the end of the last.",
+    "A scale drawing gives the size and direction of any resultant; a larger drawing is more precise.",
+    "At right angles, $R^2 = A^2 + B^2$.",
+    "Balanced forces close into a triangle; any vector can be split into two perpendicular parts by drawing."
   ],
   "keyEquations": [
     {
-      "tex": "F_x = F\\cos\\theta,\\quad F_y = F\\sin\\theta",
-      "meaning": "Components."
+      "tex": "R = A + B \\quad (\\text{same direction}), \\qquad R = A - B \\quad (\\text{opposite})",
+      "meaning": "Vectors along one line."
     },
     {
-      "tex": "R = \\sqrt{R_x^2 + R_y^2}",
-      "meaning": "Size of the resultant."
-    },
-    {
-      "tex": "\\tan\\theta = \\dfrac{R_y}{R_x}",
-      "meaning": "Direction of the resultant."
+      "tex": "R^2 = A^2 + B^2",
+      "meaning": "Two vectors at right angles."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "A scale drawing gives the exact answer.",
-      "whyWrong": "A drawing is limited by how precisely you can draw and measure: about ±1 mm and ±1°. Calculation by components is more precise; a drawing is a good check."
+      "claim": "Two forces always add like ordinary numbers: 3 N and 4 N make 7 N.",
+      "whyWrong": "They make 7 N only if they point the same way. At right angles they make 5 N, and pointing opposite ways, 1 N."
     },
     {
       "id": "m2",
-      "claim": "The components of a force are extra forces acting as well as the force.",
-      "whyWrong": "Components replace the original force: together they have exactly the same effect. Count either the force or its components, never both."
+      "claim": "A scale drawing gives an exact answer.",
+      "whyWrong": "A drawing is only as good as your drawing and measuring: about a millimetre and a degree. A large scale helps; Pythagoras is exact for right angles."
     },
     {
       "id": "m3",
-      "claim": "Forces in equilibrium must all be the same size.",
-      "whyWrong": "Three forces of different sizes can balance, as long as their arrows, drawn tip to tail, form a closed triangle."
+      "claim": "Forces in balance must all be the same size.",
+      "whyWrong": "Forces of different sizes can balance, as long as their arrows, drawn tip to tail, close into a triangle."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Vectors along a line",
+      "text": "Forces, displacements and velocities are **vectors**: each has a size and a direction. When vectors act along one line, choose one direction as positive. Vectors pointing that way add; vectors pointing the other way subtract. In a tug of war, 800 N to the left and 650 N to the right leave a resultant of 150 N to the left. Two forces of 3 N and 4 N make 7 N only if they point the same way.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -5,
+          -1.4,
+          5,
+          1.4
+        ],
+        "items": [
+          {
+            "arrow": [
+              [
+                0,
+                0.4
+              ],
+              [
+                -4,
+                0.4
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                0,
+                0.4
+              ],
+              [
+                3.25,
+                0.4
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "dot": [
+              0,
+              0.4
+            ],
+            "c": 4
+          },
+          {
+            "text": "800 N",
+            "at": [
+              -2,
+              0.85
+            ],
+            "c": 2
+          },
+          {
+            "text": "650 N",
+            "at": [
+              1.6,
+              0.85
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                0,
+                -0.7
+              ],
+              [
+                -0.75,
+                -0.7
+              ]
+            ],
+            "c": 3,
+            "w": 4
+          },
+          {
+            "text": "resultant: 150 N to the left",
+            "at": [
+              0.3,
+              -0.7
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A tug of war: an 800 N arrow pulling left and a shorter 650 N arrow pulling right from the same knot, with a short resultant arrow of 150 N pointing left below them.",
+        "caption": "Along one line, take right as positive: 650 − 800 = −150 N, so 150 N to the left.",
+        "w": 320,
+        "h": 110
+      }
+    },
+    {
+      "heading": "Tip to tail",
+      "text": "When vectors point in different directions, draw them **tip to tail**: start the second arrow where the first one ends. The **resultant** runs from the start of the first arrow to the end of the last. It is the single vector with the same effect as all of them together. The order doesn't matter: drawing B first and then A gives the same resultant, and the two routes make a parallelogram with the resultant as its diagonal.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.8,
+          6.4,
+          3.2
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                1.5,
+                2.6
+              ]
+            ],
+            "c": 2,
+            "w": 1,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                1.5,
+                2.6
+              ],
+              [
+                5.5,
+                2.6
+              ]
+            ],
+            "c": 1,
+            "w": 1,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                4,
+                0
+              ],
+              [
+                5.5,
+                2.6
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                0,
+                0
+              ],
+              [
+                5.5,
+                2.6
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "A",
+            "at": [
+              2,
+              -0.4
+            ],
+            "c": 1
+          },
+          {
+            "text": "B",
+            "at": [
+              5.15,
+              1.15
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "R",
+            "at": [
+              2.35,
+              1.75
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Vector A points to the right; vector B starts at A's tip and points up and to the right; the resultant R runs from the start of A to the end of B. Dashed lines complete a parallelogram.",
+        "caption": "B starts where A ends; the resultant R runs from the start of A to the end of B.",
+        "w": 300,
+        "h": 170
+      }
+    },
+    {
+      "heading": "Scale drawing",
+      "text": "To find a resultant at any angle, make a **scale drawing**. Choose a scale that makes the drawing as large as the page allows, such as 1 cm = 10 N. Draw the first vector with a ruler and protractor, draw the second from its tip, then draw the resultant. Measure its length and convert back with the scale, and measure its angle with the protractor. A careful drawing is good to about a millimetre and a degree, so a bigger drawing gives a more precise answer. Write the scale on the drawing, so anyone can check your work."
+    },
+    {
+      "heading": "At right angles: Pythagoras",
+      "text": "When two vectors are at right angles, tip to tail they make a right-angled triangle with the resultant as its longest side. So Pythagoras gives its size exactly: $R^2 = A^2 + B^2$. Forces of 3 N and 4 N at right angles make $\\sqrt{9 + 16} = 5$ N. The direction can still be measured from a scale drawing. A boat crossing a river is a good example: its own velocity and the current's add at right angles. Try it below.",
+      "explore": {
+        "params": [
+          {
+            "id": "u",
+            "label": "Boat's speed across",
+            "min": 2,
+            "max": 5,
+            "step": 0.5,
+            "value": 4,
+            "unit": "m/s"
+          },
+          {
+            "id": "w",
+            "label": "Current's speed",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.5,
+            "value": 3,
+            "unit": "m/s"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -22,
+            -8,
+            72,
+            50
+          ],
+          "items": [
+            {
+              "box": [
+                -22,
+                0,
+                94,
+                40
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "arrow": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=40*w/u",
+                  40
+                ]
+              ],
+              "c": 3,
+              "w": 3
+            },
+            {
+              "arrow": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  "=u*6"
+                ]
+              ],
+              "c": 2,
+              "w": 2
+            },
+            {
+              "arrow": [
+                [
+                  0,
+                  "=u*6"
+                ],
+                [
+                  "=w*6",
+                  "=u*6"
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "text": "heading",
+              "at": [
+                -1.5,
+                "=u*3"
+              ],
+              "c": 2,
+              "anchor": "end"
+            },
+            {
+              "text": "current",
+              "at": [
+                "=w*3",
+                "=u*6+3.5"
+              ],
+              "c": 4
+            },
+            {
+              "text": "start",
+              "at": [
+                0,
+                -4
+              ]
+            },
+            {
+              "text": "lands here",
+              "at": [
+                "=40*w/u",
+                44
+              ]
+            }
+          ],
+          "alt": "A river 40 m wide. From the starting point, a heading arrow points straight across and a current arrow points downstream from its tip; the boat's actual path slants downstream to where it lands on the far bank.",
+          "w": 320,
+          "h": 220
+        },
+        "readout": [
+          {
+            "label": "Speed over the ground, √(u² + w²)",
+            "expr": "sqrt(u*u+w*w)",
+            "unit": "m/s"
+          },
+          {
+            "label": "Drift downstream while crossing 40 m",
+            "expr": "40*w/u",
+            "unit": "m"
+          }
+        ],
+        "title": "Crossing a river",
+        "text": "A faster current carries the boat further downstream, but it doesn't change how long the crossing takes: only the boat's own speed across does that."
+      }
+    },
+    {
+      "heading": "Balanced forces and perpendicular parts",
+      "text": "If the forces on an object balance, their resultant is zero, so drawn tip to tail they close up into a triangle (or a polygon), ending where they began. A hanging picture, its two strings and its weight make such a triangle. Going the other way, any vector can be replaced by two perpendicular parts that do the same job together. Draw it to scale on squared paper and count the squares it goes across and up. Engineers use these parts to work out how a slope, a crane or a bridge carries its load.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.9,
+          6.4,
+          4.0
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                3.4
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                3.4
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                3.4
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                3.4
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                3.4
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4.4,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                1
+              ],
+              [
+                4.4,
+                1
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                2
+              ],
+              [
+                4.4,
+                2
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                3
+              ],
+              [
+                4.4,
+                3
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "50 N",
+            "at": [
+              1.55,
+              2.05
+            ],
+            "c": 3
+          },
+          {
+            "text": "40 N across",
+            "at": [
+              2,
+              -0.45
+            ],
+            "c": 2
+          },
+          {
+            "text": "30 N up",
+            "at": [
+              4.25,
+              1.5
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A 50 N force drawn on squared paper, going 4 squares across and 3 squares up, with dashed lines marking its 40 N horizontal part and 30 N vertical part.",
+        "caption": "Drawn to scale (1 square = 10 N), a 50 N force goes 4 squares across and 3 up: 40 N across plus 30 N up.",
+        "w": 300,
+        "h": 180
+      }
     }
   ],
   "workedExamples": [
     {
+      "title": "A walk",
+      "situation": "Priya walks 120 m east, then 50 m north. How far is she from where she started?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The two displacements are at right angles, so use Pythagoras."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw them tip to tail.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -0.8,
+              -0.95,
+              6.3,
+              3.0
+            ],
+            "items": [
+              {
+                "arrow": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.8,
+                    0
+                  ]
+                ],
+                "c": 1,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    4.8,
+                    0
+                  ],
+                  [
+                    4.8,
+                    2
+                  ]
+                ],
+                "c": 2,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.8,
+                    2
+                  ]
+                ],
+                "c": 3,
+                "w": 3
+              },
+              {
+                "text": "120 m",
+                "at": [
+                  2.4,
+                  -0.6
+                ],
+                "c": 1
+              },
+              {
+                "text": "50 m",
+                "at": [
+                  5.05,
+                  1
+                ],
+                "c": 2,
+                "anchor": "start"
+              },
+              {
+                "text": "R = ?",
+                "at": [
+                  2.1,
+                  1.4
+                ],
+                "c": 3
+              }
+            ],
+            "alt": "A right-angled triangle: 120 m east, then 50 m north, with the resultant from the start to the finish.",
+            "w": 260,
+            "h": 120
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "$R^2 = 120^2 + 50^2$."
+        },
+        {
+          "kind": "solve",
+          "text": "$R^2 = 14\\,400 + 2500 = 16\\,900$, so $R = 130$ m."
+        },
+        {
+          "kind": "check",
+          "text": "130 m is more than either leg but less than their sum, 170 m, as it must be."
+        }
+      ],
+      "answer": "130 m",
+      "commonSlip": "Adding the legs and giving 170 m."
+    },
+    {
+      "title": "Rowing upstream",
+      "situation": "A boat moves at 5.0 m/s through the water, rowing against a current of 1.5 m/s. How fast does it move past the bank?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Both velocities lie along one line, in opposite directions."
+        },
+        {
+          "kind": "choose",
+          "text": "Take upstream as positive: the boat +5.0 m/s, the current −1.5 m/s."
+        },
+        {
+          "kind": "solve",
+          "text": "$5.0 - 1.5 = 3.5$ m/s upstream."
+        },
+        {
+          "kind": "check",
+          "text": "Coming back downstream it would move at $5.0 + 1.5 = 6.5$ m/s past the bank."
+        }
+      ],
+      "answer": "3.5 m/s upstream"
+    },
+    {
       "title": "By scale drawing",
-      "situation": "Find the resultant of 300 N east and 400 N north, using a scale of 1 cm = 50 N.",
+      "situation": "A crate is pulled by 40 N to the east and by 30 N at 60° north of east. Find the resultant by scale drawing, using 1 cm = 10 N.",
       "steps": [
-        "Draw 6 cm east, then 8 cm north from its tip.",
-        "The resultant measures 10 cm → 10 × 50 = 500 N.",
-        "Its angle measures 53° north of east."
+        {
+          "kind": "plan",
+          "text": "Draw the forces tip to tail to scale, then measure."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw 4.0 cm east, then 3.0 cm at 60° from its tip.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -0.5,
+              -0.7,
+              6.6,
+              3.2
+            ],
+            "items": [
+              {
+                "arrow": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 1,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    5.5,
+                    2.6
+                  ]
+                ],
+                "c": 2,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5.5,
+                    2.6
+                  ]
+                ],
+                "c": 3,
+                "w": 3
+              },
+              {
+                "arc": [
+                  [
+                    4,
+                    0
+                  ],
+                  0,
+                  60,
+                  0.6
+                ],
+                "c": 2,
+                "label": "60°"
+              },
+              {
+                "text": "4.0 cm",
+                "at": [
+                  2,
+                  -0.4
+                ],
+                "c": 1
+              },
+              {
+                "text": "3.0 cm",
+                "at": [
+                  5.15,
+                  1.2
+                ],
+                "c": 2,
+                "anchor": "start"
+              },
+              {
+                "text": "6.1 cm",
+                "at": [
+                  2.35,
+                  1.75
+                ],
+                "c": 3
+              }
+            ],
+            "alt": "A 4.0 cm arrow east, a 3.0 cm arrow at 60° from its tip, and the resultant from the start to the end, measuring 6.1 cm.",
+            "w": 270,
+            "h": 140
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "The resultant measures 6.1 cm, so $R = 6.1 \\times 10 = 61$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "Its angle, measured with a protractor, is about 25° north of east."
+        },
+        {
+          "kind": "check",
+          "text": "61 N is less than 40 + 30 = 70 N, because the pulls aren't in the same direction."
+        }
       ],
-      "answer": "500 N at 53° north of east"
+      "answer": "About 61 N at 25° north of east",
+      "commonSlip": "Measuring the angle from the wrong line."
     },
     {
-      "title": "Resolving a force",
-      "situation": "Resolve a 50 N force acting at 60° above the horizontal.",
+      "title": "A crosswind",
+      "situation": "A plane flies north at 160 m/s through the air, while a wind blows it east at 30 m/s. How fast does it move over the ground?",
       "steps": [
-        "$F_x = 50\\cos 60° = 25$ N.",
-        "$F_y = 50\\sin 60° \\approx 43.3$ N."
+        {
+          "kind": "plan",
+          "text": "North and east are at right angles: use Pythagoras."
+        },
+        {
+          "kind": "choose",
+          "text": "$R^2 = 160^2 + 30^2$."
+        },
+        {
+          "kind": "solve",
+          "text": "$R^2 = 25\\,600 + 900 = 26\\,500$, so $R \\approx 163$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "Only a little faster than 160 m/s: the wind mostly pushes the plane sideways."
+        }
       ],
-      "answer": "25 N horizontal, 43.3 N vertical",
-      "commonSlip": "Swapping sine and cosine."
-    },
-    {
-      "title": "Adding by components",
-      "situation": "Add 20 N east and 30 N north-east (45° north of east).",
-      "steps": [
-        "$R_x = 20 + 30\\cos 45° = 20 + 21.2 = 41.2$ N.",
-        "$R_y = 30\\sin 45° = 21.2$ N.",
-        "$R = \\sqrt{41.2^2 + 21.2^2} \\approx 46.4$ N at $\\tan^{-1}(21.2/41.2) \\approx 27°$ north of east."
-      ],
-      "answer": "About 46 N at 27° north of east"
+      "answer": "About 163 m/s",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-w33-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "meth.vector-diagrams",
+          "outcome": "o3",
+          "prompt": "Finish it: what is the plane's speed over the ground?",
+          "answer": {
+            "value": 162.8,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "sqrt(160^2+30^2)",
+          "hints": [
+            "Use $R^2 = A^2 + B^2$.",
+            "$160^2 + 30^2 = 26\\,500$.",
+            "Take the square root.",
+            "About 163 m/s."
+          ],
+          "solution": "$\\sqrt{26\\,500} \\approx 163$ m/s."
+        }
+      }
     }
   ],
   "problems": [
@@ -122,75 +956,208 @@
       "prompt": "In the tip-to-tail method, where is the resultant drawn?",
       "options": [
         {
-          "text": "From the tail of the first vector to the tip of the last",
+          "text": "From the start of the first vector to the end of the last",
           "correct": true,
           "feedback": "Yes."
         },
         {
-          "text": "From the tip of the first vector to the tail of the second",
-          "feedback": "That just joins them."
+          "text": "From the end of the first vector to the start of the second",
+          "feedback": "That point is where they join."
         },
         {
-          "text": "Along the longest vector",
-          "feedback": "The resultant usually points somewhere new."
+          "text": "Along the longer of the two vectors, a bit further",
+          "feedback": "The resultant usually points in a new direction."
         },
         {
-          "text": "Halfway between the two vectors",
-          "feedback": "Only for two equal vectors would it bisect the angle."
+          "text": "Halfway between the two vectors' directions",
+          "feedback": "Only for two equal vectors does it split the angle in half."
         }
       ],
       "hints": [
-        "Where do you start, and where do you end up?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Where does the journey start?",
+        "At the tail of the first vector.",
+        "Where does it finish?",
+        "At the tip of the last vector."
       ],
-      "solution": "Tail of the first to the tip of the last."
+      "solution": "From the start of the first vector to the end of the last.",
+      "day": 1
     },
     {
       "id": "g9-w33-p2",
       "type": "numeric",
       "difficulty": 1,
       "topic": "meth.vector-diagrams",
-      "outcome": "o2",
-      "prompt": "A force of 80 N acts at 30° above the horizontal. What is its vertical component?",
+      "outcome": "o1",
+      "prompt": "Two forces of 25 N and 15 N push a box in the same direction. What is the resultant force?",
       "answer": {
         "value": 40,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "80*sin(30)",
+      "check": "25+15",
       "hints": [
-        "$F_y = F\\sin\\theta$.",
-        "$80 \\times \\sin 30°$.",
-        "40 N.",
+        "Same direction: add.",
+        "$25 + 15$.",
+        "40.",
         "40 N."
       ],
-      "solution": "40 N."
+      "solution": "$25 + 15 = 40$ N, in the direction of the pushes.",
+      "day": 1
     },
     {
       "id": "g9-w33-p3",
       "type": "numeric",
       "difficulty": 1,
       "topic": "meth.vector-diagrams",
-      "outcome": "o2",
-      "prompt": "For the same 80 N force at 30° above the horizontal, what is its horizontal component?",
+      "outcome": "o1",
+      "prompt": "In a tug of war, one team pulls with 800 N to the left and the other with 650 N to the right. What is the size of the resultant force?",
       "answer": {
-        "value": 69.28,
+        "value": 150,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "80*cos(30)",
+      "check": "800-650",
       "hints": [
-        "$F_x = F\\cos\\theta$.",
-        "$80 \\times \\cos 30°$.",
-        "About 69.3 N.",
-        "≈ 69.3 N."
+        "Opposite directions: subtract.",
+        "$800 - 650$.",
+        "150.",
+        "150 N, to the left."
       ],
-      "solution": "≈ 69.3 N."
+      "solution": "$800 - 650 = 150$ N, towards the stronger team.",
+      "day": 1
     },
     {
       "id": "g9-w33-p4",
-      "type": "numeric",
+      "type": "vector",
       "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o1",
+      "prompt": "On the grid (1 square = 1 N), a 3 N force to the right and a 2 N force upwards are drawn tip to tail. Draw the resultant, starting at the green dot.",
+      "grid": {
+        "min": [
+          -1,
+          -1
+        ],
+        "max": [
+          5,
+          4
+        ],
+        "step": 1,
+        "unit": "N",
+        "names": [
+          "right",
+          "left",
+          "up",
+          "down"
+        ]
+      },
+      "answer": {
+        "x": 3,
+        "y": 2,
+        "tol": 0.01
+      },
+      "hints": [
+        "The resultant starts where the first arrow starts.",
+        "It ends where the last arrow ends.",
+        "The 2 N arrow ends 3 squares right and 2 squares up.",
+        "Drag the tip to 3 right, 2 up."
+      ],
+      "solution": "The resultant runs from the start to the tip of the 2 N arrow: 3 squares right and 2 up.",
+      "given": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "label": "3 N",
+          "c": 1
+        },
+        {
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            3,
+            2
+          ],
+          "label": "2 N",
+          "c": 2
+        }
+      ],
+      "wrongs": [
+        {
+          "x": 5,
+          "y": 0,
+          "feedback": "That adds the sizes as plain numbers. The forces point in different directions."
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "feedback": "That is only the first force. The resultant ends where the last arrow ends."
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "feedback": "That is only the 2 N force. Start at the green dot and end at the tip of the last arrow."
+        }
+      ],
+      "alt": "A grid with a 3 N arrow pointing right from the green dot and a 2 N arrow pointing up from its tip.",
+      "day": 1
+    },
+    {
+      "id": "g9-w33-p5",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "Put the steps of finding a resultant by scale drawing in order.",
+      "items": [
+        "Choose a scale, such as 1 cm = 10 N",
+        "Draw the first vector with a ruler and protractor",
+        "Draw the second vector starting from the tip of the first",
+        "Draw and measure the resultant, then convert it back with the scale"
+      ],
+      "hints": [
+        "What must you decide before you draw anything?",
+        "Then the first arrow.",
+        "Where does the second arrow start?",
+        "The resultant comes last."
+      ],
+      "solution": "Choose a scale, draw the first vector, draw the second from its tip, then draw, measure and convert the resultant.",
+      "day": 1
+    },
+    {
+      "id": "g9-w33-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o1",
+      "prompt": "A boat moves at 6.0 m/s through the water in a river flowing at 2.5 m/s. It goes 1200 m upstream, then 1200 m back. How much longer does the upstream trip take than the downstream one?",
+      "answer": {
+        "value": 201.7,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "1200/3.5-1200/8.5",
+      "hints": [
+        "Upstream, the current subtracts: $6.0 - 2.5 = 3.5$ m/s.",
+        "Downstream, it adds: $6.0 + 2.5 = 8.5$ m/s.",
+        "Times: $1200 \\div 3.5 \\approx 343$ s and $1200 \\div 8.5 \\approx 141$ s.",
+        "The difference is about 202 s."
+      ],
+      "solution": "343 s upstream and 141 s downstream: about 202 s longer.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w33-p7",
+      "type": "numeric",
+      "difficulty": 1,
       "topic": "meth.vector-diagrams",
       "outcome": "o3",
       "prompt": "Forces of 12 N east and 5 N north act on an object. What is the size of the resultant?",
@@ -201,132 +1168,576 @@
       },
       "check": "sqrt(12^2+5^2)",
       "hints": [
-        "$R = \\sqrt{R_x^2 + R_y^2}$.",
-        "$\\sqrt{144 + 25}$.",
-        "13 N.",
-        "13 N."
+        "They are at right angles.",
+        "$R^2 = 12^2 + 5^2$.",
+        "$144 + 25 = 169$.",
+        "$R = 13$ N."
       ],
-      "solution": "13 N."
+      "solution": "$\\sqrt{169} = 13$ N.",
+      "day": 2
     },
     {
-      "id": "g9-w33-p5",
+      "id": "g9-w33-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "On a scale drawing at 1 cm = 20 N, the resultant measures 7.4 cm. What force does it stand for?",
+      "answer": {
+        "value": 148,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "7.4*20",
+      "hints": [
+        "Each centimetre stands for 20 N.",
+        "$7.4 \\times 20$.",
+        "148.",
+        "148 N."
+      ],
+      "solution": "$7.4 \\times 20 = 148$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-w33-p9",
       "type": "numeric",
       "difficulty": 2,
       "topic": "meth.vector-diagrams",
       "outcome": "o3",
-      "prompt": "For that resultant (12 N east and 5 N north), what angle does it make north of east?",
+      "prompt": "A ship sails 9 km north, then 12 km east, then 3 km south. How far is it from where it started?",
       "answer": {
-        "value": 22.62,
-        "unit": "deg",
+        "value": 13.42,
+        "unit": "km",
         "tolerance": 0.02
       },
-      "check": "atan(5/12)",
+      "check": "sqrt(6^2+12^2)",
       "hints": [
-        "$\\tan\\theta = R_y/R_x$.",
-        "$\\tan^{-1}(5/12)$.",
-        "About 22.6°.",
-        "≈ 22.6° north of east."
+        "Combine the north and south parts first.",
+        "$9 - 3 = 6$ km north.",
+        "Then 6 km north and 12 km east are at right angles.",
+        "$\\sqrt{36 + 144} \\approx 13.4$ km."
       ],
-      "solution": "≈ 22.6° north of east."
+      "solution": "6 km north and 12 km east: $\\sqrt{180} \\approx 13.4$ km.",
+      "day": 2
     },
     {
-      "id": "g9-w33-p6",
+      "id": "g9-w33-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "You draw forces of 260 N and 180 N with a scale of 1 cm = 20 N. How much longer is the first arrow than the second?",
+      "answer": {
+        "value": 4,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "260/20-180/20",
+      "hints": [
+        "Turn each force into a length.",
+        "$260 \\div 20 = 13$ cm.",
+        "$180 \\div 20 = 9$ cm.",
+        "13 − 9 = 4 cm."
+      ],
+      "solution": "13 cm and 9 cm: 4 cm longer.",
+      "day": 2
+    },
+    {
+      "id": "g9-w33-p11",
       "type": "numeric",
       "difficulty": 3,
       "topic": "meth.vector-diagrams",
       "outcome": "o3",
-      "prompt": "A 10 N force acts due east and another 10 N force acts at 60° north of east. What is the size of their resultant?",
+      "prompt": "A kite feels a 40 N lift upwards, its 10 N weight downwards and a 30 N push from the wind sideways. What is the size of the resultant force on it?",
       "answer": {
-        "value": 17.32,
+        "value": 42.43,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "sqrt((10+10*cos(60))^2+(10*sin(60))^2)",
+      "check": "sqrt(30^2+30^2)",
       "hints": [
-        "$R_x = 10 + 10\\cos 60° = 15$ N.",
-        "$R_y = 10\\sin 60° \\approx 8.66$ N.",
-        "$R = \\sqrt{15^2 + 8.66^2}$.",
-        "$\\sqrt{300} \\approx 17.3$ N."
+        "Combine the upward and downward forces first.",
+        "$40 - 10 = 30$ N upwards.",
+        "Now 30 N up and 30 N sideways are at right angles.",
+        "$\\sqrt{900 + 900} \\approx 42.4$ N."
       ],
-      "solution": "R ≈ 17.3 N."
+      "solution": "30 N up and 30 N sideways: $\\sqrt{1800} \\approx 42$ N.",
+      "day": 2
     },
     {
-      "id": "g9-w33-p7",
-      "type": "choice",
+      "id": "g9-w33-p12",
+      "type": "spot",
       "difficulty": 2,
       "topic": "meth.vector-diagrams",
-      "outcome": "o4",
-      "prompt": "Three forces act on a picture hanging still on a wall. Drawn tip to tail, what do the three force arrows make?",
-      "options": [
-        {
-          "text": "A closed triangle",
-          "correct": true,
-          "feedback": "Yes: the resultant is zero."
-        },
-        {
-          "text": "A straight line",
-          "feedback": "Only if all three forces were along one line."
-        },
-        {
-          "text": "Three arrows all pointing up",
-          "feedback": "Weight points down."
-        },
-        {
-          "text": "Three arrows of equal length",
-          "feedback": "Balanced forces needn't be equal.",
-          "misconception": "Forces in equilibrium must all be the same size."
-        }
+      "outcome": "o3",
+      "prompt": "Arjun finds the resultant of 6 N east and 8 N north. Which line is wrong?",
+      "lines": [
+        "The two forces are at right angles.",
+        "$R = 6 + 8$",
+        "$R = 14$ N",
+        "So the resultant is 14 N, pointing north-east."
       ],
+      "wrong": 1,
+      "feedback": "Line 2 adds the sizes as plain numbers. At right angles, $R = \\sqrt{6^2 + 8^2} = 10$ N.",
       "hints": [
-        "What is the resultant force on an object in equilibrium?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What rule do forces at right angles follow?",
+        "Pythagoras.",
+        "Which line breaks that rule?",
+        "Line 2: it should be $\\sqrt{36 + 64} = 10$ N."
       ],
-      "solution": "A closed triangle."
+      "solution": "Line 2: $R = \\sqrt{6^2 + 8^2} = 10$ N, not 14 N.",
+      "day": 2
     },
     {
-      "id": "g9-w33-p8",
-      "type": "explain",
+      "id": "g9-w33-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "A square park has sides of 80 m. How much shorter is walking straight across, corner to corner, than walking along two sides?",
+      "answer": {
+        "value": 46.86,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "160-sqrt(80^2+80^2)",
+      "hints": [
+        "Along two sides: $80 + 80 = 160$ m.",
+        "Across: $\\sqrt{80^2 + 80^2}$.",
+        "$\\sqrt{12\\,800} \\approx 113$ m.",
+        "$160 - 113 \\approx 47$ m."
+      ],
+      "solution": "The diagonal is about 113 m, so the short cut saves about 47 m.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w33-p14",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o3",
+      "prompt": "In the model, set A = 6 N, B = 8 N and the angle between them to 90°. What resultant does it show? Check it with Pythagoras.",
+      "answer": {
+        "value": 10,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(6^2+8^2)",
+      "hints": [
+        "Read the resultant on the right.",
+        "At right angles, $R^2 = A^2 + B^2$.",
+        "$36 + 64 = 100$.",
+        "10 N."
+      ],
+      "solution": "$\\sqrt{36 + 64} = 10$ N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w33-p15",
+      "type": "numeric",
       "difficulty": 2,
       "topic": "meth.vector-diagrams",
       "outcome": "o1",
-      "prompt": "Describe how to find the resultant of two forces by scale drawing, and how to make your answer as accurate as possible.",
-      "model": "Choose a scale, such as 1 cm = 10 N, and draw the first force as an arrow of the right length in the right direction, using a ruler and protractor. From its tip, draw the second force the same way. Draw the resultant from the tail of the first arrow to the tip of the second, then measure its length and angle and convert the length back to newtons using the scale. For accuracy, use as large a scale as fits the page, a sharp pencil, and careful protractor readings, and check the answer by calculation.",
+      "prompt": "Keep A = 6 N and B = 8 N. Find the resultant with the angle at 0°, then at 180°. What is the difference between the biggest and smallest resultants?",
+      "answer": {
+        "value": 12,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "(6+8)-(8-6)",
+      "hints": [
+        "At 0° the forces point the same way.",
+        "$6 + 8 = 14$ N.",
+        "At 180° they point opposite ways: $8 - 6 = 2$ N.",
+        "$14 - 2 = 12$ N."
+      ],
+      "solution": "14 N at 0° and 2 N at 180°: a difference of 12 N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w33-p16",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o1",
+      "prompt": "Two forces of 5 N each act on a ring. As the angle between them opens from 0° to 180°, what happens to their resultant?",
+      "options": [
+        {
+          "text": "It falls from 10 N to zero",
+          "correct": true,
+          "feedback": "Yes: from adding fully to cancelling fully."
+        },
+        {
+          "text": "It stays at 10 N whatever the angle",
+          "feedback": "Only when they point the same way do they add to 10 N.",
+          "misconception": "Two forces always add like ordinary numbers: 3 N and 4 N make 7 N."
+        },
+        {
+          "text": "It rises from zero to 10 N as they spread",
+          "feedback": "Spreading apart makes them pull against each other more."
+        },
+        {
+          "text": "It stays at 5 N, the size of each one",
+          "feedback": "The resultant depends on the angle."
+        }
+      ],
+      "hints": [
+        "What is the resultant at 0°?",
+        "10 N: they point the same way.",
+        "And at 180°?",
+        "Zero: they cancel."
+      ],
+      "solution": "It falls from 10 N to zero.",
+      "day": 3
+    },
+    {
+      "id": "g9-w33-p17",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o1",
+      "prompt": "The graph shows the size of the resultant of a 4 N and a 3 N force as the angle between them changes. At about what angle is the resultant 6 N?",
+      "answer": {
+        "value": 62.7,
+        "unit": "°",
+        "tolerance": 0.06
+      },
+      "check": "62.7",
+      "hints": [
+        "Find 6 N on the vertical axis.",
+        "Go across to the curve.",
+        "Go down to the angle axis.",
+        "About 60°."
+      ],
+      "solution": "The curve passes 6 N at an angle of about 60°.",
+      "day": 3,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 180,
+          "label": "angle between the forces (°)",
+          "step": 30
+        },
+        "y": {
+          "min": 0,
+          "max": 8,
+          "label": "size of the resultant (N)",
+          "step": 2
+        },
+        "items": [
+          {
+            "curve": "sqrt(25+24*cos(x))",
+            "c": 3
+          }
+        ],
+        "alt": "A curve falling from 7 N when the angle between a 4 N and a 3 N force is 0°, through 5 N at 90°, to 1 N at 180°.",
+        "caption": "The resultant of 4 N and 3 N forces as the angle between them opens.",
+        "w": 320,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-w33-p18",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "Describe how to find the resultant of two forces by scale drawing, and how to make the answer as precise as possible.",
+      "model": "Choose a scale, such as 1 cm = 10 N, and draw the first force as an arrow of the right length and direction, using a ruler and protractor. From its tip, draw the second force the same way. Draw the resultant from the start of the first arrow to the end of the second, then measure its length and angle, and convert the length back with the scale. For precision, use as large a scale as fits the page, a sharp pencil and careful protractor readings.",
       "rubric": [
-        "Choose a suitable scale.",
-        "Draw the vectors tip to tail with a ruler and protractor.",
-        "Draw and measure the resultant, then convert using the scale.",
-        "Accuracy: large scale, sharp pencil, careful angles, check by calculation."
+        "Chooses a suitable scale.",
+        "Draws the vectors tip to tail with a ruler and protractor.",
+        "Draws and measures the resultant, then converts it with the scale.",
+        "Says how to be precise: a large scale, a sharp pencil, careful angles."
       ],
       "hints": [
         "What do you decide before drawing?",
         "Where does the second arrow start?",
-        "Which line is the resultant?",
-        "What limits accuracy?"
+        "Which line is the resultant, and what do you measure?",
+        "What makes a drawing more precise?"
       ],
-      "solution": "Scale, tip to tail, measure, convert; large scale for accuracy."
+      "solution": "Scale, tip to tail, measure, convert; a large scale for precision.",
+      "day": 3
+    },
+    {
+      "id": "g9-w33-p19",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "Three forces act on a ring that stays still. Which set of sizes could they be?",
+      "options": [
+        {
+          "text": "3 N, 4 N and 5 N",
+          "correct": true,
+          "feedback": "Yes: their arrows can close into a triangle."
+        },
+        {
+          "text": "2 N, 3 N and 6 N",
+          "feedback": "2 + 3 is less than 6, so the arrows can't close into a triangle."
+        },
+        {
+          "text": "1 N, 1 N and 5 N",
+          "feedback": "The two small forces together can't balance 5 N."
+        },
+        {
+          "text": "4 N, 4 N and 9 N",
+          "feedback": "4 + 4 is less than 9: no triangle.",
+          "misconception": "Forces in balance must all be the same size."
+        }
+      ],
+      "hints": [
+        "Balanced forces, tip to tail, make a closed triangle.",
+        "Can any side of a triangle be longer than the other two together?",
+        "No.",
+        "Only 3, 4 and 5 make a triangle."
+      ],
+      "solution": "3 N, 4 N and 5 N: they can close into a triangle.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w33-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "Use your own table: plot the drawn resultant (up) against the calculated one (across), and draw the best straight line through the origin. What is its gradient?",
+      "answer": {
+        "value": 1.001,
+        "unit": "",
+        "tolerance": 0.03,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the drawn resultant on the vertical axis and the calculated one on the horizontal axis.",
+        "Draw the best straight line through the origin.",
+        "Gradient = rise ÷ run, from a large triangle.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}. A gradient of 1 means the drawings agree with the calculations.",
+      "day": 4
+    },
+    {
+      "id": "g9-w33-p21",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "Your drawn resultants lie close to a line of gradient 1, and each is within about 2% of the calculated value. What does this show about your drawings?",
+      "options": [
+        {
+          "text": "They are accurate, and precise to about 2%",
+          "correct": true,
+          "feedback": "Yes: on target, with a small spread."
+        },
+        {
+          "text": "They are precise but always too large",
+          "feedback": "A gradient of 1 means no steady error in one direction."
+        },
+        {
+          "text": "They can't be trusted without a computer",
+          "feedback": "A careful drawing can be good to a few per cent."
+        },
+        {
+          "text": "They are exactly right, with no error at all",
+          "feedback": "A 2% spread is small, but not zero.",
+          "misconception": "A scale drawing gives an exact answer."
+        }
+      ],
+      "hints": [
+        "Accuracy: how close to the true value, on average?",
+        "A gradient of 1 means close.",
+        "Precision: how much do readings scatter?",
+        "About 2%."
+      ],
+      "solution": "Accurate (the gradient is 1) and precise to about 2%.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w33-p22",
+      "type": "vector",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "The arrow shows a 5 N force drawn to scale (1 square = 1 N). Draw its upward part: an arrow straight up from the green dot which, with a sideways part, would do the same job.",
+      "grid": {
+        "min": [
+          -1,
+          -1
+        ],
+        "max": [
+          5,
+          4
+        ],
+        "step": 1,
+        "unit": "N",
+        "names": [
+          "right",
+          "left",
+          "up",
+          "down"
+        ]
+      },
+      "answer": {
+        "x": 0,
+        "y": 3,
+        "tol": 0.01
+      },
+      "hints": [
+        "Count how far the force goes across.",
+        "4 squares across.",
+        "Count how far it goes up.",
+        "3 squares up: drag the tip straight up 3 squares."
+      ],
+      "solution": "The force goes 4 squares across and 3 up, so its upward part is 3 N.",
+      "given": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            4,
+            3
+          ],
+          "label": "5 N",
+          "c": 1
+        }
+      ],
+      "wrongs": [
+        {
+          "x": 0,
+          "y": 5,
+          "feedback": "That is the force's whole size, pointed straight up. Count only how far it rises: 3 squares."
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "feedback": "That is the sideways part, not the upward part."
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "feedback": "Count the squares the force rises: it ends 3 squares up."
+        }
+      ],
+      "alt": "A grid with a 5 N arrow from the green dot to a point 4 squares right and 3 squares up.",
+      "day": 4
+    },
+    {
+      "id": "g9-w33-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "A box is pushed with 40 N to the right and 25 N to the left. What extra force would balance it, so that it stays still?",
+      "answer": {
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "40-25",
+      "hints": [
+        "Find the resultant first.",
+        "$40 - 25 = 15$ N to the right.",
+        "A balancing force cancels it.",
+        "15 N to the left."
+      ],
+      "solution": "The resultant is 15 N to the right, so 15 N to the left balances it.",
+      "day": 4
+    },
+    {
+      "id": "g9-w33-p24",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "A shirt hangs from the middle of a washing line. Explain why the line can never be pulled perfectly straight, however hard you pull.",
+      "model": "The shirt's weight pulls straight down, so the line's two pulls must together give an upward force to balance it. Each half of the line can only pull along its own length. If the line were perfectly straight, both pulls would be horizontal and have no upward part at all, so nothing would hold the shirt up. So the line must sag: the more it sags, the bigger the upward parts of its pulls. Pulling harder only makes the sag smaller.",
+      "rubric": [
+        "Says the weight must be balanced by an upward force.",
+        "Says each half of the line pulls along its own length.",
+        "Says a straight line's pulls would have no upward part.",
+        "Concludes it must sag; pulling harder only makes the sag smaller."
+      ],
+      "hints": [
+        "What force must the line balance?",
+        "Which way can each half of the line pull?",
+        "If the line were straight, which way would those pulls point?",
+        "So what must the line do?"
+      ],
+      "solution": "A straight line has no upward pull to hold the shirt, so it must sag.",
+      "day": 4
+    },
+    {
+      "id": "g9-w33-p25",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o4",
+      "prompt": "A 6.0 N force is drawn to scale on squared paper (1 square = 1 N). Its arrow goes 4.8 squares across. How many squares does it go up?",
+      "answer": {
+        "value": 3.6,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(6^2-4.8^2)",
+      "hints": [
+        "The force and its two parts make a right-angled triangle.",
+        "The force is the longest side: $6.0^2 = 4.8^2 + \\text{up}^2$.",
+        "$36 - 23.04 = 12.96$.",
+        "$\\sqrt{12.96} = 3.6$ squares, so 3.6 N."
+      ],
+      "solution": "$\\sqrt{36 - 23.04} = 3.6$: the upward part is 3.6 N.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
     {
       "id": "g9-w33-e1",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 1,
       "topic": "meth.vector-diagrams",
-      "outcome": "o2",
-      "prompt": "A 100 N force acts at 60° to the horizontal. What is its horizontal component?",
-      "answer": {
-        "value": 50,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "100*cos(60)",
-      "hints": [
-        "$F_x = F\\cos\\theta$.",
-        "$100 \\times \\cos 60°$.",
-        "50 N.",
-        "50 N."
+      "outcome": "o1",
+      "prompt": "Forces of 7 N and 4 N act on a box in opposite directions. What is the resultant?",
+      "options": [
+        {
+          "text": "3 N, towards the 7 N force",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "11 N, towards the 7 N force",
+          "feedback": "Opposite forces subtract.",
+          "misconception": "Two forces always add like ordinary numbers: 3 N and 4 N make 7 N."
+        },
+        {
+          "text": "3 N, towards the 4 N force",
+          "feedback": "The bigger force wins."
+        },
+        {
+          "text": "Zero, as the forces are opposite",
+          "feedback": "They'd cancel only if they were equal."
+        }
       ],
-      "solution": "50 N."
+      "hints": [
+        "Same direction or opposite?",
+        "Opposite: subtract.",
+        "$7 - 4 = 3$ N.",
+        "It points the way of the bigger force."
+      ],
+      "solution": "3 N, towards the 7 N force."
     },
     {
       "id": "g9-w33-e2",
@@ -342,105 +1753,129 @@
       },
       "check": "sqrt(9^2+12^2)",
       "hints": [
-        "$\\sqrt{9^2 + 12^2}$.",
+        "Right angles: use Pythagoras.",
+        "$81 + 144 = 225$.",
         "$\\sqrt{225}$.",
-        "15 N.",
         "15 N."
       ],
-      "solution": "15 N."
+      "solution": "$\\sqrt{225} = 15$ N."
     },
     {
       "id": "g9-w33-e3",
-      "type": "choice",
-      "difficulty": 1,
+      "type": "numeric",
+      "difficulty": 2,
       "topic": "meth.vector-diagrams",
-      "outcome": "o2",
-      "prompt": "A force is replaced by its horizontal and vertical components. Which statement is true?",
-      "options": [
-        {
-          "text": "Together, the components have exactly the same effect as the original force",
-          "correct": true,
-          "feedback": "Yes."
-        },
-        {
-          "text": "The components act as well as the original force",
-          "feedback": "They replace it.",
-          "misconception": "The components of a force are extra forces acting as well as the force."
-        },
-        {
-          "text": "The components are always smaller than half the force",
-          "feedback": "Not necessarily."
-        },
-        {
-          "text": "The components add up (as numbers) to the force",
-          "feedback": "They add as vectors, not as plain numbers."
-        }
-      ],
+      "outcome": "o3",
+      "prompt": "A boat heads straight across a river at 2.4 m/s while the current carries it downstream at 1.0 m/s. How fast does it move over the ground?",
+      "answer": {
+        "value": 2.6,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2.4^2+1.0^2)",
       "hints": [
-        "Do you count both the force and its components?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Across and downstream are at right angles.",
+        "$2.4^2 + 1.0^2 = 5.76 + 1 = 6.76$.",
+        "Take the square root.",
+        "2.6 m/s."
       ],
-      "solution": "Same effect as the original."
+      "solution": "$\\sqrt{6.76} = 2.6$ m/s."
     },
     {
       "id": "g9-w33-e4",
       "type": "choice",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "meth.vector-diagrams",
       "outcome": "o4",
-      "prompt": "A hanging lamp is in equilibrium. What is the vector sum of the forces on it?",
+      "prompt": "A picture hangs still from two strings. Drawn tip to tail, what do the three forces on it (two tensions and its weight) make?",
       "options": [
         {
-          "text": "Zero",
+          "text": "A closed triangle",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: the resultant is zero."
         },
         {
-          "text": "Equal to its weight",
-          "feedback": "The forces balance."
+          "text": "A straight line",
+          "feedback": "Only if all three forces lay along one line."
         },
         {
-          "text": "Equal to the tension",
-          "feedback": "Tension and weight cancel."
+          "text": "Three arrows that all point upwards",
+          "feedback": "The weight points down."
         },
         {
-          "text": "Upwards",
-          "feedback": "There's no resultant."
+          "text": "Three arrows of equal length",
+          "feedback": "Balanced forces needn't be equal.",
+          "misconception": "Forces in balance must all be the same size."
         }
       ],
       "hints": [
-        "What does equilibrium mean?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What is the resultant force on something hanging still?",
+        "Zero.",
+        "So, tip to tail, where does the last arrow end?",
+        "Back at the start: a closed triangle."
       ],
-      "solution": "Zero."
+      "solution": "A closed triangle."
+    },
+    {
+      "id": "g9-w33-e5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.vector-diagrams",
+      "outcome": "o2",
+      "prompt": "Why should a scale drawing be made as large as the page allows?",
+      "options": [
+        {
+          "text": "A 1 mm error is then a smaller share of each length",
+          "correct": true,
+          "feedback": "Yes: the same error matters less on longer lines."
+        },
+        {
+          "text": "Large drawings need no protractor",
+          "feedback": "You still need to measure the angles."
+        },
+        {
+          "text": "It changes the size of the resultant",
+          "feedback": "The resultant is the same; only its drawing is bigger."
+        },
+        {
+          "text": "Small drawings always give the wrong direction",
+          "feedback": "They can be right, just less precise."
+        }
+      ],
+      "hints": [
+        "How precisely can you draw and measure a line?",
+        "To about a millimetre.",
+        "Is 1 mm a bigger share of a 2 cm line or a 12 cm line?",
+        "Of the short one: so draw large."
+      ],
+      "solution": "A 1 mm error is a smaller share of a longer line."
     }
   ],
   "prediction": {
-    "control": "push",
-    "setup": "Friction stays at 3 N to the left. You will increase the push from 4 N to 10 N to the right.",
-    "explain": "Tip to tail, the friction arrow cancels 3 N of the push, so the resultant is $F_{\\text{push}} - 3$ N: it grows from 1 N to 7 N and points the same way as the push.",
-    "look": "Drawn tip to tail, the blue push arrow points right and the orange friction arrow points left. The resultant is what is left over; the pill at the top left shows it.",
-    "output": "net",
-    "caption": "Add the forces tip to tail: the resultant is the push minus the friction, in the direction of the push.",
-    "from": 4,
-    "to": 10
+    "control": "angle",
+    "setup": "Forces A = 4 N and B = 3 N stay the same. You will open the angle between them from 0° to 180°.",
+    "explain": "Pointing the same way, the forces add: 7 N. As the angle opens, B pulls more and more against A, so the resultant shrinks: 5 N at 90°, where Pythagoras applies, and 1 N at 180°, where B pulls straight against A.",
+    "look": "Force A (blue) points right. Force B (orange) slides so its tail sits on A's tip. The purple resultant runs from the start of A to the end of B; each square is 1 N.",
+    "caption": "Two forces add tip to tail: the wider the angle between them, the smaller the resultant.",
+    "from": 0,
+    "to": 180
   },
   "investigation": {
     "question": "How accurate are scale drawings compared with calculation?",
-    "independent": "Resultant by calculation (N)",
-    "dependent": "Resultant by scale drawing (N)",
+    "independent": "Resultant by calculation (N), for six pairs of forces at right angles",
+    "dependent": "Resultant by careful scale drawing (N)",
     "controlled": [
-      "Same scale for all drawings",
-      "Same ruler and protractor",
-      "Perpendicular pairs of forces"
+      "The same scale for every drawing",
+      "The same ruler and protractor",
+      "Forces at right angles, so Pythagoras gives the true value"
     ],
     "method": [
-      "Choose six pairs of perpendicular forces, such as 3 N and 4 N, 5 N and 12 N, 20 N and 21 N.",
+      "Choose six pairs of forces at right angles, such as 3 N and 4 N, 6 N and 8 N, 5 N and 12 N.",
       "Calculate the resultant of each with Pythagoras.",
-      "Find the resultant of each by careful scale drawing on graph paper.",
-      "Record both values."
+      "Find each resultant by scale drawing on squared paper, as large as the page allows.",
+      "Record both values side by side."
     ],
-    "safety": "No practical hazards.",
+    "safety": "No hazards.",
     "columns": [
       {
         "name": "Calculated resultant",
@@ -451,43 +1886,125 @@
         "unit": "N"
       }
     ],
-    "analysis": "Fit a straight line through the origin. A gradient of 1 means your drawings match the calculations. The scatter of points about the line shows how precise scale drawing is: estimate it as a percentage."
+    "analysis": "Plot the drawn resultant against the calculated one and draw the best straight line through the origin. A gradient of 1 means the drawings are accurate; the scatter of the points about the line shows how precise they are. Estimate it as a percentage.",
+    "sample": [
+      [
+        5,
+        5.1
+      ],
+      [
+        10,
+        9.9
+      ],
+      [
+        13,
+        12.8
+      ],
+      [
+        17,
+        17.2
+      ],
+      [
+        25,
+        24.7
+      ],
+      [
+        29,
+        29.3
+      ]
+    ]
   },
   "vocabulary": [
     [
-      "Scale drawing",
-      "A drawing in which lengths represent quantities using a fixed ratio, such as 1 cm = 10 N."
-    ],
-    [
-      "Tip-to-tail",
-      "Placing each vector arrow so it starts where the previous one ends."
+      "Vector",
+      "A quantity with a size and a direction, such as a force or a velocity."
     ],
     [
       "Resultant",
-      "The single vector equivalent to several vectors added together."
+      "The single vector with the same effect as several vectors added together."
     ],
     [
-      "Resolving",
-      "Splitting a vector into two perpendicular components."
+      "Tip to tail",
+      "Starting each vector arrow where the previous one ends."
     ],
     [
-      "Component",
-      "The part of a vector in a chosen direction."
+      "Scale drawing",
+      "A drawing in which lengths stand for quantities at a fixed ratio, such as 1 cm = 10 N."
     ],
     [
-      "Triangle of forces",
-      "Three forces in equilibrium form a closed triangle when drawn tip to tail."
+      "Equilibrium",
+      "Balance: the resultant force is zero, so the forces close into a triangle."
+    ],
+    [
+      "Perpendicular",
+      "At right angles to each other."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why a washing line can never be pulled perfectly straight with a shirt hanging from it.",
-    "a": "Asha: \"The line's tension pulls almost horizontally, so only a tiny vertical component holds the shirt up. To have any vertical component at all, the line must sag; pulling it perfectly straight would need an infinite tension.\"",
-    "b": "Ben: \"The washing line stretches because the shirt is heavy.\"",
+    "situation": "Two students explain how a 3 N force and a 4 N force can have a resultant of 5 N.",
+    "a": "Asha: “Forces only add like ordinary numbers when they point the same way. At right angles, tip to tail, they make a 3–4–5 triangle, so the resultant is 5 N.”",
+    "b": "Ben: “Some of the force gets lost when two forces act at the same time.”",
     "better": "a",
-    "why": "Asha is right. Resolving the tension shows that the vertical components must balance the shirt's weight; a perfectly straight line has no vertical component, however hard you pull."
+    "why": "Asha is right. No force is lost: the two forces pull partly in different directions, and the resultant is found tip to tail.",
+    "misconception": "Two forces always add like ordinary numbers: 3 N and 4 N make 7 N."
   },
   "puzzle": {
     "question": "A sailing boat can sail partly into the wind. How can a wind blowing from the north help a boat move towards the north-east?",
-    "approach": "The wind pushes on the sail with a force roughly at right angles to the sail. Resolve that force along the boat's length and across it. The keel under the water strongly resists sideways motion, cancelling most of the sideways component, while the forward component drives the boat along. By zig-zagging (tacking) a boat can work its way upwind."
-  }
+    "approach": "The wind pushes on the sail with a force roughly at right angles to the sail. That force can be split into a part along the boat's length and a part across it. The keel under the water strongly resists sideways motion, cancelling most of the sideways part, while the part along the boat drives it forward. By zig-zagging, which sailors call tacking, a boat can work its way upwind."
+  },
+  "toolkit": {
+    "skill": "Accuracy and precision",
+    "text": "Accuracy is how close a result is to the true value; precision is how closely repeated results agree. Compare your results with a trusted value to judge accuracy, and look at their spread to judge precision. A bigger scale drawing doesn't change the true answer, but it makes your measurements more precise."
+  },
+  "additional": [
+    {
+      "title": "Perpendicular vectors and bearings",
+      "from": "IGCSE 1.1",
+      "body": "IGCSE asks for the resultant of two vectors at right angles by a graphical method: a scale drawing, giving both size and direction. The direction can be an angle measured with a protractor from a named line, such as 37° east of north, or a bearing. A **bearing** is measured clockwise from north and written with three figures: north is 000°, east 090°, south 180° and west 270°. So 37° east of north is a bearing of 037°.",
+      "problems": [
+        {
+          "id": "g9-w33-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "meth.vector-diagrams",
+          "outcome": "o2",
+          "prompt": "On a scale drawing at 1 cm = 2 km, a ship's resultant displacement is 6.5 cm long. How far is the ship from where it started?",
+          "answer": {
+            "value": 13,
+            "unit": "km",
+            "tolerance": 0.02
+          },
+          "check": "6.5*2",
+          "hints": [
+            "Each centimetre stands for 2 km.",
+            "$6.5 \\times 2$.",
+            "13.",
+            "13 km."
+          ],
+          "solution": "$6.5 \\times 2 = 13$ km."
+        },
+        {
+          "id": "g9-w33-a2",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "meth.vector-diagrams",
+          "outcome": "o3",
+          "prompt": "A plane flies 300 km south, then 400 km west. How far is it from where it started, and on roughly what bearing from its start?",
+          "answer": {
+            "value": 500,
+            "unit": "km",
+            "tolerance": 0.02
+          },
+          "check": "sqrt(300^2+400^2)",
+          "hints": [
+            "South and west are at right angles.",
+            "$R^2 = 300^2 + 400^2 = 250\\,000$.",
+            "$R = 500$ km.",
+            "It lies south-west, between 180° and 270°: a scale drawing gives about 233°."
+          ],
+          "solution": "$\\sqrt{250\\,000} = 500$ km, on a bearing of about 233° from the start."
+        }
+      ]
+    }
+  ]
 }
