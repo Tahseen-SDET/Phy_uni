@@ -504,6 +504,12 @@ document.addEventListener('pu:resolved', ev => {
   const ex = exitStatus(p);
   if (ex.answered === ex.total) {
     toast(ex.passed ? `Exit check passed: ${ex.correct}/${ex.total}.` : `Exit check: ${ex.correct}/${ex.total}. Review the solutions, then retake it.`);
-    setTimeout(() => { const y = window.scrollY; draw(); window.scrollTo(0, y); }, 900);
+    // Only if the learner is still on this page and not writing: a redraw would wipe what they have just typed.
+    const here = () => [state.view, state.year, state.week, state.day].join(':'), was = here();
+    setTimeout(() => {
+      const el = document.activeElement;
+      if (here() !== was || (el && el.matches('textarea, input:not([type="range"]):not([type="checkbox"])'))) return;
+      const y = window.scrollY; draw(); window.scrollTo(0, y);
+    }, 900);
   }
 });

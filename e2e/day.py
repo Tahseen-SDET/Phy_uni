@@ -132,6 +132,13 @@ with sync_playwright() as pw:
     pg.evaluate("jump(3,5,'class')"); pg.wait_for_timeout(200)
     check('80%' not in pg.inner_text('#puFinish') and 'exit questions' in pg.inner_text('#puFinish'), 'Day 5 lists the exit check among the work to do')
 
+    # ---- finishing an exit check must not wipe what is typed on the next page ----
+    pg.evaluate("jump(7,5,'class')"); pg.wait_for_timeout(300)
+    pg.evaluate("""(()=>{const p=PU.pack('g9',7);PU.store.update(d=>p.exit.forEach(e=>d.attempts.push({pid:e.id,mode:'exit',score:1,correct:true,at:Date.now()})));document.dispatchEvent(new CustomEvent('pu:resolved',{detail:{pid:p.exit[0].id,mode:'exit'}}))})()""")
+    pg.evaluate("jump(8,1,'class')"); pg.wait_for_timeout(100)
+    pg.fill('#puHookText', 'The planet falls towards the star but keeps missing it'); pg.wait_for_timeout(1300)
+    check(pg.locator('#puHookText').count() == 1 and 'keeps missing it' in pg.input_value('#puHookText'), 'moving on straight after an exit check keeps the words typed on the next page')
+
     # ---- textbook tabs come from the pack (U2) ----
     pk = pg.evaluate("(()=>{const p=PU.pack('g9',3);return {core:p.coreIdea.slice(0,30),steps:(p.chapter||p.explanation).length,eqs:(p.keyEquations||[]).length,mis:p.misconceptions.length,vocab:p.vocabulary.length,worked:p.workedExamples.map(w=>w.title)}})()")
     pg.evaluate("jump(3,1,'book')"); pg.wait_for_timeout(150)
