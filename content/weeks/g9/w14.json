@@ -12,8 +12,10 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
-    "grav.law"
+    "grav.law",
+    "grav.field"
   ],
   "prerequisites": [
     "dyn.newton2",
@@ -22,329 +24,1500 @@
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can use $F = \\dfrac{Gm_1m_2}{r^2}$ to calculate gravitational forces."
+      "text": "I can use $F = Gm_1m_2/r^2$ to find the gravitational pull between two masses, and explain why it is only noticeable when a mass is huge."
     },
     {
       "id": "o2",
-      "text": "I can explain the inverse-square law: doubling the distance quarters the force."
+      "text": "I can use the inverse-square law: twice the distance, a quarter of the force."
     },
     {
       "id": "o3",
-      "text": "I can explain why gravity is only noticeable when at least one mass is huge."
+      "text": "I can explain gravitational field strength $g$, find it with $g = GM/r^2$, and use $W = mg$ on different worlds."
     },
     {
       "id": "o4",
-      "text": "I can work confidently with powers of ten in gravity calculations."
+      "text": "I can tell mass from weight, and say what a beam balance and a spring balance each measure."
     }
   ],
   "hook": {
-    "question": "You and a friend, each 60 kg, stand 1 m apart. Do you attract each other gravitationally? If so, roughly how strong is the pull? Guess before reading on.",
-    "reveal": "Yes: $F = 6.67 \\times 10^{-11} \\times 60 \\times 60/1^2 \\approx 2.4 \\times 10^{-7}$ N, about the weight of a speck of dust. Gravity is incredibly weak; we notice it only because Earth's mass is enormous."
+    "question": "You and a friend, each 60 kg, stand 1 m apart. Do you attract each other gravitationally? If so, roughly how strong is the pull?",
+    "reveal": "Yes, but the pull is only about 2.4 × 10⁻⁷ N, about the weight of one small grain of sand. Earth pulls each of you with nearly 600 N, because Earth's mass is enormous. This week: the law behind both pulls, and the difference between your mass and your weight."
   },
-  "coreIdea": "Newton's law of gravitation says every mass attracts every other mass. The force acts along the line joining their centres and is \n\n$$F = \\frac{Gm_1m_2}{r^2}$$\n\nwhere $r$ is the distance between the centres and $G = 6.67 \\times 10^{-11}$ N m²/kg² is the gravitational constant. Because $G$ is so tiny, the force between everyday objects is undetectable without delicate apparatus.\n\nThe force falls with the **square** of the distance: twice as far gives a quarter of the force; three times as far, a ninth. And by Newton's third law, the two masses pull on each other equally hard.",
+  "coreIdea": "Every mass attracts every other mass. **Newton's law of gravitation** gives the size of the pull: $F = Gm_1m_2/r^2$, where $r$ is the distance between the centres and $G$ is tiny. The force follows an **inverse-square law**: twice as far, a quarter of the pull. A planet's **gravitational field strength** $g = GM/r^2$ is its pull on each kilogram, 9.8 N/kg at Earth's surface. **Mass** is the amount of matter, in kg, the same everywhere; **weight** $W = mg$ is a force, in N, and changes from world to world.",
   "explanation": [
-    "Measure $r$ from centre to centre. For an object on Earth's surface, $r$ is Earth's radius, $6.37 \\times 10^6$ m.",
-    "Multiply the two masses, divide by $r^2$, then multiply by $G$. Keep track of powers of ten: multiply numbers and add exponents.",
-    "Inverse square: multiply the distance by $k$ and the force divides by $k^2$.",
-    "Both masses feel the same size of force (Newton's third law). The smaller mass accelerates more, because $a = F/m$.",
-    "At Earth's surface, $F = \\dfrac{GM_E m}{R_E^2} = mg$, which is where $g \\approx 9.8$ N/kg comes from."
+    "Every mass attracts every other mass: $F = Gm_1m_2/r^2$, with $r$ from centre to centre.",
+    "The two pulls are equal and opposite, whatever the masses.",
+    "Inverse square: twice the distance, a quarter of the pull; it never reaches zero.",
+    "Field strength $g = GM/r^2$ is the pull on each kilogram: 9.8 N/kg at Earth's surface.",
+    "Mass (kg) is the same everywhere; weight $W = mg$ (N) depends on where you are."
   ],
   "keyEquations": [
     {
       "tex": "F = \\dfrac{Gm_1m_2}{r^2}",
-      "meaning": "Newton's law of gravitation."
+      "meaning": "Newton's law of gravitation, with $G = 6.67 \\times 10^{-11}$ N m²/kg²."
     },
     {
-      "tex": "G = 6.67 \\times 10^{-11}\\ \\text{N m}^2/\\text{kg}^2",
-      "meaning": "The gravitational constant."
+      "tex": "g = \\dfrac{GM}{r^2}",
+      "meaning": "Field strength at distance $r$ from the centre of a mass $M$."
+    },
+    {
+      "tex": "W = mg",
+      "meaning": "Weight, the gravitational force on a mass $m$."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
       "claim": "There is no gravity in space.",
-      "whyWrong": "Gravity acts at every distance, getting weaker with the square of the distance. At the height of the International Space Station it is still about 90% as strong as on the ground."
+      "whyWrong": "Gravity acts at every distance, getting weaker with the square of the distance. At the Space Station's height it is still almost 90% as strong as on the ground."
     },
     {
       "id": "m2",
-      "claim": "The heavier object pulls harder on the lighter one than the lighter one pulls back.",
-      "whyWrong": "By Newton's third law the forces are equal and opposite. Earth pulls you with your weight, and you pull Earth with the same force; Earth's acceleration is just immeasurably small."
+      "claim": "Doubling the distance halves the gravitational force.",
+      "whyWrong": "The force depends on $1/r^2$, so doubling the distance divides it by $2^2 = 4$."
     },
     {
       "id": "m3",
-      "claim": "Doubling the distance halves the gravitational force.",
-      "whyWrong": "The force depends on $1/r^2$, so doubling the distance divides it by $2^2 = 4$."
+      "claim": "Mass and weight are the same thing.",
+      "whyWrong": "Mass (kg) is the amount of matter, the same everywhere. Weight (N) is the pull of gravity on it, and changes from world to world."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Every mass attracts every other mass",
+      "text": "Drop a ball and Earth pulls it down. Newton's great idea was that the same pull keeps the Moon in its orbit, and that it acts between **all** masses. The law of gravitation says $F = Gm_1m_2/r^2$, where $m_1$ and $m_2$ are the masses, $r$ is the distance between their centres, and $G = 6.67 \\times 10^{-11}$ N m²/kg² is the gravitational constant. By Newton's third law each mass pulls the other equally hard: you pull Earth up exactly as hard as it pulls you down. Because $G$ is so tiny, the pull is noticeable only when at least one mass is huge. Two people, two cars or even two ships attract each other, but it takes delicate apparatus to detect it. Henry Cavendish first measured such a pull in 1798, using lead balls hung from a fine wire.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1.6,
+          -1.75,
+          7.2,
+          1.5
+        ],
+        "items": [
+          {
+            "circle": [
+              0,
+              0,
+              1.1
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              6,
+              0,
+              0.6
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "m₁",
+            "at": [
+              0,
+              0.35
+            ],
+            "c": 1
+          },
+          {
+            "text": "m₂",
+            "at": [
+              6,
+              0.95
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                1.15,
+                0
+              ],
+              [
+                2.6,
+                0
+              ]
+            ],
+            "c": 3,
+            "w": 3,
+            "label": "F",
+            "at": "mid",
+            "dy": 2
+          },
+          {
+            "arrow": [
+              [
+                5.35,
+                0
+              ],
+              [
+                3.9,
+                0
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "F",
+            "at": [
+              4.62,
+              0.32
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                3,
+                -1.35
+              ],
+              [
+                0,
+                -1.35
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                3,
+                -1.35
+              ],
+              [
+                6,
+                -1.35
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "r",
+            "at": [
+              3,
+              -1.05
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Two spheres, a large one of mass m1 and a small one of mass m2, pulling on each other with equal arrows labelled F. A double arrow marked r runs from the centre of one to the centre of the other.",
+        "caption": "Equal and opposite pulls; r is measured from centre to centre.",
+        "w": 330,
+        "h": 130
+      }
+    },
+    {
+      "heading": "The inverse-square law",
+      "text": "The $r^2$ in the law means the pull weakens quickly with distance. Double the distance and the force is divided by $2^2 = 4$; triple it and the force is divided by $3^2 = 9$. The pull never reaches zero, however far you go. At the height of the International Space Station, 400 km up, gravity is still almost 90% as strong as on the ground. Always measure the distance from the planet's centre, not from its surface: standing on the ground, you are already one Earth radius away. Try it below.",
+      "explore": {
+        "params": [
+          {
+            "id": "d",
+            "label": "Distance from Earth's centre",
+            "min": 1,
+            "max": 5,
+            "step": 0.5,
+            "value": 2,
+            "unit": "Earth radii"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 1,
+            "max": 5,
+            "label": "distance (Earth radii)",
+            "step": 1
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "label": "pull (% of surface)",
+            "step": 25
+          },
+          "items": [
+            {
+              "curve": "100/(x*x)",
+              "c": 1
+            },
+            {
+              "line": [
+                [
+                  "=d",
+                  0
+                ],
+                [
+                  "=d",
+                  "=100/(d*d)"
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "points": [
+                [
+                  "=d",
+                  "=100/(d*d)"
+                ]
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "A steeply falling curve of Earth's pull against distance from its centre, with a point at the distance set by the slider.",
+          "w": 320,
+          "h": 190
+        },
+        "readout": [
+          {
+            "label": "Pull, as a share of the surface value",
+            "expr": "100/(d*d)",
+            "unit": "%"
+          },
+          {
+            "label": "Weight of a 50 kg student there",
+            "expr": "490/(d*d)",
+            "unit": "N"
+          }
+        ],
+        "title": "Moving away from Earth",
+        "text": "From 1 to 2 Earth radii the pull drops to a quarter. From 2 to 4 it drops to a quarter again."
+      }
+    },
+    {
+      "heading": "Field strength",
+      "text": "A mass changes the space around it: any other mass placed there feels a pull. We call this region a **gravitational field**. Its strength, $g$, is the force on each kilogram. Put $m_2 = 1$ kg into the law and you get $g = GM/r^2$, where $M$ is the planet's mass. At Earth's surface this gives 9.8 N/kg. A smaller, lighter world has a weaker field: 1.6 N/kg on the Moon and 3.7 N/kg on Mars. Drawn as arrows, Earth's field points straight in towards the centre from every side, which is why “down” is a different direction in India and in Brazil.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -4.6,
+          -3.1,
+          4.6,
+          3.1
+        ],
+        "items": [
+          {
+            "circle": [
+              0,
+              0,
+              1
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                2.9,
+                0.0
+              ],
+              [
+                1.12,
+                0.0
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                2.051,
+                2.051
+              ],
+              [
+                0.792,
+                0.792
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                0.0,
+                2.9
+              ],
+              [
+                0.0,
+                1.12
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                -2.051,
+                2.051
+              ],
+              [
+                -0.792,
+                0.792
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                -2.9,
+                0.0
+              ],
+              [
+                -1.12,
+                0.0
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                -2.051,
+                -2.051
+              ],
+              [
+                -0.792,
+                -0.792
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                -0.0,
+                -2.9
+              ],
+              [
+                -0.0,
+                -1.12
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                2.051,
+                -2.051
+              ],
+              [
+                0.792,
+                -0.792
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "Earth",
+            "at": [
+              0,
+              -0.1
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Earth drawn as a circle with eight straight arrows around it, all pointing in towards its centre. The arrows are close together near the surface and further apart away from it.",
+        "caption": "Earth's gravitational field: every arrow points to the centre, and they spread out as the field weakens.",
+        "w": 300,
+        "h": 200
+      }
+    },
+    {
+      "heading": "Mass and weight",
+      "text": "Your **mass** is the amount of matter in you, measured in kilograms. It is the same everywhere. Your **weight** is the gravitational force on you, $W = mg$, measured in newtons. It depends on where you are. A 50 kg student weighs 490 N on Earth but only 80 N on the Moon, with exactly the same 50 kg of matter. She would jump higher there, but she would be just as hard to push sideways, because that depends on her mass.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -2.6,
+          0,
+          9.6,
+          4.4
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              3.4,
+              0.4,
+              0.6
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              0,
+              2.4,
+              0.93,
+              0.6
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              0,
+              1.4,
+              2.45,
+              0.6
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              0,
+              0.4,
+              6.2,
+              0.6
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "Moon",
+            "at": [
+              -0.2,
+              3.62
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "Mars",
+            "at": [
+              -0.2,
+              2.62
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "Earth",
+            "at": [
+              -0.2,
+              1.62
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "Jupiter",
+            "at": [
+              -0.2,
+              0.62
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "80 N",
+            "at": [
+              0.6,
+              3.62
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "185 N",
+            "at": [
+              1.13,
+              2.62
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "490 N",
+            "at": [
+              2.65,
+              1.62
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "1240 N",
+            "at": [
+              6.4,
+              0.62
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A bar chart of the weight of a 50 kg student: 80 N on the Moon, 185 N on Mars, 490 N on Earth and 1240 N at Jupiter.",
+        "stretch": true,
+        "caption": "The weight of a 50 kg student on four worlds. Her mass is 50 kg on all of them.",
+        "w": 330,
+        "h": 160
+      }
     }
   ],
   "workedExamples": [
     {
       "title": "Earth and Moon",
-      "situation": "Earth ($5.97 \\times 10^{24}$ kg) and the Moon ($7.35 \\times 10^{22}$ kg) are $3.84 \\times 10^8$ m apart. What is the gravitational force between them?",
+      "situation": "Earth ($5.97 \\times 10^{24}$ kg) and the Moon ($7.35 \\times 10^{22}$ kg) are $3.84 \\times 10^8$ m apart, centre to centre. How strong is the pull between them? Take $G = 6.67 \\times 10^{-11}$ N m²/kg².",
       "steps": [
-        "$F = \\dfrac{6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} \\times 7.35 \\times 10^{22}}{(3.84 \\times 10^8)^2}$.",
-        "Numerator: $2.93 \\times 10^{37}$; denominator: $1.47 \\times 10^{17}$.",
-        "$F \\approx 2.0 \\times 10^{20}$ N."
+        {
+          "kind": "plan",
+          "text": "Use the law of gravitation. Deal with the top and the bottom separately."
+        },
+        {
+          "kind": "solve",
+          "text": "Top: $6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} \\times 7.35 \\times 10^{22} = 2.93 \\times 10^{37}$."
+        },
+        {
+          "kind": "solve",
+          "text": "Bottom: $(3.84 \\times 10^8)^2 = 1.47 \\times 10^{17}$."
+        },
+        {
+          "kind": "solve",
+          "text": "$F = 2.93 \\times 10^{37}/(1.47 \\times 10^{17}) \\approx 2.0 \\times 10^{20}$ N."
+        },
+        {
+          "kind": "check",
+          "text": "Huge, as it must be to bend the path of something as massive as the Moon."
+        }
       ],
-      "answer": "About $2 \\times 10^{20}$ N",
+      "answer": "About $2.0 \\times 10^{20}$ N",
       "commonSlip": "Forgetting to square the distance."
     },
     {
-      "title": "Where g comes from",
-      "situation": "Find the gravitational force on 1 kg at Earth's surface ($M_E = 5.97 \\times 10^{24}$ kg, $R_E = 6.37 \\times 10^6$ m).",
+      "title": "Twice as far out",
+      "situation": "A satellite weighs 800 N on Earth's surface. What is Earth's pull on it at a height of one Earth radius above the ground?",
       "steps": [
-        "$F = \\dfrac{6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} \\times 1}{(6.37 \\times 10^6)^2}$.",
-        "$= \\dfrac{3.98 \\times 10^{14}}{4.06 \\times 10^{13}} \\approx 9.8$ N."
-      ],
-      "answer": "9.8 N, so g = 9.8 N/kg"
-    },
-    {
-      "title": "Further from Earth",
-      "situation": "A satellite weighs 800 N at Earth's surface. What gravitational force acts on it at twice Earth's radius from the centre?",
-      "steps": [
-        "The distance from the centre doubles.",
-        "The force divides by $2^2 = 4$.",
-        "800/4 = 200 N."
+        {
+          "kind": "plan",
+          "text": "Find the distance from Earth's centre, then use the inverse-square law."
+        },
+        {
+          "kind": "draw",
+          "text": "Sketch the two distances from the centre.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -1.3,
+              -1.75,
+              3.0,
+              1.2
+            ],
+            "items": [
+              {
+                "circle": [
+                  0,
+                  0,
+                  1
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "dot": [
+                  0,
+                  0
+                ],
+                "c": 4
+              },
+              {
+                "dot": [
+                  2,
+                  0
+                ],
+                "c": 2
+              },
+              {
+                "text": "satellite",
+                "at": [
+                  2.1,
+                  0.35
+                ],
+                "c": 2
+              },
+              {
+                "arrow": [
+                  [
+                    0.5,
+                    -1.3
+                  ],
+                  [
+                    0,
+                    -1.3
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    0.5,
+                    -1.3
+                  ],
+                  [
+                    1,
+                    -1.3
+                  ]
+                ],
+                "c": 4,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    1.5,
+                    -1.3
+                  ],
+                  [
+                    1,
+                    -1.3
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    1.5,
+                    -1.3
+                  ],
+                  [
+                    2,
+                    -1.3
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "text": "R",
+                "at": [
+                  0.5,
+                  -1.55
+                ],
+                "c": 4
+              },
+              {
+                "text": "R",
+                "at": [
+                  1.5,
+                  -1.55
+                ],
+                "c": 3
+              }
+            ],
+            "alt": "Earth with a satellite one Earth radius above its surface. The distance from the centre to the ground is R, and from the ground to the satellite another R.",
+            "w": 250,
+            "h": 170
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "From the centre: $R + R = 2R$, twice the distance at the surface."
+        },
+        {
+          "kind": "solve",
+          "text": "The pull is divided by $2^2 = 4$: $800/4 = 200$ N."
+        },
+        {
+          "kind": "check",
+          "text": "A quarter, not zero: gravity still acts well above the ground."
+        }
       ],
       "answer": "200 N",
-      "commonSlip": "Halving instead of quartering."
+      "commonSlip": "Measuring the distance from the ground, or halving the pull instead of quartering it."
+    },
+    {
+      "title": "g on Mars",
+      "situation": "Mars has a mass of $6.42 \\times 10^{23}$ kg and a radius of $3.39 \\times 10^6$ m. Find $g$ at its surface. Take $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use $g = GM/r^2$, with $r$ equal to the planet's radius."
+        },
+        {
+          "kind": "solve",
+          "text": "$GM = 6.67 \\times 10^{-11} \\times 6.42 \\times 10^{23} = 4.28 \\times 10^{13}$."
+        },
+        {
+          "kind": "solve",
+          "text": "$r^2 = (3.39 \\times 10^6)^2 = 1.15 \\times 10^{13}$, so $g \\approx 3.7$ N/kg."
+        },
+        {
+          "kind": "check",
+          "text": "Less than Earth's 9.8 N/kg, as expected for a smaller, lighter planet."
+        }
+      ],
+      "answer": "About 3.7 N/kg"
+    },
+    {
+      "title": "Weight on two worlds",
+      "situation": "An astronaut in her suit weighs 1470 N on Earth. What does she weigh on the Moon, where $g = 1.6$ N/kg? Take g = 9.8 N/kg.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Her mass doesn't change, so find it first, then use the Moon's $g$."
+        },
+        {
+          "kind": "solve",
+          "text": "$m = W/g = 1470/9.8 = 150$ kg."
+        },
+        {
+          "kind": "choose",
+          "text": "On the Moon, $W = mg$ with the same 150 kg."
+        },
+        {
+          "kind": "solve",
+          "text": "$W = 150 \\times 1.6 = 240$ N."
+        },
+        {
+          "kind": "check",
+          "text": "About a sixth of her weight on Earth, which is why astronauts could bound along in heavy suits."
+        }
+      ],
+      "answer": "240 N",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w13-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "grav.field",
+          "outcome": "o3",
+          "prompt": "Finish it: what does she weigh on the Moon?",
+          "answer": {
+            "value": 240,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "150*1.6",
+          "hints": [
+            "Use $W = mg$.",
+            "Her mass is still 150 kg.",
+            "$150 \\times 1.6$.",
+            "240 N."
+          ],
+          "solution": "$W = 150 \\times 1.6 = 240$ N."
+        }
+      }
     }
   ],
   "problems": [
     {
       "id": "g9-w13-p1",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 1,
       "topic": "grav.law",
-      "outcome": "o4",
-      "prompt": "Two 1000 kg masses are 2 m apart (centre to centre). What is the gravitational force between them? Use $G = 6.67 \\times 10^{-11}$ N m²/kg².",
-      "answer": {
-        "value": 1.6675e-05,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "6.67e-11*1000*1000/2^2",
-      "hints": [
-        "$F = Gm_1m_2/r^2$.",
-        "$m_1m_2 = 10^6$; $r^2 = 4$.",
-        "$6.67 \\times 10^{-11} \\times 10^6/4$.",
-        "$\\approx 1.67 \\times 10^{-5}$ N."
+      "outcome": "o1",
+      "prompt": "In $F = Gm_1m_2/r^2$, what does $r$ stand for?",
+      "options": [
+        {
+          "text": "The distance between the centres of the masses",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The radius of the larger of the two masses",
+          "feedback": "Only for something on a planet's surface does $r$ equal the radius."
+        },
+        {
+          "text": "The gap between the surfaces of the two masses",
+          "feedback": "Measure from centre to centre, not surface to surface."
+        },
+        {
+          "text": "The radius of the orbit, whatever the masses do",
+          "feedback": "The law works for any two masses, orbiting or not."
+        }
       ],
-      "solution": "$F \\approx 1.7 \\times 10^{-5}$ N: tiny."
+      "hints": [
+        "Between which two points is the distance measured?",
+        "Not from surface to surface.",
+        "Each mass acts as if it were all at one point.",
+        "From centre to centre."
+      ],
+      "solution": "The distance between the centres of the two masses.",
+      "day": 1
     },
     {
       "id": "g9-w13-p2",
-      "type": "choice",
+      "type": "numeric",
       "difficulty": 1,
       "topic": "grav.law",
-      "outcome": "o2",
-      "prompt": "The distance between two masses is tripled. What happens to the gravitational force between them?",
-      "options": [
-        {
-          "text": "It becomes $\\tfrac19$ as big",
-          "correct": true,
-          "feedback": "Yes: $1/3^2 = 1/9$."
-        },
-        {
-          "text": "It becomes $\\tfrac13$ as big",
-          "feedback": "The force depends on $1/r^2$, not $1/r$.",
-          "misconception": "Doubling the distance halves the gravitational force."
-        },
-        {
-          "text": "It becomes 3 times as big",
-          "feedback": "More distance means less force."
-        },
-        {
-          "text": "It becomes 9 times as big",
-          "feedback": "Right factor, wrong direction."
-        }
-      ],
+      "outcome": "o1",
+      "prompt": "Two cars, each of mass 1200 kg, are parked with their centres 3.0 m apart. What is the gravitational pull between them? Take $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "answer": {
+        "value": 1.067e-05,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6.67e-11*1200*1200/3.0^2",
       "hints": [
-        "The force depends on $1/r^2$.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "$F = Gm_1m_2/r^2$.",
+        "$m_1m_2 = 1.44 \\times 10^6$ and $r^2 = 9.0$.",
+        "$6.67 \\times 10^{-11} \\times 1.44 \\times 10^6/9.0$.",
+        "About $1.07 \\times 10^{-5}$ N."
       ],
-      "solution": "1/9 as big."
+      "solution": "$F \\approx 1.07 \\times 10^{-5}$ N: far too small to notice.",
+      "day": 1
     },
     {
       "id": "g9-w13-p3",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "grav.law",
-      "outcome": "o2",
-      "prompt": "A satellite feels a gravitational force of 800 N at Earth's surface. What force does it feel at twice Earth's radius from the centre?",
-      "answer": {
-        "value": 200,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "800/2^2",
-      "hints": [
-        "The distance from the centre doubles.",
-        "Inverse square: divide by $2^2$.",
-        "800/4.",
-        "200 N."
-      ],
-      "solution": "800/4 = 200 N."
-    },
-    {
-      "id": "g9-w13-p4",
       "type": "choice",
       "difficulty": 1,
       "topic": "grav.law",
-      "outcome": "o3",
+      "outcome": "o1",
       "prompt": "Why don't you feel the gravitational pull of the person sitting next to you?",
       "options": [
         {
-          "text": "Gravity between small masses is extremely weak because G is tiny",
+          "text": "The pull is far too weak, because G is so tiny",
           "correct": true,
-          "feedback": "Yes: it's around $10^{-7}$ N."
+          "feedback": "Yes: it is around $10^{-7}$ N."
         },
         {
-          "text": "Gravity only acts between planets and stars",
-          "feedback": "It acts between all masses.",
-          "misconception": "There is no gravity in space."
+          "text": "Gravity acts only between planets and stars",
+          "feedback": "It acts between all masses, however small."
         },
         {
-          "text": "Your weights cancel it out",
-          "feedback": "Weight acts downwards, and doesn't cancel a sideways pull."
-        },
-        {
-          "text": "The air between you blocks it",
+          "text": "The air between the two of you blocks the pull",
           "feedback": "Nothing blocks gravity."
+        },
+        {
+          "text": "Your two pulls are opposite, so they cancel out",
+          "feedback": "They act on different people, so they can't cancel."
         }
       ],
       "hints": [
-        "Estimate $Gm_1m_2/r^2$ for two people.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Do two people attract each other at all?",
+        "Yes: all masses do.",
+        "Estimate $Gm_1m_2/r^2$ for two 60 kg people 1 m apart.",
+        "About $2 \\times 10^{-7}$ N: too weak to feel."
       ],
-      "solution": "G is tiny, so the force is negligible."
+      "solution": "The pull exists, but G is so tiny that it's far too weak to feel.",
+      "day": 1
     },
     {
-      "id": "g9-w13-p5",
-      "type": "numeric",
+      "id": "g9-w13-p4",
+      "type": "order",
       "difficulty": 2,
       "topic": "grav.law",
       "outcome": "o1",
-      "prompt": "What is the gravitational force between Earth ($5.97 \\times 10^{24}$ kg) and a 70 kg person on its surface ($r = 6.37 \\times 10^6$ m)? Use $G = 6.67 \\times 10^{-11}$ N m²/kg².",
-      "answer": {
-        "value": 686.9,
-        "unit": "N",
-        "tolerance": 0.02
-      },
-      "check": "6.67e-11*5.97e24*70/(6.37e6)^2",
-      "hints": [
-        "$F = GMm/r^2$.",
-        "$GM = 6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} = 3.98 \\times 10^{14}$.",
-        "Divide by $r^2 = 4.06 \\times 10^{13}$ and multiply by 70.",
-        "About 687 N: the person's weight."
+      "prompt": "Put these gravitational pulls in order, from the weakest to the strongest.",
+      "items": [
+        "Two apples on a table pulling on each other",
+        "The Moon pulling on a 1 kg rock on its surface",
+        "Earth pulling on a 1 kg book on your desk",
+        "Earth pulling on the Moon"
       ],
-      "solution": "F ≈ 687 N, which is mg with g ≈ 9.8 N/kg."
+      "hints": [
+        "Which pair has no huge mass in it?",
+        "Compare the 1 kg rock and the 1 kg book: which world has the bigger g?",
+        "1.6 N on the Moon, 9.8 N on Earth.",
+        "Two huge masses together give the strongest pull of all."
+      ],
+      "solution": "Two apples (about $10^{-10}$ N), the rock on the Moon (1.6 N), the book on Earth (9.8 N), Earth and Moon ($2 \\times 10^{20}$ N).",
+      "day": 1
+    },
+    {
+      "id": "g9-w13-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o1",
+      "prompt": "Riya finds the pull between two 500 kg masses 2 m apart. Which line is wrong?",
+      "lines": [
+        "$F = Gm_1m_2/r^2$",
+        "$m_1m_2 = 500 \\times 500 = 250\\,000$",
+        "$F = 6.67 \\times 10^{-11} \\times 250\\,000/2$",
+        "$F \\approx 8.3 \\times 10^{-6}$ N"
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 divides by $r$ instead of $r^2$. It should divide by $2^2 = 4$, giving about $4.2 \\times 10^{-6}$ N.",
+      "hints": [
+        "Compare each line with the law.",
+        "Are the masses multiplied correctly? Yes.",
+        "What should the bottom of the fraction be when $r = 2$?",
+        "Line 3: divide by $2^2 = 4$, not by 2."
+      ],
+      "solution": "Line 3: the distance must be squared, so $F \\approx 4.2 \\times 10^{-6}$ N.",
+      "day": 1
     },
     {
       "id": "g9-w13-p6",
-      "type": "choice",
-      "difficulty": 2,
-      "topic": "grav.law",
-      "outcome": "o2",
-      "prompt": "Earth pulls the Moon with a gravitational force F. How hard does the Moon pull Earth?",
-      "options": [
-        {
-          "text": "With force F, towards the Moon",
-          "correct": true,
-          "feedback": "Yes: Newton's third law."
-        },
-        {
-          "text": "With less than F, because the Moon is smaller",
-          "feedback": "The forces are equal and opposite.",
-          "misconception": "The heavier object pulls harder on the lighter one than the lighter one pulls back."
-        },
-        {
-          "text": "With more than F",
-          "feedback": "They are equal."
-        },
-        {
-          "text": "Not at all",
-          "feedback": "Every mass attracts every other mass."
-        }
-      ],
-      "hints": [
-        "Which of Newton's laws applies to a pair of objects pulling on each other?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Equal and opposite: F towards the Moon."
-    },
-    {
-      "id": "g9-w13-p7",
       "type": "numeric",
       "difficulty": 3,
       "topic": "grav.law",
       "outcome": "o2",
-      "prompt": "At what distance from Earth's centre is your weight a quarter of its value at the surface? Give your answer as a number of Earth radii.",
+      "prompt": "Earth's mass is 81 times the Moon's, and their centres are $3.84 \\times 10^8$ m apart. How far from Earth's centre, on the line to the Moon, do their pulls on a spacecraft balance?",
       "answer": {
-        "value": 2,
-        "unit": "",
+        "value": 345600000.0,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "sqrt(4)",
+      "check": "3.84e8*9/10",
       "hints": [
-        "Force is proportional to $1/r^2$.",
-        "For a quarter of the force, $r^2$ must be 4 times bigger.",
-        "$r = \\sqrt{4} = 2$ Earth radii.",
-        "2 Earth radii (one Earth radius above the surface)."
+        "At that point the two pulls are equal, though Earth's mass is 81 times bigger.",
+        "So the square of the distance from Earth must be 81 times the square of the distance from the Moon.",
+        "$\\sqrt{81} = 9$: the point is 9 times further from Earth than from the Moon.",
+        "That is $9/10$ of the way: $0.9 \\times 3.84 \\times 10^8 \\approx 3.46 \\times 10^8$ m."
       ],
-      "solution": "2 Earth radii from the centre."
+      "solution": "The distances are in the ratio $\\sqrt{81} : 1 = 9 : 1$, so the point is $\\tfrac{9}{10}$ of the way to the Moon: $3.46 \\times 10^8$ m.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w13-p7",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "Earth pulls a probe with 900 N at the surface, one Earth radius from the centre. How strong is the pull at 3 Earth radii from the centre?",
+      "answer": {
+        "value": 100,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "900/3^2",
+      "hints": [
+        "The distance from the centre is 3 times bigger.",
+        "Inverse square: divide by $3^2$.",
+        "$900/9$.",
+        "100 N."
+      ],
+      "solution": "$900/3^2 = 100$ N.",
+      "day": 2
     },
     {
       "id": "g9-w13-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "A 12 kg rover is on Mars, where $g = 3.7$ N/kg. What is its weight there?",
+      "answer": {
+        "value": 44.4,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "12*3.7",
+      "hints": [
+        "$W = mg$, with Mars's $g$.",
+        "$12 \\times 3.7$.",
+        "44.4.",
+        "44.4 N."
+      ],
+      "solution": "$W = 12 \\times 3.7 = 44.4$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-w13-p9",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "The Moon has a mass of $7.35 \\times 10^{22}$ kg and a radius of $1.74 \\times 10^6$ m. What is $g$ at its surface? Take $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "answer": {
+        "value": 1.619,
+        "unit": "N/kg",
+        "tolerance": 0.02
+      },
+      "check": "6.67e-11*7.35e22/(1.74e6)^2",
+      "hints": [
+        "$g = GM/r^2$.",
+        "$GM = 6.67 \\times 10^{-11} \\times 7.35 \\times 10^{22} = 4.90 \\times 10^{12}$.",
+        "$r^2 = (1.74 \\times 10^6)^2 = 3.03 \\times 10^{12}$.",
+        "$4.90/3.03 \\approx 1.62$ N/kg."
+      ],
+      "solution": "$g = 4.90 \\times 10^{12}/(3.03 \\times 10^{12}) \\approx 1.6$ N/kg.",
+      "day": 2
+    },
+    {
+      "id": "g9-w13-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o1",
+      "prompt": "A 500 kg satellite is $7.0 \\times 10^6$ m from Earth's centre. How hard does Earth ($5.97 \\times 10^{24}$ kg) pull on it? Take $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "answer": {
+        "value": 4063,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "6.67e-11*5.97e24*500/(7.0e6)^2",
+      "hints": [
+        "$F = Gm_1m_2/r^2$.",
+        "$Gm_1 = 6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} = 3.98 \\times 10^{14}$; multiply by 500.",
+        "$r^2 = 4.9 \\times 10^{13}$.",
+        "$1.99 \\times 10^{17}/(4.9 \\times 10^{13}) \\approx 4060$ N."
+      ],
+      "solution": "$F \\approx 4060$ N: more than 80% of its weight on the ground, 4900 N.",
+      "day": 2
+    },
+    {
+      "id": "g9-w13-p11",
       "type": "explain",
       "difficulty": 2,
       "topic": "grav.law",
       "outcome": "o2",
-      "prompt": "Gravity spreads out from a planet equally in all directions. Explain why that makes an inverse-square law sensible.",
-      "model": "Imagine the planet's gravitational influence spreading out over spheres centred on it. A sphere of radius $r$ has area $4\\pi r^2$. At twice the distance, the same influence is spread over a sphere with four times the area, so its strength per unit area is a quarter. The strength therefore falls as $1/r^2$. Light and sound from a point source spread out the same way and obey the same law.",
+      "prompt": "Light, sound and gravity all spread out equally in every direction from a small source. Explain why that makes their strength follow an inverse-square law.",
+      "model": "At a distance $r$ from the source, whatever is spreading out covers a sphere of area $4\\pi r^2$. At twice the distance the sphere has $2^2 = 4$ times the area, so the same amount is shared over four times as much area. Its strength on each square metre is therefore a quarter. In general the strength falls as $1/r^2$.",
       "rubric": [
-        "Influence spreads over the surface of a sphere.",
-        "A sphere's area is proportional to $r^2$ ($4\\pi r^2$).",
-        "Double the distance: four times the area, a quarter of the strength.",
-        "So strength falls as $1/r^2$."
+        "Says it spreads over the surface of a sphere.",
+        "Says a sphere's area grows with $r^2$.",
+        "Says twice the distance gives four times the area.",
+        "Concludes the strength is a quarter: it falls as $1/r^2$."
       ],
       "hints": [
-        "What shape is the surface at a fixed distance from a point?",
-        "How does a sphere's area depend on its radius?",
-        "If the same 'amount' spreads over 4 times the area, what happens to its strength?",
-        "Strength ∝ 1/area ∝ $1/r^2$."
+        "What shape is made by all the points at one distance from the source?",
+        "How does a sphere's area change when its radius doubles?",
+        "The same amount is shared over how much more area?",
+        "So what happens to the strength on each square metre?"
       ],
-      "solution": "Spreading over a sphere's area, $4\\pi r^2$, gives $1/r^2$."
+      "solution": "It spreads over a sphere, whose area grows as $r^2$, so its strength falls as $1/r^2$.",
+      "day": 2
+    },
+    {
+      "id": "g9-w13-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "A planet has twice Earth's mass and twice Earth's radius. What is $g$ at its surface? Take g = 9.8 N/kg.",
+      "answer": {
+        "value": 4.9,
+        "unit": "N/kg",
+        "tolerance": 0.02
+      },
+      "check": "9.8*2/2^2",
+      "hints": [
+        "$g = GM/r^2$: look at what each change does.",
+        "Twice the mass doubles $g$.",
+        "Twice the radius divides $g$ by $2^2 = 4$.",
+        "$9.8 \\times 2/4 = 4.9$ N/kg."
+      ],
+      "solution": "$9.8 \\times 2/2^2 = 4.9$ N/kg: a heavier planet with a weaker pull at its surface.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w13-p13",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "In the model, set the orbit radius to 0.70 ×. How many times stronger than at radius 1 does it show the pull? Check it with the inverse-square law.",
+      "answer": {
+        "value": 2.04,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1/0.7^2",
+      "hints": [
+        "Read the pill at the top: speed, then pull.",
+        "Inverse square: the pull is $1/0.70^2$ times as strong.",
+        "$0.70^2 = 0.49$.",
+        "$1/0.49 \\approx 2.04$ times."
+      ],
+      "solution": "$1/0.70^2 \\approx 2.04$ times stronger.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w13-p14",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "Now slide the radius from 0.70 × to 1.40 ×. By what number is the pull divided?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(1.4/0.7)^2",
+      "hints": [
+        "Read the pull at each radius: about 2.04 × and 0.51 ×.",
+        "How many times bigger is 1.40 than 0.70?",
+        "Twice, so divide by $2^2$.",
+        "By 4."
+      ],
+      "solution": "The radius doubles, so the pull is divided by $2^2 = 4$: from 2.04 × to 0.51 ×.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w13-p15",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "A 60 kg astronaut is 2 Earth radii from Earth's centre. Use the graph to find how strongly Earth pulls on her.",
+      "answer": {
+        "value": 147,
+        "unit": "N",
+        "tolerance": 0.08
+      },
+      "check": "60*9.8/4",
+      "hints": [
+        "Find 2 on the distance axis and go up to the curve.",
+        "Read across: $g$ is about 2.5 N/kg.",
+        "$W = mg$ with that value of $g$.",
+        "$60 \\times 2.45 \\approx 147$ N."
+      ],
+      "solution": "From the graph $g \\approx 2.45$ N/kg, so $W = 60 \\times 2.45 \\approx 147$ N.",
+      "day": 3,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 1,
+          "max": 4,
+          "label": "distance from Earth's centre (Earth radii)",
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "label": "g (N/kg)",
+          "step": 2
+        },
+        "items": [
+          {
+            "curve": "9.8/(x*x)",
+            "c": 1
+          }
+        ],
+        "alt": "A curve of g against distance from Earth's centre. It falls steeply from 9.8 N/kg at 1 Earth radius to about 2.5 N/kg at 2 Earth radii and about 1.1 N/kg at 3.",
+        "caption": "Field strength g at different distances from Earth's centre.",
+        "w": 320,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w13-p16",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "An astronaut travels from Earth to the Moon. What happens to her mass and her weight?",
+      "options": [
+        {
+          "text": "Her mass stays the same; her weight gets smaller",
+          "correct": true,
+          "feedback": "Yes: the same matter, in a weaker field."
+        },
+        {
+          "text": "Her mass gets smaller; her weight stays the same",
+          "feedback": "It's the other way round.",
+          "misconception": "Mass and weight are the same thing."
+        },
+        {
+          "text": "Both get smaller, as the Moon's pull is weaker",
+          "feedback": "She is still made of the same amount of matter.",
+          "misconception": "Mass and weight are the same thing."
+        },
+        {
+          "text": "Both stay the same, wherever she travels",
+          "feedback": "Weight depends on $g$, which is smaller on the Moon.",
+          "misconception": "Mass and weight are the same thing."
+        }
+      ],
+      "hints": [
+        "What does mass measure?",
+        "The amount of matter: does the journey change it?",
+        "What does weight depend on?",
+        "On $g$, which is smaller on the Moon."
+      ],
+      "solution": "The same mass, a smaller weight.",
+      "day": 3
+    },
+    {
+      "id": "g9-w13-p17",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "A backpack weighs 78.4 N on Earth. What is its mass? Take g = 9.8 N/kg.",
+      "answer": {
+        "value": 8,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "78.4/9.8",
+      "hints": [
+        "$W = mg$, so $m = W/g$.",
+        "$78.4/9.8$.",
+        "8.0.",
+        "8.0 kg."
+      ],
+      "solution": "$m = 78.4/9.8 = 8.0$ kg.",
+      "day": 3
+    },
+    {
+      "id": "g9-w13-p18",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "Earth pulls a 10 kg rock ten times as hard as a 1 kg rock. Explain why, with no air, they still fall with the same acceleration.",
+      "model": "The pull on a rock is its weight, $mg$, so ten times the mass gives ten times the force. But a rock with ten times the mass also needs ten times the force to give it the same acceleration, because $a = F/m$. The two effects cancel: $a = mg/m = g$ for both rocks, whatever their mass.",
+      "rubric": [
+        "Says the pull (weight) is proportional to mass.",
+        "Uses $a = F/m$, or says more mass is harder to accelerate.",
+        "Says the two effects cancel, or that $m$ cancels in $mg/m$.",
+        "Concludes both have acceleration $g$."
+      ],
+      "hints": [
+        "How does the pull depend on the rock's mass?",
+        "How does the force needed for an acceleration depend on the mass?",
+        "Put $F = mg$ into $a = F/m$.",
+        "What cancels?"
+      ],
+      "solution": "$a = F/m = mg/m = g$: the mass cancels, so both fall with acceleration $g$.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w13-p19",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "Use your own table: plot brightness (up) against 1/distance² (across), and draw the best straight line through the origin. What is its gradient?",
+      "answer": {
+        "value": 9.96,
+        "unit": "",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 1,
+          "y": 2
+        }
+      },
+      "hints": [
+        "Plot brightness on the vertical axis and 1/distance² on the horizontal axis.",
+        "Draw the best straight line through the origin.",
+        "Gradient = rise ÷ run, from a large triangle on the line.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}. A straight line through the origin shows that brightness is proportional to 1/distance².",
+      "day": 4
+    },
+    {
+      "id": "g9-w13-p20",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o2",
+      "prompt": "You think brightness B follows an inverse-square law with distance d. Which graph would be a straight line through the origin if you are right?",
+      "options": [
+        {
+          "text": "B against 1/d²",
+          "correct": true,
+          "feedback": "Yes: if B is proportional to 1/d², that graph is straight."
+        },
+        {
+          "text": "B against d",
+          "feedback": "That would be a falling curve, not a straight line."
+        },
+        {
+          "text": "B against d²",
+          "feedback": "B gets smaller as d² gets bigger: another falling curve."
+        },
+        {
+          "text": "B against 1/d",
+          "feedback": "That is straight only if B is proportional to 1/d."
+        }
+      ],
+      "hints": [
+        "An inverse-square law says B = constant × what?",
+        "B = k × 1/d².",
+        "Compare with $y = mx$: what should go on the horizontal axis?",
+        "1/d², and the gradient is k."
+      ],
+      "solution": "B against 1/d²: since B = k × 1/d², its gradient is k.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w13-p21",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "A beam balance and a spring balance (marked in newtons) each hold a 1 kg stone on Earth. Both are taken to the Moon. What do they show there?",
+      "options": [
+        {
+          "text": "The beam still balances 1 kg; the spring reads about 1.6 N",
+          "correct": true,
+          "feedback": "Yes: one compares masses, the other measures weight."
+        },
+        {
+          "text": "The beam needs a smaller mass; the spring still reads 9.8 N",
+          "feedback": "It's the other way round.",
+          "misconception": "Mass and weight are the same thing."
+        },
+        {
+          "text": "Both show about a sixth of what they showed on Earth",
+          "feedback": "The Moon pulls less on both pans equally, so the beam still balances.",
+          "misconception": "Mass and weight are the same thing."
+        },
+        {
+          "text": "Both show exactly what they showed back on Earth",
+          "feedback": "The spring is stretched less by a smaller weight."
+        }
+      ],
+      "hints": [
+        "What does each balance really do?",
+        "A beam balance compares the pulls on two pans.",
+        "On the Moon both pans are pulled less, by the same share.",
+        "The beam still balances; the spring stretches less."
+      ],
+      "solution": "The beam balance still balances 1 kg; the spring balance reads about 1.6 N.",
+      "day": 4
+    },
+    {
+      "id": "g9-w13-p22",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "Roughly what is the weight of a small family car on Earth?",
+      "answer": {
+        "value": 10000.0,
+        "unit": "N",
+        "factor": 3
+      },
+      "hints": [
+        "Estimate its mass first.",
+        "About a tonne: 1000 kg.",
+        "$W = mg$, with $g \\approx 10$ N/kg.",
+        "About 10 000 N."
+      ],
+      "solution": "A small car is about 1000 kg, so it weighs about $1000 \\times 10 = 10^4$ N.",
+      "day": 4
+    },
+    {
+      "id": "g9-w13-p23",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "A friend steps off the bathroom scales and says, “I weigh 50 kilograms.” Explain what is wrong with that in physics, and what the scales would show on the Moon.",
+      "model": "Kilograms measure mass, not weight. Weight is a force, so it should be in newtons: about $50 \\times 9.8 = 490$ N. Bathroom scales are really pressed by the weight, and they are marked to turn it into kilograms using Earth's $g$. On the Moon $g$ is about a sixth as big, so the scales would be pressed with only about 80 N and would show about 8 kg, though the friend's mass would still be 50 kg.",
+      "rubric": [
+        "Says kilograms are a unit of mass, and weight is a force in newtons.",
+        "Finds the weight, about 490 N.",
+        "Says the scales respond to weight and assume Earth's $g$.",
+        "Says they'd show about a sixth (8 kg) on the Moon, though the mass is unchanged."
+      ],
+      "hints": [
+        "What does a kilogram measure?",
+        "What unit should weight be in, and how big is it here?",
+        "What actually presses on the scales?",
+        "What would press on them on the Moon?"
+      ],
+      "solution": "50 kg is a mass; the weight is about 490 N. On the Moon the scales would show about 8 kg.",
+      "day": 4
+    },
+    {
+      "id": "g9-w13-p24",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "Everest's summit is 8.8 km above sea level. Earth's radius is 6370 km. By what percentage is $g$ smaller at the summit than at sea level?",
+      "answer": {
+        "value": 0.276,
+        "unit": "%",
+        "tolerance": 0.08
+      },
+      "check": "100*(1-(6370/6378.8)^2)",
+      "hints": [
+        "Find the distance from Earth's centre at the summit: 6378.8 km.",
+        "$g$ is multiplied by $(6370/6378.8)^2$.",
+        "$(0.99862)^2 \\approx 0.99724$.",
+        "About 0.28% smaller."
+      ],
+      "solution": "$(6370/6378.8)^2 \\approx 0.9972$, so $g$ is about 0.28% smaller: climbers gain almost nothing.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
     {
       "id": "g9-w13-e1",
       "type": "numeric",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "grav.law",
-      "outcome": "o4",
-      "prompt": "Two 500 kg masses are 1 m apart. What is the gravitational force between them? Use $G = 6.67 \\times 10^{-11}$ N m²/kg².",
+      "outcome": "o1",
+      "prompt": "Two ships, each of mass $5.0 \\times 10^7$ kg, float with their centres 200 m apart. What is the gravitational pull between them? Take $G = 6.67 \\times 10^{-11}$ N m²/kg².",
       "answer": {
-        "value": 1.6675e-05,
+        "value": 4.17,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "6.67e-11*500*500/1^2",
+      "check": "6.67e-11*(5.0e7)^2/200^2",
       "hints": [
         "$F = Gm_1m_2/r^2$.",
-        "$6.67 \\times 10^{-11} \\times 250\\,000$.",
-        "$\\approx 1.67 \\times 10^{-5}$ N.",
-        "$F \\approx 1.7 \\times 10^{-5}$ N."
+        "$m_1m_2 = 2.5 \\times 10^{15}$ and $r^2 = 4.0 \\times 10^4$.",
+        "$6.67 \\times 10^{-11} \\times 2.5 \\times 10^{15}/(4.0 \\times 10^4)$.",
+        "About 4.2 N."
       ],
-      "solution": "$F \\approx 1.7 \\times 10^{-5}$ N."
+      "solution": "$F \\approx 4.2$ N: less than the weight of a bag of rice."
     },
     {
       "id": "g9-w13-e2",
       "type": "choice",
+      "difficulty": 2,
+      "topic": "grav.law",
+      "outcome": "o1",
+      "prompt": "Earth pulls the Moon with a force F. How hard does the Moon pull Earth?",
+      "options": [
+        {
+          "text": "With F, towards the Moon",
+          "correct": true,
+          "feedback": "Yes: Newton's third law."
+        },
+        {
+          "text": "With less than F, being smaller",
+          "feedback": "The two pulls are always equal, whatever the masses."
+        },
+        {
+          "text": "With more than F, being nearer",
+          "feedback": "The distance is the same for both."
+        },
+        {
+          "text": "It doesn't pull on Earth at all",
+          "feedback": "Every mass attracts every other mass."
+        }
+      ],
+      "hints": [
+        "Which of Newton's laws is about pairs of forces?",
+        "The third law.",
+        "How do the sizes of the two forces compare?",
+        "Equal: F, towards the Moon."
+      ],
+      "solution": "With the same force F, towards the Moon."
+    },
+    {
+      "id": "g9-w13-e3",
+      "type": "choice",
       "difficulty": 1,
       "topic": "grav.law",
       "outcome": "o2",
-      "prompt": "The distance between two masses is halved. The gravitational force becomes:",
+      "prompt": "The distance between two masses is halved. The gravitational pull between them becomes:",
       "options": [
         {
           "text": "4 times as big",
@@ -353,7 +1526,7 @@
         },
         {
           "text": "2 times as big",
-          "feedback": "It depends on $1/r^2$.",
+          "feedback": "The force depends on $1/r^2$, not $1/r$.",
           "misconception": "Doubling the distance halves the gravitational force."
         },
         {
@@ -366,140 +1539,238 @@
         }
       ],
       "hints": [
-        "Inverse square: what is $1/(\\tfrac12)^2$?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Closer: stronger or weaker?",
+        "Stronger.",
+        "What is $1/(\\tfrac12)^2$?",
+        "4."
       ],
       "solution": "4 times as big."
     },
     {
-      "id": "g9-w13-e3",
+      "id": "g9-w13-e4",
       "type": "numeric",
-      "difficulty": 2,
-      "topic": "grav.law",
-      "outcome": "o2",
-      "prompt": "The gravitational force between two objects is 36 N at a distance r. What is it at a distance 3r?",
+      "difficulty": 1,
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "A 4.0 kg instrument is lowered into Jupiter's atmosphere, where $g = 25$ N/kg. What is its weight there?",
       "answer": {
-        "value": 4,
+        "value": 100,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "36/3^2",
+      "check": "4.0*25",
       "hints": [
-        "Inverse square: divide by $3^2$.",
-        "36/9.",
-        "4 N.",
-        "36/9 = 4 N."
+        "$W = mg$.",
+        "$4.0 \\times 25$.",
+        "100.",
+        "100 N."
       ],
-      "solution": "36/9 = 4 N."
+      "solution": "$W = 4.0 \\times 25 = 100$ N."
     },
     {
-      "id": "g9-w13-e4",
+      "id": "g9-w13-e5",
       "type": "choice",
       "difficulty": 1,
-      "topic": "grav.law",
-      "outcome": "o1",
-      "prompt": "In $F = Gm_1m_2/r^2$, what does $r$ stand for?",
+      "topic": "grav.field",
+      "outcome": "o4",
+      "prompt": "Which statement about mass and weight is true?",
       "options": [
         {
-          "text": "The distance between the centres of the two masses",
+          "text": "Mass is in kg; weight is a force, in N",
           "correct": true,
           "feedback": "Yes."
         },
         {
-          "text": "The radius of the larger mass",
-          "feedback": "Only at the surface does $r$ equal the radius."
+          "text": "Mass is a force; weight is in kg",
+          "feedback": "It's the other way round.",
+          "misconception": "Mass and weight are the same thing."
         },
         {
-          "text": "The distance between their surfaces",
-          "feedback": "Measure from centre to centre."
+          "text": "Both are measured in kilograms",
+          "feedback": "Weight is a force, so it's in newtons.",
+          "misconception": "Mass and weight are the same thing."
         },
         {
-          "text": "The radius of the smaller mass",
-          "feedback": "No."
+          "text": "Weight is the same on every planet",
+          "feedback": "Weight depends on $g$; it's mass that stays the same.",
+          "misconception": "Mass and weight are the same thing."
         }
       ],
       "hints": [
-        "Where does the force act from?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Which one is the pull of gravity?",
+        "Weight: so it is a force.",
+        "What unit are forces measured in?",
+        "Newtons."
       ],
-      "solution": "Centre-to-centre distance."
+      "solution": "Mass is in kilograms; weight is a force, in newtons."
     }
   ],
   "prediction": {
     "control": "radius",
-    "setup": "Gravity supplies the centripetal force for the orbit. You will double the orbit's radius.",
-    "explain": "Gravity follows an inverse-square law, $F = \\dfrac{Gm_1m_2}{r^2}$: double the distance and the pull drops to a quarter. That is why the orange arrow shrinks so much.",
-    "look": "The orange arrow shows the star's gravitational pull on the planet; its length shows how strong the pull is. The pills compare the pull and the speed with the starting orbit, radius 1.",
+    "setup": "A planet orbits a star. You will move it from an orbit of radius 0.70 × to one of radius 1.40 ×, twice as far out.",
+    "explain": "Gravity follows an inverse-square law, $F = Gm_1m_2/r^2$. Twice the distance divides the pull by $2^2 = 4$, so it drops from about 2.04 × to 0.51 ×. That is why the orange arrow shrinks so much.",
+    "look": "The orange arrow shows the star's gravitational pull on the planet: the longer the arrow, the stronger the pull. The pills compare the pull and the speed with an orbit of radius 1.",
     "output": "force",
-    "caption": "Gravity weakens with the square of the distance: double the radius and the pull drops to a quarter.",
+    "caption": "Gravity weakens with the square of the distance: twice as far, a quarter of the pull.",
     "from": 0.7,
     "to": 1.4
   },
   "investigation": {
-    "question": "Inverse-square laws appear whenever something spreads out from a point. How does the brightness of a small lamp fall with distance?",
-    "independent": "Distance from the lamp (m)",
-    "dependent": "Brightness reading (relative units)",
+    "question": "Does the brightness of a small lamp follow an inverse-square law, as gravity does?",
+    "independent": "Distance from the lamp (m): 0.20, 0.25, 0.30, 0.40, 0.50 and 0.80",
+    "dependent": "Brightness reading on a light meter",
     "controlled": [
-      "Same lamp and power",
-      "Dark room, no other light",
-      "Camera pointed straight at the lamp"
+      "The same lamp at the same power",
+      "A dark room with no other light",
+      "The meter pointed straight at the lamp"
     ],
     "method": [
-      "In a dark room, set a small LED torch on a table.",
-      "Use the phone light meter (Data & Labs) or a light sensor to take a reading at 0.2 m.",
-      "Move back in steps to 1 m, taking readings.",
-      "Record distance and brightness."
+      "In a dark room, stand a small LED torch on a table with the front glass or reflector removed if you can.",
+      "Take a reading at 0.20 m with the phone light meter (Data & Labs) or a light sensor.",
+      "Move back in steps to 0.80 m, taking a reading at each distance.",
+      "Work out 1/distance² for each row."
     ],
-    "safety": "Never point a torch into anyone's eyes. Use LEDs, not hot bulbs.",
+    "safety": "Never point a torch into anyone's eyes. Use an LED, not a hot bulb.",
     "columns": [
       {
         "name": "Distance",
         "unit": "m"
       },
       {
+        "name": "1/distance²",
+        "unit": "1/m²"
+      },
+      {
         "name": "Brightness",
         "unit": ""
       }
     ],
-    "analysis": "Fit a power law. A true inverse-square law gives an exponent of $-2$, the same law as gravity. A phone camera adjusts its exposure, so your exponent may be less steep: explain why in your conclusion.",
-    "sensorLab": "light"
+    "analysis": "Plot brightness against 1/distance² and draw the best straight line through the origin. If the points lie on it, the law is inverse square. A phone camera adjusts its own exposure and a torch has a beam, so your points may drift off the line: say why in your conclusion.",
+    "sensorLab": "light",
+    "sample": [
+      [
+        0.2,
+        25.0,
+        247
+      ],
+      [
+        0.25,
+        16.0,
+        163
+      ],
+      [
+        0.3,
+        11.1,
+        109
+      ],
+      [
+        0.4,
+        6.25,
+        64
+      ],
+      [
+        0.5,
+        4.0,
+        39
+      ],
+      [
+        0.8,
+        1.56,
+        17
+      ]
+    ]
   },
   "vocabulary": [
     [
       "Gravitational force",
-      "The attractive force between any two masses."
+      "The attraction between any two masses."
     ],
     [
       "Gravitational constant (G)",
-      "$6.67 \\times 10^{-11}$ N m²/kg²: sets the strength of gravity."
+      "$6.67 \\times 10^{-11}$ N m²/kg²; it sets how strong gravity is."
     ],
     [
       "Inverse-square law",
-      "A quantity that falls as $1/r^2$: twice as far, a quarter as strong."
+      "A rule in which something falls as $1/r^2$: twice as far, a quarter as strong."
     ],
     [
-      "Scientific notation",
-      "Writing numbers as $a \\times 10^n$, such as $5.97 \\times 10^{24}$."
+      "Gravitational field strength (g)",
+      "The gravitational force on each kilogram, in N/kg."
     ],
     [
-      "Centre of mass",
-      "The point where an object's mass can be treated as concentrated; distances in the gravity law are measured from it."
+      "Mass",
+      "The amount of matter in an object, in kilograms; the same everywhere."
     ],
     [
-      "Newton's third law",
-      "The two masses pull on each other with equal and opposite forces."
+      "Weight",
+      "The gravitational force on an object, $W = mg$, in newtons."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why the Moon doesn't fall down onto Earth.",
-    "a": "Asha: \"At the Moon's distance there's no gravity left, so it just floats there.\"",
-    "b": "Ben: \"The Moon is falling towards Earth all the time, but it's moving sideways so fast that it keeps missing. Gravity bends its path into a circle.\"",
+    "situation": "Two students explain why the Moon doesn't fly off into space.",
+    "a": "Asha: “There's no gravity that far from Earth, so the Moon just keeps going round by itself.”",
+    "b": "Ben: “Earth's gravity at the Moon is weaker than it is here, but it isn't zero. It is what bends the Moon's path round us.”",
     "better": "b",
-    "why": "Ben is right. Earth's gravity at the Moon is weaker, but far from zero: it supplies exactly the centripetal force for the Moon's orbit.",
+    "why": "Ben is right. The Moon is 60 Earth radii away, so Earth's pull on each kilogram there is $60^2 = 3600$ times weaker, but it still holds the Moon in its orbit.",
     "misconception": "There is no gravity in space."
   },
   "puzzle": {
-    "question": "Newton tested his law by comparing the Moon with a falling apple. The Moon is 60 Earth radii away, so gravity there should be $g/60^2$. The Moon's orbit has radius $3.84 \\times 10^8$ m and period 27.3 days. Is its centripetal acceleration $v^2/r$ equal to $9.8/3600$?",
-    "approach": "$v = 2\\pi r/T = 2\\pi \\times 3.84 \\times 10^8/(27.3 \\times 86\\,400) \\approx 1020$ m/s. Then $v^2/r \\approx 1.05 \\times 10^6/3.84 \\times 10^8 \\approx 2.7 \\times 10^{-3}$ m/s². And $9.8/3600 \\approx 2.7 \\times 10^{-3}$ m/s². They match: the same force pulls the apple and holds the Moon. Newton called this the 'moon test'."
-  }
+    "question": "Newton tested his law with the Moon. The Moon is 60 Earth radii from Earth's centre, so its acceleration should be $9.8/60^2$. Its orbit has a radius of $3.84 \\times 10^8$ m and takes 27.3 days. Does its acceleration, $v^2/r$, match?",
+    "approach": "Its speed is $v = 2\\pi r/T = 2\\pi \\times 3.84 \\times 10^8/(27.3 \\times 86\\,400) \\approx 1020$ m/s, so $v^2/r \\approx 2.7 \\times 10^{-3}$ m/s². And $9.8/3600 \\approx 2.7 \\times 10^{-3}$ m/s². They match: the pull that drops an apple also holds the Moon."
+  },
+  "toolkit": {
+    "skill": "Maths for physics",
+    "text": "When one quantity is proportional to another, their graph is a straight line through the origin. If you expect a different rule, choose axes that would make it straight: for an inverse-square law, plot against 1/distance², not distance. A straight line then supports the rule, and its gradient gives the constant."
+  },
+  "additional": [
+    {
+      "title": "Weighing and gravitational fields",
+      "from": "IGCSE 1.3; ICSE 9 Laws of Motion",
+      "body": "IGCSE defines weight as the effect of a gravitational field on a mass, and field strength as the force on each unit of mass: $g = W/m$. It also gives $g$ two units with the same value, 9.8 N/kg and 9.8 m/s². A **beam balance** compares an unknown mass with known ones; both pans are in the same field, so it gives the same answer on any world. A **spring balance** or an electronic scale responds to weight, so its reading changes with $g$. On Earth $g$ changes slightly from place to place: about 9.78 N/kg at the equator and 9.83 N/kg at the poles.",
+      "problems": [
+        {
+          "id": "g9-w13-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "grav.law",
+          "outcome": "o3",
+          "prompt": "A 0.50 kg mass hangs from a spring balance on a distant moon. The balance reads 0.65 N. What is the gravitational field strength there?",
+          "answer": {
+            "value": 1.3,
+            "unit": "N/kg",
+            "tolerance": 0.02
+          },
+          "check": "0.65/0.50",
+          "hints": [
+            "Field strength is the force on each kilogram.",
+            "$g = W/m$.",
+            "$0.65/0.50$.",
+            "1.3 N/kg."
+          ],
+          "solution": "$g = 0.65/0.50 = 1.3$ N/kg."
+        },
+        {
+          "id": "g9-w13-a2",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "grav.law",
+          "outcome": "o4",
+          "prompt": "A gold bar weighs 98.3 N at the North Pole, where $g = 9.83$ N/kg. What does the same bar weigh at the equator, where $g = 9.78$ N/kg?",
+          "answer": {
+            "value": 97.8,
+            "unit": "N",
+            "tolerance": 0.002
+          },
+          "check": "98.3/9.83*9.78",
+          "hints": [
+            "Its mass doesn't change. Find it first.",
+            "$m = 98.3/9.83 = 10.0$ kg.",
+            "At the equator, $W = 10.0 \\times 9.78$.",
+            "97.8 N."
+          ],
+          "solution": "$m = 10.0$ kg, so $W = 97.8$ N. A trader using a spring balance would lose half a newton of gold!"
+        }
+      ]
+    }
+  ]
 }

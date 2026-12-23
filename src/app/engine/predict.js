@@ -1,4 +1,4 @@
-// Locked-in predictions for the 29 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 30 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -27,6 +27,8 @@ export const MODELS = {
   sun: { control: 'height', output: 'Sunshine on each square metre of ground', unit: '% of the overhead value', f: p => 100 * sin(rad(p.height)) },
   // Adding vectors (stage 4d): the resultant of A and B as the angle between them opens.
   vectors: { control: 'angle', output: 'Size of the resultant', unit: 'N', f: resultant },
+  // Falling through air (stage 4d): the speed at which ½ρAv² (ρ = 1.2 kg/m³) balances the weight.
+  fall: { control: 'area', output: 'Terminal velocity', unit: 'm/s', f: p => sqrt(2 * p.mass * 9.8 / (1.2 * p.area)) },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -79,6 +81,7 @@ export const OUTPUTS = {
   echo: {
     trip: O('distance the sound travels, there and back', 'm', p => 2 * p.distance)
   },
+  fall: { drag: O('air resistance at terminal velocity', 'N', p => p.mass * 9.8) },
   vectors: {
     dir: O('angle between the resultant and A', '°', p => Math.atan2(p.b * sin(rad(p.angle)), p.a + p.b * cos(rad(p.angle))) * 180 / PI)
   },

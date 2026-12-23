@@ -5,110 +5,1285 @@
   "title": "Orbits and falling through air",
   "unit": "Gravitation",
   "code": "A5",
-  "sim": "orbit",
+  "sim": "fall",
   "review": {
     "status": "draft",
     "reviewer": null,
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
-    "grav.orbits"
+    "grav.orbits",
+    "kin.freefall",
+    "dyn.terminal"
   ],
   "prerequisites": [
-    "grav.law",
-    "dyn.circular"
+    "grav.field",
+    "dyn.circular",
+    "kin.suvat"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can explain that an orbit is free fall combined with fast sideways motion."
+      "text": "I can explain that an orbit is falling combined with fast sideways motion."
     },
     {
       "id": "o2",
-      "text": "I can derive and use $v = \\sqrt{GM/r}$ for circular orbits."
+      "text": "I can use $v = \\sqrt{GM/r}$ and $T = 2\\pi r/v$ for circular orbits, and explain why higher satellites move more slowly."
     },
     {
       "id": "o3",
-      "text": "I can explain why satellites further out move more slowly and take longer to orbit."
+      "text": "I can explain why everything falls with the same acceleration when there is no air, and solve free-fall problems."
     },
     {
       "id": "o4",
-      "text": "I can describe low Earth orbits and geostationary orbits and what they are used for."
+      "text": "I can explain how air resistance grows with speed until a falling object reaches its terminal velocity."
     }
   ],
   "hook": {
-    "question": "The International Space Station travels at about 7.7 km/s, and its engines are off most of the time. Why doesn't it fall down?",
-    "reveal": "It does fall, all the time. But it moves sideways so fast that Earth's curved surface drops away beneath it as quickly as it falls. That endless falling-and-missing is an orbit."
+    "question": "In 1971, on the Moon, astronaut David Scott held out a hammer and a feather and let go of both at the same moment. Which landed first?",
+    "reveal": "They landed together. The Moon has no air, so gravity is the only force on a falling object, and it gives everything the same acceleration. On Earth the feather loses, but only because of the air. This week: falling with no air, falling through air, and falling round and round the Earth."
   },
-  "coreIdea": "Imagine firing a cannonball horizontally from a high mountain. Faster shots land further away. At about 8 km/s, Earth's surface curves away as fast as the ball falls, and it never lands: it is in **orbit**.\n\nFor a circular orbit, gravity provides the centripetal force: $\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$, so $v = \\sqrt{\\dfrac{GM}{r}}$. The satellite's mass cancels. Here $r$ is measured from Earth's centre (Earth's radius plus the altitude). Further out, gravity is weaker, so orbits are slower and longer: the period $T = 2\\pi r/v$ grows with distance.",
+  "coreIdea": "An **orbit** is a fall that never lands: a satellite falls towards Earth, but moves sideways so fast that the ground curves away beneath it. Gravity is the centripetal force, which gives $v = \\sqrt{GM/r}$: higher satellites move more slowly. With no air, everything falls with the same acceleration, $g$. In air, **air resistance** grows with speed until it equals the weight; the resultant force is then zero, and the object falls at a steady **terminal velocity**.",
   "explanation": [
-    "Find $r$: Earth's radius ($6.37 \\times 10^6$ m) plus the altitude.",
-    "Gravity supplies the centripetal force: $GMm/r^2 = mv^2/r$.",
-    "Cancel $m$ and one $r$: $v^2 = GM/r$, so $v = \\sqrt{GM/r}$. For Earth, $GM = 3.98 \\times 10^{14}$ m³/s².",
-    "Period: $T = 2\\pi r/v$. Larger $r$ means a lower speed and a longer path, so a much longer period ($T^2 \\propto r^3$).",
-    "Low Earth orbit (a few hundred km up, period about 90 minutes) suits imaging and the space station; geostationary orbit (period 24 hours, $r \\approx 42\\,000$ km, above the equator) keeps a satellite over the same spot, ideal for TV and weather."
+    "An orbit is falling combined with fast sideways motion; no engine is needed.",
+    "$v = \\sqrt{GM/r}$ and $T = 2\\pi r/v$: higher satellites are slower and take longer; their mass doesn't matter.",
+    "With no air everything falls with the same acceleration, $g$: from rest, $v = gt$ and $s = \\tfrac12 gt^2$.",
+    "Air resistance grows with speed and with the area facing the air.",
+    "At terminal velocity air resistance equals weight: zero resultant force, constant speed."
   ],
   "keyEquations": [
     {
-      "tex": "\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}",
-      "meaning": "Gravity provides the centripetal force."
+      "tex": "v = \\sqrt{\\dfrac{GM}{r}}, \\qquad T = \\dfrac{2\\pi r}{v}",
+      "meaning": "Speed and period of a circular orbit of radius $r$, from the centre."
     },
     {
-      "tex": "v = \\sqrt{\\dfrac{GM}{r}}",
-      "meaning": "Circular orbital speed."
+      "tex": "v = gt, \\qquad s = \\tfrac12 gt^2",
+      "meaning": "Free fall from rest."
     },
     {
-      "tex": "T = \\dfrac{2\\pi r}{v}",
-      "meaning": "Orbital period."
+      "tex": "a = \\dfrac{W - R}{m}",
+      "meaning": "Falling through air: weight $W$, air resistance $R$."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
       "claim": "Satellites need their engines on to stay in orbit.",
-      "whyWrong": "Gravity alone keeps a satellite in orbit. Engines are used only to change orbit or to make up for the tiny air drag in low orbits."
+      "whyWrong": "Gravity alone keeps a satellite in orbit. Engines are used only to change the orbit, or to make up for the thin air in low orbits."
     },
     {
       "id": "m2",
-      "claim": "Heavier satellites must orbit faster.",
-      "whyWrong": "The satellite's mass cancels in $GMm/r^2 = mv^2/r$. A spanner dropped by an astronaut orbits alongside the station."
+      "claim": "Astronauts float because there is no gravity in orbit.",
+      "whyWrong": "Gravity at the Space Station is almost 90% as strong as on the ground. Astronauts float because they and the station are falling together."
     },
     {
       "id": "m3",
-      "claim": "Astronauts float because there is no gravity in orbit.",
-      "whyWrong": "Gravity at the station's height is about 90% of its surface value. Astronauts float because they and the station are falling together."
+      "claim": "Heavier objects always fall faster.",
+      "whyWrong": "With no air everything falls with the same acceleration. In air, heavier objects of the same shape do reach a higher terminal velocity, but that is the air's doing, not gravity's."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Falling and missing",
+      "text": "Newton imagined a cannon on top of a very high mountain. Fire a ball sideways and it curves down to the ground. Fire it faster and it lands further away. Fire it fast enough, about 8 km/s near the surface, and the ground curves away as quickly as the ball falls. It never lands: it is in **orbit**. A satellite needs no engine to stay up, because nothing is slowing it down. Astronauts float inside the Space Station not because gravity has gone, but because they and the station are falling together.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -2.3,
+          -1.6,
+          2.9,
+          1.7
+        ],
+        "items": [
+          {
+            "circle": [
+              0,
+              0,
+              1
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                -0.12,
+                0.98
+              ],
+              [
+                0,
+                1.24
+              ],
+              [
+                0.12,
+                0.98
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "Earth",
+            "at": [
+              0,
+              -0.1
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                1.25
+              ],
+              [
+                0.048,
+                1.245
+              ],
+              [
+                0.096,
+                1.231
+              ],
+              [
+                0.143,
+                1.208
+              ],
+              [
+                0.189,
+                1.175
+              ],
+              [
+                0.234,
+                1.132
+              ],
+              [
+                0.276,
+                1.078
+              ],
+              [
+                0.315,
+                1.013
+              ],
+              [
+                0.351,
+                0.936
+              ],
+              [
+                0.351,
+                0.936
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                1.25
+              ],
+              [
+                0.094,
+                1.245
+              ],
+              [
+                0.188,
+                1.231
+              ],
+              [
+                0.28,
+                1.208
+              ],
+              [
+                0.37,
+                1.176
+              ],
+              [
+                0.458,
+                1.135
+              ],
+              [
+                0.541,
+                1.085
+              ],
+              [
+                0.621,
+                1.026
+              ],
+              [
+                0.695,
+                0.959
+              ],
+              [
+                0.763,
+                0.883
+              ],
+              [
+                0.824,
+                0.799
+              ],
+              [
+                0.877,
+                0.708
+              ],
+              [
+                0.922,
+                0.609
+              ],
+              [
+                0.956,
+                0.504
+              ],
+              [
+                0.98,
+                0.394
+              ],
+              [
+                0.992,
+                0.278
+              ],
+              [
+                0.991,
+                0.159
+              ],
+              [
+                0.989,
+                0.143
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0.0,
+                1.25
+              ],
+              [
+                0.131,
+                1.243
+              ],
+              [
+                0.26,
+                1.223
+              ],
+              [
+                0.386,
+                1.189
+              ],
+              [
+                0.508,
+                1.142
+              ],
+              [
+                0.625,
+                1.083
+              ],
+              [
+                0.735,
+                1.011
+              ],
+              [
+                0.836,
+                0.929
+              ],
+              [
+                0.929,
+                0.836
+              ],
+              [
+                1.011,
+                0.735
+              ],
+              [
+                1.083,
+                0.625
+              ],
+              [
+                1.142,
+                0.508
+              ],
+              [
+                1.189,
+                0.386
+              ],
+              [
+                1.223,
+                0.26
+              ],
+              [
+                1.243,
+                0.131
+              ],
+              [
+                1.25,
+                0.0
+              ],
+              [
+                1.243,
+                -0.131
+              ],
+              [
+                1.223,
+                -0.26
+              ],
+              [
+                1.189,
+                -0.386
+              ],
+              [
+                1.142,
+                -0.508
+              ],
+              [
+                1.083,
+                -0.625
+              ],
+              [
+                1.011,
+                -0.735
+              ],
+              [
+                0.929,
+                -0.836
+              ],
+              [
+                0.836,
+                -0.929
+              ],
+              [
+                0.735,
+                -1.011
+              ],
+              [
+                0.625,
+                -1.083
+              ],
+              [
+                0.508,
+                -1.142
+              ],
+              [
+                0.386,
+                -1.189
+              ],
+              [
+                0.26,
+                -1.223
+              ],
+              [
+                0.131,
+                -1.243
+              ],
+              [
+                0.0,
+                -1.25
+              ],
+              [
+                -0.131,
+                -1.243
+              ],
+              [
+                -0.26,
+                -1.223
+              ],
+              [
+                -0.386,
+                -1.189
+              ],
+              [
+                -0.508,
+                -1.142
+              ],
+              [
+                -0.625,
+                -1.083
+              ],
+              [
+                -0.735,
+                -1.011
+              ],
+              [
+                -0.836,
+                -0.929
+              ],
+              [
+                -0.929,
+                -0.836
+              ],
+              [
+                -1.011,
+                -0.735
+              ],
+              [
+                -1.083,
+                -0.625
+              ],
+              [
+                -1.142,
+                -0.508
+              ],
+              [
+                -1.189,
+                -0.386
+              ],
+              [
+                -1.223,
+                -0.26
+              ],
+              [
+                -1.243,
+                -0.131
+              ],
+              [
+                -1.25,
+                -0.0
+              ],
+              [
+                -1.243,
+                0.131
+              ],
+              [
+                -1.223,
+                0.26
+              ],
+              [
+                -1.189,
+                0.386
+              ],
+              [
+                -1.142,
+                0.508
+              ],
+              [
+                -1.083,
+                0.625
+              ],
+              [
+                -1.011,
+                0.735
+              ],
+              [
+                -0.929,
+                0.836
+              ],
+              [
+                -0.836,
+                0.929
+              ],
+              [
+                -0.735,
+                1.011
+              ],
+              [
+                -0.625,
+                1.083
+              ],
+              [
+                -0.508,
+                1.142
+              ],
+              [
+                -0.386,
+                1.189
+              ],
+              [
+                -0.26,
+                1.223
+              ],
+              [
+                -0.131,
+                1.243
+              ],
+              [
+                -0.0,
+                1.25
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "slow",
+            "at": [
+              0.42,
+              1.48
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "faster",
+            "at": [
+              1.4,
+              0.45
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "fast enough: orbit",
+            "at": [
+              1.0,
+              -1.35
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Earth with a tall mountain at the top. A slow cannonball curves down and lands nearby, a faster one lands much further round, and the fastest follows a complete circle around Earth.",
+        "caption": "Newton's cannon: fire fast enough, and the ball falls round Earth without ever landing.",
+        "w": 330,
+        "h": 210
+      }
+    },
+    {
+      "heading": "Speed and period of an orbit",
+      "text": "For a circular orbit, gravity supplies exactly the centripetal force needed: $GMm/r^2 = mv^2/r$. The satellite's mass $m$ cancels, leaving $v = \\sqrt{GM/r}$, where $r$ is measured from Earth's centre. One orbit takes $T = 2\\pi r/v$. Further out, gravity is weaker, so the satellite moves more slowly, and it also has further to go. Low satellites a few hundred kilometres up go round in about 90 minutes and are used for photographs and the Space Station. At a height of 36 000 km an orbit takes 24 hours, so a satellite above the equator stays over one spot: a **geostationary** orbit, ideal for television and weather.",
+      "explore": {
+        "params": [
+          {
+            "id": "h",
+            "label": "Height above the ground",
+            "min": 1,
+            "max": 36,
+            "step": 1,
+            "value": 12,
+            "unit": "thousand km"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -7.4,
+            -7.4,
+            7.4,
+            7.4
+          ],
+          "items": [
+            {
+              "circle": [
+                0,
+                0,
+                1
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "circle": [
+                0,
+                0,
+                "=(6.37+h)/6.37"
+              ],
+              "c": 3
+            },
+            {
+              "dot": [
+                "=(6.37+h)/6.37",
+                0
+              ],
+              "c": 2
+            },
+            {
+              "arrow": [
+                [
+                  "=(6.37+h)/6.37",
+                  0
+                ],
+                [
+                  "=(6.37+h)/6.37",
+                  "=sqrt(398/(6.37+h))*0.45"
+                ]
+              ],
+              "c": 2,
+              "w": 3
+            }
+          ],
+          "alt": "Earth with a circular orbit around it whose size follows the slider. An arrow on the satellite shows its speed: the arrow is shorter for higher orbits.",
+          "w": 250,
+          "h": 250
+        },
+        "readout": [
+          {
+            "label": "Speed, √(GM/r)",
+            "expr": "sqrt(398/(6.37+h))",
+            "unit": "km/s"
+          },
+          {
+            "label": "Time for one orbit",
+            "expr": "2*pi*(6.37+h)/sqrt(398/(6.37+h))/3.6",
+            "unit": "h"
+          }
+        ],
+        "title": "Raise the orbit",
+        "text": "Go higher and the satellite slows down. Find the height at which one orbit takes about 24 hours."
+      }
+    },
+    {
+      "heading": "Falling with no air",
+      "text": "When gravity is the only force, an object is in **free fall**. Its acceleration is $a = F/m = mg/m = g$: the mass cancels, so a hammer and a feather fall together. Free fall from rest is just constant acceleration, so $v = gt$ and $s = \\tfrac12 gt^2$. A ball thrown upwards is in free fall too: it loses 9.8 m/s every second on the way up, stops for an instant at the top, and gains 9.8 m/s every second on the way down."
+    },
+    {
+      "heading": "Air resistance",
+      "text": "Moving air pushes back. This force, **air resistance**, is bigger at higher speeds and for objects with a bigger area facing the air. A skydiver who has just jumped is moving slowly, so there is almost no air resistance and she accelerates at 9.8 m/s². As she speeds up, air resistance grows. The resultant force, weight minus air resistance, shrinks, and so does her acceleration.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -2.0,
+          -2.1,
+          11.6,
+          2.8
+        ],
+        "items": [
+          {
+            "circle": [
+              0,
+              0,
+              0.3
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                0,
+                -0.32
+              ],
+              [
+                0,
+                -1.82
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "just jumped",
+            "at": [
+              0,
+              2.35
+            ]
+          },
+          {
+            "circle": [
+              4,
+              0,
+              0.3
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                4,
+                -0.32
+              ],
+              [
+                4,
+                -1.82
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "speeding up",
+            "at": [
+              4,
+              2.35
+            ]
+          },
+          {
+            "arrow": [
+              [
+                4,
+                0.32
+              ],
+              [
+                4,
+                1.07
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "circle": [
+              8,
+              0,
+              0.3
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                8,
+                -0.32
+              ],
+              [
+                8,
+                -1.82
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "terminal velocity",
+            "at": [
+              8,
+              2.35
+            ]
+          },
+          {
+            "arrow": [
+              [
+                8,
+                0.32
+              ],
+              [
+                8,
+                1.82
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "weight",
+            "at": [
+              0.25,
+              -1.1
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "weight",
+            "at": [
+              4.25,
+              -1.1
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "weight",
+            "at": [
+              8.25,
+              -1.1
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "air resistance",
+            "at": [
+              4.25,
+              0.75
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "air resistance",
+            "at": [
+              8.25,
+              1.1
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Three stages of a skydive, with the same weight arrow each time. Just after jumping there is no air resistance; while speeding up the air resistance arrow is half as long as the weight; at terminal velocity the two arrows are equal.",
+        "caption": "The weight never changes; air resistance grows until the two balance.",
+        "w": 350,
+        "h": 170
+      }
+    },
+    {
+      "heading": "Terminal velocity",
+      "text": "Eventually air resistance becomes as big as the weight. The resultant force is zero, so by Newton's first law she keeps falling at a constant speed: her **terminal velocity**, about 50 m/s. When she opens her parachute, the area is suddenly much bigger, so air resistance is far bigger than her weight. She slows down until the forces balance again, at a new terminal velocity of about 5 m/s, slow enough to land safely.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 25,
+          "label": "time (s)",
+          "step": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 80,
+          "label": "speed (m/s)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                8,
+                78.4
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                4.88
+              ],
+              [
+                1.0,
+                9.68
+              ],
+              [
+                1.5,
+                14.29
+              ],
+              [
+                2.0,
+                18.65
+              ],
+              [
+                2.5,
+                22.71
+              ],
+              [
+                3.0,
+                26.42
+              ],
+              [
+                3.5,
+                29.77
+              ],
+              [
+                4.0,
+                32.75
+              ],
+              [
+                4.5,
+                35.37
+              ],
+              [
+                5.0,
+                37.65
+              ],
+              [
+                5.5,
+                39.62
+              ],
+              [
+                6.0,
+                41.31
+              ],
+              [
+                6.5,
+                42.74
+              ],
+              [
+                7.0,
+                43.96
+              ],
+              [
+                7.5,
+                44.98
+              ],
+              [
+                8.0,
+                45.84
+              ],
+              [
+                8.5,
+                46.55
+              ],
+              [
+                9.0,
+                47.15
+              ],
+              [
+                9.5,
+                47.64
+              ],
+              [
+                10.0,
+                48.05
+              ],
+              [
+                10.5,
+                48.4
+              ],
+              [
+                11.0,
+                48.68
+              ],
+              [
+                11.5,
+                48.91
+              ],
+              [
+                12.0,
+                49.1
+              ],
+              [
+                12.5,
+                49.26
+              ],
+              [
+                13.0,
+                49.39
+              ],
+              [
+                13.5,
+                49.5
+              ],
+              [
+                14.0,
+                49.59
+              ],
+              [
+                14.5,
+                49.66
+              ],
+              [
+                15.0,
+                49.72
+              ],
+              [
+                15.5,
+                49.77
+              ],
+              [
+                16.0,
+                49.81
+              ],
+              [
+                16.5,
+                49.85
+              ],
+              [
+                17.0,
+                49.87
+              ],
+              [
+                17.5,
+                49.9
+              ],
+              [
+                18.0,
+                49.91
+              ],
+              [
+                18.5,
+                49.93
+              ],
+              [
+                19.0,
+                49.94
+              ],
+              [
+                19.5,
+                49.95
+              ],
+              [
+                20.0,
+                49.96
+              ],
+              [
+                20.5,
+                49.97
+              ],
+              [
+                21.0,
+                49.97
+              ],
+              [
+                21.5,
+                49.98
+              ],
+              [
+                22.0,
+                49.98
+              ],
+              [
+                22.5,
+                49.99
+              ],
+              [
+                23.0,
+                49.99
+              ],
+              [
+                23.5,
+                49.99
+              ],
+              [
+                24.0,
+                49.99
+              ],
+              [
+                24.5,
+                49.99
+              ],
+              [
+                25.0,
+                49.99
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                50
+              ],
+              [
+                25,
+                50
+              ]
+            ],
+            "c": 2,
+            "dash": true
+          },
+          {
+            "text": "no air",
+            "at": [
+              8.6,
+              71
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "terminal velocity",
+            "at": [
+              16.5,
+              56
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Speed against time for a skydiver. The dashed line for no air rises steadily and steeply. Her real curve starts along it, bends over, and levels off at a terminal velocity of 50 m/s after about 15 s.",
+        "caption": "A skydiver's speed with air resistance (solid) and what it would be with no air (dashed).",
+        "w": 320,
+        "h": 200
+      }
     }
   ],
   "workedExamples": [
     {
       "title": "The International Space Station",
-      "situation": "The station orbits 400 km above Earth's surface. Find its speed and period. Use $GM = 3.98 \\times 10^{14}$ m³/s² and $R_E = 6.37 \\times 10^6$ m.",
+      "situation": "The Space Station orbits 400 km above the ground. How fast does it move? Earth's radius is $6.37 \\times 10^6$ m. For Earth, use $GM = 3.98 \\times 10^{14}$ N m²/kg.",
       "steps": [
-        "$r = 6.37 \\times 10^6 + 0.40 \\times 10^6 = 6.77 \\times 10^6$ m.",
-        "$v = \\sqrt{3.98 \\times 10^{14}/6.77 \\times 10^6} \\approx 7670$ m/s.",
-        "$T = 2\\pi \\times 6.77 \\times 10^6/7670 \\approx 5550$ s, about 92 minutes."
+        {
+          "kind": "plan",
+          "text": "Find the distance from Earth's centre, then use $v = \\sqrt{GM/r}$."
+        },
+        {
+          "kind": "choose",
+          "text": "$r = 6.37 \\times 10^6 + 0.40 \\times 10^6 = 6.77 \\times 10^6$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = \\sqrt{3.98 \\times 10^{14}/(6.77 \\times 10^6)} \\approx 7670$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "About 7.7 km/s, a little less than the 8 km/s needed just above the ground."
+        }
       ],
-      "answer": "About 7.7 km/s; 92 minutes",
+      "answer": "About 7.7 km/s",
       "commonSlip": "Using 400 km as the radius instead of adding Earth's radius."
     },
     {
-      "title": "Geostationary orbit",
-      "situation": "A geostationary satellite has $r = 4.22 \\times 10^7$ m and a period of 24 hours. How fast does it move?",
+      "title": "Off the cliff",
+      "situation": "A stone is dropped from a cliff and hits the sea 3.0 s later. How fast is it moving when it lands, and how high is the cliff? Take g = 9.8 m/s² and ignore air resistance.",
       "steps": [
-        "$v = 2\\pi r/T = 2\\pi \\times 4.22 \\times 10^7/86\\,400$.",
-        "≈ 3070 m/s."
+        {
+          "kind": "plan",
+          "text": "Free fall from rest: $v = gt$ and $s = \\tfrac12 gt^2$."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = 9.8 \\times 3.0 = 29.4$ m/s."
+        },
+        {
+          "kind": "solve",
+          "text": "$s = \\tfrac12 \\times 9.8 \\times 3.0^2 = 44.1$ m."
+        },
+        {
+          "kind": "check",
+          "text": "The average speed is 14.7 m/s, and $14.7 \\times 3.0 = 44.1$ m: the two answers agree."
+        }
       ],
-      "answer": "About 3.1 km/s"
+      "answer": "29.4 m/s; 44.1 m",
+      "commonSlip": "Forgetting to square the time."
     },
     {
-      "title": "Further out is slower",
-      "situation": "A satellite's orbit radius is made 4 times bigger. By what factor does its speed change?",
+      "title": "Partway through a skydive",
+      "situation": "An 80 kg skydiver feels 500 N of air resistance at one moment of her fall. What is her acceleration? Take g = 9.8 m/s².",
       "steps": [
-        "$v \\propto 1/\\sqrt{r}$.",
-        "$1/\\sqrt{4} = 1/2$."
+        {
+          "kind": "plan",
+          "text": "Find the resultant force, then use $a = F/m$."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark the two forces on her.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -2.6,
+              -2.1,
+              3.2,
+              1.7
+            ],
+            "items": [
+              {
+                "circle": [
+                  0,
+                  0,
+                  0.3
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0.32
+                  ],
+                  [
+                    0,
+                    1.35
+                  ]
+                ],
+                "c": 3,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    -0.32
+                  ],
+                  [
+                    0,
+                    -1.9
+                  ]
+                ],
+                "c": 2,
+                "w": 3
+              },
+              {
+                "text": "500 N",
+                "at": [
+                  0.3,
+                  0.85
+                ],
+                "c": 3,
+                "anchor": "start"
+              },
+              {
+                "text": "784 N",
+                "at": [
+                  0.3,
+                  -1.1
+                ],
+                "c": 2,
+                "anchor": "start"
+              }
+            ],
+            "alt": "A skydiver with a 784 N weight arrow pointing down and a shorter 500 N air resistance arrow pointing up.",
+            "w": 200,
+            "h": 150
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Weight $= 80 \\times 9.8 = 784$ N down; resultant $= 784 - 500 = 284$ N down."
+        },
+        {
+          "kind": "solve",
+          "text": "$a = 284/80 \\approx 3.6$ m/s² downwards."
+        },
+        {
+          "kind": "check",
+          "text": "Less than 9.8 m/s² but still downwards: she is speeding up, only more slowly than before."
+        }
       ],
-      "answer": "It halves"
+      "answer": "About 3.6 m/s² downwards"
+    },
+    {
+      "title": "One lap of the Earth",
+      "situation": "A satellite moves at 6000 m/s in a circular orbit of radius $1.1 \\times 10^7$ m. How long does one orbit take?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Time = distance ÷ speed, and the distance is one circumference."
+        },
+        {
+          "kind": "solve",
+          "text": "Distance $= 2\\pi r = 2\\pi \\times 1.1 \\times 10^7 = 6.91 \\times 10^7$ m."
+        },
+        {
+          "kind": "choose",
+          "text": "$T = 2\\pi r/v$."
+        },
+        {
+          "kind": "solve",
+          "text": "$T = 6.91 \\times 10^7/6000 \\approx 11\\,500$ s, about 3.2 hours."
+        },
+        {
+          "kind": "check",
+          "text": "Longer than the Space Station's 90 minutes, as it should be for a higher orbit."
+        }
+      ],
+      "answer": "About 11 500 s (3.2 hours)",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w15-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "grav.orbits",
+          "outcome": "o2",
+          "prompt": "Finish it: how long does one orbit take, in seconds?",
+          "answer": {
+            "value": 11519,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "2*pi*1.1e7/6000",
+          "hints": [
+            "$T = 2\\pi r/v$.",
+            "$2\\pi r = 6.91 \\times 10^7$ m.",
+            "Divide by 6000 m/s.",
+            "About 11 500 s."
+          ],
+          "solution": "$T = 6.91 \\times 10^7/6000 \\approx 11\\,500$ s."
+        }
+      }
     }
   ],
   "problems": [
@@ -118,40 +1293,102 @@
       "difficulty": 1,
       "topic": "grav.orbits",
       "outcome": "o1",
-      "prompt": "Why doesn't the Moon crash into Earth?",
+      "prompt": "Gravity pulls the Moon towards Earth all the time. Why doesn't it crash into us?",
       "options": [
         {
-          "text": "It is falling towards Earth, but its sideways speed carries it round so it keeps missing",
+          "text": "It moves sideways fast enough to keep missing us",
           "correct": true,
-          "feedback": "Yes: that's what an orbit is."
+          "feedback": "Yes: that is what an orbit is."
         },
         {
-          "text": "There's no gravity that far from Earth",
-          "feedback": "Earth's gravity holds the Moon in orbit.",
+          "text": "There is no gravity as far away as the Moon is",
+          "feedback": "Earth's gravity is what holds the Moon in its orbit.",
           "misconception": "Astronauts float because there is no gravity in orbit."
         },
         {
-          "text": "An outward centrifugal force balances gravity",
-          "feedback": "There's no outward force; gravity is the centripetal force."
+          "text": "An outward force on it balances the pull of gravity",
+          "feedback": "There is no outward force: gravity is the only force, and it bends the path."
         },
         {
-          "text": "The Sun's gravity holds it up",
-          "feedback": "The Sun pulls both Earth and Moon; it doesn't hold the Moon up."
+          "text": "The Sun's gravity holds it up, away from the Earth",
+          "feedback": "The Sun pulls on Earth and Moon together."
         }
       ],
       "hints": [
-        "What would the Moon do if gravity suddenly vanished?",
-        "So what is gravity doing to its path?"
+        "What would the Moon do if gravity were switched off?",
+        "Fly off in a straight line.",
+        "So what does gravity do to its path?",
+        "It keeps bending it round: the Moon falls, and misses."
       ],
-      "solution": "Falling and missing: an orbit."
+      "solution": "It is falling, but moving sideways so fast that it keeps missing.",
+      "day": 1
     },
     {
       "id": "g9-w15-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o1",
+      "prompt": "Why do astronauts float inside the International Space Station?",
+      "options": [
+        {
+          "text": "They and the station are falling together",
+          "correct": true,
+          "feedback": "Yes: both are in free fall round Earth."
+        },
+        {
+          "text": "There is no gravity at that height at all",
+          "feedback": "It is almost 90% as strong as on the ground.",
+          "misconception": "Astronauts float because there is no gravity in orbit."
+        },
+        {
+          "text": "The air inside the station holds them up",
+          "feedback": "Air doesn't hold you up in your room, either."
+        },
+        {
+          "text": "They are too far away for Earth to pull them",
+          "feedback": "They are only 400 km up.",
+          "misconception": "Astronauts float because there is no gravity in orbit."
+        }
+      ],
+      "hints": [
+        "Is there gravity 400 km up?",
+        "Yes, almost as strong as here.",
+        "What is the station itself doing all the time?",
+        "Falling round Earth, and so are the astronauts."
+      ],
+      "solution": "They and the station fall together.",
+      "day": 1
+    },
+    {
+      "id": "g9-w15-p3",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "grav.orbits",
+      "outcome": "o1",
+      "prompt": "Newton's cannon fires balls sideways from a high mountain, faster and faster. Put what happens in order, from the slowest shot to the fastest.",
+      "items": [
+        "The ball lands near the foot of the mountain",
+        "The ball lands far away, round the curve of the Earth",
+        "The ball goes round Earth in a circle and never lands",
+        "The ball leaves Earth and never comes back"
+      ],
+      "hints": [
+        "What does a slow shot do?",
+        "A faster shot goes further before landing.",
+        "At about 8 km/s the ground curves away as fast as the ball falls.",
+        "Faster still, it escapes altogether."
+      ],
+      "solution": "Lands nearby, lands far away, orbits, escapes.",
+      "day": 1
+    },
+    {
+      "id": "g9-w15-p4",
       "type": "numeric",
       "difficulty": 1,
       "topic": "grav.orbits",
       "outcome": "o2",
-      "prompt": "A satellite orbits Earth with $r = 8.0 \\times 10^6$ m. Using $GM = 3.98 \\times 10^{14}$ m³/s², what is its orbital speed?",
+      "prompt": "A satellite orbits $8.0 \\times 10^6$ m from Earth's centre. What is its speed? For Earth, use $GM = 3.98 \\times 10^{14}$ N m²/kg.",
       "answer": {
         "value": 7053,
         "unit": "m/s",
@@ -160,125 +1397,43 @@
       "check": "sqrt(3.98e14/8.0e6)",
       "hints": [
         "$v = \\sqrt{GM/r}$.",
-        "$3.98 \\times 10^{14}/8.0 \\times 10^6 = 4.98 \\times 10^7$.",
+        "$3.98 \\times 10^{14}/(8.0 \\times 10^6) = 4.98 \\times 10^7$.",
         "Take the square root.",
         "About 7050 m/s."
       ],
-      "solution": "$v = \\sqrt{4.98 \\times 10^7} \\approx 7050$ m/s."
-    },
-    {
-      "id": "g9-w15-p3",
-      "type": "numeric",
-      "difficulty": 2,
-      "topic": "grav.orbits",
-      "outcome": "o2",
-      "prompt": "What is the period of that satellite ($r = 8.0 \\times 10^6$ m, $v \\approx 7050$ m/s)?",
-      "answer": {
-        "value": 7127,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "2*pi*8.0e6/sqrt(3.98e14/8.0e6)",
-      "hints": [
-        "$T = 2\\pi r/v$.",
-        "$2\\pi \\times 8.0 \\times 10^6 = 5.03 \\times 10^7$ m.",
-        "Divide by the speed.",
-        "About 7130 s (just under 2 hours)."
-      ],
-      "solution": "T ≈ 7130 s ≈ 1 h 59 min."
-    },
-    {
-      "id": "g9-w15-p4",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "grav.orbits",
-      "outcome": "o3",
-      "prompt": "Satellite A orbits Earth at a larger radius than satellite B. Compared with B, A has:",
-      "options": [
-        {
-          "text": "A lower speed and a longer period",
-          "correct": true,
-          "feedback": "Yes: weaker gravity further out means a slower orbit along a longer path."
-        },
-        {
-          "text": "A higher speed and a shorter period",
-          "feedback": "Further out means weaker gravity, so slower."
-        },
-        {
-          "text": "The same speed",
-          "feedback": "Speed depends on radius."
-        },
-        {
-          "text": "A lower speed but a shorter period",
-          "feedback": "A slower speed around a longer path takes longer."
-        }
-      ],
-      "hints": [
-        "$v = \\sqrt{GM/r}$: what happens to $v$ as $r$ grows?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Slower and longer period."
+      "solution": "$v = \\sqrt{4.98 \\times 10^7} \\approx 7050$ m/s.",
+      "day": 1
     },
     {
       "id": "g9-w15-p5",
-      "type": "numeric",
+      "type": "explain",
       "difficulty": 2,
       "topic": "grav.orbits",
-      "outcome": "o3",
-      "prompt": "A satellite's orbit radius is made 4 times bigger. By what factor does its orbital speed change? (Give a number, such as 0.5 or 2.)",
-      "answer": {
-        "value": 0.5,
-        "unit": "",
-        "tolerance": 0.02
-      },
-      "check": "1/sqrt(4)",
-      "hints": [
-        "$v \\propto 1/\\sqrt{r}$.",
-        "$1/\\sqrt{4}$.",
-        "0.5: the speed halves.",
-        "Speed × 1/√4 = 0.5."
+      "outcome": "o2",
+      "prompt": "Explain why the speed of a satellite in a given orbit doesn't depend on its mass.",
+      "model": "Gravity's pull on the satellite, $GMm/r^2$, is proportional to its mass $m$. The centripetal force needed to bend its path into the circle, $mv^2/r$, is also proportional to $m$. When the two are set equal, $m$ cancels, leaving $v = \\sqrt{GM/r}$. A heavier satellite is pulled harder, but it needs exactly that much more force to keep it turning.",
+      "rubric": [
+        "Says gravity's pull is proportional to the satellite's mass.",
+        "Says the centripetal force needed is also proportional to its mass.",
+        "Says the mass cancels when they are set equal.",
+        "Concludes the speed depends only on the planet and the radius."
       ],
-      "solution": "Speed × 1/√4 = 0.5."
+      "hints": [
+        "How does the pull of gravity depend on $m$?",
+        "How does the centripetal force needed depend on $m$?",
+        "Set them equal: what cancels?",
+        "What is left on the right?"
+      ],
+      "solution": "$m$ cancels in $GMm/r^2 = mv^2/r$.",
+      "day": 1
     },
     {
       "id": "g9-w15-p6",
-      "type": "choice",
-      "difficulty": 1,
-      "topic": "grav.orbits",
-      "outcome": "o4",
-      "prompt": "What is special about a geostationary orbit?",
-      "options": [
-        {
-          "text": "Its 24-hour period above the equator keeps the satellite over the same spot on Earth",
-          "correct": true,
-          "feedback": "Yes."
-        },
-        {
-          "text": "It is the lowest possible orbit",
-          "feedback": "It is very high: about 36 000 km up."
-        },
-        {
-          "text": "It passes over both poles",
-          "feedback": "That's a polar orbit."
-        },
-        {
-          "text": "Satellites in it don't move",
-          "feedback": "It moves at about 3 km/s, keeping pace with Earth's rotation."
-        }
-      ],
-      "hints": [
-        "How long does Earth take to turn once?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Same period as Earth's rotation, over the equator."
-    },
-    {
-      "id": "g9-w15-p7",
       "type": "numeric",
       "difficulty": 3,
       "topic": "grav.orbits",
       "outcome": "o2",
-      "prompt": "GPS satellites orbit with $r = 2.66 \\times 10^7$ m. Using $GM = 3.98 \\times 10^{14}$ m³/s², what is their period, in hours?",
+      "prompt": "GPS satellites orbit $2.66 \\times 10^7$ m from Earth's centre. How many hours does one orbit take? For Earth, use $GM = 3.98 \\times 10^{14}$ N m²/kg.",
       "answer": {
         "value": 12.0,
         "unit": "h",
@@ -286,131 +1441,782 @@
       },
       "check": "2*pi*2.66e7/sqrt(3.98e14/2.66e7)/3600",
       "hints": [
-        "Speed first: $v = \\sqrt{GM/r}$.",
+        "Find the speed first: $v = \\sqrt{GM/r}$.",
         "$v = \\sqrt{1.50 \\times 10^7} \\approx 3870$ m/s.",
-        "$T = 2\\pi r/v \\approx 43\\,200$ s.",
-        "÷ 3600: about 12 hours."
+        "$T = 2\\pi r/v = 1.67 \\times 10^8/3870 \\approx 43\\,200$ s.",
+        "Divide by 3600: 12 hours."
       ],
-      "solution": "T ≈ 43 200 s = 12 h: they circle Earth twice a day."
+      "solution": "$v \\approx 3870$ m/s and $T \\approx 43\\,200$ s = 12 h: each one circles Earth twice a day.",
+      "day": 1,
+      "challenge": true
     },
     {
-      "id": "g9-w15-p8",
-      "type": "explain",
+      "id": "g9-w15-p7",
+      "type": "numeric",
       "difficulty": 2,
       "topic": "grav.orbits",
       "outcome": "o2",
-      "prompt": "Explain why a satellite's orbital speed does not depend on its own mass.",
-      "model": "The gravitational force on the satellite, $GMm/r^2$, is proportional to its mass $m$. The centripetal force needed for its circular path, $mv^2/r$, is also proportional to $m$. Setting them equal, $m$ cancels, leaving $v = \\sqrt{GM/r}$. A heavier satellite is pulled harder, but needs exactly that much more force to curve its path.",
-      "rubric": [
-        "Gravitational force is proportional to the satellite's mass.",
-        "The centripetal force needed is also proportional to its mass.",
-        "Setting them equal, the mass cancels.",
-        "So $v = \\sqrt{GM/r}$ depends only on the planet and the radius."
+      "prompt": "How long does the satellite with $r = 8.0 \\times 10^6$ m and $v = 7050$ m/s take to go round once?",
+      "answer": {
+        "value": 7130,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*8.0e6/7050",
+      "hints": [
+        "One orbit is one circumference: $2\\pi r$.",
+        "$2\\pi \\times 8.0 \\times 10^6 = 5.03 \\times 10^7$ m.",
+        "Divide by the speed.",
+        "About 7130 s."
+      ],
+      "solution": "$T = 5.03 \\times 10^7/7050 \\approx 7130$ s, just under 2 hours.",
+      "day": 2
+    },
+    {
+      "id": "g9-w15-p8",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "Why does a television satellite in a geostationary orbit seem to hang still in the sky?",
+      "options": [
+        {
+          "text": "It goes round once in the time Earth turns once",
+          "correct": true,
+          "feedback": "Yes: 24 hours, above the equator."
+        },
+        {
+          "text": "It has stopped moving, so it stays in one place",
+          "feedback": "It moves at about 3 km/s. If it stopped, it would fall straight down."
+        },
+        {
+          "text": "Its engines hold it still above the receiving dish",
+          "feedback": "Its engines are off almost all the time.",
+          "misconception": "Satellites need their engines on to stay in orbit."
+        },
+        {
+          "text": "It is so far away that its motion can't be seen",
+          "feedback": "Planets are much further away, and we see them move."
+        }
       ],
       "hints": [
-        "Write the gravitational force on the satellite.",
-        "Write the centripetal force needed.",
-        "Set them equal. What cancels?",
-        "What is left?"
+        "How long does Earth take to turn once?",
+        "24 hours.",
+        "How long does a geostationary satellite take to go round?",
+        "Also 24 hours, so it keeps pace with the ground."
       ],
-      "solution": "Mass cancels in $GMm/r^2 = mv^2/r$."
+      "solution": "It circles once every 24 hours, keeping pace with Earth's rotation.",
+      "day": 2
+    },
+    {
+      "id": "g9-w15-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "A stone falls from rest for 2.5 s. How fast is it moving? Take g = 9.8 m/s² and ignore air resistance.",
+      "answer": {
+        "value": 24.5,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "9.8*2.5",
+      "hints": [
+        "$v = gt$ from rest.",
+        "$9.8 \\times 2.5$.",
+        "24.5.",
+        "24.5 m/s."
+      ],
+      "solution": "$v = 9.8 \\times 2.5 = 24.5$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w15-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "A ball is dropped from a height of 45 m. How long does it take to reach the ground? Take g = 9.8 m/s² and ignore air resistance.",
+      "answer": {
+        "value": 3.03,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*45/9.8)",
+      "hints": [
+        "$s = \\tfrac12 gt^2$, so $t^2 = 2s/g$.",
+        "$2 \\times 45/9.8 = 9.18$.",
+        "Take the square root.",
+        "About 3.0 s."
+      ],
+      "solution": "$t = \\sqrt{9.18} \\approx 3.0$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w15-p11",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "A 2 kg stone and a 4 kg stone are dropped together inside a tall tube with no air. Which line of this argument is wrong?",
+      "lines": [
+        "The 4 kg stone weighs twice as much as the 2 kg stone.",
+        "So its acceleration is twice as big.",
+        "So it takes less time to fall.",
+        "So it lands first."
+      ],
+      "wrong": 1,
+      "feedback": "Line 2 is wrong. The heavier stone is pulled twice as hard, but it also has twice the mass to accelerate, so $a = F/m = g$ for both. They land together.",
+      "hints": [
+        "Is line 1 true? Compare $W = mg$ for each.",
+        "Yes. Now what is the acceleration of each: $a = F/m$?",
+        "Twice the force on twice the mass gives what?",
+        "The same acceleration: line 2 is the mistake."
+      ],
+      "solution": "Line 2: twice the force on twice the mass gives the same acceleration, $g$.",
+      "day": 2
+    },
+    {
+      "id": "g9-w15-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "A ball is thrown straight up at 19.6 m/s. How long is it in the air before it comes back to the thrower's hand? Take g = 9.8 m/s² and ignore air resistance.",
+      "answer": {
+        "value": 4.0,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "2*19.6/9.8",
+      "hints": [
+        "It loses 9.8 m/s every second on the way up.",
+        "Time to reach the top: $19.6/9.8 = 2.0$ s.",
+        "Coming down takes as long as going up.",
+        "$2 \\times 2.0 = 4.0$ s."
+      ],
+      "solution": "2.0 s up and 2.0 s down: 4.0 s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w15-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "A stone is dropped from a 78.4 m cliff. One second later a second stone is thrown down, and the two land together. How fast was the second stone thrown? Take g = 9.8 m/s² and ignore air resistance.",
+      "answer": {
+        "value": 11.43,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "(78.4-0.5*9.8*3^2)/3",
+      "hints": [
+        "Find how long the first stone falls: $t = \\sqrt{2 \\times 78.4/9.8} = 4.0$ s.",
+        "The second stone has only 3.0 s.",
+        "$s = ut + \\tfrac12 gt^2$: $78.4 = 3u + 44.1$.",
+        "$u = 34.3/3 \\approx 11.4$ m/s."
+      ],
+      "solution": "The first takes 4.0 s, so the second has 3.0 s: $u = (78.4 - 44.1)/3 \\approx 11.4$ m/s.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w15-p14",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "In the model, set the mass to 80 kg and the area to 0.8 m². What terminal velocity does it show?",
+      "answer": {
+        "value": 40.4,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*80*9.8/(1.2*0.8))",
+      "hints": [
+        "Let the fall play until the curve levels off.",
+        "Read the label on the dashed orange line.",
+        "It is a little over 40 m/s.",
+        "40.4 m/s."
+      ],
+      "solution": "The curve levels off at 40.4 m/s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w15-p15",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "Now set the mass to 100 kg and let her reach terminal velocity. How big is the air resistance on her then? Work it out, then check it on the model.",
+      "answer": {
+        "value": 980,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "100*9.8",
+      "hints": [
+        "At terminal velocity the speed is constant.",
+        "So the resultant force is zero.",
+        "Air resistance equals her weight, $mg$.",
+        "$100 \\times 9.8 = 980$ N."
+      ],
+      "solution": "At terminal velocity air resistance equals weight: $100 \\times 9.8 = 980$ N, whatever her area.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w15-p16",
+      "type": "fbd",
+      "difficulty": 2,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "A skydiver falls straight down at her terminal velocity. Draw the forces acting on her, with sizes that show how they compare.",
+      "object": "skydiver",
+      "forces": [
+        {
+          "id": "weight",
+          "label": "Weight",
+          "dir": "down",
+          "size": 3
+        },
+        {
+          "id": "air",
+          "label": "Air resistance",
+          "dir": "up",
+          "size": 3
+        }
+      ],
+      "distractors": [
+        {
+          "id": "motion",
+          "label": "Force of her motion",
+          "why": "Motion isn't a force. Nothing pushes her down except gravity."
+        },
+        {
+          "id": "ground",
+          "label": "Push of the ground",
+          "why": "She isn't touching the ground yet."
+        }
+      ],
+      "hints": [
+        "What pulls her down?",
+        "What does the air do as she falls through it?",
+        "At terminal velocity her speed is constant: what is the resultant force?",
+        "Zero, so the two forces are equal: weight down, air resistance up."
+      ],
+      "solution": "Weight down and air resistance up, the same size, so the resultant is zero.",
+      "sizes": [
+        [
+          "air",
+          "=",
+          "weight"
+        ]
+      ],
+      "day": 3
+    },
+    {
+      "id": "g9-w15-p17",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "An 80 kg skydiver has 294 N of air resistance acting on her as she speeds up. What is her acceleration? Take g = 9.8 m/s².",
+      "answer": {
+        "value": 6.125,
+        "unit": "m/s²",
+        "tolerance": 0.02
+      },
+      "check": "(80*9.8-294)/80",
+      "hints": [
+        "Her weight is $80 \\times 9.8 = 784$ N.",
+        "Resultant: $784 - 294 = 490$ N down.",
+        "$a = F/m = 490/80$.",
+        "About 6.1 m/s²."
+      ],
+      "solution": "$a = (784 - 294)/80 \\approx 6.1$ m/s² downwards.",
+      "day": 3
+    },
+    {
+      "id": "g9-w15-p18",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "Use the graph of a parachute jump. How much further does she fall between 20 s and 40 s than between 50 s and 70 s?",
+      "answer": {
+        "value": 900,
+        "unit": "m",
+        "tolerance": 0.04
+      },
+      "check": "50*20-5*20",
+      "hints": [
+        "From 20 s to 40 s her speed is steady. Read it off.",
+        "50 m/s for 20 s: 1000 m.",
+        "From 50 s to 70 s it is 5 m/s for 20 s: 100 m.",
+        "$1000 - 100 = 900$ m."
+      ],
+      "solution": "$50 \\times 20 = 1000$ m, then $5 \\times 20 = 100$ m: 900 m further.",
+      "day": 3,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 70,
+          "label": "time (s)",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 60,
+          "label": "speed (m/s)",
+          "step": 10
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                9.68
+              ],
+              [
+                2,
+                18.65
+              ],
+              [
+                3,
+                26.42
+              ],
+              [
+                4,
+                32.75
+              ],
+              [
+                5,
+                37.65
+              ],
+              [
+                6,
+                41.31
+              ],
+              [
+                7,
+                43.96
+              ],
+              [
+                8,
+                45.84
+              ],
+              [
+                9,
+                47.15
+              ],
+              [
+                10,
+                48.05
+              ],
+              [
+                11,
+                48.68
+              ],
+              [
+                12,
+                49.1
+              ],
+              [
+                13,
+                49.39
+              ],
+              [
+                14,
+                49.59
+              ],
+              [
+                15,
+                49.72
+              ],
+              [
+                16,
+                49.81
+              ],
+              [
+                17,
+                49.87
+              ],
+              [
+                18,
+                49.91
+              ],
+              [
+                19,
+                49.94
+              ],
+              [
+                20,
+                49.96
+              ],
+              [
+                21,
+                49.97
+              ],
+              [
+                22,
+                49.98
+              ],
+              [
+                23,
+                49.99
+              ],
+              [
+                24,
+                49.99
+              ],
+              [
+                25,
+                49.99
+              ],
+              [
+                26,
+                50.0
+              ],
+              [
+                27,
+                50.0
+              ],
+              [
+                28,
+                50.0
+              ],
+              [
+                29,
+                50.0
+              ],
+              [
+                30,
+                50.0
+              ],
+              [
+                31,
+                50.0
+              ],
+              [
+                32,
+                50.0
+              ],
+              [
+                33,
+                50.0
+              ],
+              [
+                34,
+                50.0
+              ],
+              [
+                35,
+                50.0
+              ],
+              [
+                36,
+                50.0
+              ],
+              [
+                37,
+                50.0
+              ],
+              [
+                38,
+                50.0
+              ],
+              [
+                39,
+                50.0
+              ],
+              [
+                40,
+                50.0
+              ],
+              [
+                41,
+                24
+              ],
+              [
+                42,
+                12
+              ],
+              [
+                43,
+                7.5
+              ],
+              [
+                44,
+                5.6
+              ],
+              [
+                45,
+                5.0
+              ],
+              [
+                70,
+                5.0
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Speed against time for a whole parachute jump. The speed rises and levels off at 50 m/s from about 15 s to 40 s, drops quickly when the parachute opens at 40 s, then stays at 5 m/s until 70 s.",
+        "caption": "A parachute jump: the parachute opens at 40 s.",
+        "w": 330,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-w15-p19",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "When a skydiver opens her parachute, she slows down sharply but keeps moving downwards. Explain why, and what happens next.",
+      "model": "The open parachute has a much bigger area, so at her high speed the air resistance is suddenly far bigger than her weight. The resultant force is upwards, opposite to her motion, so she slows down, though she is still moving down. As she slows, air resistance falls. When it equals her weight again the resultant is zero, and she falls at a new, much lower terminal velocity.",
+      "rubric": [
+        "Says the bigger area gives much more air resistance than weight.",
+        "Says the resultant is upwards, against her motion, so she slows down (she doesn't go up).",
+        "Says air resistance falls as she slows.",
+        "Says she reaches a new, lower terminal velocity when the forces balance."
+      ],
+      "hints": [
+        "What changes when the parachute opens?",
+        "Which force is bigger now, so which way is the resultant?",
+        "Does an upward resultant mean she moves upwards?",
+        "What happens to air resistance as she slows, and when does the slowing stop?"
+      ],
+      "solution": "Air resistance exceeds weight, so she slows until they balance at a lower terminal velocity.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w15-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "Use your own table: plot distance fallen (up) against mean time (across), and draw the best straight line. Its gradient is the paper case's terminal velocity. What is it?",
+      "answer": {
+        "value": 1.307,
+        "unit": "m/s",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot distance on the vertical axis and mean time on the horizontal axis.",
+        "Draw the best straight line; it needn't go through the origin.",
+        "Gradient = distance ÷ time, from a large triangle on the line.",
+        "The gradient is {value} m/s."
+      ],
+      "solution": "From the data, the gradient is {value} m/s. A straight line means a steady speed: the case has reached terminal velocity.",
+      "day": 4
+    },
+    {
+      "id": "g9-w15-p21",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "Your five times for one height are 1.30 s, 1.33 s, 1.95 s, 1.29 s and 1.32 s. What should you do about them?",
+      "options": [
+        {
+          "text": "Leave out 1.95 s, repeat it, and average the others",
+          "correct": true,
+          "feedback": "Yes: it is anomalous, far from the rest."
+        },
+        {
+          "text": "Average all five times, as every reading is equal",
+          "feedback": "One wild reading would pull the mean well away from the others."
+        },
+        {
+          "text": "Use only 1.29 s, because the shortest time is best",
+          "feedback": "There's no reason to trust one reading over the rest."
+        },
+        {
+          "text": "Use only 1.95 s, as the case fell properly that time",
+          "feedback": "It disagrees with four close readings: more likely a slip or a draught."
+        }
+      ],
+      "hints": [
+        "Do the five times agree?",
+        "Four are within 0.04 s of each other.",
+        "What do we call a reading far from the others?",
+        "An anomaly: leave it out and repeat it."
+      ],
+      "solution": "1.95 s is an anomaly: leave it out, repeat it, and average the rest (1.31 s).",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w15-p22",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "A paper case of mass 0.00040 kg falls at its terminal velocity. How big is the air resistance on it? Take g = 9.8 N/kg.",
+      "answer": {
+        "value": 0.00392,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.00040*9.8",
+      "hints": [
+        "At terminal velocity air resistance equals weight.",
+        "$W = mg$.",
+        "$0.00040 \\times 9.8$.",
+        "0.0039 N."
+      ],
+      "solution": "Air resistance = weight $= 0.00040 \\times 9.8 \\approx 0.0039$ N.",
+      "day": 4
+    },
+    {
+      "id": "g9-w15-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "A geostationary satellite orbits $4.22 \\times 10^7$ m from Earth's centre, once every 86 400 s. What is its speed?",
+      "answer": {
+        "value": 3069,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*pi*4.22e7/86400",
+      "hints": [
+        "Speed = distance ÷ time.",
+        "One orbit is $2\\pi r = 2.65 \\times 10^8$ m.",
+        "Divide by 86 400 s.",
+        "About 3070 m/s."
+      ],
+      "solution": "$v = 2.65 \\times 10^8/86\\,400 \\approx 3070$ m/s: less than half the Space Station's speed.",
+      "day": 4
+    },
+    {
+      "id": "g9-w15-p24",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "A coin falls from a fourth-floor balcony, about 12 m up. Roughly how long does it take to land? (That's why nothing should ever be dropped from one!)",
+      "answer": {
+        "value": 1.6,
+        "unit": "s",
+        "factor": 2
+      },
+      "hints": [
+        "$t = \\sqrt{2s/g}$.",
+        "Take $g \\approx 10$ m/s².",
+        "$2 \\times 12/10 = 2.4$.",
+        "$\\sqrt{2.4}$: about 1.5 s."
+      ],
+      "solution": "$\\sqrt{2 \\times 12/9.8} \\approx 1.6$ s, by which time it is moving at about 15 m/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-w15-p25",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "On Earth a hammer lands long before a feather. On the Moon they land together. Explain both results.",
+      "model": "On the Moon there is no air, so the only force on each object is its weight. $a = mg/m = g$ for both, whatever the mass, so they fall together. On Earth there is also air resistance. The feather has a tiny weight and a large area, so air resistance balances its weight at a very low speed and it drifts down at a low terminal velocity. The hammer's weight is far bigger than the air resistance on it, so it keeps accelerating at almost $g$ and lands first.",
+      "rubric": [
+        "Says the Moon has no air, so weight is the only force.",
+        "Says the acceleration is then the same, $g$, for any mass.",
+        "Says that in air the feather soon reaches a low terminal velocity.",
+        "Says air resistance is small compared with the hammer's weight."
+      ],
+      "hints": [
+        "What forces act on each object on the Moon?",
+        "What does $a = F/m$ give for both?",
+        "What extra force acts on Earth?",
+        "Compare that force with each object's weight."
+      ],
+      "solution": "No air on the Moon: both fall at $g$. On Earth air resistance quickly balances the feather's small weight.",
+      "day": 4
+    },
+    {
+      "id": "g9-w15-p26",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "Air resistance on a skydiver is proportional to the square of her speed. She has 196 N of air resistance on her at 25 m/s and weighs 784 N. What is her terminal velocity?",
+      "answer": {
+        "value": 50,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "25*sqrt(784/196)",
+      "hints": [
+        "At terminal velocity air resistance must be 784 N.",
+        "That is $784/196 = 4$ times bigger.",
+        "It goes as the square of the speed, so the speed must be $\\sqrt4 = 2$ times bigger.",
+        "$2 \\times 25 = 50$ m/s."
+      ],
+      "solution": "Four times the force needs twice the speed: 50 m/s.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
     {
       "id": "g9-w15-e1",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "grav.orbits",
-      "outcome": "o2",
-      "prompt": "A satellite orbits a planet with $GM = 4.0 \\times 10^{14}$ m³/s² at $r = 1.0 \\times 10^7$ m. What is its orbital speed?",
-      "answer": {
-        "value": 6325,
-        "unit": "m/s",
-        "tolerance": 0.02
-      },
-      "check": "sqrt(4.0e14/1.0e7)",
-      "hints": [
-        "$v = \\sqrt{GM/r}$.",
-        "$\\sqrt{4.0 \\times 10^7}$.",
-        "About 6320 m/s.",
-        "$v \\approx 6320$ m/s."
-      ],
-      "solution": "$v \\approx 6320$ m/s."
-    },
-    {
-      "id": "g9-w15-e2",
       "type": "choice",
-      "difficulty": 1,
-      "topic": "grav.orbits",
-      "outcome": "o3",
-      "prompt": "Which of these satellites has the longest orbital period?",
-      "options": [
-        {
-          "text": "The one furthest from Earth",
-          "correct": true,
-          "feedback": "Yes: slower and further to go."
-        },
-        {
-          "text": "The one closest to Earth",
-          "feedback": "Close orbits are fastest."
-        },
-        {
-          "text": "The heaviest one",
-          "feedback": "Mass doesn't affect the orbit.",
-          "misconception": "Heavier satellites must orbit faster."
-        },
-        {
-          "text": "They are all the same",
-          "feedback": "Period depends on radius."
-        }
-      ],
-      "hints": [
-        "How do speed and path length change with radius?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "The furthest one."
-    },
-    {
-      "id": "g9-w15-e3",
-      "type": "choice",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "grav.orbits",
       "outcome": "o1",
-      "prompt": "Astronauts float inside the space station because:",
+      "prompt": "What keeps a satellite moving round the Earth once it is in orbit?",
       "options": [
         {
-          "text": "They and the station are both in free fall around Earth",
+          "text": "Its own motion, bent into a circle by gravity",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: no engine is needed."
         },
         {
-          "text": "There is no gravity at that height",
-          "feedback": "Gravity there is about 90% of its surface value.",
+          "text": "Its engines, which push it forward all the time",
+          "feedback": "Nothing slows it down, so no push is needed.",
+          "misconception": "Satellites need their engines on to stay in orbit."
+        },
+        {
+          "text": "The absence of gravity, which lets it float freely",
+          "feedback": "Without gravity it would fly off in a straight line.",
           "misconception": "Astronauts float because there is no gravity in orbit."
         },
         {
-          "text": "The air pressure inside holds them up",
-          "feedback": "Air pressure doesn't support people."
-        },
-        {
-          "text": "They are above the atmosphere",
-          "feedback": "Being above the air doesn't switch off gravity."
+          "text": "An outward force that balances the pull of gravity",
+          "feedback": "If the forces balanced, it would move in a straight line."
         }
       ],
       "hints": [
-        "What is the station doing all the time?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Is there anything to slow it down?",
+        "Almost nothing: so it needs no push.",
+        "What force acts on it?",
+        "Only gravity, which bends its path."
       ],
-      "solution": "Free fall together."
+      "solution": "Its own motion, bent into a circle by gravity."
     },
     {
-      "id": "g9-w15-e4",
+      "id": "g9-w15-e2",
       "type": "numeric",
       "difficulty": 2,
       "topic": "grav.orbits",
       "outcome": "o2",
-      "prompt": "A probe orbits the Moon ($GM = 4.9 \\times 10^{12}$ m³/s²) with $r = 2.0 \\times 10^6$ m. What is its orbital speed?",
+      "prompt": "A probe orbits the Moon ($GM = 4.9 \\times 10^{12}$ N m²/kg) $2.0 \\times 10^6$ m from its centre. What is its speed?",
       "answer": {
         "value": 1565,
         "unit": "m/s",
@@ -419,86 +2225,459 @@
       "check": "sqrt(4.9e12/2.0e6)",
       "hints": [
         "$v = \\sqrt{GM/r}$.",
-        "$\\sqrt{2.45 \\times 10^6}$.",
-        "About 1570 m/s.",
-        "$v \\approx 1570$ m/s."
+        "$4.9 \\times 10^{12}/(2.0 \\times 10^6) = 2.45 \\times 10^6$.",
+        "Take the square root.",
+        "About 1570 m/s."
       ],
-      "solution": "$v \\approx 1570$ m/s."
+      "solution": "$v = \\sqrt{2.45 \\times 10^6} \\approx 1570$ m/s."
+    },
+    {
+      "id": "g9-w15-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "grav.orbits",
+      "outcome": "o2",
+      "prompt": "Which of these satellites takes the longest to go round Earth?",
+      "options": [
+        {
+          "text": "The one furthest from Earth",
+          "correct": true,
+          "feedback": "Yes: it is slower and has further to go."
+        },
+        {
+          "text": "The one closest to Earth",
+          "feedback": "Close satellites are the fastest."
+        },
+        {
+          "text": "The one with the most mass",
+          "feedback": "Mass doesn't matter: it cancels."
+        },
+        {
+          "text": "They all take the same time",
+          "feedback": "The period depends on the radius."
+        }
+      ],
+      "hints": [
+        "How does speed change with distance?",
+        "Further out is slower.",
+        "And how does the length of the path change?",
+        "It is longer too."
+      ],
+      "solution": "The one furthest from Earth."
+    },
+    {
+      "id": "g9-w15-e4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "kin.freefall",
+      "outcome": "o3",
+      "prompt": "A key falls from rest for 1.2 s. How far does it fall? Take g = 9.8 m/s² and ignore air resistance.",
+      "answer": {
+        "value": 7.056,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "0.5*9.8*1.2^2",
+      "hints": [
+        "$s = \\tfrac12 gt^2$.",
+        "$1.2^2 = 1.44$.",
+        "$4.9 \\times 1.44$.",
+        "About 7.1 m."
+      ],
+      "solution": "$s = 4.9 \\times 1.44 \\approx 7.1$ m."
+    },
+    {
+      "id": "g9-w15-e5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.terminal",
+      "outcome": "o4",
+      "prompt": "A raindrop falls at a steady terminal velocity. The air resistance on it is:",
+      "options": [
+        {
+          "text": "equal to its weight",
+          "correct": true,
+          "feedback": "Yes: the resultant force is zero."
+        },
+        {
+          "text": "zero, as its speed is steady",
+          "feedback": "The resultant is zero, not the air resistance."
+        },
+        {
+          "text": "bigger than its weight",
+          "feedback": "Then it would be slowing down."
+        },
+        {
+          "text": "smaller than its weight",
+          "feedback": "Then it would still be speeding up."
+        }
+      ],
+      "hints": [
+        "Its speed is constant: what is the resultant force?",
+        "Zero.",
+        "Which two forces act on it?",
+        "Weight and air resistance: they must be equal."
+      ],
+      "solution": "Equal to its weight."
     }
   ],
   "prediction": {
-    "control": "radius",
-    "setup": "Gravity alone keeps the satellite in orbit. You will move it to a bigger orbit.",
-    "explain": "Further out, gravity is weaker, so the orbital speed $v = \\sqrt{GM/r}$ is lower. The path is also longer, so the period increases, following $T^2 \\propto r^3$.",
-    "look": "A satellite circles a central body. Watch how long one full orbit takes; the pill compares that time with the starting orbit, radius 1.",
-    "caption": "In a bigger orbit gravity is weaker, the satellite moves more slowly and its path is longer.",
+    "control": "area",
+    "setup": "A skydiver has a mass of 80 kg. You will change the area facing the air from 0.8 m², when she falls flat, to 3.2 m², when she opens a small slowing parachute.",
+    "explain": "Her weight, 784 N, doesn't change, so at terminal velocity the air resistance must be 784 N both times. With four times the area the air can push that hard at a lower speed. Air resistance goes with the square of the speed, so the terminal velocity halves, from 40.4 to 20.2 m/s.",
+    "look": "On the left, the orange arrow is the skydiver's weight and the teal arrow is the air resistance on her. The purple curve on the right is her speed; the dashed grey line shows a fall with no air.",
+    "caption": "A bigger area lets air resistance balance the weight at a lower speed.",
     "from": 0.8,
-    "to": 1.25
+    "to": 3.2
   },
   "investigation": {
-    "question": "Using real data on Jupiter's four largest moons, how does orbital period depend on orbit radius?",
-    "independent": "Orbit radius (m)",
-    "dependent": "Orbital period (days)",
+    "question": "Does a falling paper cake case reach a terminal velocity?",
+    "independent": "Distance fallen (m): 0.40, 0.80, 1.20, 1.60 and 2.00",
+    "dependent": "Time to fall (s), the mean of several drops",
     "controlled": [
-      "Same central body (Jupiter)",
-      "Circular orbits assumed",
-      "Published values from one reliable source"
+      "The same paper case, kept the same shape",
+      "Released from rest, open side up",
+      "Still air: windows shut and fans off"
     ],
     "method": [
-      "Look up the orbit radius and period of Io, Europa, Ganymede and Callisto (NASA's planetary fact sheets list them). With binoculars on a clear night, you can see the moons yourself.",
-      "Enter radius and period for each moon.",
-      "Fit a power law.",
-      "Use your fit to predict the period of a moon at twice Callisto's distance."
+      "Mark heights of 0.40 m to 2.00 m on a wall with small pieces of tape.",
+      "Hold the paper case level with a mark, open side up, and let go without pushing.",
+      "Time the fall to the floor with a stopwatch. Drop it at least five times from each height.",
+      "Leave out any anomaly, such as a case that tips over, and work out the mean time."
     ],
-    "safety": "If you observe, never look at or near the Sun with binoculars.",
+    "safety": "Reach the top mark from the floor or have an adult help; don't stand on chairs or lean over stairs.",
     "columns": [
       {
-        "name": "Orbit radius",
-        "unit": "m"
+        "name": "Mean time",
+        "unit": "s"
       },
       {
-        "name": "Period",
-        "unit": "days"
+        "name": "Distance fallen",
+        "unit": "m"
       }
     ],
-    "analysis": "The exponent should be close to 1.5 ($T^2 \\propto r^3$, Kepler's third law). From $T^2 = 4\\pi^2 r^3/GM$ you can even estimate Jupiter's mass; convert the period to seconds first."
+    "analysis": "Plot distance against time and draw the best line. A straight line means a steady speed: its gradient is the terminal velocity. Why might the line miss the origin slightly? Try two cases stacked together: they weigh twice as much, but have the same area.",
+    "sample": [
+      [
+        0.4,
+        0.4
+      ],
+      [
+        0.71,
+        0.8
+      ],
+      [
+        1.02,
+        1.2
+      ],
+      [
+        1.31,
+        1.6
+      ],
+      [
+        1.63,
+        2.0
+      ]
+    ]
   },
   "vocabulary": [
     [
       "Orbit",
-      "The curved path of an object around a planet or star, kept there by gravity."
-    ],
-    [
-      "Satellite",
-      "Any object in orbit, natural (the Moon) or artificial."
-    ],
-    [
-      "Orbital speed",
-      "The speed needed for a circular orbit at radius $r$: $\\sqrt{GM/r}$."
-    ],
-    [
-      "Orbital period",
-      "The time for one complete orbit."
+      "The curved path of an object falling round a planet or star."
     ],
     [
       "Geostationary orbit",
-      "An orbit above the equator with a 24-hour period, so the satellite stays over one spot."
+      "A 24-hour orbit above the equator, so the satellite stays over one spot."
     ],
     [
-      "Low Earth orbit",
-      "An orbit a few hundred kilometres up, with a period of about 90 minutes."
+      "Free fall",
+      "Falling with gravity as the only force."
+    ],
+    [
+      "Air resistance",
+      "The force of the air against a moving object; it grows with speed and with area."
+    ],
+    [
+      "Terminal velocity",
+      "The steady velocity reached when air resistance balances weight."
+    ],
+    [
+      "Period",
+      "The time for one complete orbit."
     ]
   ],
   "judge": {
     "situation": "Two students explain how a satellite stays up.",
-    "a": "Asha: \"Its engines push it up against gravity.\"",
-    "b": "Ben: \"Gravity provides exactly the centripetal force needed for its circular path. It's in free fall, moving sideways fast enough to keep missing Earth.\"",
+    "a": "Asha: “Its engines keep pushing it up against gravity.”",
+    "b": "Ben: “It doesn't stay up. It falls all the time, but moves sideways so fast that it keeps missing the Earth.”",
     "better": "b",
-    "why": "Ben is right. Most satellites have no engines running at all; their sideways speed and gravity together make the orbit.",
+    "why": "Ben is right. Gravity is the only force needed: it bends the satellite's fast sideways motion into an orbit. Most satellites run no engines at all for months.",
     "misconception": "Satellites need their engines on to stay in orbit."
   },
   "puzzle": {
-    "question": "Newton imagined a cannon on a very high mountain. Ignoring air resistance, how fast must a cannonball be fired horizontally to circle Earth just above the surface? How long would one lap take?",
-    "approach": "Just above the surface, gravity gives $g$ as the centripetal acceleration: $v^2/R = g$, so $v = \\sqrt{gR} = \\sqrt{9.8 \\times 6.37 \\times 10^6} \\approx 7900$ m/s. One lap takes $T = 2\\pi R/v \\approx 5100$ s, about 84 minutes. Real satellites orbit a little higher to avoid the atmosphere, so they take about 90 minutes."
-  }
+    "question": "Raindrops fall from clouds about 2 km up. With no air, how fast would one hit your head? Why doesn't rain hurt?",
+    "approach": "With no air, $v^2 = 2gs$ gives $v = \\sqrt{2 \\times 9.8 \\times 2000} \\approx 200$ m/s, as fast as some bullets. In air a large raindrop reaches its terminal velocity, about 9 m/s, after falling only a few metres, and falls the rest of the way at that steady speed. The energy it would have gained goes into stirring and warming the air."
+  },
+  "unitSet": {
+    "title": "Unit 5 review: gravitation",
+    "intro": "Mixed problems from the unit: the law of gravitation, mass and weight, orbits, and falling with and without air. Several need ideas from both weeks.",
+    "problems": [
+      {
+        "id": "g9-w15-u1",
+        "type": "numeric",
+        "difficulty": 1,
+        "topic": "grav.law",
+        "outcome": "unit",
+        "prompt": "Earth pulls a satellite with 1200 N when it is 1 Earth radius from the centre, just before launch. How strong is the pull at 2 Earth radii from the centre?",
+        "answer": {
+          "value": 300,
+          "unit": "N",
+          "tolerance": 0.02
+        },
+        "check": "1200/2^2",
+        "hints": [
+          "The distance from the centre doubles.",
+          "Inverse square: divide by $2^2$.",
+          "$1200/4$.",
+          "300 N."
+        ],
+        "solution": "$1200/4 = 300$ N."
+      },
+      {
+        "id": "g9-w15-u2",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "grav.field",
+        "outcome": "unit",
+        "prompt": "A 90 kg astronaut and her suit weigh 333 N on Mars. What is $g$ on Mars?",
+        "answer": {
+          "value": 3.7,
+          "unit": "N/kg",
+          "tolerance": 0.02
+        },
+        "check": "333/90",
+        "hints": [
+          "$W = mg$.",
+          "$g = W/m$.",
+          "$333/90$.",
+          "3.7 N/kg."
+        ],
+        "solution": "$g = 333/90 = 3.7$ N/kg."
+      },
+      {
+        "id": "g9-w15-u3",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "grav.orbits",
+        "outcome": "unit",
+        "prompt": "The Space Station's orbit is lowered a little. What happens to its speed and to the pull of gravity on it?",
+        "options": [
+          {
+            "text": "Both get bigger",
+            "correct": true,
+            "feedback": "Yes: closer in, gravity is stronger and the orbit is faster."
+          },
+          {
+            "text": "Both get smaller",
+            "feedback": "Closer means stronger gravity."
+          },
+          {
+            "text": "Its speed grows; the pull stays the same",
+            "feedback": "The pull depends on distance."
+          },
+          {
+            "text": "The pull grows; its speed stays the same",
+            "feedback": "$v = \\sqrt{GM/r}$ grows as $r$ shrinks."
+          }
+        ],
+        "hints": [
+          "Does it move closer to or further from Earth?",
+          "Closer: what happens to the pull?",
+          "It grows. Now look at $v = \\sqrt{GM/r}$.",
+          "A smaller $r$ gives a bigger $v$ too."
+        ],
+        "solution": "Both get bigger."
+      },
+      {
+        "id": "g9-w15-u4",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "kin.freefall",
+        "outcome": "unit",
+        "prompt": "On the Moon, where $g = 1.6$ m/s², an astronaut drops a rock from 1.8 m. How long does it take to land?",
+        "answer": {
+          "value": 1.5,
+          "unit": "s",
+          "tolerance": 0.02
+        },
+        "check": "sqrt(2*1.8/1.6)",
+        "hints": [
+          "There is no air, so $s = \\tfrac12 gt^2$, with the Moon's $g$.",
+          "$t^2 = 2 \\times 1.8/1.6 = 2.25$.",
+          "Take the square root.",
+          "1.5 s."
+        ],
+        "solution": "$t = \\sqrt{2.25} = 1.5$ s."
+      },
+      {
+        "id": "g9-w15-u5",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "dyn.terminal",
+        "outcome": "unit",
+        "prompt": "Would a parachute help a spacecraft land on the Moon?",
+        "options": [
+          {
+            "text": "No: there is no air to push against it",
+            "correct": true,
+            "feedback": "Yes, that's right: with no air there is no air resistance."
+          },
+          {
+            "text": "No: there is no gravity to pull it down",
+            "feedback": "The Moon has gravity, about a sixth of Earth's.",
+            "misconception": "There is no gravity in space."
+          },
+          {
+            "text": "Yes: it works better in weaker gravity",
+            "feedback": "A parachute needs air."
+          },
+          {
+            "text": "Yes: it works just as it does on Earth",
+            "feedback": "The Moon has no atmosphere."
+          }
+        ],
+        "hints": [
+          "How does a parachute slow a fall?",
+          "It increases air resistance.",
+          "What does air resistance need?",
+          "Air, and the Moon has none."
+        ],
+        "solution": "No: with no air there is no air resistance."
+      },
+      {
+        "id": "g9-w15-u6",
+        "type": "numeric",
+        "difficulty": 3,
+        "topic": "dyn.terminal",
+        "outcome": "unit",
+        "prompt": "A 70 kg skydiver has 238 N of air resistance on her. What is her acceleration? Take g = 9.8 m/s².",
+        "answer": {
+          "value": 6.4,
+          "unit": "m/s²",
+          "tolerance": 0.02
+        },
+        "check": "(70*9.8-238)/70",
+        "hints": [
+          "Weight: $70 \\times 9.8 = 686$ N.",
+          "Resultant: $686 - 238 = 448$ N down.",
+          "$a = F/m = 448/70$.",
+          "6.4 m/s²."
+        ],
+        "solution": "$a = 448/70 = 6.4$ m/s² downwards."
+      },
+      {
+        "id": "g9-w15-u7",
+        "type": "explain",
+        "difficulty": 3,
+        "topic": "grav.orbits",
+        "outcome": "unit",
+        "prompt": "“Astronauts on the Space Station are weightless because they have left Earth's gravity behind.” Explain what is wrong with this, using the law of gravitation and the idea of free fall.",
+        "model": "The station is only 400 km up, so its distance from Earth's centre is about 6770 km instead of 6370 km. By the inverse-square law gravity there is $(6370/6770)^2$, almost 90%, of its value on the ground, so the astronauts still have most of their weight. They float because they and the station are in free fall together: both accelerate towards Earth at the same rate, so nothing presses the astronauts against the floor.",
+        "rubric": [
+          "Says gravity at the station isn't zero.",
+          "Uses the inverse-square law or the distances to show it is nearly 90% as strong.",
+          "Says the astronauts and the station fall together, with the same acceleration.",
+          "Says that nothing presses them against the floor, so they feel weightless."
+        ],
+        "hints": [
+          "How far is the station from Earth's centre, compared with the ground?",
+          "What does the inverse-square law give for gravity there?",
+          "What are the station and the astronauts both doing?",
+          "So does the floor push on them?"
+        ],
+        "solution": "Gravity there is nearly 90% as strong; they float because everything falls together."
+      }
+    ]
+  },
+  "toolkit": {
+    "skill": "Repeat readings and averages",
+    "text": "Time each drop several times. Leave out an anomaly, a reading far from the others, only if you can see it is out of line, and repeat it. The mean of the rest is more reliable than any one reading, because random errors, such as your reaction time, partly cancel."
+  },
+  "additional": [
+    {
+      "title": "Centripetal or centrifugal?",
+      "from": "IGCSE 1.5.1; ICSE 10",
+      "body": "An object moving in a circle needs a resultant force towards the centre: the **centripetal** force. It isn't a new kind of force, but a job done by one you already know: gravity for a satellite, friction for a car on a bend, the pull of the string for a whirled stone. With more mass, more speed or a tighter circle, the force must be bigger. On a turning bus you feel thrown outwards, and people speak of a **centrifugal** force. Seen from the ground, no such force acts: your body tries to go straight on while the bus turns under you. The centrifugal force appears only when you describe things from the turning bus itself, which is why it is called a pseudo force.",
+      "problems": [
+        {
+          "id": "g9-w15-a1",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "grav.orbits",
+          "outcome": "o1",
+          "prompt": "A stone is whirled in a circle on a string. Which force is the centripetal force?",
+          "options": [
+            {
+              "text": "The pull of the string on the stone",
+              "correct": true,
+              "feedback": "Yes: it points to the centre."
+            },
+            {
+              "text": "The pull of the stone on the string",
+              "feedback": "That acts on the string, not on the stone."
+            },
+            {
+              "text": "An outward force on the stone",
+              "feedback": "Seen from the ground, no outward force acts."
+            },
+            {
+              "text": "The weight of the stone",
+              "feedback": "Weight points down, not to the centre of the circle."
+            }
+          ],
+          "hints": [
+            "Which way must the force point?",
+            "Towards the centre.",
+            "What is attached to the stone and leads to the centre?",
+            "The string."
+          ],
+          "solution": "The pull of the string on the stone."
+        },
+        {
+          "id": "g9-w15-a2",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "grav.orbits",
+          "outcome": "o1",
+          "prompt": "The string suddenly breaks. Seen from above, which way does the stone go at that moment?",
+          "options": [
+            {
+              "text": "Straight on, along the edge of the circle",
+              "correct": true,
+              "feedback": "Yes: at a tangent, by Newton's first law."
+            },
+            {
+              "text": "Straight outwards, away from the centre",
+              "feedback": "That would need an outward force, and there isn't one."
+            },
+            {
+              "text": "Inwards, towards the centre of the circle",
+              "feedback": "The inward pull has gone."
+            },
+            {
+              "text": "On round the circle, but more slowly",
+              "feedback": "Nothing is left to bend its path."
+            }
+          ],
+          "hints": [
+            "What force acts on it sideways once the string has broken?",
+            "None.",
+            "What does Newton's first law say then?",
+            "It carries on in the direction it was moving: at a tangent."
+          ],
+          "solution": "Straight on, at a tangent to the circle."
+        }
+      ]
+    }
+  ]
 }
