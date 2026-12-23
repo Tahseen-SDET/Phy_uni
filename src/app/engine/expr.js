@@ -1,13 +1,13 @@
 // Safe arithmetic evaluator for answer "check" expressions and learner input.
 // Supports numbers (incl. 1.2e3), + - * / ^, parentheses, unary minus,
 // constants pi, e, g (9.8, as NCERT uses), and functions sqrt, sin, cos, tan, asin, acos, atan (degrees),
-// ln, log (base 10), exp, abs, min, max, round. No eval(), no property access.
+// ln, log (base 10), exp, abs, min, max, round, floor. No eval(), no property access.
 
 const FUNCS = {
   sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp, ln: Math.log, log: Math.log10,
   sin: d => Math.sin(d * Math.PI / 180), cos: d => Math.cos(d * Math.PI / 180), tan: d => Math.tan(d * Math.PI / 180),
   asin: x => Math.asin(x) * 180 / Math.PI, acos: x => Math.acos(x) * 180 / Math.PI, atan: x => Math.atan(x) * 180 / Math.PI,
-  min: Math.min, max: Math.max, round: Math.round
+  min: Math.min, max: Math.max, round: Math.round, floor: Math.floor
 };
 const CONSTS = { pi: Math.PI, e: Math.E, g: 9.8 };
 

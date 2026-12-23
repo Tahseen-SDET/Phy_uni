@@ -18,7 +18,8 @@
 //   { rise: [[x1, y1], [x2, y2]], run: 'label', riseLabel: 'label' }  (a gradient triangle)
 // Labels: `at` is 'end' (default for lines and arrows), 'mid', 'start' or [x, y]; `dx`, `dy` nudge in px.
 // Explorable figures: any number may be a string starting with "=", evaluated with the figure's parameters,
-// and labels may hold {expression} placeholders, shown to 3 significant figures.
+// and labels may hold {expression} placeholders, shown to 3 significant figures. An item with `show` is drawn only
+// while that expression is above zero, such as a scale's marks that come into view (stage 4e's vernier and screw gauge).
 import { tryEvaluate } from './expr.js';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -149,6 +150,7 @@ function arrowHead(x1, y1, x2, y2, size, c) {
 }
 
 function item(it, spec, F, P) {
+  if (it.show !== undefined && !(num(it.show, P) > 0)) return '';
   const c = col(it);
   if (it.line) {
     const pts = it.line.map(p => pt(p, P));

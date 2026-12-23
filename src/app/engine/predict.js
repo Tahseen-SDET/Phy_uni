@@ -98,7 +98,9 @@ export const OUTPUTS = {
   },
   projectile: { time: O('time the ball spends in the air', 's', p => 2 * p.speed * sin(rad(p.angle)) / p.gravity) },
   buoyancy: { upthrust: O('upthrust on the block (a 1-litre block)', 'N', p => 9.8 * (p.rho <= p.fluid ? p.rho : p.fluid)) },
+  shadow: { grad: O('gradient of a graph of shadow height against object height', '', p => 67.5 / p.distance) },
   pendulum: {
+    ten: O('time for ten complete swings', 's', p => 10 * periodOf(p)),
     freq: O('natural frequency (complete swings per second)', 'Hz', p => 1 / periodOf(p)),
     perMin: O('number of complete swings in one minute', 'swings', p => 60 / periodOf(p)),
     pctErr: O('percentage uncertainty from a 0.1 s timing error', '%', p => 10 / periodOf(p)),

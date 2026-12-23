@@ -235,6 +235,13 @@ describe('precision policy', () => {
     expect(checkNumeric(P(1.3456, 'm'), '1.35 m').correct).toBe(true);
     expect(checkNumeric(P(0.0245, 'N'), '0.025 N').correct).toBe(true);
   });
+  it('needs every digit of a reading from a scale', () => {
+    const read = { type: 'numeric', answer: { value: 1.14, unit: 'cm', tolerance: 0.003, exact: true } };
+    expect(checkNumeric(read, '1.14 cm').correct).toBe(true);
+    expect(checkNumeric(read, '11.4 mm').correct).toBe(true);
+    expect(checkNumeric(read, '1.1 cm')).toMatchObject({ correct: false, status: 'close' });
+    expect(checkNumeric(read, '1.4 cm').correct).toBe(false);
+  });
   it('still rejects wrong roundings and 1-figure guesses', () => {
     expect(checkNumeric(P(1.3456, 'm'), '1.4 m').correct).toBe(false);
     expect(checkNumeric(P(3.4, 'm'), '3 m').correct).toBe(false);

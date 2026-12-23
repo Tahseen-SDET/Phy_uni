@@ -12,107 +12,894 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
     "meth.errors"
   ],
   "prerequisites": [
-    "meth.measure"
+    "meth.instruments",
+    "prac.graph-analysis"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can tell random errors from systematic errors."
+      "text": "I can tell random errors from systematic errors, and reduce each kind."
     },
     {
       "id": "o2",
-      "text": "I can estimate uncertainty from repeated readings (half the range) and from an instrument's resolution."
+      "text": "I can give a result as a mean with an uncertainty, and work out the percentage uncertainty."
     },
     {
       "id": "o3",
-      "text": "I can calculate percentage uncertainty and combine uncertainties for sums and products."
+      "text": "I can use the words accurate, precise, repeatable and reproducible, and decide whether two results agree."
     },
     {
       "id": "o4",
-      "text": "I can give a result to a sensible number of significant figures."
+      "text": "I can evaluate an experiment: judge its conclusion, name its biggest source of error and suggest an improvement."
     }
   ],
   "hook": {
-    "question": "Three students time the same pendulum swing: 1.42 s, 1.47 s and 1.38 s. What is 'the' period, and how sure can you be?",
-    "reveal": "The mean is 1.42 s, with an uncertainty of about ±0.05 s (half the range). A measurement is only complete with its uncertainty: 1.42 ± 0.05 s."
+    "question": "Three students time the same swing of a pendulum and get 1.42 s, 1.47 s and 1.38 s. None of them made a mistake. So what is “the” period, and how sure can they be?",
+    "reveal": "The best value is the mean, 1.42 s. The readings spread from 1.38 s to 1.47 s, so the true value is probably within about 0.05 s of the mean. They should write $1.42 \\pm 0.05$ s. A measurement is only complete when it says how far wrong it might be."
   },
-  "coreIdea": "No measurement is perfect. **Random errors** make readings scatter unpredictably above and below the true value (for example, variation in your reaction time); repeating and averaging reduces their effect. **Systematic errors** push every reading the same way (a ruler with a worn end, a scale that doesn't read zero); repeating doesn't help, but checking and calibrating does.\n\nWe estimate the **uncertainty** from half the range of repeated readings, or from the instrument's resolution. **Percentage uncertainty** = (uncertainty ÷ value) × 100. When adding or subtracting quantities, add their absolute uncertainties; when multiplying or dividing, add their percentage uncertainties; when raising to a power, multiply the percentage uncertainty by the power.",
+  "coreIdea": "No measurement is perfect. **Random errors** scatter readings above and below the true value; repeats and a mean reduce them. **Systematic errors** push every reading the same way; repeats don't help, but checking the zero and improving the method do. Half the range of your repeats is a fair estimate of the **uncertainty**. To **evaluate** an experiment, ask whether the evidence supports the conclusion, which error matters most, and how you would reduce it.",
   "explanation": [
-    "Take repeats. Mean = sum ÷ number of readings (leave out clear anomalies).",
-    "Uncertainty ≈ half the range: $\\tfrac12(\\text{max} - \\text{min})$.",
-    "Percentage uncertainty = (uncertainty ÷ value) × 100%.",
-    "Sums and differences: add absolute uncertainties. Products and quotients: add percentage uncertainties. Powers: multiply by the power.",
-    "Round the final answer so its last digit matches the size of the uncertainty: 2.50 ± 0.09, not 2.5038 ± 0.0875."
+    "Random errors scatter; repeat and take the mean.",
+    "Systematic errors shift every reading the same way; check the zero and the method.",
+    "Accurate: close to the truth. Precise: close together.",
+    "Uncertainty ≈ half the range. Percentage uncertainty = uncertainty ÷ mean × 100.",
+    "Results agree if their ranges overlap.",
+    "To improve an experiment, work on the biggest error first."
   ],
   "keyEquations": [
     {
-      "tex": "\\%\\ \\text{uncertainty} = \\dfrac{\\Delta x}{x} \\times 100\\%",
-      "meaning": "Percentage uncertainty."
+      "tex": "\\text{uncertainty} \\approx \\tfrac12(\\text{biggest} - \\text{smallest})",
+      "meaning": "Half the range of repeated readings."
     },
     {
-      "tex": "\\Delta(A \\pm B) = \\Delta A + \\Delta B",
-      "meaning": "Sums and differences."
-    },
-    {
-      "tex": "\\%\\Delta\\!\\left(\\tfrac{A}{B}\\right) = \\%\\Delta A + \\%\\Delta B",
-      "meaning": "Products and quotients."
-    },
-    {
-      "tex": "\\%\\Delta(A^n) = n \\times \\%\\Delta A",
-      "meaning": "Powers."
+      "tex": "\\text{percentage uncertainty} = \\dfrac{\\text{uncertainty}}{\\text{mean}} \\times 100\\%",
+      "meaning": "For comparing measurements of different sizes."
     }
   ],
   "misconceptions": [
     {
       "id": "m1",
       "claim": "Repeating a measurement gets rid of all errors.",
-      "whyWrong": "Repeats reduce random error only. A systematic error, such as a wrongly zeroed balance, shifts every reading by the same amount, so the average is still wrong."
+      "whyWrong": "Repeats reduce random errors only. A balance that reads 2 g too much does so every time, so the mean is 2 g too big as well."
     },
     {
       "id": "m2",
-      "claim": "An 'error' means someone made a mistake.",
-      "whyWrong": "In science, error and uncertainty mean the unavoidable limits of measurement. Even perfect technique gives a spread of readings."
+      "claim": "An error means that somebody made a mistake.",
+      "whyWrong": "In science, error means the unavoidable difference between a reading and the true value. The most careful measurement still has one."
     },
     {
       "id": "m3",
-      "claim": "More decimal places means a more accurate answer.",
-      "whyWrong": "Digits beyond what the uncertainty supports are meaningless. A calculator's 3.17460317 m/s from measurements good to 2 significant figures should be written 3.2 m/s."
+      "claim": "If your readings agree closely, they must be right.",
+      "whyWrong": "Close readings are precise, but a systematic error can make them all wrong together."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Error doesn't mean mistake",
+      "text": "In science an **error** isn't a blunder such as misreading a 6 for a 9. It is the difference between a measured value and the true one, and every measurement has some. You can't get rid of it, but you can make it smaller and you can say how big it might be. That is honest, and it lets other people judge your result."
+    },
+    {
+      "heading": "Random and systematic errors",
+      "text": "**Random errors** make readings scatter both ways: your thumb is sometimes early on the stopwatch and sometimes late. Take several readings and use the mean, so that the errors partly cancel. **Systematic errors** push every reading the *same* way: a balance that reads 2 g when empty, or lengths always measured to the top of the bob instead of its centre. The mean is then just as wrong as each reading. Look for them by checking the zero, using a second instrument, or measuring something you already know.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.2,
+          -0.7,
+          9.4,
+          2.8
+        ],
+        "items": [
+          {
+            "circle": [
+              1.2,
+              1.6,
+              1.0
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "circle": [
+              1.2,
+              1.6,
+              0.62
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "circle": [
+              1.2,
+              1.6,
+              0.25
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "dot": [
+              1.25,
+              1.7
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              1.08,
+              1.62
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              1.3,
+              1.5
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              1.18,
+              1.46
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              1.2,
+              1.76
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "text": "accurate and",
+            "at": [
+              1.2,
+              0.1
+            ],
+            "c": 1
+          },
+          {
+            "text": "precise",
+            "at": [
+              1.2,
+              -0.42
+            ],
+            "c": 1
+          },
+          {
+            "circle": [
+              4.6,
+              1.6,
+              1.0
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "circle": [
+              4.6,
+              1.6,
+              0.62
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "circle": [
+              4.6,
+              1.6,
+              0.25
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "dot": [
+              5.22,
+              2.1
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              5.1,
+              2.02
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              5.26,
+              1.96
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              5.14,
+              2.18
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              5.3,
+              2.06
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "text": "precise, but",
+            "at": [
+              4.6,
+              0.1
+            ],
+            "c": 1
+          },
+          {
+            "text": "not accurate",
+            "at": [
+              4.6,
+              -0.42
+            ],
+            "c": 1
+          },
+          {
+            "circle": [
+              8.0,
+              1.6,
+              1.0
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "circle": [
+              8.0,
+              1.6,
+              0.62
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "circle": [
+              8.0,
+              1.6,
+              0.25
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "dot": [
+              8.5,
+              1.2
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              7.4,
+              1.8
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              8.1,
+              2.25
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              7.8,
+              1.0
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              8.3,
+              1.7
+            ],
+            "c": 2,
+            "r": 3.4
+          },
+          {
+            "text": "not precise",
+            "at": [
+              8.0,
+              0.1
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Three targets with five shots each. On the first the shots are close together in the centre; on the second they are close together but off to one side; on the third they are spread out.",
+        "caption": "The centre is the true value. Close together means precise; near the centre means accurate.",
+        "w": 340,
+        "h": 140
+      }
+    },
+    {
+      "heading": "Accurate, precise, repeatable, reproducible",
+      "text": "A result is **accurate** if it is close to the true value. Readings are **precise** if they are close to each other. They are **repeatable** if *you* get nearly the same again with the same equipment, and **reproducible** if *someone else* does, with different equipment. Close readings can still all be wrong together."
+    },
+    {
+      "heading": "How uncertain is it?",
+      "text": "Take the biggest reading minus the smallest: the **range**. Half the range is a good estimate of the **uncertainty** in the mean. Divide it by the mean and multiply by 100 to get the **percentage uncertainty**, which lets you compare different measurements. An uncertainty of 1 mm is tiny for a door but huge for a grain of rice. So measure big things, or many small ones together. Below, a pendulum with a 1.5 s period is timed by hand, with an error of about 0.2 s each time.",
+      "explore": {
+        "params": [
+          {
+            "id": "n",
+            "label": "Swings timed",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "value": 1
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 30,
+            "label": "number of swings timed",
+            "step": 5
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "label": "uncertainty (%)",
+            "step": 2
+          },
+          "items": [
+            {
+              "curve": "100*0.2/(1.5*x)",
+              "c": 1,
+              "from": 1,
+              "to": 30
+            },
+            {
+              "dot": [
+                "=n",
+                "=100*0.2/(1.5*n)"
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "Percentage uncertainty in the period against the number of swings timed: a curve that falls steeply from 13% for one swing to under 1% for more than fourteen.",
+          "w": 330,
+          "h": 190
+        },
+        "readout": [
+          {
+            "label": "Uncertainty in one period",
+            "expr": "0.2/n",
+            "unit": "s"
+          },
+          {
+            "label": "Percentage uncertainty",
+            "expr": "100*0.2/(1.5*n)",
+            "unit": "%"
+          }
+        ],
+        "title": "Share the error out",
+        "text": "Time more swings at once, and see how fast the uncertainty falls at first."
+      }
+    },
+    {
+      "heading": "Do two results agree?",
+      "text": "Two results **agree** if their ranges overlap: the difference between them could be due to their uncertainties alone. If they don't overlap, something else is going on, such as a systematic error in one of them, or a real difference. For quick school experiments, results within about 10% of each other are often called close.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          9.0,
+          -0.6,
+          10.75,
+          3.5
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                9.5,
+                3.0
+              ],
+              [
+                9.9,
+                3.0
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                9.5,
+                2.78
+              ],
+              [
+                9.5,
+                3.22
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                9.9,
+                2.78
+              ],
+              [
+                9.9,
+                3.22
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "dot": [
+              9.7,
+              3.0
+            ],
+            "c": 1
+          },
+          {
+            "text": "Asha",
+            "at": [
+              9.42,
+              2.88
+            ],
+            "c": 1,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                9.7,
+                2.0
+              ],
+              [
+                10.1,
+                2.0
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                9.7,
+                1.78
+              ],
+              [
+                9.7,
+                2.22
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                10.1,
+                1.78
+              ],
+              [
+                10.1,
+                2.22
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "dot": [
+              9.9,
+              2.0
+            ],
+            "c": 1
+          },
+          {
+            "text": "Ben",
+            "at": [
+              9.42,
+              1.88
+            ],
+            "c": 1,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                10.3,
+                1.0
+              ],
+              [
+                10.5,
+                1.0
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                10.3,
+                0.78
+              ],
+              [
+                10.3,
+                1.22
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                10.5,
+                0.78
+              ],
+              [
+                10.5,
+                1.22
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "dot": [
+              10.4,
+              1.0
+            ],
+            "c": 2
+          },
+          {
+            "text": "Chitra",
+            "at": [
+              9.42,
+              0.88
+            ],
+            "c": 2,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                9.3,
+                0.2
+              ],
+              [
+                10.7,
+                0.2
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "line": [
+              [
+                9.4,
+                0.2
+              ],
+              [
+                9.4,
+                0.35
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "text": "9.4",
+            "at": [
+              9.4,
+              -0.35
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "line": [
+              [
+                9.6,
+                0.2
+              ],
+              [
+                9.6,
+                0.35
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "text": "9.6",
+            "at": [
+              9.6,
+              -0.35
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "line": [
+              [
+                9.8,
+                0.2
+              ],
+              [
+                9.8,
+                0.35
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "text": "9.8",
+            "at": [
+              9.8,
+              -0.35
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "line": [
+              [
+                10.0,
+                0.2
+              ],
+              [
+                10.0,
+                0.35
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "text": "10.0",
+            "at": [
+              10.0,
+              -0.35
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "line": [
+              [
+                10.2,
+                0.2
+              ],
+              [
+                10.2,
+                0.35
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "text": "10.2",
+            "at": [
+              10.2,
+              -0.35
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "line": [
+              [
+                10.4,
+                0.2
+              ],
+              [
+                10.4,
+                0.35
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "text": "10.4",
+            "at": [
+              10.4,
+              -0.35
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "line": [
+              [
+                10.6,
+                0.2
+              ],
+              [
+                10.6,
+                0.35
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "text": "10.6",
+            "at": [
+              10.6,
+              -0.35
+            ],
+            "c": 4,
+            "size": 11
+          }
+        ],
+        "alt": "Three results for the strength of gravity, drawn as bars on a number line. Asha's bar runs from 9.5 to 9.9, Ben's from 9.7 to 10.1, and Chitra's from 10.3 to 10.5.",
+        "stretch": true,
+        "caption": "Asha's and Ben's ranges overlap, so their results agree. Chitra's doesn't overlap with either.",
+        "w": 340,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Evaluating an experiment",
+      "text": "When you finish, look back. Was it a **valid** test: did it really answer the question, with only one variable changed? Do the results support the conclusion, or only a weaker one? Which error was biggest? Improve that one first: there's no point in a finer ruler if the timing is the weak link. “Be more careful” isn't an improvement. “Film the drop in slow motion and read the time from the video” is."
     }
   ],
   "workedExamples": [
     {
-      "title": "Mean and uncertainty",
-      "situation": "Pendulum timings: 1.42 s, 1.47 s and 1.38 s. Find the mean and uncertainty.",
+      "title": "A mean with its uncertainty",
+      "situation": "Four readings of a length are 5.2, 5.6, 5.4 and 5.0 cm. Give the result with its uncertainty.",
       "steps": [
-        "Mean: (1.42 + 1.47 + 1.38)/3 = 1.423 s.",
-        "Range: 1.47 − 1.38 = 0.09 s, so uncertainty ≈ ±0.045 s ≈ ±0.05 s.",
-        "Result: 1.42 ± 0.05 s."
+        {
+          "kind": "plan",
+          "text": "Find the mean, then half the range."
+        },
+        {
+          "kind": "solve",
+          "text": "Mean $= (5.2 + 5.6 + 5.4 + 5.0)/4 = 5.3$ cm."
+        },
+        {
+          "kind": "solve",
+          "text": "Range $= 5.6 - 5.0 = 0.6$ cm, so the uncertainty is 0.3 cm."
+        },
+        {
+          "kind": "check",
+          "text": "$5.3 \\pm 0.3$ cm covers 5.0 to 5.6 cm: all four readings."
+        }
       ],
-      "answer": "1.42 ± 0.05 s"
+      "answer": "5.3 ± 0.3 cm",
+      "commonSlip": "Using the whole range, 0.6 cm, instead of half of it."
     },
     {
-      "title": "Percentage uncertainty",
-      "situation": "A pendulum's length is 0.80 ± 0.01 m. What is the percentage uncertainty?",
+      "title": "Which matters more?",
+      "situation": "A speed is found from a distance of 2.00 m, uncertain by 0.01 m, and a time of 1.6 s, uncertain by 0.2 s. Which measurement should be improved?",
       "steps": [
-        "Percentage uncertainty = (uncertainty ÷ value) × 100.",
-        "(0.01/0.80) × 100 = 1.25%."
+        {
+          "kind": "plan",
+          "text": "Compare percentage uncertainties, because the units are different."
+        },
+        {
+          "kind": "solve",
+          "text": "Distance: $0.01/2.00 = 0.5\\%$."
+        },
+        {
+          "kind": "solve",
+          "text": "Time: $0.2/1.6 = 12.5\\%$."
+        },
+        {
+          "kind": "check",
+          "text": "The time is 25 times more uncertain. A better tape measure would make no real difference; light gates or a slow-motion video would."
+        }
       ],
-      "answer": "1.25%"
+      "answer": "The time: 12.5% against 0.5%"
     },
     {
-      "title": "Combining uncertainties",
-      "situation": "A block has mass 200 ± 2 g and volume 80 ± 2 cm³. Find its density with its uncertainty.",
+      "title": "Do they agree?",
+      "situation": "Two groups measure the density of the same stone: 2.65 ± 0.10 g/cm³ and 2.80 ± 0.08 g/cm³. Do their results agree?",
       "steps": [
-        "$\\rho = 200/80 = 2.5$ g/cm³.",
-        "Percentage uncertainties: 1% (mass) + 2.5% (volume) = 3.5%.",
-        "3.5% of 2.5 is about 0.09, so $\\rho = 2.50 \\pm 0.09$ g/cm³."
+        {
+          "kind": "plan",
+          "text": "Write each range, and see whether they overlap."
+        },
+        {
+          "kind": "choose",
+          "text": "First group: 2.55 to 2.75 g/cm³."
+        },
+        {
+          "kind": "choose",
+          "text": "Second group: 2.72 to 2.88 g/cm³."
+        },
+        {
+          "kind": "solve",
+          "text": "They overlap between 2.72 and 2.75, so the results agree, though only just."
+        },
+        {
+          "kind": "check",
+          "text": "The means differ by 0.15, less than the two uncertainties together, 0.18."
+        }
       ],
-      "answer": "2.50 ± 0.09 g/cm³",
-      "commonSlip": "Adding the absolute uncertainties (2 g + 2 cm³), which have different units."
+      "answer": "Yes: the ranges overlap",
+      "commonSlip": "Saying they disagree because the means aren't the same."
+    },
+    {
+      "title": "Your reaction time",
+      "situation": "A friend drops a ruler between your fingers, and you catch it after it has fallen 20 cm. What is your reaction time? Take $g = 9.8$ m/s².",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The ruler falls from rest, so $s = \\tfrac12 gt^2$. Rearrange it for $t$."
+        },
+        {
+          "kind": "choose",
+          "text": "$t^2 = 2s/g = 2 \\times 0.20/9.8 = 0.0408$ s²."
+        },
+        {
+          "kind": "solve",
+          "text": "$t = \\sqrt{0.0408} = 0.20$ s."
+        },
+        {
+          "kind": "check",
+          "text": "About a fifth of a second: a normal reaction time, and the reason hand timing is uncertain by about 0.2 s."
+        }
+      ],
+      "answer": "0.20 s",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-w34-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "meth.errors",
+          "outcome": "o2",
+          "prompt": "Finish the calculation: what is the reaction time?",
+          "answer": {
+            "value": 0.202,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "sqrt(2*0.2/9.8)",
+          "hints": [
+            "You have $t^2 = 0.0408$ s².",
+            "Take the square root.",
+            "$\\sqrt{0.0408}$.",
+            "0.20 s."
+          ],
+          "solution": "$t = \\sqrt{0.0408} = 0.20$ s."
+        }
+      }
     }
   ],
   "problems": [
@@ -122,366 +909,1054 @@
       "difficulty": 1,
       "topic": "meth.errors",
       "outcome": "o1",
-      "prompt": "The end of a ruler is worn, so every length you measure reads 2 mm too long. What kind of error is this?",
+      "prompt": "The end of a ruler is worn away, so every length you measure comes out 2 mm too long. What kind of error is this?",
       "options": [
         {
-          "text": "Systematic",
+          "text": "Systematic: it shifts every reading the same way",
           "correct": true,
-          "feedback": "Yes: it shifts every reading the same way."
+          "feedback": "Yes: and repeating won't show it."
         },
         {
-          "text": "Random",
-          "feedback": "Random errors scatter both ways.",
+          "text": "Random: it scatters the readings both ways",
+          "feedback": "Random errors go both ways; this one always adds 2 mm.",
           "misconception": "Repeating a measurement gets rid of all errors."
         },
         {
-          "text": "A resolution limit",
-          "feedback": "That's about the size of the smallest division."
+          "text": "Neither: it is only a mistake by the student",
+          "feedback": "The student read the ruler correctly.",
+          "misconception": "An error means that somebody made a mistake."
         },
         {
-          "text": "Human error",
-          "feedback": "It's built into the instrument."
+          "text": "Both: it scatters them and shifts them all",
+          "feedback": "There is no scatter here, only a shift."
         }
       ],
       "hints": [
-        "Does it make readings scatter, or shift them all one way?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Does it make some readings too long and some too short?",
+        "No, every reading is too long.",
+        "By the same amount each time?",
+        "Yes: a systematic error."
       ],
-      "solution": "Systematic."
+      "solution": "Systematic: every reading is 2 mm too long.",
+      "day": 1
     },
     {
       "id": "g9-w34-p2",
-      "type": "numeric",
+      "type": "choice",
       "difficulty": 1,
       "topic": "meth.errors",
-      "outcome": "o2",
-      "prompt": "Repeated readings of a length are 5.2, 5.6, 5.4 and 5.0 cm. What is the uncertainty, taken as half the range?",
-      "answer": {
-        "value": 0.3,
-        "unit": "cm",
-        "tolerance": 0.02
-      },
-      "check": "(5.6-5.0)/2",
-      "hints": [
-        "Range = largest − smallest.",
-        "5.6 − 5.0 = 0.6 cm.",
-        "Half of that.",
-        "0.3 cm."
+      "outcome": "o1",
+      "prompt": "Which of these reduces the effect of *random* errors?",
+      "options": [
+        {
+          "text": "Taking several readings and using their mean",
+          "correct": true,
+          "feedback": "Yes: the errors partly cancel."
+        },
+        {
+          "text": "Checking that the balance reads zero when empty",
+          "feedback": "That finds a systematic error."
+        },
+        {
+          "text": "Using a ruler whose end isn't worn away",
+          "feedback": "That removes a systematic error."
+        },
+        {
+          "text": "Writing down more decimal places than you can read",
+          "feedback": "Extra digits don't reduce any error."
+        }
       ],
-      "solution": "±0.3 cm."
+      "hints": [
+        "Which way do random errors push a reading?",
+        "Sometimes up, sometimes down.",
+        "What happens when you average ups and downs?",
+        "They partly cancel."
+      ],
+      "solution": "Repeat and take the mean, so that the ups and downs partly cancel.",
+      "day": 1
     },
     {
       "id": "g9-w34-p3",
       "type": "numeric",
       "difficulty": 1,
       "topic": "meth.errors",
-      "outcome": "o3",
-      "prompt": "A length is measured as 25.0 ± 0.5 cm. What is the percentage uncertainty?",
+      "outcome": "o2",
+      "prompt": "Five timings are 2.3, 2.5, 2.4, 2.2 and 2.6 s. What is the mean?",
+      "answer": {
+        "value": 2.4,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "(2.3+2.5+2.4+2.2+2.6)/5",
+      "hints": [
+        "Add them: 12.0 s.",
+        "Divide by 5.",
+        "2.4.",
+        "2.4 s."
+      ],
+      "solution": "$12.0/5 = 2.4$ s.",
+      "day": 1
+    },
+    {
+      "id": "g9-w34-p4",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o1",
+      "prompt": "Nila weighs a stone five times on a balance that reads 3 g when it is empty. Which line is wrong?",
+      "lines": [
+        "The five readings are 84, 85, 84, 86 and 86 g.",
+        "Their mean is 85 g.",
+        "I took five readings, so the zero error has cancelled out.",
+        "The readings are precise, because they are close together."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3. The zero error adds 3 g to every reading, so the mean is 3 g too big as well. The stone's mass is 82 g.",
+      "hints": [
+        "Check the arithmetic first: the mean is right.",
+        "What does repeating do to a zero error?",
+        "Nothing: it is in every reading.",
+        "Line 3 is wrong: subtract 3 g, to get 82 g."
+      ],
+      "solution": "Line 3: repeats don't remove a zero error. The mass is $85 - 3 = 82$ g.",
+      "day": 1
+    },
+    {
+      "id": "g9-w34-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o1",
+      "prompt": "Four timings are 4.1, 4.2, 5.6 and 4.0 s. What should you do about the 5.6 s?",
+      "options": [
+        {
+          "text": "Time it again, and leave the 5.6 s out of the mean",
+          "correct": true,
+          "feedback": "Yes: it is an anomaly, perhaps a miscounted swing."
+        },
+        {
+          "text": "Keep it in the mean, because every reading must count",
+          "feedback": "It would drag the mean up to 4.5 s, unlike any of the other three."
+        },
+        {
+          "text": "Change it to 4.1 s, so that it fits in with the others",
+          "feedback": "Never change a reading."
+        },
+        {
+          "text": "Use it alone, because it is the biggest of the four",
+          "feedback": "One odd reading is the least reliable."
+        }
+      ],
+      "hints": [
+        "Is it close to the others?",
+        "No: it is an anomaly.",
+        "What might have caused it?",
+        "A miscount or a slip: repeat it, and leave it out."
+      ],
+      "solution": "It is an anomaly: repeat it and leave it out of the mean, and say so in your report.",
+      "day": 1
+    },
+    {
+      "id": "g9-w34-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o1",
+      "prompt": "Explain the difference between random and systematic errors, and say how you would reduce each kind. Give an example of each.",
+      "model": "Random errors make readings scatter above and below the true value in a way you can't predict, for example because your reaction time varies when you press a stopwatch. You reduce their effect by repeating the reading and taking the mean, or by measuring something bigger, such as 20 swings instead of one. Systematic errors push every reading the same way, for example a balance that reads 2 g when it is empty. Repeating doesn't help, because every reading is wrong by the same amount. You must find the cause, by checking the zero or using a second instrument, and correct for it.",
+      "rubric": [
+        "Says random errors scatter readings both ways, with an example.",
+        "Says repeats and a mean, or measuring more at once, reduce them.",
+        "Says systematic errors shift every reading the same way, with an example.",
+        "Says you must find and correct the cause, because repeating doesn't help."
+      ],
+      "hints": [
+        "What does each kind do to a set of readings?",
+        "Can you think of one example of each?",
+        "Which kind does a mean reduce?",
+        "What do you do about the other kind?"
+      ],
+      "solution": "Random: scatter, reduced by repeats and a mean. Systematic: a shift, removed by finding and correcting its cause.",
+      "day": 1
+    },
+    {
+      "id": "g9-w34-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.errors",
+      "outcome": "o1",
+      "prompt": "A balance has an unknown zero error. An empty beaker reads 52.3 g on it, and with liquid in it, 134.8 g. What is the true mass of the liquid?",
+      "answer": {
+        "value": 82.5,
+        "unit": "g",
+        "tolerance": 0.02
+      },
+      "check": "134.8-52.3",
+      "hints": [
+        "Both readings contain the same zero error.",
+        "What happens to it when you subtract one reading from the other?",
+        "It cancels.",
+        "$134.8 - 52.3 = 82.5$ g."
+      ],
+      "solution": "The zero error is in both readings, so it cancels: 82.5 g. Taking a difference is a neat way to beat a systematic error.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w34-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Repeated readings of a time are 12.1, 12.7, 12.4 and 12.3 s. What is the uncertainty, taken as half the range?",
+      "answer": {
+        "value": 0.3,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "(12.7-12.1)/2",
+      "hints": [
+        "Range = biggest − smallest.",
+        "$12.7 - 12.1 = 0.6$ s.",
+        "Halve it.",
+        "0.3 s."
+      ],
+      "solution": "$0.6/2 = 0.3$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-w34-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "A mass is 250 g, uncertain by 5 g. What is the percentage uncertainty?",
       "answer": {
         "value": 2,
         "unit": "%",
         "tolerance": 0.02
       },
-      "check": "0.5/25.0*100",
+      "check": "100*5/250",
       "hints": [
-        "(uncertainty ÷ value) × 100.",
-        "0.5/25.0 × 100.",
-        "2%.",
+        "Uncertainty ÷ value × 100.",
+        "$5/250 = 0.02$.",
+        "$0.02 \\times 100$.",
         "2%."
       ],
-      "solution": "2%."
+      "solution": "$5/250 = 2\\%$.",
+      "day": 2
     },
     {
-      "id": "g9-w34-p4",
+      "id": "g9-w34-p10",
       "type": "numeric",
       "difficulty": 2,
       "topic": "meth.errors",
-      "outcome": "o3",
-      "prompt": "Two lengths, 12.0 ± 0.1 cm and 8.0 ± 0.1 cm, are added. What is the uncertainty in the total?",
+      "outcome": "o2",
+      "prompt": "Three readings of a pulse are 68, 74 and 71 beats a minute. What is the percentage uncertainty in the mean?",
       "answer": {
-        "value": 0.2,
-        "unit": "cm",
-        "tolerance": 0.02
+        "value": 4.23,
+        "unit": "%",
+        "tolerance": 0.06
       },
-      "check": "0.1+0.1",
+      "check": "100*((74-68)/2)/((68+74+71)/3)",
       "hints": [
-        "For a sum, add the absolute uncertainties.",
-        "0.1 + 0.1.",
-        "0.2 cm.",
-        "20.0 ± 0.2 cm."
+        "Mean: $213/3 = 71$.",
+        "Uncertainty: half the range, $6/2 = 3$.",
+        "$3/71 = 0.042$.",
+        "About 4%."
       ],
-      "solution": "20.0 ± 0.2 cm."
+      "solution": "$71 \\pm 3$ beats a minute: $3/71 \\approx 4\\%$.",
+      "day": 2
     },
     {
-      "id": "g9-w34-p5",
+      "id": "g9-w34-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "A mean works out as 3.17460317 m/s, and the uncertainty is 0.2 m/s. How should you write the result?",
+      "options": [
+        {
+          "text": "3.2 ± 0.2 m/s",
+          "correct": true,
+          "feedback": "Yes: the last digit of the value matches the uncertainty."
+        },
+        {
+          "text": "3.17460317 ± 0.2 m/s",
+          "feedback": "Digits beyond the first decimal place mean nothing here."
+        },
+        {
+          "text": "3 ± 0.2 m/s",
+          "feedback": "That throws away a digit you do know."
+        },
+        {
+          "text": "3.175 ± 0.2 m/s",
+          "feedback": "The 7 and the 5 are far smaller than the uncertainty."
+        }
+      ],
+      "hints": [
+        "How big is the uncertainty?",
+        "0.2: it affects the first decimal place.",
+        "So which digits of the value mean anything?",
+        "Up to the first decimal place: 3.2."
+      ],
+      "solution": "3.2 ± 0.2 m/s: round the value to the same decimal place as the uncertainty.",
+      "day": 2
+    },
+    {
+      "id": "g9-w34-p12",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Put these measurements in order of percentage uncertainty, smallest first.",
+      "items": [
+        "2.000 m, uncertain by 0.002 m",
+        "200 g, uncertain by 1 g",
+        "5.0 s, uncertain by 0.1 s",
+        "20 °C, uncertain by 1 °C"
+      ],
+      "hints": [
+        "Divide each uncertainty by its value.",
+        "$0.002/2 = 0.1\\%$ and $1/200 = 0.5\\%$.",
+        "$0.1/5 = 2\\%$ and $1/20 = 5\\%$.",
+        "0.1%, 0.5%, 2%, 5%."
+      ],
+      "solution": "0.1%, 0.5%, 2% and 5%.",
+      "day": 2
+    },
+    {
+      "id": "g9-w34-p13",
       "type": "numeric",
       "difficulty": 2,
       "topic": "meth.errors",
-      "outcome": "o3",
-      "prompt": "A speed is found from distance ÷ time. The distance has a 2% uncertainty and the time a 3% uncertainty. What is the percentage uncertainty in the speed?",
+      "outcome": "o2",
+      "prompt": "You can read a ruler to the nearest 0.5 mm. What is the percentage uncertainty in measuring the 4.0 mm width of a grain of rice?",
       "answer": {
-        "value": 5,
+        "value": 12.5,
         "unit": "%",
         "tolerance": 0.02
       },
-      "check": "2+3",
+      "check": "100*0.5/4",
       "hints": [
-        "For a quotient, add the percentage uncertainties.",
-        "2% + 3%.",
-        "5%.",
-        "5%."
+        "Uncertainty ÷ value × 100.",
+        "$0.5/4.0 = 0.125$.",
+        "Multiply by 100.",
+        "12.5%. Lay ten grains side by side, and it falls to about 1.25%."
       ],
-      "solution": "5%."
+      "solution": "$0.5/4.0 = 12.5\\%$. Measuring ten grains in a row would cut it to about 1%.",
+      "day": 2
     },
     {
-      "id": "g9-w34-p6",
+      "id": "g9-w34-p14",
       "type": "numeric",
       "difficulty": 3,
       "topic": "meth.errors",
-      "outcome": "o3",
-      "prompt": "A square has sides of 4.0 ± 0.1 cm. What is the percentage uncertainty in its area?",
+      "outcome": "o2",
+      "prompt": "A runner's speed is distance ÷ time. The distance is uncertain by 2% and the time by 3%, and when you divide, percentage uncertainties add. Her speed is 4.0 m/s. What is its uncertainty, in m/s?",
       "answer": {
-        "value": 5,
-        "unit": "%",
+        "value": 0.2,
+        "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "2*0.1/4.0*100",
+      "check": "4*(2+3)/100",
       "hints": [
-        "Percentage uncertainty of the side: 0.1/4.0 = 2.5%.",
-        "Area = side², a power of 2.",
-        "Multiply by 2.",
-        "5%."
+        "In the worst case, both errors push the answer the same way.",
+        "$2\\% + 3\\% = 5\\%$.",
+        "5% of 4.0 m/s.",
+        "0.2 m/s."
       ],
-      "solution": "5% (area = 16.0 ± 0.8 cm²)."
+      "solution": "$5\\%$ of 4.0 is 0.2: $4.0 \\pm 0.2$ m/s.",
+      "day": 2,
+      "challenge": true
     },
     {
-      "id": "g9-w34-p7",
+      "id": "g9-w34-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Set the length to 1.25 m and read the period. If your timing of one swing is wrong by 0.1 s, what is the percentage uncertainty?",
+      "answer": {
+        "value": 4.46,
+        "unit": "%",
+        "tolerance": 0.04
+      },
+      "check": "100*0.1/(2*pi*sqrt(1.25/9.8))",
+      "hints": [
+        "Read T from the pill: 2.24 s.",
+        "$0.1/2.24$.",
+        "0.045.",
+        "About 4.5%, as the reading under the model shows."
+      ],
+      "solution": "$0.1/2.24 \\approx 4.5\\%$.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w34-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Now set the length to 0.5 m. If you time ten swings together and are wrong by 0.1 s in the total, what is the percentage uncertainty in the period?",
+      "answer": {
+        "value": 0.705,
+        "unit": "%",
+        "tolerance": 0.05
+      },
+      "check": "100*0.1/(10*2*pi*sqrt(0.5/9.8))",
+      "hints": [
+        "Read T: 1.42 s.",
+        "Ten swings take 14.2 s.",
+        "$0.1/14.2$.",
+        "About 0.7%."
+      ],
+      "solution": "$0.1/14.2 \\approx 0.7\\%$, against 7% for a single swing.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w34-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "The true mass is 50.0 g. Which set of readings is precise but not accurate?",
+      "options": [
+        {
+          "text": "53.1, 53.0, 53.1 g",
+          "correct": true,
+          "feedback": "Yes: close together, but all about 3 g too big."
+        },
+        {
+          "text": "50.1, 49.9, 50.0 g",
+          "feedback": "Close together and close to 50.0 g: precise and accurate."
+        },
+        {
+          "text": "46.2, 53.9, 50.1 g",
+          "feedback": "Spread out, so not precise, though the mean is close."
+        },
+        {
+          "text": "41.0, 47.5, 58.2 g",
+          "feedback": "Neither precise nor accurate."
+        }
+      ],
+      "hints": [
+        "Precise means close to each other.",
+        "Which sets are close together?",
+        "The ones near 53 g and near 50 g.",
+        "Which of those misses the true value? The one near 53 g."
+      ],
+      "solution": "53.1, 53.0, 53.1 g: precise, but 3 g away from the truth. Look for a systematic error.",
+      "day": 3
+    },
+    {
+      "id": "g9-w34-p18",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A class in Chennai follows a method written by a class in Delhi, with its own equipment, and gets nearly the same result. What does this show?",
+      "options": [
+        {
+          "text": "The result is reproducible",
+          "correct": true,
+          "feedback": "Yes: other people, with other equipment, got it too."
+        },
+        {
+          "text": "The result is random",
+          "feedback": "Random describes errors, not results."
+        },
+        {
+          "text": "The result has no error",
+          "feedback": "Every result has some uncertainty."
+        },
+        {
+          "text": "The result is a coincidence",
+          "feedback": "Getting the same again makes that unlikely."
+        }
+      ],
+      "hints": [
+        "Did the same people repeat it?",
+        "No: different people, with different equipment.",
+        "What is the word for that?",
+        "Reproducible."
+      ],
+      "solution": "Reproducible: someone else, with other equipment, got nearly the same.",
+      "day": 3
+    },
+    {
+      "id": "g9-w34-p19",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "A student measures $g$ as 9.5 m/s². The accepted value is 9.8 m/s². What is the percentage difference?",
+      "answer": {
+        "value": 3.06,
+        "unit": "%",
+        "tolerance": 0.03
+      },
+      "check": "100*(9.8-9.5)/9.8",
+      "hints": [
+        "Difference ÷ accepted value × 100.",
+        "$9.8 - 9.5 = 0.3$.",
+        "$0.3/9.8 = 0.031$.",
+        "About 3%."
+      ],
+      "solution": "$0.3/9.8 \\approx 3\\%$.",
+      "day": 3
+    },
+    {
+      "id": "g9-w34-p20",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "Two groups find the boiling point of a liquid: 78.0 ± 0.5 °C and 79.4 ± 0.4 °C. Do their results agree?",
+      "options": [
+        {
+          "text": "No: 77.5 to 78.5 and 79.0 to 79.8 don't overlap",
+          "correct": true,
+          "feedback": "Yes, that's right: look for a systematic error, such as a badly marked thermometer."
+        },
+        {
+          "text": "Yes: they are only about one and a half degrees apart",
+          "feedback": "The gap is bigger than both uncertainties together."
+        },
+        {
+          "text": "Yes: both of the groups gave their uncertainties",
+          "feedback": "Giving an uncertainty doesn't make results agree."
+        },
+        {
+          "text": "No: two results only agree if the means are equal",
+          "feedback": "Means are hardly ever exactly equal."
+        }
+      ],
+      "hints": [
+        "Write each range.",
+        "77.5 to 78.5, and 79.0 to 79.8.",
+        "Do they overlap?",
+        "No, so they don't agree."
+      ],
+      "solution": "The ranges don't overlap, so they don't agree: one may have a systematic error.",
+      "day": 3
+    },
+    {
+      "id": "g9-w34-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "By hand, your timing is uncertain by 0.2 s. A pendulum's period is about 1.6 s. What is the smallest whole number of swings you must time together to get an uncertainty below 1%?",
+      "answer": {
+        "value": 13,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "13",
+      "hints": [
+        "$n$ swings take $1.6n$ seconds.",
+        "You need $0.2/(1.6n)$ to be less than 0.01.",
+        "So $1.6n$ must be more than 20 s.",
+        "$20/1.6 = 12.5$, so 13 swings."
+      ],
+      "solution": "The total must be more than 20 s: $20/1.6 = 12.5$, so at least 13 swings.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w34-p22",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "Use your own table: what is the mean distance the ruler fell in the quiet tries, in centimetres?",
+      "answer": {
+        "value": 18.5,
+        "unit": "cm",
+        "tolerance": 0.03,
+        "fromData": {
+          "fn": "mean",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Add the distances in the quiet column.",
+        "Divide by the number of tries.",
+        "Or use the mean in the data notebook.",
+        "{value} cm."
+      ],
+      "solution": "From the data, the mean is {value} cm.",
+      "day": 4
+    },
+    {
+      "id": "g9-w34-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "In five tries a ruler falls 18, 21, 16, 20 and 15 cm. What is the uncertainty in the mean, taken as half the range?",
+      "answer": {
+        "value": 3,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "(21-15)/2",
+      "hints": [
+        "Find the biggest and the smallest: 21 and 15 cm.",
+        "Range $= 6$ cm.",
+        "Halve it.",
+        "3 cm: so the result is $18 \\pm 3$ cm."
+      ],
+      "solution": "$(21 - 15)/2 = 3$ cm: the result is $18 \\pm 3$ cm.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w34-p24",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o2",
+      "prompt": "The mean distance is 18.5 cm. What reaction time does that give? Take $g = 9.8$ m/s².",
+      "answer": {
+        "value": 0.194,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*0.185/9.8)",
+      "hints": [
+        "$s = \\tfrac12 gt^2$, so $t = \\sqrt{2s/g}$.",
+        "Use metres: $s = 0.185$ m.",
+        "$2 \\times 0.185/9.8 = 0.0378$.",
+        "$t = 0.19$ s."
+      ],
+      "solution": "$t = \\sqrt{0.0378} = 0.19$ s.",
+      "day": 4
+    },
+    {
+      "id": "g9-w34-p25",
+      "type": "multi",
+      "prompt": "Kavya tests whether listening to music slows reactions. She tries ten times with music, then ten times without. Her distances are 19 ± 4 cm with music and 17 ± 4 cm without.",
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-w34-p25a",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "meth.errors",
+          "outcome": "o4",
+          "prompt": "She concludes, “Music slows people's reactions.” Do her results support this?",
+          "options": [
+            {
+              "text": "No: the ranges overlap a lot, so the 2 cm may be chance",
+              "correct": true,
+              "feedback": "Yes, that's right: 15–23 cm and 13–21 cm overlap."
+            },
+            {
+              "text": "Yes: 19 cm is more than 17 cm, so music must slow you down",
+              "feedback": "Compare the difference with the uncertainties."
+            },
+            {
+              "text": "Yes: she took ten readings, which removes all of the errors",
+              "feedback": "Repeats reduce random errors; they don't remove them.",
+              "misconception": "Repeating a measurement gets rid of all errors."
+            },
+            {
+              "text": "No: 19 cm and 17 cm are both impossible reaction distances",
+              "feedback": "They are quite normal."
+            }
+          ],
+          "hints": [
+            "Write each range.",
+            "15 to 23 cm, and 13 to 21 cm.",
+            "Do they overlap?",
+            "Yes, a lot, so the results don't show a difference."
+          ],
+          "solution": "The ranges overlap a lot, so the test shows no clear effect."
+        },
+        {
+          "id": "g9-w34-p25b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "meth.errors",
+          "outcome": "o4",
+          "prompt": "She always did the music tries first. Why is that a weakness?",
+          "options": [
+            {
+              "text": "She may have been faster later only because she had practised",
+              "correct": true,
+              "feedback": "Yes: practice is a second variable. She should mix up the order."
+            },
+            {
+              "text": "Music works only in the afternoon, when people are more tired",
+              "feedback": "There is no evidence for this."
+            },
+            {
+              "text": "The ruler gets lighter each time that it is dropped and caught",
+              "feedback": "Its mass doesn't change."
+            },
+            {
+              "text": "Ten tries are too many for anyone to do in a single lesson",
+              "feedback": "More tries are a strength."
+            }
+          ],
+          "hints": [
+            "What else was different between the two sets?",
+            "The order.",
+            "What could change between the first tries and the last?",
+            "Practice, so the test wasn't fair."
+          ],
+          "solution": "Practice could make the later tries faster. Mixing the order would make the test valid."
+        }
+      ]
+    },
+    {
+      "id": "g9-w34-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "meth.errors",
+      "outcome": "o4",
+      "prompt": "Evaluate your own reaction-time test. Name its biggest source of error, say whether it is random or systematic, and suggest one improvement that would really help.",
+      "model": "The biggest source of error is the natural variation in my reactions: in the same conditions the distances ranged over several centimetres. That is a random error, because some tries are faster and some slower. Taking more tries and using the mean would reduce its effect. There may also be a systematic error: if I guessed when my friend was about to let go, every try would be too fast. My friend should wait a different, random time before each drop, and I should throw away any try where I moved too early.",
+      "rubric": [
+        "Names a real source of error, such as varying reactions, guessing the drop or reading the ruler.",
+        "Says whether it is random or systematic, with a reason.",
+        "Suggests a specific improvement, not just “be more careful”.",
+        "Links the improvement to the error it would reduce."
+      ],
+      "hints": [
+        "What made your readings differ?",
+        "Did it push them both ways, or always the same way?",
+        "What could you change in the method?",
+        "Which error would that reduce?"
+      ],
+      "solution": "For example: reactions vary (random), so take more tries; guessing the drop (systematic), so vary the waiting time.",
+      "day": 4
+    },
+    {
+      "id": "g9-w34-p27",
       "type": "choice",
       "difficulty": 2,
       "topic": "meth.errors",
       "outcome": "o4",
-      "prompt": "A calculator gives a speed of 3.17460317 m/s from a distance of 2.0 m and a time of 0.63 s. How should you write the answer?",
+      "prompt": "In a rolling-ball experiment the distance is uncertain by 0.5% and the time, taken with a stopwatch, by 12%. Which change would improve the result most?",
       "options": [
         {
-          "text": "3.2 m/s",
+          "text": "Time it from a slow-motion video",
           "correct": true,
-          "feedback": "Yes: the data have 2 significant figures."
+          "feedback": "Yes: the time is by far the weakest measurement."
         },
         {
-          "text": "3.17460317 m/s",
-          "feedback": "Those extra digits aren't supported by the data.",
-          "misconception": "More decimal places means a more accurate answer."
+          "text": "Measure the distance with a better ruler",
+          "feedback": "It is already good to 0.5%."
         },
         {
-          "text": "3 m/s",
-          "feedback": "That throws away a significant figure you do have."
+          "text": "Use a ball of a brighter colour",
+          "feedback": "That changes nothing you measure."
         },
         {
-          "text": "3.1746 m/s",
-          "feedback": "Still too many digits."
+          "text": "Write the time to three decimal places",
+          "feedback": "More digits don't make it more certain."
         }
       ],
       "hints": [
-        "How many significant figures do the measurements have?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Which measurement is the most uncertain?",
+        "The time, at 12%.",
+        "So which one should you improve first?",
+        "The time: use a better way of timing."
       ],
-      "solution": "3.2 m/s."
+      "solution": "Improve the biggest uncertainty first: the timing.",
+      "day": 4
     },
     {
-      "id": "g9-w34-p8",
-      "type": "explain",
-      "difficulty": 2,
+      "id": "g9-w34-p28",
+      "type": "numeric",
+      "difficulty": 3,
       "topic": "meth.errors",
-      "outcome": "o1",
-      "prompt": "Explain the difference between random and systematic errors, and say how you would reduce each kind.",
-      "model": "Random errors make readings scatter unpredictably above and below the true value, for example because your reaction time varies when starting and stopping a stopwatch. They are reduced by taking repeat readings and averaging, and by measuring larger quantities (timing 10 swings instead of 1). Systematic errors shift every reading in the same direction, for example a balance that doesn't read zero, or always starting the stopwatch late. Repeats don't reduce them; instead you check zero readings, calibrate instruments, or change the method.",
-      "rubric": [
-        "Random errors scatter readings both ways unpredictably.",
-        "Reduce random errors by repeating, averaging and measuring larger amounts.",
-        "Systematic errors shift all readings one way.",
-        "Reduce systematic errors by checking zeros, calibrating or improving the method."
-      ],
+      "outcome": "o2",
+      "prompt": "Your friend holds a 200-rupee note, 14.6 cm long, with your finger and thumb at its *bottom* edge, and lets go. What reaction time must you beat to catch it? Take $g = 9.8$ m/s².",
+      "answer": {
+        "value": 0.173,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*0.146/9.8)",
       "hints": [
-        "What does each kind of error do to a set of readings?",
-        "Give an example of each.",
-        "Which kind does averaging help with?",
-        "What helps with the other kind?"
+        "The note must not fall further than its own length.",
+        "$t = \\sqrt{2s/g}$ with $s = 0.146$ m.",
+        "$2 \\times 0.146/9.8 = 0.0298$.",
+        "0.17 s: faster than most people can react."
       ],
-      "solution": "Random: repeat and average. Systematic: calibrate and fix the method."
+      "solution": "$t = \\sqrt{0.0298} = 0.17$ s. Most people need about 0.2 s, so the note slips through.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
     {
       "id": "g9-w34-e1",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "meth.errors",
-      "outcome": "o2",
-      "prompt": "Repeated timings are 2.30, 2.36 and 2.33 s. What is the mean?",
-      "answer": {
-        "value": 2.33,
-        "unit": "s",
-        "tolerance": 0.02
-      },
-      "check": "(2.30+2.36+2.33)/3",
-      "hints": [
-        "Add them up.",
-        "6.99 s.",
-        "Divide by 3.",
-        "2.33 s."
-      ],
-      "solution": "2.33 s."
-    },
-    {
-      "id": "g9-w34-e2",
-      "type": "numeric",
-      "difficulty": 1,
-      "topic": "meth.errors",
-      "outcome": "o3",
-      "prompt": "A mass is measured as 50 ± 1 g. What is the percentage uncertainty?",
-      "answer": {
-        "value": 2,
-        "unit": "%",
-        "tolerance": 0.02
-      },
-      "check": "1/50*100",
-      "hints": [
-        "Percentage uncertainty = (uncertainty ÷ value) × 100.",
-        "1/50 × 100.",
-        "2%.",
-        "2%."
-      ],
-      "solution": "2%."
-    },
-    {
-      "id": "g9-w34-e3",
       "type": "choice",
       "difficulty": 1,
       "topic": "meth.errors",
       "outcome": "o1",
-      "prompt": "Which of these reduces the effect of random error?",
+      "prompt": "A stopwatch runs slightly slow, so every time it shows is a little too short. Which statement is true?",
       "options": [
         {
-          "text": "Taking repeat readings and averaging",
+          "text": "It is a systematic error, and repeats won't remove it",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: every reading is wrong the same way."
         },
         {
-          "text": "Checking the zero of the scale",
-          "feedback": "That deals with systematic error."
+          "text": "It is a systematic error, and repeats will remove it",
+          "feedback": "The mean has the same error.",
+          "misconception": "Repeating a measurement gets rid of all errors."
         },
         {
-          "text": "Using a different unit",
-          "feedback": "No."
+          "text": "It is a random error, and repeats won't reduce it",
+          "feedback": "It always goes the same way, so it isn't random."
         },
         {
-          "text": "Rounding to fewer significant figures",
-          "feedback": "That hides the scatter but doesn't reduce it."
+          "text": "It is a random error, and repeats will reduce it",
+          "feedback": "It always goes the same way, so it isn't random."
         }
       ],
       "hints": [
-        "Random errors scatter both ways. What evens out scatter?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Is every reading wrong in the same direction?",
+        "Yes, always too short.",
+        "So which kind of error is it?",
+        "Systematic, and the mean is too short as well."
       ],
-      "solution": "Repeat and average."
+      "solution": "Systematic, so repeating doesn't help."
     },
     {
-      "id": "g9-w34-e4",
+      "id": "g9-w34-e2",
       "type": "numeric",
       "difficulty": 2,
       "topic": "meth.errors",
-      "outcome": "o3",
-      "prompt": "A resistance is found from R = V/I. V has a 4% uncertainty and I has a 1% uncertainty. What is the percentage uncertainty in R?",
+      "outcome": "o2",
+      "prompt": "Four readings are 20, 24, 22 and 22 cm. What is the percentage uncertainty in the mean, using half the range?",
       "answer": {
-        "value": 5,
+        "value": 9.09,
         "unit": "%",
-        "tolerance": 0.02
+        "tolerance": 0.03
       },
-      "check": "4+1",
+      "check": "100*2/22",
       "hints": [
-        "A quotient: add percentage uncertainties.",
-        "4% + 1%.",
-        "5%.",
-        "5%."
+        "Mean: $88/4 = 22$ cm.",
+        "Half the range: $(24 - 20)/2 = 2$ cm.",
+        "$2/22 = 0.091$.",
+        "About 9%."
       ],
-      "solution": "5%."
+      "solution": "$22 \\pm 2$ cm: $2/22 \\approx 9\\%$."
+    },
+    {
+      "id": "g9-w34-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o3",
+      "prompt": "Two results are 5.4 ± 0.3 cm and 5.8 ± 0.2 cm. Do they agree?",
+      "options": [
+        {
+          "text": "Yes: 5.1 to 5.7 and 5.6 to 6.0 overlap",
+          "correct": true,
+          "feedback": "Yes: the difference could be due to the uncertainties."
+        },
+        {
+          "text": "No: 5.4 and 5.8 aren't the same number",
+          "feedback": "Means hardly ever match exactly."
+        },
+        {
+          "text": "No: one is more precise than the other is",
+          "feedback": "That doesn't stop them agreeing."
+        },
+        {
+          "text": "Yes: any two results in cm always agree",
+          "feedback": "Results agree only if their ranges overlap."
+        }
+      ],
+      "hints": [
+        "Write each range.",
+        "5.1 to 5.7, and 5.6 to 6.0.",
+        "Is there a value inside both?",
+        "Yes, between 5.6 and 5.7, so they agree."
+      ],
+      "solution": "The ranges overlap between 5.6 and 5.7 cm, so they agree."
+    },
+    {
+      "id": "g9-w34-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.errors",
+      "outcome": "o4",
+      "prompt": "Which is the best improvement to suggest in an evaluation?",
+      "options": [
+        {
+          "text": "“Time 20 swings instead of one, to share out the reaction time”",
+          "correct": true,
+          "feedback": "Yes: it is specific, and it says which error it reduces."
+        },
+        {
+          "text": "“Next time I will try to be much more careful with everything”",
+          "feedback": "Careful with what? It doesn't say what to change."
+        },
+        {
+          "text": "“Use better, newer and more expensive equipment for all of it”",
+          "feedback": "Which equipment, and to reduce which error?"
+        },
+        {
+          "text": "“Leave out the readings that don't agree with the theory”",
+          "feedback": "That is dishonest. Leave out a reading only if you have a reason."
+        }
+      ],
+      "hints": [
+        "What must a good improvement name?",
+        "A change to the method.",
+        "And what else?",
+        "The error that it would reduce."
+      ],
+      "solution": "Timing 20 swings: a definite change, linked to the error it reduces."
     }
   ],
   "prediction": {
     "control": "length",
-    "setup": "Gravity stays fixed and your timing error stays at 0.1 s. You will lengthen the pendulum from 0.70 m to 1.25 m.",
-    "explain": "Longer pendulums have longer periods. That also helps your measurements: a reaction-time error of about 0.1 s is a smaller fraction of a long swing than of a short one, so the percentage uncertainty falls, here from about 6% to 4.5%. Timing 10 swings and dividing by 10 shrinks it further.",
-    "look": "A pendulum swings back and forth. Suppose you time one swing with a stopwatch and your reaction time adds an error of about 0.1 s. The reading under the model shows that error as a percentage of the period.",
+    "setup": "Gravity stays fixed, and your timing of one swing is always wrong by about 0.1 s. You will lengthen the pendulum from 0.70 m to 1.25 m.",
+    "explain": "A longer pendulum takes longer to swing, but your 0.1 s error stays the same. It is a smaller part of a longer time, so the percentage uncertainty falls, from about 6.0% to 4.5%. Timing ten swings together would cut it ten times more.",
+    "look": "A pendulum swings to and fro. Suppose you time one swing by hand and are wrong by 0.1 s. The reading under the model shows that error as a percentage of the period.",
     "output": "pctErr",
-    "caption": "A 0.1 s timing error matters less for a long swing. Timing 10 swings shrinks it further.",
+    "caption": "The same 0.1 s error is a smaller share of a longer swing.",
     "from": 0.7,
     "to": 1.25
   },
   "investigation": {
-    "question": "How does the uncertainty in a pendulum's period depend on how many swings you time?",
-    "independent": "Number of swings timed",
-    "dependent": "Uncertainty in the period (s): half the range of five repeats, divided by the number of swings",
+    "question": "Does counting backwards aloud slow your reactions, and are you sure?",
+    "independent": "What you are doing: sitting quietly, or counting backwards from 100 in threes",
+    "dependent": "Distance the ruler falls before you catch it (cm)",
     "controlled": [
-      "Same pendulum and length",
-      "Same person timing",
-      "Small swings, released the same way"
+      "The same hand, the same person dropping",
+      "Your fingers the same distance apart, level with the zero mark",
+      "The order mixed up: some quiet tries, then some counting, then swap"
     ],
     "method": [
-      "Set up a pendulum about 0.5 m long.",
-      "Time 1 swing, five times. Then time 2 swings five times, then 5, 10 and 20.",
-      "For each, find half the range of the five timings, then divide by the number of swings to get the uncertainty in one period.",
-      "Record the number of swings and the uncertainty in the period."
+      "Ask a friend to hold a 30 cm ruler upright, with its zero level with your open finger and thumb.",
+      "Your friend waits a few seconds, a different time each try, then lets go without warning. Catch the ruler, and read the distance at your thumb.",
+      "Do ten quiet tries and ten while counting backwards, in a mixed order.",
+      "Find the mean and half the range for each."
     ],
-    "safety": "Keep swings small and the area clear.",
+    "safety": "Use a light ruler with no sharp edges, and sit down so that it can't land on your feet.",
     "columns": [
       {
-        "name": "Number of swings",
+        "name": "Try",
         "unit": ""
       },
       {
-        "name": "Uncertainty in period",
-        "unit": "s"
+        "name": "Distance, quiet",
+        "unit": "cm"
+      },
+      {
+        "name": "Distance, counting",
+        "unit": "cm"
       }
     ],
-    "analysis": "Fit a power law. If your reaction-time error stays about the same whatever you time, the uncertainty in each period should fall as $1/n$: an exponent close to $-1$. This is why scientists time many swings.",
-    "sensorLab": "pendulum"
+    "analysis": "Write each result as mean ± half the range. Do the two ranges overlap? If they do, be careful what you claim. Turn each mean into a time with $t = \\sqrt{2s/g}$. Then evaluate the test: which error was biggest, and what would you change?",
+    "sample": [
+      [
+        1,
+        18.2,
+        24.1
+      ],
+      [
+        2,
+        21.0,
+        27.5
+      ],
+      [
+        3,
+        16.5,
+        22.8
+      ],
+      [
+        4,
+        19.4,
+        26.0
+      ],
+      [
+        5,
+        17.8,
+        25.2
+      ],
+      [
+        6,
+        20.3,
+        28.3
+      ],
+      [
+        7,
+        15.9,
+        21.9
+      ],
+      [
+        8,
+        18.8,
+        24.7
+      ],
+      [
+        9,
+        19.9,
+        26.6
+      ],
+      [
+        10,
+        17.2,
+        23.9
+      ]
+    ]
   },
   "vocabulary": [
     [
-      "Uncertainty",
-      "The range within which the true value probably lies, written as ± a value."
-    ],
-    [
       "Random error",
-      "Unpredictable scatter of readings either side of the true value."
+      "An error that scatters readings both ways."
     ],
     [
       "Systematic error",
-      "An error that shifts every reading in the same direction."
+      "An error that shifts every reading the same way."
     ],
     [
-      "Zero error",
-      "A non-zero reading when the true value is zero."
+      "Uncertainty",
+      "How far the true value may be from your result; about half the range."
     ],
     [
-      "Percentage uncertainty",
-      "Uncertainty as a percentage of the measured value."
+      "Precise",
+      "Close to each other."
     ],
     [
-      "Significant figures",
-      "The meaningful digits in a number, set by the precision of the measurement."
+      "Accurate",
+      "Close to the true value."
+    ],
+    [
+      "Valid",
+      "Really tests the question asked, with only one variable changed."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why timing 10 swings of a pendulum is better than timing just one.",
-    "a": "Asha: \"My reaction-time error (around 0.1 s) happens at the start and the stop whatever I time. Spreading it over 10 swings makes the uncertainty in each period about ten times smaller.\"",
-    "b": "Ben: \"Timing 10 swings removes reaction time completely.\"",
+    "situation": "Two students explain why timing 10 swings of a pendulum is better than timing one.",
+    "a": "Asha: “My reaction-time error is about the same whatever I time. Sharing it between 10 swings makes the error in each period about ten times smaller.”",
+    "b": "Ben: “If you time 10 swings, your reaction time doesn't come into it at all.”",
     "better": "a",
-    "why": "Asha is right. The reaction-time error is still there, but it becomes a much smaller fraction of a longer measured time.",
+    "why": "Asha is right. The reaction-time error is still there at the start and the stop, but it is a much smaller share of a longer time.",
     "misconception": "Repeating a measurement gets rid of all errors."
   },
   "puzzle": {
-    "question": "Around 240 BC, Eratosthenes estimated Earth's circumference as 360/7.2 times the distance between two cities (about 800 km), using the Sun's angle of 7.2°. If his angle was uncertain by ±0.2° and his distance by ±50 km, what range of answers is possible? The true value is about 40 000 km.",
-    "approach": "His estimate: $800 \\times 360/7.2 = 40\\,000$ km. Percentage uncertainties: angle $0.2/7.2 \\approx 2.8\\%$, distance $50/800 \\approx 6.3\\%$, so about 9% in total, roughly ±3600 km. His answer could be anywhere from about 36 000 to 44 000 km, and the true value lies inside that range. A brilliant measurement with a stick and a shadow."
+    "question": "About 2250 years ago Eratosthenes worked out the distance round the Earth. At noon the Sun was overhead in one city and 7.2° away from overhead in another, 800 km to the north. What did he get? If his angle was uncertain by 0.2°, how uncertain was his answer?",
+    "approach": "7.2° is $7.2/360 = 1/50$ of a full circle, so the Earth is $50 \\times 800 = 40\\,000$ km round: remarkably close to the true value. An uncertainty of 0.2° in 7.2° is about 3%, or 1100 km either way. So the angle alone puts the answer between about 39 000 and 41 000 km. The distance between the cities had an uncertainty too, which would widen the range."
+  },
+  "focus": "practical skills",
+  "toolkit": {
+    "skill": "Errors and uncertainty",
+    "text": "Ask three things of every result. How much do my repeats **scatter**? Half their range is the uncertainty. Could something push them all the **same way**? Check the zero and the method. Which measurement is the **weakest link**? Compare percentage uncertainties, and improve the biggest one first."
   }
 }

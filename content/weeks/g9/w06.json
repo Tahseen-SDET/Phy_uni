@@ -1,0 +1,7441 @@
+{
+  "id": "g9-t2",
+  "year": "g9",
+  "week": 6,
+  "title": "Measuring instruments: vernier callipers, screw gauge, timing a pendulum",
+  "unit": "Measurement, vectors and circular motion",
+  "code": "T2",
+  "sim": "pendulum",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "meth.instruments"
+  ],
+  "prerequisites": [
+    "meth.units",
+    "meth.measure"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can find an instrument's least count, read it to half a division, and avoid parallax and zero error."
+    },
+    {
+      "id": "o2",
+      "text": "I can read vernier callipers and correct the reading for a zero error."
+    },
+    {
+      "id": "o3",
+      "text": "I can read a screw gauge and correct the reading for a zero error."
+    },
+    {
+      "id": "o4",
+      "text": "I can time a pendulum's swings well and find its period."
+    }
+  ],
+  "hook": {
+    "question": "How thick is one sheet of this week's homework paper? Your ruler's smallest division is 1 mm, and a sheet is far thinner than that. Can you still find out, with only the ruler?",
+    "reveal": "Yes: measure many sheets at once. If 200 sheets make a pile 21 mm thick, one sheet is $21/200 \\approx 0.10$ mm. Any error in reading the ruler is shared between 200 sheets. The same trick, measuring many and dividing, gives an accurate time for one swing of a pendulum. For a single sheet you would need a finer instrument, such as a screw gauge."
+  },
+  "coreIdea": "An instrument's **least count** is the smallest amount its scale can show: 1 mm for a ruler, 0.1 mm for vernier callipers and 0.01 mm for a screw gauge. To read a vernier, add the main scale to the vernier mark that lines up; to read a screw gauge, add the sleeve to the thimble. Check for a **zero error** first, and subtract it from every reading. To measure something small, such as one swing's time, measure many and divide.",
+  "explanation": [
+    "Least count = the value of the smallest division.",
+    "Read at eye level, to the nearest half division if the divisions are wide enough.",
+    "True value = reading − zero error (with its sign).",
+    "Vernier: main scale before the 0, plus the mark that lines up × 0.01 cm.",
+    "Screw gauge: sleeve, including half millimetres, plus thimble × 0.01 mm.",
+    "Small things: measure many and divide."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{true value} = \\text{reading} - \\text{zero error}",
+      "meaning": "Keep the zero error's sign: minus a negative is a plus."
+    },
+    {
+      "tex": "T = \\dfrac{\\text{time for } n \\text{ swings}}{n}",
+      "meaning": "The period, the time for one complete swing."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A reading is as accurate as the smallest digit the instrument shows.",
+      "whyWrong": "A stopwatch showing 1.43 s isn't good to 0.01 s if your thumb is 0.2 s late. The way you measure matters as much as the display."
+    },
+    {
+      "id": "m2",
+      "claim": "You can get rid of a zero error by taking more readings.",
+      "whyWrong": "Every reading has the same zero error, so the mean has it too. Subtract it instead."
+    },
+    {
+      "id": "m3",
+      "claim": "On a screw gauge you read only the whole millimetres on the sleeve.",
+      "whyWrong": "The marks below the line show half millimetres. Miss one and your reading is 0.5 mm too small."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Least count, parallax and zero error",
+      "text": "The **least count** of an instrument is the value of its smallest division. If a scale has 10 divisions between 20 mL and 40 mL, each is worth 2 mL. When the divisions are wide enough, read to the nearest *half* division. Look straight at the mark: from an angle the reading shifts, which is called **parallax** error. And check what the instrument reads when it should read zero. A balance that shows 2 g with nothing on it has a **zero error** of +2 g, and every reading is 2 g too big. Repeating won't help; subtracting the zero error will."
+    },
+    {
+      "heading": "Vernier callipers",
+      "text": "Callipers hold an object between their **outer jaws**. The smaller **inner jaws** open out to measure the inside of a tube, and the **depth rod** measures how deep a hole is. A second scale, the **vernier**, slides along the main scale and measures fractions of a millimetre. On a common type, 10 vernier divisions are as long as 9 mm, so each is 0.1 mm shorter than a main-scale division. The least count is that difference: 0.1 mm, or 0.01 cm.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.4,
+          -0.6,
+          15.4,
+          8.6
+        ],
+        "items": [
+          {
+            "box": [
+              0.6,
+              4.6,
+              12.6,
+              1.1
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0.6,
+                4.6
+              ],
+              [
+                0.6,
+                0.6
+              ],
+              [
+                1.5,
+                0.6
+              ],
+              [
+                2.0,
+                2.0
+              ],
+              [
+                2.0,
+                4.6
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                0.9,
+                5.7
+              ],
+              [
+                1.9,
+                7.6
+              ],
+              [
+                2.0,
+                5.7
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "box": [
+              4.4,
+              3.7,
+              4.4,
+              0.9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                4.4,
+                3.7
+              ],
+              [
+                4.4,
+                2.0
+              ],
+              [
+                4.9,
+                0.6
+              ],
+              [
+                5.8,
+                0.6
+              ],
+              [
+                5.8,
+                3.7
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                4.4,
+                5.7
+              ],
+              [
+                4.5,
+                7.6
+              ],
+              [
+                5.5,
+                5.7
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "circle": [
+              3.2,
+              2.9,
+              1.2
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                13.2,
+                5.0
+              ],
+              [
+                14.8,
+                5.0
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "object",
+            "at": [
+              3.2,
+              2.7
+            ],
+            "c": 3,
+            "size": 11
+          },
+          {
+            "text": "outer jaws",
+            "at": [
+              3.2,
+              -0.2
+            ],
+            "c": 4
+          },
+          {
+            "text": "inner jaws",
+            "at": [
+              3.2,
+              8.0
+            ],
+            "c": 4
+          },
+          {
+            "text": "main scale",
+            "at": [
+              10.6,
+              6.3
+            ],
+            "c": 4
+          },
+          {
+            "text": "vernier scale",
+            "at": [
+              6.2,
+              2.9
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "depth rod",
+            "at": [
+              15.0,
+              4.0
+            ],
+            "c": 2,
+            "anchor": "end"
+          }
+        ],
+        "alt": "Vernier callipers holding a round object between the outer jaws. Smaller inner jaws point up, the main scale runs along the bar, the vernier scale slides under it, and a thin depth rod sticks out at the far end.",
+        "caption": "The outer jaws grip the object; the vernier slides along the main scale.",
+        "w": 340,
+        "h": 200
+      }
+    },
+    {
+      "heading": "Reading a vernier",
+      "text": "First, read the main scale just before the vernier's 0. Then find the vernier mark that lines up exactly with any main-scale mark, and count it as hundredths of a centimetre. If the 0 is just past 2.3 cm and mark 6 lines up, the reading is $2.3 + 6 \\times 0.01 = 2.36$ cm. If the jaws don't read zero when closed, subtract that zero error from every reading, with its sign.",
+      "explore": {
+        "params": [
+          {
+            "id": "x",
+            "label": "Jaws open by",
+            "min": 1.0,
+            "max": 3.9,
+            "step": 0.01,
+            "value": 2.36,
+            "unit": "cm"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -0.3,
+            -4.4,
+            13.3,
+            3.1
+          ],
+          "items": [
+            {
+              "box": [
+                0,
+                0,
+                13,
+                3.0
+              ],
+              "c": 4
+            },
+            {
+              "box": [
+                "=(10*x-floor(10*x+0.000001))+0.4",
+                -2.9,
+                10.2,
+                2.9
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+0)-5*floor((floor(10*x+0.000001)-1+0)/5))"
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+0)-10*floor((floor(10*x+0.000001)-1+0)/10))"
+            },
+            {
+              "line": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+1)-5*floor((floor(10*x+0.000001)-1+1)/5))"
+            },
+            {
+              "line": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+1)-10*floor((floor(10*x+0.000001)-1+1)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+1)/10}",
+              "at": [
+                1,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+1)-10*floor((floor(10*x+0.000001)-1+1)/10))"
+            },
+            {
+              "line": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+2)-5*floor((floor(10*x+0.000001)-1+2)/5))"
+            },
+            {
+              "line": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+2)-10*floor((floor(10*x+0.000001)-1+2)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+2)/10}",
+              "at": [
+                2,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+2)-10*floor((floor(10*x+0.000001)-1+2)/10))"
+            },
+            {
+              "line": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+3)-5*floor((floor(10*x+0.000001)-1+3)/5))"
+            },
+            {
+              "line": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+3)-10*floor((floor(10*x+0.000001)-1+3)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+3)/10}",
+              "at": [
+                3,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+3)-10*floor((floor(10*x+0.000001)-1+3)/10))"
+            },
+            {
+              "line": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+4)-5*floor((floor(10*x+0.000001)-1+4)/5))"
+            },
+            {
+              "line": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+4)-10*floor((floor(10*x+0.000001)-1+4)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+4)/10}",
+              "at": [
+                4,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+4)-10*floor((floor(10*x+0.000001)-1+4)/10))"
+            },
+            {
+              "line": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+5)-5*floor((floor(10*x+0.000001)-1+5)/5))"
+            },
+            {
+              "line": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+5)-10*floor((floor(10*x+0.000001)-1+5)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+5)/10}",
+              "at": [
+                5,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+5)-10*floor((floor(10*x+0.000001)-1+5)/10))"
+            },
+            {
+              "line": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+6)-5*floor((floor(10*x+0.000001)-1+6)/5))"
+            },
+            {
+              "line": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+6)-10*floor((floor(10*x+0.000001)-1+6)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+6)/10}",
+              "at": [
+                6,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+6)-10*floor((floor(10*x+0.000001)-1+6)/10))"
+            },
+            {
+              "line": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+7)-5*floor((floor(10*x+0.000001)-1+7)/5))"
+            },
+            {
+              "line": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+7)-10*floor((floor(10*x+0.000001)-1+7)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+7)/10}",
+              "at": [
+                7,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+7)-10*floor((floor(10*x+0.000001)-1+7)/10))"
+            },
+            {
+              "line": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  8,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  8,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+8)-5*floor((floor(10*x+0.000001)-1+8)/5))"
+            },
+            {
+              "line": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  8,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+8)-10*floor((floor(10*x+0.000001)-1+8)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+8)/10}",
+              "at": [
+                8,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+8)-10*floor((floor(10*x+0.000001)-1+8)/10))"
+            },
+            {
+              "line": [
+                [
+                  9,
+                  0
+                ],
+                [
+                  9,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  9,
+                  0
+                ],
+                [
+                  9,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+9)-5*floor((floor(10*x+0.000001)-1+9)/5))"
+            },
+            {
+              "line": [
+                [
+                  9,
+                  0
+                ],
+                [
+                  9,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+9)-10*floor((floor(10*x+0.000001)-1+9)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+9)/10}",
+              "at": [
+                9,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+9)-10*floor((floor(10*x+0.000001)-1+9)/10))"
+            },
+            {
+              "line": [
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+10)-5*floor((floor(10*x+0.000001)-1+10)/5))"
+            },
+            {
+              "line": [
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+10)-10*floor((floor(10*x+0.000001)-1+10)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+10)/10}",
+              "at": [
+                10,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+10)-10*floor((floor(10*x+0.000001)-1+10)/10))"
+            },
+            {
+              "line": [
+                [
+                  11,
+                  0
+                ],
+                [
+                  11,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  11,
+                  0
+                ],
+                [
+                  11,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+11)-5*floor((floor(10*x+0.000001)-1+11)/5))"
+            },
+            {
+              "line": [
+                [
+                  11,
+                  0
+                ],
+                [
+                  11,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+11)-10*floor((floor(10*x+0.000001)-1+11)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+11)/10}",
+              "at": [
+                11,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+11)-10*floor((floor(10*x+0.000001)-1+11)/10))"
+            },
+            {
+              "line": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  12,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  12,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+12)-5*floor((floor(10*x+0.000001)-1+12)/5))"
+            },
+            {
+              "line": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  12,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+12)-10*floor((floor(10*x+0.000001)-1+12)/10))"
+            },
+            {
+              "text": "{(floor(10*x+0.000001)-1+12)/10}",
+              "at": [
+                12,
+                2.0
+              ],
+              "c": 4,
+              "show": "=0.5-((floor(10*x+0.000001)-1+12)-10*floor((floor(10*x+0.000001)-1+12)/10))"
+            },
+            {
+              "line": [
+                [
+                  13,
+                  0
+                ],
+                [
+                  13,
+                  0.8
+                ]
+              ],
+              "c": 4,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  13,
+                  0
+                ],
+                [
+                  13,
+                  1.2
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+13)-5*floor((floor(10*x+0.000001)-1+13)/5))"
+            },
+            {
+              "line": [
+                [
+                  13,
+                  0
+                ],
+                [
+                  13,
+                  1.7
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=0.5-((floor(10*x+0.000001)-1+13)-10*floor((floor(10*x+0.000001)-1+13)/10))"
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+0.0",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+0.0",
+                  -1.3
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "text": "0",
+              "at": [
+                "=(10*x-floor(10*x+0.000001))+1+0.0",
+                -2.4
+              ],
+              "c": 1
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+0.9",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+0.9",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+1.8",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+1.8",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+2.7",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+2.7",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+3.6",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+3.6",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+4.5",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+4.5",
+                  -1.3
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "text": "5",
+              "at": [
+                "=(10*x-floor(10*x+0.000001))+1+4.5",
+                -2.4
+              ],
+              "c": 1
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+5.4",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+5.4",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+6.3",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+6.3",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+7.2",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+7.2",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+8.1",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+8.1",
+                  -0.8
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+9.0",
+                  0
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+9.0",
+                  -1.3
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "text": "10",
+              "at": [
+                "=(10*x-floor(10*x+0.000001))+1+9.0",
+                -2.4
+              ],
+              "c": 1
+            },
+            {
+              "arrow": [
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+0.9*round(10*(10*x-floor(10*x+0.000001)))",
+                  -4.3
+                ],
+                [
+                  "=(10*x-floor(10*x+0.000001))+1+0.9*round(10*(10*x-floor(10*x+0.000001)))",
+                  -3.0
+                ]
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "An enlarged vernier. The main scale is above and the vernier scale below; an arrow points to the vernier mark that lines up with a main-scale mark.",
+          "stretch": true,
+          "w": 340,
+          "h": 145
+        },
+        "readout": [
+          {
+            "label": "Main scale, just before the vernier's 0",
+            "expr": "floor(10*x+0.000001)/10",
+            "unit": "cm"
+          },
+          {
+            "label": "Vernier mark that lines up",
+            "expr": "round(10*(10*x-floor(10*x+0.000001)))"
+          },
+          {
+            "label": "Reading",
+            "expr": "floor(10*x+0.000001)/10+round(10*(10*x-floor(10*x+0.000001)))*0.01",
+            "unit": "cm"
+          }
+        ],
+        "title": "Read a vernier",
+        "text": "Slide the jaws open. The arrow shows which vernier mark lines up; try to read the scale before you look at the numbers."
+      }
+    },
+    {
+      "heading": "The screw gauge",
+      "text": "A **screw gauge**, or micrometer, turns a screw to close a small gap. One full turn of its **thimble** moves the screw 0.5 mm, and the thimble's edge has 50 divisions, so each is worth $0.5/50 = 0.01$ mm. Read the **sleeve** first, *including any half-millimetre mark that shows* below the line. Then add the thimble division on the line. Turn it gently with the small ratchet at the end until it clicks, so that you never squash the object.",
+      "explore": {
+        "params": [
+          {
+            "id": "r",
+            "label": "Gap",
+            "min": 0,
+            "max": 9.99,
+            "step": 0.01,
+            "value": 5.78,
+            "unit": "mm"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -1.1,
+            -7.2,
+            14.6,
+            7.2
+          ],
+          "items": [
+            {
+              "box": [
+                -0.9,
+                -4.4,
+                "=r+0.9",
+                8.8
+              ],
+              "c": 4
+            },
+            {
+              "line": [
+                [
+                  -0.9,
+                  0
+                ],
+                [
+                  "=r",
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-0+0.0001"
+            },
+            {
+              "line": [
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-0.5+0.0001"
+            },
+            {
+              "text": "0",
+              "at": [
+                0,
+                2.5
+              ],
+              "c": 4,
+              "show": "=r-0-0.35"
+            },
+            {
+              "line": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-1+0.0001"
+            },
+            {
+              "line": [
+                [
+                  1.5,
+                  0
+                ],
+                [
+                  1.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-1.5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-2+0.0001"
+            },
+            {
+              "line": [
+                [
+                  2.5,
+                  0
+                ],
+                [
+                  2.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-2.5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-3+0.0001"
+            },
+            {
+              "line": [
+                [
+                  3.5,
+                  0
+                ],
+                [
+                  3.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-3.5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-4+0.0001"
+            },
+            {
+              "line": [
+                [
+                  4.5,
+                  0
+                ],
+                [
+                  4.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-4.5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  5.5,
+                  0
+                ],
+                [
+                  5.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-5.5+0.0001"
+            },
+            {
+              "text": "5",
+              "at": [
+                5,
+                2.5
+              ],
+              "c": 4,
+              "show": "=r-5-0.35"
+            },
+            {
+              "line": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-6+0.0001"
+            },
+            {
+              "line": [
+                [
+                  6.5,
+                  0
+                ],
+                [
+                  6.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-6.5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-7+0.0001"
+            },
+            {
+              "line": [
+                [
+                  7.5,
+                  0
+                ],
+                [
+                  7.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-7.5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  8,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-8+0.0001"
+            },
+            {
+              "line": [
+                [
+                  8.5,
+                  0
+                ],
+                [
+                  8.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-8.5+0.0001"
+            },
+            {
+              "line": [
+                [
+                  9,
+                  0
+                ],
+                [
+                  9,
+                  1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-9+0.0001"
+            },
+            {
+              "line": [
+                [
+                  9.5,
+                  0
+                ],
+                [
+                  9.5,
+                  -1.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "show": "=r-9.5+0.0001"
+            },
+            {
+              "box": [
+                "=r",
+                -7,
+                4.2,
+                14
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -6
+                ],
+                [
+                  "=r+0.8",
+                  -6
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -6
+                ],
+                [
+                  "=r+1.4",
+                  -6
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+-6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6)/50))}",
+              "at": [
+                "=r+2.3",
+                -6.4
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-6)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -5
+                ],
+                [
+                  "=r+0.8",
+                  -5
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -5
+                ],
+                [
+                  "=r+1.4",
+                  -5
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+-5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5)/50))}",
+              "at": [
+                "=r+2.3",
+                -5.4
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-5)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -4
+                ],
+                [
+                  "=r+0.8",
+                  -4
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -4
+                ],
+                [
+                  "=r+1.4",
+                  -4
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+-4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4)/50))}",
+              "at": [
+                "=r+2.3",
+                -4.4
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-4)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -3
+                ],
+                [
+                  "=r+0.8",
+                  -3
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -3
+                ],
+                [
+                  "=r+1.4",
+                  -3
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+-3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3)/50))}",
+              "at": [
+                "=r+2.3",
+                -3.4
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-3)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -2
+                ],
+                [
+                  "=r+0.8",
+                  -2
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -2
+                ],
+                [
+                  "=r+1.4",
+                  -2
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+-2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2)/50))}",
+              "at": [
+                "=r+2.3",
+                -2.4
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-2)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -1
+                ],
+                [
+                  "=r+0.8",
+                  -1
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  -1
+                ],
+                [
+                  "=r+1.4",
+                  -1
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+-1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1)/50))}",
+              "at": [
+                "=r+2.3",
+                -1.4
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+-1)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  0
+                ],
+                [
+                  "=r+0.8",
+                  0
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  0
+                ],
+                [
+                  "=r+1.4",
+                  0
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+0-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+0)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+0-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+0)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+0-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+0)/50))}",
+              "at": [
+                "=r+2.3",
+                -0.4
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+0-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+0)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+0-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+0)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  1
+                ],
+                [
+                  "=r+0.8",
+                  1
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  1
+                ],
+                [
+                  "=r+1.4",
+                  1
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+1)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+1)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+1)/50))}",
+              "at": [
+                "=r+2.3",
+                0.6
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+1)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+1-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+1)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  2
+                ],
+                [
+                  "=r+0.8",
+                  2
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  2
+                ],
+                [
+                  "=r+1.4",
+                  2
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+2)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+2)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+2)/50))}",
+              "at": [
+                "=r+2.3",
+                1.6
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+2)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+2-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+2)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  3
+                ],
+                [
+                  "=r+0.8",
+                  3
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  3
+                ],
+                [
+                  "=r+1.4",
+                  3
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+3)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+3)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+3)/50))}",
+              "at": [
+                "=r+2.3",
+                2.6
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+3)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+3-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+3)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  4
+                ],
+                [
+                  "=r+0.8",
+                  4
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  4
+                ],
+                [
+                  "=r+1.4",
+                  4
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+4)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+4)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+4)/50))}",
+              "at": [
+                "=r+2.3",
+                3.6
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+4)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+4-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+4)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  5
+                ],
+                [
+                  "=r+0.8",
+                  5
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  5
+                ],
+                [
+                  "=r+1.4",
+                  5
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+5)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+5)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+5)/50))}",
+              "at": [
+                "=r+2.3",
+                4.6
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+5)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+5-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+5)/50))/5))"
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  6
+                ],
+                [
+                  "=r+0.8",
+                  6
+                ]
+              ],
+              "c": 1,
+              "w": 1.6
+            },
+            {
+              "line": [
+                [
+                  "=r",
+                  6
+                ],
+                [
+                  "=r+1.4",
+                  6
+                ]
+              ],
+              "c": 1,
+              "w": 1.6,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+6)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+6)/50))/5))"
+            },
+            {
+              "text": "{(round(100*(r-0.5*floor(r/0.5+0.000001)))+6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+6)/50))}",
+              "at": [
+                "=r+2.3",
+                5.6
+              ],
+              "c": 1,
+              "show": "=0.5-((round(100*(r-0.5*floor(r/0.5+0.000001)))+6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+6)/50))-5*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+6-50*floor((round(100*(r-0.5*floor(r/0.5+0.000001)))+6)/50))/5))"
+            }
+          ],
+          "alt": "An enlarged screw gauge. As the gap opens, the thimble moves along the sleeve and turns, so its scale runs past the sleeve's line.",
+          "stretch": true,
+          "w": 330,
+          "h": 190
+        },
+        "readout": [
+          {
+            "label": "Sleeve",
+            "expr": "0.5*floor(r/0.5+0.000001)",
+            "unit": "mm"
+          },
+          {
+            "label": "Thimble division on the line",
+            "expr": "round(100*(r-0.5*floor(r/0.5+0.000001)))"
+          },
+          {
+            "label": "Reading",
+            "expr": "0.5*floor(r/0.5+0.000001)+0.01*round(100*(r-0.5*floor(r/0.5+0.000001)))",
+            "unit": "mm"
+          }
+        ],
+        "title": "Read a screw gauge",
+        "text": "Open the gap slowly and watch: after 50 thimble divisions the next half-millimetre mark appears."
+      }
+    },
+    {
+      "heading": "Timing a pendulum",
+      "text": "A stopwatch may show hundredths of a second, but you can't press the button that precisely: your reaction time is about 0.2 s. So don't time one swing. Time 20 and divide by 20, and the error in each swing becomes 20 times smaller. One **complete swing** is there *and* back. Start and stop as the bob passes its lowest point, where it moves fastest and is easiest to time. Do it three times, and take the mean."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Reading a vernier",
+      "situation": "What do these callipers read?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Read the main scale before the vernier's 0, then find the mark that lines up."
+        },
+        {
+          "kind": "choose",
+          "text": "The vernier's 0 is just past the first small mark after 2 cm: 2.1 cm."
+        },
+        {
+          "kind": "choose",
+          "text": "Vernier mark 7 lines up with a main-scale mark: $7 \\times 0.01 = 0.07$ cm."
+        },
+        {
+          "kind": "solve",
+          "text": "$2.1 + 0.07 = 2.17$ cm."
+        },
+        {
+          "kind": "check",
+          "text": "The 0 is a little over half-way between 2.1 and 2.2, which fits 2.17."
+        }
+      ],
+      "answer": "2.17 cm",
+      "commonSlip": "Reading the main scale at the mark that lines up, instead of at the vernier's 0.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.3,
+          -4.4,
+          13.3,
+          3.1
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              13,
+              3.0
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              1.1,
+              -2.9,
+              10.2,
+              2.9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1.2
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9,
+                0
+              ],
+              [
+                9,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "3",
+            "at": [
+              10,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                12,
+                0
+              ],
+              [
+                12,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                13,
+                0
+              ],
+              [
+                13,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.7,
+                0
+              ],
+              [
+                1.7,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              1.7,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                2.6,
+                0
+              ],
+              [
+                2.6,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.5,
+                0
+              ],
+              [
+                3.5,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.4,
+                0
+              ],
+              [
+                4.4,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5.3,
+                0
+              ],
+              [
+                5.3,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.2,
+                0
+              ],
+              [
+                6.2,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              6.2,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                7.1,
+                0
+              ],
+              [
+                7.1,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8.0,
+                0
+              ],
+              [
+                8.0,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8.9,
+                0
+              ],
+              [
+                8.9,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9.8,
+                0
+              ],
+              [
+                9.8,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10.7,
+                0
+              ],
+              [
+                10.7,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "10",
+            "at": [
+              10.7,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                8.0,
+                -4.3
+              ],
+              [
+                8.0,
+                -3.0
+              ]
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "An enlarged vernier. The vernier's 0 is just past the 2.1 cm mark of the main scale, and vernier mark 7 lines up with a main-scale mark.",
+        "stretch": true,
+        "w": 340,
+        "h": 140
+      }
+    },
+    {
+      "title": "Correcting a zero error",
+      "situation": "With its jaws closed, a pair of callipers reads +0.03 cm. A coin's diameter reads 2.46 cm. What is its true diameter?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "True value = reading − zero error."
+        },
+        {
+          "kind": "choose",
+          "text": "The zero error is +0.03 cm, so every reading is 0.03 cm too big."
+        },
+        {
+          "kind": "solve",
+          "text": "$2.46 - 0.03 = 2.43$ cm."
+        },
+        {
+          "kind": "check",
+          "text": "The instrument reads too much, so the true value should be smaller. It is."
+        }
+      ],
+      "answer": "2.43 cm",
+      "commonSlip": "Adding the zero error instead of subtracting it."
+    },
+    {
+      "title": "Reading a screw gauge",
+      "situation": "What does this screw gauge read? With its gap closed it reads −0.02 mm. What is the true thickness?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Add the sleeve and the thimble, then correct for the zero error."
+        },
+        {
+          "kind": "choose",
+          "text": "Sleeve: 4 mm above the line, and one more half-millimetre mark below it: 4.5 mm."
+        },
+        {
+          "kind": "choose",
+          "text": "Thimble: division 23 is on the line: $23 \\times 0.01 = 0.23$ mm."
+        },
+        {
+          "kind": "solve",
+          "text": "Reading $= 4.73$ mm. True thickness $= 4.73 - (-0.02) = 4.75$ mm."
+        },
+        {
+          "kind": "check",
+          "text": "It reads too little when closed, so the true value should be bigger. It is."
+        }
+      ],
+      "answer": "4.73 mm; true thickness 4.75 mm",
+      "commonSlip": "Missing the half-millimetre mark and reading 4.23 mm.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1.1,
+          -7.2,
+          14.6,
+          7.2
+        ],
+        "items": [
+          {
+            "box": [
+              -0.9,
+              -4.4,
+              5.63,
+              8.8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                -0.9,
+                0
+              ],
+              [
+                4.73,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              0,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0.5,
+                0
+              ],
+              [
+                0.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.5,
+                0
+              ],
+              [
+                1.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2.5,
+                0
+              ],
+              [
+                2.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.5,
+                0
+              ],
+              [
+                3.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.5,
+                0
+              ],
+              [
+                4.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "box": [
+              4.73,
+              -7,
+              4.2,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                4.73,
+                -6
+              ],
+              [
+                5.53,
+                -6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                -5
+              ],
+              [
+                5.53,
+                -5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                -4
+              ],
+              [
+                5.53,
+                -4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                -3
+              ],
+              [
+                6.13,
+                -3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "20",
+            "at": [
+              7.03,
+              -3.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                4.73,
+                -2
+              ],
+              [
+                5.53,
+                -2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                -1
+              ],
+              [
+                5.53,
+                -1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                0
+              ],
+              [
+                5.53,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                1
+              ],
+              [
+                5.53,
+                1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                2
+              ],
+              [
+                6.13,
+                2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "25",
+            "at": [
+              7.03,
+              1.6
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                4.73,
+                3
+              ],
+              [
+                5.53,
+                3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                4
+              ],
+              [
+                5.53,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                5
+              ],
+              [
+                5.53,
+                5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.73,
+                6
+              ],
+              [
+                5.53,
+                6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          }
+        ],
+        "alt": "An enlarged screw gauge. The last millimetre mark showing on the sleeve is 4, and one half-millimetre mark shows after it. Thimble division 23 is on the sleeve's line.",
+        "stretch": true,
+        "w": 330,
+        "h": 190
+      }
+    },
+    {
+      "title": "The period of a pendulum",
+      "situation": "Three timings of 20 complete swings are 28.4 s, 28.6 s and 28.2 s. What is the period?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the mean time for 20 swings, then divide by 20."
+        },
+        {
+          "kind": "choose",
+          "text": "Mean $= (28.4 + 28.6 + 28.2)/3 = 28.4$ s."
+        },
+        {
+          "kind": "solve",
+          "text": "$T = 28.4/20 = 1.42$ s."
+        },
+        {
+          "kind": "check",
+          "text": "About a second and a half for a swing there and back: right for a pendulum half a metre long."
+        }
+      ],
+      "answer": "1.42 s",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-t2-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "meth.instruments",
+          "outcome": "o4",
+          "prompt": "Finish the calculation: what is the period?",
+          "answer": {
+            "value": 1.42,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "28.4/20",
+          "hints": [
+            "28.4 s is the time for 20 swings.",
+            "Divide by 20.",
+            "$28.4/20$.",
+            "1.42 s."
+          ],
+          "solution": "$28.4/20 = 1.42$ s."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-t2-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "A measuring cylinder has 10 divisions between its 20 mL and 40 mL marks. What is its least count?",
+      "answer": {
+        "value": 2,
+        "unit": "mL",
+        "tolerance": 0.02
+      },
+      "check": "(40-20)/10",
+      "hints": [
+        "Least count = the value of one division.",
+        "The 10 divisions cover $40 - 20 = 20$ mL.",
+        "$20/10$.",
+        "2 mL."
+      ],
+      "solution": "$20/10 = 2$ mL.",
+      "day": 1
+    },
+    {
+      "id": "g9-t2-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "In the same cylinder, the water's surface is half-way between the 26 mL and 28 mL marks. What is the volume?",
+      "answer": {
+        "value": 27,
+        "unit": "mL",
+        "tolerance": 0.02
+      },
+      "check": "(26+28)/2",
+      "hints": [
+        "You can read to half a division.",
+        "Half a division is 1 mL.",
+        "$26 + 1$.",
+        "27 mL."
+      ],
+      "solution": "Half a division past 26 mL: 27 mL.",
+      "day": 1
+    },
+    {
+      "id": "g9-t2-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "Where should your eye be when you read the level of water in a measuring cylinder?",
+      "options": [
+        {
+          "text": "Level with the water's surface, looking straight across",
+          "correct": true,
+          "feedback": "Yes: that avoids parallax error."
+        },
+        {
+          "text": "Above it, looking down, so that you can see all of it",
+          "feedback": "From above, the surface seems to line up with a different mark."
+        },
+        {
+          "text": "Below it, looking up, so that the light comes through",
+          "feedback": "From below the reading shifts the other way."
+        },
+        {
+          "text": "Anywhere you like, because the scale doesn't move",
+          "feedback": "The scale doesn't move, but where the surface seems to be does."
+        }
+      ],
+      "hints": [
+        "What happens to the reading if you look from an angle?",
+        "It shifts: parallax error.",
+        "How do you avoid it?",
+        "Look straight across, at eye level."
+      ],
+      "solution": "Level with the surface, looking straight across.",
+      "day": 1
+    },
+    {
+      "id": "g9-t2-p4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "You need the inside diameter of a test tube, to a tenth of a millimetre. Which instrument should you use?",
+      "options": [
+        {
+          "text": "Vernier callipers, with their inner jaws",
+          "correct": true,
+          "feedback": "Yes: the inner jaws open against the inside walls."
+        },
+        {
+          "text": "A screw gauge, with its ratchet",
+          "feedback": "A screw gauge grips the outside of small things. It can't go inside a tube."
+        },
+        {
+          "text": "A 30 cm ruler, held across the top",
+          "feedback": "Its least count is only 1 mm."
+        },
+        {
+          "text": "A measuring tape, wrapped round it",
+          "feedback": "That gives the distance round the outside."
+        }
+      ],
+      "hints": [
+        "Which instruments can show a tenth of a millimetre?",
+        "Callipers and a screw gauge.",
+        "Which one can measure the inside of something?",
+        "Callipers have inner jaws for this."
+      ],
+      "solution": "Vernier callipers: their inner jaws measure inside diameters, to 0.1 mm.",
+      "day": 1
+    },
+    {
+      "id": "g9-t2-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "Arjun weighs an apple on a balance that reads 2 g when it is empty. Which line is wrong?",
+      "lines": [
+        "The balance has a zero error of +2 g.",
+        "With the apple on it, the balance reads 148 g.",
+        "The true mass is $148 + 2 = 150$ g.",
+        "All his other readings need the same correction."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 should subtract. The balance reads 2 g too much, so the apple's mass is $148 - 2 = 146$ g.",
+      "hints": [
+        "Does the balance read too much or too little?",
+        "Too much, by 2 g.",
+        "So is the true mass more or less than 148 g?",
+        "Less: $148 - 2 = 146$ g, so line 3 is wrong."
+      ],
+      "solution": "Line 3: subtract the zero error, to get 146 g.",
+      "day": 1
+    },
+    {
+      "id": "g9-t2-p6",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "A thermometer has 5 divisions between 36 °C and 37 °C. What is its least count, in °C?",
+      "answer": {
+        "value": 0.2,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(37-36)/5",
+      "hints": [
+        "Five divisions cover 1 °C.",
+        "One division is $1/5$ of that.",
+        "0.2.",
+        "0.2 °C."
+      ],
+      "solution": "$1/5 = 0.2$ °C.",
+      "day": 1
+    },
+    {
+      "id": "g9-t2-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "On a finer pair of callipers, 50 vernier divisions are as long as 49 mm. The main scale reads 34 mm and vernier mark 27 lines up. What is the reading, in millimetres?",
+      "answer": {
+        "value": 34.54,
+        "unit": "mm",
+        "tolerance": 0.02
+      },
+      "check": "34+27*(1-49/50)",
+      "hints": [
+        "The least count is the difference between a main division and a vernier division.",
+        "$1 - 49/50 = 0.02$ mm.",
+        "Vernier part: $27 \\times 0.02 = 0.54$ mm.",
+        "$34 + 0.54 = 34.54$ mm."
+      ],
+      "solution": "Least count 0.02 mm, so $34 + 27 \\times 0.02 = 34.54$ mm.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-t2-p8",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "What do these callipers read, in centimetres?",
+      "answer": {
+        "value": 1.14,
+        "unit": "cm",
+        "tolerance": 0.003,
+        "exact": true
+      },
+      "check": "1.1+0.04",
+      "hints": [
+        "Read the main scale just before the vernier's 0.",
+        "It is just past the first small mark after 1 cm: 1.1 cm.",
+        "Vernier mark 4 lines up: add 0.04 cm.",
+        "1.14 cm."
+      ],
+      "solution": "$1.1 + 4 \\times 0.01 = 1.14$ cm.",
+      "day": 2,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.3,
+          -3.1,
+          13.3,
+          3.1
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              13,
+              3.0
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              0.8,
+              -2.9,
+              10.2,
+              2.9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1.2
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9,
+                0
+              ],
+              [
+                9,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "2",
+            "at": [
+              10,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                12,
+                0
+              ],
+              [
+                12,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                13,
+                0
+              ],
+              [
+                13,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.4,
+                0
+              ],
+              [
+                1.4,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              1.4,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                2.3,
+                0
+              ],
+              [
+                2.3,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.2,
+                0
+              ],
+              [
+                3.2,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.1,
+                0
+              ],
+              [
+                4.1,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5.0,
+                0
+              ],
+              [
+                5.0,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5.9,
+                0
+              ],
+              [
+                5.9,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              5.9,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                6.8,
+                0
+              ],
+              [
+                6.8,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.7,
+                0
+              ],
+              [
+                7.7,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8.6,
+                0
+              ],
+              [
+                8.6,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9.5,
+                0
+              ],
+              [
+                9.5,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10.4,
+                0
+              ],
+              [
+                10.4,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "10",
+            "at": [
+              10.4,
+              -2.4
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "An enlarged vernier. The vernier's 0 is just past the 1.1 cm mark of the main scale, and vernier mark 4 lines up with a main-scale mark.",
+        "stretch": true,
+        "w": 340,
+        "h": 125
+      }
+    },
+    {
+      "id": "g9-t2-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "What do these callipers read, in centimetres? Take care with the zeros.",
+      "answer": {
+        "value": 3.08,
+        "unit": "cm",
+        "tolerance": 0.003,
+        "exact": true
+      },
+      "check": "3.0+0.08",
+      "hints": [
+        "The vernier's 0 is just past the 3 cm mark, before the next small mark.",
+        "So the main scale reads 3.0 cm.",
+        "Vernier mark 8 lines up: add 0.08 cm.",
+        "3.08 cm, not 3.8 cm."
+      ],
+      "solution": "$3.0 + 8 \\times 0.01 = 3.08$ cm.",
+      "day": 2,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.3,
+          -3.1,
+          13.3,
+          3.1
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              13,
+              3.0
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              1.2,
+              -2.9,
+              10.2,
+              2.9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "3",
+            "at": [
+              1,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                1.2
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9,
+                0
+              ],
+              [
+                9,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "4",
+            "at": [
+              11,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                12,
+                0
+              ],
+              [
+                12,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                13,
+                0
+              ],
+              [
+                13,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.8,
+                0
+              ],
+              [
+                1.8,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              1.8,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                2.7,
+                0
+              ],
+              [
+                2.7,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.6,
+                0
+              ],
+              [
+                3.6,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.5,
+                0
+              ],
+              [
+                4.5,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5.4,
+                0
+              ],
+              [
+                5.4,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.3,
+                0
+              ],
+              [
+                6.3,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              6.3,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                7.2,
+                0
+              ],
+              [
+                7.2,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8.1,
+                0
+              ],
+              [
+                8.1,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9.0,
+                0
+              ],
+              [
+                9.0,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9.9,
+                0
+              ],
+              [
+                9.9,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10.8,
+                0
+              ],
+              [
+                10.8,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "10",
+            "at": [
+              10.8,
+              -2.4
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "An enlarged vernier. The vernier's 0 is just past the 3.0 cm mark of the main scale, and vernier mark 8 lines up with a main-scale mark.",
+        "stretch": true,
+        "w": 340,
+        "h": 125
+      }
+    },
+    {
+      "id": "g9-t2-p10",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "Closed callipers read +0.04 cm. A bolt's diameter reads 1.31 cm. What is its true diameter?",
+      "answer": {
+        "value": 1.27,
+        "unit": "cm",
+        "tolerance": 0.003,
+        "exact": true
+      },
+      "check": "1.31-0.04",
+      "hints": [
+        "True value = reading − zero error.",
+        "$1.31 - 0.04$.",
+        "1.27.",
+        "1.27 cm."
+      ],
+      "solution": "$1.31 - 0.04 = 1.27$ cm.",
+      "day": 2
+    },
+    {
+      "id": "g9-t2-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "These callipers' jaws are closed. What is their zero error?",
+      "options": [
+        {
+          "text": "+0.05 cm",
+          "correct": true,
+          "feedback": "Yes: the vernier's 0 is to the right of the main scale's 0, and mark 5 lines up."
+        },
+        {
+          "text": "−0.05 cm",
+          "feedback": "The vernier's 0 is to the *right* of the main scale's 0, so they read too much."
+        },
+        {
+          "text": "+0.5 cm",
+          "feedback": "Each vernier mark is worth 0.01 cm, not 0.1 cm."
+        },
+        {
+          "text": "No zero error",
+          "feedback": "The two zeros would line up."
+        }
+      ],
+      "hints": [
+        "Do the two zeros line up?",
+        "No: the vernier's 0 is a little to the right, so the error is positive.",
+        "Which vernier mark lines up?",
+        "Mark 5: +0.05 cm."
+      ],
+      "solution": "Mark 5 lines up, and the vernier's 0 is to the right: +0.05 cm.",
+      "day": 2,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.3,
+          -3.1,
+          13.3,
+          3.1
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              13,
+              3.0
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              0.9,
+              -2.9,
+              10.2,
+              2.9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              1,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                1.2
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9,
+                0
+              ],
+              [
+                9,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "1",
+            "at": [
+              11,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                12,
+                0
+              ],
+              [
+                12,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                13,
+                0
+              ],
+              [
+                13,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.5,
+                0
+              ],
+              [
+                1.5,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              1.5,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                2.4,
+                0
+              ],
+              [
+                2.4,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.3,
+                0
+              ],
+              [
+                3.3,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.2,
+                0
+              ],
+              [
+                4.2,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5.1,
+                0
+              ],
+              [
+                5.1,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.0,
+                0
+              ],
+              [
+                6.0,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              6.0,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                6.9,
+                0
+              ],
+              [
+                6.9,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.8,
+                0
+              ],
+              [
+                7.8,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8.7,
+                0
+              ],
+              [
+                8.7,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9.6,
+                0
+              ],
+              [
+                9.6,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10.5,
+                0
+              ],
+              [
+                10.5,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "10",
+            "at": [
+              10.5,
+              -2.4
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "An enlarged vernier. The vernier's 0 is just past the 0.0 cm mark of the main scale, and vernier mark 5 lines up with a main-scale mark.",
+        "stretch": true,
+        "w": 340,
+        "h": 125
+      }
+    },
+    {
+      "id": "g9-t2-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "Closed callipers read −0.03 cm. A tube's outside diameter reads 1.62 cm. What is its true diameter?",
+      "answer": {
+        "value": 1.65,
+        "unit": "cm",
+        "tolerance": 0.003,
+        "exact": true
+      },
+      "check": "1.62-(-0.03)",
+      "hints": [
+        "True value = reading − zero error.",
+        "$1.62 - (-0.03)$.",
+        "Minus a negative is a plus.",
+        "1.65 cm."
+      ],
+      "solution": "$1.62 - (-0.03) = 1.65$ cm. The callipers read too little, so the true value is bigger.",
+      "day": 2
+    },
+    {
+      "id": "g9-t2-p13",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "Explain how you would use vernier callipers to find how deep a small bottle cap is and how wide it is inside, as well as you can.",
+      "model": "First close the jaws and note any zero error. For the inside width, put the inner jaws into the cap and open them until they just touch opposite walls, keeping them across the widest part, and read the scale. For the depth, stand the end of the bar on the rim and slide out the depth rod until it touches the bottom, keeping it upright, then read the same scale. Repeat each in two or three places, take the mean, and subtract the zero error.",
+      "rubric": [
+        "Checks the zero error with the jaws closed.",
+        "Uses the inner jaws for the inside width.",
+        "Uses the depth rod for the depth.",
+        "Repeats in different places, takes the mean and corrects for the zero error."
+      ],
+      "hints": [
+        "What should you check before you start?",
+        "Which part measures inside a hole?",
+        "Which part measures its depth?",
+        "Why measure in more than one place?"
+      ],
+      "solution": "Check the zero, use the inner jaws for the width and the depth rod for the depth, repeat, and correct.",
+      "day": 2
+    },
+    {
+      "id": "g9-t2-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "Callipers show that a pipe is 2.54 cm across outside and 2.26 cm across inside. How thick is its wall?",
+      "answer": {
+        "value": 0.14,
+        "unit": "cm",
+        "tolerance": 0.03
+      },
+      "check": "(2.54-2.26)/2",
+      "hints": [
+        "The difference is made of two walls, one on each side.",
+        "$2.54 - 2.26 = 0.28$ cm.",
+        "Halve it.",
+        "0.14 cm."
+      ],
+      "solution": "$(2.54 - 2.26)/2 = 0.14$ cm.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-t2-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "In the model, set the length to 1 m with gravity at 9.8 m/s². Read the period, then work out how long 20 complete swings take.",
+      "answer": {
+        "value": 40.1,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "20*2*pi*sqrt(1/9.8)",
+      "hints": [
+        "Read T from the pill.",
+        "It shows 2.01 s for one swing.",
+        "$20 \\times 2.01$.",
+        "About 40 s."
+      ],
+      "solution": "$20 \\times 2.01 = 40$ s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-t2-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "Set the length to 0.5 m and read the period. If you time just one swing and your reaction time makes you 0.2 s wrong, how big is the error, as a percentage of the period?",
+      "answer": {
+        "value": 14.1,
+        "unit": "%",
+        "tolerance": 0.04
+      },
+      "check": "100*0.2/(2*pi*sqrt(0.5/9.8))",
+      "hints": [
+        "Read T: 1.42 s.",
+        "Error as a fraction: $0.2/1.42$.",
+        "0.14.",
+        "About 14%."
+      ],
+      "solution": "$0.2/1.42 \\approx 14\\%$: far too big. Time 20 swings instead.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-t2-p17",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "A pendulum makes 20 complete swings in 31.0 s. What is its period?",
+      "answer": {
+        "value": 1.55,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "31.0/20",
+      "hints": [
+        "Period = total time ÷ number of swings.",
+        "$31.0/20$.",
+        "1.55.",
+        "1.55 s."
+      ],
+      "solution": "$31.0/20 = 1.55$ s.",
+      "day": 3
+    },
+    {
+      "id": "g9-t2-p18",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "A bob is let go from the left. When has it made one complete swing?",
+      "options": [
+        {
+          "text": "When it gets back to the left",
+          "correct": true,
+          "feedback": "Yes: there and back."
+        },
+        {
+          "text": "When it first reaches the right",
+          "feedback": "That is half a swing."
+        },
+        {
+          "text": "When it first passes the middle",
+          "feedback": "That is a quarter of a swing."
+        },
+        {
+          "text": "When it stops swinging",
+          "feedback": "That takes many swings."
+        }
+      ],
+      "hints": [
+        "A complete swing ends where it began.",
+        "It began on the left.",
+        "It goes to the right and comes back.",
+        "When it returns to the left."
+      ],
+      "solution": "When it returns to the left: there and back.",
+      "day": 3
+    },
+    {
+      "id": "g9-t2-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "Why is it better to start and stop the watch as the bob passes its lowest point, not at the end of its swing?",
+      "options": [
+        {
+          "text": "It moves fastest there, so the moment it passes is easy to judge",
+          "correct": true,
+          "feedback": "Yes: at the ends it hardly moves, so you can't tell exactly when it turns."
+        },
+        {
+          "text": "It moves slowest there, so you have more time to press the button",
+          "feedback": "It is slowest at the ends and fastest at the bottom."
+        },
+        {
+          "text": "It takes less time to make a whole swing if you start from there",
+          "feedback": "The period is the same wherever you start."
+        },
+        {
+          "text": "The string is longest there, so the swings are all the same size",
+          "feedback": "The string's length doesn't change."
+        }
+      ],
+      "hints": [
+        "Where does the bob move fastest?",
+        "At the lowest point.",
+        "Where does it hardly move for a moment?",
+        "At the ends, so its turning moment is hard to judge."
+      ],
+      "solution": "At the bottom it is fastest, so the moment it passes is clear. At the ends it hangs almost still.",
+      "day": 3
+    },
+    {
+      "id": "g9-t2-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "You time 20 swings of a pendulum with a period of 2.0 s, and your total time is wrong by 0.2 s. What is the percentage error in the period?",
+      "answer": {
+        "value": 0.5,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*0.2/(20*2)",
+      "hints": [
+        "The total time is $20 \\times 2.0 = 40$ s.",
+        "The error is 0.2 s in 40 s.",
+        "$0.2/40 = 0.005$.",
+        "0.5%: twenty times better than timing one swing."
+      ],
+      "solution": "$0.2/40 = 0.5\\%$.",
+      "day": 3
+    },
+    {
+      "id": "g9-t2-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "A nurse counts 21 heartbeats in 15 s, but might have missed one or counted one too many. How many beats a minute could her result be wrong by?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1*60/15",
+      "hints": [
+        "Her result is $21 \\times 4 = 84$ beats a minute.",
+        "Being wrong by 1 beat in 15 s...",
+        "...means being wrong by $1 \\times 60/15$ in a minute.",
+        "4 beats a minute. Counting for a whole minute would cut it to 1."
+      ],
+      "solution": "One beat in 15 s is 4 beats in a minute: 84 ± 4. Counting for longer makes it more certain.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-t2-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "Use your own table: plot the pile's thickness (up) against the number of sheets (across), and find the gradient of the best straight line through the origin. This is the thickness of one sheet, in millimetres.",
+      "answer": {
+        "value": 0.104,
+        "unit": "mm",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot thickness on the vertical axis and sheets on the horizontal axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = thickness ÷ number of sheets.",
+        "The gradient is {value} mm."
+      ],
+      "solution": "From the data, one sheet is {value} mm thick: far less than the ruler's least count of 1 mm.",
+      "day": 4
+    },
+    {
+      "id": "g9-t2-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o3",
+      "prompt": "What does this screw gauge read, in millimetres?",
+      "answer": {
+        "value": 6.37,
+        "unit": "mm",
+        "tolerance": 0.0015,
+        "exact": true
+      },
+      "check": "6+0.37",
+      "hints": [
+        "Read the sleeve: the last mark showing is the 6 mm mark, above the line.",
+        "No half-millimetre mark shows after it: 6.0 mm.",
+        "Thimble division 37 is on the line: add 0.37 mm.",
+        "6.37 mm."
+      ],
+      "solution": "$6.0 + 0.37 = 6.37$ mm.",
+      "day": 4,
+      "toolkit": true,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1.1,
+          -7.2,
+          14.6,
+          7.2
+        ],
+        "items": [
+          {
+            "box": [
+              -0.9,
+              -4.4,
+              7.27,
+              8.8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                -0.9,
+                0
+              ],
+              [
+                6.37,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              0,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0.5,
+                0
+              ],
+              [
+                0.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.5,
+                0
+              ],
+              [
+                1.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2.5,
+                0
+              ],
+              [
+                2.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.5,
+                0
+              ],
+              [
+                3.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.5,
+                0
+              ],
+              [
+                4.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              5,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                5.5,
+                0
+              ],
+              [
+                5.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "box": [
+              6.37,
+              -7,
+              4.2,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                6.37,
+                -6
+              ],
+              [
+                7.17,
+                -6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                -5
+              ],
+              [
+                7.17,
+                -5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                -4
+              ],
+              [
+                7.17,
+                -4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                -3
+              ],
+              [
+                7.17,
+                -3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                -2
+              ],
+              [
+                7.77,
+                -2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "35",
+            "at": [
+              8.67,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                6.37,
+                -1
+              ],
+              [
+                7.17,
+                -1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                0
+              ],
+              [
+                7.17,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                1
+              ],
+              [
+                7.17,
+                1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                2
+              ],
+              [
+                7.17,
+                2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                3
+              ],
+              [
+                7.77,
+                3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "40",
+            "at": [
+              8.67,
+              2.6
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                6.37,
+                4
+              ],
+              [
+                7.17,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                5
+              ],
+              [
+                7.17,
+                5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.37,
+                6
+              ],
+              [
+                7.17,
+                6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          }
+        ],
+        "alt": "An enlarged screw gauge. The last millimetre mark showing on the sleeve is 6, and no half-millimetre mark shows after it. Thimble division 37 is on the sleeve's line.",
+        "stretch": true,
+        "w": 330,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-t2-p24",
+      "type": "multi",
+      "prompt": "The figure shows a screw gauge with its gap fully closed.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1.1,
+          -7.2,
+          14.6,
+          7.2
+        ],
+        "items": [
+          {
+            "box": [
+              -0.9,
+              -4.4,
+              0.93,
+              8.8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                -0.9,
+                0
+              ],
+              [
+                0.03,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "box": [
+              0.03,
+              -7,
+              4.2,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0.03,
+                -6
+              ],
+              [
+                0.83,
+                -6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                -5
+              ],
+              [
+                0.83,
+                -5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                -4
+              ],
+              [
+                0.83,
+                -4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                -3
+              ],
+              [
+                1.43,
+                -3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              2.33,
+              -3.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                0.03,
+                -2
+              ],
+              [
+                0.83,
+                -2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                -1
+              ],
+              [
+                0.83,
+                -1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                0
+              ],
+              [
+                0.83,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                1
+              ],
+              [
+                0.83,
+                1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                2
+              ],
+              [
+                1.43,
+                2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              2.33,
+              1.6
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                0.03,
+                3
+              ],
+              [
+                0.83,
+                3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                4
+              ],
+              [
+                0.83,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                5
+              ],
+              [
+                0.83,
+                5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                0.03,
+                6
+              ],
+              [
+                0.83,
+                6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          }
+        ],
+        "alt": "An enlarged screw gauge with its gap closed. Thimble division 3 is on the sleeve's line.",
+        "stretch": true,
+        "w": 330,
+        "h": 190
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-t2-p24a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "meth.instruments",
+          "outcome": "o3",
+          "prompt": "What is its zero error, in millimetres?",
+          "answer": {
+            "value": 0.03,
+            "unit": "mm",
+            "tolerance": 0.05,
+            "exact": true
+          },
+          "check": "3*0.01",
+          "hints": [
+            "Closed, it should read zero.",
+            "Thimble division 3 is on the line.",
+            "$3 \\times 0.01$ mm.",
+            "+0.03 mm."
+          ],
+          "solution": "Division 3 is on the line: +0.03 mm."
+        },
+        {
+          "id": "g9-t2-p24b",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "meth.instruments",
+          "outcome": "o3",
+          "prompt": "The same gauge reads 1.28 mm on a wire. What is the wire's true diameter?",
+          "answer": {
+            "value": 1.25,
+            "unit": "mm",
+            "tolerance": 0.003,
+            "exact": true
+          },
+          "check": "1.28-0.03",
+          "hints": [
+            "True value = reading − zero error.",
+            "$1.28 - 0.03$.",
+            "1.25.",
+            "1.25 mm."
+          ],
+          "solution": "$1.28 - 0.03 = 1.25$ mm."
+        }
+      ]
+    },
+    {
+      "id": "g9-t2-p25",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.instruments",
+      "outcome": "o3",
+      "prompt": "What does this screw gauge read, in millimetres? Look carefully at the marks below the line.",
+      "answer": {
+        "value": 3.82,
+        "unit": "mm",
+        "tolerance": 0.002,
+        "exact": true
+      },
+      "check": "3.5+0.32",
+      "hints": [
+        "Above the line, the last mark is 3 mm.",
+        "Below the line, a half-millimetre mark shows after it: 3.5 mm.",
+        "Thimble division 32 is on the line: add 0.32 mm.",
+        "3.82 mm, not 3.32 mm."
+      ],
+      "solution": "$3.5 + 0.32 = 3.82$ mm.",
+      "day": 4,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1.1,
+          -7.2,
+          14.6,
+          7.2
+        ],
+        "items": [
+          {
+            "box": [
+              -0.9,
+              -4.4,
+              4.72,
+              8.8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                -0.9,
+                0
+              ],
+              [
+                3.82,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              0,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0.5,
+                0
+              ],
+              [
+                0.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.5,
+                0
+              ],
+              [
+                1.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2.5,
+                0
+              ],
+              [
+                2.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.5,
+                0
+              ],
+              [
+                3.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "box": [
+              3.82,
+              -7,
+              4.2,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                3.82,
+                -6
+              ],
+              [
+                4.62,
+                -6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                -5
+              ],
+              [
+                4.62,
+                -5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                -4
+              ],
+              [
+                4.62,
+                -4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                -3
+              ],
+              [
+                4.62,
+                -3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                -2
+              ],
+              [
+                5.22,
+                -2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "30",
+            "at": [
+              6.12,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                3.82,
+                -1
+              ],
+              [
+                4.62,
+                -1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                0
+              ],
+              [
+                4.62,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                1
+              ],
+              [
+                4.62,
+                1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                2
+              ],
+              [
+                4.62,
+                2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                3
+              ],
+              [
+                5.22,
+                3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "35",
+            "at": [
+              6.12,
+              2.6
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                3.82,
+                4
+              ],
+              [
+                4.62,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                5
+              ],
+              [
+                4.62,
+                5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.82,
+                6
+              ],
+              [
+                4.62,
+                6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          }
+        ],
+        "alt": "An enlarged screw gauge. The last millimetre mark showing on the sleeve is 3, and one half-millimetre mark shows after it. Thimble division 32 is on the sleeve's line.",
+        "stretch": true,
+        "w": 330,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-t2-p26",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "A paperback has 300 numbered pages and is about 1.5 cm thick without its covers. Estimate the thickness of one sheet of its paper.",
+      "answer": {
+        "value": 0.1,
+        "unit": "mm",
+        "factor": 2
+      },
+      "hints": [
+        "Each sheet has two numbered pages.",
+        "So there are 150 sheets.",
+        "$15\\text{ mm}/150$.",
+        "About 0.1 mm."
+      ],
+      "solution": "$15/150 = 0.1$ mm. Remember that a sheet has a page on each side.",
+      "day": 4
+    },
+    {
+      "id": "g9-t2-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "Explain why measuring 200 sheets with a ruler and dividing gives a better value for the thickness of one sheet than trying to measure one sheet.",
+      "model": "A ruler can be read only to about half a millimetre, and one sheet is about 0.1 mm thick, so a single sheet is smaller than the error and can't be measured at all. The pile of 200 sheets is about 20 mm thick, and the error in reading it is still only about half a millimetre. Dividing by 200 shares that error between all the sheets, so the error for each one is only about 0.0025 mm. The percentage error falls from more than 100% to about 2 or 3%.",
+      "rubric": [
+        "Says one sheet is thinner than the ruler can show.",
+        "Says the reading error is about the same for a pile as for one sheet.",
+        "Says dividing by 200 also divides the error by 200.",
+        "Compares the percentage errors, or gives figures."
+      ],
+      "hints": [
+        "How finely can you read a ruler?",
+        "How does that compare with one sheet's thickness?",
+        "Does the reading error grow when the pile does?",
+        "What happens to the error when you divide by 200?"
+      ],
+      "solution": "The reading error stays about 0.5 mm but is shared between 200 sheets, so each sheet's error is tiny.",
+      "day": 4
+    },
+    {
+      "id": "g9-t2-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "meth.instruments",
+      "outcome": "o3",
+      "prompt": "A copper wire is 0.70 mm in diameter, measured with a screw gauge, and 2.0 m long. What is its volume, in cubic centimetres?",
+      "answer": {
+        "value": 0.77,
+        "unit": "cm³",
+        "tolerance": 0.02
+      },
+      "check": "pi*0.035^2*200",
+      "hints": [
+        "Work in centimetres: the radius is 0.035 cm and the length 200 cm.",
+        "Volume of a cylinder: $\\pi r^2 l$.",
+        "$\\pi \\times 0.035^2 \\times 200$.",
+        "0.77 cm³."
+      ],
+      "solution": "$\\pi \\times 0.035^2 \\times 200 = 0.77$ cm³.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-t2-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "meth.instruments",
+      "outcome": "o1",
+      "prompt": "A stopwatch dial has 5 divisions for each second. What is its least count?",
+      "answer": {
+        "value": 0.2,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "1/5",
+      "hints": [
+        "Five divisions make 1 s.",
+        "One division is $1/5$ s.",
+        "0.2.",
+        "0.2 s."
+      ],
+      "solution": "$1/5 = 0.2$ s."
+    },
+    {
+      "id": "g9-t2-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o2",
+      "prompt": "What do these callipers read, in centimetres?",
+      "answer": {
+        "value": 2.06,
+        "unit": "cm",
+        "tolerance": 0.003,
+        "exact": true
+      },
+      "check": "2.0+0.06",
+      "hints": [
+        "The vernier's 0 is just past the 2 cm mark.",
+        "The main scale reads 2.0 cm.",
+        "Vernier mark 6 lines up: add 0.06 cm.",
+        "2.06 cm."
+      ],
+      "solution": "$2.0 + 0.06 = 2.06$ cm.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.3,
+          -3.1,
+          13.3,
+          3.1
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              13,
+              3.0
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              1.0,
+              -2.9,
+              10.2,
+              2.9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "2",
+            "at": [
+              1,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                1.2
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9,
+                0
+              ],
+              [
+                9,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                11,
+                0
+              ],
+              [
+                11,
+                1.7
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "3",
+            "at": [
+              11,
+              2.0
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                12,
+                0
+              ],
+              [
+                12,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                13,
+                0
+              ],
+              [
+                13,
+                0.8
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.6,
+                0
+              ],
+              [
+                1.6,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              1.6,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                2.5,
+                0
+              ],
+              [
+                2.5,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.4,
+                0
+              ],
+              [
+                3.4,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.3,
+                0
+              ],
+              [
+                4.3,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5.2,
+                0
+              ],
+              [
+                5.2,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.1,
+                0
+              ],
+              [
+                6.1,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              6.1,
+              -2.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                7.0,
+                0
+              ],
+              [
+                7.0,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.9,
+                0
+              ],
+              [
+                7.9,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                8.8,
+                0
+              ],
+              [
+                8.8,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                9.7,
+                0
+              ],
+              [
+                9.7,
+                -0.8
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                10.6,
+                0
+              ],
+              [
+                10.6,
+                -1.3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "10",
+            "at": [
+              10.6,
+              -2.4
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "An enlarged vernier. The vernier's 0 is just past the 2.0 cm mark of the main scale, and vernier mark 6 lines up with a main-scale mark.",
+        "stretch": true,
+        "w": 340,
+        "h": 125
+      }
+    },
+    {
+      "id": "g9-t2-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o3",
+      "prompt": "What does this screw gauge read, in millimetres?",
+      "answer": {
+        "value": 7.91,
+        "unit": "mm",
+        "tolerance": 0.0015,
+        "exact": true
+      },
+      "check": "7.5+0.41",
+      "hints": [
+        "Sleeve: 7 mm above the line, and a half-millimetre mark after it.",
+        "7.5 mm.",
+        "Thimble division 41 is on the line: add 0.41 mm.",
+        "7.91 mm."
+      ],
+      "solution": "$7.5 + 0.41 = 7.91$ mm.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -1.1,
+          -7.2,
+          14.6,
+          7.2
+        ],
+        "items": [
+          {
+            "box": [
+              -0.9,
+              -4.4,
+              8.81,
+              8.8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                -0.9,
+                0
+              ],
+              [
+                7.91,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "0",
+            "at": [
+              0,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                0.5,
+                0
+              ],
+              [
+                0.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                1.5,
+                0
+              ],
+              [
+                1.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                2.5,
+                0
+              ],
+              [
+                2.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                3.5,
+                0
+              ],
+              [
+                3.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                4.5,
+                0
+              ],
+              [
+                4.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "5",
+            "at": [
+              5,
+              2.5
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                5.5,
+                0
+              ],
+              [
+                5.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                6.5,
+                0
+              ],
+              [
+                6.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.5,
+                0
+              ],
+              [
+                7.5,
+                -1.9
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "box": [
+              7.91,
+              -7,
+              4.2,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                7.91,
+                -6
+              ],
+              [
+                9.31,
+                -6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "35",
+            "at": [
+              10.21,
+              -6.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                7.91,
+                -5
+              ],
+              [
+                8.71,
+                -5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                -4
+              ],
+              [
+                8.71,
+                -4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                -3
+              ],
+              [
+                8.71,
+                -3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                -2
+              ],
+              [
+                8.71,
+                -2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                -1
+              ],
+              [
+                9.31,
+                -1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "40",
+            "at": [
+              10.21,
+              -1.4
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                7.91,
+                0
+              ],
+              [
+                8.71,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                1
+              ],
+              [
+                8.71,
+                1
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                2
+              ],
+              [
+                8.71,
+                2
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                3
+              ],
+              [
+                8.71,
+                3
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                4
+              ],
+              [
+                9.31,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "text": "45",
+            "at": [
+              10.21,
+              3.6
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                7.91,
+                5
+              ],
+              [
+                8.71,
+                5
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                7.91,
+                6
+              ],
+              [
+                8.71,
+                6
+              ]
+            ],
+            "c": 1,
+            "w": 1.6
+          }
+        ],
+        "alt": "An enlarged screw gauge. The last millimetre mark showing on the sleeve is 7, and one half-millimetre mark shows after it. Thimble division 41 is on the sleeve's line.",
+        "stretch": true,
+        "w": 330,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-t2-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "meth.instruments",
+      "outcome": "o4",
+      "prompt": "Which method gives the best value for a pendulum's period?",
+      "options": [
+        {
+          "text": "Time 20 swings, three times; take the mean and divide by 20",
+          "correct": true,
+          "feedback": "Yes: the reaction-time error is shared between 20 swings."
+        },
+        {
+          "text": "Time one swing, three times, and then take the mean of them",
+          "feedback": "Your reaction time is a big part of each short timing."
+        },
+        {
+          "text": "Time one swing with a stopwatch that shows thousandths",
+          "feedback": "Your thumb is still about 0.2 s late.",
+          "misconception": "A reading is as accurate as the smallest digit the instrument shows."
+        },
+        {
+          "text": "Count the swings in 5 s, and then divide 5 by that number",
+          "feedback": "In 5 s there are few swings, and part of one is lost."
+        }
+      ],
+      "hints": [
+        "What is the biggest error when you time by hand?",
+        "Reaction time, about 0.2 s.",
+        "How can you make it matter less?",
+        "Share it between many swings."
+      ],
+      "solution": "Time 20 swings, repeat, take the mean, and divide by 20."
+    }
+  ],
+  "prediction": {
+    "control": "length",
+    "setup": "Gravity stays at 9.8 m/s². You will make the pendulum twice as long, from 0.70 m to 1.40 m, and time ten complete swings.",
+    "explain": "A longer pendulum swings more slowly, so ten swings take longer: 23.7 s instead of 16.8 s. But twice the length doesn't take twice the time: it is only about 1.4 times as long. Timing ten swings instead of one makes a difference like this easy to measure, because your reaction time is shared between ten swings.",
+    "look": "A pendulum swings to and fro. The pill shows its period: the time for one complete swing, there and back.",
+    "output": "ten",
+    "caption": "A longer pendulum takes longer to swing, but twice the length isn't twice the time.",
+    "from": 0.7,
+    "to": 1.4
+  },
+  "investigation": {
+    "question": "How thick is one sheet of paper?",
+    "independent": "Number of sheets in the pile: 50, 100, 150, 200 and 250",
+    "dependent": "Thickness of the pile (mm)",
+    "controlled": [
+      "The same kind of paper",
+      "The pile pressed equally flat each time",
+      "The ruler read at eye level"
+    ],
+    "method": [
+      "Count out 50 sheets and tap them into a neat pile on a table.",
+      "Press the pile flat with a heavy book, and measure its thickness with a ruler, to the nearest half millimetre. Use vernier callipers if you have them.",
+      "Measure at each corner, and write down the mean.",
+      "Add 50 sheets at a time, up to 250."
+    ],
+    "safety": "Paper edges can cut: tap the pile, don't slide your fingers along it. Lift heavy books with two hands.",
+    "columns": [
+      {
+        "name": "Number of sheets",
+        "unit": ""
+      },
+      {
+        "name": "Thickness",
+        "unit": "mm"
+      }
+    ],
+    "analysis": "Plot the thickness against the number of sheets. A straight line through the origin shows that every sheet is equally thick, and its gradient is the thickness of one sheet. If the line misses the origin, what might cause it: air between the sheets, or the ruler's end?",
+    "sample": [
+      [
+        50,
+        5.0
+      ],
+      [
+        100,
+        10.5
+      ],
+      [
+        150,
+        15.5
+      ],
+      [
+        200,
+        21.0
+      ],
+      [
+        250,
+        26.0
+      ]
+    ]
+  },
+  "vocabulary": [
+    [
+      "Least count",
+      "The smallest amount an instrument's scale can show."
+    ],
+    [
+      "Zero error",
+      "What an instrument reads when it should read zero."
+    ],
+    [
+      "Parallax error",
+      "A wrong reading caused by looking at a scale from an angle."
+    ],
+    [
+      "Vernier",
+      "A small sliding scale that measures fractions of the main scale's division."
+    ],
+    [
+      "Pitch",
+      "How far a screw moves in one complete turn."
+    ],
+    [
+      "Period",
+      "The time for one complete swing, there and back."
+    ]
+  ],
+  "judge": {
+    "situation": "Two students need the period of a pendulum, and their stopwatch shows hundredths of a second.",
+    "a": "Asha: “I'll time one swing. The watch shows 1.43 s, so my answer is right to 0.01 s.”",
+    "b": "Ben: “Your thumb isn't that quick. If I time 20 swings and divide by 20, my reaction time matters 20 times less.”",
+    "better": "b",
+    "why": "Ben is right. The watch can show 0.01 s, but starting and stopping it by hand is only good to about 0.2 s. Timing many swings shares that error out.",
+    "misconception": "A reading is as accurate as the smallest digit the instrument shows."
+  },
+  "puzzle": {
+    "question": "How could you find the volume of a single drop of water, using a dropper and a measuring cylinder with a least count of 1 mL?",
+    "approach": "Count drops into the cylinder until the water reaches a mark, say 10 mL. If that takes 200 drops, one drop is $10/200 = 0.05$ mL. The reading error, about half a millilitre, is shared between all 200 drops. It's the same idea as measuring a pile of paper: when something is too small to measure, measure many and divide."
+  },
+  "toolkit": {
+    "skill": "Reading instruments",
+    "text": "Every time you pick up an instrument, ask four questions. What is its **least count**? Does it read **zero** when it should? Is my eye **level** with the mark? Can I read to **half a division**? Write the unit with every reading, and write 2.50 cm, not 2.5 cm, if the instrument really shows the second decimal place."
+  },
+  "additional": [
+    {
+      "title": "The simple pendulum",
+      "from": "ICSE 9 Unit 1",
+      "body": "A **simple pendulum** is a small heavy bob on a light string. For small swings its period depends only on its length and on gravity: $T = 2\\pi\\sqrt{l/g}$, where the length $l$ is measured from the support to the *centre* of the bob. The bob's mass and the size of a small swing make no difference. Squaring gives $T^2 = 4\\pi^2 l/g$, so a graph of $l$ against $T^2$ is a straight line through the origin with gradient $g/4\\pi^2$. Multiply the gradient by $4\\pi^2$ and you have measured $g$ with a string, a stone and a watch.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "label": "T² (s²)",
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 1.25,
+          "label": "length l (m)",
+          "step": 0.25
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                4.9,
+                1.216
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "points": [
+              [
+                0.8,
+                0.2
+              ],
+              [
+                1.62,
+                0.4
+              ],
+              [
+                2.4,
+                0.6
+              ],
+              [
+                3.23,
+                0.8
+              ],
+              [
+                4.02,
+                1.0
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Length against the square of the period for a pendulum. The points lie close to a straight line from the origin through about 4.0 seconds squared and 1.0 metre.",
+        "caption": "The gradient, l ÷ T², is about 0.25 m/s², so g is about 9.8 m/s².",
+        "w": 320,
+        "h": 190
+      },
+      "problems": [
+        {
+          "id": "g9-t2-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "meth.instruments",
+          "outcome": "o4",
+          "prompt": "What is the period of a simple pendulum 0.64 m long? Take g = 9.8 m/s².",
+          "answer": {
+            "value": 1.61,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "2*pi*sqrt(0.64/9.8)",
+          "hints": [
+            "$T = 2\\pi\\sqrt{l/g}$.",
+            "$0.64/9.8 = 0.0653$.",
+            "Its square root is 0.256.",
+            "$2\\pi \\times 0.256 = 1.6$ s."
+          ],
+          "solution": "$T = 2\\pi\\sqrt{0.64/9.8} = 1.6$ s."
+        },
+        {
+          "id": "g9-t2-a2",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "meth.instruments",
+          "outcome": "o4",
+          "prompt": "You replace a pendulum's bob with one twice as heavy, keeping its length the same. What happens to its period?",
+          "options": [
+            {
+              "text": "It stays the same",
+              "correct": true,
+              "feedback": "Yes: the mass doesn't appear in the formula."
+            },
+            {
+              "text": "It doubles",
+              "feedback": "Mass makes no difference."
+            },
+            {
+              "text": "It halves",
+              "feedback": "Mass makes no difference."
+            },
+            {
+              "text": "It gets 1.4 times longer",
+              "feedback": "That is what doubling the *length* does."
+            }
+          ],
+          "hints": [
+            "Which quantities are in the formula?",
+            "The length and $g$.",
+            "Is the mass there?",
+            "No, so the period stays the same."
+          ],
+          "solution": "It stays the same: the period depends only on the length and gravity."
+        },
+        {
+          "id": "g9-t2-a3",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "meth.instruments",
+          "outcome": "o4",
+          "prompt": "A graph of $l$ against $T^2$ for a pendulum has a gradient of 0.25 m/s². What value of $g$ does it give?",
+          "answer": {
+            "value": 9.87,
+            "unit": "m/s²",
+            "tolerance": 0.02
+          },
+          "check": "4*pi^2*0.25",
+          "hints": [
+            "The gradient is $g/4\\pi^2$.",
+            "$g = 4\\pi^2 \\times \\text{gradient}$.",
+            "$39.5 \\times 0.25$.",
+            "9.9 m/s²."
+          ],
+          "solution": "$g = 4\\pi^2 \\times 0.25 = 9.9$ m/s²."
+        }
+      ]
+    }
+  ]
+}

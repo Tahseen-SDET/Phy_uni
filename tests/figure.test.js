@@ -28,6 +28,12 @@ describe('figures', () => {
     const svg = figureSvg({ type: 'diagram', view: [-5, -5, 5, 5], items: [{ arrow: [[0, 0], ['=4*cos(a)', '=4*sin(a)']] }], alt: 'an arrow at an angle' }, { a: 90 });
     expect(svg).toMatch(/<line/);
   });
+  it('draws an item with a show rule only while the rule is above zero', () => {
+    const spec = { type: 'diagram', view: [0, 0, 10, 2], items: [{ line: [[3, 0], [3, 1]], show: '=r-3+0.001' }, { text: '{r-10*floor(r/10)}', at: [5, 1] }], alt: 'a scale mark that appears as the gauge opens' };
+    expect(figureSvg(spec, { r: 2.9 })).not.toMatch(/pu-stroke/);
+    expect(figureSvg(spec, { r: 3 })).toMatch(/pu-stroke/);
+    expect(figureSvg(spec, { r: 23 })).toMatch(/>3</);
+  });
   it('picks round tick steps and three significant figures', () => {
     expect(niceStep(10)).toBe(2); expect(niceStep(50)).toBe(10); expect(niceStep(7)).toBe(2);
     expect(sig3(2.34567)).toBe('2.35'); expect(sig3(0)).toBe('0');

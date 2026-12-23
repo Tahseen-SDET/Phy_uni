@@ -7,5 +7,8 @@ from g9a08 import A8   # A8 Wheel and axle, gears, efficiency and tension (stage
 from g9c12 import C12   # C12 Levers and mechanical advantage (stage 4c)
 from g9c13 import C13   # C13 Pulleys and inclined planes (stage 4c)
 from g9c16 import C16   # C16 Energy from the Sun: the spectrum, uneven heating and winds (stage 4c)
+from g9t01 import T1   # T1 How scientists find out (stage 4e)
+from g9t02 import T2   # T2 Measuring instruments (stage 4e)
+from g9t03 import T3   # T3 Data and graphs (stage 4e)
 
-PACKS = [A1, A6, A7, A8, C12, C13, C16]
+PACKS = [T1, T2, T3, A1, A6, A7, A8, C12, C13, C16]

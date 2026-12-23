@@ -12,90 +12,612 @@
     "date": null,
     "note": "AI-drafted; needs a physics teacher's review before publishing."
   },
+  "version": 2,
   "covers": [
     "prac.investigation"
   ],
   "prerequisites": [
-    "meth.fair-test"
+    "meth.inquiry",
+    "meth.errors"
   ],
   "outcomes": [
     {
       "id": "o1",
-      "text": "I can identify the independent, dependent and control variables in an investigation."
+      "text": "I can turn an idea into a testable question, with a hypothesis that gives a reason and a prediction."
     },
     {
       "id": "o2",
-      "text": "I can write a testable hypothesis and prediction."
+      "text": "I can name the variables to change, to measure and to keep the same, and say how I'll do each."
     },
     {
       "id": "o3",
-      "text": "I can plan a fair test with a suitable range, interval and number of repeats."
+      "text": "I can use a trial run to choose a range, an interval, the number of readings and the repeats."
     },
     {
       "id": "o4",
-      "text": "I can evaluate an investigation and suggest improvements."
+      "text": "I can write a method that someone else could follow, with hazards, precautions and a table ready for the results."
     }
   ],
   "hook": {
-    "question": "Does a heavier ball roll down a ramp faster? Before answering, decide how you would test it so that the result is fair.",
-    "reveal": "Change only the mass; keep the ball's size, the ramp angle, the surface and the release method the same; repeat each run; and measure carefully. Otherwise a 'heavier' ball that is also bigger or rougher could give a misleading answer."
+    "question": "You want to find out whether sugar dissolves faster in hot water. Your friend says, “Just try it.” What could go wrong if you start without a plan?",
+    "reveal": "Plenty. You might use different amounts of sugar, stir harder in one cup, choose temperatures so close together that you see no difference, or find that your times are too short to measure. Ten minutes of planning and one quick trial can save a wasted afternoon. A plan also lets someone else repeat your test and check it."
   },
-  "coreIdea": "An investigation asks how one quantity affects another. You change the **independent variable**, measure the **dependent variable**, and keep everything else that could matter constant: the **control variables**. That makes it a fair test, so any change in the dependent variable can be linked to the independent variable.\n\nStart with a **hypothesis**: a testable statement of what you think happens, and why. Choose a wide **range** of values with sensible **intervals** (at least five), and **repeat** each measurement so you can spot anomalies and estimate uncertainty. Finally, **evaluate**: are the results repeatable? Were there systematic errors? Does the conclusion follow from the evidence? Remember that two things changing together (correlation) doesn't prove that one causes the other.",
+  "coreIdea": "A **plan** answers seven questions. What am I asking, and what do I expect and why? What will I **change**, **measure** and **keep the same**? Over what **range**, in what steps, with how many repeats? What exactly will I do? What could hurt someone? What will my table and graph look like? A quick **trial run** tests the plan before you rely on it.",
   "explanation": [
-    "Ask a testable question and write a hypothesis with a reason: 'Increasing X will increase Y because…'.",
-    "Name the independent, dependent and control variables, and say how you'll measure each.",
-    "Choose a range (at least five values), interval and number of repeats (usually three).",
-    "Record results in a table with units in the headings; find means, leaving out clear anomalies after checking them.",
-    "Plot a graph, describe the pattern, compare with your hypothesis, then evaluate: uncertainty, anomalies, systematic errors, improvements."
+    "Question → hypothesis with a reason → prediction that could be wrong.",
+    "Change one variable, measure one, keep the rest the same, and say how.",
+    "At least five values over a wide, safe range, with three repeats.",
+    "Do a trial run at both ends of the range before the real thing.",
+    "A method is good enough when a stranger could follow it."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{interval} = \\dfrac{\\text{largest} - \\text{smallest}}{\\text{number of values} - 1}",
+      "meaning": "Five values have only four gaps between them."
+    }
   ],
   "misconceptions": [
     {
       "id": "m1",
-      "claim": "A fair test means doing the experiment once, very carefully.",
-      "whyWrong": "Even careful measurements scatter. Repeats show how big the scatter is, reveal anomalies, and make the mean more reliable."
+      "claim": "Changing two variables at once saves time and does no harm.",
+      "whyWrong": "If the result changes, you can't tell which variable did it. They may even cancel out, and you'd see nothing."
     },
     {
       "id": "m2",
-      "claim": "If two things change together, one must be causing the other.",
-      "whyWrong": "Correlation isn't causation. Ice-cream sales and sunburn both rise in summer because of a third factor, sunshine."
+      "claim": "A fair test means doing the experiment once, very carefully.",
+      "whyWrong": "Even careful readings scatter. Repeats show how much, and reveal anomalies."
     },
     {
       "id": "m3",
-      "claim": "A result that doesn't fit is a failed experiment.",
-      "whyWrong": "Anomalies should be checked and repeated. Sometimes they reveal a mistake; occasionally they reveal new physics."
+      "claim": "A good investigation proves that the hypothesis is right.",
+      "whyWrong": "Evidence can support a hypothesis or go against it, but a new test could always change the picture. A result that goes against yours is still a good result."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "A question, a reason and a prediction",
+      "text": "Start with a question that names both variables: “How does the temperature of water affect the time sugar takes to dissolve?” Then give a **hypothesis** with a reason: “Hotter water dissolves sugar faster, *because* its particles move faster and hit the crystals harder and more often.” From it make a **prediction** that could turn out wrong: “At 60 °C the time will be less than half of the time at 20 °C.” The evidence may support a hypothesis or go against it. It never proves it for ever."
+    },
+    {
+      "heading": "Three kinds of variable",
+      "text": "Say what you will change, what you will measure, and what you will keep the same, and say *how*. “Keep the sugar the same” is vague. “Use 5.0 g of the same white sugar each time” is a plan. If you change two things at once, you can't tell which one mattered. Some things can't be kept the same, such as the weather outside; write them down, so that a reader can judge whether they matter.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.2,
+          -0.2,
+          11.2,
+          4.1
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              2.0,
+              3.6,
+              1.3
+            ],
+            "c": 2,
+            "fill": true,
+            "label": "temperature"
+          },
+          {
+            "box": [
+              7.4,
+              2.0,
+              3.6,
+              1.3
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "time taken"
+          },
+          {
+            "arrow": [
+              [
+                3.7,
+                2.65
+              ],
+              [
+                7.3,
+                2.65
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "text": "change",
+            "at": [
+              1.8,
+              3.65
+            ],
+            "c": 2
+          },
+          {
+            "text": "measure",
+            "at": [
+              9.2,
+              3.65
+            ],
+            "c": 1
+          },
+          {
+            "text": "affects?",
+            "at": [
+              5.5,
+              3.0
+            ],
+            "c": 4
+          },
+          {
+            "text": "keep the same:",
+            "at": [
+              5.5,
+              1.25
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              0.1,
+              0,
+              2.5,
+              0.9
+            ],
+            "c": 3,
+            "fill": true,
+            "label": "sugar"
+          },
+          {
+            "box": [
+              2.85,
+              0,
+              2.5,
+              0.9
+            ],
+            "c": 3,
+            "fill": true,
+            "label": "water"
+          },
+          {
+            "box": [
+              5.6,
+              0,
+              2.5,
+              0.9
+            ],
+            "c": 3,
+            "fill": true,
+            "label": "beaker"
+          },
+          {
+            "box": [
+              8.35,
+              0,
+              2.5,
+              0.9
+            ],
+            "c": 3,
+            "fill": true,
+            "label": "stirring"
+          }
+        ],
+        "alt": "A plan drawn as boxes. Temperature, which is changed, has an arrow to time taken, which is measured. Below are four boxes to keep the same: sugar, water, beaker and stirring.",
+        "caption": "One variable to change, one to measure, and the rest kept the same.",
+        "w": 330,
+        "h": 140
+      }
+    },
+    {
+      "heading": "Range, interval and repeats",
+      "text": "The **range** runs from the smallest to the largest value you'll use, and the **interval** is the gap between readings. Use at least five values, spread evenly over a wide, safe range. Too narrow a range can miss the pattern altogether. Yeast, for example, makes bubbles faster as it warms, but only up to a point. Repeat each reading at least three times, and take the mean. If the graph seems to bend sharply somewhere, go back and take extra readings there.",
+      "explore": {
+        "params": [
+          {
+            "id": "lo",
+            "label": "Lowest temperature",
+            "min": 10,
+            "max": 30,
+            "step": 5,
+            "value": 10,
+            "unit": "°C"
+          },
+          {
+            "id": "hi",
+            "label": "Highest temperature",
+            "min": 35,
+            "max": 70,
+            "step": 5,
+            "value": 35,
+            "unit": "°C"
+          },
+          {
+            "id": "n",
+            "label": "Number of readings",
+            "min": 3,
+            "max": 8,
+            "step": 1,
+            "value": 3
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 80,
+            "label": "temperature (°C)",
+            "step": 10
+          },
+          "y": {
+            "min": 0,
+            "max": 120,
+            "label": "bubbles per minute",
+            "step": 20
+          },
+          "items": [
+            {
+              "curve": "100*exp(-((x-38)/14)^2)",
+              "c": 4,
+              "dash": true,
+              "from": 5,
+              "to": 75
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*0/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*0/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-0-0.5"
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*1/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*1/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-1-0.5"
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*2/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*2/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-2-0.5"
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*3/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*3/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-3-0.5"
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*4/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*4/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-4-0.5"
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*5/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*5/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-5-0.5"
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*6/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*6/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-6-0.5"
+            },
+            {
+              "dot": [
+                "=(lo+(hi-lo)*7/(n-1))",
+                "=100*exp(-(((lo+(hi-lo)*7/(n-1))-38)/14)^2)"
+              ],
+              "c": 2,
+              "show": "=n-7-0.5"
+            }
+          ],
+          "alt": "Rate of bubbling against temperature. A dashed curve rises to a peak near 38 °C and falls again. Dots mark the readings, spread evenly between the lowest and highest temperatures.",
+          "w": 330,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Interval between readings",
+            "expr": "(hi-lo)/(n-1)",
+            "unit": "°C"
+          }
+        ],
+        "title": "Would you find the pattern?",
+        "text": "The dashed curve is what really happens to yeast; an experimenter sees only the dots. Which range and number of readings would show the peak?"
+      }
+    },
+    {
+      "heading": "The trial run",
+      "text": "Before the real thing, try the two *ends* of your range. Is the difference big enough to see? Are the times long enough to measure, at least ten seconds or so? Does anything spill, break or take for ever? Change the plan, not the results. If the sugar vanishes in 3 seconds at 60 °C, use more sugar or bigger crystals, at every temperature, and do the trial run again."
+    },
+    {
+      "heading": "A method others can follow",
+      "text": "Write numbered steps, each with one action and its amounts: “Measure 100 mL of water into the beaker.” Draw a labelled diagram. List each hazard with a precaution: hot water can scald, so use nothing above 60 °C and stand up while you pour. Draw the empty results table, with its headings and units, and decide which graph you will plot. Test your method by giving it to someone who hasn't seen the experiment. If they have to ask you something, add it to the method.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          -0.6,
+          -0.4,
+          9.4,
+          5.0
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                -0.4,
+                0
+              ],
+              [
+                9.2,
+                0
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                1.6,
+                3.6
+              ],
+              [
+                1.6,
+                0.05
+              ],
+              [
+                5.0,
+                0.05
+              ],
+              [
+                5.0,
+                3.6
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "area": [
+              [
+                1.7,
+                0.15
+              ],
+              [
+                4.9,
+                0.15
+              ],
+              [
+                4.9,
+                2.4
+              ],
+              [
+                1.7,
+                2.4
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                2.4,
+                4.7
+              ],
+              [
+                2.4,
+                0.6
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                3.6,
+                4.7
+              ],
+              [
+                4.3,
+                0.5
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "thermometer",
+            "at": [
+              2.2,
+              4.35
+            ],
+            "c": 2,
+            "anchor": "end",
+            "size": 11
+          },
+          {
+            "text": "stirrer",
+            "at": [
+              3.95,
+              4.2
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "100 mL water",
+            "at": [
+              5.3,
+              1.6
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "+ 5.0 g sugar",
+            "at": [
+              5.3,
+              0.9
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A beaker of water standing on a bench, with a thermometer and a stirrer in it. Labels say 100 millilitres of water and 5.0 grams of sugar.",
+        "caption": "A labelled diagram says in one look what a paragraph would take to explain.",
+        "w": 330,
+        "h": 160
+      }
     }
   ],
   "workedExamples": [
     {
-      "title": "Naming variables",
-      "situation": "A student investigates how the length of a pendulum affects its period. Name the variables.",
+      "title": "From an idea to a plan",
+      "situation": "Imran has noticed that bread dough rises faster in summer. Turn this into a question, a hypothesis and a prediction.",
       "steps": [
-        "Independent: the length (changed on purpose).",
-        "Dependent: the period (measured).",
-        "Control: bob mass, amplitude of swing, timing method, same string."
+        {
+          "kind": "plan",
+          "text": "Find the variables: what might matter in summer, and how to measure “rises faster”."
+        },
+        {
+          "kind": "choose",
+          "text": "Change: the temperature. Measure: the height of the dough after 30 minutes."
+        },
+        {
+          "kind": "solve",
+          "text": "Question: “How does temperature affect how far dough rises in 30 minutes?”"
+        },
+        {
+          "kind": "solve",
+          "text": "Hypothesis: warm dough rises more, because yeast makes gas faster when it is warm. Prediction: dough at 35 °C will rise at least twice as far as dough at 20 °C."
+        },
+        {
+          "kind": "check",
+          "text": "Could it be wrong? Yes: they might rise equally. So it is testable."
+        }
       ],
-      "answer": "Length → period; keep mass, amplitude and method the same"
+      "answer": "Question with both variables; hypothesis with “because”; a prediction with numbers"
     },
     {
-      "title": "Planning the range",
-      "situation": "Plan the lengths and repeats for that pendulum investigation.",
+      "title": "Range, interval and time",
+      "situation": "You'll test five temperatures from 20 °C to 60 °C, three times each. Each run takes about 4 minutes. What is the interval, and how long will it all take?",
       "steps": [
-        "Range: 0.2 m to 1.0 m.",
-        "Interval: every 0.2 m, giving five lengths.",
-        "Repeats: time 10 swings three times at each length."
+        {
+          "kind": "plan",
+          "text": "Find the gaps between values, then count the runs."
+        },
+        {
+          "kind": "choose",
+          "text": "Five values have four gaps: interval $= (60 - 20)/4 = 10$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "Runs: $5 \\times 3 = 15$."
+        },
+        {
+          "kind": "solve",
+          "text": "Time: $15 \\times 4 = 60$ minutes."
+        },
+        {
+          "kind": "check",
+          "text": "20, 30, 40, 50, 60: five values, 10 °C apart. An hour fits into an afternoon."
+        }
       ],
-      "answer": "Five lengths, 0.2–1.0 m, three repeats each"
+      "answer": "10 °C; about 1 hour",
+      "commonSlip": "Dividing by 5 instead of 4: five values have only four gaps."
     },
     {
-      "title": "Dealing with an anomaly",
-      "situation": "Timings: 4.1, 4.2, 5.6 and 4.0 s. What should you do?",
+      "title": "Keeping a mixture the same",
+      "situation": "In the trial, 5.0 g of sugar in 100 mL of water worked well. For a bigger beaker you need 250 mL. How much sugar keeps the mixture the same?",
       "steps": [
-        "5.6 s is far from the others: an anomaly.",
-        "Check for a cause (miscounted swings?) and repeat that reading if possible.",
-        "Mean of the others: (4.1 + 4.2 + 4.0)/3 ≈ 4.1 s."
+        {
+          "kind": "plan",
+          "text": "Keep the grams for each millilitre the same."
+        },
+        {
+          "kind": "choose",
+          "text": "$250/100 = 2.5$ times as much water."
+        },
+        {
+          "kind": "solve",
+          "text": "Sugar $= 2.5 \\times 5.0 = 12.5$ g."
+        },
+        {
+          "kind": "check",
+          "text": "$12.5/250 = 0.050$ g for each mL, the same as $5.0/100$."
+        }
       ],
-      "answer": "Leave out 5.6 s; mean ≈ 4.1 s",
-      "commonSlip": "Including the anomaly, which drags the mean up to 4.5 s."
+      "answer": "12.5 g"
+    },
+    {
+      "title": "Will it fit in the lesson?",
+      "situation": "A pendulum investigation needs six lengths, each timed three times for 40 s, and one minute to change each length. How many minutes will it take?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Add the timing to the setting up."
+        },
+        {
+          "kind": "choose",
+          "text": "Timing: $6 \\times 3 \\times 40 = 720$ s $= 12$ minutes."
+        },
+        {
+          "kind": "choose",
+          "text": "Setting up: $6 \\times 1 = 6$ minutes."
+        },
+        {
+          "kind": "solve",
+          "text": "Total: 18 minutes."
+        },
+        {
+          "kind": "check",
+          "text": "It fits into a 40-minute lesson, with time to repeat an anomaly."
+        }
+      ],
+      "answer": "18 minutes",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-w35-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "prac.investigation",
+          "outcome": "o3",
+          "prompt": "Finish the plan: how many minutes will it take in all?",
+          "answer": {
+            "value": 18,
+            "unit": "min",
+            "tolerance": 0.02
+          },
+          "check": "6*3*40/60+6",
+          "hints": [
+            "Timing takes 12 minutes.",
+            "Setting up takes 6 minutes.",
+            "Add them.",
+            "18 minutes."
+          ],
+          "solution": "$12 + 6 = 18$ minutes."
+        }
+      }
     }
   ],
   "problems": [
@@ -105,116 +627,128 @@
       "difficulty": 1,
       "topic": "prac.investigation",
       "outcome": "o1",
-      "prompt": "A student tests how the angle of a ramp affects the speed of a toy car at the bottom. What is the dependent variable?",
+      "prompt": "Which of these is a testable hypothesis?",
       "options": [
         {
-          "text": "The speed of the car at the bottom",
+          "text": "A cup with a lid cools more slowly, because less warm vapour escapes",
           "correct": true,
-          "feedback": "Yes: it's what is measured."
+          "feedback": "Yes: it has a reason, and a test could show it to be wrong."
         },
         {
-          "text": "The angle of the ramp",
-          "feedback": "That's the independent variable, the one changed on purpose."
+          "text": "Tea tastes much nicer when it is drunk from a cup that has a lid",
+          "feedback": "Taste is an opinion."
         },
         {
-          "text": "The mass of the car",
-          "feedback": "That should be a control variable."
+          "text": "I am going to find out how a lid affects the way that my tea cools",
+          "feedback": "That is an aim, not a suggested answer."
         },
         {
-          "text": "The ramp surface",
-          "feedback": "That should be controlled."
+          "text": "Some of the cups that people buy are better than others are",
+          "feedback": "“Better” can't be measured as it stands."
         }
       ],
       "hints": [
-        "Which quantity is measured to see the effect?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Which one suggests an answer?",
+        "And which gives a reason?",
+        "Could a measurement show it to be wrong?",
+        "The lid: compare two cups as they cool."
       ],
-      "solution": "The car's speed."
+      "solution": "The lid hypothesis: it gives an answer and a reason, and it can be tested.",
+      "day": 1
     },
     {
       "id": "g9-w35-p2",
       "type": "choice",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "prac.investigation",
       "outcome": "o1",
-      "prompt": "In the same ramp investigation, which of these should be a control variable?",
+      "prompt": "Which of these is a *prediction* that follows from “Plants need light to make food”?",
       "options": [
         {
-          "text": "The car used",
+          "text": "Seedlings kept in the dark for a week will weigh less than those in the light",
           "correct": true,
-          "feedback": "Yes: use the same car every time."
+          "feedback": "Yes: it says what you should see if the idea is right."
         },
         {
-          "text": "The ramp angle",
-          "feedback": "That's what is being changed."
+          "text": "Plants use the energy in light to turn water and carbon dioxide into sugar",
+          "feedback": "That is an explanation."
         },
         {
-          "text": "The speed at the bottom",
-          "feedback": "That's what is measured."
+          "text": "Weigh ten seedlings, keep half of them in a cupboard, and weigh them again",
+          "feedback": "That is a method."
         },
         {
-          "text": "The time of day",
-          "feedback": "Unlikely to matter much."
+          "text": "The seedlings in the dark weighed 2.1 g and the others weighed 3.4 g each",
+          "feedback": "That is a result."
         }
       ],
       "hints": [
-        "What must stay the same for a fair test?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "A prediction says what will happen.",
+        "In which sentence is something going to happen that you could check?",
+        "The seedlings in the dark *will* weigh less.",
+        "That is the prediction."
       ],
-      "solution": "The car."
+      "solution": "It says what you should see if the hypothesis is right.",
+      "day": 1
     },
     {
       "id": "g9-w35-p3",
-      "type": "order",
-      "difficulty": 1,
-      "topic": "prac.investigation",
-      "outcome": "o3",
-      "prompt": "Put these stages of an investigation in a sensible order.",
-      "items": [
-        "Write a question you can test, with a hypothesis.",
-        "Identify the independent, dependent and control variables.",
-        "Choose the range, interval and number of repeats.",
-        "Carry out the measurements and record them in a table.",
-        "Plot a graph and look for a pattern.",
-        "Evaluate: discuss anomalies, uncertainties and improvements."
-      ],
-      "hints": [
-        "You can't choose a range until you know which variable you are changing.",
-        "Evaluation comes after you have results."
-      ],
-      "solution": "Question, variables, plan, measure, graph, evaluate."
-    },
-    {
-      "id": "g9-w35-p4",
       "type": "choice",
       "difficulty": 1,
       "topic": "prac.investigation",
       "outcome": "o2",
-      "prompt": "Which of these is a testable hypothesis?",
+      "prompt": "A student asks, “How does the length of a candle's wick affect how fast the candle burns?” What is the dependent variable?",
       "options": [
         {
-          "text": "Increasing the length of a pendulum increases its period",
+          "text": "How fast the candle burns",
           "correct": true,
-          "feedback": "Yes: it can be checked by measurement."
+          "feedback": "Yes: it is what she measures."
         },
         {
-          "text": "Pendulums are interesting",
-          "feedback": "That's an opinion."
+          "text": "The length of the wick",
+          "feedback": "That is what she changes."
         },
         {
-          "text": "Pendulums swing because they want to stop",
-          "feedback": "Not testable, and not how physics explains things."
+          "text": "The kind of wax",
+          "feedback": "She keeps that the same."
         },
         {
-          "text": "Some pendulums are better than others",
-          "feedback": "'Better' isn't measurable as stated."
+          "text": "The thickness of the wick",
+          "feedback": "She keeps that the same."
         }
       ],
       "hints": [
-        "Could an experiment show it is wrong?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Which one does she change?",
+        "The wick's length.",
+        "Which one does she measure?",
+        "How fast the candle burns."
       ],
-      "solution": "The pendulum-length hypothesis."
+      "solution": "How fast the candle burns: she measures it.",
+      "day": 1
+    },
+    {
+      "id": "g9-w35-p4",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o2",
+      "prompt": "Farah plans to test whether bigger balls bounce higher. Which line spoils her test?",
+      "lines": [
+        "I'll drop each ball from 1.5 m.",
+        "I'll drop them all onto the same tiled floor.",
+        "I'll use a small rubber ball and a big plastic one.",
+        "I'll measure the height of the first bounce."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 changes two things: the size *and* the material. If the big ball bounces higher, she won't know why. She needs balls of the same material in different sizes.",
+      "hints": [
+        "What is she changing on purpose?",
+        "The size.",
+        "What else is different between her two balls?",
+        "The material: line 3."
+      ],
+      "solution": "Line 3: size and material both change.",
+      "day": 1
     },
     {
       "id": "g9-w35-p5",
@@ -222,142 +756,732 @@
       "difficulty": 1,
       "topic": "prac.investigation",
       "outcome": "o3",
-      "prompt": "Repeat timings are 12.1 s, 12.4 s, 15.9 s and 12.2 s. The 15.9 s reading is an anomaly. What is the mean of the other three?",
+      "prompt": "You want six evenly spaced lengths from 0.20 m to 1.20 m. What is the interval?",
       "answer": {
-        "value": 12.233,
-        "unit": "s",
+        "value": 0.2,
+        "unit": "m",
         "tolerance": 0.02
       },
-      "check": "(12.1+12.4+12.2)/3",
+      "check": "(1.2-0.2)/5",
       "hints": [
-        "Leave out the anomaly.",
-        "12.1 + 12.4 + 12.2 = 36.7.",
-        "Divide by 3.",
-        "About 12.2 s."
+        "How many gaps are there between six values?",
+        "Five.",
+        "$(1.20 - 0.20)/5$.",
+        "0.20 m."
       ],
-      "solution": "≈ 12.2 s."
+      "solution": "$1.00/5 = 0.20$ m.",
+      "day": 1
     },
     {
       "id": "g9-w35-p6",
-      "type": "choice",
+      "type": "explain",
       "difficulty": 2,
       "topic": "prac.investigation",
-      "outcome": "o4",
-      "prompt": "A student finds that towns with more ice-cream sales also have more cases of sunburn. What should she conclude?",
-      "options": [
-        {
-          "text": "Both may be caused by a third factor, sunny weather; correlation doesn't prove causation",
-          "correct": true,
-          "feedback": "Yes."
-        },
-        {
-          "text": "Eating ice cream causes sunburn",
-          "feedback": "There's no evidence of a causal link.",
-          "misconception": "If two things change together, one must be causing the other."
-        },
-        {
-          "text": "Sunburn makes people buy ice cream",
-          "feedback": "Again, causation isn't shown."
-        },
-        {
-          "text": "The data must be wrong",
-          "feedback": "The pattern is real; the explanation is the issue."
-        }
+      "outcome": "o2",
+      "prompt": "A student will test how the amount of salt in water affects how well seeds sprout. Name the independent and dependent variables, and three control variables, and say how each one will be measured or kept the same.",
+      "model": "Independent variable: the mass of salt in each 100 mL of water, measured on a balance: 0, 1, 2, 3 and 4 g. Dependent variable: how many of 20 seeds have sprouted after five days, by counting. Control variables: the kind of seed (all from the same packet), the volume of water (10 mL a day from a measuring cylinder), and the temperature and light (all the dishes on the same shelf).",
+      "rubric": [
+        "Independent: the amount of salt, with a way to measure it.",
+        "Dependent: the number or percentage of seeds that sprout, with a time.",
+        "Names three sensible control variables.",
+        "Says how at least two of them will be kept the same."
       ],
       "hints": [
-        "What might make both rise together?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What will the student change, and how is it measured?",
+        "What will be counted, and when?",
+        "What else do seeds need in order to sprout?",
+        "How will each of those be kept the same?"
       ],
-      "solution": "A third factor: correlation isn't causation."
+      "solution": "Change the salt, count the sprouted seeds, and keep the seeds, water, temperature and light the same.",
+      "day": 1
     },
     {
       "id": "g9-w35-p7",
-      "type": "choice",
-      "difficulty": 2,
-      "topic": "prac.investigation",
-      "outcome": "o4",
-      "prompt": "Repeating an experiment several times and getting very similar results shows that the results are:",
-      "options": [
-        {
-          "text": "Repeatable (precise)",
-          "correct": true,
-          "feedback": "Yes. Being close together shows precision, not necessarily accuracy."
-        },
-        {
-          "text": "Definitely accurate",
-          "feedback": "Precise results can all be wrong if there's a systematic error.",
-          "misconception": "Repeating a measurement gets rid of all errors."
-        },
-        {
-          "text": "Definitely valid",
-          "feedback": "Validity depends on whether you measured the right thing fairly."
-        },
-        {
-          "text": "Biased",
-          "feedback": "No."
-        }
-      ],
-      "hints": [
-        "Close together and close to the true value are different things.",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
-      ],
-      "solution": "Repeatable / precise."
-    },
-    {
-      "id": "g9-w35-p8",
-      "type": "explain",
+      "type": "numeric",
       "difficulty": 3,
       "topic": "prac.investigation",
       "outcome": "o3",
-      "prompt": "Plan a fair test to find out how the height a ball is dropped from affects how high it bounces.",
-      "model": "Independent variable: drop height, from 0.5 m to 2.0 m in steps of 0.25 m. Dependent variable: bounce height, measured against a metre rule fixed to the wall, ideally by filming in slow motion and reading the top of the bounce (to the bottom of the ball). Control variables: the same ball, the same floor, release by dropping (not throwing), and the same temperature. Repeat each height three times and find the mean bounce height. Record results in a table, plot bounce height against drop height, and evaluate the scatter and any anomalies.",
-      "rubric": [
-        "Identifies the independent (drop height) and dependent (bounce height) variables.",
-        "Names at least two control variables.",
-        "Gives a sensible range, interval and number of repeats.",
-        "Describes an accurate way to measure bounce height (e.g. slow-motion video against a rule)."
+      "prompt": "You will test 4 temperatures with 3 different grain sizes, and repeat each combination 3 times. Each run takes 5 minutes. How many hours will it take?",
+      "answer": {
+        "value": 3,
+        "unit": "h",
+        "tolerance": 0.02
+      },
+      "check": "4*3*3*5/60",
+      "hints": [
+        "Count the combinations: $4 \\times 3 = 12$.",
+        "With three repeats: 36 runs.",
+        "$36 \\times 5 = 180$ minutes.",
+        "3 hours. A second variable multiplies the work."
+      ],
+      "solution": "$4 \\times 3 \\times 3 = 36$ runs of 5 minutes: 3 hours.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-w35-p8",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "Tea is made with water at about 95 °C, and your fridge is at 5 °C. You want to study how fast sugar dissolves in water. Which range is best at home?",
+      "options": [
+        {
+          "text": "20 °C to 60 °C, in steps of 10 °C",
+          "correct": true,
+          "feedback": "Yes: a wide range, five values, and not hot enough to scald badly."
+        },
+        {
+          "text": "20 °C to 24 °C, in steps of 1 °C",
+          "feedback": "Too narrow: the differences would be lost in the errors."
+        },
+        {
+          "text": "60 °C to 100 °C, in steps of 10 °C",
+          "feedback": "Boiling water is dangerous."
+        },
+        {
+          "text": "20 °C and 60 °C, and nothing in between",
+          "feedback": "Two points can't show the shape of a pattern."
+        }
       ],
       "hints": [
-        "What will you change, and what will you measure?",
-        "What must stay the same?",
-        "How many heights, and how many repeats?",
-        "How will you read the bounce height accurately?"
+        "Is the range wide enough to show a difference?",
+        "Is it safe?",
+        "Are there at least five values?",
+        "20 to 60 °C in steps of 10 °C."
       ],
-      "solution": "Change drop height, measure bounce height, control ball and floor, repeat."
+      "solution": "20 to 60 °C in steps of 10 °C: wide, safe, and five values.",
+      "day": 2
+    },
+    {
+      "id": "g9-w35-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "You will test six lengths and repeat each reading three times. How many readings is that?",
+      "answer": {
+        "value": 18,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "6*3",
+      "hints": [
+        "Readings = values × repeats.",
+        "$6 \\times 3$.",
+        "18.",
+        "18 readings: draw the table with room for them all."
+      ],
+      "solution": "$6 \\times 3 = 18$.",
+      "day": 2
+    },
+    {
+      "id": "g9-w35-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "In a trial run, sugar dissolves in 2 s at 60 °C, too fast to time well. What is the best change to the plan?",
+      "options": [
+        {
+          "text": "Use bigger sugar crystals, so that every time is longer",
+          "correct": true,
+          "feedback": "Yes: the times become long enough to measure, and the test stays the same."
+        },
+        {
+          "text": "Write the times to more decimal places on the stopwatch",
+          "feedback": "Your reaction time is still about 0.2 s."
+        },
+        {
+          "text": "Leave the 60 °C reading out, and make up a likely value",
+          "feedback": "Never invent data."
+        },
+        {
+          "text": "Stir faster at 60 °C than at the other temperatures",
+          "feedback": "That changes a second variable and makes it even faster.",
+          "misconception": "Changing two variables at once saves time and does no harm."
+        }
+      ],
+      "hints": [
+        "What is wrong with a time of 2 s?",
+        "A reaction time of 0.2 s is 10% of it.",
+        "How could every time be made longer, fairly?",
+        "Bigger crystals, or more sugar, at every temperature."
+      ],
+      "solution": "Make every time longer, in a fair way: bigger crystals at every temperature.",
+      "day": 2
+    },
+    {
+      "id": "g9-w35-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "Your trial shows that each run takes 90 s, plus 60 s to clean up. You plan 5 values with 3 repeats. How many minutes will you need?",
+      "answer": {
+        "value": 37.5,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "5*3*(90+60)/60",
+      "hints": [
+        "Each run takes $90 + 60 = 150$ s.",
+        "There are $5 \\times 3 = 15$ runs.",
+        "$15 \\times 150 = 2250$ s.",
+        "$2250/60 = 37.5$ minutes."
+      ],
+      "solution": "15 runs of 150 s: 37.5 minutes.",
+      "day": 2
+    },
+    {
+      "id": "g9-w35-p12",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o2",
+      "prompt": "Your trial used 8.0 g of salt in 200 mL of water. How much salt do you need in 50 mL to keep the mixture the same?",
+      "answer": {
+        "value": 2,
+        "unit": "g",
+        "tolerance": 0.02
+      },
+      "check": "8*50/200",
+      "hints": [
+        "Keep the grams for each millilitre the same.",
+        "$8.0/200 = 0.040$ g for each mL.",
+        "$0.040 \\times 50$.",
+        "2.0 g."
+      ],
+      "solution": "$8.0 \\times 50/200 = 2.0$ g.",
+      "day": 2
+    },
+    {
+      "id": "g9-w35-p13",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "Explain what a trial run is for, and give two things it might make you change.",
+      "model": "A trial run is a quick test of the plan, usually at the two ends of the range, before you take the real readings. It shows whether the method works and whether the differences are big enough to measure. It might show that the times are too short, so that I need more sugar or bigger crystals, or that the ends of my range give nearly the same result, so that I need a wider range. It can also show a hazard I hadn't thought of, such as a beaker that tips easily.",
+      "rubric": [
+        "Says it tests the plan before the real readings.",
+        "Says it checks that differences are big enough, or that quantities can be measured.",
+        "Gives one sensible change.",
+        "Gives a second sensible change."
+      ],
+      "hints": [
+        "When do you do it?",
+        "Which values would you try first?",
+        "What if the times are too short?",
+        "What if both ends give the same result?"
+      ],
+      "solution": "It tests the plan at the ends of the range, so you can change the range, the amounts or the method before you start.",
+      "day": 2
+    },
+    {
+      "id": "g9-w35-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "prac.investigation",
+      "outcome": "o2",
+      "prompt": "You have 20 mL of a 10% salt solution and need a 4% solution. How much water must you add?",
+      "answer": {
+        "value": 30,
+        "unit": "mL",
+        "tolerance": 0.02
+      },
+      "check": "20*10/4-20",
+      "hints": [
+        "The salt stays the same: 10% of 20 mL is worth 2 parts.",
+        "In a 4% solution those 2 parts must be 4% of the whole.",
+        "Whole $= 2/0.04 = 50$ mL.",
+        "Add $50 - 20 = 30$ mL of water."
+      ],
+      "solution": "$20 \\times 10/4 = 50$ mL in all, so add 30 mL.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-w35-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "prac.investigation",
+      "outcome": "o2",
+      "prompt": "The cart is your experiment. Set the push to 7 N, the friction to 3 N and the mass to 2 kg. What is its acceleration, in m/s²?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s²",
+        "tolerance": 0.02
+      },
+      "check": "(7-3)/2",
+      "hints": [
+        "Read the acceleration from the second pill.",
+        "The net force is $7 - 3 = 4$ N.",
+        "$4/2$.",
+        "2.0 m/s²."
+      ],
+      "solution": "$4/2 = 2.0$ m/s².",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w35-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o2",
+      "prompt": "Now change *two* variables: set the push to 11 N and the mass to 4 kg, and leave the friction at 3 N. What is the acceleration now, in m/s²?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s²",
+        "tolerance": 0.02
+      },
+      "check": "(11-3)/4",
+      "hints": [
+        "Read the second pill.",
+        "The net force is $11 - 3 = 8$ N.",
+        "$8/4$.",
+        "2.0 m/s²: the same as before."
+      ],
+      "solution": "$8/4 = 2.0$ m/s²: the same as before, though both variables changed.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-w35-p17",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "prac.investigation",
+      "outcome": "o2",
+      "prompt": "After those two runs a student says, “The acceleration didn't change, so neither the push nor the mass matters.” What is wrong?",
+      "options": [
+        {
+          "text": "Both matter, but their effects cancelled each other out",
+          "correct": true,
+          "feedback": "Yes: more push speeds it up, and more mass slows it down. Change one at a time."
+        },
+        {
+          "text": "The model must be broken, because the push always matters",
+          "feedback": "The model is right: the two changes cancelled."
+        },
+        {
+          "text": "Only the friction matters, and that was kept the same",
+          "feedback": "Try changing the push alone."
+        },
+        {
+          "text": "Nothing is wrong, because the two readings were equal",
+          "feedback": "Equal readings can hide two effects.",
+          "misconception": "Changing two variables at once saves time and does no harm."
+        }
+      ],
+      "hints": [
+        "What happens if you change only the push?",
+        "The acceleration grows.",
+        "And if you change only the mass?",
+        "It falls. Together the two changes cancelled."
+      ],
+      "solution": "Both matter. The bigger push and the bigger mass cancelled out, which is why you change one variable at a time.",
+      "day": 3
+    },
+    {
+      "id": "g9-w35-p18",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "prac.investigation",
+      "outcome": "o4",
+      "prompt": "Which step is written best for a method?",
+      "options": [
+        {
+          "text": "Measure 100 mL of water at 20 °C into the beaker",
+          "correct": true,
+          "feedback": "Yes: one action, with its amount."
+        },
+        {
+          "text": "Put some water into the beaker, but not too much",
+          "feedback": "How much is some?"
+        },
+        {
+          "text": "Get all of the equipment ready, and then start",
+          "feedback": "Which equipment, and start what?"
+        },
+        {
+          "text": "Do the same as last time, but do it more carefully",
+          "feedback": "A stranger wasn't there last time."
+        }
+      ],
+      "hints": [
+        "Could a stranger follow it?",
+        "Does it say how much?",
+        "Is there one clear action?",
+        "100 mL of water at 20 °C, into the beaker."
+      ],
+      "solution": "One action with its amounts: a stranger could follow it.",
+      "day": 3
+    },
+    {
+      "id": "g9-w35-p19",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "A trial gives 95 s at 20 °C and 30 s at 60 °C. By what percentage did the time fall?",
+      "answer": {
+        "value": 68.4,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*(95-30)/95",
+      "hints": [
+        "Find the fall: $95 - 30 = 65$ s.",
+        "Compare it with the first time: $65/95$.",
+        "0.68.",
+        "68%: easily big enough to investigate."
+      ],
+      "solution": "$65/95 = 68\\%$.",
+      "day": 3
+    },
+    {
+      "id": "g9-w35-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "prac.investigation",
+      "outcome": "o4",
+      "prompt": "Write a plan to find out how the surface area of water in a container affects how fast the water evaporates. Include the variables, a range, repeats, how you will measure, and one precaution.",
+      "model": "Change the surface area by using five dishes of different widths, from about 5 cm to 25 cm across, and work out each area. Measure the mass of water lost, by weighing each dish on kitchen scales before and after 24 hours. Keep the same: 100 mL of water in each, at the same starting temperature, side by side on the same shelf, away from draughts and sunlight. Do it on three days, and take the mean for each dish. Plot the mass lost against the area. Precaution: put the dishes where nobody can knock them, and wipe up spills so that nobody slips.",
+      "rubric": [
+        "Changes the surface area, with at least five values.",
+        "Measures the water lost, by mass or volume, over a fixed time.",
+        "Names at least two control variables.",
+        "Includes repeats and a sensible precaution."
+      ],
+      "hints": [
+        "How could you get different surface areas?",
+        "How will you measure how much water has gone?",
+        "What else makes water evaporate faster?",
+        "How many repeats, and what could go wrong?"
+      ],
+      "solution": "Five dishes of different widths, 100 mL in each, weighed before and after a day, side by side on one shelf, repeated three times.",
+      "day": 3
+    },
+    {
+      "id": "g9-w35-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "prac.investigation",
+      "outcome": "o2",
+      "prompt": "Four pots of plants get different treatment. Plain: 10 cm. Extra water only: 13 cm. Fertiliser only: 15 cm. Both: 22 cm. How much taller is the last pot than you would expect from adding the two separate effects?",
+      "answer": {
+        "value": 4,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "22-(10+3+5)",
+      "hints": [
+        "Extra water alone adds 3 cm.",
+        "Fertiliser alone adds 5 cm.",
+        "Together you'd expect $10 + 3 + 5 = 18$ cm.",
+        "$22 - 18 = 4$ cm more: they help each other."
+      ],
+      "solution": "Expected 18 cm, measured 22 cm: 4 cm more. You could only find this by testing each alone first.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-w35-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot 1000 ÷ time (up) against temperature (across), and find the gradient of the best straight line. It says how much faster the sugar dissolves for each extra degree.",
+      "answer": {
+        "value": 0.611,
+        "unit": "",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 2
+        }
+      },
+      "hints": [
+        "Work out 1000 ÷ time for each row first.",
+        "Plot it on the vertical axis and the temperature on the horizontal axis.",
+        "Draw the best straight line; it need not pass through the origin.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value} for each °C: the hotter the water, the faster the sugar dissolves.",
+      "day": 4
+    },
+    {
+      "id": "g9-w35-p23",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "Your graph of time against temperature curves steeply between 20 °C and 30 °C and then flattens. If you had time for two more readings, where should you take them?",
+      "options": [
+        {
+          "text": "Between 20 °C and 30 °C, where the time changes fastest",
+          "correct": true,
+          "feedback": "Yes: extra points help most where the graph bends."
+        },
+        {
+          "text": "At 60 °C again, because you already know that it works",
+          "feedback": "The curve is flat there: little to learn."
+        },
+        {
+          "text": "At 100 °C, to make the range as wide as it can be",
+          "feedback": "Boiling water isn't safe, and the interesting part is at the other end."
+        },
+        {
+          "text": "Anywhere: two more readings can't make any difference",
+          "feedback": "Well-placed readings make the shape clear."
+        }
+      ],
+      "hints": [
+        "Where is the graph hardest to draw with confidence?",
+        "Where it bends and changes quickly.",
+        "Which temperatures are those?",
+        "Between 20 °C and 30 °C."
+      ],
+      "solution": "Between 20 °C and 30 °C, where the curve bends most.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-w35-p24",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o4",
+      "prompt": "Put these parts of a plan in the order you would do them.",
+      "items": [
+        "Write a question with both variables in it",
+        "Give a hypothesis with a reason, and a prediction",
+        "List what to change, measure and keep the same",
+        "Do a trial run at both ends of the range",
+        "Decide the final range, interval and repeats",
+        "Draw the results table and take the readings"
+      ],
+      "hints": [
+        "You can't list variables before you have a question.",
+        "The trial run needs a first idea of the variables.",
+        "The trial run decides the final range.",
+        "Question, hypothesis, variables, trial, range, readings."
+      ],
+      "solution": "Question, hypothesis, variables, trial, range, readings.",
+      "day": 4
+    },
+    {
+      "id": "g9-w35-p25",
+      "type": "multi",
+      "prompt": "Here is a student's trial run for a cooling experiment. Each cup started at 80 °C.",
+      "table": {
+        "columns": [
+          [
+            "Lid",
+            ""
+          ],
+          [
+            "Volume",
+            "mL"
+          ],
+          [
+            "After 10 min",
+            "°C"
+          ]
+        ],
+        "rows": [
+          [
+            "none",
+            100,
+            56
+          ],
+          [
+            "paper",
+            150,
+            65
+          ],
+          [
+            "plastic",
+            200,
+            69
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-w35-p25a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "prac.investigation",
+          "outcome": "o3",
+          "prompt": "By how many degrees did the uncovered cup cool in ten minutes?",
+          "answer": {
+            "value": 24,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "80-56",
+          "hints": [
+            "Start minus finish.",
+            "$80 - 56$.",
+            "24.",
+            "24 °C."
+          ],
+          "solution": "$80 - 56 = 24$ °C."
+        },
+        {
+          "id": "g9-w35-p25b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "prac.investigation",
+          "outcome": "o2",
+          "prompt": "Before the real experiment, what must she change?",
+          "options": [
+            {
+              "text": "The volumes: every cup must hold the same amount of tea",
+              "correct": true,
+              "feedback": "Yes: less tea cools faster, whatever the lid."
+            },
+            {
+              "text": "The starting temperatures: each cup should be different",
+              "feedback": "They must be the same."
+            },
+            {
+              "text": "The time: each of the cups needs its own time to cool",
+              "feedback": "They must all have the same time."
+            },
+            {
+              "text": "The lids: she should use the same lid on every cup",
+              "feedback": "The lid is what she is testing."
+            }
+          ],
+          "hints": [
+            "What is she testing?",
+            "The kind of lid.",
+            "What else differs between the cups?",
+            "The volume of tea."
+          ],
+          "solution": "The volumes differ, so it isn't a fair test of the lids."
+        }
+      ]
+    },
+    {
+      "id": "g9-w35-p26",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "prac.investigation",
+      "outcome": "o4",
+      "prompt": "Which line belongs in the safety part of a plan for the sugar experiment?",
+      "options": [
+        {
+          "text": "Hot water can scald: use none above 60 °C, and stand up to pour",
+          "correct": true,
+          "feedback": "Yes: a hazard, and a precaution for it."
+        },
+        {
+          "text": "Be careful at all times, and try hard not to have any accidents",
+          "feedback": "It names no hazard and no precaution."
+        },
+        {
+          "text": "Sugar comes from sugar cane, which grows in hot, wet countries",
+          "feedback": "That is a fact about sugar, not about safety."
+        },
+        {
+          "text": "Take three readings at each of the temperatures and find the mean",
+          "feedback": "That belongs in the method."
+        }
+      ],
+      "hints": [
+        "What two things must a safety line have?",
+        "A hazard and a precaution.",
+        "Which line has both?",
+        "Hot water, and how to keep it from scalding you."
+      ],
+      "solution": "It names the hazard and says what to do about it.",
+      "day": 4
+    },
+    {
+      "id": "g9-w35-p27",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "Estimate how many readings a class of 30 can take in a 40-minute lesson, if they work in pairs, each reading takes about 3 minutes, and setting up and clearing away takes 10 minutes.",
+      "answer": {
+        "value": 150,
+        "unit": "",
+        "factor": 1.5
+      },
+      "hints": [
+        "How many pairs are there?",
+        "15 pairs.",
+        "Each has 30 minutes left: 10 readings.",
+        "$15 \\times 10 = 150$ readings."
+      ],
+      "solution": "$15 \\times 10 = 150$ readings: sharing results gives far more data than one pair could collect.",
+      "day": 4
+    },
+    {
+      "id": "g9-w35-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "prac.investigation",
+      "outcome": "o3",
+      "prompt": "In one experiment, 1000 ÷ time rises steadily by 6.0 for each 10 °C, and it is 10 at 20 °C. Predict the time, in seconds, at 45 °C.",
+      "answer": {
+        "value": 40,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "1000/(10+6*(45-20)/10)",
+      "hints": [
+        "From 20 °C to 45 °C is 25 °C.",
+        "1000 ÷ time rises by $2.5 \\times 6.0 = 15$, to 25.",
+        "Time $= 1000/25$.",
+        "40 s."
+      ],
+      "solution": "1000 ÷ time is 25 at 45 °C, so the time is 40 s.",
+      "day": 4,
+      "challenge": true
     }
   ],
   "exit": [
     {
       "id": "g9-w35-e1",
       "type": "choice",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "prac.investigation",
       "outcome": "o1",
-      "prompt": "A student investigates whether the length of a string affects a pendulum's period. What is the independent variable?",
+      "prompt": "Which is the best hypothesis for “How does wind speed affect how fast wet clothes dry?”",
       "options": [
         {
-          "text": "The length of the string",
+          "text": "Faster wind dries them sooner, because it carries damp air away",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: an answer, with a reason."
         },
         {
-          "text": "The period",
-          "feedback": "That's the dependent variable."
+          "text": "I will hang up five wet cloths and use a fan at five different speeds",
+          "feedback": "That is a method."
         },
         {
-          "text": "The mass of the bob",
-          "feedback": "That's a control variable."
+          "text": "Clothes that dry in the wind always smell much fresher than others do",
+          "feedback": "That isn't about how fast they dry."
         },
         {
-          "text": "The amplitude",
-          "feedback": "That's a control variable."
+          "text": "Wind speed and drying time will both be measured in the experiment",
+          "feedback": "That says nothing about what will happen."
         }
       ],
       "hints": [
-        "Which quantity does the student choose to change?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Does it suggest an answer?",
+        "Does it give a reason?",
+        "Look for “because”.",
+        "The one about damp air."
       ],
-      "solution": "The string length."
+      "solution": "It suggests an answer and gives a reason."
     },
     {
       "id": "g9-w35-e2",
@@ -365,31 +1489,34 @@
       "difficulty": 1,
       "topic": "prac.investigation",
       "outcome": "o2",
-      "prompt": "What must a good scientific hypothesis be?",
+      "prompt": "You test how the thickness of a rubber band affects how far it stretches under the same load. Which must you keep the same?",
       "options": [
         {
-          "text": "Testable by experiment or observation",
+          "text": "The length of the bands before stretching",
           "correct": true,
-          "feedback": "Yes."
+          "feedback": "Yes: a longer band stretches further."
         },
         {
-          "text": "Proven true before you start",
-          "feedback": "Then you wouldn't need to test it."
+          "text": "The thickness of the rubber bands you use",
+          "feedback": "That is what you change."
         },
         {
-          "text": "As vague as possible",
-          "feedback": "Vague hypotheses can't be tested."
+          "text": "How far each of the bands stretches",
+          "feedback": "That is what you measure."
         },
         {
-          "text": "About something that can't be measured",
-          "feedback": "Then it can't be tested."
+          "text": "Nothing at all: just use any old bands",
+          "feedback": "Then the test isn't fair.",
+          "misconception": "Changing two variables at once saves time and does no harm."
         }
       ],
       "hints": [
-        "What is the point of a hypothesis?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "What do you change?",
+        "The thickness.",
+        "What else would affect the stretch?",
+        "The band's own length, so keep it the same."
       ],
-      "solution": "Testable."
+      "solution": "The starting length: it affects the stretch too."
     },
     {
       "id": "g9-w35-e3",
@@ -397,20 +1524,20 @@
       "difficulty": 1,
       "topic": "prac.investigation",
       "outcome": "o3",
-      "prompt": "Repeat readings are 3.2, 3.4, 3.3 and 3.5 cm. What is the mean?",
+      "prompt": "You want five evenly spaced masses from 100 g to 500 g. What is the interval?",
       "answer": {
-        "value": 3.35,
-        "unit": "cm",
+        "value": 100,
+        "unit": "g",
         "tolerance": 0.02
       },
-      "check": "(3.2+3.4+3.3+3.5)/4",
+      "check": "(500-100)/4",
       "hints": [
-        "Add them up: 13.4.",
-        "Divide by 4.",
-        "3.35 cm.",
-        "3.35 cm."
+        "Five values have four gaps.",
+        "$500 - 100 = 400$ g.",
+        "$400/4$.",
+        "100 g."
       ],
-      "solution": "3.35 cm."
+      "solution": "$400/4 = 100$ g."
     },
     {
       "id": "g9-w35-e4",
@@ -418,108 +1545,147 @@
       "difficulty": 2,
       "topic": "prac.investigation",
       "outcome": "o4",
-      "prompt": "In a ramp experiment the timings were very scattered. Which change would most improve them?",
+      "prompt": "How can you best check that your written method is clear enough?",
       "options": [
         {
-          "text": "Measuring times with light gates or slow-motion video instead of a hand-held stopwatch",
+          "text": "Give it to someone who hasn't seen the experiment, and watch",
           "correct": true,
-          "feedback": "Yes: it removes reaction-time error."
+          "feedback": "Yes: every question they ask shows you something to add."
         },
         {
-          "text": "Rounding the times to fewer decimal places",
-          "feedback": "That hides the scatter but doesn't reduce it."
+          "text": "Read it through again yourself, straight after you've written it",
+          "feedback": "You know what you meant, so you won't notice what is missing."
         },
         {
-          "text": "Using a heavier car",
-          "feedback": "Changing the car changes the experiment."
+          "text": "Make it as long as you possibly can, with plenty of detail",
+          "feedback": "Length isn't clearness."
         },
         {
-          "text": "Doing each run only once",
-          "feedback": "Fewer repeats makes it worse."
+          "text": "Ask a friend who did the experiment with you to look at it",
+          "feedback": "Your friend already knows what to do."
         }
       ],
       "hints": [
-        "What is the biggest source of scatter in hand timing?",
-        "Rule out the options you are sure are wrong, then test the ones left against the definition."
+        "Who needs to be able to follow it?",
+        "Someone who wasn't there.",
+        "Who can test that best?",
+        "A person who hasn't seen the experiment."
       ],
-      "solution": "Better timing (light gates or video)."
+      "solution": "Let a stranger try to follow it."
     }
   ],
   "prediction": {
     "control": "mass",
-    "setup": "The push and friction stay fixed: they are your control variables. You will change only the mass, the independent variable.",
-    "explain": "The resultant force depends only on the push and the friction, which you kept fixed, so it stays at 4 N: that is what control variables are for. Only the outcome you are measuring changes: the acceleration $a = F/m$ falls as the mass rises. Change two things at once and you could not tell which caused what.",
-    "look": "The cart is your experiment. The push and friction labels are the control variables; the pills show the net force and the acceleration that result.",
+    "setup": "The push stays at 7 N and the friction at 3 N: they are your control variables. You will change only the mass, from 2 kg to 5 kg.",
+    "explain": "The resultant force depends only on the push and the friction, which you kept the same, so it stays at 4 N. That is what control variables are for. Only the quantity you are testing changes: the acceleration falls from 2.0 to 0.8 m/s² as the mass grows. If you had changed the push as well, you couldn't tell which one did it.",
+    "look": "The cart is your experiment. The push and the friction are the control variables. The pills show the net force and the acceleration that result.",
     "output": "net",
-    "caption": "Change one variable at a time: here only the mass changes, while the push and friction stay the same.",
+    "caption": "Only the mass changes; the push and friction are controlled, so the net force stays the same.",
     "from": 2,
     "to": 5
   },
   "investigation": {
-    "question": "Does the mass of a pendulum bob affect its period?",
-    "independent": "Mass of the bob (g)",
-    "dependent": "Period (s): time for 10 swings ÷ 10",
+    "question": "How does the temperature of water affect how fast sugar dissolves in it?",
+    "independent": "Temperature of the water (°C): 20, 30, 40, 50 and 60",
+    "dependent": "Time for the sugar to dissolve (s), the mean of three runs",
     "controlled": [
-      "Same length, measured to the centre of the bob",
-      "Same small amplitude",
-      "Same timing method"
+      "5.0 g of the same sugar (one level teaspoon)",
+      "100 mL of water",
+      "The same glass, stirred once a second",
+      "The same person deciding when the last crystal has gone"
     ],
     "method": [
-      "Hang a small bag on a string and fill it with different numbers of coins (or use different bobs of the same size).",
-      "Keep the length fixed: measure to the centre of the bob each time.",
-      "Time 10 swings three times for each mass.",
-      "Record at least five masses."
+      "Write your question, hypothesis and prediction. Do a trial run at 20 °C and at 60 °C, and change the plan if you need to.",
+      "Mix hot tap water and cold water until the thermometer reads the temperature you want, then measure 100 mL into the glass.",
+      "Add the sugar, start the watch, and stir steadily, once a second.",
+      "Stop when you can't see any crystals. Repeat twice, and take the mean.",
+      "Work out 1000 ÷ time for each temperature: a bigger number means faster."
     ],
-    "safety": "Keep swings small and the area clear.",
+    "safety": "Hot water scalds: use nothing above 60 °C, stand up while you pour, and wipe up spills. Don't drink anything used in an experiment.",
     "columns": [
       {
-        "name": "Mass of bob",
-        "unit": "g"
+        "name": "Temperature",
+        "unit": "°C"
       },
       {
-        "name": "Period",
+        "name": "Time",
         "unit": "s"
+      },
+      {
+        "name": "1000 ÷ time",
+        "unit": ""
       }
     ],
-    "analysis": "Fit a straight line. A gradient close to zero (a flat line) means mass makes no difference to the period, as $T = 2\\pi\\sqrt{L/g}$ predicts. A 'no effect' result is still a result: compare the gradient with its uncertainty.",
-    "sensorLab": "pendulum"
+    "analysis": "Plot the time against the temperature, and describe the curve. Then plot 1000 ÷ time, which shows how *fast* the sugar dissolves. Was your prediction right? Which part of your plan would you change next time?",
+    "sample": [
+      [
+        20,
+        101,
+        9.9
+      ],
+      [
+        30,
+        63,
+        15.9
+      ],
+      [
+        40,
+        45,
+        22.2
+      ],
+      [
+        50,
+        36,
+        27.8
+      ],
+      [
+        60,
+        29,
+        34.5
+      ]
+    ]
   },
   "vocabulary": [
     [
-      "Independent variable",
-      "The variable you change on purpose."
-    ],
-    [
-      "Dependent variable",
-      "The variable you measure to see the effect."
-    ],
-    [
-      "Control variable",
-      "A variable kept the same so the test is fair."
-    ],
-    [
       "Hypothesis",
-      "A testable statement of what you think will happen, and why."
+      "A suggested answer with a reason, which a test could show to be wrong."
     ],
     [
-      "Fair test",
-      "An investigation in which only the independent variable changes."
+      "Prediction",
+      "What you expect to see if the hypothesis is right."
     ],
     [
-      "Anomalous result",
-      "A reading that doesn't fit the pattern of the others."
+      "Range",
+      "From the smallest to the largest value you use."
+    ],
+    [
+      "Interval",
+      "The gap between one value and the next."
+    ],
+    [
+      "Trial run",
+      "A quick test of the plan before the real readings."
+    ],
+    [
+      "Valid test",
+      "One that really answers its question, with only one variable changed."
     ]
   ],
   "judge": {
-    "situation": "Two students explain why a trial of a new medicine on just one patient can't prove it works.",
-    "a": "Asha: \"That patient might have got better anyway. You need many patients, a comparison group given a dummy pill, and random allocation, so that the medicine is the only difference between the groups.\"",
-    "b": "Ben: \"One patient isn't enough because the doctor might write the result down wrong.\"",
-    "better": "a",
-    "why": "Asha is right. Recording mistakes are possible, but the main problem is the lack of a fair comparison: without a control group, you can't separate the medicine's effect from recovery that would have happened anyway.",
-    "misconception": "If two things change together, one must be causing the other."
+    "situation": "Two students plan to test whether warm water makes seeds sprout sooner.",
+    "a": "Asha: “I'll soak some in warm water in the dark, and some in cold water in the light. Then I test two things at once.”",
+    "b": "Ben: “I'd keep the light the same for both. Otherwise you won't know whether it was the warmth or the light.”",
+    "better": "b",
+    "why": "Ben is right. Two changes at once can't be told apart. Test the temperature first, then do a second test for the light.",
+    "misconception": "Changing two variables at once saves time and does no harm."
   },
   "puzzle": {
-    "question": "Galileo argued that, without air resistance, heavy and light objects fall at the same rate. Using things at home, design the fairest experiment you can to test whether a heavier object falls faster than a lighter one of the same size and shape.",
-    "approach": "Use two identical plastic bottles, one empty and one full of sand, so they have the same size and shape (and nearly the same air resistance). Release them together from the same height, for example by sliding a ruler out from under both, onto a tray, and film the landing in slow motion. Repeat several times and swap their positions to remove any bias in the release. They land almost together; the tiny difference comes from air resistance mattering slightly more for the lighter bottle."
+    "question": "Galileo argued that, without air, heavy and light things fall together. Using things at home, design the fairest test you can of whether a heavier object falls faster than a lighter one of the same size and shape.",
+    "approach": "Use two identical plastic bottles, one empty and one full of water or sand, so that the size, the shape and the way the air flows past are the same. Let them go together, for example by pulling away a ruler that holds both, and film the landing in slow motion. Repeat several times, swapping sides to cancel any bias in the release. They land almost together. The empty one may lag very slightly, because air resistance matters more to a lighter object."
+  },
+  "focus": "practical skills",
+  "toolkit": {
+    "skill": "Planning an investigation",
+    "text": "Before you collect anything, write down: the question, a hypothesis with “because”, what you will **change**, **measure** and **keep the same**, the range and interval, the number of repeats, and one precaution for each hazard. Then do a trial run at both ends of the range. Changing the plan now is good science; changing the results later isn't."
   }
 }

@@ -72,10 +72,14 @@ export function checkNumeric(problem, input) {
   let ok = within(r.value, target, rel, a.abs);
   // Precision policy: a correct value rounded to 2 or more significant figures is accepted, even when
   // the stored answer carries more digits than the 2% tolerance allows for.
-  if (!ok && !a.exact && Number.isFinite(target)) {
+  // An `exact` answer, such as a reading from a scale, needs every digit the instrument shows.
+  if (!ok && Number.isFinite(target)) {
     const given = typeof r.given === 'number' ? r.given : r.value;
     const factor = typeof r.given === 'number' && r.given !== 0 ? r.value / r.given : 1;
-    if (roundsTo(given, target / factor, sigFigs(input))) ok = true;
+    if (roundsTo(given, target / factor, sigFigs(input))) {
+      if (a.exact) return { correct: false, status: 'close', feedback: 'Nearly: that is right as far as it goes. Give every digit that the scale shows.' };
+      ok = true;
+    }
   }
   if (r.missingUnit) {
     return ok ? { correct: false, status: 'nounit', feedback: `Right number, but a physics answer needs its unit. Add the unit (${unit}).` }

@@ -4,7 +4,7 @@ Every week of the syllabus can have a **week pack**: its own lesson, problems, i
 
 ## Status of the Grade 9 packs
 
-All 43 Grade 9 packs (27 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Twenty-four main-path weeks are written to the deeper standard: C1–C16 and A1–A8. A1, A6–A8, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley, Sunshine and winds, Stretching a spring, and Moments and balance animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 46 Grade 9 packs (30 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Every main-path week except the six open ones is written, and all thirty meet the deeper standard: C1–C16, A1–A8 and T1–T6. T1–T3, A1, A6–A8, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley, Sunshine and winds, Stretching a spring, and Moments and balance animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
@@ -110,7 +110,7 @@ Phase 4 of the Grade 9 audit rewrites weeks to a deeper standard. A pack with `"
 | Chapter | `chapter`: 4–7 sections (`SEC(heading, text, figure=…, explore=…)`), 400–700 words in all, with 3–5 figures. It opens once the learner has locked in the hook. `coreIdea` (two or three sentences) and 3–6 `points` (the "In short" list) remain the summary used by the audio lesson, the slides and Day 2's recall |
 | Worked examples | Three examples that think aloud: each step is `STEP(kind, text, figure=…)` with kind `plan`, `draw`, `choose`, `solve` or `check`, starting with a plan and ending with a check of units, size and significant figures. A fourth stops part-way: `your_turn=(after, problem)` shows the first `after` steps, asks the learner to finish, then shows the rest |
 | Practice | About 20 problems (18–24), 5–6 a day on Days 1–4, each placed with `D(day, problem)`; plus one optional challenge a day, `D(day, problem, ch=True)`, which is not needed to finish the day |
-| Mix | About 30% one-step calculations, 20% multi-step, 15% graphs and data, 15% concept questions, 10% explanations, 10% estimates, spot-the-error and ordering. Difficulty about 40% level 1, 40% level 2, 20% level 3. The validator reports the mix and warns when a share is more than 12 points off |
+| Mix | (A week that is mostly graphs or practical judgement sets `focus`, which turns this check off: C3 and the Toolkit weeks.) About 30% one-step calculations, 20% multi-step, 15% graphs and data, 15% concept questions, 10% explanations, 10% estimates, spot-the-error and ordering. Difficulty about 40% level 1, 40% level 2, 20% level 3. The validator reports the mix and warns when a share is more than 12 points off |
 | Hints | Exactly four on every problem; the fourth is the full solution |
 | Day 4 | The investigation has `sample` rows for learners who could not measure. 1–2 problems use `DATA(...)`: their answer is worked out from the learner's own table (mean, ratio, slope, slope through the origin or intercept), or from the sample until they have entered two rows. Give the sample's value as `value`; the validator recomputes it, and `{value}` in the solution shows the learner's own result |
 | Exit check | 4–6 questions; every outcome is tested at least once, and none is a practice problem with new numbers |
@@ -147,6 +147,8 @@ To preview a figure while writing, open the app, press F12 and run `document.bod
 | `rise` | a gradient triangle with `run` and `riseLabel` |
 | `text`, `box`, `circle`, `arc` | labels, objects, angle marks |
 
+`show="=…"` draws an item only while that expression is above zero, for marks that come into view as a slider moves. `tools/packs/gauges.py` uses it for readable instruments: `vernier(cm)` and `screw(mm)` draw a scale at a reading, and `vernier_explore(...)` and `screw_explore(...)` add a slider.
+
 Each item takes a colour `c` (1–4), and lines and arrows take `label`, placed beside them on their left (or `side="right"`), at `at="mid"`, `"end"`, `"start"` or a point; `dx`, `dy` nudge it in pixels. `cls="grid"` turns a line into a faint grid line. Labels can use `^2` and `_1` for superscripts and subscripts.
 
 An **explorable figure**, `EXPLORE(params, figure, readout=…)`, adds sliders: any number in its figure may be an expression of the parameters written `"=3+4*cos(a)"`, and labels may contain `{expression}`. The code may use any maths; the learner only moves the slider and watches.
@@ -158,6 +160,7 @@ An **explorable figure**, `EXPLORE(params, figure, readout=…)`, adds sliders: 
 | A figure or a data table in a problem | `D(day, problem, figure=PLOT(…))`, `table=TABLE(columns, rows)` |
 | Choice options with pictures | give an option a `figure` (for example "match the motion to the graph") |
 | Multi-part problems | `M(context, [part, part, …], figure=…, table=…)`: 2–4 parts, each an ordinary problem with its own hints; ids end `-p12a`, `-p12b` |
+| Reading a scale | `READ(problem)`: wraps a numeric problem whose answer is read from an instrument, so that every digit counts and a rounded value is sent back |
 | Drawing an arrow | `V(diff, outcome, prompt, grid, x, y, hints, solution, given=…, wrongs=…)`: the learner drags the arrow's tip (or uses the arrow keys); `x`, `y` are its parts in grid squares; `wrongs` give feedback for expected mistakes |
 | Answers from the learner's data | `DATA(...)`, above |
 | Free-body diagrams | `FBD(diff, outcome, prompt, object, forces, distractors, hints, solution, sizes=…, surface=…)`: the learner adds each force acting on the object, picks its direction and a size from 1 to 5, and leaves out the distractors. `forces` are `(id, label, dir, size)` with `dir` up, down, left or right; `distractors` are `(id, label, why[, misconception])`, such as a third-law partner that acts on something else or a “force of motion”; `sizes` are relations the learner's sizes must keep, such as `("normal", "=", "weight")` or `("pull", ">", "friction")`; `surface` draws a `"floor"` or a `"rope"`. Feedback names the first problem: a distractor, a missing force, a wrong direction, then the sizes |

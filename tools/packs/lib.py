@@ -197,6 +197,11 @@ def MODEL(prob, **extra):
     """A Day 3 problem answered with the week's animation."""
     return D(3, prob, usesModel=True, **extra)
 
+def READ(prob, **extra):
+    """A reading from an instrument's scale (or a corrected reading): every digit counts, so a rounded value isn't accepted."""
+    p = dict(prob); p["answer"] = dict(p["answer"], exact=True); p.update(extra)
+    return p
+
 def TOOL(prob, **extra):
     """A Day 4 problem that practises the week's Toolkit skill."""
     return D(4, prob, toolkit=True, **extra)
