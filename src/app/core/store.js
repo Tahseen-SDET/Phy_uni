@@ -77,7 +77,13 @@ export function update(fn) { fn(data); save(); return data; }
 
 export function exportData() { return JSON.parse(JSON.stringify(data)); }
 export function importData(obj) { data = migrateV4(obj); return flush(); }
-export function resetData() { data = emptyV4(); return flush(); }
+// Clears answers and records. The settings stay, and so do the learner's board and the order a parent chose for it.
+export function resetData() {
+  const { settings, course } = data;
+  data = emptyV4(); data.settings = { ...data.settings, ...settings };
+  for (const [y, c] of Object.entries(course || {})) if (c && c.orders) data.course[y] = { orders: c.orders };
+  return flush();
+}
 export async function deleteProfileData(pid) {
   if (db) await idb(STORE, 'readwrite', s => s.delete(pid));
   try { localStorage.removeItem('pu-v4:' + pid); } catch (e) { /* ignore */ }

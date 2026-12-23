@@ -11,6 +11,7 @@ import { talkFor } from './parents.js';
 import { G9_ORDER } from '../core/migrate.js';
 import * as family from '../core/family.js';
 import { content } from '../core/content.js';
+import { placeOn, weekRef } from '../core/yearplan.js';
 import { mergeDocs, sameContent } from '../engine/syncmerge.js';
 
 export const GIS_URL = 'https://accounts.google.com/gsi/client';
@@ -209,13 +210,18 @@ export async function loadParentView() {
   for (const f of files) { try { const doc = await download(f.id); parentList.push({ file: f, doc, sum: summarise(doc) }); } catch (e) { /* skip unreadable */ } }
   return parentList;
 }
+// Where that learner is, on their own board's path.
+function placeOf(doc, sum) {
+  const y = (doc.legacy || {}).year, V = doc.v4 || {}, b = (V.settings || {}).board, n = sum.week ? placeOn(y, Number(sum.week), b, (((V.course || {})[y] || {}).orders || {})[b]) : 0;
+  return n ? `week ${n}` : sum.week ? weekRef(y, Number(sum.week)) : 'week —';
+}
 function parentViewHtml() {
   if (!parentList) return '';
   if (!parentList.length) return '<p class="small muted">No learners have synced to this Google account yet.</p>';
   return parentList.map(({ doc, sum }, i) => {
     const local = PROFILES.list.some(p => p.id === doc.profile.id);
     return `<div class="note-box section pu-parent-learner"><div class="between"><strong>${esc(doc.profile.name)}</strong><span class="small muted">Last active ${sum.last ? esc(new Date(sum.last).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) : '—'}</span></div>
-      <p class="small">${esc(sum.year)} · week ${esc(sum.week ?? '—')}, day ${esc(sum.day ?? '—')} · ${sum.days} class days completed</p>
+      <p class="small">${esc(sum.year)} · ${esc(placeOf(doc, sum))}, day ${esc(sum.day ?? '—')} · ${sum.days} class days completed</p>
       ${weekBlock(doc)}
       ${sum.exams.length ? `<p class="small">Exams: ${sum.exams.map(x => `${esc(x.k)} ${x.score != null ? pct(x.score) : ''}`).join(' · ')}</p>` : ''}
       <details class="pu-convo"><summary>Tutor conversations (${sum.tutorTotal})</summary>${sum.sessions.length ? sum.sessions.map(s => `<div class="section small"><strong>${esc(new Date(s.startedAt).toLocaleDateString())}</strong> · ${rich(s.prompt)}${(s.messages || []).map(m => `<div class="pu-msg ${m.role === 'user' ? 'me' : 'ai'}"><span class="muted">${m.role === 'user' ? 'Learner' : m.role === 'assistant' ? 'Tutor' : 'Note'}:</span> ${m.role === 'user' ? esc(m.text) : rich(m.text)}</div>`).join('')}</div>`).join('') : '<p class="small muted">None yet.</p>'}</details>

@@ -4,7 +4,7 @@ import { esc, toast } from '../core/dom.js';
 import { pack, allPacks, yearReady, ensureYear } from '../core/content.js';
 import * as store from '../core/store.js';
 import { SUBJECTS, manySubjects } from '../core/subjects.js';
-import { isOpenWeek, slotOf } from '../core/yearplan.js';
+import { isOpenWeek, slotOf, posOf, weekLabel, weekRef } from '../core/yearplan.js';
 import { weekSummary } from '../engine/parent.js';
 import { hoursText, dayStart } from '../engine/study.js';
 import { graphName } from './atlasMap.js';
@@ -21,7 +21,7 @@ const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 function courseWeek(s) {
   const k = s.finished[s.finished.length - 1];
   if (k) { const [y, w] = k.split(':'); return { year: y, week: Number(w) }; }
-  const nx = nextFor(state.year); return { year: state.year, week: state.week > 100 || !nx ? state.week : nx.week };
+  const nx = nextFor(state.year); return { year: state.year, week: !posOf(state.year, state.week) || !nx ? state.week : nx.week };
 }
 export function talkFor({ year, week }) {
   const p = pack(year, week); if (p && p.talk) return p.talk;
@@ -33,7 +33,7 @@ export function summaryFor(now) {
 }
 function classNames(s) {
   const by = {};
-  for (const k of s.finished) { const [y, w, d] = k.split(':'); const yr = YEAR_BY_ID[y]; if (!yr) continue; const t = Number(w) > 36 ? 'Extra week: ' + getWeek(yr, Number(w)).weekTitle : `Week ${w}: ${getWeek(yr, Number(w)).weekTitle}`; (by[t] = by[t] || []).push(d); }
+  for (const k of s.finished) { const [y, w, d] = k.split(':'); const yr = YEAR_BY_ID[y]; if (!yr) continue; const n = posOf(y, Number(w)), t = `${n ? `Week ${n}` : weekLabel({ year: y, week: Number(w) })}: ${getWeek(yr, Number(w)).weekTitle}`; (by[t] = by[t] || []).push(d); }
   return Object.entries(by).map(([t, ds]) => `${t} (day${ds.length > 1 ? 's' : ''} ${ds.sort().join(', ')})`);
 }
 export function summaryText(s) {
@@ -48,10 +48,10 @@ export function renderParents(v) {
   const now = Date.now() - back * 7 * 86400000, s = summaryFor(now), goal = weekGoal(), st = currentStreak();
   if (!yearReady(s.at.year, s.at.week)) ensureYear(s.at.year, s.at.week).then(ok => { if (ok && state.view === 'parents') draw(); });
   const names = classNames(s);
-  const hard = s.struggled.map(x => { const p = allPacks().find(q => q.year === state.year && q.covers.includes(x.topic)); return `<li><strong>${esc(graphName(x.topic))}</strong>: ${x.answers ? `${Math.round(x.avg * 100)}% on ${plural(x.answers, 'question', 'questions')}` : 'one answer to look at again'}${x.sure ? `; sure of ${plural(x.sure, 'wrong answer', 'wrong answers')}` : ''}.${x.misconception ? ` <span class="small">A common slip: “${esc(x.misconception)}”</span>` : ''}${p ? ` <button type="button" class="pu-linkbtn small" data-jump="${p.week}:1">Week ${p.week <= 36 ? p.week : ''} teaches it</button>` : ''}</li>`; }).join('');
+  const hard = s.struggled.map(x => { const p = allPacks().find(q => q.year === state.year && q.covers.includes(x.topic)); return `<li><strong>${esc(graphName(x.topic))}</strong>: ${x.answers ? `${Math.round(x.avg * 100)}% on ${plural(x.answers, 'question', 'questions')}` : 'one answer to look at again'}${x.sure ? `; sure of ${plural(x.sure, 'wrong answer', 'wrong answers')}` : ''}.${x.misconception ? ` <span class="small">A common slip: “${esc(x.misconception)}”</span>` : ''}${p ? ` <button type="button" class="pu-linkbtn small" data-jump="${p.week}:1">Taught in ${esc(weekRef(p.year, p.week))}</button>` : ''}</li>`; }).join('');
   v.innerHTML = `<div class="eyebrow">FOR PARENTS · ${esc(currentYear().name)}${manySubjects() ? '' : ' · ' + esc(SUBJECTS[0].name)}</div><h1>${esc(who())}'s week</h1><div class="row pu-weeknav"><button class="btn sm outline" data-pw="1" aria-label="The week before">←</button><strong>${back ? '' : 'This week: '}${day(s.from)} to ${day(s.to)}</strong><button class="btn sm outline" data-pw="-1" aria-label="The week after" ${back ? '' : 'disabled'}>→</button></div>
   <div class="pu-facts"><div class="card stat"><b>${hoursText(s.minutes.total)}</b><small>Studied, of a ${hoursText(goal)} goal</small></div><div class="card stat"><b>${s.studyDays}</b><small>${s.studyDays === 1 ? 'Day' : 'Days'} with study</small></div><div class="card stat"><b>${s.finished.length}</b><small>Classes finished</small></div><div class="card stat"><b>${s.answered ? `${s.right} of ${s.answered}` : '0'}</b><small>Problems solved</small></div></div>
-  ${s.talk ? `<section class="card pad section pu-talk"><h2>Ask this week</h2><p class="pu-uq">“${esc(s.talk.ask)}”</p><p><strong>Listen for:</strong> ${esc(s.talk.listen)}</p><p class="small muted">From ${s.at.week > 36 ? 'an Extra week' : `week ${s.at.week}${s.code ? ' · ' + esc(s.code) : ''}`}: ${esc(s.title)}. Let ${esc(who() === 'Your child' ? 'them' : who())} do the explaining. If the answer is wrong, ask “how could we check?”</p></section>` : ''}
+  ${s.talk ? `<section class="card pad section pu-talk"><h2>Ask this week</h2><p class="pu-uq">“${esc(s.talk.ask)}”</p><p><strong>Listen for:</strong> ${esc(s.talk.listen)}</p><p class="small muted">From ${esc(weekRef(s.at.year, s.at.week))}${s.code && posOf(s.at.year, s.at.week) ? ' · ' + esc(s.code) : ''}: ${esc(s.title)}. Let ${esc(who() === 'Your child' ? 'them' : who())} do the explaining. If the answer is wrong, ask “how could we check?”</p></section>` : ''}
   <div class="grid2 section"><section class="card pad"><h2>Mastered</h2>${s.mastered.length ? `<ul>${s.mastered.map(t => `<li>${esc(graphName(t))}</li>`).join('')}</ul>` : `<p>${s.any ? 'No new topic this week.' : 'Nothing yet this week.'}</p>`}<p class="small muted">A topic counts as mastered at 80% or more, shown on at least two different days.</p></section>
   <section class="card pad"><h2>Found hard</h2>${hard ? `<ul>${hard}</ul>` : `<p>${s.answered ? 'Nothing stands out this week.' : 'No answers to judge from yet.'}</p>`}<p class="small muted">Getting stuck is part of learning. The review brings these back on later days.</p></section></div>
   <section class="card pad section"><h2>What was done</h2>${names.length ? `<ul>${names.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '<p>No class was finished this week.</p>'}<p class="small">${plural(s.reviews, 'review question', 'review questions')} answered · ${st.days ? `${plural(st.days, 'study day', 'study days')} in a row now` : 'no streak at the moment'}</p>${s.minutes.total === 0 && s.any ? '<p class="small muted">Study time has been counted since this feature arrived in December 2026.</p>' : ''}</section>

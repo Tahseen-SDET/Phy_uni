@@ -11,7 +11,7 @@ const SIM_IDS=Object.keys(SIM_NAMES);
 /* A pack week can start its model from its own values (PU.simPreset) and show only the sliders it needs (PU.simShows). */
 function param(sim,k){const row=(SIM_CONTROLS[sim]||[]).find(a=>a[0]===k);return state.params[k]??(window.PU&&PU.simPreset?PU.simPreset(sim,k):undefined)??row?.[4]??1}
 function controlMarkup(sim){return (SIM_CONTROLS[sim]||[]).filter(r=>!(window.PU&&PU.simShows)||PU.simShows(sim,r[0])).map(r=>r[7]==='switch'?`<label class="control control-switch"><div><span>${esc(r[1])}</span><output>${param(sim,r[0])?(r[8]||'Closed'):(r[9]||'Open')}</output></div><input type="checkbox" role="switch" data-param="${r[0]}" ${param(sim,r[0])?'checked':''} data-on="${esc(r[8]||'Closed')}" data-off="${esc(r[9]||'Open')}" aria-label="${esc(r[1])} ${esc((r[8]||'Closed').toLowerCase())}"></label>`:`<label class="control"><div><span>${esc(r[1])}</span><output>${param(sim,r[0])}${esc(r[6])}</output></div><input type="range" data-param="${r[0]}" data-unit="${esc(r[6])}" min="${r[2]}" max="${r[3]}" step="${r[5]}" value="${param(sim,r[0])}" aria-label="${esc(r[1])}"></label>`).join('')}
-function simEmoji(s){const icons={motion:'🛹',graphs:'📈',shadow:'🔦',sound:'🔊',buoyancy:'🚢',heat:'🌡️',orbit:'🪐',magnet:'🧲',energy:'🏔️',lever:'⚖️',pulley:'🏗️',echo:'📣',sun:'☀️',vectors:'🧭',fall:'🪂',spring:'🏹',moments:'🔧',slope:'⛰️',string:'🪀',lift:'🛗',pushbox:'📦',motor:'⚙️',gravity:'🌍',cannon:'💥',sign:'🪧',ripple:'🌊',units:'🚗',readings:'📏',coaster:'🎢',gears:'⚙️',timing:'⏱️',heating:'🔥',melting:'🧊',expansion:'🛤️',mixing:'🪣',pendulum:'🕰️',circuit:'💡',wave:'🌊',refraction:'💎',gas:'💨',projectile:'🏀',lens:'🔍',charge:'⚡',induction:'🌀',interference:'🌈',quantum:'⚛️',relativity:'🌌',fluid:'🚰',chaos:'🦋',phase:'🧊',diffusion:'🧬'};return icons[s]||'🔬'}
+function simEmoji(s){const icons={motion:'🛹',graphs:'📈',shadow:'🔦',sound:'🔊',buoyancy:'🚢',heat:'🌡️',orbit:'🪐',magnet:'🧲',energy:'🏔️',lever:'⚖️',pulley:'🏗️',echo:'📣',sun:'☀️',vectors:'🧭',fall:'🪂',spring:'🏹',moments:'🔧',slope:'⛰️',string:'🪀',lift:'🛗',pushbox:'📦',motor:'⚙️',gravity:'🌍',cannon:'💥',sign:'🪧',ripple:'🌊',units:'🚗',readings:'📏',coaster:'🎢',gears:'⚙️',timing:'⏱️',heating:'🔥',melting:'🧊',expansion:'🛤️',mixing:'🪣',impulse:'🧤',collide:'🎱',recoil:'🛹',pendulum:'🕰️',circuit:'💡',wave:'🌊',refraction:'💎',gas:'💨',projectile:'🏀',lens:'🔍',charge:'⚡',induction:'🌀',interference:'🌈',quantum:'⚛️',relativity:'🌌',fluid:'🚰',chaos:'🦋',phase:'🧊',diffusion:'🧬'};return icons[s]||'🔬'}
 const ink='#263c5f',muted='#657d9c',blue='#3f6deb',teal='#0da4a6',orange='#ed9660',purple='#8055c4';
 function ctxSetup(c){const ctx=c.getContext('2d');if(!ctx)return null;if(window.PU_INK)PU_INK(ctx);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.scale(c.width/960,c.height/480);ctx.lineJoin='round';ctx.lineCap='round';return ctx;}
 function line(g,x1,y1,x2,y2,color=blue,w=3,dash=[]){g.beginPath();g.setLineDash(dash);g.strokeStyle=color;g.lineWidth=w;g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])}
@@ -25,7 +25,7 @@ function graph(g,x,y,w,h,values,color=blue,min=-1,max=1){rect(g,x,y,w,h,'#f7faff
 function background(g,sim){rect(g,0,0,960,480,'#f7faff');for(let i=0;i<=960;i+=40)line(g,i,0,i,480,'#eaf0f8',1);for(let j=0;j<=480;j+=40)line(g,0,j,960,j,'#eaf0f8',1);rect(g,20,16,920,52,'#fff',16);text(g,simEmoji(sim)+'  '+SIM_NAMES[sim],39,42,19,ink,'850');text(g,'Interactive science • model not to scale',922,44,12,muted,'650','right');}
 function bottom(g,msg,keep){let c='';if(!keep){try{c=window.PU&&PU.simCaption?PU.simCaption():''}catch(e){}}rect(g,22,433,916,33,'#e7effc',10);text(g,c||msg,36,450,14,'#34598e','700','left',888)}
 /* Drawings that load just after start-up (src/late): every animation Grade 9 uses. */
-const LATE_SIMS=['motion','shadow','sound','buoyancy','heat','orbit','energy','pendulum','circuit','projectile','lens','charge','fluid','units','readings','coaster','gears','timing','heating','melting','expansion','mixing','graphs','lever','pulley','echo','sun','vectors','fall','spring','moments','slope','string','lift','pushbox','motor','gravity','cannon','sign','ripple'];
+const LATE_SIMS=['motion','shadow','sound','buoyancy','heat','orbit','energy','pendulum','circuit','projectile','lens','charge','fluid','units','readings','coaster','gears','timing','heating','melting','expansion','mixing','impulse','collide','recoil','graphs','lever','pulley','echo','sun','vectors','fall','spring','moments','slope','string','lift','pushbox','motor','gravity','cannon','sign','ripple'];
 function drawScene(canvas,sim,t=0){const late=window.PU_SCENES&&PU_SCENES[sim];if(late){late(canvas,t);return}const g=ctxSetup(canvas);if(!g)return;const wait=LATE_SIMS.includes(sim);if(!wait)background(g,sim);if(wait){text(g,'Loading the animation…',480,255,18,muted,'700','center');if(window.PU&&PU.ensureLate)PU.ensureLate();return}let x,y,a,v,z;
 switch(sim){
 case 'magnet':{let str=param(sim,'strength');rect(g,390,230,95,80,'#ef827a',6);rect(g,485,230,95,80,'#6d9ae5',6);text(g,'N',440,272,27,'#fff','900','center');text(g,'S',534,272,27,'#fff','900','center');for(let i=1;i<=5;i++){let h=i*26;g.beginPath();g.moveTo(440,228);g.bezierCurveTo(370-i*34,100+i*7,630+i*34,100+i*7,534,228);g.strokeStyle=`rgba(60,109,215,${.15+str*.12})`;g.lineWidth=2+i*.2;g.stroke();g.beginPath();g.moveTo(440,310);g.bezierCurveTo(375-i*32,400-i*7,632+i*32,400-i*7,534,310);g.stroke()}circ(g,702,283,22,'#fff','#537aa9');arrow(g,686,282,714,282,orange,3);text(g,'Compass',702,325,14,ink,'800','center');pill(g,`Field strength ×${str}`,42,103);pill(g,'Field lines are not strings',340,103,'#e5f7f2');bottom(g,'Outside a bar magnet, field direction conventionally goes from the north to the south pole.');break}
@@ -64,8 +64,9 @@ const isSchool = id => yearIndex(id)<14;
 const isResearch = id => id.startsWith('phd');
 // Units may have any number of weeks (Grade 9's new order); weeks above 100 are a year's Extra weeks, off the main path.
 const unitAt = (y,w) => {let n=w;for(let i=0;i<y.units.length;i++){const L=y.units[i].weeks.length;if(n<=L)return [i,n-1];n-=L}const i=y.units.length-1;return [i,y.units[i].weeks.length-1]};
-const extraWeek = (y,w) => (y.extras||[]).find(e=>e.week===w)||null;
-const getWeek = (y,w) => {const x=extraWeek(y,w);if(x)return {number:w,unit:'Extra weeks · '+x.unit,weekTitle:x.title,unitNumber:0,yearId:y.id,extra:true,sim:WEEK_SIM[y.id+':'+w]||smartSim(x.unit,x.title,'motion')};const [i,j]=unitAt(y,w),u=y.units[i];return {number:w,unit: u.title,weekTitle:u.weeks[j],unitNumber:i+1,yearId:y.id,sim:WEEK_SIM[y.id+':'+w]||smartSim(u.title,u.weeks[j],u.sim)}};
+// Off the main path: Extra weeks (101 up), Additional units (201 up) and a path's own open weeks (301 up).
+const extraWeek = (y,w) => (y.extras||[]).find(e=>e.week===w)||(y.more||[]).find(e=>e.week===w)||(w>300&&w<337&&y.more?{week:w,title:'Open week',unit:'Open weeks'}:null);
+const getWeek = (y,w) => {const x=extraWeek(y,w);if(x)return {number:w,unit:w>300?x.unit:(w>200?'Additional units · ':'Extra weeks · ')+x.unit,weekTitle:x.title,unitNumber:0,yearId:y.id,extra:true,sim:WEEK_SIM[y.id+':'+w]||smartSim(x.unit,x.title,'motion')};const [i,j]=unitAt(y,w),u=y.units[i];return {number:w,unit: u.title,weekTitle:u.weeks[j],unitNumber:i+1,yearId:y.id,sim:WEEK_SIM[y.id+':'+w]||smartSim(u.title,u.weeks[j],u.sim)}};
 
 
 
@@ -75,19 +76,23 @@ let storage=STORED;
 const today=new Date();
 function dateISO(d){const z=new Date(d);return `${z.getFullYear()}-${String(z.getMonth()+1).padStart(2,'0')}-${String(z.getDate()).padStart(2,'0')}`}
 function monday(d){let x=new Date(d.getFullYear(),d.getMonth(),d.getDate()),weekday=(x.getDay()+6)%7;x.setDate(x.getDate()-weekday);return x}
-const state={atlasSearch:'',year:YEAR_BY_ID[storage.year]?storage.year:'g5',week:(storage.week>100&&storage.week<200)?storage.week:Math.min(36,Math.max(1,storage.week||1)),day:Math.min(5,Math.max(1,storage.day||1)),view:'home',bookTab:'read',terms:0,selectedLab:'motion',time:0,params:{},playing:true,step:0,tab:'animate',labSim:'motion',start:storage.start||dateISO(monday(today)),done:storage.done||{},notes:storage.notes||{},ratings:storage.ratings||{},attendance:storage.attendance||{},coachStage:0,audioRate:1,search:''};
+const state={atlasSearch:'',year:YEAR_BY_ID[storage.year]?storage.year:'g5',week:(storage.week>100&&storage.week<337)?storage.week:Math.min(36,Math.max(1,storage.week||1)),day:Math.min(5,Math.max(1,storage.day||1)),view:'home',bookTab:'read',terms:0,selectedLab:'motion',time:0,params:{},playing:true,step:0,tab:'animate',labSim:'motion',start:storage.start||dateISO(monday(today)),done:storage.done||{},notes:storage.notes||{},ratings:storage.ratings||{},attendance:storage.attendance||{},coachStage:0,audioRate:1,search:''};
 let raf=0,lastFrame=0,voiceActive=false,voiceParts=[],voiceIndex=0,currentUtterance=null;
-function persist(){try{localStorage.setItem(dataKey(),JSON.stringify({schemaVersion:3,g9Order:(window.PU&&PU.g9Order)||3,year:state.year,week:state.week,day:state.day,start:state.start,done:state.done,notes:state.notes,ratings:state.ratings,attendance:state.attendance,skip:XS.skip,quiz:XS.quiz,lab:XS.lab}))}catch(e){$('#pageMessage')?.replaceChildren(document.createTextNode('Browser storage is full; export your progress from Settings.'))}}
+function persist(){try{localStorage.setItem(dataKey(),JSON.stringify({schemaVersion:3,g9Order:(window.PU&&PU.g9Order)||3,year:state.year,week:state.week,day:state.day,start:state.start,done:state.done,notes:state.notes,ratings:state.ratings,attendance:state.attendance,skip:XS.skip,quiz:XS.quiz,lab:XS.lab,path:window.PU&&PU.savedPath?PU.savedPath():STORED.path}))}catch(e){$('#pageMessage')?.replaceChildren(document.createTextNode('Browser storage is full; export your progress from Settings.'))}}
 function currentYear(){return yearFor(state.year)}
 function currentWeek(){return getWeek(currentYear(),state.week)}
 function getLesson(){return {sim:currentWeek().sim}}
 function key(w=state.week,d=state.day,y=state.year){return `${y}:${w}:${d}`}
+// A week's place on the learner's path (1 to 36, 0 when it is off it) and the week at a place: see src/app/core/yearplan.js.
+function pathPos(w=state.week,y=state.year){return window.PU&&PU.path?PU.path.pos(y,Number(w)):w<=36?Number(w):0}
+function pathAt(n,y=state.year){return window.PU&&PU.path?PU.path.at(y,n):n}
+function pathCount(y=state.year){return window.PU&&PU.path?PU.path.count(y):{done:countDone(y),total:180}}
 function countDone(year=state.year){return Object.entries(state.done).filter(([k,v])=>k.startsWith(year+':')&&v).length}
 function weekDone(year,w){return [1,2,3,4,5].filter(d=>state.done[key(w,d,year)]).length}
 function dateSequence(){const sk=skipSet();let d=new Date(state.start+'T12:00:00');if(isNaN(d)){d=monday(new Date())};let dates=[];for(let i=0;i<180;i++){while(d.getDay()===0||d.getDay()===6||sk.has(isoDay(d)))d.setDate(d.getDate()+1);dates.push(new Date(d));d.setDate(d.getDate()+1)}return dates}
 function prettyDate(d){if(!d||isNaN(d))return '';return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
 function todaySlot(){const dates=dateSequence(),t=dateISO(new Date());let n=dates.findIndex(d=>dateISO(d)>=t);return n===-1?180:n+1}
-function currentDate(){return dateSequence()[(state.week-1)*5+state.day-1]}
+function currentDate(){return dateSequence()[(pathPos()-1)*5+state.day-1]}
 function setYear(id){if(!YEAR_BY_ID[id])return;stopVoice();state.year=id;state.week=1;state.day=1;state.bookTab='read';state.step=0;state.params={};persist();draw()}
 function jump(w,d=1,view='class'){stopVoice();state.week=extraWeek(currentYear(),Number(w))?Number(w):Math.max(1,Math.min(36,Number(w)));state.day=Math.max(1,Math.min(5,Number(d)));state.view=view;state.bookTab='read';state.coachStage=0;state.params={};state.time=0;state.playing=true;persist();draw();window.scrollTo({top:0,behavior:'instant'})}
 function navigate(view){stopVoice();state.view=view;draw();window.scrollTo({top:0,behavior:'instant'})}
@@ -96,7 +101,7 @@ function scoreWords(text,words){let t=text.toLowerCase();return words.reduce((a,
 function sourceBand(id){const j=yearIndex(id);return j<2?'nursery':j<4?'primary':j<7?'elementary':j<10?'middle':j<12?'secondary':j<14?'senior':j<17?'university':'research'}
 function companion(y,w){let g=sourceBand(y.id),c=getWeek(y,w),words=(c.weekTitle+' '+c.unit).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);let ranked=LESSONS.map(l=>{let n=0;if(l.level===g)n+=4;if(l.sim===c.sim)n+=7;n+=scoreWords(l.title+' '+l.domain+' '+l.mechanism,words);return {l,n}});ranked.sort((a,b)=>b.n-a.n);return ranked[0].l}
 function termOf(w){return Math.floor((w-1)/9)+1}
-function termName(w){return w>100?'EXTRA WEEK':`TERM ${termOf(w)} · WEEK ${w} / 36`}
+function termName(w){const n=pathPos(w);return n?`TERM ${termOf(n)} · WEEK ${n} / 36`:w>200?'ADDITIONAL UNIT':w>100?'EXTRA WEEK':'OFF YOUR PATH'}
 function sessionTitle(w=state.week,d=state.day){const c=getWeek(currentYear(),w);return `${c.weekTitle} — ${isResearch(state.year)?RESEARCH_DAYS[d-1]:DAY_LABELS[d-1]}`}
 function introQuestion(c,lesson,day){if(day===1)return `Before we study “${c.weekTitle}”, what do you think we might observe or measure? How might your explanation be tested?`;
  if(day===2)return `Can you identify the quantities, assumptions and units needed to work through “${c.weekTitle}”? Predict what a change in one value would do.`;
@@ -123,7 +128,7 @@ function actionFor(day,young,advanced){const youngs=[
  'Write a research log with deliverables, unresolved problems, risk and next-week decisions.'];
  return (advanced?research:stageBand()==="early"?youngs:others)[day-1]
 }
-function progressHeader(){let done=countDone(),pct=done/180*100;$('#progressTop').textContent=`${done} / 180 days · ${Math.round(pct)}%`;
+function progressHeader(){let {done,total}=pathCount(),pct=done/(total||180)*100;$('#progressTop').textContent=`${done} / ${total||180} days · ${Math.round(pct)}%`;
  $('#yearSelect').innerHTML=SCHOOL_YEARS.map(y=>`<option value="${y.id}" ${y.id===state.year?'selected':''}>${esc(y.name)}</option>`).join('');
  $('#breadcrumb').textContent=`${currentYear().name} / ${PU.crumb()}`;
  $$('.view').forEach(v=>{const active=v.id==='view-'+state.view;v.classList.toggle('active',active);if(!active)v.innerHTML='';});

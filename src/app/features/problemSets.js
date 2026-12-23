@@ -1,6 +1,6 @@
 // Weekly problem sets for BSc and above (plan 2.6): due on the week's Friday (Day 5), submitted once,
 // marked from the learner's attempts, flagged if late, and counted towards the unit grade and credits.
-import { weekLabel } from '../core/yearplan.js';
+import { weekLabel, pathOf, posOf } from '../core/yearplan.js';
 import { esc, pct } from '../core/dom.js';
 import * as store from '../core/store.js';
 import { pack, flatParts } from '../core/content.js';
@@ -18,7 +18,8 @@ export function setProblems(p) {
   const here = byDifficulty(flatParts(p.problems).filter(x => x.type !== 'explain')).slice(0, SET_SIZE - 2);
   // Two problems come from the nearest earlier written week (in Grade 9 the week before may still be being written).
   let prev = null;
-  for (let w = p.week - 1; w >= 1 && p.week <= 36 && !prev; w--) prev = pack(p.year, w);
+  const path = pathOf(p.year).weeks;
+  for (let i = path.indexOf(p.week) - 1; i >= 0 && !prev; i--) prev = pack(p.year, path[i]);
   const back = prev ? byDifficulty(flatParts(prev.problems).filter(x => x.type !== 'explain')).slice(0, 2) : [];
   const out = [...here, ...back];
   for (const x of byDifficulty(flatParts(p.problems))) if (out.length < SET_SIZE && !out.includes(x)) out.push(x);
@@ -26,9 +27,9 @@ export function setProblems(p) {
 }
 
 // Friday of that week in the learner's own calendar (weekends and holidays skipped), end of day.
-export function dueDate(week) {
+export function dueDate(week, year = state.year) {
   const seq = typeof dateSequence === 'function' ? dateSequence() : [];
-  const d = seq[(week - 1) * 5 + 4] ? new Date(seq[(week - 1) * 5 + 4]) : new Date();
+  const at = (posOf(year, week) - 1) * 5 + 4, d = seq[at] ? new Date(seq[at]) : new Date();
   d.setHours(23, 59, 59, 999);
   return d.getTime();
 }
@@ -44,7 +45,7 @@ export function setStatus(p) {
   const answered = scores.filter(s => s !== null).length;
   const mark = list.length ? scores.reduce((s, v) => s + (v || 0), 0) / list.length : 0;
   const sub = (store.get().problemSets || {})[p.id] || null;
-  return { list, answered, total: list.length, mark, submitted: sub, due: dueDate(p.week) };
+  return { list, answered, total: list.length, mark, submitted: sub, due: dueDate(p.week, p.year) };
 }
 
 export function submit(p) {

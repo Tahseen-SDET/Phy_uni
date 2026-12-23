@@ -162,6 +162,20 @@ describe('prediction quantities', () => {
     expect(f('expansion', null, { alpha: 12, length: 25, rise: 30 })).toBeCloseTo(9, 9);
     const x = { m1: 3, t1: 80, m2: 1, t2: 20 }, T = f('mixing', null, x); expect(T).toBe(65); expect(4200 * 3 * (80 - T)).toBeCloseTo(f('mixing', 'lost', x), 6); expect(4200 * 1 * (T - 20)).toBeCloseTo(f('mixing', 'lost', x), 6);
   });
+  it('momentum: a stopped ball, collisions and recoil (X5, X6)', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    // The force times the time is the momentum taken away, whatever the time; the ball stops over v × t ÷ 2.
+    for (const time of [10, 40, 200]) { const p = { mass: 0.15, speed: 20, time }; expect(f('impulse', null, p) * time / 1000).toBeCloseTo(f('impulse', 'change', p), 9); expect(f('impulse', 'give', p)).toBeCloseTo(20 * time / 1000 / 2 * 100, 9); }
+    // Total momentum is kept at every bounce; sticking gives one velocity; a full bounce keeps the kinetic energy and swaps equal masses' velocities.
+    for (const bounce of [0, 25, 50, 75, 100]) for (const [m1, u1, m2, u2] of [[1, 3, 1, 0], [2, 4, 0.5, -3], [0.5, 1, 3, -2], [3, 2, 1, 1.5]]) {
+      const p = { m1, u1, m2, u2, bounce }, v1 = f('collide', 'v1', p), v2 = f('collide', null, p);
+      expect(f('collide', 'total', p)).toBeCloseTo(m1 * u1 + m2 * u2, 9); expect(v2 - v1).toBeCloseTo(bounce / 100 * (u1 - u2), 9); expect(f('collide', 'lost', p)).toBeGreaterThanOrEqual(-1e-9);
+      if (bounce === 100) expect(f('collide', 'lost', p)).toBeCloseTo(0, 9);
+    }
+    expect(f('collide', null, { m1: 1, u1: 3, m2: 1, u2: 0, bounce: 0 })).toBe(1.5); expect(f('collide', null, { m1: 1, u1: 3, m2: 3, u2: 0, bounce: 0 })).toBe(0.75);
+    expect([f('collide', 'v1', { m1: 1, u1: 1, m2: 1, u2: 2, bounce: 50 }), f('collide', null, { m1: 1, u1: 1, m2: 1, u2: 2, bounce: 50 })]).toEqual([1, 2]);   // they never meet
+    const r = { ball: 4, speed: 5, skater: 50 }; expect(f('recoil', null, r)).toBeCloseTo(0.4, 9); expect(f('recoil', 'ball', r)).toBeCloseTo(50 * f('recoil', null, r), 9);
+  });
   it('dark mode turns surfaces dark and ink light, and leaves strong colours and white words alone', () => {
     const light = c => Number(/,([\d.]+)%,[\d.]+\)$/.exec(c)[1]);
     expect(light(turn('#ffffff', 'area'))).toBeLessThan(15); expect(light(turn('#e6edff', 'area'))).toBeLessThan(25); expect(light(turn('#ffffff', 'text'))).toBeGreaterThan(95);

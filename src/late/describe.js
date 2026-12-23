@@ -3,8 +3,11 @@
 import { fmt } from './frame.js';
 import { slopeOf, boxOf, motorOf, signOf, flight } from './scenes5.js';
 import { coasterRide } from './scenes7.js';
+import { netForce, crash, kickback } from './scenes8.js';
 
 const n = v => fmt(v), RAD = Math.PI / 180, G = 9.8;
+// A lesson that hides the bounce slider comes before kinetic energy is taught, so it isn't mentioned.
+const withEnergy = () => !(window.PU && PU.simShows) || PU.simShows('collide', 'bounce');
 const side = (a, b, more, less, same) => a > b ? more : a < b ? less : same;
 export const SAY = {
   motion: p => { const net = Math.max(0, p.push - p.friction); return `A cart of ${n(p.mass)} kg. Push ${n(p.push)} N forwards, friction ${n(Math.min(p.push, p.friction))} N backwards. ${net ? `The resultant is ${n(net)} N, so it speeds up at ${n(net / p.mass)} m/s².` : 'The forces balance, so it stays at rest.'}`; },
@@ -41,6 +44,9 @@ export const SAY = {
   melting: p => `A ${n(p.power)} W heater warms ${n(p.mass)} kg of ice from −20 °C. The ice melts at a steady 0 °C, which takes ${n(p.mass * 334000 / p.power)} seconds. Then the water warms to 100 °C and boils, and the temperature is steady again.`,
   expansion: p => { const e = p.alpha * p.length * p.rise / 1000; return `A rail ${n(p.length)} m long warms by ${n(p.rise)} °C and grows by ${n(e)} mm. ${e >= 20 ? 'That is more than the 20 mm gap, so the rails push against each other and buckle.' : `The 20 mm gap between the rails shrinks to ${n(20 - e)} mm.`}`; },
   mixing: p => `${n(p.m1)} kg of water at ${n(p.t1)} °C is mixed with ${n(p.m2)} kg at ${n(p.t2)} °C. Both end at ${n((p.m1 * p.t1 + p.m2 * p.t2) / (p.m1 + p.m2))} °C, and ${n(4.2 * p.m1 * p.m2 * (p.t1 - p.t2) / (p.m1 + p.m2))} kJ flows from hot to cold.`,
+  impulse: p => `A ball of ${n(p.mass)} kg flies into a net at ${n(p.speed)} m/s. The net stops it in ${n(p.time)} milliseconds, over ${n(p.speed * p.time / 20)} cm, with a force of ${n(netForce(p))} N. Its momentum changes by ${n(p.mass * p.speed)} kg m/s, whatever the stopping time.`,
+  collide: p => { const c = crash(p), head = `Trolley 1, ${n(p.m1)} kg, moves at ${n(p.u1)} m/s and trolley 2, ${n(p.m2)} kg, at ${n(p.u2)} m/s.`; return c.meet ? `${head} ${p.bounce ? `After they collide, trolley 1 moves at ${n(c.v1)} m/s and trolley 2 at ${n(c.v2)} m/s.` : `They stick together and move at ${n(c.v1)} m/s.`} The total momentum is ${n(c.total)} kg m/s before and after. ${!withEnergy() ? '' : c.lost > 0.05 ? `${n(c.lost)}% of the kinetic energy has gone to heat and sound.` : 'No kinetic energy is lost.'}` : `${head} They never meet, so nothing changes. The total momentum is ${n(c.total)} kg m/s.`; },
+  recoil: p => `A skater of ${n(p.skater)} kg, at rest, throws a ball of ${n(p.ball)} kg to the right at ${n(p.speed)} m/s, and rolls to the left at ${n(kickback(p))} m/s. The ball has ${n(p.ball * p.speed)} kg m/s of momentum one way and the skater the same the other way, so the total stays zero.`,
   ripple: p => { const lam = p.speed / p.freq; return `Ripples ${n(lam)} cm apart, made ${n(p.freq)} times a second, travel at ${n(p.speed)} cm/s. ${['They cross open water as straight lines.', `They pass through a gap ${n(p.gap)} cm wide and ${p.gap <= 1.5 * lam ? 'spread out widely' : 'spread only a little'} beyond it.`, 'A beam of them hits a wall at 45 degrees and turns through a right angle.', `In shallow water they slow down, bunch up to ${n(0.6 * lam)} cm apart, and change direction.`][p.setup - 1]}`; },
   pendulum: p => `A pendulum ${n(p.length)} m long swings where gravity is ${n(p.gravity)} m/s². One complete swing takes ${n(2 * Math.PI * Math.sqrt(p.length / p.gravity))} seconds.`,
   circuit: p => p.closed ? `A ${n(p.voltage)} V cell drives a current of ${n(p.voltage / p.resistance)} A round a closed circuit through a ${n(p.resistance)} ohm resistor and a lamp, which is lit.` : `A ${n(p.voltage)} V cell, a ${n(p.resistance)} ohm resistor and a lamp. The switch is open, so there is no current and the lamp is off.`,

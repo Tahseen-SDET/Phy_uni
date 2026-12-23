@@ -1,0 +1,2429 @@
+{
+  "id": "g9-x5",
+  "year": "g9",
+  "week": 205,
+  "title": "Momentum and impulse",
+  "unit": "Momentum",
+  "code": "X5",
+  "sim": "impulse",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "dyn.momentum"
+  ],
+  "prerequisites": [
+    "dyn.newton2",
+    "dyn.newton3",
+    "kin.accel"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can calculate momentum, $p = mv$, and say which way it points."
+    },
+    {
+      "id": "o2",
+      "text": "I can calculate the impulse of a force, $F\\Delta t$, and use it to find a change in momentum."
+    },
+    {
+      "id": "o3",
+      "text": "I can use $F = \\Delta p/\\Delta t$ to find the force that speeds up, stops or turns back an object."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain why taking longer to stop makes the force smaller."
+    }
+  ],
+  "hook": {
+    "question": "A fielder catches a hard cricket ball and pulls her hands back as it arrives. The ball stops either way, so why does she do it? What would happen if she held her hands still?",
+    "reveal": "Either way the ball loses all of its momentum. Hands held still take it away in a few thousandths of a second, which needs a huge force, and it hurts. Hands that move back take ten times as long over it, so the force is ten times smaller. This week you will work out both forces.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        370,
+        132
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "ball",
+          "at": [
+            74,
+            74
+          ],
+          "w": 18,
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              88,
+              83
+            ],
+            [
+              146,
+              83
+            ]
+          ],
+          "c": 2,
+          "w": 3,
+          "label": "25 m/s",
+          "at": "mid"
+        },
+        {
+          "icon": "pusher",
+          "at": [
+            246,
+            9
+          ],
+          "w": 82,
+          "c": 1,
+          "flip": true
+        },
+        {
+          "arrow": [
+            [
+              206,
+              120
+            ],
+            [
+              250,
+              120
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "text": "hands pull back",
+          "at": [
+            262,
+            120
+          ],
+          "c": 1,
+          "anchor": "start"
+        }
+      ],
+      "alt": "A cricket ball flies towards a fielder, who holds out her hands. An arrow shows that she pulls them back as the ball arrives.",
+      "w": 390,
+      "h": 152
+    }
+  },
+  "coreIdea": "**Momentum** is mass times velocity, $p = mv$. It has a direction. To change it, a force must act for a time: the force times the time is the **impulse**, and it equals the change in momentum, $F\\Delta t = \\Delta p$. So the same change can come from a big force for a short time or a small force for a long time. That is why catching, airbags, helmets and bent knees all work the same way.",
+  "explanation": [
+    "Momentum $p = mv$, in kg m/s, points the same way as the velocity.",
+    "Impulse $= F\\Delta t$, in N s; it equals the change in momentum and the area under a force–time graph.",
+    "Force is the rate of change of momentum: $F = \\Delta p/\\Delta t$. For a steady mass this is $F = ma$.",
+    "The same change over a longer time needs a smaller force.",
+    "A bounce changes momentum more than a stop, because the direction changes too."
+  ],
+  "keyEquations": [
+    {
+      "tex": "p = mv",
+      "meaning": "Momentum, in kg m/s, in the direction of the velocity."
+    },
+    {
+      "tex": "F\\Delta t = \\Delta p",
+      "meaning": "Impulse equals the change in momentum."
+    },
+    {
+      "tex": "F = \\dfrac{\\Delta p}{\\Delta t}",
+      "meaning": "The resultant force is the rate of change of momentum."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A heavy object always has more momentum than a light one.",
+      "whyWrong": "Momentum is mass × velocity. A parked lorry has none, and a 0.16 kg ball at 30 m/s has more than a 50 kg child who stands still."
+    },
+    {
+      "id": "m2",
+      "claim": "If you stop gently, you lose less momentum.",
+      "whyWrong": "Stopping always takes away all of the momentum, however long it lasts. A gentle stop takes longer, so the force is smaller."
+    },
+    {
+      "id": "m3",
+      "claim": "Momentum is a force that a moving object carries with it.",
+      "whyWrong": "A moving object has momentum, but it doesn't carry a force. A force appears only when something changes the momentum, and its size depends on how quickly."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "How hard is it to stop?",
+      "text": "A table tennis ball at 20 m/s bounces off your arm. A cricket ball at 20 m/s hurts. A car at 20 m/s doesn't stop for you at all. The speed is the same; what differs is mass times velocity, which physicists call **momentum**: $p = mv$, in kilogram metres per second (kg m/s). A 0.16 kg ball at 30 m/s has 4.8 kg m/s. A 60 kg cyclist at 5 m/s has 300 kg m/s. Momentum has a **direction**, the direction of the velocity, so two equal balls moving opposite ways have opposite momentums: call one $+$ and the other $-$.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          132
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "ball",
+            "at": [
+              40,
+              44
+            ],
+            "w": 15,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                52,
+                51
+              ],
+              [
+                122,
+                51
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "30 m/s",
+            "at": "mid"
+          },
+          {
+            "text": "0.16 kg",
+            "at": [
+              40,
+              78
+            ],
+            "c": 2
+          },
+          {
+            "text": "4.8 kg m/s",
+            "at": [
+              82,
+              24
+            ],
+            "c": 2
+          },
+          {
+            "icon": "cyclist",
+            "at": [
+              236,
+              9
+            ],
+            "w": 78,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                280,
+                46
+              ],
+              [
+                314,
+                46
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "5 m/s",
+            "at": [
+              306,
+              62
+            ],
+            "c": 1
+          },
+          {
+            "text": "60 kg",
+            "at": [
+              238,
+              98
+            ],
+            "c": 1
+          },
+          {
+            "text": "300 kg m/s",
+            "at": [
+              252,
+              120
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A small ball flies to the right at 30 metres per second with 4.8 kilogram metres per second of momentum. A 60 kilogram cyclist rides at only 5 metres per second and has 300.",
+        "caption": "The ball is six times as fast, but the cyclist has over 60 times the momentum.",
+        "w": 360,
+        "h": 152
+      }
+    },
+    {
+      "heading": "Changing momentum takes a force and a time",
+      "text": "Push a trolley and its momentum grows. Push twice as hard, or for twice as long, and it grows twice as much. The force multiplied by the time it acts is called the **impulse**, and it equals the change in momentum: $F\\Delta t = \\Delta p$, where $\\Delta$ means “change in”. Impulse is measured in newton seconds, and 1 N s is the same as 1 kg m/s. On a graph of force against time, the impulse is the **area** under the graph. Try it: a bat pushes a 0.15 kg ball that starts at rest.",
+      "explore": {
+        "params": [
+          {
+            "id": "F",
+            "label": "Push of the bat",
+            "min": 100,
+            "max": 600,
+            "step": 50,
+            "value": 300,
+            "unit": "N"
+          },
+          {
+            "id": "T",
+            "label": "Contact time",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 5,
+            "unit": "ms"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 12,
+            "label": "time (ms)",
+            "step": 2
+          },
+          "y": {
+            "min": 0,
+            "max": 700,
+            "label": "force (N)",
+            "step": 100
+          },
+          "items": [
+            {
+              "area": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  "=F"
+                ],
+                [
+                  "=T",
+                  "=F"
+                ],
+                [
+                  "=T",
+                  0
+                ]
+              ],
+              "c": 2
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  "=F"
+                ],
+                [
+                  "=T",
+                  "=F"
+                ],
+                [
+                  "=T",
+                  0
+                ]
+              ],
+              "c": 2,
+              "w": 3
+            },
+            {
+              "text": "area = {F*T/1000} N s",
+              "at": [
+                11.8,
+                660
+              ],
+              "anchor": "end",
+              "c": 2
+            }
+          ],
+          "alt": "A force–time graph: a rectangle whose height is the push of the bat and whose width is the contact time. Its area is the impulse.",
+          "w": 340,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Impulse = change in momentum",
+            "expr": "F*T/1000",
+            "unit": "N s"
+          },
+          {
+            "label": "Speed of the ball",
+            "expr": "F*T/1000/0.15",
+            "unit": "m/s"
+          }
+        ],
+        "title": "Area is impulse",
+        "text": "Find two different ways of giving the ball 10 m/s."
+      }
+    },
+    {
+      "heading": "Force is how fast momentum changes",
+      "text": "Turn the rule round and you have the force: $F = \\Delta p/\\Delta t$. This is how Newton himself wrote his second law: the resultant force is the **rate of change of momentum**. It is the law you already know. If the mass stays the same, $\\Delta p = m\\Delta v$, so $F = m\\Delta v/\\Delta t = ma$."
+    },
+    {
+      "heading": "Longer stop, smaller force",
+      "text": "A 0.16 kg ball at 25 m/s arrives with 4.0 kg m/s, and any catch must take all of it away. Stiff hands do it in 0.0050 s: $F = 4.0/0.0050 = 800$ N. Hands that move back half a metre or so take 0.050 s: only 80 N. The two areas below are equal. A car's crumple zone, a seat belt, an airbag, the foam in a helmet and your own bent knees do the same job. They don't make the change in momentum any smaller. They make it take longer.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "label": "time (ms)",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 960,
+          "label": "force (N)",
+          "step": 200
+        },
+        "items": [
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                800
+              ],
+              [
+                5,
+                800
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                800
+              ],
+              [
+                5,
+                800
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "text": "stiff hands: 800 N for 5 ms",
+            "at": [
+              6,
+              800
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                80
+              ],
+              [
+                50,
+                80
+              ],
+              [
+                50,
+                0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                80
+              ],
+              [
+                50,
+                80
+              ],
+              [
+                50,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "text": "hands move back: 80 N for 50 ms",
+            "at": [
+              11,
+              156
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A force–time graph with two rectangles of the same area: one tall and narrow, 800 newtons for 5 milliseconds, and one low and wide, 80 newtons for 50 milliseconds.",
+        "caption": "Both areas are 4.0 N s: the same change in momentum.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "heading": "Bouncing changes momentum more",
+      "text": "Drop a lump of clay and it stops dead. Drop a rubber ball and it comes back up, so its momentum changes from one direction to the other. A 0.10 kg ball hits a wall at 8 m/s to the right and leaves at 6 m/s to the left. Take right as positive: $p$ goes from $+0.80$ to $-0.60$ kg m/s, a change of $-1.4$ kg m/s. The wall had to stop the ball **and** throw it back. Forget the minus sign and you would get only 0.20.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          128
+        ],
+        "items": [
+          {
+            "box": [
+              294,
+              6,
+              20,
+              116
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "icon": "ball",
+            "at": [
+              84,
+              76
+            ],
+            "w": 20,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                100,
+                86
+              ],
+              [
+                180,
+                86
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "8 m/s",
+            "at": "mid"
+          },
+          {
+            "text": "before: +0.80",
+            "at": [
+              60,
+              112
+            ],
+            "c": 1
+          },
+          {
+            "icon": "ball",
+            "at": [
+              256,
+              16
+            ],
+            "w": 20,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                240,
+                26
+              ],
+              [
+                180,
+                26
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "6 m/s",
+            "at": "mid",
+            "side": "right"
+          },
+          {
+            "text": "after: −0.60",
+            "at": [
+              84,
+              26
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A ball moves right towards a wall at 8 metres per second, then moves left away from it at 6 metres per second. Its momentum goes from plus 0.80 to minus 0.60.",
+        "caption": "The change is 1.4 kg m/s, not 0.2.",
+        "w": 360,
+        "h": 148
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A ball and a lorry",
+      "situation": "A bowler bowls a 0.16 kg ball at 40 m/s. A 4000 kg lorry rolls at 0.50 m/s. Which has more momentum, and by how many times?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find $p = mv$ for each, then compare."
+        },
+        {
+          "kind": "choose",
+          "text": "Ball: $0.16 \\times 40$. Lorry: $4000 \\times 0.50$."
+        },
+        {
+          "kind": "solve",
+          "text": "Ball: 6.4 kg m/s. Lorry: 2000 kg m/s. $2000/6.4 \\approx 310$."
+        },
+        {
+          "kind": "check",
+          "text": "The lorry is 25 000 times as heavy and 80 times slower: $25\\,000/80 \\approx 310$. It agrees."
+        }
+      ],
+      "answer": "The lorry, by about 310 times",
+      "commonSlip": "Judging by speed alone, or by mass alone."
+    },
+    {
+      "title": "Two ways to catch",
+      "situation": "A 0.16 kg cricket ball arrives at 25 m/s. Find the average force on the fielder's hands if they stop it in (a) 0.0050 s, with stiff hands, (b) 0.050 s, with hands that move back.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The change in momentum is the same in both. Divide it by each time."
+        },
+        {
+          "kind": "draw",
+          "text": "Two pulses on a force–time graph must have the same area.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 60,
+              "label": "time (ms)",
+              "step": 10
+            },
+            "y": {
+              "min": 0,
+              "max": 960,
+              "label": "force (N)",
+              "step": 200
+            },
+            "items": [
+              {
+                "area": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    800
+                  ],
+                  [
+                    5,
+                    800
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    800
+                  ],
+                  [
+                    5,
+                    800
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "c": 2,
+                "w": 2.5
+              },
+              {
+                "text": "(a)",
+                "at": [
+                  6,
+                  800
+                ],
+                "c": 2,
+                "anchor": "start"
+              },
+              {
+                "area": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    80
+                  ],
+                  [
+                    50,
+                    80
+                  ],
+                  [
+                    50,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    80
+                  ],
+                  [
+                    50,
+                    80
+                  ],
+                  [
+                    50,
+                    0
+                  ]
+                ],
+                "c": 1,
+                "w": 2.5
+              },
+              {
+                "text": "(b)",
+                "at": [
+                  24,
+                  144
+                ],
+                "c": 1,
+                "anchor": "start"
+              }
+            ],
+            "alt": "A tall narrow rectangle marked a and a low wide rectangle marked b, with the same area.",
+            "w": 300,
+            "h": 180
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "$\\Delta p = 0.16 \\times 25 = 4.0$ kg m/s; $F = \\Delta p/\\Delta t$."
+        },
+        {
+          "kind": "solve",
+          "text": "(a) $4.0/0.0050 = 800$ N. (b) $4.0/0.050 = 80$ N."
+        },
+        {
+          "kind": "check",
+          "text": "Ten times the time, a tenth of the force. And 800 N is like an 80 kg man standing on your palms: it would hurt."
+        }
+      ],
+      "answer": "(a) 800 N; (b) 80 N",
+      "commonSlip": "Leaving the time in milliseconds."
+    },
+    {
+      "title": "Off the wall",
+      "situation": "A 0.060 kg tennis ball hits a wall at 20 m/s and comes straight back at 15 m/s. It touches the wall for 5.0 ms. What average force does the wall exert?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Choose a direction, find the change in momentum with signs, then divide by the time."
+        },
+        {
+          "kind": "choose",
+          "text": "Take the way back, away from the wall, as positive: the ball arrives with $v = -20$ m/s and leaves with $+15$ m/s."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\Delta p = 0.060 \\times [15 - (-20)] = 0.060 \\times 35 = 2.1$ kg m/s. $F = 2.1/0.0050 = 420$ N, away from the wall."
+        },
+        {
+          "kind": "check",
+          "text": "The answer is positive, so the push is away from the wall, as it must be. Just stopping the ball would need $1.2/0.0050 = 240$ N; sending it back needs more."
+        }
+      ],
+      "answer": "420 N, away from the wall",
+      "commonSlip": "Subtracting the speeds (20 − 15 = 5) and getting 60 N."
+    },
+    {
+      "title": "The seat belt",
+      "situation": "A car crashes at 15 m/s. The front of the car crumples and the seat belt stretches, so a 60 kg passenger stops in 0.12 s. What average force does the belt exert? How does that compare with the passenger's weight?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the change in momentum, then the force, then compare it with $W = mg$."
+        },
+        {
+          "kind": "choose",
+          "text": "$\\Delta p = 60 \\times 15 = 900$ kg m/s."
+        },
+        {
+          "kind": "solve",
+          "text": "$F = 900/0.12 = 7500$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "Weight $= 60 \\times 9.8 = 588$ N, so the belt pulls with about 13 times the passenger's weight."
+        },
+        {
+          "kind": "check",
+          "text": "That is a very hard pull, and it bruises, but people survive it because it lasts such a short time. Without a belt, the dashboard would stop the passenger in about 0.010 s, with $90\\,000$ N."
+        }
+      ],
+      "answer": "7500 N, about 13 times the weight",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x5-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.momentum",
+          "outcome": "o3",
+          "prompt": "Now find the average force that the belt exerts.",
+          "answer": {
+            "value": 7500,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "60*15/0.12",
+          "hints": [
+            "The change in momentum is 900 kg m/s.",
+            "$F = \\Delta p/\\Delta t$.",
+            "$900/0.12$.",
+            "7500 N."
+          ],
+          "solution": "$F = 900/0.12 = 7500$ N."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x5-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "A 2.0 kg trolley rolls at 3.0 m/s. What is its momentum?",
+      "answer": {
+        "value": 6,
+        "unit": "kg m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*3",
+      "hints": [
+        "Momentum = mass × velocity.",
+        "$2.0 \\times 3.0$.",
+        "6.0.",
+        "6.0 kg m/s, the way the trolley moves."
+      ],
+      "solution": "$p = 2.0 \\times 3.0 = 6.0$ kg m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-x5-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "A football kicked at 20 m/s has a momentum of 8.6 kg m/s. What is its mass?",
+      "answer": {
+        "value": 0.43,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "8.6/20",
+      "hints": [
+        "$p = mv$, so $m = p/v$.",
+        "$8.6/20$.",
+        "0.43.",
+        "0.43 kg."
+      ],
+      "solution": "$m = p/v = 8.6/20 = 0.43$ kg.",
+      "day": 1
+    },
+    {
+      "id": "g9-x5-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "Which of these has the most momentum?",
+      "options": [
+        {
+          "text": "A 60 kg sprinter running at 8 m/s",
+          "correct": true,
+          "feedback": "Yes: $60 \\times 8 = 480$ kg m/s."
+        },
+        {
+          "text": "A 1500 kg car, parked with its engine on",
+          "feedback": "Its velocity is zero, so its momentum is zero.",
+          "misconception": "A heavy object always has more momentum than a light one."
+        },
+        {
+          "text": "A 0.16 kg cricket ball bowled at 40 m/s",
+          "feedback": "Fast, but only $0.16 \\times 40 = 6.4$ kg m/s."
+        },
+        {
+          "text": "A 40 kg child on a bicycle at 3 m/s",
+          "feedback": "$40 \\times 3 = 120$ kg m/s, less than the sprinter."
+        }
+      ],
+      "hints": [
+        "Work out mass × velocity for each.",
+        "The car isn't moving.",
+        "480, 0, 6.4 and 120.",
+        "The sprinter."
+      ],
+      "solution": "The sprinter: 480 kg m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-x5-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "Two identical trolleys roll towards each other, each at 2 m/s. Compare their momentums.",
+      "options": [
+        {
+          "text": "Equal in size, in opposite directions",
+          "correct": true,
+          "feedback": "Yes: momentum has a direction, so one is + and the other −."
+        },
+        {
+          "text": "Equal in every way, as mass and speed match",
+          "feedback": "Their directions differ, so their momentums are not the same."
+        },
+        {
+          "text": "Both zero, because they cancel each other",
+          "feedback": "Each one moves, so each has momentum. Only the total is zero."
+        },
+        {
+          "text": "Different, because one pushes against the other",
+          "feedback": "They haven't touched yet, and momentum isn't a push.",
+          "misconception": "Momentum is a force that a moving object carries with it."
+        }
+      ],
+      "hints": [
+        "Is momentum a quantity with a direction?",
+        "Yes, like velocity.",
+        "Same mass and same speed: what about the direction?",
+        "Equal sizes, opposite directions."
+      ],
+      "solution": "Equal in size and opposite in direction: $+2m$ and $-2m$.",
+      "day": 1
+    },
+    {
+      "id": "g9-x5-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "An 800 kg car speeds up from 10 m/s to 15 m/s along a straight road. By how much does its momentum change?",
+      "answer": {
+        "value": 4000,
+        "unit": "kg m/s",
+        "tolerance": 0.02
+      },
+      "check": "800*(15-10)",
+      "hints": [
+        "Find the momentum before and after.",
+        "Before: 8000 kg m/s. After: 12 000 kg m/s.",
+        "Subtract.",
+        "4000 kg m/s, forwards."
+      ],
+      "solution": "$\\Delta p = 800 \\times (15 - 10) = 4000$ kg m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-x5-p6",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "Estimate your own momentum when you walk to school at a normal pace.",
+      "answer": {
+        "value": 65,
+        "unit": "kg m/s",
+        "factor": 2.5
+      },
+      "hints": [
+        "You need your mass and your walking speed.",
+        "Walking is about 1.4 m/s.",
+        "For a 45 kg learner: $45 \\times 1.4$.",
+        "About 60 kg m/s."
+      ],
+      "solution": "About $45 \\times 1.4 \\approx 60$ kg m/s; anything from 30 to 150 is sensible.",
+      "day": 1
+    },
+    {
+      "id": "g9-x5-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "A 0.16 kg cricket ball reaches the bat at 30 m/s and is hit straight back at 40 m/s. What is the size of its change in momentum?",
+      "answer": {
+        "value": 11.2,
+        "unit": "kg m/s",
+        "tolerance": 0.02
+      },
+      "check": "0.16*(30+40)",
+      "hints": [
+        "Choose the way back as positive.",
+        "Before: $0.16 \\times (-30) = -4.8$. After: $0.16 \\times 40 = +6.4$.",
+        "Change = after − before = $6.4 - (-4.8)$.",
+        "11.2 kg m/s."
+      ],
+      "solution": "$\\Delta p = 0.16 \\times [40 - (-30)] = 11.2$ kg m/s.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x5-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o2",
+      "prompt": "A force of 20 N pushes a trolley for 0.50 s. What impulse does it give?",
+      "answer": {
+        "value": 10,
+        "unit": "N s",
+        "tolerance": 0.02
+      },
+      "check": "20*0.5",
+      "hints": [
+        "Impulse = force × time.",
+        "$20 \\times 0.50$.",
+        "10.",
+        "10 N s, which is also 10 kg m/s."
+      ],
+      "solution": "Impulse $= 20 \\times 0.50 = 10$ N s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x5-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "A skater's momentum rises by 120 kg m/s in 0.80 s. What resultant force acts on her?",
+      "answer": {
+        "value": 150,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "120/0.8",
+      "hints": [
+        "$F = \\Delta p/\\Delta t$.",
+        "$120/0.80$.",
+        "150.",
+        "150 N."
+      ],
+      "solution": "$F = 120/0.80 = 150$ N.",
+      "day": 2
+    },
+    {
+      "id": "g9-x5-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o2",
+      "prompt": "A 0.45 kg football is at rest. A kick pushes it with an average force of 180 N for 0.040 s. How fast does it leave?",
+      "answer": {
+        "value": 16,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "180*0.04/0.45",
+      "hints": [
+        "Find the impulse first.",
+        "$180 \\times 0.040 = 7.2$ N s, so $\\Delta p = 7.2$ kg m/s.",
+        "It started at rest, so $mv = 7.2$.",
+        "$v = 7.2/0.45 = 16$ m/s."
+      ],
+      "solution": "$\\Delta p = 180 \\times 0.040 = 7.2$ kg m/s, so $v = 7.2/0.45 = 16$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x5-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o2",
+      "prompt": "The graph shows the push of a bat on a ball. What impulse does the bat give?",
+      "answer": {
+        "value": 4,
+        "unit": "N s",
+        "tolerance": 0.02
+      },
+      "check": "0.5*0.004*2000",
+      "hints": [
+        "Impulse is the area under a force–time graph.",
+        "This area is a triangle: ½ × base × height.",
+        "The base is 4 ms = 0.004 s and the height is 2000 N.",
+        "$\\tfrac12 \\times 0.004 \\times 2000 = 4$ N s."
+      ],
+      "solution": "Area $= \\tfrac12 \\times 0.004 \\times 2000 = 4.0$ N s.",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "label": "time (ms)",
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 2400,
+          "label": "force (N)",
+          "step": 400
+        },
+        "items": [
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                2000
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                2000
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "A force–time graph shaped like a triangle: the force rises steadily from zero to 2000 newtons at 2 milliseconds and falls back to zero at 4 milliseconds.",
+        "w": 320,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-x5-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "A 0.20 kg ball hits the floor at 8 m/s and bounces up at 6 m/s. It touches the floor for 0.010 s. Kabir finds the average push that changes its momentum. Which line is wrong?",
+      "lines": [
+        "Momentum just before: $0.20 \\times 8 = 1.6$ kg m/s, downwards.",
+        "Momentum just after: $0.20 \\times 6 = 1.2$ kg m/s, upwards.",
+        "Change in momentum: $1.6 - 1.2 = 0.4$ kg m/s.",
+        "Average force: $0.4/0.010 = 40$ N."
+      ],
+      "wrong": 2,
+      "feedback": "Line 3 forgets the direction. Taking up as positive, the change is $1.2 - (-1.6) = 2.8$ kg m/s, so the force is 280 N.",
+      "hints": [
+        "Check each line, and watch the directions.",
+        "Before the bounce the ball moves down; after it, up.",
+        "So one momentum is negative.",
+        "Line 3: the change is 2.8 kg m/s, not 0.4."
+      ],
+      "solution": "Line 3: the two momentums point opposite ways, so they add up to a change of 2.8 kg m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x5-p13",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "Newton wrote his second law as “force is the rate of change of momentum”. Show that, for an object whose mass doesn't change, this is the same as $F = ma$.",
+      "model": "The rate of change of momentum is the change in momentum divided by the time, $\\Delta p/\\Delta t$. If the mass stays the same, only the velocity changes, so $\\Delta p = m\\Delta v$. Then $F = m\\Delta v/\\Delta t$. But $\\Delta v/\\Delta t$ is the acceleration, so $F = ma$.",
+      "rubric": [
+        "Writes the force as change in momentum ÷ time.",
+        "Says that with a steady mass, $\\Delta p = m\\Delta v$.",
+        "Recognises $\\Delta v/\\Delta t$ as the acceleration.",
+        "Concludes $F = ma$."
+      ],
+      "hints": [
+        "Start from $F = \\Delta p/\\Delta t$.",
+        "What is $\\Delta p$ when the mass stays the same?",
+        "What do we call $\\Delta v/\\Delta t$?",
+        "$F = m\\Delta v/\\Delta t = ma$."
+      ],
+      "solution": "$F = \\Delta p/\\Delta t = m\\Delta v/\\Delta t = ma$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x5-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "A hose sends 2.0 kg of water every second at a wall, at 15 m/s. The water hits the wall and runs down it without bouncing. What force does the water exert on the wall?",
+      "answer": {
+        "value": 30,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "2*15/1",
+      "hints": [
+        "Think about one second. How much water arrives?",
+        "2.0 kg, with a momentum of $2.0 \\times 15 = 30$ kg m/s, and it loses all of it.",
+        "$F = \\Delta p/\\Delta t = 30/1$.",
+        "30 N; by the third law, the water pushes the wall just as hard."
+      ],
+      "solution": "Each second, 30 kg m/s of momentum is taken away, so the force is 30 N.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x5-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "In the model, keep the ball at 0.15 kg and 20 m/s and set the stopping time to 60 ms. What force does the net exert? Check it with $F = \\Delta p/\\Delta t$.",
+      "answer": {
+        "value": 50,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.15*20/0.06",
+      "hints": [
+        "Read the force above the picture.",
+        "$\\Delta p = 0.15 \\times 20 = 3.0$ kg m/s.",
+        "60 ms is 0.060 s.",
+        "$3.0/0.060 = 50$ N, as the model shows."
+      ],
+      "solution": "$F = 3.0/0.060 = 50$ N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x5-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "Suppose the net tears if the force is more than 30 N. For the same ball (0.15 kg at 20 m/s), what is the shortest safe stopping time, in milliseconds? Test your answer in the model.",
+      "answer": {
+        "value": 100,
+        "unit": "ms",
+        "tolerance": 0.02
+      },
+      "check": "1000*0.15*20/30",
+      "hints": [
+        "The change in momentum is 3.0 kg m/s.",
+        "$\\Delta t = \\Delta p/F$.",
+        "$3.0/30 = 0.10$ s.",
+        "100 ms."
+      ],
+      "solution": "$\\Delta t = 3.0/30 = 0.10$ s, or 100 ms.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x5-p17",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o4",
+      "prompt": "A ball is always stopped from the same speed. Which graph shows how the average force depends on the stopping time?",
+      "axes": "force (up) against stopping time (across)",
+      "shapes": [
+        "falling-curve",
+        "falling-line",
+        "rising-line",
+        "flat"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. $F = \\Delta p/\\Delta t$: twice the time, half the force, and it never reaches zero.",
+      "shapeFeedback": {
+        "falling-line": "A straight line would reach zero force at some time, but any stop needs some force.",
+        "rising-line": "A longer stop needs a smaller force, not a bigger one.",
+        "flat": "The change in momentum stays the same, but the force depends on the time."
+      },
+      "hints": [
+        "What happens to the force if you double the time?",
+        "It halves.",
+        "Double it again: it halves again.",
+        "Inverse proportion: a falling curve."
+      ],
+      "solution": "$F \\propto 1/\\Delta t$: a falling curve.",
+      "day": 3
+    },
+    {
+      "id": "g9-x5-p18",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "dyn.momentum",
+      "outcome": "o4",
+      "prompt": "The graph shows the force on a dropped egg that lands on tiles (A) and an identical egg, from the same height, that lands on a cushion (B). Which statement is right?",
+      "options": [
+        {
+          "text": "The areas are equal: both lose the same momentum",
+          "correct": true,
+          "feedback": "Yes: both eggs hit at the same speed and stop, so the impulse is the same."
+        },
+        {
+          "text": "A has the bigger area, because its peak is higher",
+          "feedback": "A is taller but much narrower. The areas are equal."
+        },
+        {
+          "text": "B has the bigger area, because it lasts longer",
+          "feedback": "B is wider but much lower. The areas are equal."
+        },
+        {
+          "text": "B loses less momentum, because it stops gently",
+          "feedback": "Both stop completely, so both lose all of it.",
+          "misconception": "If you stop gently, you lose less momentum."
+        }
+      ],
+      "hints": [
+        "What does the area under each graph stand for?",
+        "The impulse: the change in momentum.",
+        "Both eggs arrive with the same momentum, and both stop.",
+        "So the areas are equal."
+      ],
+      "solution": "Same mass, same speed, both stop: the same change in momentum, so the same area.",
+      "day": 3,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "label": "time (ms)",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 140,
+          "label": "force (N)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                2.5,
+                120
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                2.5,
+                120
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "A: tiles",
+            "at": [
+              7,
+              112
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                22,
+                13.6
+              ],
+              [
+                44,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "area": [
+              [
+                0,
+                0
+              ],
+              [
+                22,
+                13.6
+              ],
+              [
+                44,
+                0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "text": "B: cushion",
+            "at": [
+              22,
+              28
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Two force–time graphs. A, on tiles, is a tall narrow spike reaching 120 newtons and lasting 5 milliseconds. B, on a cushion, is low and wide, reaching about 14 newtons and lasting 44 milliseconds.",
+        "w": 340,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-x5-p19",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o4",
+      "prompt": "A cycle helmet has a thick layer of foam that crushes when your head hits the road. Explain, using momentum, how the foam protects you, and why a hard steel helmet with no foam would not.",
+      "model": "Your head arrives with a certain momentum, and the road takes all of it away whatever you wear. The foam crushes, so your head keeps moving a little further while it stops, and the stop takes longer. $F = \\Delta p/\\Delta t$: the same change in momentum over a longer time means a smaller force on your skull. A steel helmet doesn't crush, so your head would stop almost at once and the force would be huge.",
+      "rubric": [
+        "Says the change in momentum is the same with or without foam.",
+        "Says that crushing makes the stop last longer.",
+        "Uses $F = \\Delta p/\\Delta t$ to say the force is smaller.",
+        "Says that steel doesn't crush, so the stop is short and the force large."
+      ],
+      "hints": [
+        "Does the helmet change how much momentum your head must lose?",
+        "No. What does crushing change?",
+        "The time taken to stop.",
+        "Same change, longer time: a smaller force."
+      ],
+      "solution": "The foam lengthens the stopping time, so the same change in momentum needs a smaller force.",
+      "day": 3
+    },
+    {
+      "id": "g9-x5-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "In a crash, a driver's 5.0 kg head is moving at 12 m/s when an airbag stops it in 0.12 s. What average force does the airbag exert?",
+      "answer": {
+        "value": 500,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "5*12/0.12",
+      "hints": [
+        "$\\Delta p = 5.0 \\times 12$.",
+        "60 kg m/s.",
+        "$F = 60/0.12$.",
+        "500 N."
+      ],
+      "solution": "$F = 60/0.12 = 500$ N. A steering wheel would stop it in about 0.004 s: 15 000 N.",
+      "day": 3
+    },
+    {
+      "id": "g9-x5-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "A 50 kg girl jumps off a wall and lands at 4.0 m/s. She bends her knees and stops in 0.25 s. What average force does the ground exert on her? (Her weight acts all the time.)",
+      "answer": {
+        "value": 1290,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "50*4/0.25+50*9.8",
+      "hints": [
+        "The resultant force stops her: $\\Delta p/\\Delta t = 200/0.25 = 800$ N, upwards.",
+        "Two forces make up the resultant: the ground's push up and her weight down.",
+        "Push − weight = 800 N, with a weight of 490 N.",
+        "Push $= 800 + 490 = 1290$ N."
+      ],
+      "solution": "Resultant 800 N up, so the ground pushes with $800 + 490 = 1290$ N.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x5-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "Use your own table: plot the change in momentum (up) against the speed just before the bounce (across), and find the gradient of the best straight line through the origin, in kg. Is it bigger than the mass of your ball?",
+      "answer": {
+        "value": 0.1,
+        "unit": "kg",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the change in momentum on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = change in momentum ÷ speed before, in kg.",
+        "The gradient is {value} kg."
+      ],
+      "solution": "From the data, the gradient is {value} kg. A ball that stopped dead would give exactly its own mass, because $\\Delta p = mv$. A bounce gives more, because the ball is thrown back as well.",
+      "day": 4
+    },
+    {
+      "id": "g9-x5-p23",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "Your results table has a column for the change in momentum, worked out from the other columns. Which heading and entry are best?",
+      "options": [
+        {
+          "text": "“Change in momentum (kg m/s)”, entry 0.32",
+          "correct": true,
+          "feedback": "Yes: the quantity and its unit in the heading, and a plain number, rounded like the measurements."
+        },
+        {
+          "text": "“Change in momentum”, entry 0.32 kg m/s",
+          "feedback": "The unit belongs in the heading, so that you don't write it in every row."
+        },
+        {
+          "text": "“Momentum (kg m/s)”, entry 0.3184712",
+          "feedback": "It is the change you want, and you can't trust seven figures from a metre rule."
+        },
+        {
+          "text": "“Δ (N)”, entry 0.32",
+          "feedback": "The heading must name the quantity, and a change in momentum isn't measured in newtons."
+        }
+      ],
+      "hints": [
+        "What must a column heading tell the reader?",
+        "The quantity and its unit.",
+        "How many figures did you measure the heights to?",
+        "Two or three, so give the worked-out values to two or three as well."
+      ],
+      "solution": "Quantity and unit in the heading; worked-out values rounded like the measurements.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x5-p24",
+      "type": "multi",
+      "prompt": "A student films a 0.050 kg ball that falls onto a hard floor and bounces. She works out its speed just before and just after each bounce.",
+      "table": {
+        "columns": [
+          [
+            "Bounce",
+            ""
+          ],
+          [
+            "Speed before",
+            "m/s"
+          ],
+          [
+            "Speed after",
+            "m/s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            3.0,
+            2.2
+          ],
+          [
+            2,
+            4.0,
+            3.0
+          ],
+          [
+            3,
+            5.0,
+            3.7
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-x5-p24a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.momentum",
+          "outcome": "o1",
+          "prompt": "What is the size of the change in momentum in bounce 2?",
+          "answer": {
+            "value": 0.35,
+            "unit": "kg m/s",
+            "tolerance": 0.02
+          },
+          "check": "0.05*(4+3)",
+          "hints": [
+            "The ball arrives moving down and leaves moving up.",
+            "So the two momentums point opposite ways, and their sizes add.",
+            "$0.050 \\times (4.0 + 3.0)$.",
+            "0.35 kg m/s."
+          ],
+          "solution": "$\\Delta p = 0.050 \\times (4.0 + 3.0) = 0.35$ kg m/s, upwards."
+        },
+        {
+          "id": "g9-x5-p24b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.momentum",
+          "outcome": "o3",
+          "prompt": "In bounce 2 the ball touches the floor for 7.0 ms. What average resultant force acts on it?",
+          "answer": {
+            "value": 50,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "0.35/0.007",
+          "hints": [
+            "$F = \\Delta p/\\Delta t$.",
+            "7.0 ms is 0.0070 s.",
+            "$0.35/0.0070$.",
+            "50 N: about 100 times the ball's weight."
+          ],
+          "solution": "$F = 0.35/0.0070 = 50$ N."
+        }
+      ]
+    },
+    {
+      "id": "g9-x5-p25",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "You drop a ball from 1.25 m. Use $v^2 = 2gs$ with $g = 9.8$ m/s² to find its speed just before it hits the floor.",
+      "answer": {
+        "value": 4.95,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "sqrt(2*9.8*1.25)",
+      "hints": [
+        "$v^2 = 2 \\times 9.8 \\times 1.25$.",
+        "$v^2 = 24.5$.",
+        "$v = \\sqrt{24.5}$.",
+        "4.95 m/s, about 5 m/s."
+      ],
+      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 1.25} = 4.95$ m/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-x5-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "A lump of clay and a rubber ball have the same mass and hit the floor at the same speed. The clay sticks; the ball bounces. Suppose both are in contact with the floor for the same time. Which one gets the bigger average push from the floor, and why?",
+      "model": "The ball. The clay's momentum goes from $mv$ downwards to zero, a change of $mv$. The ball's momentum goes from $mv$ downwards to some momentum upwards, so its change is bigger than $mv$, up to $2mv$ for a perfect bounce. In the same time, a bigger change in momentum needs a bigger force, because $F = \\Delta p/\\Delta t$.",
+      "rubric": [
+        "Chooses the ball.",
+        "Says the clay's momentum changes by $mv$.",
+        "Says the ball's momentum reverses, so it changes by more than $mv$.",
+        "Uses $F = \\Delta p/\\Delta t$ with the same time to conclude."
+      ],
+      "hints": [
+        "Which one's momentum changes more?",
+        "The clay goes to zero. Where does the ball's momentum go?",
+        "Past zero, to the other direction.",
+        "A bigger change in the same time needs a bigger force: the ball."
+      ],
+      "solution": "The ball: its momentum reverses, so it changes by more in the same time.",
+      "day": 4
+    },
+    {
+      "id": "g9-x5-p27",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o4",
+      "prompt": "The same person drops from the same height each time. Put the landings in order, from the smallest average force to the largest.",
+      "items": [
+        "Into a deep pit of foam blocks",
+        "On grass, bending the knees fully",
+        "On concrete, bending the knees a little",
+        "On concrete, with straight legs"
+      ],
+      "hints": [
+        "The change in momentum is the same each time.",
+        "So the landing that takes longest has the smallest force.",
+        "The foam lets the person sink a long way; straight legs hardly give at all.",
+        "Foam, grass, concrete with bent knees, concrete with straight legs."
+      ],
+      "solution": "The longer the stop, the smaller the force: foam, grass, bent knees, straight legs.",
+      "day": 4
+    },
+    {
+      "id": "g9-x5-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "A bat hits a 0.16 kg ball that arrives at 25 m/s. The contact lasts 1.5 ms, and the average push is 6400 N. How fast does the ball leave, straight back?",
+      "answer": {
+        "value": 35,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "6400*0.0015/0.16-25",
+      "hints": [
+        "Impulse $= 6400 \\times 0.0015 = 9.6$ N s.",
+        "Take the way back as positive: $0.16v - 0.16 \\times (-25) = 9.6$.",
+        "$0.16v = 9.6 - 4.0 = 5.6$.",
+        "$v = 35$ m/s."
+      ],
+      "solution": "$9.6 = 0.16(v + 25)$, so $v = 60 - 25 = 35$ m/s.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x5-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o1",
+      "prompt": "A 70 kg runner moves at 6.0 m/s. What is her momentum?",
+      "answer": {
+        "value": 420,
+        "unit": "kg m/s",
+        "tolerance": 0.02
+      },
+      "check": "70*6",
+      "hints": [
+        "$p = mv$.",
+        "$70 \\times 6.0$.",
+        "420.",
+        "420 kg m/s."
+      ],
+      "solution": "$p = 70 \\times 6.0 = 420$ kg m/s."
+    },
+    {
+      "id": "g9-x5-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.momentum",
+      "outcome": "o2",
+      "prompt": "A force of 250 N acts on a hockey ball for 0.020 s. By how much does the ball's momentum change?",
+      "answer": {
+        "value": 5,
+        "unit": "kg m/s",
+        "tolerance": 0.02
+      },
+      "check": "250*0.02",
+      "hints": [
+        "The impulse equals the change in momentum.",
+        "$250 \\times 0.020$.",
+        "5.0.",
+        "5.0 kg m/s."
+      ],
+      "solution": "$\\Delta p = 250 \\times 0.020 = 5.0$ kg m/s."
+    },
+    {
+      "id": "g9-x5-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o3",
+      "prompt": "A 0.40 kg ball rolls into a barrier at 3.0 m/s and rolls straight back at 2.0 m/s. They touch for 0.050 s. What average force does the barrier exert?",
+      "answer": {
+        "value": 40,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.4*(3+2)/0.05",
+      "hints": [
+        "The direction changes, so the two momentums add up in the change.",
+        "$\\Delta p = 0.40 \\times (2.0 + 3.0) = 2.0$ kg m/s.",
+        "$F = 2.0/0.050$.",
+        "40 N."
+      ],
+      "solution": "$\\Delta p = 2.0$ kg m/s, so $F = 2.0/0.050 = 40$ N.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          96
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              300,
+              9,
+              16,
+              70
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "icon": "ball",
+            "at": [
+              90,
+              52
+            ],
+            "w": 20,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                106,
+                62
+              ],
+              [
+                160,
+                62
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "3.0 m/s",
+            "at": "mid"
+          },
+          {
+            "icon": "ball",
+            "at": [
+              256,
+              12
+            ],
+            "w": 20,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                240,
+                22
+              ],
+              [
+                190,
+                22
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "2.0 m/s",
+            "at": "mid",
+            "side": "right"
+          },
+          {
+            "text": "0.40 kg",
+            "at": [
+              52,
+              62
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A 0.40 kilogram ball rolls right to a barrier at 3.0 metres per second and rolls back at 2.0 metres per second.",
+        "w": 360,
+        "h": 116
+      }
+    },
+    {
+      "id": "g9-x5-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.momentum",
+      "outcome": "o4",
+      "prompt": "Why does the front of a modern car crumple in a crash?",
+      "options": [
+        {
+          "text": "The stop takes longer, so the force on the people is smaller",
+          "correct": true,
+          "feedback": "Yes: the same change in momentum over a longer time needs a smaller force."
+        },
+        {
+          "text": "The car then loses less momentum than a car that stays rigid",
+          "feedback": "The car stops either way, so it loses all of its momentum.",
+          "misconception": "If you stop gently, you lose less momentum."
+        },
+        {
+          "text": "The crumpled metal soaks up the force before it reaches people",
+          "feedback": "A force isn't soaked up. What changes is how long the stop takes.",
+          "misconception": "Momentum is a force that a moving object carries with it."
+        },
+        {
+          "text": "A crumpled car is lighter, so it has less momentum to lose",
+          "feedback": "Its mass doesn't change."
+        }
+      ],
+      "hints": [
+        "Does crumpling change how much momentum must go?",
+        "No. What does it change?",
+        "The time the stop takes.",
+        "A longer time, so a smaller force."
+      ],
+      "solution": "Crumpling lengthens the stop, so the force on the people inside is smaller."
+    }
+  ],
+  "prediction": {
+    "control": "time",
+    "setup": "A net stops a 0.15 kg ball that flies in at 20 m/s. At first it stops the ball in 40 ms. You will make the net give way more, so that the stop takes 160 ms.",
+    "explain": "The ball arrives with 3.0 kg m/s and ends with none, so the change in momentum is the same both times. $F = \\Delta p/\\Delta t$: four times as long means a quarter of the force, from 75 N down to 18.75 N. On the graph the block gets four times wider and four times lower, and its area stays 3.0 N s.",
+    "look": "A ball flies into a net, and the net gives way until the ball stops. The orange arrow is the push of the net. The graph shows that push against time, and the shaded area is the impulse. The film runs slowly: one second on the screen is 60 ms.",
+    "caption": "The same change in momentum over a longer time needs a smaller force.",
+    "from": 40,
+    "to": 160
+  },
+  "investigation": {
+    "question": "How does a ball's change in momentum in a bounce depend on how fast it hits the floor?",
+    "independent": "Speed just before the bounce: drop the ball from six heights between 0.25 m and 1.50 m",
+    "dependent": "Change in momentum in the bounce, worked out from the drop height, the bounce height and the ball's mass",
+    "controlled": [
+      "The same ball and the same hard floor",
+      "The ball dropped, not thrown",
+      "Heights measured to the bottom of the ball"
+    ],
+    "method": [
+      "Weigh the ball, $m$, in kg.",
+      "Tape a metre rule or a tape measure to a wall. Film with a phone held level with the bounce.",
+      "Drop the ball from 0.25 m and read the highest point of its bounce from the film. Do it three times and take the average.",
+      "Work out the speed before, $v_1 = \\sqrt{2g \\times \\text{drop height}}$, and after, $v_2 = \\sqrt{2g \\times \\text{bounce height}}$.",
+      "The change in momentum is $m(v_1 + v_2)$, because the direction reverses.",
+      "Repeat from 0.50, 0.75, 1.00, 1.25 and 1.50 m."
+    ],
+    "safety": "Clear the floor so that nobody steps on the ball. Stand on the floor, not on a chair, to drop it.",
+    "columns": [
+      {
+        "name": "Speed before",
+        "unit": "m/s"
+      },
+      {
+        "name": "Change in momentum",
+        "unit": "kg m/s"
+      }
+    ],
+    "analysis": "Plot the change in momentum against the speed before. The points should lie on a straight line through the origin. Its gradient has the unit kg: compare it with the mass of the ball. If the ball stopped dead, the gradient would be its mass. How much bigger is yours?",
+    "sample": [
+      [
+        2.21,
+        0.22
+      ],
+      [
+        3.13,
+        0.32
+      ],
+      [
+        3.83,
+        0.38
+      ],
+      [
+        4.43,
+        0.45
+      ],
+      [
+        4.95,
+        0.49
+      ],
+      [
+        5.42,
+        0.55
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        400,
+        196
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              52,
+              8
+            ],
+            [
+              52,
+              190
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "ruler",
+          "at": [
+            68,
+            95.0
+          ],
+          "w": 170,
+          "c": 1,
+          "rot": 90,
+          "mid": true
+        },
+        {
+          "icon": "ball",
+          "at": [
+            132,
+            150
+          ],
+          "w": 26,
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              132,
+              146
+            ],
+            [
+              132,
+              42
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              244,
+              40
+            ],
+            [
+              244,
+              90
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "icon": "ball",
+          "at": [
+            244,
+            94
+          ],
+          "w": 26,
+          "c": 1
+        },
+        {
+          "text": "v₁, down",
+          "at": [
+            142,
+            60
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "text": "v₂, up",
+          "at": [
+            254,
+            60
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "line": [
+            [
+              80,
+              163
+            ],
+            [
+              118,
+              163
+            ]
+          ],
+          "c": 2,
+          "w": 1.5,
+          "dash": true
+        },
+        {
+          "line": [
+            [
+              80,
+              107
+            ],
+            [
+              230,
+              107
+            ]
+          ],
+          "c": 1,
+          "w": 1.5,
+          "dash": true
+        },
+        {
+          "text": "drop height",
+          "at": [
+            152,
+            166
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "text": "bounce height",
+          "at": [
+            264,
+            108
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "icon": "phone",
+          "at": [
+            372,
+            9
+          ],
+          "w": 24,
+          "c": 1
+        },
+        {
+          "text": "film it",
+          "at": [
+            372,
+            62
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A ball is dropped beside a ruler on a wall and bounces back to a lower height, filmed by a phone. Its velocity is v1 downwards before the bounce and v2 upwards after it.",
+      "caption": "The velocity turns round, so the change in momentum is m(v₁ + v₂).",
+      "w": 420,
+      "h": 216
+    }
+  },
+  "vocabulary": [
+    [
+      "Momentum",
+      "Mass × velocity, in kg m/s; it has a direction."
+    ],
+    [
+      "Impulse",
+      "Force × the time it acts, in N s; it equals the change in momentum."
+    ],
+    [
+      "Rate of change",
+      "How much a quantity changes each second."
+    ],
+    [
+      "Newton second",
+      "The unit of impulse; 1 N s = 1 kg m/s."
+    ],
+    [
+      "Contact time",
+      "How long two objects touch in a hit or a bounce."
+    ],
+    [
+      "Crumple zone",
+      "The part of a car made to crush, so that a crash takes longer."
+    ]
+  ],
+  "judge": {
+    "situation": "Two friends watch a film of a car crash test with a dummy and an airbag.",
+    "a": "Dev: “The airbag makes the dummy lose less momentum, so it isn't hurt.”",
+    "b": "Sana: “The dummy loses exactly the same momentum with or without the airbag. The airbag only makes it lose it more slowly.”",
+    "better": "b",
+    "why": "Sana is right. The dummy arrives at the speed of the car and ends at rest, so its change in momentum is fixed. The airbag spreads that change over a longer time, and $F = \\Delta p/\\Delta t$ makes the force smaller.",
+    "misconception": "If you stop gently, you lose less momentum."
+  },
+  "puzzle": {
+    "question": "You can throw a raw egg as hard as you like at a hanging bedsheet, and it won't break. Toss it gently at a wall, and it does. Yet the sheet changes the egg's momentum more. Explain, and estimate both forces for a 0.060 kg egg: 15 m/s into the sheet, and 3 m/s into the wall.",
+    "approach": "Into the sheet: $\\Delta p = 0.060 \\times 15 = 0.90$ kg m/s. The sheet swings back with the egg, so the stop takes perhaps 0.15 s: $F \\approx 6$ N. Into the wall: $\\Delta p$ is only 0.18 kg m/s, but the shell stops in about 0.002 s: $F \\approx 90$ N. An eggshell breaks at a few tens of newtons. What breaks it is the force, not the momentum: how quickly the momentum goes, not how much. (Hold the bottom of the sheet up to catch the egg, or the floor will finish the job.)",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        380,
+        150
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              380,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              110,
+              140
+            ],
+            [
+              118,
+              100
+            ],
+            [
+              132,
+              74
+            ],
+            [
+              118,
+              48
+            ],
+            [
+              110,
+              22
+            ]
+          ],
+          "c": 1,
+          "w": 4
+        },
+        {
+          "text": "bedsheet",
+          "at": [
+            112,
+            150
+          ],
+          "c": 1
+        },
+        {
+          "circle": [
+            118,
+            74,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "arrow": [
+            [
+              30,
+              74
+            ],
+            [
+              92,
+              74
+            ]
+          ],
+          "c": 2,
+          "w": 3,
+          "label": "15 m/s",
+          "at": "mid"
+        },
+        {
+          "box": [
+            340,
+            9,
+            16,
+            126
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "wall",
+          "at": [
+            348,
+            146
+          ],
+          "c": 4
+        },
+        {
+          "circle": [
+            329,
+            74,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "arrow": [
+            [
+              262,
+              74
+            ],
+            [
+              302,
+              74
+            ]
+          ],
+          "c": 2,
+          "w": 3,
+          "label": "3 m/s",
+          "at": "mid"
+        }
+      ],
+      "alt": "On the left an egg flies at 15 metres per second into a hanging bedsheet, which bulges. On the right an egg moves at 3 metres per second into a wall.",
+      "w": 400,
+      "h": 170
+    }
+  },
+  "talk": {
+    "ask": "Why do wicketkeepers pull their hands back when they catch the ball?",
+    "listen": "The ball stops either way. Pulling back makes the stop take longer, so the force on the hands is smaller."
+  },
+  "toolkit": {
+    "skill": "Tables of results",
+    "text": "Put the quantity and its unit in each heading, then plain numbers below. Give columns you worked out, such as the speed and the change in momentum, their own headings, and round them to as many figures as your measurements have."
+  }
+}

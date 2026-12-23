@@ -4,6 +4,7 @@ import { ICONS } from '../src/app/engine/icons.js';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
+import { orderProblems } from '../src/app/engine/boardpath.js';
 import Ajv from 'ajv';
 import { tryEvaluate } from '../src/app/engine/expr.js';
 import { parseUnit } from '../src/app/engine/units.js';
@@ -24,10 +25,14 @@ const weekSim = J('content/legacy/WEEK_SIM.json');
 const toolkitSeen = [];
 const toolkitSkills = has('content/toolkit.json') ? J('content/toolkit.json').skills.map(s => s.name) : [];
 const orders = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-order.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
+const paths = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-paths.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
 // Where a week sits in a year's outline: units of any length, plus the year's Extra weeks (numbered above 100).
 function weekAt(y, w) {
   const x = (y.extras || []).find(e => e.week === w);
   if (x) return { title: x.title, unit: x.unit, extra: true };
+  // An Additional unit (content/years/<year>-paths.json): X1 is week 201.
+  const a = ((paths[y.id] || {}).additional || []).find(e => e.week === w);
+  if (a) return { title: a.title, unit: a.theme, extra: false, slot: { ...a, track: 'additional' } };
   let n = w;
   for (const u of y.units) { if (n <= u.weeks.length) return { title: u.weeks[n - 1], unit: u.title, extra: false, slot: (y.slots || []).find(s => s.week === w) || null }; n -= u.weeks.length; }
   return null;
@@ -156,9 +161,9 @@ if (has('content/weeks')) {
       // A pack keeps the id it was first written with; in a year with its own order, its week is that order's slot.
       // A pack written for a new slot takes the slot's code as its id instead (g9-c12).
       const order = orders[pk.year], firstWeek = Number((/-w(\d+)$/.exec(pk.id) || [])[1]);
-      const codeId = /-([tac]\d{1,2})$/.exec(pk.id), slotOfCode = codeId && order ? order.slots.find(s => s.code.toLowerCase() === codeId[1]) : null;
+      const codeId = /-([tacx]\d{1,2})$/.exec(pk.id), slotOfCode = codeId && order ? [...order.slots, ...((paths[pk.year] || {}).additional || [])].find(s => s.code.toLowerCase() === codeId[1]) : null;
       const expectWeek = codeId ? (slotOfCode ? slotOfCode.week : null) : order ? order.map[String(firstWeek)] : firstWeek;
-      if (!/^[a-z0-9]+-(w\d{2}|[tac]\d{1,2})$/.test(pk.id) || !pk.id.startsWith(pk.year + '-')) err(where, `id should be ${pk.year}-wNN, or a new slot's code such as ${pk.year}-c12`);
+      if (!/^[a-z0-9]+-(w\d{2}|[tacx]\d{1,2})$/.test(pk.id) || !pk.id.startsWith(pk.year + '-')) err(where, `id should be ${pk.year}-wNN, or a new slot's code such as ${pk.year}-c12`);
       else if (codeId && !slotOfCode) err(where, `no slot has the code ${codeId[1].toUpperCase()}`);
       else if (codeId && slotOfCode.reuses) err(where, `slot ${slotOfCode.code} reuses week ${slotOfCode.reuses}'s pack, so it can't have a new one`);
       else if (pk.week !== expectWeek) err(where, `week ${pk.week} should be ${expectWeek} (the ${codeId ? 'slot with its code' : order ? "year's order map" : 'week in its id'})`);
@@ -173,7 +178,8 @@ if (has('content/weeks')) {
       if (at.extra !== !!pk.extra) err(where, at.extra ? 'an Extra week needs "extra": true' : 'only Extra weeks are marked "extra"');
       if (order && at.slot && at.slot.track === 'open') err(where, 'an open week has no pack');
       // Each unit ends in a mixed set, in its last week that is neither Toolkit nor open (CONTENT_GUIDE.md).
-      if (order && pk.version === 2 && !at.extra) {
+      if (order && pk.version === 2 && !at.extra && at.slot.track === 'additional') { if (pk.unitSet) err(where, 'an Additional unit has no mixed set: it ends no unit of the main path'); }
+      else if (order && pk.version === 2 && !at.extra) {
         const setWeek = unitSetWeek(order, pk.week);
         if (setWeek === pk.week && !pk.unitSet) err(where, 'this week ends its unit, so it needs the unit\'s mixed set (unitSet)');
         if (setWeek !== pk.week && pk.unitSet) err(where, `only week ${setWeek} carries this unit's mixed set`);
@@ -334,7 +340,7 @@ for (const order of Object.values(orders)) {
     if (!p.purpose || !p.talk || !p.talk.ask || !p.talk.listen) err(at, 'needs a purpose and a prompt for parents (talk)');
     for (const d of p.days) {
       if (!['catchup', 'weak', 'sets', 'extras', 'exam', 'capstone', 'look'].includes(d.kind)) err(at, 'unknown day kind ' + d.kind);
-      if (d.kind === 'extras') for (const x of d.weeks || []) if (!order.extras.some(e => e.week === x)) err(at, `week ${x} is not an Extra week`);
+      if (d.kind === 'extras') for (const x of d.weeks || []) if (!order.extras.some(e => e.week === x) && !(x > 200 && packs.some(p => p.week === x))) err(at, `week ${x} is not an Extra week, or an Additional unit that is written`);
       if (d.kind === 'sets') for (const n of d.units || []) if (!unitSetWeek(order, (order.units[n - 1] || {}).from)) err(at, `unit ${n} has no mixed set`);
       if (d.kind === 'exam' && ![1, 2, 3, 4, 5].includes(d.term)) err(at, 'an exam day names its term (5 for the final)');
       if (d.kind === 'look' && !d.ask) err(at, 'a look-back day needs its question');
@@ -350,6 +356,40 @@ for (const order of Object.values(orders)) {
     for (const a of p.additional || []) if (!/^(ICSE|IGCSE|CBSE)/.test(a.from || '')) err(`weeks/${order.year} ${p.id}`, 'an Additional section needs the boards it comes from');
   }
   for (const t of Object.keys(tags)) if (!nodeIds.has(t)) err('boards', 'unknown topic ' + t);
+}
+// ---------- board paths and the shelf of Additional units (Phase 7) ----------
+for (const d of Object.values(paths)) {
+  const where = `years/${d.year}-paths`, order = orders[d.year], packs = packsOf(d.year), slots = [...order.slots.filter(s => s.code), ...d.additional], byCode = Object.fromEntries(slots.map(s => [s.code, s]));
+  d.additional.forEach((a, i) => {
+    const at = `${where} ${a.code}`;
+    if (a.code !== 'X' + (i + 1) || a.week !== 201 + i) err(at, 'codes run X1, X2, … and weeks 201, 202, …');
+    for (const k of ['title', 'theme', 'covers', 'source', 'after']) if (!a[k]) err(at, 'missing ' + k);
+    if (!byCode[a.after]) err(at, `attaches after "${a.after}", which is not a week`);
+    if (!/^(ICSE|IGCSE)/.test(a.source)) err(at, 'its source starts with the board that teaches it');
+  });
+  if (!d.boards.cbse) err(where, 'needs the CBSE board, whose path is the main path');
+  const packOf = c => packs.find(p => p.week === (byCode[c] || {}).week);
+  for (const [id, b] of Object.entries(d.boards)) {
+    for (const k of ['name', 'title', 'about', 'later']) if (!b[k]) err(`${where} ${id}`, 'missing ' + k);
+    if (id === 'cbse') continue;
+    const at = `${where} ${id}`, codes = b.units.flatMap(u => u.weeks), taught = new Set();
+    if (codes.length !== 36 || new Set(codes).size !== 36) err(at, `the path needs 36 different weeks; it has ${new Set(codes).size} of ${codes.length}`);
+    for (const c of codes) if (!/^O\d+$/.test(c) && !byCode[c]) err(at, `no week has the code ${c}`); else if (/^O/.test(c) && Number(c.slice(1)) < 300 && !order.slots.some(s => s.track === 'open' && s.week === Number(c.slice(1)))) err(at, `${c} is not an open week`);
+    if (new Set(b.units.map(u => u.key)).size !== b.units.length) err(at, 'unit keys repeat');
+    const at1 = Object.fromEntries(codes.map((c, i) => [c, i]));
+    // Nothing comes before a week that teaches what it needs. A topic that no week of the path teaches is allowed.
+    for (const p of orderProblems(b.units, { covers: c => (packOf(c) || {}).covers, needs: c => (packOf(c) || {}).prerequisites, taughtBy: t => slots.filter(s => ((packOf(s.code) || {}).covers || []).includes(t)).map(s => s.code) })) err(at, `${p.code} needs ${p.needs.join(', ')}, which come later`);
+    for (const c of codes) { const a = byCode[c]; if (a && a.after && a.after in at1 && at1[a.after] > at1[c] && !packOf(c)) warn(at, `${c} comes before ${a.after}, which it attaches after`); }
+    b.units.forEach((u, i) => {
+      const page = u.page ? J(`content/years/${d.year}-units.json`).units[u.page - 1] : {}, full = { ...page, ...u };
+      for (const k of ['question', 'intro', 'can', 'needs', 'leads']) if (!full[k]) err(`${at} unit ${i + 1}`, 'missing ' + k);
+      if (full.can && (full.can.length < 3 || full.can.length > 4)) warn(`${at} unit ${i + 1}`, 'aim for 3 or 4 goals');
+      for (const t of full.needs || []) if (!nodeIds.has(t)) err(`${at} unit ${i + 1}`, 'unknown topic ' + t); else if (!taught.has(t)) err(`${at} unit ${i + 1}`, `needs ${t}, which no earlier week teaches`);
+      for (const c of u.weeks) for (const t of (packOf(c) || {}).covers || []) taught.add(t);
+    });
+    for (const [c, w] of Object.entries({ ...(b.standIn || {}), ...(b.partly || {}) })) if (!codes.includes(c) || !order.extras.some(e => e.week === w)) err(at, `${c} → ${w}: a stand-in is an Extra week for a unit on the path`);
+    if (new Set(Object.values(b.standIn || {})).size !== Object.keys(b.standIn || {}).length) err(at, 'one Extra week stands in for two units');
+  }
 }
 if (has('content/capstone.json')) {
   const c = J('content/capstone.json');

@@ -4,6 +4,7 @@ import { problemIndex, pack, allPacks, graphNode } from '../core/content.js';
 import * as store from '../core/store.js';
 import { dueReviews, topicMastery } from '../engine/mastery.js';
 import { problemList } from '../engine/problems.js';
+import { weekLabel } from '../core/yearplan.js';
 
 let warmupSeed = Date.now();
 export function dueItems(limit = 3) {
@@ -44,7 +45,7 @@ document.addEventListener('pu:struggling', ev => {
   const br = bridgeFor(problem);
   if (!br) return;
   const node = graphNode(br.topic);
-  slot.innerHTML = `<div class="callout"><strong>This problem uses ${esc(node ? node.name : br.topic)}.</strong><p class="small">Your mastery of that topic is low or untested. A 10-minute bridge with 3 problems from Week ${br.pack.week} (${esc(br.pack.title)}) may help, then come back here.</p><button class="btn sm secondary" data-pu-bridge="${esc(br.pack.id)}|${esc(br.topic)}">Open the bridge</button><div class="pu-bridge-body"></div></div>`;
+  slot.innerHTML = `<div class="callout"><strong>This problem uses ${esc(node ? node.name : br.topic)}.</strong><p class="small">Your mastery of that topic is low or untested. A 10-minute bridge with 3 problems from ${esc(weekLabel(br.pack))} (${esc(br.pack.title)}) may help, then come back here.</p><button class="btn sm secondary" data-pu-bridge="${esc(br.pack.id)}|${esc(br.topic)}">Open the bridge</button><div class="pu-bridge-body"></div></div>`;
 });
 
 document.addEventListener('click', e => {

@@ -1,4 +1,4 @@
-# Figure check for every Grade 9 week (main path, Extra weeks and open weeks): in every figure a learner can reach on a
+# Figure check for every Grade 9 week (main path, Extra weeks, Additional units and open weeks): in every figure a learner can reach on a
 # class day (hook, chapter, worked examples, problems, set-up, exit questions, unit set), labels and drawings must stay
 # inside the picture, labels must not sit on top of each other, and must not sit on a drawn line. Explorable figures are checked with
 # each slider at both ends, then with all sliders at their minimum and at their maximum.
@@ -69,7 +69,7 @@ with sync_playwright() as pw:
       pg.evaluate("setYear('g9')")
       if font: pg.add_style_tag(content=f".pu-fig-svg {{ font-family: {font} !important; }}")
       tag = ' (wide font)' if font else ''
-      weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).concat([...Array(36).keys()].map(i => i + 101).filter(w => PU.pack('g9', w)))")
+      weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).concat([...Array(36).keys()].map(i => i + 101), [...Array(24).keys()].map(i => i + 201)).filter(w => w <= 36 || PU.pack('g9', w))")
       for w in weeks:
           for d in (1, 2, 3, 4, 5):
               pg.evaluate(f"jump({w},{d},'class')"); pg.wait_for_timeout(200)

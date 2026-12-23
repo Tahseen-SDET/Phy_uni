@@ -1,0 +1,134 @@
+# The board switch and the Additional units (Phase 7): the path follows the board, progress stays with its weeks, a
+# parent can change the order, weeks still being written are passed over, and X5 and X6 are offered after C6.
+# Usage: python3 e2e/boards.py dist/Pocket_Uni.html
+import sys, pathlib, json
+from playwright.sync_api import sync_playwright
+
+APP = pathlib.Path(sys.argv[1]).resolve().as_uri()
+fails = []
+def check(ok, msg):
+    print(('PASS ' if ok else 'FAIL ') + msg)
+    if not ok: fails.append(msg)
+
+DONE = "ws => { for (const w of ws) for (let d = 1; d <= 5; d++) state.done['g9:' + w + ':' + d] = true; persist(); }"
+ORDER = "() => Array.from({ length: 36 }, (_, i) => PU.path.label('g9', PU.path.at('g9', i + 1)).replace(/^Week \\d+( · )?/, '') || 'O')"
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); errs = []
+    def fresh(**k):
+        ctx = b.new_context(**({'viewport': {'width': 1280, 'height': 900}} | k)); pg = ctx.new_page()
+        pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('console', lambda m: errs.append(m.text[:200]) if m.type == 'error' else None); pg.on('dialog', lambda d: d.accept())
+        pg.goto(APP); pg.wait_for_timeout(800); return ctx, pg
+    ctx, pg = fresh(); ev = pg.evaluate; wait = pg.wait_for_timeout
+    view = lambda: pg.inner_text('.view.active')
+    board = lambda x: (ev("b => { navigate('board'); document.querySelector(`input[name=puBoard][value=${b}]`).click(); }", x), wait(150))
+
+    # ---------- 1. Choosing a board ----------
+    pg.select_option('#puYearPick', 'g8'); wait(50); check(pg.locator('.pu-modal [data-pu-board]').count() == 0, 'years with one path do not ask for a board')
+    pg.select_option('#puYearPick', 'g9'); wait(50)
+    check(pg.locator('.pu-modal [data-pu-board] option').count() == 3, 'the welcome asks which board, for Grade 9')
+    pg.select_option('.pu-modal [data-pu-board]', 'igcse'); wait(80)
+    check(pg.locator('#puWeekPick option').count() == 9 and 'Momentum' in pg.inner_text('#puWeekPick'), "the places to start from are that board's units")
+    pg.click('[data-pl-pick]'); wait(200)
+    check(ev("PU.store.get().settings.board") == 'igcse' and 'WEEK 1 · T1' in view(), 'the choice is saved and the year begins at week 1')
+    ev("navigate('home')"); board('cbse')
+    check(ev(ORDER)[:12] == ['T1', 'A1', 'C1', 'C2', 'C3', 'T2', 'A2', 'C4', 'C5', 'C6', 'A3', 'C7'], 'the CBSE path is the main path, as before')
+
+    # ---------- 2. Progress stays with its weeks ----------
+    ev(DONE, [1, 2, 3, 4]); ev("navigate('home')"); wait(120)
+    check('WEEK 5 · C3' in view(), 'on the CBSE path the next class is week 5, C3')
+    board('igcse')
+    check(ev("[1,2,3,4].every(w => state.done['g9:' + w + ':5'])") and '20 of 155 classes done' in view(), 'after the switch the same classes are done, out of those that are written')
+    ev("navigate('home')"); wait(120)
+    check('WEEK 3 · T2' in view() and '155' in pg.inner_text('#progressTop'), 'the next class is the first one left on the new path: week 3, T2')
+    igcse = ev(ORDER); check(igcse[11:13] == ['X5', 'X6'] and igcse[27:33] == ['X7', 'X8', 'X9', 'X10', 'X11', 'X12'] and igcse[35] == 'O', f'the IGCSE path has the plan\'s order {igcse}')
+    ev("jump(PU.path.at('g9', 9), 1)"); wait(150)
+    check('TERM 1 · WEEK 9 / 36 · UNIT 3 · C6' in view() and pg.inner_text('.pu-tagrow .pu-board >> nth=0') == 'IGCSE 1.5.1', "a class shows its place on the path, and the learner's own board first")
+    ev("PU.store.update(d => { d.hooks[PU.pack('g9', 21).id] = { text: 'x', at: 1 }; d.hooks[PU.pack('g9', 22).id] = { text: 'x', at: 1 }; }); jump(21, 1)"); wait(150)
+    check('part of your course' in view() and pg.locator('.pu-additional[open]').count() == 1, "a section that the learner's board asks for is open and says so")
+    ev("jump(22, 1)"); wait(150); check(pg.locator('.pu-additional').count() == 1 and pg.locator('.pu-additional[open]').count() == 0, 'one for another board stays folded and optional')
+    ev("jump(PU.path.at('g9', 9), 1)"); wait(120)
+    want = ev("prettyDate(dateSequence()[8 * 5])"); check(want in pg.inner_text('#view-class .day >> nth=0'), 'its dates follow the path too')
+
+    # ---------- 3. Weeks still being written, and older lessons in their place ----------
+    ev("jump(PU.path.at('g9', 27), 5)"); wait(120); ev("moveDay(1)"); wait(150)
+    check(ev("PU.path.pos('g9', state.week)") == 29 and 'standing in for X8' in view(), 'moving on passes over X7, which is being written, to X8, whose older lessons stand in')
+    ev("jump(207, 1)"); wait(120); t = view()
+    check('This week is being written' in t and 'passes over it' in t and 'WEEK 28 / 36' in t, 'a week being written says so, and keeps its place')
+    ev("navigate('year')"); wait(150); t = view()
+    check('5 are still being written' in t and 'Off your path' in t and 'C12' in t, 'the course map counts them, and lists the weeks off the path')
+
+    # ---------- 4. Exams, unit sets and tests follow the path ----------
+    ev("PU.store.update(d => { d.exams = {}; }); navigate('exams')"); wait(200)
+    pg.click('[data-ex-start="1"]'); wait(200)
+    packs = ev("[...new Set([...document.querySelectorAll('#view-exams [data-pu-prob]')].map(x => x.dataset.puProb.split(':')[1].replace(/-[pesuya]\\d+[a-d]?$/, '')))]")
+    ok = ev("Array.from({ length: 9 }, (_, i) => PU.pack('g9', PU.path.at('g9', i + 1)).id)")
+    check(len(packs) >= 5 and set(packs) <= set(ok), f'the Term 1 exam asks only about weeks 1 to 9 of the path {packs}')
+    pg.click('[data-ex-abandon]'); wait(100)
+    ev("PU.unit = 3; navigate('unit')"); wait(120); pg.click('[data-pu-testout="3"]'); wait(300)
+    topics = ev("[...document.querySelectorAll('#view-exams [data-pu-prob]')].map(x => PU.problems.instance(x.dataset.puProb).problem.topic)")
+    check(len(topics) >= 5 and 'kin.relative' not in topics, f'a unit test leaves out topics that the path does not teach {topics}')
+    pg.click('[data-ex-abandon]'); wait(100)
+    ev("PU.unit = 4; navigate('unit')"); wait(150); t = view()
+    check('Why does an airbag save you' in t and 'Momentum and impulse' in t and 'week 9' in t, "the board's own unit has its page")
+    ev("PU.unit = 8; navigate('unit')"); wait(120)
+    check(pg.locator('[data-pu-testout]').count() == 0, 'a unit that is only part written cannot be tested out of')
+
+    # ---------- 5. A parent changes the order ----------
+    ev("navigate('board')"); wait(120); pg.click('[data-pb="edit"]'); wait(150)
+    check(pg.locator('.pu-orow').count() == 36 and pg.locator('.pu-orow.warn').count() == 0, 'the editor lists 36 weeks, and warns about none of them')
+    for _ in range(4): pg.click('[data-code="C6"] [data-pb="down"]'); wait(60)   # one press takes it over the edge into the next unit
+    check(ev("PU.path.pos('g9', 10)") == 12 and pg.locator('[data-code="X5"].warn').count() == 1 and 'C6' in pg.inner_text('[data-code="X5"] .pu-orderwarn'), 'a week that now comes before what it needs is marked')
+    check(ev("document.activeElement.dataset.arg") == 'C6', 'the keyboard stays on the week that moved')
+    pg.click('[data-code="X14"] [data-pb="out"]'); wait(80); pg.click('.pu-off [data-arg="C14"]'); wait(80)
+    check(ev(ORDER)[22] == 'C14' and pg.locator('.pu-off [data-arg="X14"]').count() == 1, 'a week can be taken out and another put in')
+    pg.click('[data-pb="done"]'); wait(100)
+    ev("PU.store.flush()"); wait(300); saved = ev(ORDER); pg.reload(); wait(1200)
+    check(ev(ORDER) == saved and ev("JSON.parse(localStorage.getItem('pu-academy-v2')).path.board") == 'igcse', 'the order is still there after a reload')
+    check(ev("!!PU.store.exportData().course.g9.orders.igcse"), 'a backup includes it')
+    ev("navigate('board')"); wait(120); pg.click('[data-pb="edit"]'); wait(100); pg.click('[data-pb="reset"]'); wait(120)
+    check(ev(ORDER) == igcse, 'one tap brings back the usual order')
+
+    ev("document.querySelector('[data-code=C6] [data-pb=down]').click(); PU.store.update(d => { d.attempts.push({ id: 'z', pid: 'g9-w01-p1', topic: 'kin.speed', at: 1 }); }); PU.store.resetData()"); wait(200)
+    check(ev("PU.store.get().attempts.length") == 0 and ev("PU.path.pos('g9', 10)") == 10 and ev("PU.store.get().settings.board") == 'igcse', 'resetting the answers keeps the board and its order')
+    pg.click('[data-pb="reset"]'); wait(100)
+
+    # ---------- 6. Every week of each path opens ----------
+    for bid in ('icse', 'igcse'):
+        board(bid)
+        bad = ev("""() => { const out = [], look = n => { const t = document.querySelector('.view.active').innerText; if (/undefined|NaN|\\[object|null/.test(t) || t.length < 200) out.push(n); };
+          for (let i = 1; i <= 36; i++) { const w = PU.path.at('g9', i); for (const d of [1, 5]) { jump(w, d); look(`${i}:${d}`); } state.view = 'book'; draw(); look('book ' + i); }
+          for (let n = 1; n <= 9; n++) { PU.unit = n; navigate('unit'); look('unit ' + n); }
+          for (const v of ['home', 'year', 'exams', 'parents', 'transcript', 'grades', 'board', 'atlas', 'settings']) { navigate(v); look(v); } return out; }""")
+        check(bad == [], f'all 36 weeks, 9 unit pages and the main pages open on the {bid.upper()} path {bad[:5]}')
+    board('icse'); icse = ev(ORDER)
+    check([x for x in icse if x[0] == 'X'] == ['X1', 'X2', 'X3', 'X4', 'X8', 'X9', 'X12', 'X17', 'X18', 'X15', 'X19', 'X20', 'X21', 'X22'] and icse.count('O') == 7, f'the ICSE path has its 14 Additional units and 7 open weeks {icse}')
+    ev("jump(PU.path.at('g9', 27), 5)"); wait(120); check('Term 3 exam' in view(), 'an open week at the end of a term plans that term\'s exam')
+    ev("jump(PU.path.at('g9', 12), 3)"); wait(120); check('Unit 3' in view() and pg.locator('[data-pu-set]').count() == 3 and 'Weeks 14 and 15' not in view(), 'an open week offers the sets of the units before it, without the CBSE revision picture')
+
+    # ---------- 7. The Additional units on the CBSE path ----------
+    board('cbse'); ev("navigate('year')"); wait(120); ev("document.querySelector('[data-pu-udet=\"4\"]').open = true")
+    check(pg.locator('[data-pu-udet="4"] .pu-further [data-jump^="205:"]').count() == 1 and pg.locator('[data-pu-udet="4"] .pu-further .pu-tile').count() == 2, 'Unit 4 offers X5 and X6 as optional')
+    n = ev("PU.path.count('g9').done"); ev(DONE, [10]); ev("jump(10, 5)"); wait(150)
+    check('Want to go further? X5' in view(), 'finishing C6 offers momentum'); pg.click('.pu-offer [data-jump="205:1"]'); wait(150)
+    check('ADDITIONAL UNIT · X5' in view() and 'off your path' in view() and 'CBSE Class 11' in pg.inner_text('.pu-tagrow'), 'X5 opens, marked as optional')
+    ev(DONE, [205]); ev("jump(205, 5)"); wait(150); t = view()
+    check('Want to go further? X6' in t and 'Back to your path: week 5' in t, 'finishing X5 offers X6, and the way back')
+    check(ev("PU.path.count('g9').done") == n + 5 and '/ 180' in pg.inner_text('#progressTop'), 'optional classes do not count towards the 180')
+    ev("jump(16, 4)"); wait(120); check(pg.locator('[data-jump="205:1"]').count() == 1, 'the first open week offers them too')
+    board('igcse'); check(ev("PU.path.pos('g9', 205)") == 12 and ev("[1,2,3,4,5].every(d => state.done['g9:205:' + d])"), 'and on the IGCSE path the same finished week is week 12')
+    ctx.close()
+
+    # ---------- 8. Phones ----------
+    ctx, pg = fresh(viewport={'width': 360, 'height': 780}, has_touch=True, is_mobile=True); pg.click('[data-pl-close]'); pg.evaluate("setYear('g9'); PU.store.update(d => { d.settings.board = 'icse' })")
+    wide = []
+    for name, js in [('board', "navigate('board')"), ('editor', "document.querySelector('[data-pb=edit]').click()"), ('map', "PU.mapOpen={g9:true};navigate('year')"), ('written', "jump(203,1)"), ('X5', "jump(205,1)"), ('X5 day 3', "jump(205,3)"), ('X6 day 4', "jump(206,4)"), ('unit', "PU.unit=4;navigate('unit')")]:
+        pg.evaluate(js); pg.wait_for_timeout(200); w = pg.evaluate("document.documentElement.scrollWidth")
+        if w > 362: wide.append((name, w))
+    check(not wide, f'the new pages fit a 360 px phone {wide}')
+    small = pg.evaluate("(() => { navigate('board'); const e = document.querySelector('[data-pb=edit]'); if (e) e.click(); return [...document.querySelectorAll('.pu-obtns button')].filter(x => { const r = x.getBoundingClientRect(); return r.width < 40 || r.height < 32; }).length; })()")
+    check(small == 0, f'the arrows are big enough to tap ({small} too small)')
+    ctx.close(); b.close()
+
+check(not errs, f'no page errors {errs[:3]}')
+print(f'{len(fails)} failed' if fails else 'All passed')
+sys.exit(1 if fails else 0)

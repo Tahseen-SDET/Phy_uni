@@ -1,4 +1,4 @@
-"""Grade 9 packs for the new slots of the main path, which reuse no older pack. Each takes its slot's code as its id
+"""Grade 9 packs for the new slots of the main path and the Additional units, which reuse no older pack. Each takes its slot's code as its id
 (g9-c12, ...), so its unit file passes the code instead of a first week number."""
 from g9a01 import A1   # A1 Units, conversions and significant figures (stage 4d)
 from g9a06 import A6   # A6 Springs and elastic energy (stage 4d)
@@ -10,5 +10,7 @@ from g9c16 import C16   # C16 Energy from the Sun: the spectrum, uneven heating 
 from g9t01 import T1   # T1 How scientists find out (stage 4e)
 from g9t02 import T2   # T2 Measuring instruments (stage 4e)
 from g9t03 import T3   # T3 Data and graphs (stage 4e)
+from g9x05 import X5   # X5 Momentum and impulse (Phase 7, an Additional unit)
+from g9x06 import X6   # X6 Conservation of momentum (Phase 7, an Additional unit)
 
-PACKS = [T1, T2, T3, A1, A6, A7, A8, C12, C13, C16]
+PACKS = [T1, T2, T3, A1, A6, A7, A8, C12, C13, C16, X5, X6]

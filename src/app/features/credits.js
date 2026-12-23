@@ -30,9 +30,8 @@ function grade(pct) { if (pct === null) return '—'; if (pct >= 0.85) return 'A
 
 function unitRows(year) {
   const y = YEAR_BY_ID[year], at = store.get().attempts, exams = Object.values(store.get().exams).filter(x => x.year === year);
-  const outline = unitsOf(year);
-  return y.units.map((u, i) => {
-    const weeks = outline[i].weeks.map(x => x.week), taught = weeks.filter(w => !isOpenWeek(year, w)).length;
+  return unitsOf(year).map((o, i) => {   // the units of the learner's path; other years' may be electives
+    const u = { title: o.title, elective: (y.units[i] || {}).title === o.title ? y.units[i].elective : undefined }, weeks = o.weeks.map(x => x.week), taught = weeks.filter(w => !isOpenWeek(year, w)).length;
     const packs = weeks.map(w => pack(year, w)).filter(Boolean);
     const exits = packs.map(p => exitResult(at, p.id, p.exit.map(e => e.id)));
     const daysDone = weeks.reduce((s, w) => s + [1, 2, 3, 4, 5].filter(d => state.done[`${year}:${w}:${d}`]).length, 0);

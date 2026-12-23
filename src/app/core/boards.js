@@ -1,27 +1,30 @@
 // Board tags (Syllabus plan): where a week or a question sits in CBSE, ICSE and IGCSE. Topics carry the tags
-// (content/boards.json); a week adds its CBSE chapter from the year's order file. The board switch (Phase 7) reads the same tags.
+// (content/boards.json); a week adds its CBSE chapter from the year's order file. The learner's own board comes first.
 import { content, indexed, packById } from './content.js';
-import { slotOf, cbseTag } from './yearplan.js';
+import { slotOf, cbseTag, boardOf } from './yearplan.js';
 import { esc } from './dom.js';
 
 const B = () => content().boards || { topics: {}, packs: {} };
 const tagsOf = (topic, packId) => ({ ...(B().topics[topic] || {}), ...(((B().packs || {})[packId] || {})[topic] || {}) });
-const CBSE = t => t.replace(/^(Advanced|CG)\b/, 'CBSE $1');
+const CBSE = t => t.replace(/^(Advanced|CG|Class)\b/, 'CBSE $1');
 const join = list => {
   const u = [...new Set(list.filter(Boolean))], nums = u.filter(x => /^\d/.test(x) && /\./.test(x)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   return [...nums, ...u.filter(x => !nums.includes(x))].join(', ');
 };
 const pretty = t => [t.cbse && { board: 'cbse', text: CBSE(t.cbse) }, t.icse && { board: 'icse', text: 'ICSE ' + t.icse }, t.igcse && { board: 'igcse', text: 'IGCSE ' + t.igcse }].filter(Boolean);
 
+const mine = (tags, year) => { const b = boardOf(year); return b === 'cbse' ? tags : [...tags.filter(t => t.board === b), ...tags.filter(t => t.board !== b)]; };
+
 export function weekTags(year, week) {
   const e = indexed(year, week); if (!e) return [];
   const list = (e.covers || []).map(t => tagsOf(t, e.id)), slot = slotOf(year, week), own = cbseTag(slot);
   const out = pretty({ icse: join(list.map(x => x.icse)), igcse: join(list.map(x => x.igcse)) });
-  const cbse = slot ? own : join(list.map(x => x.cbse)).replace(/\bAdvanced\b/, 'CBSE Advanced');
-  return cbse ? [{ board: 'cbse', text: cbse }, ...out] : out;
+  const cbse = slot && slot.track !== 'additional' ? own : join(list.map(x => x.cbse)).replace(/\b(Advanced|Class)\b/, 'CBSE $1');
+  return mine(cbse ? [{ board: 'cbse', text: cbse }, ...out] : out, year);
 }
 // A question's tags. One from an Additional section belongs to the boards that ask for that section.
-export function problemTags(p, packId) {
+export const problemTags = (p, packId) => mine(tagsFor(p, packId), (/^[a-z0-9]+/.exec(packId || p.id || '') || [''])[0]);
+function tagsFor(p, packId) {
   const topic = p.topic, t = topic ? tagsOf(topic, packId) : {};
   const pk = /-a\d+[a-z]?$/.test(p.id || '') ? packById(packId || p.id.replace(/-a\d+[a-z]?$/, '')) : null;
   const sec = pk && (pk.additional || []).find(s => (s.problems || []).some(q => q.id === p.id || (q.parts || []).some(r => r.id === p.id)));

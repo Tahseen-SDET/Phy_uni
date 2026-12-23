@@ -4,10 +4,10 @@ import { esc } from '../core/dom.js';
 import { pack, coverage, graphNode } from '../core/content.js';
 import * as store from '../core/store.js';
 import { SUBJECTS, manySubjects } from '../core/subjects.js';
-import { isOpenWeek, isExtraWeek, slotOf } from '../core/yearplan.js';
+import { isOpenWeek, slotOf, posOf, weekLabel } from '../core/yearplan.js';
 import { weekMinutes, hoursText, isoDay } from '../engine/study.js';
 import { figureHtml } from './figures.js';
-import { currentClass, classSteps, units, hasUnitPages, startWeek, openPlan } from './course.js';
+import { currentClass, classSteps, units, hasUnitPages, startWeek, openPlan, classCount } from './course.js';
 import { dailyState, dailyProblemsHtml, addMore, loadReviewYears } from './daily.js';
 import { currentStreak, badgeState, checkBadges } from './badges.js';
 import { setReviewing } from './studyClock.js';
@@ -26,7 +26,7 @@ function nextCard(subject) {
   const w = getWeek(y, c.week), p = pack(y.id, c.week), isOpen = isOpenWeek(y.id, c.week), slot = slotOf(y.id, c.week);
   const plan = isOpen && openPlan(y.id, c.week), day = plan ? plan.days[c.day - 1] : null;
   const steps = p && classSteps(p, c.day), n = steps ? steps.filter(s => s.done).length : 0, some = n > 0;
-  const where = isExtraWeek(y.id, c.week) ? 'EXTRA WEEK' : `WEEK ${c.week}${slot && slot.code ? ' · ' + esc(slot.code) : ''}`;
+  const where = esc(weekLabel({ year: y.id, week: c.week, code: slot && slot.code })).toUpperCase();
   const title = isOpen ? `Open week: ${day ? day.title.toLowerCase() : 'catch up and revise'}` : w.weekTitle;
   const sub = day ? plan.purpose : isResearch(y.id) ? RESEARCH_DAYS[c.day - 1] : DAY_NAME[c.day];
   const pic = p && (p.hook.scene || p.hook.figure);
@@ -67,13 +67,13 @@ function calendarLine() {
 function roadHtml() {
   const y = currentYear();
   if (!hasUnitPages(y.id)) return '';
-  const us = units(y.id), here = us.find(u => u.state === 'now') || us[0];
-  return `<section class="card pad section pu-road"><div class="between"><h2>Your road through ${esc(y.name)}</h2><span class="small muted">${countDone()} of 180 classes done</span></div><ol>${us.map(u => { const pc = u.state === 'tested' ? 100 : Math.round(u.done / u.total * 100); return `<li style="flex-grow:${u.weeks.length}"><button type="button" class="pu-seg-${u.state}" data-pu-unit="${u.number}" aria-label="Unit ${u.number}, ${esc(u.title)}: ${STATE_WORD[u.state]}, ${u.done} of ${u.total} classes"><span class="bar"><i style="width:${pc}%"></i></span><b>${u.finished ? '✓' : u.number}</b></button></li>`; }).join('')}</ol><p class="small"><strong>Unit ${here.number}: ${esc(here.title)}</strong> · weeks ${here.first}–${here.last} · <button type="button" class="pu-linkbtn" data-pu-unit="${here.number}">Open the unit page</button></p>${calendarLine()}</section>`;
+  const us = units(y.id), here = us.find(u => u.state === 'now') || us[0], count = classCount(y.id);
+  return `<section class="card pad section pu-road"><div class="between"><h2>Your road through ${esc(y.name)}</h2><span class="small muted">${count.done} of ${count.total} classes done</span></div><ol>${us.map(u => { const pc = u.state === 'tested' ? 100 : Math.round(u.done / (u.total || 1) * 100); return `<li style="flex-grow:${u.weeks.length}"><button type="button" class="pu-seg-${u.state}" data-pu-unit="${u.number}" aria-label="Unit ${u.number}, ${esc(u.title)}: ${STATE_WORD[u.state]}, ${u.total ? `${u.done} of ${u.total} classes` : 'being written'}"><span class="bar"><i style="width:${pc}%"></i></span><b>${u.finished ? '✓' : u.number}</b></button></li>`; }).join('')}</ol><p class="small"><strong>Unit ${here.number}: ${esc(here.title)}</strong> · weeks ${here.from}–${here.to} · <button type="button" class="pu-linkbtn" data-pu-unit="${here.number}">Open the unit page</button></p>${calendarLine()}</section>`;
 }
 
 // What the placement check found: where to start, and what to patch first (J2).
 function placementHtml() {
-  const d = store.get(), pl = d.placement, y = currentYear(), cov = coverage(y.id), start = startWeek(y.id);
+  const d = store.get(), pl = d.placement, y = currentYear(), cov = coverage(y.id), start = posOf(y.id, startWeek(y.id)) || 1;
   if (!pl) return countDone() > 0 || start > 1 ? '' : `<section class="card pad section pu-slim"><div><h2>Not sure where to start?</h2><p class="small muted">A short check finds your year${hasUnitPages(y.id) ? ' and your starting week' : ''}, so you skip what you already know.</p></div><button class="btn sm outline" data-pu-placement>Find my start</button></section>`;
   if (Date.now() - pl.at > 14 * 86400000 && countDone() > 0) return '';
   const name = YEAR_BY_ID[pl.year] ? YEAR_BY_ID[pl.year].name : pl.year, gaps = (pl.gaps || []).map(t => graphNode(t)).filter(Boolean).map(n => n.name);

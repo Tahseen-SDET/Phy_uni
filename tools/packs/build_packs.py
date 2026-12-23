@@ -15,6 +15,11 @@ NOTE = "AI-drafted; needs a physics teacher's review before publishing."
 ORDERS = {}
 for f in glob.glob(os.path.join(ROOT, 'content/years/*-order.json')):
     o = json.load(open(f, encoding='utf-8')); ORDERS[o['year']] = o
+# The Additional units (content/years/<year>-paths.json): X1 is week 201, X2 week 202 and so on.
+PATHS = {}
+for f in glob.glob(os.path.join(ROOT, 'content/years/*-paths.json')):
+    o = json.load(open(f, encoding='utf-8')); PATHS[o['year']] = o
+additional = lambda year: (PATHS.get(year) or {}).get('additional', [])
 UNIT_SIMS = {'g9': ['motion', 'motion', 'motion', 'motion', 'orbit', 'energy', 'energy', 'sound', 'energy']}
 
 def year_outline(o):
@@ -30,6 +35,10 @@ def place(p):
     if not o:
         u = y['units'][(p['week'] - 1) // 4]
         return p['week'], u['weeks'][(p['week'] - 1) % 4], u['title'], None
+    # An Additional unit is off the main path.
+    if isinstance(p['week'], str) and p['week'].startswith('X'):
+        a = next(a for a in additional(p['year']) if a['code'] == p['week'])
+        return a['week'], a['title'], a['theme'], a
     # A pack written for a new slot names the slot by its code ("C12"); every other pack its first week number.
     w = next(s['week'] for s in o['slots'] if s['code'] == p['week']) if isinstance(p['week'], str) else o['map'][str(p['week'])]
     if w > 100:
@@ -143,6 +152,7 @@ def main():
         if y['id'] in ORDERS:
             y['units'], y['slots'], y['extras'] = year_outline(ORDERS[y['id']])
             y['slots'] = add_open_weeks(y['slots'])
+            y['more'] = [dict(week=a['week'], code=a['code'], title=a['title'], unit=a['theme']) for a in additional(y['id'])]
     YEARS.update({y['id']: y for y in years})
     with open(YEARS_FILE, 'w', encoding='utf-8', newline='\n') as fh: json.dump(years, fh, ensure_ascii=False, separators=(',', ':'))
     for year in ORDERS:

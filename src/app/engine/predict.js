@@ -1,4 +1,4 @@
-// Locked-in predictions for the 51 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 54 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -15,6 +15,8 @@ const turns = p => p.u * vEnd(p) < 0;   // the velocity changes sign, so the car
 const accel = p => Math.max(0, (p.push - Math.min(p.friction, p.push)) / p.mass);
 
 const g = 9.8;
+// The two trolleys' velocities after they collide; unchanged if they never meet.
+const after = p => { if (p.u1 <= p.u2) return [p.u1, p.u2]; const M = p.m1 + p.m2, P = p.m1 * p.u1 + p.m2 * p.u2, d = p.bounce / 100 * (p.u1 - p.u2); return [(P - p.m2 * d) / M, (P + p.m1 * d) / M]; };
 const down = p => p.mass * g * sin(rad(p.angle)), grip = p => p.grip * p.mass * g * cos(rad(p.angle));
 // The top of an orbit that starts 200 km up, moving sideways at v km/s; no limit once it escapes.
 const cannonTop = v => { const GM = 398600, R = 6371, r = R + 200, e = v * v / 2 - GM / r; return e >= 0 ? Infinity : Math.max(r, -GM / e - r) - R; };
@@ -66,6 +68,11 @@ export const MODELS = {
   melting: { control: 'power', output: 'Time to melt all the ice', unit: 's', f: p => p.mass * 334000 / p.power },
   expansion: { control: 'rise', output: 'Extra length of the rail', unit: 'mm', f: p => p.alpha * p.length * p.rise / 1000 },
   mixing: { control: 'm1', output: 'Final temperature of the mixture', unit: '°C', f: p => (p.m1 * p.t1 + p.m2 * p.t2) / (p.m1 + p.m2) },
+  // Momentum (X5, X6): a net that stops a ball with a steady force, two trolleys that collide (bounce 0% they stick, 100% no
+  // kinetic energy is lost), and a skater at rest who throws a ball.
+  impulse: { control: 'time', output: 'Force of the net on the ball', unit: 'N', f: p => p.mass * p.speed / (p.time / 1000) },
+  collide: { control: 'm2', output: 'Velocity of trolley 2 after the collision', unit: 'm/s', f: p => after(p)[1] },
+  recoil: { control: 'ball', output: 'Recoil speed of the skater', unit: 'm/s', f: p => p.ball * p.speed / p.skater },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -189,6 +196,16 @@ export const OUTPUTS = {
   heating: { energy: O('energy supplied in 2 minutes', 'J', p => 120 * p.power) },
   melting: { temp: O('temperature of the ice and water while the ice melts', '°C', () => 0), energy: O('energy needed to melt all the ice', 'J', p => 334000 * p.mass) },
   mixing: { lost: O('energy that flows from the hot water to the cold', 'J', p => 4200 * p.m1 * p.m2 * (p.t1 - p.t2) / (p.m1 + p.m2)) },
+  impulse: {
+    change: O("size of the change in the ball's momentum", 'kg m/s', p => p.mass * p.speed),
+    give: O('distance the net gives way', 'cm', p => p.speed * p.time / 20)
+  },
+  collide: {
+    v1: O('velocity of trolley 1 after the collision', 'm/s', p => after(p)[0]),
+    total: O('total momentum after the collision', 'kg m/s', p => { const [a, b] = after(p); return p.m1 * a + p.m2 * b; }),
+    lost: O('share of the kinetic energy that goes to heat and sound', '%', p => { const [a, b] = after(p), k = (x, y) => p.m1 * x * x + p.m2 * y * y; return k(p.u1, p.u2) ? 100 * (1 - k(a, b) / k(p.u1, p.u2)) : 0; })
+  },
+  recoil: { total: O('total momentum after the throw', 'kg m/s', () => 0), ball: O('momentum of the ball', 'kg m/s', p => p.ball * p.speed) },
   circuit: { power: O('power transferred in the resistor', 'W', p => p.closed ? p.voltage * p.voltage / p.resistance : 0) }
 };
 const lcFirst = s => s.charAt(0).toLowerCase() + s.slice(1);

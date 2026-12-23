@@ -305,6 +305,6 @@ W20 = pack(20, sim="fluid", covers=["fl.viscosity"], prereq=["fl.continuity", "d
           "Ben: \"Honey's much higher viscosity gives a much larger drag force at the same speed, so the marble's terminal velocity is much lower.\"",
           "b", "Ben is right. Honey is about 1.4 times as dense as water, which raises the upthrust a little, but it is thousands of times more viscous. The viscous drag is what slows the marble so dramatically.", "Thick, viscous liquids are always denser."),
   puzzle=("When a fish stops swimming, it glides on for a while. When a bacterium stops swimming, it stops almost instantly, within less than the width of an atom. Why the difference?",
-          "For tiny, slow-moving things, viscous forces are enormous compared with their inertia. To a bacterium, water feels thicker than honey feels to us. With so little momentum and so much drag, it can't coast at all. Physicists compare the two effects with a number called the Reynolds number: about a million for a fish, about one hundred-thousandth for a bacterium."))
+          "For tiny, slow-moving things, viscous forces are enormous compared with their inertia. To a bacterium, water feels thicker than honey feels to us. With so little momentum (mass × velocity: the subject of the optional unit X5) and so much drag, it can't coast at all. Physicists compare the two effects with a number called the Reynolds number: about a million for a fish, about one hundred-thousandth for a bacterium."))
 
 PACKS = [W17, W18, W19, W20]

@@ -51,7 +51,7 @@ W11 = pack2(11, sim="energy", covers=["en.kinetic", "en.potential"], prereq=["en
             "Three ways up to the same height: straight up in a lift, up a staircase, and along a long ramp. A dashed line marks the common height.",
             "Lift, stairs or ramp: the same height gained, the same potential energy.")),
     SEC("Elastic energy, and changing stores",
-        "A stretched rubber band, a drawn bow and a squashed spring store **elastic potential energy**: work was done to change their shape, and they give it back as they spring back. You will calculate it in week 21. Energy keeps moving between stores. A falling apple's gravitational store empties as its kinetic store fills; a bow's elastic store fills the arrow's kinetic store; a ball thrown up turns kinetic energy into gravitational energy as it slows.")],
+        "A stretched rubber band, a drawn bow and a squashed spring store **elastic potential energy**: work was done to change their shape, and they give it back as they spring back. You will calculate it in A6, on springs. Energy keeps moving between stores. A falling apple's gravitational store empties as its kinetic store fills; a bow's elastic store fills the arrow's kinetic store; a ball thrown up turns kinetic energy into gravitational energy as it slows.")],
   points=["Kinetic energy: $E_k = \\tfrac12 mv^2$, the work needed to reach that speed from rest.",
           "Doubling the speed makes the kinetic energy four times as big.",
           "Gravitational potential energy: $E_p = mgh$, with $h$ measured from a chosen level.",

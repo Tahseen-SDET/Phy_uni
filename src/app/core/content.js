@@ -1,7 +1,7 @@
 // Access to v4 content. The single-file build embeds every week pack. The hosted site embeds only a small
 // index and loads each year's packs on first use (plan 0.3); the service worker then keeps them for offline use.
 import * as store from './store.js';
-import { slotOf } from './yearplan.js';
+import { slotOf, posOf, pathOf, isOpenWeek, isWaiting } from './yearplan.js';
 
 let C = { weeks: {}, weekIndex: null, weekFiles: {}, graph: null, placement: null, labs: null, historic: {}, research: null, electives: null, formulaTex: {} };
 const loaded = new Set();
@@ -19,7 +19,7 @@ export const content = () => C;
 
 // ---------- loading a year's packs ----------
 // A year's packs come as one file, or, for a year with its own order (Grade 9), one file per term plus one
-// for its Extra weeks: C.weekFiles[year] is then a list of { file, from, to } (week ranges).
+// each for its Extra weeks and Additional units: C.weekFiles[year] is then a list of { file, from, to } (week ranges).
 const partsOf = year => { const f = C.weekFiles[year]; return !f ? [] : typeof f === 'string' ? [{ file: f, from: 1, to: 999 }] : f; };
 const partFor = (year, week) => partsOf(year).find(p => week >= p.from && week <= p.to) || null;
 // Ready for one week (its part has arrived), or with no week given, for the whole year.
@@ -100,10 +100,12 @@ export function pack(year, week) {
 export const packById = id => Object.values(C.weeks).find(p => p.id === id) || null;
 export const hasAnyPack = year => (C.weekIndex || []).some(p => p.year === year);
 export function coverage(year) {
-  const packs = (C.weekIndex || []).filter(p => p.year === year && p.week <= 36);   // the main path, not Extra weeks
-  return { total: 36, written: packs.length, published: packs.filter(p => p.status === 'published').length };
+  const weeks = pathOf(year).weeks, packs = weeks.map(w => indexed(year, w)).filter(Boolean), open = weeks.filter(w => isOpenWeek(year, w)).length;   // the learner's path, not Extra weeks
+  return { total: weeks.length, written: packs.length, open, waiting: weeks.filter(w => isWaiting(year, w)).length, published: packs.filter(p => p.status === 'published').length };
 }
-const byYearWeek = (a, b) => a.year === b.year ? a.week - b.week : a.year.localeCompare(b.year);
+// In the order of the learner's path; weeks off it come after.
+const place = p => posOf(p.year, p.week) || p.week + 100;
+const byYearWeek = (a, b) => a.year === b.year ? place(a) - place(b) : a.year.localeCompare(b.year);
 // Full packs that are loaded (all of them in the single-file build).
 export const allPacks = () => Object.values(C.weeks).sort(byYearWeek);
 // Light index entries for every pack in every year, visible to this learner.

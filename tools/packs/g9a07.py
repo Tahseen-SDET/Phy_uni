@@ -67,7 +67,7 @@ A7 = pack2("A7", sim="moments", covers=["dyn.moments", "dyn.cog"], prereq=["en.l
     SEC("The perpendicular distance",
         "The distance that counts is measured from the pivot, at right angles to the line of the force. A 30 N push straight down on a level spanner 0.25 m long has a moment of $30 \\times 0.25 = 7.5$ N m. Push along the handle, straight at the nut, and nothing turns: the line of the force passes through the pivot, so the distance is zero. A newton metre isn't a joule, although both come from force × distance. In work the distance is *along* the force; in a moment it is at *right angles* to it."),
     SEC("The principle of moments",
-        "When an object is balanced, the total clockwise moment about any pivot equals the total anticlockwise moment. This is the **principle of moments**, and week 22's lever rule is one use of it. A small force can balance a big one if it acts further out. Below, a 6 N weight hangs 0.4 m to the left of the pivot, giving 2.4 N m anticlockwise. Find different ways to balance it.",
+        "When an object is balanced, the total clockwise moment about any pivot equals the total anticlockwise moment. This is the **principle of moments**, and the lever rule (C12) is one use of it. A small force can balance a big one if it acts further out. Below, a 6 N weight hangs 0.4 m to the left of the pivot, giving 2.4 N m anticlockwise. Find different ways to balance it.",
         explore=EXPLORE([("w", "Right weight", 1, 10, 1, 3, "N"), ("d", "Right distance", 0.2, 1.0, 0.1, 0.4, "m")],
             DIAG([-5.0, -4.0, 5.0, 1.6], [
                 dict(line=[[f"=-4.4*cos({_T})", f"=-4.4*sin({_T})"], [f"=4.4*cos({_T})", f"=4.4*sin({_T})"]], c=4, w=6), support(0, -0.1, h=1.4),

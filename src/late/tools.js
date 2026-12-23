@@ -10,7 +10,7 @@ import { watchHtml, watchClick, watchReset, WATCHED } from './stopwatch.js';
 const RATES = [[1, 'normal'], [0.5, '½ speed'], [0.25, '¼ speed']];
 const STEP = 0.1;
 // Results that only mean something while another slider is on show.
-const NEEDS = { graphs: { rel: 'obs' } };
+const NEEDS = { graphs: { rel: 'obs' }, collide: { lost: 'bounce' } };
 const toast = m => toastUi(m);
 const up = s => s.charAt(0).toUpperCase() + s.slice(1);
 const q = s => document.querySelector(s);

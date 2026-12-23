@@ -185,8 +185,8 @@ with sync_playwright() as pw:
     ev("jump(4, 1)"); wait(200)
     tags = ev("[...document.querySelectorAll('#view-class [data-pu-prob] .pu-boards')].map(x => x.textContent)")
     check(len(tags) >= 5 and all('IGCSE 1.2' in x for x in tags), 'each practice question shows its CBSE, ICSE and IGCSE place')
-    miss = ev("""() => { const out = []; for (let w = 1; w <= 132; w++) { const p = PU.pack('g9', w); if (!p) continue; for (const q of [...p.problems, ...p.exit]) { const t = q.type === 'multi' ? q.parts[0].topic || q.topic : q.topic; if (!PU.content().boards.topics[t]) out.push(q.id); } } return out; }""")
-    check(miss == [], f'every question in all 46 weeks has a topic with board tags {miss[:3]}')
+    miss = ev("""() => { const out = []; for (let w = 1; w <= 224; w++) { const p = PU.pack('g9', w); if (!p) continue; for (const q of [...p.problems, ...p.exit]) { const t = q.type === 'multi' ? q.parts[0].topic || q.topic : q.topic; if (!PU.content().boards.topics[t]) out.push(q.id); } } return out; }""")
+    check(miss == [], f'every question in all 48 weeks has a topic with board tags {miss[:3]}')
 
     # ---------- 10. Everything survives a reload ----------
     ev("PU.store.flush()"); wait(300); pg.reload(); wait(1200)

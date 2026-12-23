@@ -1,7 +1,7 @@
 // The class and textbook pages for weeks that have a written week pack.
 import { esc, rich, para, tex, toast } from '../core/dom.js';
-import { pack, packById, indexed, visibleIndexed, unwrittenSlot, yearReady, yearLoading } from '../core/content.js';
-import { slotOf, isExtraWeek, unitsOf, extrasOf, slotLine, trackName } from '../core/yearplan.js';
+import { pack, packById, indexed, visibleIndexed, unwrittenSlot, yearReady, yearLoading, ensureYear } from '../core/content.js';
+import { slotOf, isExtraWeek, isAdditional, unitsOf, extrasOf, additionalOf, slotLine, trackName, posOf, onPath, stepClass, isWaiting, goFurther, weekLabel, boardList, boardOf } from '../core/yearplan.js';
 import * as store from '../core/store.js';
 import { problemList, renderProblem, setDataProvider, tableHtml } from '../engine/problems.js';
 import { exitResult, topicMastery } from '../engine/mastery.js';
@@ -12,7 +12,7 @@ import { figureHtml, exploreBlock } from './figures.js';
 import { speakable } from '../engine/speech.js';
 import { reviewLineHtml } from './daily.js';
 import { openWeekHtml } from './openWeek.js';
-import { openPlan, unitOfWeek, hasUnitPages } from './course.js';
+import { openPlan, unitOfWeek, hasUnitPages, setWeek, unitSet, unitSetReady, nextFor } from './course.js';
 import { weekTags, tagsHtml } from '../core/boards.js';
 import { openDatasetFor } from './notebook.js';
 import { graphName } from './atlasMap.js';
@@ -47,19 +47,20 @@ export function exitStatus(p) {
 
 // The line above a week's title: its term and unit, and for Grade 9 its slot (code, track, CBSE chapter).
 function eyebrowFor(p, brief) {
-  if (isExtraWeek(state.year, state.week)) return `EXTRA WEEK · ${esc(p ? p.unit : '')}`;
-  const s = slotOf(state.year, state.week);
-  return `${termName(state.week)} · UNIT ${currentWeek().unitNumber}${s ? ' · ' + esc(brief ? [s.code, trackName(s.track)].filter(Boolean).join(' · ') : slotLine(s)) : ''}`;
+  const s = slotOf(state.year, state.week), u = unitOfWeek(state.year, state.week);
+  if (!u) return isExtraWeek(state.year, state.week) ? `EXTRA WEEK · ${esc(p ? p.unit : '')}` : isAdditional(state.year, state.week) ? `ADDITIONAL UNIT · ${esc(s.code)} · ${esc(p ? p.unit : '')}` : `OFF YOUR PATH · ${esc([s && s.code, s && trackName(s.track)].filter(Boolean).join(' · '))}`;
+  return `${termName(state.week)} · UNIT ${u.number}${s ? ' · ' + esc(brief ? [s.code, trackName(s.track)].filter(Boolean).join(' · ') : slotLine(s)) : ''}`;
 }
 function header(p) {
-  const y = currentYear(), day = state.day, dates = dateSequence(), nextIndex = (state.week - 1) * 5 + day;
-  const extra = isExtraWeek(state.year, state.week), first = extra ? day === 1 : nextIndex === 1, last = extra ? day === 5 : nextIndex === 180;
+  const y = currentYear(), day = state.day, dates = dateSequence(), n = posOf(p.year, p.week), off = !n, dateOf = d => n ? prettyDate(dates[(n - 1) * 5 + d - 1]) : '', slot = slotOf(p.year, p.week);
+  const first = !stepClass(p.year, p.week, day, -1), last = !stepClass(p.year, p.week, day, 1);
   const ex = exitStatus(p);
-  const dayBtns = [1, 2, 3, 4, 5].map(d => `<button class="day ${day === d ? 'active' : ''} ${state.done[key(state.week, d)] ? 'done' : ''}" data-jump="${state.week}:${d}"><span class="emoji">${DAY_EMOJI[d - 1]}</span><b>DAY ${d} ${state.done[key(state.week, d)] ? '✓' : ''}</b><small>${prettyDate(dates[(state.week - 1) * 5 + d - 1])}</small><span class="small">${esc(DAY_PLAN[d].label)}</span></button>`).join('');
+  const dayBtns = [1, 2, 3, 4, 5].map(d => `<button class="day ${day === d ? 'active' : ''} ${state.done[key(state.week, d)] ? 'done' : ''}" data-jump="${state.week}:${d}"><span class="emoji">${DAY_EMOJI[d - 1]}</span><b>DAY ${d} ${state.done[key(state.week, d)] ? '✓' : ''}</b><small>${dateOf(d)}</small><span class="small">${esc(DAY_PLAN[d].label)}</span></button>`).join('');
   const mastery = p.covers.map(t => { const m = topicMastery(store.get().attempts, t); return `<span class="pu-mchip ${m.mastered ? 'ok' : m.value !== null && m.value < 0.5 ? 'low' : ''}" title="Mastery of ${esc(graphName(t))}">${esc(graphName(t))}: ${m.value === null ? 'not started' : Math.round(m.value * 100) + '%'}${m.mastered ? ' ✓' : ''}</span>`; }).join('');
-  return `<div class="eyebrow">${eyebrowFor(p, true)}</div><div class="between"><div><h1>${esc(p.title)}</h1><p class="muted">${esc(DAY_PLAN[day].label)}${extra ? ' · an Extra week, off the main path' : ' · ' + prettyDate(dates[nextIndex - 1])} · suggested class time ${y.minutes} min</p></div><div class="row"><button class="btn outline sm" data-move="-1" ${first ? 'disabled' : ''}>← Previous</button><button class="btn secondary sm" data-move="1" ${last ? 'disabled' : ''}>Next class →</button></div></div>
+  return `<div class="eyebrow">${eyebrowFor(p, true)}</div><div class="between"><div><h1>${esc(p.title)}</h1><p class="muted">${esc(DAY_PLAN[day].label)}${off ? isExtraWeek(p.year, p.week) ? ' · an Extra week, off your path' : isAdditional(p.year, p.week) ? ' · an optional unit, off your path' : ' · off your path' : ' · ' + dateOf(day)} · suggested class time ${y.minutes} min</p></div><div class="row"><button class="btn outline sm" data-move="-1" ${first ? 'disabled' : ''}>← Previous</button><button class="btn secondary sm" data-move="1" ${last ? 'disabled' : ''}>Next class →</button></div></div>
   <div class="pu-status">${draftBadge(p)}<span class="pill ${ex.passed ? 'good' : ''}">Exit check: ${ex.answered ? `${ex.correct}/${ex.total}${ex.passed ? ' · passed' : ''}` : 'not taken'}</span>${mastery}</div>
-  <div class="pu-tagrow">${tagsHtml(weekTags(p.year, p.week))}${!extra && hasUnitPages(p.year) ? `<button type="button" class="pu-linkbtn small" data-pu-unit="${unitOfWeek(p.year, p.week).number}">About this unit</button>` : ''}</div>
+  <div class="pu-tagrow">${tagsHtml(weekTags(p.year, p.week))}${!off && hasUnitPages(p.year) ? `<button type="button" class="pu-linkbtn small" data-pu-unit="${unitOfWeek(p.year, p.week).number}">About this unit</button>` : ''}</div>
+  ${slot && slot.standIn ? `<p class="small muted">These are older lessons, standing in for ${esc(slot.code)} (${esc((additionalOf(p.year).find(a => a.code === slot.code) || {}).title || '')}) until its own are written.</p>` : ''}
   <div class="days" style="margin:14px 0 16px">${dayBtns}</div>`;
 }
 
@@ -78,9 +79,11 @@ function chapterHtml(p) {
   const secs = p.chapter.map((c, i) => `${c.heading ? `<h3>${esc(c.heading)}</h3>` : ''}${para(c.text)}${c.figure ? figureHtml(c.figure) : ''}${c.explore ? exploreBlock(c.explore, p.id + ':x' + i) : ''}${c.after ? para(c.after) : ''}`).join('');
   return `<div class="card pad section reading pu-chapter"><div class="eyebrow">THE CHAPTER</div><h2>${esc(p.title)}</h2>${secs}${eqsHtml(p)}<div class="callout"><strong>In short</strong><ul class="pu-outcomes">${p.explanation.map(s => `<li>${rich(s)}</li>`).join('')}</ul></div>${additionalHtml(p)}</div>`;
 }
-// Optional Additional sections (ICSE and IGCSE topics CBSE leaves out): folded, and never needed to finish a day.
+// Additional sections (ICSE and IGCSE topics CBSE leaves out): folded, and never needed to finish a day. One that the
+// learner's own board teaches this year is open, and says so.
 function additionalHtml(p) {
-  return (p.additional || []).map(a => `<details class="pu-additional"><summary><strong>Additional: ${esc(a.title)}</strong> <span class="small muted">· ${esc(a.from)} · optional</span></summary>${para(a.body)}${a.figure ? figureHtml(a.figure) : ''}${a.problems && a.problems.length ? `<h4>Try it</h4>${problemList(a.problems, { mode: 'practice', ctx: { packId: p.id } })}` : ''}</details>`).join('');
+  const b = boardOf(p.year), asks = { icse: /(^|; )ICSE 9\b/, igcse: /(^|; )IGCSE\b/ }[b];
+  return (p.additional || []).map(a => { const mine = !!asks && asks.test(a.from); return `<details class="pu-additional" ${mine ? 'open' : ''}><summary><strong>${mine ? '' : 'Additional: '}${esc(a.title)}</strong> <span class="small muted">· ${esc(a.from)} · ${mine ? 'part of your course' : 'optional'}</span></summary>${para(a.body)}${a.figure ? figureHtml(a.figure) : ''}${a.problems && a.problems.length ? `<h4>Try it</h4>${problemList(a.problems, { mode: 'practice', ctx: { packId: p.id } })}` : ''}</details>`; }).join('');
 }
 // Day 4: the week's Toolkit skill, practised by the problems marked 🧰.
 const toolkitHtml = p => p.toolkit ? `<div class="callout pu-toolkit"><strong>🧰 Toolkit skill: ${esc(p.toolkit.skill)}</strong>${para(p.toolkit.text)}</div>` : '';
@@ -140,9 +143,11 @@ function practiceHtml(p, day) {
 
 // The last week of a unit: an optional mixed set that connects the unit's weeks (C8).
 function unitSetHtml(p) {
-  const u = p.unitSet;
-  if (!u) return '';
-  return `<div class="card pad section pu-unitset"><div class="eyebrow">UNIT ${currentWeek().unitNumber} · MIXED PROBLEM SET</div><h2>${esc(u.title)}</h2>${u.intro ? para(u.intro) : ''}<p class="small muted">Optional, and not needed to finish the week. The problems mix the whole unit, so they are good practice before a term exam.</p>${problemList(u.problems, { mode: 'practice', ctx: { packId: p.id } })}</div>`;
+  const unit = unitOfWeek(p.year, p.week); if (!unit || setWeek(p.year, unit) !== p.week) return '';
+  if (!unitSetReady(p.year, unit)) { ensureYear(p.year).then(ok => { if (ok && state.view === 'class') draw(); }); return '<div class="card pad section pu-unitset"><p class="muted">Getting the unit\'s mixed problems ready…</p></div>'; }
+  const u = unitSet(p.year, unit);
+  if (!u || !u.problems.length) return '';
+  return `<div class="card pad section pu-unitset"><div class="eyebrow">UNIT ${unit.number} · MIXED PROBLEM SET</div><h2>${esc(u.title)}</h2>${u.intro ? para(u.intro) : ''}<p class="small muted">Optional, and not needed to finish the week. The problems mix the whole unit, so they are good practice before a term exam.</p>${problemList(u.problems, { mode: 'practice', ctx: { packId: p.id } })}</div>`;
 }
 
 function investigationHtml(p) {
@@ -169,7 +174,7 @@ function puzzleHtml(p) {
 function pendingHtml() {
   const e = visibleIndexed(state.year, state.week);
   const offline = !navigator.onLine && !yearLoading(state.year);
-  return `<div class="card pad section pu-pending"><div class="eyebrow">WEEK ${state.week}</div><h2>${esc(e ? e.title : '')}</h2><p>${offline ? 'This year\'s lessons have not been downloaded to this device yet. Connect to the internet once and they will be kept for offline use.' : 'Loading this week\'s lessons…'}</p>${offline ? '<button class="btn sm" data-pu-retry-year>Try again</button>' : ''}</div>`;
+  return `<div class="card pad section pu-pending"><div class="eyebrow">${esc(weekLabel({ year: state.year, week: state.week })).toUpperCase()}</div><h2>${esc(e ? e.title : '')}</h2><p>${offline ? 'This year\'s lessons have not been downloaded to this device yet. Connect to the internet once and they will be kept for offline use.' : 'Loading this week\'s lessons…'}</p>${offline ? '<button class="btn sm" data-pu-retry-year>Try again</button>' : ''}</div>`;
 }
 const isPending = () => !yearReady(state.year, state.week) && !!visibleIndexed(state.year, state.week);
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-pu-retry-year]')) { pack(state.year, state.week); draw(); } });
@@ -178,16 +183,16 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 // Learners can still move on: the page links to the weeks around it, revision and the Extra weeks.
 function slotPageHtml() {
   if (state.view === 'class' && openPlan(state.year, state.week)) return openWeekHtml(eyebrowFor(null));
-  const w = state.week, s = slotOf(state.year, w), open = s.track === 'open';
-  const unit = unitsOf(state.year).find(u => u.weeks.some(x => x.week === w));
+  const y = state.year, w = state.week, s = slotOf(y, w), open = s.track === 'open', n = posOf(y, w), unit = unitOfWeek(y, w);
+  const partly = ((boardList(y).find(b => b.id === boardOf(y)) || {}).partly || {})[s.code], older = !open && partly && visibleIndexed(y, partly);
   const written = (unit ? unit.weeks : []).filter(x => x.week !== w && visibleIndexed(state.year, x.week));
-  const weekBtn = x => `<button class="btn sm outline" data-jump="${x.week}:1">Week ${x.week}${x.slot && x.slot.code ? ' · ' + esc(x.slot.code) : ''}: ${esc(x.title)}</button>`;
-  const extras = extrasOf(state.year).filter(e => visibleIndexed(state.year, e.week));
-  const nav = `<div class="row" style="margin-top:14px">${w > 1 ? `<button class="btn outline sm" data-jump="${w - 1}:1">← Week ${w - 1}</button>` : ''}${w < 36 ? `<button class="btn secondary sm" data-jump="${w + 1}:1">Week ${w + 1} →</button>` : ''}</div>`;
+  const weekBtn = x => `<button class="btn sm outline" data-jump="${x.week}:1">${esc(weekLabel({ year: y, week: x.week }))}: ${esc(x.title)}</button>`;
+  const extras = extrasOf(y).filter(e => visibleIndexed(y, e.week) && !onPath(y, e.week)), back = n && stepClass(y, w, 1, -1), on = n && stepClass(y, w, 5, 1);
+  const nav = `<div class="row" style="margin-top:14px">${back ? `<button class="btn outline sm" data-jump="${back.week}:1">← Week ${posOf(y, back.week)}</button>` : ''}${on ? `<button class="btn secondary sm" data-jump="${on.week}:1">Week ${posOf(y, on.week)} →</button>` : ''}</div>`;
   const body = open
     ? `<p>This week is left open on purpose. Use it to catch up on unfinished days, revise before the term check, or try an Extra week.</p>${s.figure ? figureHtml(s.figure) : ''}<div class="row"><button class="btn sm" data-nav="exams">Practice and exams</button><button class="btn sm outline" data-nav="grades">My report card</button></div>`
-    : `<p><strong>This week is being written.</strong> It will cover: ${esc(s.covers || s.title)}</p><p class="small muted">Until it is ready, revise the weeks around it, or move on to the next week.</p>`;
-  return `<div class="card pad section pu-slot-page"><div class="eyebrow">${eyebrowFor(null)}</div><h1>${esc(open ? 'Open week' : currentWeek().weekTitle)}</h1>${body}${written.length ? `<h3>${open ? 'Revise this unit' : 'Other weeks in this unit'}</h3><div class="row">${written.map(weekBtn).join('')}</div>` : ''}${open && extras.length ? `<h3>Extra weeks</h3><p class="small muted">Weeks from the old course that left the main path. They stay here until they are rebuilt as optional units.</p><div class="row">${extras.map(e => `<button class="btn sm outline" data-jump="${e.week}:1">${esc(e.title)}</button>`).join('')}</div>` : ''}${nav}</div>`;
+    : `<p><strong>This week is being written.</strong> It will cover: ${esc((s.covers || s.title).replace(/\.$/, ''))}.</p>${older ? `<p>Part of it is in ${esc(older.title)}, from the old course. <button type="button" class="pu-linkbtn" data-jump="${partly}:1">Open those lessons</button></p>` : ''}<p class="small muted">Your next class passes over it. Until it is ready, revise the weeks around it, or move on.</p>`;
+  return `<div class="card pad section pu-slot-page"><div class="eyebrow">${eyebrowFor(null)}</div><h1>${esc(open ? 'Open week' : s.code && isAdditional(y, w) ? additionalOf(y).find(a => a.week === w).title : currentWeek().weekTitle)}</h1>${body}${written.length ? `<h3>${open ? 'Revise this unit' : 'Other weeks in this unit'}</h3><div class="row">${written.map(weekBtn).join('')}</div>` : ''}${open && extras.length ? `<h3>Extra weeks</h3><p class="small muted">Weeks from the old course that left the main path. They stay here until they are rebuilt as optional units.</p><div class="row">${extras.map(e => `<button class="btn sm outline" data-jump="${e.week}:1">${esc(e.title)}</button>`).join('')}</div>` : ''}${nav}</div>`;
 }
 
 // ---------- Day 3: one prediction, then the model (no storyboard, no template scenes) ----------
@@ -219,9 +224,20 @@ function dayRecord(p, day) {
   const d = store.get(), k = classKey();
   return { hooks: d.hooks, recalls: d.recalls || {}, votes: d.misconceptionVotes, worked: d.worked, judges: d.judges, puzzles: d.puzzles, attempts: d.attempts, note: state.notes[key()] || '', locked: predictionLocked(k), predicted: predictionTested(k), exit: exitStatus(p) };
 }
+// The last day of a week off the path leads back to it.
+function backToPath() {
+  const nx = onPath(state.year, state.week) ? null : nextFor(state.year);
+  return nx ? `<button class="btn" data-jump="${nx.week}:${nx.day}">Back to your path: week ${nx.n}, day ${nx.day} →</button>` : '';
+}
+// Finished a week that an Additional unit builds on: offer it (momentum, after Newton's second and third laws).
+function furtherHtml(p) {
+  const s = slotOf(p.year, p.week), a = goFurther(p.year, p.week)[0]; if (!a || !s || !visibleIndexed(p.year, a.week)) return '';
+  const done = [1, 2, 3, 4, 5].every(d => state.done[key(a.week, d)]);
+  return done ? '' : `<div class="callout pu-offer"><strong>Want to go further? ${esc(a.code)}: ${esc(a.title)}</strong><p class="small">An optional unit of five days that builds on this week. It covers ${esc(a.covers)}.</p><button class="btn sm outline" data-jump="${a.week}:1">Open ${esc(a.code)}</button></div>`;
+}
 function finishHtml(p, day) {
   const k = key();
-  if (state.done[k]) return `<div class="callout green pu-done"><strong>✓ Class complete.</strong><div class="row" style="margin-top:8px">${(isExtraWeek(state.year, state.week) ? day < 5 : (state.week - 1) * 5 + day < 180) ? '<button class="btn" data-move="1">Next class →</button>' : ''}<button class="btn sm outline" data-mark="${k}">↶ Mark unfinished</button></div></div>`;
+  if (state.done[k]) return `<div class="callout green pu-done"><strong>✓ Class complete.</strong><div class="row" style="margin-top:8px">${stepClass(state.year, state.week, day, 1) ? '<button class="btn" data-move="1">Next class →</button>' : backToPath()}<button class="btn sm outline" data-mark="${k}">↶ Mark unfinished</button></div></div>${day === 5 ? furtherHtml(p) : ''}`;
   const chk = finishCheck(p, day, dayRecord(p, day)), override = store.get().settings.parentOverride;
   if (chk.ready || override) return `<div class="row"><button class="btn mint" data-mark="${k}">✓ Mark class complete</button>${chk.ready ? '<span class="small muted">All four steps are done.</span>' : '<span class="small muted">Parent override is on, so the work checks are skipped.</span>'}</div>`;
   return `<div class="pu-todo"><strong>To finish this class:</strong><ul>${chk.missing.map(m => `<li><button type="button" class="pu-linkbtn" data-pu-goto="${m.stage}">${esc(m.text)}</button></li>`).join('')}</ul><p class="small muted">“Mark class complete” appears here when these are done.</p></div>`;
@@ -365,7 +381,7 @@ function studyHtml(p) {
   <h3>Can you…?</h3><ul class="pu-outcomes">${p.outcomes.map(o => `<li>${rich(o.text)}</li>`).join('')}</ul><p class="small muted">If any of these feels shaky, reread the chapter or redo that day's problems.</p></div>`;
 }
 function slides(p) {
-  const S = [{ kicker: `Week ${p.week} · ${p.unit}`, title: p.title, body: `<p class="pu-slide-q">${rich(p.hook.question)}</p>` }, { kicker: 'The big idea', title: '', body: para(p.coreIdea) }];
+  const S = [{ kicker: `${weekLabel(p)} · ${(unitOfWeek(p.year, p.week) || { title: p.unit }).title}`, title: p.title, body: `<p class="pu-slide-q">${rich(p.hook.question)}</p>` }, { kicker: 'The big idea', title: '', body: para(p.coreIdea) }];
   if (p.chapter) p.chapter.forEach((c, i) => S.push({ kicker: `The chapter · ${i + 1} of ${p.chapter.length}`, title: c.heading || '', body: `${c.figure ? figureHtml(c.figure) : ''}<p>${rich(String(c.text).split(/\n\n/)[0])}</p>` }));
   else p.explanation.forEach((t, i) => S.push({ kicker: `How it works · step ${i + 1} of ${p.explanation.length}`, title: '', body: `<p class="pu-slide-big">${rich(t)}</p>` }));
   if ((p.keyEquations || []).length) S.push({ kicker: 'Key equations', title: '', body: `<div class="pu-eqs">${p.keyEquations.map(e => `<div class="pu-eq"><div>${tex(e.tex, true)}</div><p class="small">${rich(e.meaning)}</p></div>`).join('')}</div>` });
@@ -402,10 +418,10 @@ export function renderPackBook() {
   const slotOnly = !p && unwrittenSlot(state.year, state.week);
   if (!p && !slotOnly) return false;
   const y = currentYear();
-  const chapter = (w, title, slot) => `<button class="${w === state.week ? 'active' : ''}" data-chapter="${w}"><span>${w > 100 ? '+' : w}</span>${slot && slot.code ? `<b class="pu-code">${esc(slot.code)}</b> ` : ''}${esc(title)}${pack(state.year, w) ? ' <span class="pu-dot" title="Full week pack"></span>' : slot && slot.track === 'open' ? ' <span class="small muted">· open</span>' : slot && !indexed(state.year, w) ? ' <span class="small muted">· being written</span>' : ''}</button>`;
-  const extras = extrasOf(state.year);
+  const chapter = (w, title, slot) => `<button class="${w === state.week ? 'active' : ''}" data-chapter="${w}"><span>${posOf(state.year, w) || '+'}</span>${slot && slot.code ? `<b class="pu-code">${esc(slot.code)}</b> ` : ''}${esc(title)}${pack(state.year, w) ? ' <span class="pu-dot" title="Full week pack"></span>' : slot && slot.track === 'open' ? ' <span class="small muted">· open</span>' : slot && !indexed(state.year, w) ? ' <span class="small muted">· being written</span>' : ''}</button>`;
+  const extras = extrasOf(state.year).filter(e => !onPath(state.year, e.week)), more = additionalOf(state.year).filter(a => indexed(state.year, a.week) && !onPath(state.year, a.week));
   const contents = unitsOf(state.year).map(u => `<h4>UNIT ${u.number}: ${esc(u.title)}</h4>${u.weeks.map(x => chapter(x.week, x.title, x.slot)).join('')}`).join('')
-    + (extras.length ? `<h4>EXTRA WEEKS</h4>${extras.map(e => chapter(e.week, e.title, null)).join('')}` : '');
+    + (more.length ? `<h4>ADDITIONAL UNITS</h4>${more.map(a => chapter(a.week, a.title, { code: a.code })).join('')}` : '') + (extras.length ? `<h4>EXTRA WEEKS</h4>${extras.map(e => chapter(e.week, e.title, null)).join('')}` : '');
   if (slotOnly) {
     $('#view-book').innerHTML = `<div class="eyebrow">THE PHYSICS TEXTBOOK · ${esc(y.name)}</div><div class="reader"><aside class="chapters card"><div class="between"><h3>📚 Contents</h3><span class="pill">36 weeks</span></div>${contents}</aside><div>${slotPageHtml()}</div></div>`;
     return true;

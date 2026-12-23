@@ -44,7 +44,7 @@ W36 = pack2(36, sim="fall", covers=["meth.report"], prereq=["prac.investigation"
     SEC("Keep an honest notebook",
         "Write down the plan before you start, and every reading as you take it, in pen. Include the ones that look odd, and what went wrong. If you change the method, say when and why. Never change a reading to fit. If you leave one out, say so, and give your reason. Real scientists' notebooks are messy; what matters is that they are complete."),
     SEC("Let the graph talk",
-        "Suppose you chose the cake cases, and timed them over the last metre of a two-metre drop, when their speed is steady. Speed against the number of cases gives a curve. What law might it follow? In week 15 you saw that air resistance grows with the *square* of the speed, and at a steady speed it equals the weight. So the speed squared should be proportional to the number of cases.",
+        "Suppose you chose the cake cases, and timed them over the last metre of a two-metre drop, when their speed is steady. Speed against the number of cases gives a curve. What law might it follow? Air resistance (A5) grows with the *square* of the speed, and at a steady speed it equals the weight. So the speed squared should be proportional to the number of cases.",
         figure=_curve()),
     SEC("A straight line is strong evidence",
         "Plot the speed squared, and the points fall on a straight line through the origin. That supports the idea. The gradient, about 1.7 m²/s² for each case, lets you predict a stack you haven't tried. Fit a line to these results yourself: change its gradient and intercept until the total miss is as small as you can make it.",

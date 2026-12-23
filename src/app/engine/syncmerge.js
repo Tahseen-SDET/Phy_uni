@@ -55,14 +55,20 @@ export function mergeTutor(a, b) {
   return { sessions, daily };
 }
 
+// A path a parent rearranged is one piece: for each board, the order saved last wins.
+function mergeOrders(a, b) {
+  const out = {};
+  for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) { const x = (a || {})[k], y = (b || {})[k]; out[k] = clone(!x ? y : !y ? x : (y.at || 0) >= (x.at || 0) ? y : x); }
+  return out;
+}
 // Where a learner is in each year: unit tests and skipped weeks from both copies; the starting week chosen last.
 export function mergeCourse(older, newer) {
   const out = {};
   for (const y of new Set([...Object.keys(older || {}), ...Object.keys(newer || {})])) {
     const a = (older || {})[y] || {}, b = (newer || {})[y] || {}, late = (b.startAt || 0) >= (a.startAt || 0) ? b : a;
-    out[y] = { ...clone(a), ...clone(b), skipped: mergeMap(a.skipped, b.skipped), tests: mergeMap(a.tests, b.tests), seen: mergeMap(a.seen, b.seen) };
+    out[y] = { ...clone(a), ...clone(b), skipped: mergeMap(a.skipped, b.skipped), tests: mergeMap(a.tests, b.tests), seen: mergeMap(a.seen, b.seen), ...(a.orders || b.orders ? { orders: mergeOrders(a.orders, b.orders) } : {}) };
     for (const [k, t] of Object.entries(a.tests || {})) { const u = out[y].tests[k]; if (t.passedAt && !(u.passedAt && u.passedAt <= t.passedAt)) out[y].tests[k] = clone(t); }
-    if (late.start) { out[y].start = late.start; out[y].startAt = late.startAt; out[y].known = clone(late.known || []); }
+    if (late.start) { out[y].start = late.start; out[y].startAt = late.startAt; out[y].known = clone(late.known || []); out[y].knownWeeks = clone(late.knownWeeks || []); }
   }
   return out;
 }

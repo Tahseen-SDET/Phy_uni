@@ -7,7 +7,8 @@ import { renderProblem, instance, grade, logExamAnswer, resetInstances } from '.
 import { seededShuffle, DAY } from '../engine/mastery.js';
 import { warmupHtml, dueCount, resetWarmupSeed } from './review.js';
 import { graphName } from './atlasMap.js';
-import { units, hasUnitPages, setWeek, setPackId, unitTest, updateCourse, courseOf, nextFor, PASS_UNIT } from './course.js';
+import { units, hasUnitPages, setWeek, setPackId, unitTest, canTestOut, unitTestProblems, unitSetReady, recordTest, nextFor, PASS_UNIT } from './course.js';
+import { posOf } from '../core/yearplan.js';
 import { testWait } from './courseMap.js';
 import { dailyState } from './daily.js';
 import { checkBadges } from './badges.js';
@@ -17,14 +18,12 @@ let sitting = null; // { id, year, term, problems, startedAt, timed, endsAt }
 
 const termWeeks = t => t === 5 ? [1, 36] : [(t - 1) * 9 + 1, t * 9];
 const termLabel = t => t === 5 ? 'Year-end final' : `Term ${t} exam`;
-function packsIn(year, [a, b]) { return allPacks().filter(p => p.year === year && p.week >= a && p.week <= b && pack(p.year, p.week)); }
+function packsIn(year, [a, b]) { return allPacks().filter(p => { const n = p.year === year ? posOf(year, p.week) : 0; return n >= a && n <= b && pack(p.year, p.week); }); }   // places on the learner's path
 // What an exam may ask: practice and exit problems, multi-part ones split into parts that carry their shared
 // text. Not optional challenges, not "Explain" (no automatic mark), and not answers worked out from the
 // learner's own Day 4 measurements, which are not in front of them in an exam.
 const examPool = packs => flatParts(packs.flatMap(p => [...p.problems.filter(x => !x.challenge), ...p.exit])).filter(p => p.type !== 'explain' && !(p.answer && p.answer.fromData));
 
-// A unit's test: its mixed set, without the written explanations (they have no automatic mark).
-export const unitTestProblems = p => p && p.unitSet ? flatParts(p.unitSet.problems).filter(x => x.type !== 'explain' && !(x.answer && x.answer.fromData)) : [];
 const nameOf = s => s.unit ? `Unit ${s.unit} test` : termLabel(s.term);
 
 export function composeExam(year, term, n) {
@@ -57,7 +56,7 @@ function unitsHtml(y) {
   const list = units(y.id).filter(u => setWeek(y.id, u));
   return `<section class="section"><h2>Unit sets</h2><p class="muted">Seven or so mixed problems on each unit. Practise a set with hints on, or take it as a test: get ${Math.round(PASS_UNIT * 100)}% or more and the unit counts as done.</p><ul class="pu-plain card pad">${list.map(u => {
     const t = unitTest(y.id, u), wait = t && !t.passedAt && testWait(t);
-    return `<li><span><strong>Unit ${u.number}: ${esc(u.title)}</strong><br><span class="small muted">${t && t.passedAt ? `Tested out with ${Math.round(t.pct * 100)}%` : t ? `Last test: ${Math.round(t.pct * 100)}%${wait ? `. Try again ${wait}` : ''}` : u.finished ? 'Unit finished' : `${u.done} of ${u.total} classes done`}</span></span><span class="row"><button class="btn sm outline" data-pu-set="${u.number}">Practise</button>${(t && t.passedAt) || wait ? '' : `<button class="btn sm outline" data-pu-testout="${u.number}">Test out</button>`}</span></li>`;
+    return `<li><span><strong>Unit ${u.number}: ${esc(u.title)}</strong><br><span class="small muted">${t && t.passedAt ? `Tested out with ${Math.round(t.pct * 100)}%` : t ? `Last test: ${Math.round(t.pct * 100)}%${wait ? `. Try again ${wait}` : ''}` : u.finished ? 'Unit finished' : `${u.done} of ${u.total} classes done`}</span></span><span class="row"><button class="btn sm outline" data-pu-set="${u.number}">Practise</button>${(t && t.passedAt) || wait || !canTestOut(y.id, u) ? '' : `<button class="btn sm outline" data-pu-testout="${u.number}">Test out</button>`}</span></li>`;
   }).join('')}</ul></section>`;
 }
 
@@ -80,7 +79,7 @@ function sittingHtml() {
 function resultHtml(r) {
   const topics = Object.entries(r.perTopic).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n);
   const u = r.unit && units(r.year).find(x => x.number === r.unit), nx = u && nextFor(r.year);
-  const verdict = !u ? '' : r.pct >= PASS_UNIT ? `<section class="card pad section callout green"><h2>You've tested out of Unit ${r.unit}</h2><p>${esc(u.title)} now counts as done. Its weeks stay open if you want them.</p>${nx ? `<button class="btn" data-jump="${nx.week}:${nx.day}">▶ Next class: week ${nx.week}, day ${nx.day}</button>` : ''}</section>` : `<section class="card pad section callout gold"><h2>Not this time</h2><p>You need ${Math.round(PASS_UNIT * 100)}% to pass over the unit. The weeks below will fill the gaps, and you can try again tomorrow.</p><button class="btn sm outline" data-pu-unit="${r.unit}">Open the unit page</button></section>`;
+  const verdict = !u ? '' : r.pct >= PASS_UNIT ? `<section class="card pad section callout green"><h2>You've tested out of Unit ${r.unit}</h2><p>${esc(u.title)} now counts as done. Its weeks stay open if you want them.</p>${nx ? `<button class="btn" data-jump="${nx.week}:${nx.day}">▶ Next class: week ${nx.n}, day ${nx.day}</button>` : ''}</section>` : `<section class="card pad section callout gold"><h2>Not this time</h2><p>You need ${Math.round(PASS_UNIT * 100)}% to pass over the unit. The weeks below will fill the gaps, and you can try again tomorrow.</p><button class="btn sm outline" data-pu-unit="${r.unit}">Open the unit page</button></section>`;
   return `<div class="eyebrow">RESULT</div><h1>${esc(nameOf(r))}: ${r.correct}/${r.total} (${Math.round(r.pct * 100)}%)</h1>${verdict}<div class="card pad section"><h3>By topic</h3><table class="pu-table pu-static"><thead><tr><th>Topic</th><th>Correct</th></tr></thead><tbody>${topics.map(([t, v]) => `<tr><td>${esc(graphName(t))}</td><td>${v.c}/${v.n}</td></tr>`).join('')}</tbody></table><p class="small muted">Weakest topics are listed first. Under Course, Topics shows the weeks that teach them.</p><div class="row"><button class="btn" data-ex-review="${esc(r.id)}">Review my answers with solutions</button><button class="btn outline" data-ex-back>Back to exams</button></div></div><div id="exReview"></div>`;
 }
 
@@ -96,11 +95,12 @@ export async function startUnitTest(year, number) {
   const u = units(year).find(x => x.number === number), id = u && setPackId(year, u); if (!id) return;
   const t = unitTest(year, u); if (t && !t.passedAt && testWait(t)) { toast(`You can try this test again ${testWait(t)}.`); return; }
   if (!packById(id)) await ensureYear(year, setWeek(year, u));
-  const problems = unitTestProblems(packById(id));
+  if (!unitSetReady(year, u)) await ensureYear(year);
+  const problems = unitTestProblems(year, u);
   if (!problems.length) { toast('This unit\'s set could not be opened. Check the connection and try again.'); return; }
-  const n = (((courseOf(year).tests || {})[id] || {}).n || 0) + 1, sid = `unit-${id}-n${n}`;
+  const n = ((t || {}).n || 0) + 1, sid = `unit-${id}-n${n}`;
   resetInstances(sid);
-  sitting = { id: sid, year, unit: number, packId: id, n, problems: seededShuffle(problems, sid), startedAt: Date.now(), timed: false };
+  sitting = { id: sid, year, unit: number, n, problems: seededShuffle(problems, sid), startedAt: Date.now(), timed: false };
   lastResult = null; navigate('exams');
 }
 
@@ -121,7 +121,7 @@ function submit(auto) {
   const r = { id: s.id, year: s.year, term: s.term, at: Date.now(), correct, total: s.problems.length, pct: correct / s.problems.length, perTopic, answers, timed: s.timed, auto: !!auto, pids: s.problems.map(p => p.id) };
   if (s.unit) {
     r.unit = s.unit;
-    updateCourse(s.year, c => { c.tests = c.tests || {}; const was = c.tests[s.packId]; c.tests[s.packId] = { at: r.at, pct: r.pct, correct, total: r.total, n: s.n, ...(was && was.passedAt ? { passedAt: was.passedAt } : r.pct >= PASS_UNIT ? { passedAt: r.at } : {}) }; });
+    recordTest(s.year, s.unit, { at: r.at, pct: r.pct, correct, total: r.total, n: s.n });
   } else store.update(d => { d.exams[s.id] = r; });
   setTimeout(() => checkBadges(), 0);
   clearInterval(clock); sitting = null; lastResult = r;

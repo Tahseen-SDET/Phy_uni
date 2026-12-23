@@ -6,6 +6,7 @@ import { graphs } from './graphs.js';
 import * as five from './scenes5.js';
 import * as six from './scenes6.js';
 import * as seven from './scenes7.js';
+import { impulse, collide, recoil } from './scenes8.js';
 import { mountTools, simFrame } from './tools.js';
 import { SAY } from './describe.js';
 import { TRACES } from './traces.js';
@@ -13,6 +14,6 @@ import { TRACES } from './traces.js';
 const { slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple } = five;
 const { shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat } = six;
 const { units, readings, coaster, gears, timing, heating, melting, expansion, mixing } = seven;
-const scenes = { graphs, slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple, shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat, units, readings, coaster, gears, timing, heating, melting, expansion, mixing };
+const scenes = { graphs, slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple, shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat, units, readings, coaster, gears, timing, heating, melting, expansion, mixing, impulse, collide, recoil };
 window.PU_SCENES = scenes;
 if (window.PU) { Object.assign(PU, { mountTools, simFrame, simSay: SAY, simTraces: TRACES }); if (PU.lateReady) PU.lateReady(); }

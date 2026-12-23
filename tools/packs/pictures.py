@@ -255,6 +255,25 @@ pic('g9-w36',
       'A scale of speed from 2.9 to 3.3 m/s. The measured value, 3.05 m/s, is drawn with its uncertainty; the predicted value, 3.20 m/s, is a dot to the right of that range.')},
   exit={'e2': PLOT((0, 6, 'number of cases', 1), (0, 14, 'v² (m²/s²)', 2), [dict(line=[[0, 0], [6, 12]], c=1), dict(points=[[1, 2.1], [2, 3.9], [3, 6.1], [4, 7.9], [5, 10.1]], c=2)], 'A straight-line graph of v² against the number of cases, through the origin, rising 2.0 m²/s² for each case.')})
 
+# ---------- the Additional units ----------
+pic('g9-x5',
+  scene=P(132, [gl(), ic('ball', 74, 74, 18, 2), ar(88, 83, 146, 83, 2, label='25 m/s', at='mid'), ic('pusher', 246, 9, 82, 1, flip=True), ar(206, 120, 250, 120, 1), tx('hands pull back', 262, 120, 1, 'start')],
+    'A cricket ball flies towards a fielder, who holds out her hands. An arrow shows that she pulls them back as the ball arrives.', W=370),
+  setup=P(196, [gl(), ln([[52, 8], [52, 190]], 4, 5), ruler_up(68, 10, 170), ic('ball', 132, 150, 26, 2), ar(132, 146, 132, 42, 2, 2.5), ar(244, 40, 244, 90, 1, 2.5), ic('ball', 244, 94, 26, 1), tx('v₁, down', 142, 60, 2, 'start'), tx('v₂, up', 254, 60, 1, 'start'), dict(line=[[80, 163], [118, 163]], c=2, w=1.5, dash=True), dict(line=[[80, 107], [230, 107]], c=1, w=1.5, dash=True), tx('drop height', 152, 166, 2, 'start'), tx('bounce height', 264, 108, 1, 'start'), ic('phone', 372, 9, 24), tx('film it', 372, 62, 4)],
+    'A ball is dropped beside a ruler on a wall and bounces back to a lower height, filmed by a phone. Its velocity is v1 downwards before the bounce and v2 upwards after it.', 'The velocity turns round, so the change in momentum is m(v₁ + v₂).', W=400),
+  exit={'e3': P(96, [gl(), box(300, 9, 16, 70, 4), ic('ball', 90, 52, 20, 1), ar(106, 62, 160, 62, 1, label='3.0 m/s', at='mid'), ic('ball', 256, 12, 20, 2), ar(240, 22, 190, 22, 2, label='2.0 m/s', at='mid', side='right'), tx('0.40 kg', 52, 62, 1)], 'A 0.40 kilogram ball rolls right to a barrier at 3.0 metres per second and rolls back at 2.0 metres per second.')},
+  puzzle=P(150, [gl(0, 380), ln([[110, 140], [118, 100], [132, 74], [118, 48], [110, 22]], 1, 4), tx('bedsheet', 112, 150, 1), circ(118, 74, 8, 2), ar(30, 74, 92, 74, 2, label='15 m/s', at='mid'), box(340, 9, 16, 126, 4), tx('wall', 348, 146, 4), circ(329, 74, 8, 2), ar(262, 74, 302, 74, 2, label='3 m/s', at='mid')],
+    'On the left an egg flies at 15 metres per second into a hanging bedsheet, which bulges. On the right an egg moves at 3 metres per second into a wall.', W=380))
+
+pic('g9-x6',
+  scene=P(128, [box(0, 0, 340, 12, 1), ic('person', 186, 12, 40, 1), ic('box', 214, 44, 20, 2), tx('smooth ice', 186, 122, 4), ic('tree', 26, 12, 52), tx('shore', 26, 96, 3), dim(56, 24, 160, 24, '20 m', 0, 14)],
+    'A person with a bag stands still in the middle of a sheet of smooth ice. The shore, with a tree, is 20 metres away.'),
+  setup=P(124, [gl(), ic('toycar', 128, 9, 64, 1), ic('toycar', 220, 9, 64, 2, flip=True), ln([[160, 14], [168, 34], [174, 14], [180, 34], [188, 14]], 3, 3), tx('A', 128, 52, 1), tx('B', 220, 76, 2), ic('coin', 208, 39, 16, 2), ic('coin', 208, 45, 16, 2), ic('coin', 230, 39, 16, 2), ar(94, 24, 44, 24, 1), ar(254, 24, 304, 24, 2), tx('bent card', 174, 104, 3), dict(line=[[174, 92], [174, 40]], c=3, w=1.5, dash=True), tx('coins', 262, 52, 2)],
+    'Two toy cars stand back to back with a bent strip of card squeezed between them. Coins are taped to car B. Arrows show the cars moving apart.'),
+  exit={'e4': P(118, [gl(), ic('skater', 150, 9, 54, 1), ic('ball', 236, 62, 18, 2), ar(250, 71, 318, 71, 2, label='10 m/s', at='mid'), tx('4.0 kg', 236, 98, 2), tx('50 kg', 150, 112, 1), ar(112, 54, 66, 54, 1, label='?', at='mid', side='right')], 'A 50 kilogram skater has thrown a 4.0 kilogram ball to the right at 10 metres per second; her own speed to the left is unknown.')},
+  puzzle=P(128, [box(0, 0, 380, 12, 1), ic('person', 196, 12, 40, 1), ic('box', 292, 56, 22, 2), ar(306, 66, 360, 66, 2, label='7.0 m/s', at='mid'), tx('4.0 kg', 292, 98, 2), ar(170, 66, 128, 66, 1, label='?', at='mid', side='right'), tx('56 kg', 196, 118, 1), ic('tree', 28, 12, 52), tx('shore', 28, 96, 3), dim(60, 26, 170, 26, '20 m', 0, 14)],
+    'A person on the ice has thrown a 4 kilogram bag away from the shore at 7 metres per second and slides towards the shore, 20 metres away.', W=380))
+
 # ---------- the Extra weeks: a picture on every day but Day 3, which has its animation ----------
 def cylinder_drop(x, y): return ic('cylinder', x, y, 32)
 

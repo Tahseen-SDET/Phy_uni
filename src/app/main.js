@@ -15,6 +15,9 @@ import { enhanceGrades } from './features/reportCard.js';
 import { renderToday } from './features/today.js';
 import { renderCourseMap, renderUnit } from './features/courseMap.js';
 import { renderBadges, checkBadges } from './features/badges.js';
+import { renderBoard } from './features/board.js';
+import * as plan from './core/yearplan.js';
+import { classCount } from './features/course.js';
 import { renderParents } from './features/parents.js';
 import { renderCapstone, hasCapstone } from './features/capstone.js';
 import { isResearchYear } from './features/research.js';
@@ -36,6 +39,7 @@ import { MODELS, OUTPUTS, outputFor, params } from './engine/predict.js';
 import { modelReading, openDataset } from './features/notebook.js';
 
 loadContent();
+plan.setEarlyPath(STORED.path);
 
 // Grade 9's new week order (19 December 2026): a save from before it moves its Grade 9 records to the new
 // weeks before the first page is drawn. The untouched save is kept as a safety copy once storage is open.
@@ -50,7 +54,7 @@ if (preReorder) {
 const PU = window.PU = {
   version: content().version, content, pack, currentPack, store,
   labsTab: 'notebook',
-  views: { home: renderToday, year: renderCourseMap, unit: renderUnit, badges: renderBadges, parents: renderParents, capstone: renderCapstone, labs: renderLabs, exams: renderExams, studio: renderStudio, transcript: renderTranscript },
+  views: { home: renderToday, year: renderCourseMap, unit: renderUnit, board: renderBoard, badges: renderBadges, parents: renderParents, capstone: renderCapstone, labs: renderLabs, exams: renderExams, studio: renderStudio, transcript: renderTranscript },
   // The menu (U6): the section a page belongs to, and the page's name for the top bar.
   sectionOf: view => sectionOf(view).id,
   crumb: () => crumb(state.view, PU.labsTab),
@@ -58,6 +62,13 @@ const PU = window.PU = {
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
   reorderBackup: data => reorderLegacy(data),   // a backup made in an earlier week order (its v4 part moves on import)
+  // The learner's path (the board switch), for the older code: a week's place, the week at a place, moving by a day,
+  // the path's units and classes done. savedPath goes into the quick save, so the first page is right before the records open.
+  path: {
+    pos: (y, w) => plan.posOf(y, w), at: (y, n) => plan.weekAtPos(y, n), step: (y, w, d, by) => plan.stepClass(y, w, d, by), units: y => plan.unitsOf(y),
+    count: y => classCount(y), label: (y, w) => plan.weekLabel({ year: y, week: w }), additional: y => plan.additionalOf(y)
+  },
+  savedPath: () => { const b = plan.boardOf(state.year), o = plan.savedOrder(state.year, b); return b === 'cbse' ? undefined : { board: b, order: o || undefined }; },
   g9Order: G9_ORDER,   // the order every save is now written in (legacy persist() and export use it)
   problems: { instance: problemInstance },
   figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack
@@ -93,7 +104,7 @@ function renderFormulas(root) {
 }
 
 // Accessibility (P5): where a view jumps from h1 to h3 (or h2 to h4), add a hidden heading for the missing level.
-const SECTION_NAMES = { home: 'Today', year: 'Units', unit: 'The unit', badges: 'Badges', parents: 'The week', capstone: 'Capstone', class: "Today's class", book: 'Textbook', lab: 'Model', atlas: 'Topics', resources: 'Resources', exams: 'Practice and exams', labs: 'Your lab work', studio: 'Study studio', grades: 'Progress', settings: 'Settings', transcript: 'Transcript', catalog: 'Years' };
+const SECTION_NAMES = { home: 'Today', year: 'Units', unit: 'The unit', board: 'Your board', badges: 'Badges', parents: 'The week', capstone: 'Capstone', class: "Today's class", book: 'Textbook', lab: 'Model', atlas: 'Topics', resources: 'Resources', exams: 'Practice and exams', labs: 'Your lab work', studio: 'Study studio', grades: 'Progress', settings: 'Settings', transcript: 'Transcript', catalog: 'Years' };
 function fixHeadingOrder(root, view) {
   if (!root) return;
   for (let guard = 0; guard < 30; guard++) {

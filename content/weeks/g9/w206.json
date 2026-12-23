@@ -1,0 +1,2398 @@
+{
+  "id": "g9-x6",
+  "year": "g9",
+  "week": 206,
+  "title": "Conservation of momentum",
+  "unit": "Momentum",
+  "code": "X6",
+  "sim": "collide",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "dyn.collisions"
+  ],
+  "prerequisites": [
+    "dyn.momentum",
+    "dyn.newton3"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can state the law of conservation of momentum and say when it applies."
+    },
+    {
+      "id": "o2",
+      "text": "I can find an unknown velocity after a collision along a line, using signs for direction."
+    },
+    {
+      "id": "o3",
+      "text": "I can use conservation of momentum when something at rest splits into two parts, as in recoil."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain why momentum is conserved, using Newton's third law and impulse."
+    }
+  ],
+  "hook": {
+    "question": "You are standing still in the middle of a frozen lake. The ice is so smooth that you can't walk, and nobody is near. You have a school bag with you. How could you get to the shore?",
+    "reveal": "Throw the bag away from the shore, as hard as you can. You push the bag one way, so it pushes you the other way, and you slide slowly towards the shore. Before the throw, the total momentum of you and the bag was zero, and afterwards it is still zero: the bag's momentum one way equals yours the other way. A rocket in empty space moves by the same rule.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        128
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            0,
+            340,
+            12
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "icon": "person",
+          "at": [
+            186,
+            12
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "icon": "box",
+          "at": [
+            214,
+            44
+          ],
+          "w": 20,
+          "c": 2
+        },
+        {
+          "text": "smooth ice",
+          "at": [
+            186,
+            122
+          ],
+          "c": 4
+        },
+        {
+          "icon": "tree",
+          "at": [
+            26,
+            12
+          ],
+          "w": 52,
+          "c": 1
+        },
+        {
+          "text": "shore",
+          "at": [
+            26,
+            96
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              108.0,
+              24.0
+            ],
+            [
+              56,
+              24
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              108.0,
+              24.0
+            ],
+            [
+              160,
+              24
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "20 m",
+          "at": [
+            108.0,
+            38.0
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A person with a bag stands still in the middle of a sheet of smooth ice. The shore, with a tree, is 20 metres away.",
+      "w": 360,
+      "h": 148
+    }
+  },
+  "coreIdea": "When two objects push on each other and nothing outside pushes on the pair, their **total momentum** stays the same. This is the law of **conservation of momentum**. It follows from Newton's third law: the two pushes are equal and opposite and last for the same time, so one object gains exactly the momentum that the other loses. It works for collisions, whether the objects stick or bounce, and for **recoil**, when something at rest splits in two.",
+  "explanation": [
+    "If no outside force acts, the total momentum of a set of objects stays the same.",
+    "$m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$, with + for one direction and − for the other.",
+    "If they stick together, both have the same velocity afterwards.",
+    "If they start at rest, the total is zero, so they move apart with equal and opposite momentum.",
+    "The reason is Newton's third law: equal and opposite pushes for the same time."
+  ],
+  "keyEquations": [
+    {
+      "tex": "m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2",
+      "meaning": "Total momentum before = total momentum after ($u$ before, $v$ after)."
+    },
+    {
+      "tex": "m_1u_1 + m_2u_2 = (m_1 + m_2)v",
+      "meaning": "The same, when they stick together."
+    },
+    {
+      "tex": "mv = MV",
+      "meaning": "Recoil from rest: equal and opposite momentum."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "When a moving object hits one at rest, some momentum is always lost.",
+      "whyWrong": "The moving object does lose momentum, but the other one gains exactly as much. The total stays the same, however they collide."
+    },
+    {
+      "id": "m2",
+      "claim": "In a collision, the heavier object pushes harder than it is pushed.",
+      "whyWrong": "The two pushes are always equal and opposite. The lighter object's velocity changes more because it has less mass, not because it is pushed harder."
+    },
+    {
+      "id": "m3",
+      "claim": "A rocket moves because its gases push against the air.",
+      "whyWrong": "A rocket pushes its own gas backwards, and the gas pushes the rocket forwards. In space, with no air at all, it works even better."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Before equals after",
+      "text": "A 1 kg trolley rolls at 3 m/s and runs into a 2 kg trolley at rest. They couple together. How fast do they go? Guessing doesn't help, but adding up momentum does. Before, the total is $1 \\times 3 + 2 \\times 0 = 3$ kg m/s. Afterwards 3 kg moves together, and measurements show that it moves at 1 m/s: $3 \\times 1 = 3$ kg m/s again. This always happens. If no outside force acts on a set of objects, their **total momentum stays the same**: the law of **conservation of momentum**.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          400,
+          188
+        ],
+        "items": [
+          {
+            "text": "before",
+            "at": [
+              26,
+              178
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "icon": "trolley",
+            "at": [
+              110,
+              108
+            ],
+            "w": 62,
+            "c": 1
+          },
+          {
+            "text": "1 kg",
+            "at": [
+              110,
+              152
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                84,
+                170
+              ],
+              [
+                136,
+                170
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "3 m/s",
+            "at": "mid"
+          },
+          {
+            "icon": "trolley",
+            "at": [
+              224,
+              108
+            ],
+            "w": 62,
+            "c": 2
+          },
+          {
+            "text": "2 kg",
+            "at": [
+              224,
+              152
+            ],
+            "c": 2
+          },
+          {
+            "text": "at rest",
+            "at": [
+              224,
+              172
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                20,
+                107
+              ],
+              [
+                390,
+                107
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "text": "total 3 kg m/s",
+            "at": [
+              390,
+              130
+            ],
+            "c": 3,
+            "anchor": "end"
+          },
+          {
+            "text": "after",
+            "at": [
+              26,
+              78
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                20,
+                8
+              ],
+              [
+                390,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "trolley",
+            "at": [
+              168,
+              9
+            ],
+            "w": 62,
+            "c": 1
+          },
+          {
+            "icon": "trolley",
+            "at": [
+              232,
+              9
+            ],
+            "w": 62,
+            "c": 2
+          },
+          {
+            "text": "3 kg together",
+            "at": [
+              200,
+              52
+            ],
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                176,
+                72
+              ],
+              [
+                224,
+                72
+              ]
+            ],
+            "c": 3,
+            "w": 3,
+            "label": "1 m/s",
+            "at": "mid"
+          },
+          {
+            "text": "total 3 kg m/s",
+            "at": [
+              390,
+              31
+            ],
+            "c": 3,
+            "anchor": "end"
+          }
+        ],
+        "alt": "Before: a 1 kilogram trolley moves at 3 metres per second towards a 2 kilogram trolley at rest. After: the two move together at 1 metre per second. The total is 3 kilogram metres per second both times.",
+        "caption": "Three times the mass, a third of the speed: the same total.",
+        "w": 420,
+        "h": 208
+      }
+    },
+    {
+      "heading": "Why nothing is lost",
+      "text": "While the trolleys touch, each pushes the other. By Newton's third law the two pushes are **equal and opposite**, however different the masses are. They also last for exactly the same time, because A can't touch B for longer than B touches A. So the impulses, $F\\Delta t$, are equal and opposite too. Whatever momentum A loses, B gains. The total can't change.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          146
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "trolley",
+            "at": [
+              118,
+              9
+            ],
+            "w": 76,
+            "c": 1
+          },
+          {
+            "icon": "trolley",
+            "at": [
+              200,
+              9
+            ],
+            "w": 76,
+            "c": 2
+          },
+          {
+            "text": "A",
+            "at": [
+              118,
+              54
+            ],
+            "c": 1
+          },
+          {
+            "text": "B",
+            "at": [
+              200,
+              54
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                158,
+                78
+              ],
+              [
+                100,
+                78
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "push of B on A",
+            "at": "mid",
+            "dy": 0,
+            "side": "right"
+          },
+          {
+            "arrow": [
+              [
+                160,
+                118
+              ],
+              [
+                218,
+                118
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "push of A on B",
+            "at": "mid"
+          }
+        ],
+        "alt": "Trolleys A and B touching. The push of B on A points left and the push of A on B points right; the arrows are the same length.",
+        "caption": "Equal and opposite pushes, for the same time.",
+        "w": 360,
+        "h": 166
+      }
+    },
+    {
+      "heading": "Directions matter",
+      "text": "Momentum has a direction, so choose one way as positive before you add. Suppose the two trolleys below move towards each other and couple. To the right is $+$ and to the left is $-$. With the same momentum each way, the total is zero, so both stop dead. Change the second trolley and see who wins.",
+      "explore": {
+        "params": [
+          {
+            "id": "m",
+            "label": "Mass of trolley B",
+            "min": 1,
+            "max": 3,
+            "step": 0.5,
+            "value": 2,
+            "unit": "kg"
+          },
+          {
+            "id": "u",
+            "label": "Speed of B, to the left",
+            "min": 0,
+            "max": 4,
+            "step": 0.5,
+            "value": 1,
+            "unit": "m/s"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -7.2,
+            -1.1,
+            7.4,
+            4.6
+          ],
+          "items": [
+            {
+              "text": "A: +6 kg m/s",
+              "at": [
+                -3.6,
+                3.37
+              ],
+              "c": 1
+            },
+            {
+              "box": [
+                0,
+                3.0,
+                3.3,
+                0.75
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "text": "B: {0-m*u} kg m/s",
+              "at": [
+                4.6,
+                2.32
+              ],
+              "c": 2
+            },
+            {
+              "box": [
+                "=0-m*u*0.55",
+                1.95,
+                "=m*u*0.55+0.001",
+                0.75
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "text": "total: {6-m*u} kg m/s",
+              "at": [
+                5.2,
+                1.35
+              ],
+              "c": 3
+            },
+            {
+              "box": [
+                "=0-max(0,m*u-6)*0.55",
+                0.3,
+                "=abs(6-m*u)*0.55+0.001",
+                0.75
+              ],
+              "c": 3,
+              "fill": true
+            },
+            {
+              "line": [
+                [
+                  0,
+                  -0.9
+                ],
+                [
+                  0,
+                  4.4
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "text": "left (−)",
+              "at": [
+                -1.5,
+                -0.7
+              ],
+              "c": 4
+            },
+            {
+              "text": "right (+)",
+              "at": [
+                1.6,
+                -0.7
+              ],
+              "c": 4
+            }
+          ],
+          "alt": "Three horizontal bars from a zero line. Trolley A's bar points right. Trolley B's bar points left and follows the sliders. The bar for the total is what is left.",
+          "w": 340,
+          "h": 190
+        },
+        "readout": [
+          {
+            "label": "Total momentum",
+            "expr": "6-m*u",
+            "unit": "kg m/s"
+          },
+          {
+            "label": "Velocity after they couple",
+            "expr": "(6-m*u)/(2+m)",
+            "unit": "m/s"
+          }
+        ],
+        "title": "Trolley A is 2 kg and moves right at 3 m/s",
+        "text": "Make the total zero in two different ways."
+      }
+    },
+    {
+      "heading": "Starting from rest: recoil",
+      "text": "Now run it backwards. Two objects at rest have no momentum at all. If they push each other apart, the total must still be zero, so they move opposite ways with equal and opposite momentum: $mv = MV$. The heavier one moves more slowly. That backward movement is called **recoil**: you feel it when you step off a small boat, and a cannon jumps back when it fires. A 60 kg skater who throws a 3 kg ball at 8 m/s recoils at only 0.40 m/s, because $60 \\times 0.40 = 3 \\times 8$. A rocket throws gas backwards at a few kilometres a second and moves forwards. It needs no air to push against: it pushes on its own gas.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          132
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "skater",
+            "at": [
+              116,
+              9
+            ],
+            "w": 60,
+            "c": 1
+          },
+          {
+            "icon": "ball",
+            "at": [
+              214,
+              66
+            ],
+            "w": 18,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                228,
+                75
+              ],
+              [
+                306,
+                75
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "8 m/s",
+            "at": "mid"
+          },
+          {
+            "text": "3 kg",
+            "at": [
+              214,
+              104
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                78,
+                60
+              ],
+              [
+                42,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "0.40 m/s",
+            "at": [
+              44,
+              78
+            ],
+            "c": 1
+          },
+          {
+            "text": "60 kg",
+            "at": [
+              116,
+              126
+            ],
+            "c": 1
+          },
+          {
+            "text": "24 kg m/s each way",
+            "at": [
+              250,
+              28
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A 60 kilogram skater has thrown a 3 kilogram ball to the right at 8 metres per second and slides to the left at 0.40 metres per second.",
+        "caption": "Equal and opposite: the total is still zero.",
+        "w": 360,
+        "h": 152
+      }
+    },
+    {
+      "heading": "When it doesn't seem to work",
+      "text": "Roll a ball along the floor and it soon stops. Where did its momentum go? Friction from the floor is an **outside force** on the ball, so the ball's momentum on its own isn't conserved. Put the Earth in the set as well, and the total is conserved again: the Earth gains the momentum, but it is so heavy that nobody notices. In a quick collision, friction has hardly any time to act, so the law works well from just before to just after."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Coupling wagons",
+      "situation": "A 20 000 kg railway wagon rolls at 3.0 m/s into a 10 000 kg wagon at rest, and they couple together. How fast do they move?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Total momentum before = total momentum after. Afterwards they share one velocity."
+        },
+        {
+          "kind": "draw",
+          "text": "Before and after, side by side.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              380,
+              112
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    370,
+                    8
+                  ]
+                ],
+                "c": 4,
+                "w": 3
+              },
+              {
+                "icon": "train",
+                "at": [
+                  66,
+                  9
+                ],
+                "w": 92,
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    40,
+                    56
+                  ],
+                  [
+                    92,
+                    56
+                  ]
+                ],
+                "c": 1,
+                "w": 3,
+                "label": "3.0 m/s",
+                "at": "mid"
+              },
+              {
+                "text": "20 000 kg",
+                "at": [
+                  66,
+                  92
+                ],
+                "c": 1
+              },
+              {
+                "icon": "train",
+                "at": [
+                  158,
+                  9
+                ],
+                "w": 64,
+                "c": 2
+              },
+              {
+                "text": "10 000 kg",
+                "at": [
+                  158,
+                  46
+                ],
+                "c": 2
+              },
+              {
+                "line": [
+                  [
+                    200,
+                    6
+                  ],
+                  [
+                    200,
+                    106
+                  ]
+                ],
+                "c": 4,
+                "w": 1.5,
+                "dash": true
+              },
+              {
+                "icon": "train",
+                "at": [
+                  262,
+                  9
+                ],
+                "w": 92,
+                "c": 1
+              },
+              {
+                "icon": "train",
+                "at": [
+                  341,
+                  9
+                ],
+                "w": 64,
+                "c": 2
+              },
+              {
+                "arrow": [
+                  [
+                    272,
+                    56
+                  ],
+                  [
+                    322,
+                    56
+                  ]
+                ],
+                "c": 3,
+                "w": 3,
+                "label": "v ?",
+                "at": "mid"
+              }
+            ],
+            "alt": "Before: a 20 000 kilogram wagon moves at 3 metres per second towards a 10 000 kilogram wagon at rest. After: both move together with an unknown velocity.",
+            "w": 400,
+            "h": 132
+          }
+        },
+        {
+          "kind": "choose",
+          "text": "Before: $20\\,000 \\times 3.0 + 0 = 60\\,000$ kg m/s. After: $(20\\,000 + 10\\,000)v$."
+        },
+        {
+          "kind": "solve",
+          "text": "$30\\,000v = 60\\,000$, so $v = 2.0$ m/s, the same way."
+        },
+        {
+          "kind": "check",
+          "text": "The mass is 1.5 times bigger, so the speed is 1.5 times smaller. It must lie between 0 and 3.0 m/s, and it does."
+        }
+      ],
+      "answer": "2.0 m/s, in the direction of the first wagon",
+      "commonSlip": "Dividing by the mass of the second wagon instead of the total."
+    },
+    {
+      "title": "Head-on",
+      "situation": "Trolley A, 2.0 kg, moves right at 4.0 m/s. Trolley B, 3.0 kg, moves left at 2.0 m/s. They collide and stick. What happens?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Choose right as positive and add the momentums with their signs."
+        },
+        {
+          "kind": "choose",
+          "text": "A: $2.0 \\times 4.0 = +8.0$. B: $3.0 \\times (-2.0) = -6.0$. Total: $+2.0$ kg m/s."
+        },
+        {
+          "kind": "solve",
+          "text": "$(2.0 + 3.0)v = +2.0$, so $v = +0.40$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "The answer is positive, so they move right: A had a little more momentum than B. It is slow, because the two nearly cancelled."
+        }
+      ],
+      "answer": "They move right together at 0.40 m/s",
+      "commonSlip": "Adding 8.0 and 6.0 because the direction was forgotten."
+    },
+    {
+      "title": "A throw on a skateboard",
+      "situation": "Imran, 57 kg with his skateboard, stands still and throws a 3.0 kg ball forwards at 9.5 m/s. How fast does he roll back?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "At first nothing moves, so the total is zero, before and after."
+        },
+        {
+          "kind": "choose",
+          "text": "Forwards is positive: $0 = 3.0 \\times 9.5 + 57v$."
+        },
+        {
+          "kind": "solve",
+          "text": "$57v = -28.5$, so $v = -0.50$ m/s: he rolls backwards at 0.50 m/s."
+        },
+        {
+          "kind": "check",
+          "text": "He is 19 times as heavy as the ball, so he should move 19 times more slowly: $9.5/19 = 0.50$."
+        }
+      ],
+      "answer": "0.50 m/s, backwards",
+      "commonSlip": "Giving him the speed of the ball."
+    },
+    {
+      "title": "They don't have to stick",
+      "situation": "On a carrom board, a 15 g striker moving at 2.0 m/s hits a 5.0 g coin at rest, straight on. The striker carries on at 1.2 m/s. How fast does the coin go?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Total before = total after. The two velocities afterwards are different, so keep two terms."
+        },
+        {
+          "kind": "choose",
+          "text": "Before: $15 \\times 2.0 = 30$ g m/s. (Grams are fine, as long as every mass is in grams.)"
+        },
+        {
+          "kind": "choose",
+          "text": "After: $15 \\times 1.2 + 5.0v = 18 + 5.0v$."
+        },
+        {
+          "kind": "solve",
+          "text": "$5.0v = 30 - 18 = 12$, so $v = 2.4$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "The coin is faster than the striker behind it, as it must be: the striker can't pass through it."
+        }
+      ],
+      "answer": "2.4 m/s, straight ahead",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-x6-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.collisions",
+          "outcome": "o2",
+          "prompt": "Finish it: find the speed of the coin.",
+          "answer": {
+            "value": 2.4,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "(15*2-15*1.2)/5",
+          "hints": [
+            "$30 = 18 + 5.0v$.",
+            "$5.0v = 12$.",
+            "$12/5.0$.",
+            "2.4 m/s."
+          ],
+          "solution": "$v = 12/5.0 = 2.4$ m/s."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x6-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o1",
+      "prompt": "Trolley A has 6 kg m/s of momentum and trolley B is at rest. They collide on a smooth track, and afterwards A has 2 kg m/s. How much does B have?",
+      "answer": {
+        "value": 4,
+        "unit": "kg m/s",
+        "tolerance": 0.02
+      },
+      "check": "6-2",
+      "hints": [
+        "The total before is 6 kg m/s.",
+        "The total after must be 6 kg m/s too.",
+        "$6 = 2 + p_B$.",
+        "4 kg m/s."
+      ],
+      "solution": "The total stays 6, so B has $6 - 2 = 4$ kg m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-x6-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 2.0 kg trolley at 6.0 m/s runs into a 4.0 kg trolley at rest and sticks to it. How fast do they move?",
+      "answer": {
+        "value": 2,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*6/6",
+      "hints": [
+        "Total before: $2.0 \\times 6.0 = 12$ kg m/s.",
+        "Mass moving afterwards: 6.0 kg.",
+        "$6.0v = 12$.",
+        "2.0 m/s."
+      ],
+      "solution": "$v = 12/6.0 = 2.0$ m/s.",
+      "day": 1
+    },
+    {
+      "id": "g9-x6-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o1",
+      "prompt": "What does it mean to say that momentum is conserved in a collision?",
+      "options": [
+        {
+          "text": "The total momentum is the same before and after",
+          "correct": true,
+          "feedback": "Yes: one object may gain and another lose, but the total stays."
+        },
+        {
+          "text": "Each object keeps the momentum that it had before",
+          "feedback": "Single objects do change. It is the total that stays the same."
+        },
+        {
+          "text": "The objects keep the same total speed after the hit",
+          "feedback": "It is mass × velocity that adds up, not speed."
+        },
+        {
+          "text": "No momentum is wasted, if they don't stick together",
+          "feedback": "It is conserved whether they stick or bounce.",
+          "misconception": "When a moving object hits one at rest, some momentum is always lost."
+        }
+      ],
+      "hints": [
+        "Which quantity stays the same: each momentum, or the total?",
+        "The total.",
+        "Does it matter whether they stick?",
+        "No: the total is the same before and after."
+      ],
+      "solution": "The total momentum of the objects is the same before and after.",
+      "day": 1
+    },
+    {
+      "id": "g9-x6-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o4",
+      "prompt": "A lorry and a small car crash head-on. During the crash, how do the forces compare?",
+      "options": [
+        {
+          "text": "Each pushes the other with the same force",
+          "correct": true,
+          "feedback": "Yes: Newton's third law. The car's velocity changes more because its mass is smaller."
+        },
+        {
+          "text": "The lorry pushes harder, because it is heavier",
+          "feedback": "The two pushes are a third-law pair, so they are equal.",
+          "misconception": "In a collision, the heavier object pushes harder than it is pushed."
+        },
+        {
+          "text": "The car pushes harder, because it bounces back",
+          "feedback": "It bounces because it is light, not because it pushes harder."
+        },
+        {
+          "text": "Whichever is faster pushes the other one harder",
+          "feedback": "Speed doesn't matter either: the two pushes are always equal.",
+          "misconception": "In a collision, the heavier object pushes harder than it is pushed."
+        }
+      ],
+      "hints": [
+        "The two pushes are a pair.",
+        "Which law tells you about such pairs?",
+        "Newton's third law.",
+        "Equal and opposite."
+      ],
+      "solution": "The forces are equal and opposite. The effects differ because the masses differ.",
+      "day": 1
+    },
+    {
+      "id": "g9-x6-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o4",
+      "prompt": "Two trolleys collide. Use Newton's third law and the idea of impulse to explain why their total momentum doesn't change.",
+      "model": "While they touch, each trolley pushes the other. By Newton's third law these forces are equal in size and opposite in direction. They act for the same time, because the trolleys touch each other for the same time. Impulse is force × time, so the two impulses are equal and opposite. Impulse equals change in momentum, so one trolley gains exactly as much as the other loses, and the total stays the same.",
+      "rubric": [
+        "Says the two forces are equal and opposite (third law).",
+        "Says they act for the same time.",
+        "Concludes that the two impulses, or changes in momentum, are equal and opposite.",
+        "Concludes that the total doesn't change."
+      ],
+      "hints": [
+        "Which two forces act during the collision?",
+        "How do they compare, and how long does each last?",
+        "So how do the two impulses compare?",
+        "One gains what the other loses: the total stays the same."
+      ],
+      "solution": "Equal and opposite forces for equal times give equal and opposite changes in momentum.",
+      "day": 1
+    },
+    {
+      "id": "g9-x6-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.collisions",
+      "outcome": "o1",
+      "prompt": "A 0.5 kg ball falls to the ground from rest and reaches 8 m/s. The Earth's mass is $6.0 \\times 10^{24}$ kg. If the total momentum of the ball and the Earth stays zero, how fast does the Earth move up to meet the ball?",
+      "answer": {
+        "value": 6.67e-25,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "0.5*8/(6*10^24)",
+      "hints": [
+        "The ball's momentum is 4 kg m/s downwards.",
+        "The Earth must have 4 kg m/s upwards.",
+        "$V = 4/(6.0 \\times 10^{24})$.",
+        "About $6.7 \\times 10^{-25}$ m/s: far too slow ever to notice."
+      ],
+      "solution": "$V = 4/(6.0 \\times 10^{24}) \\approx 6.7 \\times 10^{-25}$ m/s.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x6-p7",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 1200 kg car at 10 m/s runs into the back of an 800 kg car at rest. They lock together. How fast do they move just after the crash?",
+      "answer": {
+        "value": 6,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "1200*10/2000",
+      "hints": [
+        "Total before: 12 000 kg m/s.",
+        "Total mass: 2000 kg.",
+        "$2000v = 12\\,000$.",
+        "6.0 m/s."
+      ],
+      "solution": "$v = 12\\,000/2000 = 6.0$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x6-p8",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 60 kg girl runs at 5.0 m/s and jumps onto a 15 kg cart that is already moving the same way at 2.0 m/s. How fast do they go together?",
+      "answer": {
+        "value": 4.4,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "(60*5+15*2)/75",
+      "hints": [
+        "Both are moving before, and the same way, so add.",
+        "$60 \\times 5.0 + 15 \\times 2.0 = 330$ kg m/s.",
+        "Total mass 75 kg.",
+        "$330/75 = 4.4$ m/s."
+      ],
+      "solution": "$v = (300 + 30)/75 = 4.4$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x6-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "Trolley A (3.0 kg) moves right at 2.0 m/s. Trolley B (1.0 kg) moves left at 4.0 m/s. They stick together. Taking right as positive, what is their velocity?",
+      "answer": {
+        "value": 0.5,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "(3*2-1*4)/4",
+      "hints": [
+        "A: $+6.0$ kg m/s. B: $-4.0$ kg m/s.",
+        "Total: $+2.0$ kg m/s.",
+        "$4.0v = 2.0$.",
+        "$+0.50$ m/s: to the right."
+      ],
+      "solution": "$v = (6.0 - 4.0)/4.0 = +0.50$ m/s, to the right.",
+      "day": 2
+    },
+    {
+      "id": "g9-x6-p10",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "Two trolleys move towards each other: 2 kg at 3 m/s to the right, and 1 kg at 4 m/s to the left. They stick. Tara works out their velocity. Which line is wrong?",
+      "lines": [
+        "Take right as positive.",
+        "Before: $2 \\times 3 = 6$ and $1 \\times 4 = 4$, a total of 10 kg m/s.",
+        "After: the mass is $2 + 1 = 3$ kg.",
+        "Velocity = total momentum ÷ total mass."
+      ],
+      "wrong": 1,
+      "feedback": "Line 2 forgets that the second trolley moves left. Its momentum is $-4$, so the total is $6 - 4 = +2$ kg m/s, and $v = 0.67$ m/s to the right.",
+      "hints": [
+        "Tara chose right as positive. Did she keep to it?",
+        "Which way does the 1 kg trolley move?",
+        "Left, so its momentum is negative.",
+        "Line 2: the total is +2, not 10."
+      ],
+      "solution": "Line 2: the total is $6 - 4 = 2$ kg m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x6-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 0.20 kg puck slides at 5.0 m/s and hits a 0.30 kg puck at rest, straight on. The first puck stops dead. How fast does the second one move?",
+      "answer": {
+        "value": 3.33,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "0.2*5/0.3",
+      "hints": [
+        "All of the momentum goes to the second puck.",
+        "$0.20 \\times 5.0 = 1.0$ kg m/s.",
+        "$0.30v = 1.0$.",
+        "3.3 m/s."
+      ],
+      "solution": "$v = 1.0/0.30 = 3.3$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x6-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 0.010 kg pellet is fired into a 0.49 kg block of clay that rests on a smooth table, and sticks in it. The block slides off at 3.0 m/s. How fast was the pellet moving?",
+      "answer": {
+        "value": 150,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "0.5*3/0.01",
+      "hints": [
+        "Work backwards: find the total after the hit.",
+        "$(0.49 + 0.010) \\times 3.0 = 1.5$ kg m/s.",
+        "The pellet had all of it before.",
+        "$1.5/0.010 = 150$ m/s."
+      ],
+      "solution": "$u = 0.50 \\times 3.0/0.010 = 150$ m/s. This is one way to measure a very high speed.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x6-p13",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "In the model, set trolley 1 to 2 kg and 3 m/s, and trolley 2 to 1 kg at rest. They stick together. What velocity does the model show afterwards? Check it with a calculation.",
+      "answer": {
+        "value": 2,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*3/3",
+      "hints": [
+        "Read “trolley 1” and “trolley 2” after the collision.",
+        "Total before: 6 kg m/s.",
+        "$6/(2 + 1)$.",
+        "2 m/s, as the model shows."
+      ],
+      "solution": "$v = 6/3 = 2$ m/s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x6-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "Keep trolley 1 at 2 kg and 3 m/s, and give trolley 2 a mass of 2 kg. What velocity must trolley 2 have, so that both stop dead when they meet? Use a minus sign for “to the left”, and test it in the model.",
+      "answer": {
+        "value": -3,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "-(2*3)/2",
+      "hints": [
+        "For both to stop, the total must be zero.",
+        "$2 \\times 3 + 2u = 0$.",
+        "$2u = -6$.",
+        "$-3$ m/s."
+      ],
+      "solution": "$2 \\times 3 + 2u = 0$ gives $u = -3$ m/s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x6-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "A 1500 kg cannon at rest fires a 5.0 kg ball at 300 m/s. How fast does the cannon recoil?",
+      "answer": {
+        "value": 1,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "5*300/1500",
+      "hints": [
+        "The total is zero before and after.",
+        "The ball's momentum is $5.0 \\times 300 = 1500$ kg m/s.",
+        "The cannon has the same momentum, the other way.",
+        "$1500/1500 = 1.0$ m/s."
+      ],
+      "solution": "$V = 1500/1500 = 1.0$ m/s, backwards.",
+      "day": 3
+    },
+    {
+      "id": "g9-x6-p16",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "Two trolleys at rest are pushed apart by a spring. Trolley P has three times the mass of trolley Q. Afterwards, Q's speed is:",
+      "options": [
+        {
+          "text": "three times the speed of P",
+          "correct": true,
+          "feedback": "Yes: equal and opposite momentum, so a third of the mass moves three times as fast."
+        },
+        {
+          "text": "the same as the speed of P",
+          "feedback": "Then P would have three times the momentum, and the total wouldn't be zero."
+        },
+        {
+          "text": "a third of the speed of P",
+          "feedback": "The lighter trolley moves faster, not slower."
+        },
+        {
+          "text": "nine times the speed of P",
+          "feedback": "The momentum is mass × velocity, so three times the mass gives a third of the speed."
+        }
+      ],
+      "hints": [
+        "What is the total momentum before?",
+        "Zero, so the two momentums are equal and opposite.",
+        "$3m \\times v_P = m \\times v_Q$.",
+        "$v_Q = 3v_P$."
+      ],
+      "solution": "$3m v_P = m v_Q$, so Q is three times as fast.",
+      "day": 3
+    },
+    {
+      "id": "g9-x6-p17",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "Someone says: “A rocket can't speed up in space, because there is no air for it to push against.” Use momentum to explain why it can.",
+      "model": "The rocket doesn't need air. It throws its own burnt gas backwards at a very high speed. The rocket and its gas push on each other with equal and opposite forces, so the gas gains momentum backwards and the rocket gains the same amount forwards. The total momentum of the rocket and the gas stays the same. In space there is no air resistance either, so it works even better there.",
+      "rubric": [
+        "Says that the rocket pushes gas backwards, not air.",
+        "Says that the gas gains momentum backwards.",
+        "Says that the rocket gains equal momentum forwards.",
+        "Links it to a total that stays the same, or to Newton's third law."
+      ],
+      "hints": [
+        "What does the rocket throw out?",
+        "Its own gas, backwards.",
+        "So the gas has backward momentum. What must the rocket have?",
+        "The same amount, forwards: no air is needed."
+      ],
+      "solution": "The gas goes backwards with momentum and the rocket gains the same momentum forwards.",
+      "day": 3
+    },
+    {
+      "id": "g9-x6-p18",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "A 45 kg boy at rest in a light 15 kg boat jumps onto the bank at 2.0 m/s. How fast does the boat move away?",
+      "answer": {
+        "value": 6,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "45*2/15",
+      "hints": [
+        "Before the jump the total is zero.",
+        "The boy's momentum is 90 kg m/s towards the bank.",
+        "The boat has 90 kg m/s away from it.",
+        "$90/15 = 6.0$ m/s. That's why you should hold the boat first!"
+      ],
+      "solution": "$V = 90/15 = 6.0$ m/s. In real life the water slows it quickly.",
+      "day": 3
+    },
+    {
+      "id": "g9-x6-p19",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "A 60 kg astronaut floats at rest, 24 m from her spacecraft. She throws a 2.0 kg spanner straight away from it at 12 m/s. How long does she take to drift back?",
+      "answer": {
+        "value": 60,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "24/(2*12/60)",
+      "hints": [
+        "Find her recoil speed.",
+        "$2.0 \\times 12 = 24$ kg m/s, so $V = 24/60 = 0.40$ m/s.",
+        "Nothing slows her down.",
+        "$t = 24/0.40 = 60$ s."
+      ],
+      "solution": "$V = 0.40$ m/s, so $t = 24/0.40 = 60$ s.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x6-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the speed ratio $v_A/v_B$ (up) against the mass ratio $m_B/m_A$ (across), and find the gradient of the best straight line through the origin. If momentum is conserved, it should be 1. What is yours?",
+      "answer": {
+        "value": 0.963,
+        "unit": "",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the speed ratio on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = speed ratio ÷ mass ratio; it has no unit.",
+        "The gradient is {value}."
+      ],
+      "solution": "From the data, the gradient is {value}, very close to 1. So $v_A/v_B = m_B/m_A$, which means $m_Av_A = m_Bv_B$: the two momentums are equal and opposite. Friction, an outside force, makes it a little less than 1.",
+      "day": 4
+    },
+    {
+      "id": "g9-x6-p21",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "You push the two cars apart five times. In four runs car A rolls 62, 60, 63 and 61 cm. In the fifth it rolls 41 cm, because its wheel caught on the edge of the mat. What should you do?",
+      "options": [
+        {
+          "text": "Leave out the 41 and average the other four: 61.5 cm",
+          "correct": true,
+          "feedback": "Yes: you know why it went wrong, so leave it out, and say that you did."
+        },
+        {
+          "text": "Average all five, because every reading must count: 57.4 cm",
+          "feedback": "A reading with a known fault would pull the average away from the true value."
+        },
+        {
+          "text": "Write down only 63 cm, because it is the best run of all",
+          "feedback": "Choosing the reading you like best isn't fair. An average is better."
+        },
+        {
+          "text": "Change the 41 to 61, because that is what it should be",
+          "feedback": "Never change a reading. Leave it out and say why, or repeat it."
+        }
+      ],
+      "hints": [
+        "Which reading doesn't fit?",
+        "The 41 cm, and you know why.",
+        "What do you do with a reading that has a known fault?",
+        "Leave it out, note why, and average the rest."
+      ],
+      "solution": "Leave out the faulty reading, note the reason, and average the rest: 61.5 cm.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x6-p22",
+      "type": "multi",
+      "prompt": "Two trolleys stand together with a squeezed spring between them. When it is released they fly apart. A light gate measures the speed of each.",
+      "table": {
+        "columns": [
+          [
+            "Run",
+            ""
+          ],
+          [
+            "Mass of A",
+            "kg"
+          ],
+          [
+            "Speed of A",
+            "m/s"
+          ],
+          [
+            "Mass of B",
+            "kg"
+          ],
+          [
+            "Speed of B",
+            "m/s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            0.5,
+            1.0,
+            0.5,
+            1.0
+          ],
+          [
+            2,
+            0.5,
+            1.2,
+            1.0,
+            0.6
+          ],
+          [
+            3,
+            0.5,
+            1.5,
+            1.5,
+            "?"
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-x6-p22a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "dyn.collisions",
+          "outcome": "o3",
+          "prompt": "In run 2, what is the size of trolley A's momentum?",
+          "answer": {
+            "value": 0.6,
+            "unit": "kg m/s",
+            "tolerance": 0.02
+          },
+          "check": "0.5*1.2",
+          "hints": [
+            "Read A's mass and speed from the table.",
+            "0.50 kg and 1.2 m/s.",
+            "$0.50 \\times 1.2$.",
+            "0.60 kg m/s."
+          ],
+          "solution": "$0.50 \\times 1.2 = 0.60$ kg m/s."
+        },
+        {
+          "id": "g9-x6-p22b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "dyn.collisions",
+          "outcome": "o3",
+          "prompt": "In run 3, trolley B's speed wasn't recorded. Use conservation of momentum to find it.",
+          "answer": {
+            "value": 0.5,
+            "unit": "m/s",
+            "tolerance": 0.02
+          },
+          "check": "0.5*1.5/1.5",
+          "hints": [
+            "The two momentums are equal in size.",
+            "A: $0.50 \\times 1.5 = 0.75$ kg m/s.",
+            "B: $1.5v = 0.75$.",
+            "0.50 m/s."
+          ],
+          "solution": "$v_B = 0.75/1.5 = 0.50$ m/s."
+        }
+      ]
+    },
+    {
+      "id": "g9-x6-p23",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "dyn.collisions",
+      "outcome": "o1",
+      "prompt": "In a real test, two trolleys that couple have a total of 0.60 kg m/s just before they meet, 0.59 just after, and 0.42 two seconds later. What is the best explanation?",
+      "options": [
+        {
+          "text": "Friction, an outside force, acts all the time, but has little time to act during the hit",
+          "correct": true,
+          "feedback": "Yes: over two seconds it takes away a lot of momentum, but over a few milliseconds hardly any."
+        },
+        {
+          "text": "The law of conservation of momentum holds only for the first second after a collision",
+          "feedback": "The law has no time limit. It needs one thing: no outside force."
+        },
+        {
+          "text": "Coupling destroys a little momentum, and the coupled trolleys go on losing more of it",
+          "feedback": "Sticking together doesn't destroy momentum. Something outside takes it away.",
+          "misconception": "When a moving object hits one at rest, some momentum is always lost."
+        },
+        {
+          "text": "The light gates always read too low for objects that are heavier than one trolley alone",
+          "feedback": "A light gate times a card. The mass makes no difference to it."
+        }
+      ],
+      "hints": [
+        "What does the law need?",
+        "No outside force.",
+        "Which outside force acts on rolling trolleys?",
+        "Friction: small, but it acts for the whole two seconds."
+      ],
+      "solution": "Friction takes away little during the hit, and much more over two seconds.",
+      "day": 4
+    },
+    {
+      "id": "g9-x6-p24",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "dyn.collisions",
+      "outcome": "o1",
+      "prompt": "A ball rolls along the ground and stops. A friend says: “So momentum isn't conserved.” What would you answer?",
+      "model": "The law says that total momentum stays the same if no outside force acts. The ground pushes back on the ball with friction, which is an outside force on the ball, so the ball's own momentum can change. By Newton's third law the ball pushes the ground forwards just as hard, so the Earth gains the momentum that the ball loses. The total for the ball and the Earth together is conserved. The Earth is so heavy that its change in speed is far too small to see.",
+      "rubric": [
+        "Says the law needs no outside force.",
+        "Names friction as an outside force on the ball.",
+        "Says that the Earth gains the momentum the ball loses.",
+        "Says why we can't notice it: the Earth's mass is enormous."
+      ],
+      "hints": [
+        "When does the law apply?",
+        "Which outside force acts on the ball?",
+        "What does the ball do to the ground, by the third law?",
+        "The Earth gains what the ball loses."
+      ],
+      "solution": "Friction is an outside force on the ball. For the ball and the Earth together, the total stays the same.",
+      "day": 4
+    },
+    {
+      "id": "g9-x6-p25",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "You stand on a skateboard and throw a cricket ball (0.16 kg) as hard as you can. Estimate how fast you roll back.",
+      "answer": {
+        "value": 0.06,
+        "unit": "m/s",
+        "factor": 3
+      },
+      "hints": [
+        "Estimate how fast you can throw a ball, and your mass.",
+        "Perhaps 20 m/s, and 50 kg with the skateboard.",
+        "The ball's momentum: $0.16 \\times 20 = 3.2$ kg m/s.",
+        "$3.2/50 \\approx 0.06$ m/s."
+      ],
+      "solution": "About $0.16 \\times 20/50 \\approx 0.06$ m/s, or 6 cm each second: friction may stop you from noticing it.",
+      "day": 4
+    },
+    {
+      "id": "g9-x6-p26",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 1.0 kg trolley at 6.0 m/s hits a 2.0 kg trolley at rest. Afterwards the 2.0 kg trolley moves off at 4.0 m/s. What is the velocity of the 1.0 kg trolley? Use a minus sign if it goes back.",
+      "answer": {
+        "value": -2,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "(1*6-2*4)/1",
+      "hints": [
+        "Total before: $+6.0$ kg m/s.",
+        "The 2.0 kg trolley now has $+8.0$ kg m/s.",
+        "$6.0 = 1.0v + 8.0$.",
+        "$v = -2.0$ m/s: it bounces back."
+      ],
+      "solution": "$1.0v = 6.0 - 8.0$, so $v = -2.0$ m/s: it bounces back.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x6-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "dyn.collisions",
+      "outcome": "o1",
+      "prompt": "When is the total momentum of two objects conserved?",
+      "options": [
+        {
+          "text": "When no outside force acts on them",
+          "correct": true,
+          "feedback": "Yes: the forces between them can't change the total."
+        },
+        {
+          "text": "Only when they stick to each other",
+          "feedback": "Sticking or bouncing makes no difference."
+        },
+        {
+          "text": "Only when their masses are equal",
+          "feedback": "The law holds for any masses."
+        },
+        {
+          "text": "Whenever they touch each other",
+          "feedback": "If an outside force such as friction acts for a while, the total changes."
+        }
+      ],
+      "hints": [
+        "Which forces can't change the total?",
+        "The ones between the two objects.",
+        "Which ones can?",
+        "Outside forces, so there must be none."
+      ],
+      "solution": "When no outside force acts on them."
+    },
+    {
+      "id": "g9-x6-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 3.0 kg trolley at 4.0 m/s runs into a 1.0 kg trolley at rest and sticks to it. How fast do they move together?",
+      "answer": {
+        "value": 3,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "3*4/4",
+      "hints": [
+        "Total before: 12 kg m/s.",
+        "Total mass: 4.0 kg.",
+        "$12/4.0$.",
+        "3.0 m/s."
+      ],
+      "solution": "$v = 12/4.0 = 3.0$ m/s."
+    },
+    {
+      "id": "g9-x6-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o2",
+      "prompt": "A 0.50 kg toy car moves right at 2.0 m/s and a 0.30 kg one moves left at 1.0 m/s. They lock together. Taking right as positive, what is their velocity?",
+      "answer": {
+        "value": 0.875,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "(0.5*2-0.3*1)/0.8",
+      "hints": [
+        "Give the second car a negative momentum.",
+        "$+1.0 - 0.30 = +0.70$ kg m/s.",
+        "$0.70/0.80$.",
+        "$+0.88$ m/s: to the right."
+      ],
+      "solution": "$v = 0.70/0.80 = +0.88$ m/s."
+    },
+    {
+      "id": "g9-x6-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o3",
+      "prompt": "A 50 kg skater at rest throws a 4.0 kg ball at 10 m/s. How fast does she slide back?",
+      "answer": {
+        "value": 0.8,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "4*10/50",
+      "hints": [
+        "The total is zero before and after.",
+        "The ball has 40 kg m/s.",
+        "So she has 40 kg m/s the other way.",
+        "$40/50 = 0.80$ m/s."
+      ],
+      "solution": "$V = 40/50 = 0.80$ m/s.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          118
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "skater",
+            "at": [
+              150,
+              9
+            ],
+            "w": 54,
+            "c": 1
+          },
+          {
+            "icon": "ball",
+            "at": [
+              236,
+              62
+            ],
+            "w": 18,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                250,
+                71
+              ],
+              [
+                318,
+                71
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "10 m/s",
+            "at": "mid"
+          },
+          {
+            "text": "4.0 kg",
+            "at": [
+              236,
+              98
+            ],
+            "c": 2
+          },
+          {
+            "text": "50 kg",
+            "at": [
+              150,
+              112
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                112,
+                54
+              ],
+              [
+                66,
+                54
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "?",
+            "at": "mid",
+            "side": "right"
+          }
+        ],
+        "alt": "A 50 kilogram skater has thrown a 4.0 kilogram ball to the right at 10 metres per second; her own speed to the left is unknown.",
+        "w": 360,
+        "h": 138
+      }
+    },
+    {
+      "id": "g9-x6-e5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "dyn.collisions",
+      "outcome": "o4",
+      "prompt": "A heavy trolley runs into a light one. Which statement explains why their total momentum doesn't change?",
+      "options": [
+        {
+          "text": "The pushes are equal and opposite, and act for the same time",
+          "correct": true,
+          "feedback": "Yes: so the two changes in momentum are equal and opposite."
+        },
+        {
+          "text": "The heavy trolley pushes harder, but for a shorter time",
+          "feedback": "The two pushes are equal, and so are the times.",
+          "misconception": "In a collision, the heavier object pushes harder than it is pushed."
+        },
+        {
+          "text": "The light trolley speeds up as much as the heavy one slows",
+          "feedback": "The changes in velocity differ. It is the changes in momentum that are equal."
+        },
+        {
+          "text": "The trolleys don't push on each other if the track is smooth",
+          "feedback": "They push on each other whenever they touch."
+        }
+      ],
+      "hints": [
+        "Which law compares the two pushes?",
+        "The third: equal and opposite.",
+        "How long does each push last?",
+        "The same time, so the impulses are equal and opposite."
+      ],
+      "solution": "Equal and opposite pushes for the same time."
+    }
+  ],
+  "prediction": {
+    "control": "m2",
+    "setup": "Trolley 1 is 1 kg and rolls at 3 m/s into trolley 2, which is at rest. They stick together. At first trolley 2 is 1 kg too. You will make it three times as heavy: 3 kg.",
+    "explain": "The total momentum before is 3 kg m/s, whatever the mass of trolley 2, because trolley 2 is at rest. After the collision the same 3 kg m/s is shared by all of the mass. With 2 kg moving, $v = 1.5$ m/s; with 4 kg moving, $v = 0.75$ m/s. Doubling the total mass halves the speed.",
+    "look": "Two trolleys meet on a track and stick together. The arrows show their velocities. The bars show the momentum of each trolley and the total, before and after. Bars to the right are positive and bars to the left are negative.",
+    "question": "What happens to the velocity after the collision?",
+    "caption": "The total momentum is the same before and after, so more mass moves more slowly.",
+    "from": 1,
+    "to": 3,
+    "set": {
+      "m1": 1,
+      "u1": 3,
+      "u2": 0,
+      "bounce": 0
+    },
+    "show": [
+      "m1",
+      "u1",
+      "m2",
+      "u2"
+    ],
+    "more": [
+      {
+        "sim": "recoil",
+        "text": "A skater at rest throws a ball. Make the ball heavier, or the skater lighter, and watch the recoil."
+      },
+      {
+        "sim": "impulse",
+        "text": "Last week's net: the push that changes the momentum of one object."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "When two toy cars push each other apart, how do their speeds depend on their masses?",
+    "independent": "Mass ratio $m_B/m_A$: tape coins onto car B, from no coins to four times the mass of car A",
+    "dependent": "Speed ratio $v_A/v_B$: how far each car rolls in the same half second of film",
+    "controlled": [
+      "The same spring and the same squeeze each time",
+      "Both cars at rest before the release",
+      "The same smooth, level floor"
+    ],
+    "method": [
+      "Weigh two free-rolling toy cars, A and B. Tape coins to the lighter one until the masses match.",
+      "Lay a tape measure along the floor. Stand the cars back to back with a bent strip of card, or a clothes peg tied with thread, squeezed between them.",
+      "Film from above with a phone. Let the card spring open, or cut the thread.",
+      "Step through the film. Note how far each car goes in the half second just after they part, and divide: this is $v_A/v_B$.",
+      "Repeat three times and average. Then add coins to B so that it is 1.5, 2, 2.5, 3 and 4 times as heavy as A."
+    ],
+    "safety": "Use blunt scissors, and keep your face away from the spring. Pick up any coins that fall off.",
+    "columns": [
+      {
+        "name": "Mass of B ÷ mass of A",
+        "unit": ""
+      },
+      {
+        "name": "Speed of A ÷ speed of B",
+        "unit": ""
+      }
+    ],
+    "analysis": "Plot the speed ratio against the mass ratio. If the two momentums are equal and opposite, $m_Av_A = m_Bv_B$, so $v_A/v_B = m_B/m_A$: a straight line through the origin with a gradient of 1. Is yours a little less? Which outside force could cause that?",
+    "sample": [
+      [
+        1,
+        1.02
+      ],
+      [
+        1.5,
+        1.46
+      ],
+      [
+        2,
+        1.94
+      ],
+      [
+        2.5,
+        2.42
+      ],
+      [
+        3,
+        2.88
+      ],
+      [
+        4,
+        3.82
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        124
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "toycar",
+          "at": [
+            128,
+            9
+          ],
+          "w": 64,
+          "c": 1
+        },
+        {
+          "icon": "toycar",
+          "at": [
+            220,
+            9
+          ],
+          "w": 64,
+          "c": 2,
+          "flip": true
+        },
+        {
+          "line": [
+            [
+              160,
+              14
+            ],
+            [
+              168,
+              34
+            ],
+            [
+              174,
+              14
+            ],
+            [
+              180,
+              34
+            ],
+            [
+              188,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 3
+        },
+        {
+          "text": "A",
+          "at": [
+            128,
+            52
+          ],
+          "c": 1
+        },
+        {
+          "text": "B",
+          "at": [
+            220,
+            76
+          ],
+          "c": 2
+        },
+        {
+          "icon": "coin",
+          "at": [
+            208,
+            39
+          ],
+          "w": 16,
+          "c": 2
+        },
+        {
+          "icon": "coin",
+          "at": [
+            208,
+            45
+          ],
+          "w": 16,
+          "c": 2
+        },
+        {
+          "icon": "coin",
+          "at": [
+            230,
+            39
+          ],
+          "w": 16,
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              94,
+              24
+            ],
+            [
+              44,
+              24
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              254,
+              24
+            ],
+            [
+              304,
+              24
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "bent card",
+          "at": [
+            174,
+            104
+          ],
+          "c": 3
+        },
+        {
+          "line": [
+            [
+              174,
+              92
+            ],
+            [
+              174,
+              40
+            ]
+          ],
+          "c": 3,
+          "w": 1.5,
+          "dash": true
+        },
+        {
+          "text": "coins",
+          "at": [
+            262,
+            52
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "Two toy cars stand back to back with a bent strip of card squeezed between them. Coins are taped to car B. Arrows show the cars moving apart.",
+      "w": 360,
+      "h": 144
+    }
+  },
+  "vocabulary": [
+    [
+      "Conservation of momentum",
+      "If no outside force acts, total momentum stays the same."
+    ],
+    [
+      "Collision",
+      "A short, strong push between two objects that meet."
+    ],
+    [
+      "Recoil",
+      "The backward movement of whatever throws or fires something."
+    ],
+    [
+      "Outside force",
+      "A force on the objects from something that isn't one of them, such as friction."
+    ],
+    [
+      "Total momentum",
+      "All the momentums added, with + for one direction and − for the other."
+    ],
+    [
+      "Couple",
+      "To join together and move as one."
+    ]
+  ],
+  "judge": {
+    "situation": "A moving van hits a parked scooter. The scooter shoots forwards, and the van slows a little.",
+    "a": "Nikhil: “The van pushed harder than the scooter did, so the scooter got more momentum than the van lost.”",
+    "b": "Farah: “They pushed each other equally hard, for the same time. The scooter gained exactly the momentum that the van lost. It is lighter, so its velocity changed more.”",
+    "better": "b",
+    "why": "Farah is right. The two pushes are a third-law pair, equal and opposite, and they last the same time. So the changes in momentum are equal in size. The same change in momentum is a big change in velocity for a light scooter and a small one for a heavy van.",
+    "misconception": "In a collision, the heavier object pushes harder than it is pushed."
+  },
+  "puzzle": {
+    "question": "You stand on frictionless ice, 20 m from the shore, with a 4.0 kg school bag. Your own mass is 56 kg. You can throw the bag at 7.0 m/s. Which way should you throw it, and how long will you take to reach the shore? Name two things that would get you there sooner.",
+    "approach": "Throw the bag straight away from the shore. $56V = 4.0 \\times 7.0 = 28$, so $V = 0.50$ m/s, and 20 m takes 40 s. You need more momentum the other way, so throw something faster, or throw more mass: your shoes and jacket too. Twice the momentum thrown away means twice the speed and half the time. A rocket does both: it throws out a great deal of gas, as fast as it possibly can.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        380,
+        128
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            0,
+            380,
+            12
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "icon": "person",
+          "at": [
+            196,
+            12
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "icon": "box",
+          "at": [
+            292,
+            56
+          ],
+          "w": 22,
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              306,
+              66
+            ],
+            [
+              360,
+              66
+            ]
+          ],
+          "c": 2,
+          "w": 3,
+          "label": "7.0 m/s",
+          "at": "mid"
+        },
+        {
+          "text": "4.0 kg",
+          "at": [
+            292,
+            98
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              170,
+              66
+            ],
+            [
+              128,
+              66
+            ]
+          ],
+          "c": 1,
+          "w": 3,
+          "label": "?",
+          "at": "mid",
+          "side": "right"
+        },
+        {
+          "text": "56 kg",
+          "at": [
+            196,
+            118
+          ],
+          "c": 1
+        },
+        {
+          "icon": "tree",
+          "at": [
+            28,
+            12
+          ],
+          "w": 52,
+          "c": 1
+        },
+        {
+          "text": "shore",
+          "at": [
+            28,
+            96
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              115.0,
+              26.0
+            ],
+            [
+              60,
+              26
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              115.0,
+              26.0
+            ],
+            [
+              170,
+              26
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "20 m",
+          "at": [
+            115.0,
+            40.0
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A person on the ice has thrown a 4 kilogram bag away from the shore at 7 metres per second and slides towards the shore, 20 metres away.",
+      "w": 400,
+      "h": 148
+    }
+  },
+  "talk": {
+    "ask": "If you jump off a small boat onto the bank, what happens to the boat?",
+    "listen": "It moves the other way. You both start at rest, so your momentum one way is matched by the boat's the other way."
+  },
+  "toolkit": {
+    "skill": "Repeat readings and averages",
+    "text": "Push the cars apart at least three times for each mass and average the results. If one run is clearly different and you know why, such as a wheel that caught, leave it out and say so. If you don't know why, do more runs."
+  }
+}

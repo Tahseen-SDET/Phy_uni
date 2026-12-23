@@ -2,19 +2,21 @@
 // starting week (J2, J3). Pure functions.
 
 // The first unfinished class from the starting week on, passing over weeks the learner has tested out of or skipped.
-// When the rest of the year is done, earlier unfinished weeks come up.
-export function nextClass({ isDone, start = 1, skip = new Set(), weeks = 36 }) {
-  const order = Array.from({ length: weeks }, (_, i) => i + 1);
-  for (const list of [order.filter(w => w >= start), order.filter(w => w < start)])
+// When the rest of the year is done, earlier unfinished weeks come up. `order` is the learner's path, a list of week
+// numbers (1 to 36 when left out); `start` is one of them.
+export function nextClass({ isDone, start = 1, skip = new Set(), order = Array.from({ length: 36 }, (_, i) => i + 1) }) {
+  const from = Math.max(0, order.indexOf(start));
+  for (const list of [order.slice(from), order.slice(0, from)])
     for (const w of list) if (!skip.has(w)) for (let d = 1; d <= 5; d++) if (!isDone(w, d)) return { week: w, day: d };
   return null;
 }
 export const firstOpenDay = (isDone, w) => [1, 2, 3, 4, 5].find(d => !isDone(w, d)) || 1;
 
-// unit = { number, weeks: [{ week }] }. A week counts as covered when its five days are done, or it was tested out or skipped.
-export function unitProgress(unit, { isDone, skip = new Set(), tested = false, now }) {
-  const weeks = unit.weeks.map(x => { const n = [1, 2, 3, 4, 5].filter(d => isDone(x.week, d)).length; return { ...x, done: n, covered: n === 5 || skip.has(x.week) }; });
-  const done = weeks.reduce((n, w) => n + w.done, 0), total = weeks.length * 5, finished = weeks.every(w => w.covered);
+// unit = { number, weeks: [{ week }] }. A week counts as covered when its five days are done, or it was tested out or
+// skipped. Weeks still being written (`waiting`) are not counted.
+export function unitProgress(unit, { isDone, skip = new Set(), waiting = new Set(), tested = false, now }) {
+  const weeks = unit.weeks.map(x => { const n = [1, 2, 3, 4, 5].filter(d => isDone(x.week, d)).length; return { ...x, done: n, covered: n === 5 || skip.has(x.week), waiting: waiting.has(x.week) }; });
+  const taught = weeks.filter(w => !w.waiting), done = taught.reduce((n, w) => n + w.done, 0), total = taught.length * 5, finished = taught.length > 0 && taught.every(w => w.covered);
   const state = tested ? 'tested' : finished ? 'done' : weeks.some(w => w.week === now) ? 'now' : done ? 'started' : 'todo';
   return { weeks, done, total, finished: tested || finished, state };
 }

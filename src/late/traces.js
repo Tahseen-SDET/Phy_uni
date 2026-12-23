@@ -4,6 +4,8 @@
 import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './scenes5.js';
 import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
+import { netAt, crash, crashAt, kickback, throwAt } from './scenes8.js';
+
 const loop = (t, T) => [t % T, Math.floor(t / T)];
 const PI = Math.PI;
 export const TRACES = {
@@ -32,6 +34,9 @@ export const TRACES = {
   melting: { name: 'Temperature', unit: '°C', f: (p, t) => [heatCurve(p, meltAt(p, t || 0.001)), Math.floor(t / 16 / 1.12)] },
   expansion: { name: 'Extra length of the rail', unit: 'mm', f: (p, t) => { const [u, n] = loop(t, 7), q = Math.max(0, Math.min(1, u / 3.2)); return [p.alpha * p.length * p.rise / 1000 * q * q * (3 - 2 * q), n]; } },
   mixing: { name: 'Temperature of the hot water', unit: '°C', f: (p, t) => { const [u, n] = loop(t, 9), T = mixT(p); return [T + (p.t1 - T) * Math.exp(-Math.max(0, u - 1.4) / 1.4), n]; } },
+  impulse: { name: 'Speed of the ball', unit: 'm/s', f: (p, t) => { const s = netAt(p, t); return [s.v, s.run]; } },
+  collide: { name: 'Velocity of trolley 2', unit: 'm/s', f: (p, t) => { const c = crash(p), s = crashAt(p, t); return [s.after ? c.v2 : p.u2, s.run]; }, jumps: true },
+  recoil: { name: 'Speed of the skater', unit: 'm/s', f: (p, t) => { const s = throwAt(t); return [s.thrown ? kickback(p) : 0, s.run]; }, jumps: true },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
