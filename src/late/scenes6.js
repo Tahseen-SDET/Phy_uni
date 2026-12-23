@@ -179,7 +179,7 @@ export const lever = twoPanels('lever', {
     rect(g, 10, 212, 420, 8, '#a6bbd2', 4); shape2(g, [[fx, fy + 5], [fx - 26, 212], [fx + 26, 212]], GROUND); say(g, 'fulcrum', fx + 32, 200, muted, 'left', 12.5, '750');
     line(g, lx, ly, rx, ry, '#c89d6a', 11); rect(g, lx - 27, ly - 52, 54, 46, '#6c83eb', 8); say(g, p.load + ' N', lx, ly - 29, '#ffffff', 'center', 14, '900'); say(g, 'load', lx, ly - 64, BLUE, 'center');
     arrow(g, rx, ry - 10 - el, rx, ry - 8, orange, 6); say(g, `effort ${E.toFixed(1)} N`, Math.min(rx, 384), ry - 24 - el, INK2, 'center', 13.5, '850');
-    span(g, fx - p.loadArm * S, 246, fx, 246, `${p.loadArm.toFixed(1)} m`, BLUE, 16); span(g, fx, 246, fx + p.effortArm * S, 246, `${p.effortArm.toFixed(1)} m`, INK2, 16); say(g, 'load arm', fx - p.loadArm * S / 2, 280, BLUE, 'center', 12.5); say(g, 'effort arm', Math.max(fx + 34, fx + p.effortArm * S / 2), 280, INK2, 'center', 12.5);
+    span(g, fx - p.loadArm * S, 246, fx, 246, `${p.loadArm.toFixed(1)} m`, BLUE, 16); span(g, fx, 246, fx + p.effortArm * S, 246, `${p.effortArm.toFixed(1)} m`, INK2, 16); say(g, 'load arm', Math.min(fx - 34, fx - p.loadArm * S / 2), 280, BLUE, 'center', 12.5); say(g, 'effort arm', Math.max(fx + 41, fx + p.effortArm * S / 2), 280, INK2, 'center', 12.5);
   },
   b(g, p) {
     const f = a => p.load * p.loadArm / a, E = f(p.effortArm), top = Math.min(f(0.2), Math.max(3 * p.load, E * 1.1)), ys = ticks(top), ym = ys[ys.length - 1], [X, Y] = axes(g, [46, 40, 370, 210], [0, 0.4, 0.8, 1.2, 1.6], ys, 'effort arm (m)', 'effort needed (N)');

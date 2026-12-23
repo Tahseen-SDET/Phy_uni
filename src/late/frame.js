@@ -40,10 +40,24 @@ export const fmt = (n, d) => (d === undefined ? String(Number(Number(n).toPrecis
 //   chips  (p, t) => [[long, short, colour]…]  the values along the top
 //   msg    (p, t) => text, or [text, true] when the week's caption must not replace it
 export const BOX = [440, 296];
+// Devices draw words in their own fonts, some wider than others. In a panel, a line too long for the space between its
+// starting point and the panel's edge is drawn a little narrower instead of being cut off.
+function fitWords(g) {
+  const own = Object.prototype.hasOwnProperty.call(g, 'fillText') ? g.fillText : null, draw = own || CanvasRenderingContext2D.prototype.fillText, B = g.getTransform();
+  g.fillText = (s, x, y) => {
+    const T = g.getTransform(), k = T.a / B.a; let max;
+    if (Math.abs(T.b) < 1e-6 && k > 0) {
+      const X = (T.a * x + T.e - B.e) / B.a, w = g.measureText(s).width * k, room = g.textAlign === 'center' ? 2 * Math.min(X - 4, BOX[0] - 4 - X) : g.textAlign === 'right' ? X - 4 : BOX[0] - 4 - X;
+      if (w > room && room > w * 0.6) max = room / k;
+    }
+    if (max) draw.call(g, s, x, y, max); else draw.call(g, s, x, y);
+  };
+  return () => { if (own) g.fillText = own; else delete g.fillText; };
+}
 export function twoPanels(sim, S) {
   const panel = (g, x, y, draw, p, t) => {
     rect(g, x, y, BOX[0], BOX[1], '#ffffffb8', 12);
-    g.save(); g.beginPath(); g.rect(x, y, BOX[0], BOX[1]); g.clip(); g.translate(x, y); draw(g, p, t); g.restore();
+    g.save(); g.beginPath(); g.rect(x, y, BOX[0], BOX[1]); g.clip(); g.translate(x, y); const undo = fitWords(g); draw(g, p, t); undo(); g.restore();
   };
   return (canvas, t) => {
     const p = values(sim), chips = S.chips(p, t), rows = chips.length > 3 ? 2 : 1, h = 754 + (rows - 1) * 34;

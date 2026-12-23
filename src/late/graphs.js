@@ -24,14 +24,14 @@ export function motionGraphs(g,t,L=GRAPHS_WIDE){
  // the two graphs
  const panel=([gx,gy,gw,gh],f,rng,title)=>{const X=s=>gx+s/T*gw,Y=v=>gy-(v-rng[0])/(rng[1]-rng[0])*gh;rect(g,gx,gy-gh,gw,gh,'#f7faff');for(let i=0;i<=4;i++){const v=rng[0]+(rng[1]-rng[0])*i/4;line(g,gx,Y(v),gx+gw,Y(v),v===0?'#8a9bb8':'#dce8f8',v===0?2:1);text(g,sg(v),gx-8,Y(v),fs,muted,'750','right')}for(let i=0;i<=T;i++){line(g,X(i),gy,X(i),gy-gh,i?'#dce8f8':'#8a9bb8',i?1:2);text(g,i,X(i),gy+13,fs,muted,'750','center')}text(g,'time (s)',gx+gw*L.timeAt,gy+13,fs,muted,'800',L.phone?'center':'left');text(g,title,gx,gy-gh-13,fs+1,ink,'850','left');return[X,Y]};
  const note=([gx,gy,gw,gh],t2,c)=>text(g,t2,gx+gw,gy-gh-13,fs+1,c,'850','right');
- const rel=ob?' seen by the jogger':'',tz=turn(u-ob),[X1,Y1]=panel(L.one,xr,scale(ext(xr,tz),[20,40,80]),`Position${rel} (m)`),[X2,Y2]=panel(L.two,vr,scale(ext(vr,[]),[12,24]),`Velocity${rel} (m/s)`);
+ const rel=ob?' seen by jogger':'',tz=turn(u-ob),[X1,Y1]=panel(L.one,xr,scale(ext(xr,tz),[20,40,80]),`Position${rel} (m)`),[X2,Y2]=panel(L.two,vr,scale(ext(vr,[]),[12,24]),`Velocity${rel} (m/s)`);
  const pts=[];for(let i=0;i<=60;i++)pts.push([X1(tau*i/60),Y1(xr(tau*i/60))]);path(g,pts,blue,4);
  g.save();g.beginPath();g.rect(L.one[0],L.one[1]-L.one[3]-2,L.one[2],L.one[3]+4);g.clip();path(g,[[X1(tau-0.7),Y1(xr(tau)-0.7*vn)],[X1(tau+0.7),Y1(xr(tau)+0.7*vn)]],orange,2.5,[6,5]);g.restore();
  circ(g,X1(tau),Y1(xr(tau)),6,blue);note(L.one,`gradient = ${sg(vn,1)} m/s`,'#b5562a');
  const tc=tz.length&&tz[0]<tau?tz[0]:null;let pos=0,neg=0;
  for(const [a0,b0] of tc===null?[[0,tau]]:[[0,tc],[tc,tau]]){const A=(vr(a0)+vr(b0))/2*(b0-a0);if(Math.abs(A)<1e-6)continue;if(A>0)pos+=A;else neg-=A;g.beginPath();g.moveTo(X2(a0),Y2(0));g.lineTo(X2(a0),Y2(vr(a0)));g.lineTo(X2(b0),Y2(vr(b0)));g.lineTo(X2(b0),Y2(0));g.closePath();g.fillStyle=A>0?'rgba(128,85,196,0.22)':'rgba(237,150,96,0.34)';g.fill()}
  path(g,[[X2(0),Y2(vr(0))],[X2(tau),Y2(vn)]],purple,4);circ(g,X2(tau),Y2(vn),6,purple);
- note(L.two,!ob&&pos>0.05&&neg>0.05?`area = ${pos.toFixed(1)} − ${neg.toFixed(1)} = ${sg(pos-neg,1)} m`:`shaded area = ${sg(pos-neg,1)} m`,'#6a4fb0');
+ note(L.two,!ob&&pos>0.05&&neg>0.05?`area = ${pos.toFixed(1)} − ${neg.toFixed(1)} = ${sg(pos-neg,1)} m`:`${ob?'':'shaded '}area = ${sg(pos-neg,1)} m`,'#6a4fb0');
  // the values, and the line under the model
  let px=L.phone?14:40;const chip=(long,short,c)=>{px+=(L.phone?8:12)+pill(g,L.phone?short:long,px,L.phone?70:102,c)};
  chip(`Time ${tau.toFixed(1)} s`,`${tau.toFixed(1)} s`,'#fff4d6');chip(`Starting velocity ${sg(u)} m/s`,`Start ${sg(u)} m/s`,'#e7f0ff');chip(ac?`Acceleration ${sg(ac)} m/s²`:'Acceleration 0: steady velocity',`Accel. ${sg(ac)} m/s²`,'#f1ecfb');if(ob)chip(`Jogger ${sg(ob)} m/s`,`Jogger ${sg(ob)} m/s`,'#e0faf2');

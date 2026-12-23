@@ -24,8 +24,9 @@ SWEEP = """sim=>{const out=[],rows=SIM_CONTROLS[sim],base=Object.fromEntries(row
 MOVES = """sim=>{state.playing=false;const c=document.querySelector('#simCanvas'),shot=t=>{state.time=t;drawScene(c,sim,t);return c.toDataURL()};const a=shot(1),b=shot(1.37),d=shot(2.9);return a!==b||a!==d}"""
 # Every label an animation writes, at both ends and the quarters of each slider and at five moments: none may overlap another, leave
 # the picture or say NaN, in the wide drawing (960 px) or the tall one for phones (330 px).
-LABELS = r"""W=>{const P=CanvasRenderingContext2D.prototype,real=P.fillText,out={},clean=s=>s.replace(/[\d.\u2212-]+/g,'#');let L=[];
-  P.fillText=function(s,x,y,...r){real.call(this,s,x,y,...r);if(!String(s).trim())return;const t=this.getTransform(),w=this.measureText(s).width,h=parseFloat(/([\d.]+)px/.exec(this.font)[1])*.74,al=this.textAlign,b=this.textBaseline,
+LABELS = r"""([W,family])=>{const P=CanvasRenderingContext2D.prototype,real=P.fillText,F=Object.getOwnPropertyDescriptor(P,'font'),out={},clean=s=>s.replace(/[\d.\u2212-]+/g,'#');let L=[];
+  if(family)Object.defineProperty(P,'font',{configurable:true,get(){return F.get.call(this)},set(v){F.set.call(this,String(v).replace(/px .*/,'px '+family))}});
+  P.fillText=function(s,x,y,...r){real.call(this,s,x,y,...r);if(!String(s).trim())return;const t=this.getTransform(),w=Math.min(this.measureText(s).width,r[0]||1e9),h=parseFloat(/([\d.]+)px/.exec(this.font)[1])*.74,al=this.textAlign,b=this.textBaseline,
     x0=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x,y0=b==='middle'?y-h/2:b==='top'?y:y-h,q=[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]].map(([a,c])=>[t.a*a+t.c*c+t.e,t.b*a+t.d*c+t.f]),X=q.map(c=>c[0]),Y=q.map(c=>c[1]);
     L.push({s:String(s),x:Math.min(...X),y:Math.min(...Y),r:Math.max(...X),b:Math.max(...Y),W:this.canvas.width,H:this.canvas.height})};
   try{for(const sim of SIM_IDS){const C=SIM_CONTROLS[sim],base=Object.fromEntries(C.map(r=>[r[0],r[4]])),sets=[base];
@@ -33,7 +34,7 @@ LABELS = r"""W=>{const P=CanvasRenderingContext2D.prototype,real=P.fillText,out=
     for(const p of sets)for(const t of [0,.03,1.5,4,7]){state.params={...p};L=[];const c=document.createElement('canvas');c.width=960;c.height=480;c.style.cssText=`width:${W}px;aspect-ratio:2/1;height:auto`;document.body.appendChild(c);drawScene(c,sim,t);c.remove();
       const k=L.length?L[0].W/(W===960?960:480):1,say=m=>{(out[sim]=out[sim]||{})[m]=JSON.stringify(p)+' t='+t};
       L.forEach((a,i)=>{if(/NaN|undefined|Infinity/.test(a.s))say('not a number: '+a.s);if(a.x<-2||a.y<-2||a.r>a.W+2||a.b>a.H+2)say('outside: '+clean(a.s));for(const b of L.slice(i+1))if(Math.min(a.r,b.r)-Math.max(a.x,b.x)>3*k&&Math.min(a.b,b.b)-Math.max(a.y,b.y)>3*k)say(clean(a.s)+' | '+clean(b.s))})}}}
-  finally{P.fillText=real;state.params={}}return out}"""
+  finally{P.fillText=real;Object.defineProperty(P,'font',F);state.params={}}return out}"""
 SET = """([k,v])=>{const i=document.querySelector(`.view.active .sim-shell [data-param="${k}"], #view-${state.view} .sim-shell [data-param="${k}"]`);if(i.type==='checkbox')i.checked=!!v;else i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}"""
 
 with sync_playwright() as pw:
@@ -67,7 +68,8 @@ with sync_playwright() as pw:
     check(not still, f'slow motion and single steps are offered exactly where the picture moves {still}')
     check(not silent, f'every animation is described in words on the page {silent}')
     for w in (960, 330):
-        r = pg.evaluate(LABELS, w); check(not r, f'no label overlaps another or leaves the picture, {w} px wide {r}')
+        for family in ('', "'DejaVu Sans', Verdana, sans-serif"):   # the page's own font, and a wide one: learners' devices use theirs
+            r = pg.evaluate(LABELS, [w, family]); check(not r, f'no label overlaps another or leaves the picture, {w} px wide{" in a wide font" if family else ""} {r}')
     check(not norow, f'a reading can be recorded from every animation {norow}')
     check(pg.get_attribute('#simCanvas', 'aria-describedby') == 'simState', 'the picture points to its description')
 
