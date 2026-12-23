@@ -40,7 +40,129 @@
   ],
   "hook": {
     "question": "Two workers must load a 1200 N barrel onto a lorry 1.0 m high. They can't lift it, so they roll it up a plank 4.0 m long. How does the plank help, and what does it cost them?",
-    "reveal": "Lifting the barrel straight up takes a 1200 N force through 1.0 m: 1200 J of work. Up a smooth 4.0 m plank they need only $1200/4 = 300$ N, but they must push it four times as far. The work against gravity is the same; the plank just spreads it over a longer distance with a smaller force."
+    "reveal": "Lifting the barrel straight up takes a 1200 N force through 1.0 m: 1200 J of work. Up a smooth 4.0 m plank they need only $1200/4 = 300$ N, but they must push it four times as far. The work against gravity is the same; the plank just spreads it over a longer distance with a smaller force.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "lorry",
+          "at": [
+            276,
+            9
+          ],
+          "w": 126,
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              40,
+              10
+            ],
+            [
+              216,
+              48
+            ]
+          ],
+          "c": 4,
+          "w": 6
+        },
+        {
+          "icon": "barrel",
+          "at": [
+            150,
+            36
+          ],
+          "w": 42,
+          "c": 1
+        },
+        {
+          "icon": "pusher",
+          "at": [
+            92,
+            16
+          ],
+          "w": 40,
+          "c": 2
+        },
+        {
+          "icon": "pusher",
+          "at": [
+            62,
+            10
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              137.0,
+              116.0
+            ],
+            [
+              60,
+              116
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              137.0,
+              116.0
+            ],
+            [
+              214,
+              116
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "plank 4.0 m",
+          "at": [
+            137.0,
+            123.0
+          ],
+          "c": 3
+        },
+        {
+          "text": "1.0 m up",
+          "at": [
+            306,
+            84
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "Two workers roll a barrel up a plank onto a lorry.",
+      "w": 360,
+      "h": 150
+    }
   },
   "coreIdea": "Every simple machine trades force for distance. A **single fixed pulley** only changes the direction of the effort. A **single movable pulley** halves the effort, but you pull twice as much rope. A pulley system with $n$ supporting strands needs an ideal effort of load ÷ $n$, pulled through $n$ metres for each metre the load rises. A smooth **ramp** of length $L$ and height $h$ needs an effort of weight × $h/L$. Friction makes every real machine less than 100% efficient.",
   "explanation": [
@@ -92,57 +214,66 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -6.2,
-          -2.6,
-          6.2,
-          3.2
+          0,
+          0,
+          320,
+          204
         ],
         "items": [
           {
             "line": [
               [
-                -5.6,
-                2.8
+                26,
+                196
               ],
               [
-                -1.6,
-                2.8
+                150,
+                196
               ]
             ],
             "c": 4,
-            "w": 4
+            "w": 5
           },
           {
             "line": [
               [
-                -3.6,
-                2.8
+                86,
+                194
               ],
               [
-                -3.6,
-                2.1
+                86,
+                158
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 2.5
           },
           {
             "circle": [
-              -3.6,
-              1.6,
-              0.5
+              86,
+              158,
+              14
             ],
-            "c": 4
+            "c": 4,
+            "fill": true
+          },
+          {
+            "dot": [
+              86,
+              158
+            ],
+            "c": 4,
+            "r": 3
           },
           {
             "line": [
               [
-                -4.1,
-                1.6
+                72,
+                158
               ],
               [
-                -4.1,
-                -0.9
+                72,
+                86
               ]
             ],
             "c": 4,
@@ -151,75 +282,88 @@
           {
             "line": [
               [
-                -3.1,
-                1.6
+                100,
+                158
               ],
               [
-                -3.1,
-                -0.6
+                100,
+                108
               ]
             ],
             "c": 4,
             "w": 2
           },
           {
-            "box": [
-              -4.7,
-              -1.9,
-              1.2,
-              1.0
+            "icon": "weight",
+            "at": [
+              69,
+              42
             ],
-            "c": 1,
-            "fill": true,
-            "label": "load"
+            "w": 38,
+            "c": 1
+          },
+          {
+            "text": "load",
+            "at": [
+              30,
+              56
+            ],
+            "c": 1
           },
           {
             "arrow": [
               [
-                -3.1,
-                -0.6
+                100,
+                112
               ],
               [
-                -3.1,
-                -1.9
+                100,
+                58
               ]
             ],
             "c": 2,
-            "label": "effort",
-            "at": "mid",
-            "dx": 52
+            "w": 3
+          },
+          {
+            "text": "effort",
+            "at": [
+              110,
+              80
+            ],
+            "c": 2,
+            "anchor": "start"
           },
           {
             "text": "fixed",
             "at": [
-              -3.6,
-              -2.4
+              86,
+              12
             ],
             "c": 4
           },
           {
             "line": [
               [
-                1.4,
-                2.8
+                196,
+                196
               ],
               [
-                5.6,
-                2.8
+                260,
+                196
               ]
             ],
             "c": 4,
-            "w": 4
+            "w": 5
           },
           {
             "line": [
               [
-                2.4,
-                2.8
+                228,
+                194
               ],
               [
-                2.4,
-                0.5
+                228,
+                108
               ]
             ],
             "c": 4,
@@ -227,21 +371,30 @@
           },
           {
             "circle": [
-              2.9,
-              0.5,
-              0.5
+              242,
+              108,
+              14
             ],
-            "c": 4
+            "c": 4,
+            "fill": true
+          },
+          {
+            "dot": [
+              242,
+              108
+            ],
+            "c": 4,
+            "r": 3
           },
           {
             "line": [
               [
-                3.4,
-                0.5
+                256,
+                108
               ],
               [
-                3.4,
-                1.6
+                256,
+                140
               ]
             ],
             "c": 4,
@@ -250,57 +403,71 @@
           {
             "arrow": [
               [
-                3.4,
-                1.6
+                256,
+                136
               ],
               [
-                3.4,
-                2.5
+                256,
+                188
               ]
             ],
             "c": 2,
-            "label": "effort",
-            "at": "mid",
-            "dx": 52
+            "w": 3
+          },
+          {
+            "text": "effort",
+            "at": [
+              266,
+              156
+            ],
+            "c": 2,
+            "anchor": "start"
           },
           {
             "line": [
               [
-                2.9,
-                0.0
+                242,
+                108
               ],
               [
-                2.9,
-                -0.6
+                242,
+                82
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 2.5
           },
           {
-            "box": [
-              2.3,
-              -1.6,
-              1.2,
-              1.0
+            "icon": "weight",
+            "at": [
+              239,
+              40
+            ],
+            "w": 38,
+            "c": 1
+          },
+          {
+            "text": "load",
+            "at": [
+              270,
+              54
             ],
             "c": 1,
-            "fill": true,
-            "label": "load"
+            "anchor": "start"
           },
           {
             "text": "movable",
             "at": [
-              2.9,
-              -2.4
+              242,
+              12
             ],
             "c": 4
           }
         ],
-        "alt": "Left: a fixed pulley hanging from a beam, with the load on one end of the rope and the effort pulling down on the other. Right: a movable pulley hanging in a loop of rope fixed to the beam at one end, with the load hanging below it and the effort pulling up on the other end.",
+        "alt": "Left: a fixed pulley wheel hanging from a beam, with the load on one end of the rope and the effort pulling down on the other. Right: a movable pulley wheel in a loop of rope fixed to the beam at one end, with the load hanging below it and the effort pulling up on the other end.",
         "caption": "Fixed: effort = load, in a handier direction. Movable: two strands share the load, so effort = half the load.",
-        "w": 330,
-        "h": 160
+        "w": 340,
+        "h": 224
       }
     },
     {
@@ -309,138 +476,193 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -3.4,
-          -3.2,
-          3.8,
-          3.4
+          0,
+          0,
+          280,
+          236
         ],
         "items": [
           {
             "line": [
               [
-                -2.4,
-                3.0
+                60,
+                230
               ],
               [
-                2.4,
-                3.0
+                230,
+                230
               ]
             ],
             "c": 4,
-            "w": 4
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                142,
+                228
+              ],
+              [
+                142,
+                206
+              ]
+            ],
+            "c": 4,
+            "w": 3
           },
           {
             "box": [
-              -1.4,
-              1.8,
-              2.8,
-              0.9
-            ],
-            "c": 4
-          },
-          {
-            "line": [
-              [
-                -1.05,
-                1.8
-              ],
-              [
-                -1.05,
-                -0.4
-              ]
+              90,
+              168,
+              116,
+              38
             ],
             "c": 4,
-            "w": 2
-          },
-          {
-            "line": [
-              [
-                -0.35,
-                1.8
-              ],
-              [
-                -0.35,
-                -0.4
-              ]
-            ],
-            "c": 4,
-            "w": 2
-          },
-          {
-            "line": [
-              [
-                0.35,
-                1.8
-              ],
-              [
-                0.35,
-                -0.4
-              ]
-            ],
-            "c": 4,
-            "w": 2
-          },
-          {
-            "line": [
-              [
-                1.05,
-                1.8
-              ],
-              [
-                1.05,
-                -0.4
-              ]
-            ],
-            "c": 4,
-            "w": 2
+            "fill": true
           },
           {
             "box": [
-              -1.4,
-              -1.2,
-              2.8,
-              0.8
-            ],
-            "c": 4
-          },
-          {
-            "line": [
-              [
-                0,
-                -1.2
-              ],
-              [
-                0,
-                -1.6
-              ]
+              94,
+              78,
+              84,
+              36
             ],
             "c": 4,
-            "w": 2
+            "fill": true
           },
           {
-            "box": [
-              -0.8,
-              -2.8,
-              1.6,
-              1.2
+            "circle": [
+              136,
+              186,
+              12
             ],
             "c": 1,
-            "fill": true,
-            "label": "load"
+            "fill": true
+          },
+          {
+            "dot": [
+              136,
+              186
+            ],
+            "c": 1,
+            "r": 3
+          },
+          {
+            "circle": [
+              184,
+              186,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "dot": [
+              184,
+              186
+            ],
+            "c": 1,
+            "r": 3
+          },
+          {
+            "circle": [
+              112,
+              98,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "dot": [
+              112,
+              98
+            ],
+            "c": 1,
+            "r": 3
+          },
+          {
+            "circle": [
+              160,
+              98,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "dot": [
+              160,
+              98
+            ],
+            "c": 1,
+            "r": 3
           },
           {
             "line": [
               [
-                1.4,
-                2.25
+                100,
+                168
               ],
               [
-                2.5,
-                2.25
+                100,
+                98
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                124,
+                186
               ],
               [
-                2.5,
-                0.2
+                124,
+                98
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                148,
+                186
+              ],
+              [
+                148,
+                98
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                172,
+                186
+              ],
+              [
+                172,
+                98
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                196,
+                186
+              ],
+              [
+                196,
+                104
               ]
             ],
             "c": 2,
@@ -449,32 +671,108 @@
           {
             "arrow": [
               [
-                2.5,
-                0.2
+                196,
+                108
               ],
               [
-                2.5,
-                -0.9
+                196,
+                50
               ]
             ],
             "c": 2,
-            "label": "effort",
-            "at": "end",
-            "dx": 10
+            "w": 3
+          },
+          {
+            "text": "effort",
+            "at": [
+              206,
+              72
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                136,
+                78
+              ],
+              [
+                136,
+                58
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "crate",
+            "at": [
+              136,
+              8
+            ],
+            "w": 56,
+            "c": 1
+          },
+          {
+            "text": "load",
+            "at": [
+              98,
+              26
+            ],
+            "c": 1,
+            "anchor": "end"
+          },
+          {
+            "text": "1",
+            "at": [
+              107,
+              138
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "text": "2",
+            "at": [
+              131,
+              138
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "text": "3",
+            "at": [
+              155,
+              138
+            ],
+            "c": 4,
+            "size": 11
+          },
+          {
+            "text": "4",
+            "at": [
+              179,
+              138
+            ],
+            "c": 4,
+            "size": 11
           },
           {
             "text": "4 strands",
             "at": [
-              -2.9,
-              0.7
+              88,
+              138
             ],
-            "c": 4
+            "c": 4,
+            "anchor": "end"
           }
         ],
-        "alt": "A block and tackle: a fixed block under a beam and a moving block above the load, joined by four vertical strands of rope. A fifth length of rope leaves the top block and runs down to the effort.",
+        "alt": "A block and tackle. A fixed block with two wheels hangs from a beam and a moving block with two wheels carries the load. One rope runs from the fixed block round all four wheels in turn, making four strands, and then down to the effort.",
         "caption": "Four strands hold the moving block, so the ideal effort is a quarter of the load.",
-        "w": 240,
-        "h": 210
+        "w": 300,
+        "h": 256
       }
     },
     {
@@ -504,8 +802,8 @@
         "figure": {
           "type": "diagram",
           "view": [
-            -0.6,
-            -0.6,
+            -0.4,
+            -0.5,
             7.0,
             3.0
           ],
@@ -533,33 +831,33 @@
               "w": 2
             },
             {
-              "circle": [
-                "=0.5*L-0.3*h/sqrt(L*L+h*h)",
-                "=0.5*h+0.3*L/sqrt(L*L+h*h)",
-                0.3
+              "icon": "barrel",
+              "at": [
+                "=0.5*L-0.36*h/sqrt(L*L+h*h)",
+                "=0.5*h+0.36*L/sqrt(L*L+h*h)"
               ],
-              "c": 1
+              "w": 0.7,
+              "mid": true
             },
             {
               "arrow": [
                 [
-                  "=0.5*L+0.3*L/sqrt(L*L+h*h)",
-                  "=0.5*h+0.3*h/sqrt(L*L+h*h)"
+                  "=0.5*L+0.45*L/sqrt(L*L+h*h)-0.36*h/sqrt(L*L+h*h)",
+                  "=0.5*h+0.45*h/sqrt(L*L+h*h)+0.36*L/sqrt(L*L+h*h)"
                 ],
                 [
-                  "=0.5*L+1.3*L/sqrt(L*L+h*h)",
-                  "=0.5*h+1.3*h/sqrt(L*L+h*h)"
+                  "=0.5*L+1.35*L/sqrt(L*L+h*h)-0.36*h/sqrt(L*L+h*h)",
+                  "=0.5*h+1.35*h/sqrt(L*L+h*h)+0.36*L/sqrt(L*L+h*h)"
                 ]
               ],
               "c": 2,
               "label": "effort",
-              "at": "end",
-              "dy": -12
+              "at": "mid"
             }
           ],
           "alt": "A ramp whose height and length follow the sliders, with a barrel halfway up and an effort arrow pushing it up the slope.",
-          "w": 300,
-          "h": 140
+          "w": 320,
+          "h": 160
         },
         "readout": [
           {
@@ -644,71 +942,103 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -0.6,
-              -0.6,
-              6.0,
-              2.0
+              0,
+              0,
+              350,
+              110
             ],
             "items": [
               {
                 "line": [
                   [
-                    0,
-                    0
+                    20,
+                    8
                   ],
                   [
-                    4.4,
-                    0
-                  ],
-                  [
-                    4.4,
-                    1.1
-                  ],
-                  [
-                    0,
-                    0
+                    330,
+                    8
                   ]
                 ],
                 "c": 4,
-                "w": 2
+                "w": 3
               },
               {
-                "circle": [
-                  2.1,
-                  0.85,
-                  0.3
-                ],
-                "c": 1
-              },
-              {
-                "arrow": [
+                "line": [
                   [
-                    4.8,
-                    0
+                    30,
+                    9
                   ],
                   [
-                    4.8,
-                    1.1
+                    270,
+                    74
+                  ],
+                  [
+                    270,
+                    9
                   ]
                 ],
-                "c": 3,
-                "label": "1.0 m",
-                "at": "mid",
-                "dx": 46
+                "c": 4,
+                "w": 4
+              },
+              {
+                "icon": "barrel",
+                "at": [
+                  140,
+                  57
+                ],
+                "w": 36,
+                "c": 1,
+                "mid": true
               },
               {
                 "text": "4.0 m",
                 "at": [
-                  1.3,
-                  0.95
+                  90,
+                  54
                 ],
-                "c": 2,
-                "anchor": "end"
+                "c": 2
+              },
+              {
+                "arrow": [
+                  [
+                    292.0,
+                    41.5
+                  ],
+                  [
+                    292,
+                    9
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    292.0,
+                    41.5
+                  ],
+                  [
+                    292,
+                    74
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "text": "1.0 m",
+                "at": [
+                  302.0,
+                  37.5
+                ],
+                "c": 3,
+                "anchor": "start"
               }
             ],
             "alt": "A ramp with a barrel halfway up it, marked 4.0 m along the slope and 1.0 m high.",
-            "w": 280,
-            "h": 110
+            "w": 370,
+            "h": 130
           }
         },
         {
@@ -1592,7 +1922,132 @@
         "$960/4.0$.",
         "240 N."
       ],
-      "solution": "Effort $= 960/4.0 = 240$ N."
+      "solution": "Effort $= 960/4.0 = 240$ N.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          360,
+          110
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                40,
+                9
+              ],
+              [
+                280,
+                80
+              ],
+              [
+                280,
+                9
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "icon": "crate",
+            "at": [
+              150,
+              43
+            ],
+            "w": 36,
+            "c": 1,
+            "rot": 16
+          },
+          {
+            "text": "800 N",
+            "at": [
+              116,
+              78
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                172,
+                64
+              ],
+              [
+                212,
+                76
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "effort ?",
+            "at": "mid"
+          },
+          {
+            "arrow": [
+              [
+                300.0,
+                44.5
+              ],
+              [
+                300,
+                9
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                300.0,
+                44.5
+              ],
+              [
+                300,
+                80
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "1.2 m",
+            "at": [
+              308.0,
+              40.5
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "4.0 m long",
+            "at": [
+              190,
+              20
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "An 800 N crate on a smooth ramp 4.0 m long that rises 1.2 m.",
+        "w": 380,
+        "h": 130
+      }
     },
     {
       "id": "g9-c13-e4",
@@ -1620,7 +2075,7 @@
     "control": "strands",
     "setup": "The load stays at 120 N and the friction at 0%. You will increase the number of supporting strands from 2 to 4.",
     "explain": "Twice as many strands share the load, so each carries half as much: the ideal effort halves, from 60 N to 30 N. But the effort now moves 4 m of rope for each metre the load rises, instead of 2 m.",
-    "look": "A block and tackle lifts a load. The orange arrow is the effort; the pills show the effort needed, the mechanical advantage, how much rope is pulled, and the efficiency.",
+    "look": "A block and tackle lifts a load. One rope runs over every wheel in turn; count the strands that hold the load. The orange arrow is the effort, and the bars compare the forces, the distances and the work.",
     "caption": "More supporting strands: a smaller effort, but more rope to pull.",
     "from": 2,
     "to": 4
@@ -1678,7 +2133,133 @@
         0.6,
         3.24
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        370,
+        128
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              30,
+              9
+            ],
+            [
+              280,
+              92
+            ],
+            [
+              280,
+              9
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "icon": "trolley",
+          "at": [
+            130,
+            44
+          ],
+          "w": 48,
+          "c": 1,
+          "rot": 18
+        },
+        {
+          "line": [
+            [
+              154,
+              61
+            ],
+            [
+              180,
+              71
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "icon": "springbalance",
+          "at": [
+            208,
+            84
+          ],
+          "w": 17,
+          "c": 2,
+          "rot": -72,
+          "mid": true
+        },
+        {
+          "text": "balance along the slope",
+          "at": [
+            176,
+            118
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              300.0,
+              50.5
+            ],
+            [
+              300,
+              9
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              300.0,
+              50.5
+            ],
+            [
+              300,
+              92
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "height",
+          "at": [
+            308.0,
+            46.5
+          ],
+          "c": 3,
+          "anchor": "start"
+        }
+      ],
+      "alt": "A trolley is pulled up a ramp by a spring balance held along the slope; the height of the top can be changed.",
+      "w": 390,
+      "h": 148
+    }
   },
   "vocabulary": [
     [

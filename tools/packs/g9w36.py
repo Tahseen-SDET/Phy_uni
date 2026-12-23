@@ -5,7 +5,7 @@ falling cake cases (from A5): speed squared against the number of cases. The men
 chemistry and biology. Log-log graphs, which Class 9 maths doesn't have, are gone. Phase 6's capstone builds on this week.
 Mostly judgement and writing, so the pack sets its own mix (focus). Uses g = 9.8 m/s²."""
 from lib import *
-from draw import arrow, text, set_topics
+from draw import arrow, set_topics, text
 
 WRONG = "If the result isn't what theory says, the experiment has failed."
 PROOF = "One investigation can prove a law."

@@ -5,7 +5,7 @@
   "title": "Errors and evaluating an experiment",
   "unit": "Machines and turning forces",
   "code": "T4",
-  "sim": "pendulum",
+  "sim": "timing",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -40,7 +40,132 @@
   ],
   "hook": {
     "question": "Three students time the same swing of a pendulum and get 1.42 s, 1.47 s and 1.38 s. None of them made a mistake. So what is “the” period, and how sure can they be?",
-    "reveal": "The best value is the mean, 1.42 s. The readings spread from 1.38 s to 1.47 s, so the true value is probably within about 0.05 s of the mean. They should write $1.42 \\pm 0.05$ s. A measurement is only complete when it says how far wrong it might be."
+    "reveal": "The best value is the mean, 1.42 s. The readings spread from 1.38 s to 1.47 s, so the true value is probably within about 0.05 s of the mean. They should write $1.42 \\pm 0.05$ s. A measurement is only complete when it says how far wrong it might be.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              20,
+              130
+            ],
+            [
+              100,
+              130
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              60,
+              130
+            ],
+            [
+              84,
+              56
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "circle": [
+            84,
+            48,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              60,
+              130
+            ],
+            [
+              36,
+              56
+            ]
+          ],
+          "c": 4,
+          "w": 1.4,
+          "dash": true
+        },
+        {
+          "circle": [
+            33,
+            48,
+            8
+          ],
+          "c": 2
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            158,
+            40
+          ],
+          "w": 46,
+          "c": 1
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            226,
+            40
+          ],
+          "w": 46,
+          "c": 2
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            294,
+            40
+          ],
+          "w": 46,
+          "c": 3
+        },
+        {
+          "text": "1.42 s",
+          "at": [
+            158,
+            24
+          ],
+          "c": 1
+        },
+        {
+          "text": "1.47 s",
+          "at": [
+            226,
+            24
+          ],
+          "c": 2
+        },
+        {
+          "text": "1.38 s",
+          "at": [
+            294,
+            24
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A swinging pendulum and three stopwatches that read 1.42 s, 1.47 s and 1.38 s for the same swing.",
+      "w": 360,
+      "h": 160
+    }
   },
   "coreIdea": "No measurement is perfect. **Random errors** scatter readings above and below the true value; repeats and a mean reduce them. **Systematic errors** push every reading the same way; repeats don't help, but checking the zero and improving the method do. Half the range of your repeats is a fair estimate of the **uncertainty**. To **evaluate** an experiment, ask whether the evidence supports the conclusion, which error matters most, and how you would reduce it.",
   "explanation": [
@@ -801,7 +926,177 @@
         }
       ],
       "answer": "5.3 ± 0.3 cm",
-      "commonSlip": "Using the whole range, 0.6 cm, instead of half of it."
+      "commonSlip": "Using the whole range, 0.6 cm, instead of half of it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          70
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                30,
+                34
+              ],
+              [
+                310,
+                34
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                50,
+                29
+              ],
+              [
+                50,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "4.8",
+            "at": [
+              50,
+              12
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                110,
+                29
+              ],
+              [
+                110,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "5.0",
+            "at": [
+              110,
+              12
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                170,
+                29
+              ],
+              [
+                170,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "5.2",
+            "at": [
+              170,
+              12
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                230,
+                29
+              ],
+              [
+                230,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "5.4",
+            "at": [
+              230,
+              12
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                290,
+                29
+              ],
+              [
+                290,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "5.6 cm",
+            "at": [
+              290,
+              12
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              110.00000000000006,
+              48
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              170.0000000000001,
+              48
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              230.00000000000017,
+              48
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              289.99999999999994,
+              48
+            ],
+            "c": 2,
+            "r": 4.5
+          }
+        ],
+        "alt": "The four readings, 5.0, 5.2, 5.4 and 5.6 cm, as dots above a scale.",
+        "w": 360,
+        "h": 90
+      }
     },
     {
       "title": "Which matters more?",
@@ -852,7 +1147,205 @@
         }
       ],
       "answer": "Yes: the ranges overlap",
-      "commonSlip": "Saying they disagree because the means aren't the same."
+      "commonSlip": "Saying they disagree because the means aren't the same.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          92
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                30,
+                24
+              ],
+              [
+                320,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                50,
+                19
+              ],
+              [
+                50,
+                29
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "2.5",
+            "at": [
+              50,
+              4
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                110,
+                19
+              ],
+              [
+                110,
+                29
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "2.6",
+            "at": [
+              110,
+              4
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                170,
+                19
+              ],
+              [
+                170,
+                29
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "2.7",
+            "at": [
+              170,
+              4
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                230,
+                19
+              ],
+              [
+                230,
+                29
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "2.8",
+            "at": [
+              230,
+              4
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                290,
+                19
+              ],
+              [
+                290,
+                29
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "2.9",
+            "at": [
+              290,
+              4
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                80,
+                50
+              ],
+              [
+                200,
+                50
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "dot": [
+              140,
+              50
+            ],
+            "c": 1,
+            "r": 4.5
+          },
+          {
+            "line": [
+              [
+                182,
+                78
+              ],
+              [
+                278,
+                78
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "dot": [
+              230,
+              78
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "text": "group 1",
+            "at": [
+              40,
+              46
+            ],
+            "c": 1
+          },
+          {
+            "text": "group 2",
+            "at": [
+              140,
+              74
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Two density results drawn as ranges on one scale: 2.55 to 2.75 and 2.72 to 2.88 g/cm³.",
+        "w": 360,
+        "h": 112
+      }
     },
     {
       "title": "Your reaction time",
@@ -899,6 +1392,86 @@
           ],
           "solution": "$t = \\sqrt{0.0408} = 0.20$ s."
         }
+      },
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "icon": "ruler",
+            "at": [
+              110,
+              86.0
+            ],
+            "w": 120,
+            "c": 1,
+            "rot": 90,
+            "mid": true
+          },
+          {
+            "icon": "hand",
+            "at": [
+              76,
+              80
+            ],
+            "w": 56,
+            "c": 1,
+            "mid": true
+          },
+          {
+            "arrow": [
+              [
+                150.0,
+                110.0
+              ],
+              [
+                150,
+                80
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                150.0,
+                110.0
+              ],
+              [
+                150,
+                140
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "20 cm",
+            "at": [
+              160.0,
+              106.0
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "caught here",
+            "at": [
+              60,
+              48
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A falling ruler caught between finger and thumb after it has fallen 20 cm.",
+        "w": 360,
+        "h": 170
       }
     }
   ],
@@ -1276,20 +1849,20 @@
       "difficulty": 1,
       "topic": "meth.errors",
       "outcome": "o2",
-      "prompt": "Set the length to 1.25 m and read the period. If your timing of one swing is wrong by 0.1 s, what is the percentage uncertainty?",
+      "prompt": "Set the timing error to 0.2 s and time one swing. The period is 1.6 s. What is the percentage uncertainty? Work it out, then check the model.",
       "answer": {
-        "value": 4.46,
+        "value": 12.5,
         "unit": "%",
-        "tolerance": 0.04
+        "tolerance": 0.05
       },
-      "check": "100*0.1/(2*pi*sqrt(1.25/9.8))",
+      "check": "100*0.2/1.6",
       "hints": [
-        "Read T from the pill: 2.24 s.",
-        "$0.1/2.24$.",
-        "0.045.",
-        "About 4.5%, as the reading under the model shows."
+        "Uncertainty ÷ value.",
+        "$0.2/1.6$.",
+        "0.125.",
+        "About 12.5%, as the model shows."
       ],
-      "solution": "$0.1/2.24 \\approx 4.5\\%$.",
+      "solution": "$0.2/1.6 = 12.5\\%$.",
       "day": 3,
       "usesModel": true
     },
@@ -1299,20 +1872,20 @@
       "difficulty": 2,
       "topic": "meth.errors",
       "outcome": "o2",
-      "prompt": "Now set the length to 0.5 m. If you time ten swings together and are wrong by 0.1 s in the total, what is the percentage uncertainty in the period?",
+      "prompt": "Keep the error at 0.2 s. How many swings must you time together to bring the uncertainty down to 1.25%? Work it out, then set it.",
       "answer": {
-        "value": 0.705,
-        "unit": "%",
-        "tolerance": 0.05
+        "value": 10,
+        "unit": "",
+        "tolerance": 0.02
       },
-      "check": "100*0.1/(10*2*pi*sqrt(0.5/9.8))",
+      "check": "12.5/1.25",
       "hints": [
-        "Read T: 1.42 s.",
-        "Ten swings take 14.2 s.",
-        "$0.1/14.2$.",
-        "About 0.7%."
+        "Timing more swings divides the uncertainty by the number of swings.",
+        "From 12.5% to 1.25% is ten times smaller.",
+        "$12.5/1.25$.",
+        "10 swings."
       ],
-      "solution": "$0.1/14.2 \\approx 0.7\\%$, against 7% for a single swing.",
+      "solution": "$12.5\\%/10 = 1.25\\%$, so time 10 swings together.",
       "day": 3,
       "usesModel": true
     },
@@ -1751,7 +2324,199 @@
         "$2/22 = 0.091$.",
         "About 9%."
       ],
-      "solution": "$22 \\pm 2$ cm: $2/22 \\approx 9\\%$."
+      "solution": "$22 \\pm 2$ cm: $2/22 \\approx 9\\%$.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          66
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                30,
+                30
+              ],
+              [
+                310,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                50,
+                25
+              ],
+              [
+                50,
+                35
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "19",
+            "at": [
+              50,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                98,
+                25
+              ],
+              [
+                98,
+                35
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "20",
+            "at": [
+              98,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                146,
+                25
+              ],
+              [
+                146,
+                35
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "21",
+            "at": [
+              146,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                194,
+                25
+              ],
+              [
+                194,
+                35
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "22",
+            "at": [
+              194,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                242,
+                25
+              ],
+              [
+                242,
+                35
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "23",
+            "at": [
+              242,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                290,
+                25
+              ],
+              [
+                290,
+                35
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "24 cm",
+            "at": [
+              290,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "dot": [
+              98,
+              44
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              194,
+              44
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              194,
+              56
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              290,
+              44
+            ],
+            "c": 2,
+            "r": 4.5
+          }
+        ],
+        "alt": "Four readings as dots above a scale: 20, 22, 22 and 24 cm.",
+        "w": 360,
+        "h": 86
+      }
     },
     {
       "id": "g9-w34-e3",
@@ -1823,14 +2588,13 @@
     }
   ],
   "prediction": {
-    "control": "length",
-    "setup": "Gravity stays fixed, and your timing of one swing is always wrong by about 0.1 s. You will lengthen the pendulum from 0.70 m to 1.25 m.",
-    "explain": "A longer pendulum takes longer to swing, but your 0.1 s error stays the same. It is a smaller part of a longer time, so the percentage uncertainty falls, from about 6.0% to 4.5%. Timing ten swings together would cut it ten times more.",
-    "look": "A pendulum swings to and fro. Suppose you time one swing by hand and are wrong by 0.1 s. The reading under the model shows that error as a percentage of the period. To see your own error, open the stopwatch under the model and time the same swing a few times.",
-    "output": "pctErr",
-    "caption": "The same 0.1 s error is a smaller share of a longer swing.",
-    "from": 0.7,
-    "to": 1.25
+    "control": "swings",
+    "setup": "A pendulum's true period is 1.6 s, and your thumb can be up to 0.1 s early or late. You will time ten swings together instead of one, and divide by ten.",
+    "explain": "Your thumb is no better than before: it can still be 0.1 s out. But that error is now shared between ten swings, only 0.01 s in each, so the percentage uncertainty falls from about 6.3% to 0.63%. The dots, which were scattered, crowd round the true value. Repeating and taking a mean helps too: it averages out errors that go both ways.",
+    "look": "Someone times a pendulum by hand, again and again. Each dot is one result for the period; the shaded band shows how far out a result could be, and the blue triangle marks the mean. To see your own error, open the stopwatch under the model.",
+    "caption": "The same 0.1 s error, shared between ten swings, is ten times smaller.",
+    "from": 1,
+    "to": 10
   },
   "investigation": {
     "question": "Does counting backwards aloud slow your reactions, and are you sure?",
@@ -1914,7 +2678,102 @@
         17.2,
         23.9
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "icon": "ruler",
+          "at": [
+            150,
+            103.0
+          ],
+          "w": 126,
+          "c": 1,
+          "rot": 90,
+          "mid": true
+        },
+        {
+          "icon": "hand",
+          "at": [
+            116,
+            40
+          ],
+          "w": 58,
+          "c": 1,
+          "mid": true
+        },
+        {
+          "icon": "hand",
+          "at": [
+            184,
+            160
+          ],
+          "w": 54,
+          "c": 2,
+          "flip": true,
+          "mid": true
+        },
+        {
+          "text": "friend lets go",
+          "at": [
+            222,
+            156
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "text": "catch it here",
+          "at": [
+            78,
+            14
+          ],
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              196,
+              116
+            ],
+            [
+              196,
+              76
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "text": "read the distance",
+          "at": [
+            214,
+            60
+          ],
+          "c": 3,
+          "anchor": "start"
+        },
+        {
+          "text": "at your thumb",
+          "at": [
+            214,
+            44
+          ],
+          "c": 3,
+          "anchor": "start"
+        }
+      ],
+      "alt": "A friend holds a ruler upright with its zero between your open finger and thumb, then lets go for you to catch it.",
+      "w": 360,
+      "h": 190
+    }
   },
   "vocabulary": [
     [

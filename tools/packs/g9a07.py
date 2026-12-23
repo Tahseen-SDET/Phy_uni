@@ -6,24 +6,7 @@ equilibrium. The Day 3 animation is the new Moments and balance model. Several f
 stability, are the two Additional sections. No trigonometry: distances are at right angles or found by Pythagoras."""
 import math
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    if w: d["w"] = w
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, circ, dim, dot, gl, ic, ln, text, tx
 
 def support(x, y=0.0, c=4, h=0.7):
     """A small triangle under a beam, its tip at (x, y)."""
@@ -34,21 +17,15 @@ INSIDE = "An object's centre of gravity is always inside its material."
 NORES = "If the forces on an object add up to zero, it must be in equilibrium."
 
 def _spanner():
-    return DIAG([-1.2, -1.6, 5.2, 2.3], [
-        dict(line=[[0, 0], [4.2, 0]], c=4, w=8), dict(circle=[0, 0, 0.55], c=4, fill=True), dict(dot=[0, 0], c=4),
-        arrow([4.0, 1.9], [4.0, 0.15], c=2), text("30 N", [4.2, 1.3], c=2, anchor="start"),
-        arrow([0, -1.0], [4.0, -1.0], "0.25 m", c=1, at="mid", dy=2, w=2), dict(line=[[0, -0.6], [0, -1.2]], c=1, w=1.5), text("pivot", [-0.1, 0.9], c=4)],
+    return P(122, [ic('spanner', 170, 62, 214, mid=True), circ(93, 62, 9, 4), dot(93, 62, 4, 3), tx("nut: the pivot", 78, 92, 4), ar(264, 118, 264, 72, 2, label="30 N", at="start"), dim(93, 30, 264, 30, "0.25 m", 0, -16)],
         "A spanner on a nut. The nut is the pivot. A 30 N force pushes straight down on the end of the handle, 0.25 m from the nut.",
-        caption="The force and the distance to the pivot are at right angles.", w=310, h=150)
+        "The force and the distance to the pivot are at right angles.")
 
 def _beam_weight():
-    return DIAG([-0.6, -1.9, 8.6, 1.9], [
-        dict(line=[[0, 0], [8, 0]], c=4, w=6), support(3.0, -0.08), dict(dot=[4, 0], c=3),
-        arrow([4.0, -0.1], [4.0, -1.6], c=3), text("rule's weight", [4.35, -1.3], c=3, anchor="start"),
-        arrow([1.0, 1.7], [1.0, 0.12], c=2), text("load", [1.2, 1.3], c=2, anchor="start"),
-        arrow([3.0, 0.65], [4.0, 0.65], c=3, w=2), arrow([3.0, 0.65], [1.0, 0.65], c=2, w=2), text("centre of gravity", [5.7, 0.55], c=3)],
+    return P(150, [gl(20, 320), ic('ruler', 170, 74, 296, mid=True), ln([[132, 57], [116, 9], [148, 9], [132, 57]], 4, 3), dot(170, 74, 3, 5.5), ar(170, 72, 170, 14, 3), tx("rule's weight", 180, 26, 3, 'start'),
+        ar(56, 146, 56, 92, 2, label="load", at="start"), dim(56, 104, 132, 104, "", 0, 0, 2), dim(132, 104, 170, 104, "", 0, 0, 3), tx("centre of gravity", 184, 110, 3, 'start')],
         "A uniform rule balanced on a pivot to the left of its middle. The rule's weight acts at its middle, just to the right of the pivot, and a small load further out on the left balances it.",
-        caption="All of the rule's weight acts at its centre of gravity, so it has a moment about an off-centre pivot.", w=330, h=150)
+        "All of the rule's weight acts at its centre of gravity, so it has a moment about an off-centre pivot.")
 
 def _plank():
     return DIAG([-0.9, -2.3, 8.5, 2.6], [

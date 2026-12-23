@@ -5,7 +5,7 @@ the investigation (how temperature affects dissolving) are shared with chemistry
 cart, used to show why only one variable may change. It leads into T6, the term investigation. Mostly planning and
 judgement, so the pack sets its own mix (focus)."""
 from lib import *
-from draw import arrow, text, set_topics
+from draw import P, arrow, gl, ic, ln, set_topics, text, tx
 
 TWO = "Changing two variables at once saves time and does no harm."
 ONCE = "A fair test means doing the experiment once, very carefully."
@@ -20,12 +20,9 @@ def _variables():
                 caption="One variable to change, one to measure, and the rest kept the same.", w=330, h=140)
 
 def _setup():
-    return DIAG([-0.6, -0.4, 9.4, 5.0], [
-        dict(line=[[-0.4, 0], [9.2, 0]], c=4, w=3), dict(line=[[1.6, 3.6], [1.6, 0.05], [5.0, 0.05], [5.0, 3.6]], c=4, w=2.5), dict(area=[[1.7, 0.15], [4.9, 0.15], [4.9, 2.4], [1.7, 2.4]], c=1),
-        dict(line=[[2.4, 4.7], [2.4, 0.6]], c=2, w=4), dict(line=[[3.6, 4.7], [4.3, 0.5]], c=3, w=3), text("thermometer", [2.2, 4.35], c=2, anchor="end", size=11), text("stirrer", [3.95, 4.2], c=3, anchor="start"),
-        text("100 mL water", [5.3, 1.6], c=1, anchor="start"), text("+ 5.0 g sugar", [5.3, 0.9], c=1, anchor="start")],
+    return P(156, [gl(20, 330), ic('beaker', 140, 10, 100), ic('thermometer', 116, 26, 20), ln([[156, 28], [192, 146]], 3, 5), tx("thermometer", 88, 132, 2, 'end'), dict(line=[[92, 134], [108, 126]], c=2, w=1.4), tx("stirrer", 202, 138, 3, 'start'), tx("100 mL water", 202, 62, 1, 'start'), tx("+ 5.0 g sugar", 202, 45, 1, 'start')],
         "A beaker of water standing on a bench, with a thermometer and a stirrer in it. Labels say 100 millilitres of water and 5.0 grams of sugar.",
-        caption="A labelled diagram says in one look what a paragraph would take to explain.", w=330, h=160)
+        "A labelled diagram says in one look what a paragraph would take to explain.")
 
 _R = "100*exp(-((x-38)/14)^2)"
 def _range():

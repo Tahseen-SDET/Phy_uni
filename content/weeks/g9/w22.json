@@ -40,7 +40,100 @@
   ],
   "hook": {
     "question": "Archimedes is said to have boasted: “Give me a place to stand and a lever long enough, and I will move the Earth.” Could a lever really let a small push move something enormous? What would be the catch?",
-    "reveal": "In principle, yes: a long enough lever lets a small effort balance a huge load. The catch is distance. An ideal lever gives out exactly the work you put in, so a tiny force has to move an enormous distance. To shift the Earth by a centimetre, Archimedes would have had to push for longer than the age of the universe."
+    "reveal": "In principle, yes: a long enough lever lets a small effort balance a huge load. The catch is distance. An ideal lever gives out exactly the work you put in, so a tiny force has to move an enormous distance. To shift the Earth by a centimetre, Archimedes would have had to push for longer than the age of the universe.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "icon": "earth",
+          "at": [
+            60,
+            78
+          ],
+          "w": 80,
+          "c": 1,
+          "mid": true
+        },
+        {
+          "line": [
+            [
+              40,
+              26
+            ],
+            [
+              320,
+              122
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              116,
+              44
+            ],
+            [
+              104,
+              24
+            ],
+            [
+              128,
+              24
+            ],
+            [
+              116,
+              44
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "fulcrum",
+          "at": [
+            116,
+            8
+          ],
+          "c": 2
+        },
+        {
+          "icon": "person",
+          "at": [
+            300,
+            116
+          ],
+          "w": 14,
+          "c": 2
+        },
+        {
+          "text": "Archimedes",
+          "at": [
+            268,
+            146
+          ],
+          "c": 2
+        },
+        {
+          "text": "a very long lever",
+          "at": [
+            262,
+            62
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A cartoon of Archimedes at the far end of a very long lever with the Earth at its short end.",
+      "w": 360,
+      "h": 170
+    }
   },
   "coreIdea": "A **lever** is a rigid bar that turns about a fixed point, the **fulcrum**. The force you apply is the **effort**; the force it moves is the **load**. Its **mechanical advantage** is load ÷ effort. For an ideal lever, effort × effort arm = load × load arm, so a long effort arm means a small effort. But nothing is free: the effort end moves further than the load, and the work in equals the work out.",
   "explanation": [
@@ -88,88 +181,109 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -5.0,
-          -1.4,
-          5.4,
-          2.6
+          0,
+          0,
+          340,
+          122
         ],
         "items": [
           {
             "line": [
               [
-                -4.4,
-                0.3
+                20,
+                8
               ],
               [
-                4.6,
-                0.3
+                330,
+                8
               ]
             ],
             "c": 4,
-            "w": 6
+            "w": 3
           },
           {
             "line": [
               [
-                -1.6,
-                0.25
+                24,
+                52
               ],
               [
-                -2.0500000000000003,
-                -0.55
-              ],
-              [
-                -1.1500000000000001,
-                -0.55
-              ],
-              [
-                -1.6,
-                0.25
+                318,
+                52
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 7
           },
           {
-            "box": [
-              -4.6,
-              0.35,
-              1.4,
-              1.0
+            "line": [
+              [
+                112,
+                47
+              ],
+              [
+                98,
+                9
+              ],
+              [
+                126,
+                9
+              ],
+              [
+                112,
+                47
+              ]
             ],
-            "c": 1,
-            "fill": true,
-            "label": "load"
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "crate",
+            "at": [
+              48,
+              56
+            ],
+            "w": 44,
+            "c": 1
+          },
+          {
+            "text": "load",
+            "at": [
+              48,
+              102
+            ],
+            "c": 1
           },
           {
             "arrow": [
               [
-                4.2,
-                2.3
+                306,
+                112
               ],
               [
-                4.2,
-                0.5
+                306,
+                58
               ]
             ],
             "c": 2,
+            "w": 3,
             "label": "effort",
-            "at": "start",
-            "dy": -12
+            "at": "start"
           },
           {
             "text": "fulcrum",
             "at": [
-              -1.6,
-              -1.1
+              136,
+              20
             ],
-            "c": 4
+            "c": 4,
+            "anchor": "start"
           }
         ],
-        "alt": "A lever bar on a triangular fulcrum near its left end. A load box sits on the left end; an effort arrow pushes down on the right end.",
+        "alt": "A lever bar on a triangular fulcrum near its left end. A crate, the load, sits on the left end; an effort arrow pushes down on the right end.",
         "caption": "The fulcrum near the load and the effort far away: a small push lifts a big load.",
-        "w": 320,
-        "h": 130
+        "w": 360,
+        "h": 142
       }
     },
     {
@@ -206,17 +320,17 @@
             -5.0,
             -1.2,
             8.4,
-            4.4
+            3.8
           ],
           "items": [
             {
               "line": [
                 [
-                  "=-4*la",
+                  "=-4*la-0.4",
                   0.3
                 ],
                 [
-                  "=4*ea",
+                  "=4*ea+0.2",
                   0.3
                 ]
               ],
@@ -246,15 +360,20 @@
               "w": 2
             },
             {
-              "box": [
-                "=-4*la-0.8",
-                0.35,
-                1.6,
-                1.0
+              "icon": "crate",
+              "at": [
+                "=-4*la",
+                0.45
               ],
-              "c": 1,
-              "fill": true,
-              "label": "60 N"
+              "w": 1.5
+            },
+            {
+              "text": "60 N",
+              "at": [
+                "=-4*la",
+                2.1
+              ],
+              "c": 1
             },
             {
               "arrow": [
@@ -270,12 +389,12 @@
               "c": 2,
               "label": "effort",
               "at": "start",
-              "dy": -12
+              "dy": -4
             }
           ],
-          "alt": "A lever on a fulcrum with a 60 N load at the end of the load arm and an effort arrow at the end of the effort arm; the arms follow the sliders and the effort arrow's length follows the effort needed.",
+          "alt": "A lever on a fulcrum with a 60 N crate at the end of the load arm and an effort arrow at the end of the effort arm; the arms follow the sliders and the effort arrow's length follows the effort needed.",
           "w": 340,
-          "h": 170
+          "h": 160
         },
         "readout": [
           {
@@ -298,219 +417,269 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -0.6,
-          -1.8,
-          15.6,
-          2.2
+          0,
+          0,
+          356,
+          176
         ],
         "items": [
           {
             "line": [
               [
-                0,
-                0.3
+                6,
+                108
               ],
               [
-                4.4,
-                0.3
+                106,
+                108
               ]
             ],
             "c": 4,
-            "w": 5
+            "w": 6
           },
           {
             "line": [
               [
-                2.2,
-                0.25
+                56,
+                104
               ],
               [
-                1.7500000000000002,
-                -0.55
+                46,
+                86
               ],
               [
-                2.6500000000000004,
-                -0.55
+                66,
+                86
               ],
               [
-                2.2,
-                0.25
+                56,
+                104
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 2.5
           },
           {
-            "box": [
-              0,
-              0.35,
-              0.8,
-              0.7
+            "icon": "crate",
+            "at": [
+              20,
+              111
             ],
-            "c": 1,
-            "fill": true
+            "w": 24,
+            "c": 1
           },
           {
             "arrow": [
               [
-                4.1,
-                1.8
+                100,
+                150
               ],
               [
-                4.1,
-                0.45
+                100,
+                114
               ]
             ],
-            "c": 2
+            "c": 2,
+            "w": 3
           },
           {
             "text": "class 1",
             "at": [
-              2.2,
-              -1.3
+              56,
+              60
             ],
             "c": 4
           },
           {
-            "line": [
-              [
-                5.6,
-                0.3
-              ],
-              [
-                10.0,
-                0.3
-              ]
+            "icon": "scissors",
+            "at": [
+              56,
+              14
             ],
-            "c": 4,
-            "w": 5
+            "w": 74,
+            "c": 1
+          },
+          {
+            "text": "scissors",
+            "at": [
+              56,
+              -8
+            ],
+            "c": 1
           },
           {
             "line": [
               [
-                5.8,
-                0.25
+                128,
+                108
               ],
               [
-                5.35,
-                -0.55
-              ],
-              [
-                6.25,
-                -0.55
-              ],
-              [
-                5.8,
-                0.25
+                228,
+                108
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 6
           },
           {
-            "box": [
-              7.4,
-              0.35,
-              0.8,
-              0.7
+            "line": [
+              [
+                132,
+                104
+              ],
+              [
+                122,
+                86
+              ],
+              [
+                142,
+                86
+              ],
+              [
+                132,
+                104
+              ]
             ],
-            "c": 1,
-            "fill": true
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "icon": "crate",
+            "at": [
+              172,
+              111
+            ],
+            "w": 24,
+            "c": 1
           },
           {
             "arrow": [
               [
-                9.7,
-                0.45
+                220,
+                114
               ],
               [
-                9.7,
-                1.8
+                220,
+                150
               ]
             ],
-            "c": 2
+            "c": 2,
+            "w": 3
           },
           {
             "text": "class 2",
             "at": [
-              7.8,
-              -1.3
+              178,
+              60
             ],
             "c": 4
           },
           {
-            "line": [
-              [
-                11.2,
-                0.3
-              ],
-              [
-                15.4,
-                0.3
-              ]
+            "icon": "wheelbarrow",
+            "at": [
+              178,
+              14
             ],
-            "c": 4,
-            "w": 5
+            "w": 78,
+            "c": 1
+          },
+          {
+            "text": "wheelbarrow",
+            "at": [
+              178,
+              -8
+            ],
+            "c": 1
           },
           {
             "line": [
               [
-                11.4,
-                0.25
+                250,
+                108
               ],
               [
-                10.950000000000001,
-                -0.55
-              ],
-              [
-                11.85,
-                -0.55
-              ],
-              [
-                11.4,
-                0.25
+                350,
+                108
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 6
           },
           {
-            "box": [
-              14.6,
-              0.35,
-              0.8,
-              0.7
+            "line": [
+              [
+                254,
+                104
+              ],
+              [
+                244,
+                86
+              ],
+              [
+                264,
+                86
+              ],
+              [
+                254,
+                104
+              ]
             ],
-            "c": 1,
-            "fill": true
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "icon": "crate",
+            "at": [
+              338,
+              111
+            ],
+            "w": 24,
+            "c": 1
           },
           {
             "arrow": [
               [
-                13.0,
-                0.45
+                296,
+                114
               ],
               [
-                13.0,
-                1.8
+                296,
+                150
               ]
             ],
-            "c": 2
+            "c": 2,
+            "w": 3
           },
           {
             "text": "class 3",
             "at": [
-              13.2,
-              -1.3
+              300,
+              60
             ],
             "c": 4
+          },
+          {
+            "icon": "tweezers",
+            "at": [
+              300,
+              14
+            ],
+            "w": 78,
+            "c": 1
+          },
+          {
+            "text": "tweezers",
+            "at": [
+              300,
+              -8
+            ],
+            "c": 1
           }
         ],
-        "alt": "Three levers. Class 1: fulcrum in the middle, load at one end, effort at the other. Class 2: fulcrum at one end, load in the middle, effort lifting at the other end. Class 3: fulcrum at one end, effort lifting in the middle, load at the far end.",
-        "stretch": true,
-        "caption": "Triangle: fulcrum. Box: load. Arrow: effort. What sits in the middle decides the class.",
-        "w": 340,
-        "h": 110
+        "alt": "Three levers, each with an example. Class 1, like scissors: fulcrum in the middle, load at one end, effort at the other. Class 2, like a wheelbarrow: fulcrum at one end, load in the middle, effort lifting at the other end. Class 3, like tweezers: fulcrum at one end, effort in the middle, load at the far end.",
+        "caption": "Triangle: fulcrum. Crate: load. Arrow: effort. What sits in the middle decides the class.",
+        "w": 376,
+        "h": 196
       }
     },
     {
@@ -533,21 +702,35 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -2.0,
-              -1.4,
-              6.2,
-              2.6
+              0,
+              0,
+              340,
+              128
             ],
             "items": [
               {
                 "line": [
                   [
-                    -1.4,
-                    0.3
+                    20,
+                    32
                   ],
                   [
-                    5.8,
-                    0.3
+                    330,
+                    32
+                  ]
+                ],
+                "c": 4,
+                "w": 3
+              },
+              {
+                "line": [
+                  [
+                    30,
+                    62
+                  ],
+                  [
+                    318,
+                    62
                   ]
                 ],
                 "c": 4,
@@ -556,72 +739,153 @@
               {
                 "line": [
                   [
-                    -0.6,
-                    0.25
+                    80,
+                    58
                   ],
                   [
-                    -1.05,
-                    -0.55
+                    68,
+                    34
                   ],
                   [
-                    -0.14999999999999997,
-                    -0.55
+                    92,
+                    34
                   ],
                   [
-                    -0.6,
-                    0.25
+                    80,
+                    58
                   ]
                 ],
                 "c": 4,
+                "w": 3
+              },
+              {
+                "area": [
+                  [
+                    18,
+                    66
+                  ],
+                  [
+                    14,
+                    88
+                  ],
+                  [
+                    30,
+                    102
+                  ],
+                  [
+                    52,
+                    98
+                  ],
+                  [
+                    62,
+                    80
+                  ],
+                  [
+                    56,
+                    66
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "line": [
+                  [
+                    18,
+                    66
+                  ],
+                  [
+                    14,
+                    88
+                  ],
+                  [
+                    30,
+                    102
+                  ],
+                  [
+                    52,
+                    98
+                  ],
+                  [
+                    62,
+                    80
+                  ],
+                  [
+                    56,
+                    66
+                  ],
+                  [
+                    18,
+                    66
+                  ]
+                ],
+                "c": 1,
                 "w": 2
               },
               {
-                "box": [
-                  -1.8,
-                  0.35,
-                  1.2,
-                  1.0
+                "text": "600 N",
+                "at": [
+                  76,
+                  92
                 ],
                 "c": 1,
-                "fill": true,
-                "label": "600 N"
+                "anchor": "start"
               },
               {
                 "arrow": [
                   [
-                    5.5,
-                    2.3
+                    306,
+                    118
                   ],
                   [
-                    5.5,
-                    0.5
+                    306,
+                    68
                   ]
                 ],
                 "c": 2,
+                "w": 3,
                 "label": "effort",
-                "at": "start",
-                "dy": -12
+                "at": "start"
               },
               {
                 "arrow": [
                   [
-                    -0.6,
-                    -1.1
+                    193.0,
+                    16.0
                   ],
                   [
-                    5.5,
-                    -1.1
+                    80,
+                    16
                   ]
                 ],
-                "c": 2,
-                "label": "1.2 m",
-                "at": "mid",
-                "dy": 2
+                "c": 3,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    193.0,
+                    16.0
+                  ],
+                  [
+                    306,
+                    16
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "text": "1.2 m",
+                "at": [
+                  193.0,
+                  0.0
+                ],
+                "c": 3
               }
             ],
             "alt": "A crowbar on a fulcrum close to a 600 N rock, with the effort pushing down at the far end, 1.2 m from the fulcrum.",
-            "w": 300,
-            "h": 120
+            "w": 360,
+            "h": 148
           }
         },
         {
@@ -1131,7 +1395,7 @@
       "difficulty": 2,
       "topic": "en.levers",
       "outcome": "o4",
-      "prompt": "Keep the load arm at 0.4 m and set the effort arm to 1.6 m. The orange pill tells you how much further the effort end moves than the load. If the load rises 5.0 cm, how far does the effort end move?",
+      "prompt": "Keep the load arm at 0.4 m and set the effort arm to 1.6 m. The last pill tells you how much further the effort end moves than the load. If the load rises 5.0 cm, how far does the effort end move?",
       "answer": {
         "value": 20,
         "unit": "cm",
@@ -1592,7 +1856,176 @@
         "effort $= 180/1.2$.",
         "150 N."
       ],
-      "solution": "Effort $= 180/1.2 = 150$ N."
+      "solution": "Effort $= 180/1.2 = 150$ N.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          124
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                20,
+                32
+              ],
+              [
+                330,
+                32
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                30,
+                60
+              ],
+              [
+                320,
+                60
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "line": [
+              [
+                78,
+                56
+              ],
+              [
+                66,
+                33
+              ],
+              [
+                90,
+                33
+              ],
+              [
+                78,
+                56
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "icon": "crate",
+            "at": [
+              40,
+              63
+            ],
+            "w": 34,
+            "c": 1
+          },
+          {
+            "text": "900 N",
+            "at": [
+              40,
+              100
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                306,
+                116
+              ],
+              [
+                306,
+                66
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "effort ?",
+            "at": "start"
+          },
+          {
+            "arrow": [
+              [
+                59.0,
+                20.0
+              ],
+              [
+                40,
+                20
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                59.0,
+                20.0
+              ],
+              [
+                78,
+                20
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "0.20 m",
+            "at": [
+              51.0,
+              3.0
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                192.0,
+                20.0
+              ],
+              [
+                78,
+                20
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                192.0,
+                20.0
+              ],
+              [
+                306,
+                20
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "text": "1.2 m",
+            "at": [
+              192.0,
+              3.0
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A lever with a 900 N load 0.20 m from the fulcrum and an effort 1.2 m from it.",
+        "w": 360,
+        "h": 144
+      }
     },
     {
       "id": "g9-c12-e4",
@@ -1634,7 +2067,7 @@
     "control": "effortArm",
     "setup": "The load stays at 60 N and the load arm at 0.4 m. You will lengthen the effort arm from 0.4 m to 1.2 m.",
     "explain": "The lever rule says effort × effort arm = load × load arm = 24. Three times the effort arm needs a third of the effort: from 60 N down to 20 N. But the effort end now moves three times as far as the load.",
-    "look": "A lever rocks on its fulcrum. The orange arrow is the effort and the blue box is the load; the pills show the effort needed, the mechanical advantage, and how much further the effort end moves.",
+    "look": "A lever rocks on its fulcrum. The orange arrow is the effort and the blue box is the load; the pills show the effort needed, the mechanical advantage, and how much further the effort end moves. The graph shows the effort for every effort arm.",
     "caption": "A longer effort arm needs a smaller effort, but the effort end moves further.",
     "from": 0.4,
     "to": 1.2
@@ -1692,7 +2125,190 @@
         6,
         5.8
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        132
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              20,
+              8
+            ],
+            [
+              320,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              170,
+              60
+            ],
+            [
+              156,
+              9
+            ],
+            [
+              184,
+              9
+            ],
+            [
+              170,
+              60
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "icon": "ruler",
+          "at": [
+            170,
+            66
+          ],
+          "w": 290,
+          "c": 1,
+          "mid": true
+        },
+        {
+          "line": [
+            [
+              112,
+              60
+            ],
+            [
+              112,
+              48
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "icon": "weight",
+          "at": [
+            110,
+            14
+          ],
+          "w": 28,
+          "c": 1
+        },
+        {
+          "text": "4.0 N",
+          "at": [
+            74,
+            26
+          ],
+          "c": 4
+        },
+        {
+          "icon": "springbalance",
+          "at": [
+            262,
+            34
+          ],
+          "w": 17,
+          "c": 1,
+          "rot": 180,
+          "mid": true
+        },
+        {
+          "text": "pull down",
+          "at": [
+            276,
+            26
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "arrow": [
+            [
+              141.0,
+              90.0
+            ],
+            [
+              112,
+              90
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              141.0,
+              90.0
+            ],
+            [
+              170,
+              90
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "10 cm",
+          "at": [
+            141.0,
+            98.0
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              216.0,
+              90.0
+            ],
+            [
+              170,
+              90
+            ]
+          ],
+          "c": 1,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              216.0,
+              90.0
+            ],
+            [
+              262,
+              90
+            ]
+          ],
+          "c": 1,
+          "w": 2
+        },
+        {
+          "text": "effort arm",
+          "at": [
+            216.0,
+            98.0
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A metre rule balanced on a pivot at its middle, with a 4.0 N load 10 cm from the pivot and a spring balance pulling down on the other side.",
+      "w": 360,
+      "h": 152
+    }
   },
   "vocabulary": [
     [

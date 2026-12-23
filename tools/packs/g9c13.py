@@ -4,23 +4,7 @@ read through work: a machine trades force for distance, and friction makes it le
 animation is the new pulley model; the inclined plane is the chapter's explorable. ICSE's velocity ratio of a pulley
 system and the block and tackle's own weight are the Additional section; Unit 7's mixed set belongs to A8 (week 25)."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, box, dim, gl, ic, ln, text, tx, wheel
 
 FIXED_HALVES = "A single fixed pulley halves the effort."
 LESS_WORK = "A machine reduces the work you have to do."
@@ -39,36 +23,25 @@ C13 = pack2("C13", sim="pulley", covers=["en.machines"], prereq=["en.levers", "e
         "Levers, pulleys and ramps are all **simple machines**. None of them can give out more work than is put in: at best, work out = work in. So a machine that lets you use a smaller force must make you move that force further. For an ideal machine, effort × distance the effort moves = load × distance the load moves. Real machines lose some energy to friction, so you put in a little more work than you get out."),
     SEC("Single pulleys",
         "A **pulley** is a wheel with a grooved rim for a rope. A **single fixed pulley**, such as one at the top of a flagpole or a well, doesn't reduce the effort at all: the effort equals the load. But it changes the direction, so you can pull down, using your own weight, to lift something up. A **single movable pulley** hangs on the load, with the rope fixed at one end. Two strands hold the load, so each carries half: the effort is half the load, but you pull 2 m of rope for every 1 m the load rises.",
-        figure=DIAG([-6.2, -2.6, 6.2, 3.2], [
-            dict(line=[[-5.6, 2.8], [-1.6, 2.8]], c=4, w=4), dict(line=[[-3.6, 2.8], [-3.6, 2.1]], c=4, w=2),
-            dict(circle=[-3.6, 1.6, 0.5], c=4), dict(line=[[-4.1, 1.6], [-4.1, -0.9]], c=4, w=2), dict(line=[[-3.1, 1.6], [-3.1, -0.6]], c=4, w=2),
-            dict(box=[-4.7, -1.9, 1.2, 1.0], c=1, fill=True, label="load"), arrow([-3.1, -0.6], [-3.1, -1.9], "effort", c=2, at="mid", dx=52),
-            text("fixed", [-3.6, -2.4], c=4),
-            dict(line=[[1.4, 2.8], [5.6, 2.8]], c=4, w=4), dict(line=[[2.4, 2.8], [2.4, 0.5]], c=4, w=2),
-            dict(circle=[2.9, 0.5, 0.5], c=4), dict(line=[[3.4, 0.5], [3.4, 1.6]], c=4, w=2), arrow([3.4, 1.6], [3.4, 2.5], "effort", c=2, at="mid", dx=52),
-            dict(line=[[2.9, 0.0], [2.9, -0.6]], c=4, w=2), dict(box=[2.3, -1.6, 1.2, 1.0], c=1, fill=True, label="load"),
-            text("movable", [2.9, -2.4], c=4)],
-            "Left: a fixed pulley hanging from a beam, with the load on one end of the rope and the effort pulling down on the other. Right: a movable pulley hanging in a loop of rope fixed to the beam at one end, with the load hanging below it and the effort pulling up on the other end.",
-            caption="Fixed: effort = load, in a handier direction. Movable: two strands share the load, so effort = half the load.", w=330, h=160)),
+        figure=P(204, [ln([[26, 196], [150, 196]], 4, 5), ln([[86, 194], [86, 158]], 4, 2.5), wheel(86, 158), ln([[72, 158], [72, 86]], 4, 2), ln([[100, 158], [100, 108]], 4, 2), ic('weight', 69, 42, 38), tx("load", 30, 56, 1), ar(100, 112, 100, 58, 2), tx("effort", 110, 80, 2, 'start'), tx("fixed", 86, 12, 4),
+            ln([[196, 196], [260, 196]], 4, 5), ln([[228, 194], [228, 108]], 4, 2), wheel(242, 108), ln([[256, 108], [256, 140]], 4, 2), ar(256, 136, 256, 188, 2), tx("effort", 266, 156, 2, 'start'), ln([[242, 108], [242, 82]], 4, 2.5), ic('weight', 239, 40, 38), tx("load", 270, 54, 1, 'start'), tx("movable", 242, 12, 4)],
+            "Left: a fixed pulley wheel hanging from a beam, with the load on one end of the rope and the effort pulling down on the other. Right: a movable pulley wheel in a loop of rope fixed to the beam at one end, with the load hanging below it and the effort pulling up on the other end.",
+            "Fixed: effort = load, in a handier direction. Movable: two strands share the load, so effort = half the load.", W=320)),
     SEC("Pulley systems",
         "Combine pulleys in two blocks, one fixed at the top and one moving with the load, joined by one rope, and you have a **block and tackle**. Count the strands of rope holding up the moving block: with $n$ supporting strands, each carries load ÷ $n$ in an ideal system, so that is the effort. To lift the load 1 m, every one of those strands must shorten by 1 m, so you pull $n$ metres of rope. Cranes use many strands to lift huge loads with a modest winch.",
-        figure=DIAG([-3.4, -3.2, 3.8, 3.4], [
-            dict(line=[[-2.4, 3.0], [2.4, 3.0]], c=4, w=4), dict(box=[-1.4, 1.8, 2.8, 0.9], c=4),
-            dict(line=[[-1.05, 1.8], [-1.05, -0.4]], c=4, w=2), dict(line=[[-0.35, 1.8], [-0.35, -0.4]], c=4, w=2),
-            dict(line=[[0.35, 1.8], [0.35, -0.4]], c=4, w=2), dict(line=[[1.05, 1.8], [1.05, -0.4]], c=4, w=2),
-            dict(box=[-1.4, -1.2, 2.8, 0.8], c=4), dict(line=[[0, -1.2], [0, -1.6]], c=4, w=2), dict(box=[-0.8, -2.8, 1.6, 1.2], c=1, fill=True, label="load"),
-            dict(line=[[1.4, 2.25], [2.5, 2.25], [2.5, 0.2]], c=2, w=2), arrow([2.5, 0.2], [2.5, -0.9], "effort", c=2, at="end", dx=10),
-            text("4 strands", [-2.9, 0.7], c=4)],
-            "A block and tackle: a fixed block under a beam and a moving block above the load, joined by four vertical strands of rope. A fifth length of rope leaves the top block and runs down to the effort.",
-            caption="Four strands hold the moving block, so the ideal effort is a quarter of the load.", w=240, h=210)),
+        figure=P(236, [ln([[60, 230], [230, 230]], 4, 5), ln([[142, 228], [142, 206]], 4, 3), box(90, 168, 116, 38, 4), box(94, 78, 84, 36, 4), *[wheel(x, 186, 12, 1) for x in (136, 184)], *[wheel(x, 98, 12, 1) for x in (112, 160)],
+            ln([[100, 168], [100, 98]], 2, 2), *[ln([[x, 186], [x, 98]], 2, 2) for x in (124, 148, 172)], ln([[196, 186], [196, 104]], 2, 2), ar(196, 108, 196, 50, 2), tx("effort", 206, 72, 2, 'start'),
+            ln([[136, 78], [136, 58]], 4, 3), ic('crate', 136, 8, 56), tx("load", 98, 26, 1, 'end'), *[tx(str(i + 1), x + 7, 138, 4, None, 11) for i, x in enumerate((100, 124, 148, 172))], tx("4 strands", 88, 138, 4, 'end')],
+            "A block and tackle. A fixed block with two wheels hangs from a beam and a moving block with two wheels carries the load. One rope runs from the fixed block round all four wheels in turn, making four strands, and then down to the effort.",
+            "Four strands hold the moving block, so the ideal effort is a quarter of the load.", W=280)),
     SEC("Inclined planes",
         "A ramp, or **inclined plane**, lets you raise a load by pushing it along a slope instead of lifting it straight up. Lifting a load of weight $W$ through a height $h$ takes work $Wh$. Pushing it up a smooth ramp of length $L$ takes the same work with a smaller effort: effort × $L$ = $W$ × $h$, so effort = $W \\times h/L$. A longer, gentler ramp needs less force over a longer distance. Try it below with the 1200 N barrel.",
         explore=EXPLORE([("h", "Height", 0.5, 2.0, 0.25, 1.0, "m"), ("L", "Ramp length", 2, 6, 0.5, 4, "m")],
-            DIAG([-0.6, -0.6, 7.0, 3.0], [
+            DIAG([-0.4, -0.5, 7.0, 3.0], [
                 dict(line=[[0, 0], ["=L", 0], ["=L", "=h"], [0, 0]], c=4, w=2),
-                dict(circle=["=0.5*L-0.3*h/sqrt(L*L+h*h)", "=0.5*h+0.3*L/sqrt(L*L+h*h)", 0.3], c=1),
-                arrow(["=0.5*L+0.3*L/sqrt(L*L+h*h)", "=0.5*h+0.3*h/sqrt(L*L+h*h)"], ["=0.5*L+1.3*L/sqrt(L*L+h*h)", "=0.5*h+1.3*h/sqrt(L*L+h*h)"], "effort", c=2, at="end", dy=-12)],
-                "A ramp whose height and length follow the sliders, with a barrel halfway up and an effort arrow pushing it up the slope.", w=300, h=140),
+                dict(icon='barrel', at=["=0.5*L-0.36*h/sqrt(L*L+h*h)", "=0.5*h+0.36*L/sqrt(L*L+h*h)"], w=0.7, mid=True),
+                arrow(["=0.5*L+0.45*L/sqrt(L*L+h*h)-0.36*h/sqrt(L*L+h*h)", "=0.5*h+0.45*h/sqrt(L*L+h*h)+0.36*L/sqrt(L*L+h*h)"], ["=0.5*L+1.35*L/sqrt(L*L+h*h)-0.36*h/sqrt(L*L+h*h)", "=0.5*h+1.35*h/sqrt(L*L+h*h)+0.36*L/sqrt(L*L+h*h)"], "effort", c=2, at="mid")],
+                "A ramp whose height and length follow the sliders, with a barrel halfway up and an effort arrow pushing it up the slope.", w=320, h=160),
             readout=[("Effort up a smooth ramp", "1200*h/L", "N"), ("Work against gravity", "1200*h", "J")],
             title="Height and length", text="Double the length of the ramp and the effort halves; the work stays the same.")),
     SEC("Efficiency",
@@ -99,10 +72,8 @@ C13 = pack2("C13", sim="pulley", covers=["en.machines"], prereq=["en.levers", "e
        "200 N, pulling 12 m of rope", slip="Counting the strand you pull on, which doesn't hold up the moving block."),
     WX("Up the plank", "The 1200 N barrel is rolled up a smooth 4.0 m plank onto a lorry 1.0 m high. What effort is needed?",
        [STEP("plan", "Work along the plank equals the work against gravity."),
-        STEP("draw", "Mark the height and the length.", DIAG([-0.6, -0.6, 6.0, 2.0], [
-            dict(line=[[0, 0], [4.4, 0], [4.4, 1.1], [0, 0]], c=4, w=2), dict(circle=[2.1, 0.85, 0.3], c=1),
-            arrow([4.8, 0], [4.8, 1.1], "1.0 m", c=3, at="mid", dx=46), text("4.0 m", [1.3, 0.95], c=2, anchor="end")],
-            "A ramp with a barrel halfway up it, marked 4.0 m along the slope and 1.0 m high.", w=280, h=110)),
+        STEP("draw", "Mark the height and the length.", P(110, [gl(20, 330), ln([[30, 9], [270, 74], [270, 9]], 4, 4), ic('barrel', 140, 57, 36, mid=True), tx("4.0 m", 90, 54, 2), dim(292, 9, 292, 74, "1.0 m", 10, -4, 3, 'start')],
+            "A ramp with a barrel halfway up it, marked 4.0 m along the slope and 1.0 m high.", W=350)),
         STEP("choose", "effort × 4.0 = 1200 × 1.0."),
         STEP("solve", "Effort $= 1200/4.0 = 300$ N."),
         STEP("check", "A quarter of the weight, pushed four times as far: the same 1200 J.")],
@@ -252,7 +223,7 @@ C13 = pack2("C13", sim="pulley", covers=["en.machines"], prereq=["en.levers", "e
   prediction=PRED("strands",
     "The load stays at 120 N and the friction at 0%. You will increase the number of supporting strands from 2 to 4.",
     "Twice as many strands share the load, so each carries half as much: the ideal effort halves, from 60 N to 30 N. But the effort now moves 4 m of rope for each metre the load rises, instead of 2 m.",
-    look="A block and tackle lifts a load. The orange arrow is the effort; the pills show the effort needed, the mechanical advantage, how much rope is pulled, and the efficiency.",
+    look="A block and tackle lifts a load. One rope runs over every wheel in turn; count the strands that hold the load. The orange arrow is the effort, and the bars compare the forces, the distances and the work.",
     frm=2, to=4,
     caption="More supporting strands: a smaller effort, but more rope to pull."),
   inv=INV("How does the force needed to pull a trolley up a ramp depend on how steep the ramp is?",

@@ -5,38 +5,22 @@ heats unevenly because of the Sun's height and because land warms faster than wa
 breezes and the monsoon. The Day 3 animation is the new Sunshine and winds model. Radio waves, microwaves and satellites
 (c = fλ, IGCSE 3.3) are the Additional section. The week ends Unit 8, so it carries the unit's mixed set."""
 from lib import *
+from draw import P, ar, arrow, box, dim, gl, ic, ln, sw, text, tx
 
 C_LIGHT = "Take the speed of light as $3.0 \\times 10^8$ m/s."
 
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if w: d["w"] = w
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
-
 def _spectrum():
-    names = ["radio", "microwaves", "infrared", "visible", "ultraviolet", "X-rays", "gamma rays"]
-    items = []
-    for i, n in enumerate(names):
-        items.append(dict(box=[2 * i, 1.0, 2, 1.0], c=2 if n == "visible" else 1, fill=True))
-        items.append(text(n, [2 * i + 1, 2.4 if i % 2 == 0 else 0.6]))
-    items += [arrow([7, -0.6], [0, -0.6], "longer wavelength", c=4, at="mid", dy=2, w=2),
-              arrow([7, -0.6], [14, -0.6], "higher frequency", c=4, at="mid", dy=2, w=2)]
-    return DIAG([-0.8, -1.1, 14.8, 2.9], items,
-                "The electromagnetic spectrum as a strip of seven boxes, from radio waves on the left through microwaves, infrared, visible light, ultraviolet and X-rays to gamma rays on the right. Arrows show the wavelength getting longer to the left and the frequency getting higher to the right.",
-                caption="Visible light is one narrow band; every region travels at 3.0 × 10⁸ m/s in a vacuum.", w=340, h=150, stretch=True)
+    # Longest waves at the top. Visible light is shown in its own colours, from red to violet.
+    rows = [("radio", "radio and TV"), ("microwaves", "phones, microwave ovens"), ("infrared", "heaters, remote controls"), ("visible light", "what our eyes can see"),
+            ("ultraviolet", "kills germs; tans the skin"), ("X-rays", "pictures of bones"), ("gamma rays", "treating cancer")]
+    colours = ["#e5383b", "#f3722c", "#f9c74f", "#43aa8b", "#3a86ff", "#4f46e5", "#8b2fc9"]
+    items = [tx("longer wavelength", 24, 214, 4, 'start'), ar(10, 206, 10, 228, 4, 2.5), tx("higher frequency", 24, -10, 4, 'start'), ar(10, 4, 10, -18, 4, 2.5)]
+    for i, (n, use) in enumerate(rows):
+        y = 176 - 28 * i
+        if n == "visible light": items += [sw(round(8 + 14.86 * k, 2), y, 14.9, 24, c) for k, c in enumerate(colours)]
+        items += [box(8, y, 104, 24, 2 if n == "visible light" else 1, n != "visible light", label=n), tx(use, 122, y + 8, 4, 'start')]
+    return P(226, items, "The electromagnetic spectrum as a list, from the longest waves to the shortest, with a use for each: radio waves for radio and TV; microwaves for phones and microwave ovens; infrared for heaters and remote controls; visible light, in its colours from red to violet, which our eyes see; ultraviolet, which kills germs and tans the skin; X-rays for pictures of bones; gamma rays for treating cancer.",
+             "Visible light is one narrow band; every region travels at 3.0 × 10⁸ m/s in a vacuum.", W=300)
 
 WARM_COLD = "Near the ground, wind blows from warm places towards cold ones."
 SPEEDS = "Different kinds of electromagnetic wave travel through space at different speeds."
@@ -67,25 +51,22 @@ C16 = pack2("C16", sim="sun", covers=["wave.em", "th.weather"], prereq=["wave.sp
     SEC("Why the Earth heats unevenly",
         "Three things make some places warmer than others. The first is the Sun's height in the sky. A beam of sunlight from a low Sun spreads over more ground, so each square metre gets less energy. That is why the poles are colder than the equator, and mornings colder than noon. The second is what the ground is made of. Water needs far more energy than sand or rock to warm by each degree, and the sea mixes its heat deep down, so land warms and cools much faster than the sea. The third is colour: dark surfaces absorb more radiation, while snow and ice reflect most of it.",
         explore=EXPLORE([("h", "Sun's height in the sky", 15, 90, 5, 30, "°")],
-            DIAG([-3.4, -0.7, 4.6, 3.9], [
-                dict(area=[[0, 0], ["=1/sin(h)", 0], ["=1/sin(h)-3*cos(h)", "=3*sin(h)"], ["=-3*cos(h)", "=3*sin(h)"]], c=2),
-                dict(line=[[0, 0], ["=-3*cos(h)", "=3*sin(h)"]], c=2, w=2), dict(line=[["=1/sin(h)", 0], ["=1/sin(h)-3*cos(h)", "=3*sin(h)"]], c=2, w=2),
-                dict(circle=["=0.5/sin(h)-3.4*cos(h)", "=3.4*sin(h)", 0.3], c=2, fill=True),
+            DIAG([-4.6, -0.7, 4.6, 4.8], [
+                dict(area=[[0, 0], ["=1/sin(h)", 0], ["=sin(h)-3*cos(h)", "=3*sin(h)+cos(h)"], ["=-3*cos(h)", "=3*sin(h)"]], c=2),
+                dict(line=[[0, 0], ["=-3*cos(h)", "=3*sin(h)"]], c=2, w=2), dict(line=[["=1/sin(h)", 0], ["=sin(h)-3*cos(h)", "=3*sin(h)+cos(h)"]], c=2, w=2),
+                dict(icon='sun', at=["=0.5*sin(h)-3.9*cos(h)", "=3.9*sin(h)+0.5*cos(h)"], w=1.3, mid=True),
                 dict(line=[[-0.3, 0], [4.5, 0]], c=4, w=3), dict(line=[[0, 0], ["=1/sin(h)", 0]], c=3, w=6),
                 text("lit ground", ["=0.5/sin(h)", -0.4], c=3)],
-                "A beam of sunlight one metre wide falling on flat ground from a Sun at the height set by the slider. The strip of ground it lights is marked; it is wider when the Sun is lower.", w=300, h=210),
+                "A beam of sunlight one metre wide falling on flat ground from a Sun at the height set by the slider. The strip of ground it lights is marked; it is wider when the Sun is lower.", w=310, h=210),
             readout=[("Width of ground lit by a beam 1 m wide", "1/sin(h)", "m"), ("Sunshine on each square metre, as a % of overhead", "100*sin(h)", "%")],
             title="The Sun's height",
             text="At 30° the beam lights twice the width of ground it would overhead, so each square metre gets half the energy.")),
     SEC("Uneven heating makes winds",
         "Air over warm ground is heated, expands and becomes less dense, so it rises. Cooler, denser air flows in underneath to take its place: a **convection current**. At the coast on a sunny day the land is warmer than the sea, so air rises over the land and a **sea breeze** blows in from the sea. At night the land cools faster, the sea is now the warmer, and a **land breeze** blows out to sea. The **monsoon** is the same idea on the scale of a continent. In summer, India heats up far more than the Indian Ocean, and moist ocean air flows in and rises, bringing the rains.",
-        figure=DIAG([-5.0, -1.0, 5.0, 3.3], [
-            dict(box=[-4.6, -0.8, 4.6, 0.8], c=4, fill=True, label="land"), dict(box=[0, -0.8, 4.6, 0.7], c=1, fill=True, label="sea"),
-            arrow([-1.9, 0.3], [-1.9, 2.4], c=2, w=2), arrow([-1.6, 2.75], [1.6, 2.75], c=4, w=2),
-            arrow([1.9, 2.4], [1.9, 0.35], c=1, w=2), arrow([1.6, 0.25], [-1.6, 0.25], c=3, w=2), text("sea breeze", [0, 0.68], c=3),
-            text("warm air rises", [-2.2, 1.35], c=2, anchor="end"), text("cool air sinks", [2.2, 1.35], c=1, anchor="start")],
-            "A coast in daytime: land on the left, sea on the right. Arrows show air rising over the land, moving out over the sea high up, sinking over the sea, and blowing back towards the land near the ground as a sea breeze.",
-            caption="By day, air rises over the warm land and cooler air flows in from the sea.", w=340, h=150))],
+        figure=P(176, [ic('sun', 40, 158, 38, mid=True), dict(area=[[0, -4], [0, 36], [150, 36], [186, 14], [186, -4], [0, -4]], c=2), ln([[0, 36], [150, 36], [186, 14]], 2, 4), dict(area=[[172, 24], [340, 24], [340, -4], [186, -4], [186, 14]], c=1), ln([[172, 24], [340, 24]], 1, 3), ic('house', 28, 37, 34), ic('tree', 70, 37, 28), ic('boat', 296, 20, 40, 1),
+            tx("warm land", 74, 10, 2), tx("cool sea", 262, 4, 1), ar(112, 52, 112, 130, 2, 2.5), tx("warm air", 104, 104, 2, 'end'), tx("rises", 104, 88, 2, 'end'), ar(124, 144, 226, 144, 4, 2.5), ar(238, 130, 238, 54, 1, 2.5), tx("cool air sinks", 248, 96, 1, 'start'), ar(226, 44, 126, 44, 3, 2.5, label="sea breeze", at="mid", side="right")],
+            "A coast in daytime: warm land with a house on the left, cool sea with a boat on the right. Arrows show air rising over the land, moving out over the sea high up, sinking over the sea, and blowing back towards the land near the ground as a sea breeze.",
+            "By day, air rises over the warm land and cooler air flows in from the sea."))],
   points=["The Sun's energy crosses space as electromagnetic waves, at $3.0 \\times 10^8$ m/s.",
           "The spectrum, from long to short wavelength: radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays.",
           "Sunlight is mostly infrared (warmth) and visible light, with about 5% ultraviolet (vitamin D, but sunburn).",
@@ -111,13 +92,8 @@ C16 = pack2("C16", sim="sun", covers=["wave.em", "th.weather"], prereq=["wave.sp
        "About 3.2 m", slip="Forgetting that M means a million."),
     WX("Spread-out sunshine", "Sunshine brings 1000 W to each square metre that faces the Sun. When the Sun is 30° above the horizon, a beam 1.0 m wide lights a strip of flat ground 2.0 m wide. How much power does each square metre of the ground get?",
        [STEP("plan", "The same power is shared over a bigger area of ground."),
-        STEP("draw", "Sketch the beam and the strip it lights.", DIAG([-3.2, -0.7, 3.4, 2.2], [
-            dict(area=[[0, 0], [2.0, 0], [0.27, 1.0], [-1.73, 1.0]], c=2),
-            dict(line=[[0, 0], [-1.73, 1.0]], c=2, w=2), dict(line=[[2.0, 0], [0.27, 1.0]], c=2, w=2),
-            dict(line=[[-0.4, 0], [3.2, 0]], c=4, w=3),
-            arrow([1.0, -0.4], [2.0, -0.4], c=3, w=2), arrow([1.0, -0.4], [0, -0.4], "2.0 m of ground", c=3, at="start", dy=2, w=2),
-            text("beam 1.0 m wide", [-1.9, 1.45], c=2)],
-            "A beam of sunlight 1.0 m wide arriving at a low angle and lighting a strip of ground 2.0 m wide.", w=280, h=130)),
+        STEP("draw", "Sketch the beam and the strip it lights.", P(146, [ic('sun', 36, 128, 40, mid=True), dict(area=[[180, 36], [280, 36], [140, 117], [90, 88]], c=2), ln([[180, 36], [90, 88]], 2, 2), ln([[280, 36], [140, 117]], 2, 2), gl(120, 330, 36), ln([[180, 36], [280, 36]], 3, 6), dim(180, 18, 280, 18, "2.0 m of ground", 0, -16), dim(92, 92, 137, 118, "", 0, 0, 1), tx("1.0 m wide", 172, 118, 1, 'start')],
+            "A beam of sunlight 1.0 m wide arriving at a low angle and lighting a strip of ground 2.0 m wide.")),
         STEP("choose", "A 1.0 m × 1.0 m piece of the beam carries 1000 W, spread over 2.0 m × 1.0 m of ground."),
         STEP("solve", "Power on each square metre $= 1000/2.0 = 500$ W."),
         STEP("check", "Half the energy of an overhead Sun: why the same sunshine heats less when the Sun is low.")],

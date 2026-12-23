@@ -4,23 +4,7 @@ first law and inertia. Newton's second law moved to C6. The review's fixes: iner
 weight = mg before C6 (the Day 4 data shows the 9.8 N per kilogram that C6 names), and the cart can now coast with
 no push at all."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, box, gl, ic, ln, text, tx
 
 NO_MOTION_FORCE = ("motion", "Force of motion", "There is no “force of motion”. Nothing is needed to keep an object moving at a steady velocity; forces are only needed to change its motion.", "A moving object needs a force to keep it moving.")
 
@@ -35,39 +19,32 @@ W5 = pack2(5, sim="motion", covers=["dyn.balanced", "dyn.newton1"], prereq=["dyn
   chapter=[
     SEC("Forces are pushes and pulls",
         "A **force** is a push or a pull. A force can start something moving, speed it up, slow it down, turn it, or change its shape. We measure forces in **newtons** (N), using a spring balance, and draw them as arrows: the length shows the size and the arrow points the way the force acts. Some forces need contact, such as a push, friction or the tension in a rope. Others act at a distance, such as gravity and magnetism.",
-        figure=DIAG([-3.4, -1.4, 4.6, 1.4], [
-            dict(box=[-1.1, -0.7, 2.2, 1.4], c=4, fill=True, label="box"),
-            arrow([1.1, 0], [3.8, 0], "push 5 N", c=1, at="mid", dy=-10)],
-            "A box with one arrow pushing it to the right, labelled push 5 N.",
-            caption="A force is drawn as an arrow from the object, pointing the way it acts.", w=300, h=120)),
+        figure=P(100, [gl(), ic('pusher', 90, 9, 62), ic('crate', 158, 9, 62), ar(192, 40, 306, 40, 1, label="push 5 N", at="mid")],
+            "A person pushes a box; one arrow on the box points to the right, labelled push 5 N.",
+            "A force is drawn as an arrow from the object, pointing the way it acts.")),
     SEC("Balanced and unbalanced forces",
         "Usually several forces act at once. Along one line, give one direction a plus sign and the other a minus sign, then add: the total is the **resultant force**. If the resultant is zero, the forces are **balanced**. In a tug of war where both teams pull with 400 N, the rope does not move. If one side pulls harder, the forces are **unbalanced**, and the rope moves towards the stronger team. Try it below with a push and friction.",
         explore=EXPLORE([("p", "Push", 1, 10, 1, 6, "N"), ("f", "Friction", 1, 10, 1, 4, "N")],
-            DIAG([-4.6, -1.8, 4.6, 1.6], [
-                dict(box=[-0.8, -0.55, 1.6, 1.1], c=4, fill=True, label="box"),
-                arrow([0.8, 0.25], ["=0.8+0.33*p", 0.25], "push {p} N", c=1, at="mid", dy=-12),
-                arrow([-0.8, -0.25], ["=-0.8-0.33*f", -0.25], "friction {f} N", c=2, at="mid", dy=24)],
-                "A box with a push arrow to the right and a friction arrow to the left; their lengths follow the sliders.", w=320, h=150),
+            DIAG([-3.9, -1.7, 6.1, 1.3], [
+                dict(line=[[-3.7, -0.75], [5.9, -0.75]], c=4, w=2), dict(icon='crate', at=[0, -0.73], w=1.7),
+                arrow([0.85, 0.2], ["=0.85+0.27*p", 0.2], "push {p} N", c=1, at="end"),
+                arrow([-0.85, -0.55], ["=-0.85-0.27*f", -0.55], "friction {f} N", c=2, at="mid", dy=4)],
+                "A box on a floor with a push arrow to the right and, at floor level, a friction arrow to the left; their lengths follow the sliders.", w=340, h=130),
             readout=[("Resultant force, right positive", "p-f", "N")],
             title="Balance the forces", text="Make the resultant zero: then the forces are balanced and the box's motion does not change.")),
     SEC("Newton's first law",
         "Galileo rolled balls down one ramp and up another. On smooth ramps, a ball rose almost to the height it started from. Making the second ramp less steep only made the ball roll further. On a flat, perfectly smooth track, it would roll for ever. Newton turned this into his **first law**: an object stays at rest, or keeps moving at a constant velocity, unless a resultant force acts on it. Forces are not needed to keep things moving; they are needed to *change* how they move.",
-        figure=DIAG([-0.6, -0.8, 12.6, 4.2], [
-            dict(line=[[0, 3], [3, 0], [9, 0]], c=4, w=2), dict(line=[[9, 0], [12, 3]], c=4, w=2, dash=True),
-            dict(dot=[0.15, 3.3], c=1), text("start", [0.9, 3.75], c=1, anchor="start"),
-            text("flat and smooth: it never stops", [6, 1.5], c=3)],
-            "A ball at the top of a ramp on the left. The ramp leads to a long flat track; a dashed ramp rises at the far right.",
-            caption="Galileo's ramps: the flatter the second ramp, the further the ball rolls.", w=340, h=140, stretch=True)),
+        figure=P(126, [ln([[10, 104], [92, 16], [240, 16]], 4, 3), ln([[240, 16], [322, 104]], 4, 2.5, dash=True), ic('ball', 28.5, 101, 22, 1, mid=True), ic('ball', 160, 17.5, 22, 1), ar(176, 28, 218, 28, 1, 2.5), tx("start", 44, 112, 1, 'start'),
+            tx("flat and smooth:", 166, 66, 3), tx("it never stops", 166, 49, 3)],
+            "A ball at the top of a ramp on the left. The ramp leads to a long flat track, where the ball keeps rolling; a dashed ramp rises at the far right.",
+            "Galileo's ramps: the flatter the second ramp, the further the ball rolls.")),
     SEC("Why do things seem to stop?",
         "On Earth, a ball rolling across the floor slows and stops. That is not because its motion runs out: friction from the floor and air resistance act against it, giving a resultant force backwards. Make those forces smaller, as on smooth ice, and the puck slides much further. In space, a probe with its engines off coasts for years. A car's engine is not needed to keep it moving, only to balance friction and air resistance."),
     SEC("Inertia",
         "Put a card on a glass and a coin on the card, then flick the card away quickly. The coin drops into the glass: it stays where it was, because no sideways force acted on it for long enough to move it. This resistance to any change in motion is called **inertia**. The more mass an object has, the more inertia it has: an empty shopping trolley is easy to start and stop, a loaded one is not. Inertia is also why passengers lurch forwards when a bus brakes.",
-        figure=DIAG([-3.2, -2.6, 3.6, 1.6], [
-            dict(box=[-1.0, -2.4, 2.0, 2.2], c=4), dict(box=[-1.4, -0.2, 2.8, 0.2], c=2, fill=True),
-            dict(dot=[0, 0.25], c=1, label="coin", dx=14, dy=-10),
-            arrow([-3.0, -0.1], [-1.6, -0.1], "flick", c=3, at="start", dy=-12)],
-            "A glass with a card across its top and a coin resting on the card. An arrow from the left shows the card being flicked away.",
-            caption="Flick the card: the coin's inertia keeps it in place, so it falls into the glass.", w=260, h=160))],
+        figure=P(152, [gl(60, 300), ic('glass', 180, 9, 82), box(118, 124, 124, 6, 2), ic('coin', 180, 131, 38), tx("coin", 212, 140, 2, 'start'), ic('hand', 70, 127, 50, mid=True), ar(62, 96, 116, 96, 3, label="flick", at="mid", side="right")],
+            "A glass with a card across its top and a coin lying on the card. A hand from the left flicks the card away.",
+            "Flick the card: the coin's inertia keeps it in place, so it falls into the glass."))],
   points=["A force is a push or a pull, measured in newtons.",
           "Along one line, add forces with signs: the total is the resultant force.",
           "Balanced forces (resultant zero) do not change an object's motion.",
@@ -81,10 +58,8 @@ W5 = pack2(5, sim="motion", covers=["dyn.balanced", "dyn.newton1"], prereq=["dyn
   worked=[
     WX("A car at a steady speed", "A car drives along a straight, level road at a steady 25 m/s. The engine's driving force is 800 N. What is the total resistive force from friction and air resistance?",
        [STEP("plan", "The speed and direction are not changing, so by the first law the forces along the road must balance."),
-        STEP("draw", "Draw the forces along the road, with forward as positive.", DIAG([-4.4, -1.2, 4.4, 1.4], [
-            dict(box=[-1.2, -0.6, 2.4, 1.2], c=4, fill=True, label="car"),
-            arrow([1.2, 0], [3.6, 0], "800 N", c=1, at="end", dy=-12), arrow([-1.2, 0], [-3.6, 0], "?", c=2, at="end", dy=-12)],
-            "A car with a forward arrow labelled 800 N and a backward arrow labelled with a question mark.", w=300, h=110)),
+        STEP("draw", "Draw the forces along the road, with forward as positive.", P(74, [gl(), ic('car', 170, 9, 96), ar(222, 30, 312, 30, 1, label="800 N", at="mid"), ar(118, 30, 28, 30, 2, label="?", at="mid", side="right")],
+            "A car with a forward arrow labelled 800 N and a backward arrow labelled with a question mark.")),
         STEP("choose", "Balanced along the road: driving force − resistive force = 0."),
         STEP("solve", "Resistive force = 800 N, pointing backwards."),
         STEP("check", "If the resistance were less than 800 N, the car would speed up; if more, it would slow down. A steady speed needs exactly 800 N.")],
@@ -103,10 +78,8 @@ W5 = pack2(5, sim="motion", covers=["dyn.balanced", "dyn.newton1"], prereq=["dyn
        "She speeds up, because there is now a resultant forward force of 75 N"),
     WX("A steady parachutist", "A parachutist with her parachute open falls at a steady 5 m/s. Her weight is 700 N. How big is the air resistance on her?",
        [STEP("plan", "A steady speed in a straight line means the forces on her are balanced."),
-        STEP("draw", "Draw her weight down and the air resistance up.", DIAG([-2.6, -2.8, 2.6, 2.8], [
-            dict(box=[-0.6, -0.6, 1.2, 1.2], c=4, fill=True), arrow([0, 0.6], [0, 2.3], "air resistance", c=2, at="end", dx=10),
-            arrow([0, -0.6], [0, -2.3], "weight 700 N", c=1, at="end", dx=10)],
-            "A small box for the parachutist with an arrow up labelled air resistance and an arrow down labelled weight 700 N.", w=200, h=200)),
+        STEP("draw", "Draw her weight down and the air resistance up.", P(206, [ic('parachute', 130, 50, 100, 1), ar(196, 66, 196, 130, 2, label="air resistance", at="mid", side="right"), ar(130, 48, 130, 2, 1), tx("weight 700 N", 142, 14, 1, 'start')],
+            "A parachutist under an open parachute, with an arrow up labelled air resistance and an arrow down labelled weight 700 N.", W=300)),
         STEP("choose", "Balanced: air resistance − weight = 0, with up positive."),
         STEP("solve", "Air resistance = 700 N upwards."),
         STEP("check", "Falling steadily is not the same as no forces: the two forces are both large, but they balance.")],
@@ -284,7 +257,7 @@ W5 = pack2(5, sim="motion", covers=["dyn.balanced", "dyn.newton1"], prereq=["dyn
   prediction=PRED("mass",
     "The push stays at 7 N and the friction at 3 N. You will increase the mass of the cart from 2 kg to 4 kg.",
     "The forces on the cart do not change, but a cart with more mass has more inertia: it is harder to speed up. So its acceleration falls, from 2 m/s² to 1 m/s². Next week, $F = ma$ puts numbers on exactly this.",
-    look="The pills at the top show the net force on the cart and its acceleration. Watch the acceleration as the mass changes.",
+    look="The arrows show the four forces on the cart: the push on its back, friction at its wheels, its weight and the push of the ground. The graph draws its speed; the slope of the line is the acceleration.",
     frm=2, to=4,
     caption="Same forces, more mass: more inertia, so the cart speeds up more slowly.",
     more=[("sign", "Three balanced forces: a sign that hangs still from two cables.")]),

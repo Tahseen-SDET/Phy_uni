@@ -4,33 +4,19 @@ and IGCSE 1.3: the law of gravitation, the inverse-square law, field strength g 
 goes to A5. The review's fixes: no problem copies a worked example, the exit check doesn't repeat a problem's answer, and
 every outcome is tested. Fields, spring balances and beam balances are the Additional section (IGCSE 1.3; ICSE 9)."""
 from lib import *
+from draw import P, ar, arrow, dim, dot, ic, text, tx
 import math
 
 GC = "Take $G = 6.67 \\times 10^{-11}$ N m²/kg²."
 g98 = "Take g = 9.8 N/kg."
 
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, w=None, dash=False):
-    d = dict(arrow=[a, b], c=c)
-    for k, v in dict(w=w, label=label, at=at, dx=dx, dy=dy).items():
-        if v is not None: d[k] = v
-    if dash: d["dash"] = True
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
-
 def _field():
-    items = [dict(circle=[0, 0, 1], c=1, fill=True)]
+    items = []
     for k in range(8):
         a = math.pi * k / 4
         items.append(arrow([round(2.9 * math.cos(a), 3), round(2.9 * math.sin(a), 3)], [round(1.12 * math.cos(a), 3), round(1.12 * math.sin(a), 3)], c=2, w=2))
-    items.append(text("Earth", [0, -0.1], c=1))
-    return DIAG([-4.6, -3.1, 4.6, 3.1], items,
-                "Earth drawn as a circle with eight straight arrows around it, all pointing in towards its centre. The arrows are close together near the surface and further apart away from it.",
+    return DIAG([-4.6, -3.1, 4.6, 3.1], items + [dict(icon='earth', at=[0, 0], w=2, mid=True)],
+                "Earth with eight straight arrows around it, all pointing in towards its centre. The arrows are close together near the surface and further apart away from it.",
                 caption="Earth's gravitational field: every arrow points to the centre, and they spread out as the field weakens.", w=300, h=200)
 
 def _gcurve():
@@ -54,13 +40,9 @@ W13 = pack2(13, sim="gravity", covers=["grav.law", "grav.field"], prereq=["dyn.n
   chapter=[
     SEC("Every mass attracts every other mass",
         "Drop a ball and Earth pulls it down. Newton's great idea was that the same pull keeps the Moon in its orbit, and that it acts between **all** masses. The law of gravitation says $F = Gm_1m_2/r^2$, where $m_1$ and $m_2$ are the masses, $r$ is the distance between their centres, and $G = 6.67 \\times 10^{-11}$ N m²/kg² is the gravitational constant. By Newton's third law each mass pulls the other equally hard: you pull Earth up exactly as hard as it pulls you down. Because $G$ is so tiny, the pull is noticeable only when at least one mass is huge. Two people, two cars or even two ships attract each other, but it takes delicate apparatus to detect it. Henry Cavendish first measured such a pull in 1798, using lead balls hung from a fine wire.",
-        figure=DIAG([-1.6, -1.75, 7.2, 1.5], [
-            dict(circle=[0, 0, 1.1], c=1, fill=True), dict(circle=[6, 0, 0.6], c=2, fill=True),
-            text("m₁", [0, 0.35], c=1), text("m₂", [6, 0.95], c=2),
-            arrow([1.15, 0], [2.6, 0], "F", c=3, w=3, at="mid", dy=2), arrow([5.35, 0], [3.9, 0], c=3, w=3), text("F", [4.62, 0.32], c=3),
-            arrow([3, -1.35], [0, -1.35], c=4, w=2), arrow([3, -1.35], [6, -1.35], c=4, w=2), text("r", [3, -1.05], c=4)],
+        figure=P(126, [ic('earth', 62, 78, 88, mid=True), ic('moon', 288, 78, 46, mid=True), tx("m₁", 62, 126, 1), tx("m₂", 288, 108, 4), ar(108, 78, 172, 78, 3, label="F", at="mid"), ar(263, 78, 199, 78, 3, label="F", at="mid", side="right"), dim(62, 18, 288, 18, "r", 0, -15, 4)],
             "Two spheres, a large one of mass m1 and a small one of mass m2, pulling on each other with equal arrows labelled F. A double arrow marked r runs from the centre of one to the centre of the other.",
-            caption="Equal and opposite pulls; r is measured from centre to centre.", w=330, h=130)),
+            "Equal and opposite pulls; r is measured from centre to centre.")),
     SEC("The inverse-square law",
         "The $r^2$ in the law means the pull weakens quickly with distance. Double the distance and the force is divided by $2^2 = 4$; triple it and the force is divided by $3^2 = 9$. The pull never reaches zero, however far you go. At the height of the International Space Station, 400 km up, gravity is still almost 90% as strong as on the ground. Always measure the distance from the planet's centre, not from its surface: standing on the ground, you are already one Earth radius away. Try it below.",
         explore=EXPLORE([("d", "Distance from Earth's centre", 1, 5, 0.5, 2, "Earth radii")],
@@ -101,12 +83,8 @@ W13 = pack2(13, sim="gravity", covers=["grav.law", "grav.field"], prereq=["dyn.n
        "About $2.0 \\times 10^{20}$ N", slip="Forgetting to square the distance."),
     WX("Twice as far out", "A satellite weighs 800 N on Earth's surface. What is Earth's pull on it at a height of one Earth radius above the ground?",
        [STEP("plan", "Find the distance from Earth's centre, then use the inverse-square law."),
-        STEP("draw", "Sketch the two distances from the centre.", DIAG([-1.3, -1.75, 3.0, 1.2], [
-            dict(circle=[0, 0, 1], c=1, fill=True), dict(dot=[0, 0], c=4), dict(dot=[2, 0], c=2),
-            text("satellite", [2.1, 0.35], c=2),
-            arrow([0.5, -1.3], [0, -1.3], c=4, w=2), arrow([0.5, -1.3], [1, -1.3], c=4, w=2), arrow([1.5, -1.3], [1, -1.3], c=3, w=2), arrow([1.5, -1.3], [2, -1.3], c=3, w=2),
-            text("R", [0.5, -1.55], c=4), text("R", [1.5, -1.55], c=3)],
-            "Earth with a satellite one Earth radius above its surface. The distance from the centre to the ground is R, and from the ground to the satellite another R.", w=250, h=170)),
+        STEP("draw", "Sketch the two distances from the centre.", P(150, [ic('earth', 90, 90, 112, mid=True), dot(90, 90, 4), ic('satellite', 202, 90, 46, mid=True), tx("satellite", 202, 112, 2), dim(90, 18, 146, 18, "R", 0, -15, 4), dim(146, 18, 202, 18, "R", 0, -15, 3)],
+            "Earth with a satellite one Earth radius above its surface. The distance from the centre to the ground is R, and from the ground to the satellite another R.", W=280)),
         STEP("choose", "From the centre: $R + R = 2R$, twice the distance at the surface."),
         STEP("solve", "The pull is divided by $2^2 = 4$: $800/4 = 200$ N."),
         STEP("check", "A quarter, not zero: gravity still acts well above the ground.")],

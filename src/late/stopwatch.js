@@ -2,12 +2,13 @@
 // reaction time is in every reading, and the scatter of repeated readings shows how uncertain the result is. It runs on
 // the animation's clock: in slow motion, as in a slow-motion video, the same slip of the thumb matters less.
 import { fmt } from './frame.js';
+import { TRUE_T } from './scenes7.js';
 
-export const WATCHED = { pendulum: { one: 'swing', what: 'complete swing', tip: 'Start as the bob passes the same point in the same direction each time.' }, string: { one: 'turn', what: 'complete turn', tip: 'Start as the ball passes the same point each time.' } };
+export const WATCHED = { pendulum: { one: 'swing', what: 'complete swing', tip: 'Start as the bob passes the same point in the same direction each time.' }, string: { one: 'turn', what: 'complete turn', tip: 'Start as the ball passes the same point each time.' }, timing: { one: 'swing', what: 'complete swing', tip: 'Start as the bob passes the same point in the same direction each time.' } };
 let W = { on: null, n: 1, list: [], key: '' };
 export const watchReset = () => { W = { on: null, n: W.n, list: [], key: '' }; };
-const truth = sim => { const o = PU.predict.outputFor(sim, sim === 'string' ? 'period' : null); return o.f(PU.predict.params(sim)); };
-const keyOf = sim => JSON.stringify(PU.predict.params(sim));
+const truth = sim => { if (sim === 'timing') return TRUE_T; const o = PU.predict.outputFor(sim, sim === 'string' ? 'period' : null); return o.f(PU.predict.params(sim)); };
+const keyOf = sim => sim === 'timing' ? sim : JSON.stringify(PU.predict.params(sim));   // the timing animation always swings the same pendulum
 
 function strip(sim, mean, half) {
   const ts = W.list.map(r => r.t / r.n), real = truth(sim), lo = Math.min(...ts, real), hi = Math.max(...ts, real), pad = Math.max(0.08, (hi - lo) * 0.25), a = lo - pad, b = hi + pad, X = t => 20 + (t - a) / (b - a) * 440;

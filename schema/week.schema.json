@@ -141,6 +141,9 @@
         },
         "figure": {
           "$ref": "#/definitions/figure"
+        },
+        "scene": {
+          "$ref": "#/definitions/figure"
         }
       }
     },
@@ -350,7 +353,10 @@
           "maxItems": 3,
           "items": {
             "type": "object",
-            "required": ["sim", "text"],
+            "required": [
+              "sim",
+              "text"
+            ],
             "additionalProperties": false,
             "properties": {
               "sim": {
@@ -456,6 +462,9 @@
               ]
             }
           }
+        },
+        "figure": {
+          "$ref": "#/definitions/figure"
         }
       }
     },
@@ -519,6 +528,9 @@
         },
         "approach": {
           "type": "string"
+        },
+        "figure": {
+          "$ref": "#/definitions/figure"
         }
       }
     },
@@ -645,6 +657,9 @@
     "focus": {
       "type": "string",
       "description": "Version 2: the kind of problem this week centres on (for example \"graphs and data\"); the validator then does not warn about that week's problem mix."
+    },
+    "picture": {
+      "$ref": "#/definitions/figure"
     }
   },
   "definitions": {
@@ -1255,6 +1270,12 @@
               },
               "value": {
                 "type": "number"
+              },
+              "names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "unit": {
                 "type": "string"

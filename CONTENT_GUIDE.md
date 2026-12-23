@@ -4,7 +4,7 @@ Every week of the syllabus can have a **week pack**: its own lesson, problems, i
 
 ## Status of the Grade 9 packs
 
-All 46 Grade 9 packs (30 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Every main-path week except the six open ones is written, and all thirty meet the deeper standard: C1–C16, A1–A8 and T1–T6. T1–T3, A1, A6–A8, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley, Sunshine and winds, Stretching a spring, and Moments and balance animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 46 Grade 9 packs (30 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Every main-path week except the six open ones is written, and all thirty meet the deeper standard: C1–C16, A1–A8 and T1–T6. T1–T3, A1, A6–A8, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley, Sunshine and winds, Stretching a spring, and Moments and balance animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation; A1, T3, C10, A8, T4 and the four heat weeks among the Extra weeks got an animation each in December 2026. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
@@ -64,7 +64,7 @@ Day 3 is one prediction card followed by the week's animation. Write it with `PR
 | `control` | The slider the learner moves (one of the animation's controls in `content/legacy/SIM_CONTROLS.json`) |
 | `setup` | One or two sentences: what stays fixed and what the learner will change |
 | `explain` | What the physics says. It is shown only after the learner has tested the prediction |
-| `look` | What the animation shows, written for the learner's age. It is read before predicting |
+| `look` | What the animation shows, written for the learner's age. It is read before predicting, so describe the two panels as they are, and read it again if the drawing changes |
 | `output` | Optional: which quantity to predict, from `OUTPUTS` in `src/app/engine/predict.js` (for example `net`, `speed4` or `friction` for the cart). Without it, the animation's main result is used |
 | `frm`, `to` | The slider's starting value and the value to move it to (both inside the slider's range). Sliders are in real units (newtons, metres, centimetres, percent) or, where the animation is a model, in multiples of a starting size (`×`), so the setup text should name the same values |
 | `set` | Optional: starting values for the animation's other sliders, when its own don't suit the week, for example `set=dict(a=0)` for a cart at a steady velocity. Reset values goes back to these |
@@ -80,11 +80,13 @@ New animations live in `src/late/`, which loads after start-up. For an animation
 
 1. **Tables** in `content/legacy/` (one line each, no spaces): `SIM_CONTROLS` (each slider: id, label, lowest, highest, starting value, step, unit; for a switch add `"switch"` and the words for on and off), `SIM_NAMES`, `SIM_STEPS`, `SCIENCE_GUIDE`, `DEEP_LIBRARY` and `EXTRA_EXAMPLES`. Give a week the animation in `WEEK_SIM` and `WEEK_COLOR`.
 2. **Physics** in `src/app/engine/predict.js`: the main result in `MODELS`, any others in `OUTPUTS`. Add their values to `tests/dayplan.test.js`.
-3. **Drawing** in `src/late/scenes5.js`, usually with `twoPanels(name, {chips, a, b, msg})`: two panels, side by side on a computer and stacked on a phone. Register it in `src/late/index.js`, and add its name to `LATE_SIMS` and its emoji to `simEmoji` in `src/legacy/04-app.js`.
+3. **Drawing** in `src/late/scenes7.js` (the newest group), with `twoPanels(name, {chips, a, b, msg})`: two panels of 440 × 296 units, side by side on a computer and stacked on a phone, usually the scene and a graph or bars that explain it. `kit.js` has the shared colours and shapes (`say`, `span`, `key`, `bars`, `thermo`, `person`). At time 0 draw a frame that already shows the idea, because that is what a learner sees first and what prints. Every number in the picture must be the one `predict.js` works out. Register it in `src/late/index.js`, and add its name to `LATE_SIMS` and its emoji to `simEmoji` in `src/legacy/04-app.js`.
 4. **Words** in `src/late/describe.js`: one or two sentences saying what the animation shows for the sliders' settings, with the numbers. Screen readers read it.
 5. **Time** in `src/late/traces.js`: one quantity to plot against time, worked out as the drawing does it. If the picture doesn't move, add its name to `STILL` instead.
 
 `python3 e2e/tools.py dist/Pocket_Uni.html` then checks its words, readings and trace with every slider at both ends, on a computer and a phone.
+
+**Dark theme.** Draw in light colours; `src/late/dark.js` turns them round when the dark theme is on (pale surfaces become dark blue, dark ink becomes light, strong colours stay). Two cases need a hand: use `tone('#light', '#dark')` for something whose brightness means something, such as a shadow or a lit screen, and start a colour with `!` to leave it alone. Look at a new animation in both themes, and at the lowest and highest setting of each slider.
 
 ## How a pack day is laid out
 
@@ -151,7 +153,7 @@ A diagram along a road, a track or a row of bars is not to scale up the page: gi
 
 A label near the edge of a figure widens the view so it is not cut off, which makes the whole drawing a little smaller; better to put the label inside (`at=[x, y]` with `anchor="start"` or `"end"`). Explorable figures and arrow grids keep a fixed view, so that they don't change size under the learner's hand: their labels must stay inside at every slider setting.
 
-To preview a figure while writing, open the app, press F12 and run `document.body.insertAdjacentHTML('beforeend', PU.figure(spec))` with the figure's JSON from the built pack. `python3 e2e/figures.py dist/Pocket_Uni.html` checks every figure in the deeper weeks (labels inside, not on each other, not on a line) with explorable sliders at both ends; CI runs it.
+To preview a figure while writing, open the app, press F12 and run `document.body.insertAdjacentHTML('beforeend', PU.figure(spec))` with the figure's JSON from the built pack. `python3 e2e/figures.py dist/Pocket_Uni.html` checks every figure in every Grade 9 week (nothing cut off, no label on another or on a line) with explorable sliders at both ends; CI runs it.
 
 | Item | Draws |
 | --- | --- |
@@ -160,13 +162,31 @@ To preview a figure while writing, open the app, press F12 and run `document.bod
 | `area` | a shaded polygon, such as the area under a graph |
 | `arrow` | a vector or force arrow |
 | `rise` | a gradient triangle with `run` and `riseLabel` |
-| `text`, `box`, `circle`, `arc` | labels, objects, angle marks |
+| `text`, `box`, `circle`, `ellipse`, `arc` | labels, objects, angle marks (`head` gives an arc an arrowhead; `dash` dashes an outline) |
+| `icon` | a drawing of a real thing, by name, standing on `at` and `w` wide: `dict(icon="car", at=[80, 10], w=60)`. The names are in `src/app/engine/icons.js` (car, horse, girl, shoe, rocket, ball, thermometer…); `flip` turns it to face left, `rot` tilts it |
+| `gear`, `coil`, `swatch` | a gear with a true number of teeth (`[x, y, radius, teeth, angle]`), a spring between two points, a patch of a given colour |
 
 `show="=…"` draws an item only while that expression is above zero, for marks that come into view as a slider moves. `tools/packs/gauges.py` uses it for readable instruments: `vernier(cm)` and `screw(mm)` draw a scale at a reading, and `vernier_explore(...)` and `screw_explore(...)` add a slider.
 
+Draw real things as themselves, not as boxes with a name. `tools/packs/draw.py` makes that short: `P(height, items, alt, caption)` is a drawing 340 pixels wide, and `ic`, `gl`, `tx`, `ar`, `dim`, `stand`, `water`, `bench`, `wheel` and others place drawings, ground, words, arrows and equipment in it. An arrow for a force starts where the force acts: friction at the sole of the shoe, weight at the middle.
+
 Each item takes a colour `c` (1–4), and lines and arrows take `label`, placed beside them on their left (or `side="right"`), at `at="mid"`, `"end"`, `"start"` or a point; `dx`, `dy` nudge it in pixels. `cls="grid"` turns a line into a faint grid line. Labels can use `^2` and `_1` for superscripts and subscripts.
 
-An **explorable figure**, `EXPLORE(params, figure, readout=…)`, adds sliders: any number in its figure may be an expression of the parameters written `"=3+4*cos(a)"`, and labels may contain `{expression}`. The code may use any maths; the learner only moves the slider and watches.
+An **explorable figure**, `EXPLORE(params, figure, readout=…)`, adds sliders: any number in its figure may be an expression of the parameters written `"=3+4*cos(a)"`, and labels may contain `{expression}`. The code may use any maths; the learner only moves the slider and watches. When a slider chooses between things, give their names in place of a unit (`names`, such as ["the platform", "the train"]).
+
+### A picture for every class day
+
+Pictures that open, equip and close a week live in `tools/packs/pictures.py`, apart from the lessons, one `pic(id, …)` for each pack:
+
+| Part | Where it shows |
+| --- | --- |
+| `scene` | beside Day 1's opening question. It sets the scene and must not give the answer away |
+| `idea` | under "The idea" of an Extra week (a version 1 pack) |
+| `worked` | in a worked example that has no drawing of its own (Day 2) |
+| `setup` | the equipment of Day 4's investigation, labelled |
+| `exit`, `puzzle` | an exit question's situation, or the open puzzle (Day 5) |
+
+`OPEN` in the same file has the picture for each open week. The validator reports a Grade 9 class day, or an open week, that has no picture, a drawing's name it doesn't know, and TeX left in a figure or a slider, which would show as raw text.
 
 ### New problem features
 

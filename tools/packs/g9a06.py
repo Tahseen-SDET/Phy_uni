@@ -5,24 +5,7 @@ the springs that C9 (week 18) keeps in words: Hooke's law, the force–extension
 Stretching a spring model. IGCSE's limit of proportionality is the Additional section; Unit 6's mixed set ends the unit.
 Uses g = 9.8 m/s²."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    if w: d["w"] = w
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import arrow, text
 
 def coil(x, top, bottom, n=7, r=0.32, c=4):
     """A hanging (or standing) spring drawn as a zigzag from (x, top) to (x, bottom)."""
@@ -40,14 +23,14 @@ def _three():
     items = [dict(line=[[-1.0, 0], [8.2, 0]], c=4, w=5)]
     for x, L, w in ((0, 2.0, None), (3.2, 2.9, "2 N"), (6.4, 3.8, "4 N")):
         items.append(coil(x, 0, -L))
-        if w: items.append(dict(box=[x - 0.5, -L - 0.8, 1.0, 0.8], c=1, fill=True, label=w))
+        if w: items += [dict(icon='weight', at=[x, -L - 1.05], w=0.8), dict(text=w, at=[x + 0.55, -L - 0.85], c=1, anchor="start")]
     items += [dict(line=[[-0.6, -2.0], [8.0, -2.0]], c=4, dash=True, w=1.5),
               arrow([4.1, -2.0], [4.1, -2.9], c=2, w=2), text("x", [4.45, -2.6], c=2),
               arrow([7.3, -2.0], [7.3, -3.8], c=2, w=2), text("2x", [7.75, -3.05], c=2),
               text("unstretched", [0, -2.55], c=4)]
-    return DIAG([-1.4, -4.8, 8.6, 0.3], items,
+    return DIAG([-1.4, -5.0, 8.6, 0.3], items,
                 "Three identical springs hanging from a beam. The first has no load. The second carries 2 N and is stretched by x. The third carries 4 N and is stretched by 2x, twice as far.",
-                caption="Twice the load, twice the extension. The extension is measured from the unstretched end.", w=330, h=185)
+                caption="Twice the load, twice the extension. The extension is measured from the unstretched end.", w=330, h=190)
 
 def _graph2():
     return PLOT((0, 0.4, "extension (m)", 0.1), (0, 20, "force (N)", 5),
@@ -59,8 +42,8 @@ def _graph2():
 def _launcher():
     return DIAG([-1.6, -0.4, 8.0, 4.9], [
         dict(line=[[-1.2, 0], [7.4, 0]], c=4, w=4),
-        coil(0, 1.0, 0, n=5), dict(circle=[0, 1.3, 0.28], c=1, fill=True), text("squashed", [0.6, 0.75], c=4, anchor="start"),
-        coil(4.6, 2.0, 0, n=5), dict(circle=[4.6, 4.4, 0.28], c=1, fill=True), dict(line=[[4.6, 2.2], [4.6, 4.0]], c=4, dash=True, w=1.5),
+        coil(0, 1.0, 0, n=5), dict(icon='ball', at=[0, 1.0], w=0.6, c=1), text("squashed", [0.6, 0.6], c=4, anchor="start"),
+        coil(4.6, 2.0, 0, n=5), dict(icon='ball', at=[4.6, 4.1], w=0.6, c=1), dict(line=[[4.6, 2.2], [4.6, 4.0]], c=4, dash=True, w=1.5),
         arrow([5.7, 1.3], [5.7, 4.4], c=2, w=2), text("height h", [5.95, 2.85], c=2, anchor="start"),
         dict(line=[[0.5, 1.3], [5.9, 1.3]], c=4, dash=True, w=1.2)],
         "On the left, a squashed spring with a ball resting on it. On the right, the spring has opened out and the ball has reached a height h above where it started.",
@@ -109,11 +92,11 @@ A6 = pack2("A6", sim="spring", covers=["en.elastic", "dyn.hooke"], prereq=["en.w
   worked=[
     WX("Finding the spring constant", "A spring is 12.0 cm long. With a 2.0 N load hanging on it, it is 17.0 cm long. What is its spring constant?",
        [STEP("plan", "Find the extension in metres, then use $k = F/x$."),
-        STEP("draw", "Mark the extension from the unstretched end.", DIAG([-1.2, -4.6, 5.0, 0.3], [
-            dict(line=[[-0.8, 0], [4.4, 0]], c=4, w=5), coil(0, 0, -2.2), coil(2.8, 0, -3.1), dict(box=[2.15, -3.9, 1.3, 0.8], c=1, fill=True, label="2.0 N"),
+        STEP("draw", "Mark the extension from the unstretched end.", DIAG([-1.2, -5.0, 5.4, 0.3], [
+            dict(line=[[-0.8, 0], [4.4, 0]], c=4, w=5), coil(0, 0, -2.2), coil(2.8, 0, -3.1), dict(icon='weight', at=[2.75, -4.15], w=0.8), text("2.0 N", [3.35, -3.95], c=1, anchor="start"),
             dict(line=[[-0.5, -2.2], [4.2, -2.2]], c=4, dash=True, w=1.5), arrow([3.7, -2.2], [3.7, -3.1], c=2, w=2), text("x", [4.0, -2.8], c=2),
-            text("12.0 cm", [0, -2.75], c=4), text("17.0 cm", [2.8, -4.4], c=4)],
-            "Two springs side by side: 12.0 cm long with no load, and 17.0 cm long with a 2.0 N load. The extra length is marked x.", w=240, h=170)),
+            text("12.0 cm", [0, -2.75], c=4), text("17.0 cm", [2.75, -4.75], c=4)],
+            "Two springs side by side: 12.0 cm long with no load, and 17.0 cm long with a 2.0 N load. The extra length is marked x.", w=250, h=180)),
         STEP("choose", "$x = 17.0 - 12.0 = 5.0$ cm $= 0.050$ m."),
         STEP("solve", "$k = F/x = 2.0/0.050 = 40$ N/m."),
         STEP("check", "40 N/m means 0.4 N for each centimetre, and $0.4 \\times 5.0 = 2.0$ N. Correct.")],
@@ -207,7 +190,7 @@ A6 = pack2("A6", sim="spring", covers=["en.elastic", "dyn.hooke"], prereq=["en.w
       ["Read the extension from the first pill.", "Hooke's law: $x = F/k$.", "$6/30 = 0.20$ m.", "20 cm, as the model shows."],
       "$x = 6/30 = 0.20$ m $= 20$ cm.")),
     MODEL(N(2, "o3", "Set the spring constant to 50 N/m. Read the energy stored with a 5 N load, then with a 10 N load. How many times bigger is the second?", 4, "", "(10^2)/(5^2)",
-      ["Read the orange pill for each load.", "5 N gives 0.25 J; 10 N gives 1.00 J.", "$1.00/0.25$.", "4 times."],
+      ["Read the energy stored, in the last pill, for each load.", "5 N gives 0.25 J; 10 N gives 1.00 J.", "$1.00/0.25$.", "4 times."],
       "0.25 J and 1.00 J: twice the load stretches it twice as far and stores four times the energy.")),
     D(3, N(1, "o4", "A squashed spring stores 0.49 J. It fires a 0.10 kg ball straight up. How high does the ball rise from where it started? Take $g = 9.8$ m/s² and ignore air resistance.", 0.5, "m", "0.49/(0.1*9.8)",
       ["All the elastic energy becomes $mgh$.", "$mg = 0.10 \\times 9.8 = 0.98$ N.", "$h = 0.49/0.98$.", "0.50 m."],

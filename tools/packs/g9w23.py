@@ -6,26 +6,9 @@ of sound from an echo, two cliffs, rhythm clapping, a moving bat, an echo trace)
 gets its own animation, Echoes and sonar (an echo and sonar timer, from Phase 5's A3). Infrasound, ultrasound's
 other uses and thunder are the Additional section (ICSE 9 Sound; IGCSE 3.4)."""
 from lib import *
+from draw import P, ar, arrow, box, dim, gl, ic, ln, text, tx
 
 V = "Take the speed of sound in air as 340 m/s."
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if w: d["w"] = w
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
 
 def _tube(a, b, k=0.13):
     # A tube drawn as two parallel lines from a to b, k either side of the centre line.
@@ -57,36 +40,31 @@ W23 = pack2(23, sim="echo", covers=["snd.echo"], prereq=["wave.speed", "snd.char
   chapter=[
     SEC("Sound reflects",
         "Sound bounces off surfaces, just as light does from a mirror. Point two long tubes at a hard, smooth board, with a ticking clock at the end of one and your ear at the end of the other. You hear the clock most clearly when the two tubes make equal angles with the normal: the angle of reflection equals the angle of incidence. Hard, smooth surfaces such as walls, cliffs and metal sheets reflect sound well. Megaphones, stethoscopes and the curved ceilings of halls all use this reflection to send sound where it is wanted.",
-        figure=DIAG([-4.0, -0.75, 4.0, 3.55], _tube([-2.7, 2.7], [-0.25, 0.25]) + _tube([0.25, 0.25], [2.7, 2.7]) + [
+        figure=DIAG([-4.0, -0.75, 4.0, 3.75], _tube([-2.7, 2.7], [-0.25, 0.25]) + _tube([0.25, 0.25], [2.7, 2.7]) + [
             dict(line=[[-3.4, 0], [3.4, 0]], c=4, w=4), dict(line=[[0, 0], [0, 2.4]], c=4, w=1, dash=True),
-            dict(dot=[-2.85, 2.85], c=3), dict(dot=[2.85, 2.85], c=2),
-            text("ticking clock", [-2.6, 3.3], c=3), text("ear", [2.85, 3.3], c=2), text("normal", [0.15, 2.55], anchor="start"),
+            dict(icon='clock', at=[-3.0, 3.0], w=0.85, c=3, mid=True), dict(ellipse=[2.98, 2.98, 0.26, 0.38], c=2, fill=True), dict(arc=[[2.98, 2.98], 100, 260, 0.13], c=2, w=2),
+            text("ticking clock", [-2.4, 3.35], c=3, anchor="start"), text("ear", [2.55, 3.35], c=2, anchor="end"), text("normal", [0.15, 2.4], anchor="start"),
             dict(arc=[[0, 0], 90, 135, 0.8], c=3, label="i"), dict(arc=[[0, 0], 45, 90, 0.8], c=2, label="r"),
             text("hard, smooth board", [0, -0.45])],
             "Two tubes meeting at a hard board, one from a ticking clock and one to an ear, each making the same angle with a dashed normal line: angle i and angle r are equal.",
-            caption="The angle of reflection, r, equals the angle of incidence, i.", w=320, h=175)),
+            caption="The angle of reflection, r, equals the angle of incidence, i.", w=320, h=180)),
     SEC("Echoes",
         "Shout towards a distant cliff and the sound returns a moment later as an **echo**. Your brain keeps the impression of a sound for about 0.1 s, so the echo is heard separately only if it arrives at least 0.1 s after the original. In that time sound travels $340 \\times 0.1 = 34$ m in air: to the cliff and back. So the cliff must be at least 17 m away. Because the echo goes there and back, the distance it travels is $2d$, so $2d = vt$. This links three quantities: given any two, you can find the third.",
-        figure=DIAG([-0.8, -1.3, 7.6, 3.0], [
-            dict(circle=[0, 2.15, 0.25], c=4), dict(line=[[0, 1.9], [0, 0.8]], c=4, w=2), dict(line=[[0, 0.8], [-0.3, 0]], c=4, w=2), dict(line=[[0, 0.8], [0.3, 0]], c=4, w=2),
-            dict(box=[6.0, 0, 1.3, 2.8], c=4, fill=True), dict(line=[[-0.6, 0], [7.4, 0]], c=4, w=1),
-            arrow([0.6, 1.6], [5.8, 1.6], c=3, w=2), arrow([5.8, 1.0], [0.6, 1.0], c=2, w=2),
-            text("sound out", [3.2, 1.95], c=3), text("echo back", [3.2, 0.62], c=2),
-            arrow([0, -0.45], [6.0, -0.45], "d", c=1, at="mid", dy=26, w=2), arrow([3.0, -0.45], [0, -0.45], c=1, w=2)],
+        figure=P(142, [gl(), ic('person', 36, 9, 40, 1), dict(area=[[266, 9], [274, 60], [268, 96], [282, 132], [336, 138], [338, 9]], c=4), ln([[266, 9], [274, 60], [268, 96], [282, 132], [336, 138]], 4, 2.5), tx("cliff", 306, 68, 4), ar(66, 92, 264, 92, 3, 2.5, label="sound out", at="mid"), ar(264, 66, 66, 66, 2, 2.5, label="echo back", at="mid"), dim(36, -8, 266, -8, "d", 0, -15, 1)],
             "A person facing a cliff a distance d away. An arrow shows the sound going out to the cliff, and a second arrow shows the echo coming back.",
-            caption="The echo travels to the cliff and back: a total distance of 2d.", w=320, h=160)),
+            "The echo travels to the cliff and back: a total distance of 2d.")),
     SEC("Reverberation",
         "In a large hall, sound reflects again and again from the walls, ceiling and floor. These reflections arrive too soon to be heard as separate echoes, so they blend together and the sound seems to linger. This is **reverberation**. A little makes music sound full, but too much blurs speech. Soft, porous materials such as curtains, carpets, padded seats, fibre boards, and the audience itself absorb sound energy instead of reflecting it, so halls use them to keep reverberation under control."),
     SEC("Echolocation and sonar",
         "Bats hunt in the dark by **echolocation**: they send out high-pitched squeaks and listen for the echoes from moths and walls. Dolphins do the same under water. Ships use **sonar** (sound navigation and ranging). A transmitter sends a pulse of ultrasound down; the pulse reflects from the seabed, a shoal of fish or a submarine, and a detector on the ship picks up the echo. Knowing the speed of sound in sea water, about 1500 m/s, the depth is half of speed × time. Try it below.",
         explore=EXPLORE([("d", "Depth of the sea", 1000, 4000, 500, 3000, "m")],
-            DIAG([-4.6, -4.6, 4.6, 1.2], [
-                dict(line=[[-4.6, 0], [4.6, 0]], c=1, w=2), dict(box=[-1.4, 0, 2.8, 0.6], c=4, fill=True),
-                dict(line=[[-4.6, "=-d/1000"], [4.6, "=-d/1000"]], c=4, w=4),
-                arrow([-1.0, -0.1], [-1.0, "=-d/1000+0.1"], c=3), arrow([1.0, "=-d/1000+0.1"], [1.0, -0.1], c=2),
-                text("pulse", [-1.3, "=-d/2000"], c=3, anchor="end"), text("echo", [1.3, "=-d/2000"], c=2, anchor="start"),
-                arrow([3.0, 0], [3.0, "=-d/1000"], c=1, w=2), text("depth", [3.25, "=-d/2000"], anchor="start")],
-                "A ship on the sea surface sends a pulse straight down to the seabed, and the echo returns to it. The depth follows the slider.", w=300, h=220),
+            DIAG([-4.6, -4.6, 4.6, 1.3], [
+                dict(box=[-4.6, "=-d/1000", 9.2, "=d/1000"], c=1, fill=True, w=1), dict(icon='ship', at=[0, -0.2], w=3.4, c=2),
+                dict(line=[[-4.6, "=-d/1000"], [4.6, "=-d/1000"]], c=4, w=5),
+                arrow([-0.9, -0.25], [-0.9, "=-d/1000+0.1"], c=3), arrow([0.9, "=-d/1000+0.1"], [0.9, -0.25], c=2),
+                text("pulse", [-1.2, "=-d/2000"], c=3, anchor="end"), text("echo", [1.2, "=-d/2000"], c=2, anchor="start"),
+                arrow([3.2, 0], [3.2, "=-d/1000"], c=1, w=2), text("depth", [3.4, "=-d/2000"], anchor="start", c=1)],
+                "A ship on the sea surface sends a pulse straight down to the seabed, and the echo returns to it. The depth follows the slider.", w=310, h=215),
             readout=[("Echo time, 2d ÷ 1500", "2*d/1500", "s")],
             title="Sonar depth", text="Double the depth and the echo takes twice as long: the pulse goes down and back up.")),
     SEC("Ultrasound scans",
@@ -112,12 +90,8 @@ W23 = pack2(23, sim="echo", covers=["snd.echo"], prereq=["wave.speed", "snd.char
        "About 100 m", slip="Forgetting to halve, and giving 204 m."),
     WX("Speed from an echo", "Kavya stands 170 m from a tall wall and claps. Her timer shows the echo 1.0 s later. What speed of sound does this give?",
        [STEP("plan", "Find the distance the sound travelled, then divide by the time."),
-        STEP("draw", "The sound goes to the wall and back.", DIAG([-0.6, -1.15, 7.4, 2.4], [
-            dict(circle=[0, 1.75, 0.22], c=4), dict(line=[[0, 1.53], [0, 0.6]], c=4, w=2), dict(line=[[0, 0.6], [-0.25, 0]], c=4, w=2), dict(line=[[0, 0.6], [0.25, 0]], c=4, w=2),
-            dict(box=[6.0, 0, 1.1, 2.2], c=4, fill=True), dict(line=[[-0.5, 0], [7.2, 0]], c=4, w=1),
-            arrow([0.5, 1.3], [5.8, 1.3], c=3, w=2), arrow([5.8, 0.8], [0.5, 0.8], c=2, w=2),
-            arrow([0, -0.4], [6.0, -0.4], "170 m", c=1, at="mid", dy=26, w=2), arrow([3.0, -0.4], [0, -0.4], c=1, w=2)],
-            "Kavya 170 m from a wall, with arrows for the clap going out and the echo coming back.", w=280, h=135)),
+        STEP("draw", "The sound goes to the wall and back.", P(126, [gl(), ic('girl', 36, 9, 40, 2), box(276, 9, 40, 108, 4), *[ln([[276, 27 + 18 * k], [316, 27 + 18 * k]], 4, 1.2) for k in range(5)], ar(66, 88, 272, 88, 3, 2.5, label="clap", at="mid"), ar(272, 64, 66, 64, 2, 2.5, label="echo", at="mid"), dim(36, -8, 276, -8, "170 m", 0, -15, 1)],
+            "Kavya 170 m from a wall, with arrows for the clap going out and the echo coming back.")),
         STEP("choose", "Distance travelled $= 2d = 2 \\times 170 = 340$ m."),
         STEP("solve", "$v = 2d/t = 340/1.0 = 340$ m/s."),
         STEP("check", "That matches the usual speed of sound in air.")],
@@ -283,7 +257,7 @@ W23 = pack2(23, sim="echo", covers=["snd.echo"], prereq=["wave.speed", "snd.char
   prediction=PRED("distance",
     "The speed of sound stays at 340 m/s. You will move the wall from 100 m to 200 m away.",
     "The sound has to go to the wall and back, so the echo time is $t = 2d/v$. Twice the distance means twice the journey, and twice the echo time: from about 0.59 s to about 1.18 s.",
-    look="A person claps in front of a wall. Orange arcs show the clap travelling out; blue arcs show the echo coming back. The timer stops when the echo returns, and the time line below marks when.",
+    look="A person claps in front of a wall. Orange arcs show the clap travelling out; blue arcs show the echo coming back. The timer stops when the echo returns, and the graph shows how far away the sound is at each moment.",
     frm=100, to=200,
     caption="An echo travels to the wall and back, so the echo time is t = 2d ÷ v.",
     more=[("ripple", "Set the ripple tank to 3 and watch waves bounce off a wall.")]),

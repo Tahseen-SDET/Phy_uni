@@ -5,29 +5,13 @@ pendulum, and friction and air resistance warming the surroundings; the Addition
 and a first Sankey diagram (IGCSE 1.7.1). The other fixes: no choice gives itself away by length, and an exit
 question for every outcome."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, arrow, ic, ln, text, tx
 
 USED_UP = "Energy is used up, or destroyed, when things slow down and stop."
 HEAVIER = "A heavier object reaches the bottom of a smooth slope faster."
 SLOPE = "A longer or more curved slope gives a different speed at the bottom, even when it is smooth."
 
-W10 = pack2(10, sim="energy", covers=["en.conservation"], prereq=["en.kinetic", "en.potential"],
+W10 = pack2(10, sim="coaster", covers=["en.conservation"], prereq=["en.kinetic", "en.potential"],
   outcomes=["I can state the law of conservation of energy and use it to follow energy between stores.",
             "I can use $mgh = \\tfrac12 mv^2$ to find speeds and heights when friction is small enough to ignore.",
             "I can account for the energy that friction and air resistance transfer to the surroundings as heat.",
@@ -49,22 +33,20 @@ W10 = pack2(10, sim="energy", covers=["en.conservation"], prereq=["en.kinetic", 
     SEC("Speed from height",
         "With no friction, the energy lost equals the energy gained: $mgh = \\tfrac12 mv^2$. The mass cancels, so $v = \\sqrt{2gh}$: a heavy and a light ball dropped from the same height land at the same speed. The shape of a smooth slope doesn't matter either: a steep slide and a long, winding one of the same height give the same speed at the bottom. Try changing the height below.",
         explore=EXPLORE([("h", "Height", 0.5, 5, 0.5, 2, "m")],
-            DIAG([-1.4, -0.6, 8.6, 5.4], [
-                dict(line=[[0, 0], [6.6, 0]], c=4, w=2),
-                dict(line=[[0, "=h"], ["=1.2*h", 0]], c=4, w=3), dict(dot=[0.2, "=h+0.25"], c=1),
-                arrow([-0.3, 0], [-0.3, "=h"], "h", c=2, at="mid", dx=-14),
-                arrow(["=1.2*h+0.2", 0.3], ["=1.2*h+0.2+0.15*sqrt(2*9.8*h)", 0.3], "v", c=1, at="end", dy=-12)],
-                "A straight smooth slope whose top follows the height slider, with a ball at the top and an arrow at the bottom whose length follows the speed.", w=300, h=220),
+            DIAG([-1.1, -0.5, 8.6, 5.6], [
+                dict(line=[[-0.9, 0], [8.4, 0]], c=4, w=2),
+                dict(line=[[0, "=h"], ["=1.2*h", 0]], c=4, w=3), dict(icon='ball', at=[0.37, "=h+0.05"], w=0.52, c=1, mid=True),
+                arrow([-0.35, 0], [-0.35, "=h"], c=2, w=2), text("h", [-0.6, "=h/2-0.1"], c=2, anchor="end"),
+                dict(icon='ball', at=["=1.2*h+0.35", 0.02], w=0.52, c=1), arrow(["=1.2*h+0.75", 0.28], ["=1.2*h+0.75+0.15*sqrt(2*9.8*h)", 0.28], "v", c=1, at="end")],
+                "A straight smooth slope whose top follows the height slider, with a ball resting at the top and again at the bottom, where an arrow's length follows its speed.", w=330, h=220),
             readout=[("Speed at the bottom", "sqrt(2*9.8*h)", "m/s")],
-            title="Height and speed", text="Four times the height gives only twice the speed: $v = \\sqrt{2gh}$.")),
+            title="Height and speed", text="Four times the height gives only twice the speed, because v = √(2gh).")),
     SEC("The pendulum",
         "A pendulum swings energy back and forth. At each end of its swing it stops for an instant: all its energy is gravitational. At the bottom it moves fastest: its gravitational energy has become kinetic. Without friction it would rise to exactly its starting height on each side, for ever. A child on a swing feels this: almost weightless for an instant at the top, rushing fastest past the bottom. A push at the right moment adds energy, which is the only way she can swing higher.",
-        figure=DIAG([-5.2, -3.4, 5.2, 0.6], [
-            dict(dot=[0, 0], c=4), dict(line=[[0, 0], [-1.67, -1.99]], c=4, dash=True), dict(line=[[0, 0], [0, -2.6]], c=4), dict(line=[[0, 0], [1.67, -1.99]], c=4, dash=True),
-            dict(dot=[-1.67, -1.99], c=2), dict(dot=[0, -2.6], c=1), dict(dot=[1.67, -1.99], c=2),
-            text("all gravitational", [-1.95, -1.75], c=2, anchor="end"), text("all gravitational", [1.95, -1.75], c=2, anchor="start"), text("all kinetic", [0, -3.1], c=1, anchor="middle")],
-            "A pendulum from a pivot, drawn at the left end of its swing, at the bottom and at the right end. Both ends are marked all gravitational; the bottom is marked all kinetic.",
-            caption="At the ends the bob stops: all gravitational. At the bottom it is fastest: all kinetic.", w=320, h=125)),
+        figure=P(150, [ln([[120, 142], [220, 142]], 4, 5), dict(line=[[170, 142], [102, 64]], c=4, w=1.6, dash=True), dict(line=[[170, 142], [238, 64]], c=4, w=1.6, dash=True), ln([[170, 142], [170, 38]], 4, 2), ic('ball', 98, 58, 20, 2, mid=True), ic('ball', 242, 58, 20, 2, mid=True), ic('ball', 170, 30, 20, 1, mid=True),
+            tx("all gravitational", 82, 54, 2, 'end'), tx("all gravitational", 258, 54, 2, 'start'), tx("all kinetic", 170, 0, 1)],
+            "A pendulum drawn at the left end of its swing, at the bottom and at the right end. Both ends are marked all gravitational; the bottom is marked all kinetic.",
+            "At the ends the bob stops: all gravitational. At the bottom it is fastest: all kinetic.")),
     SEC("Where does the energy go?",
         "Real pendulums slow down, and bouncing balls bounce lower. Friction and air resistance do negative work, moving energy into the **thermal** store of the surroundings: the air, the pivot, the ball and the floor warm up a tiny bit, and a little leaves as sound. The total is still conserved, but the energy is now spread thinly, and it can't easily be gathered back: we say it has been **dissipated**. That is why a roller coaster's later hills must be lower than the first.")],
   points=["Energy cannot be created or destroyed, only moved between stores: the total stays the same.",
@@ -171,16 +153,16 @@ W10 = pack2(10, sim="energy", covers=["en.conservation"], prereq=["en.kinetic", 
       ["How much gravitational energy does each ball lose?", "How much kinetic energy does each need to reach a speed $v$?", "Both depend on the mass in the same way.", "So what happens to the mass in $mgh = \\tfrac12 mv^2$?"],
       "More energy lost, but more needed: the mass cancels, so $v = \\sqrt{2gh}$ for both."), ch=True),
     # ---- Day 3: the model, and energy to the surroundings ----
-    MODEL(N(2, "o3", "In the model, set the start height to 5 m and the energy loss to 20%. Only 80% of the gravitational energy becomes kinetic energy. Work out the speed at the bottom, then check the model.", 8.85, "m/s", "sqrt(0.8*2*9.8*5)",
-      ["For each kilogram, the gravitational energy is $9.8 \\times 5 = 49$ J.", "80% of it becomes kinetic: 39.2 J.", "$\\tfrac12 v^2 = 39.2$, so $v^2 = 78.4$.", "$v \\approx 8.9$ m/s, as the model shows."],
-      "$\\tfrac12 v^2 = 0.80 \\times 49 = 39.2$, so $v \\approx 8.9$ m/s.")),
-    MODEL(C(2, "o3", "Set the energy loss to 30% and watch the ball roll back and forth for a while. What happens?",
-      [("It rises a little lower each time, as the heat bar grows", "Yes: each trip moves more energy to the surroundings."),
-       ("It rises to the same height each time, for ever", "That only happens with no energy loss at all."),
-       ("It stops at once, because its energy is used up", "Energy isn't used up; it moves gradually into heat.", USED_UP),
-       ("It rises higher each time, as it builds up speed", "Nothing adds energy to the ball.")],
-      ["What happens to the grey bar as the ball rolls?", "It grows: more energy has gone to heat.", "What does that leave for the ball?", "Less each time: so it rises lower and lower."],
-      "Each trip moves more energy into heat, so the ball rises lower each time.")),
+    MODEL(N(2, "o3", "In the model, set the first hill to 20 m and the energy loss to 20%. Only 80% of the gravitational energy becomes kinetic energy. Work out the speed at the bottom, then check the model.", 17.7, "m/s", "sqrt(0.8*2*9.8*20)",
+      ["For each kilogram, the gravitational energy is $9.8 \\times 20 = 196$ J.", "80% of it becomes kinetic: 156.8 J.", "$\\tfrac12 v^2 = 156.8$, so $v^2 = 313.6$.", "$v \\approx 17.7$ m/s, as the model shows."],
+      "$\\tfrac12 v^2 = 0.80 \\times 196 = 156.8$, so $v \\approx 17.7$ m/s.")),
+    MODEL(C(2, "o3", "Set the first hill to 30 m, the second to 25 m and the energy loss to 20%. What happens to the car, and to the total energy?",
+      [("The car rolls back before the top, but the total stays the same", "Yes: too much energy has become heat for a climb of 25 m, yet none has gone missing."),
+       ("The car gets over the second hill, and the total stays the same", "The total does stay the same, but look at the car: it stops short of the top."),
+       ("The car rolls back before the top, because energy has been used up", "It does roll back, but energy isn't used up; some of it has moved into heat.", USED_UP),
+       ("The car gets over the second hill, because it is lower than the first", "A lower hill isn't enough: it must be low enough for the energy that is left.")],
+      ["Watch where the car stops.", "It turns round before the top of the second hill.", "Now look at the line across the top of the graph.", "It is level: the total never changes, although more of it is heat."],
+      "The car rolls back, because too much energy has gone to heat. The total stays at 294 J for each kilogram.")),
     D(3, N(2, "o3", "A 30 kg child slides down a 4.0 m high slide from rest and reaches the bottom at 6.0 m/s. How much energy went to the surroundings as heat?", 636, "J", "30*9.8*4-0.5*30*6^2",
       ["Gravitational energy lost: $30 \\times 9.8 \\times 4.0 = 1176$ J.", "Kinetic energy gained: $\\tfrac12 \\times 30 \\times 36 = 540$ J.", "The difference went to heat.", "$1176 - 540 = 636$ J."],
       "Heat $= 1176 - 540 = 636$ J.")),
@@ -248,10 +230,10 @@ W10 = pack2(10, sim="energy", covers=["en.conservation"], prereq=["en.kinetic", 
        ("It depends on the length of the ramp", "On a smooth ramp only the height matters.", SLOPE)],
       ["Write $mgh = \\tfrac12 mv^2$.", "What happens to $m$?", "It cancels.", "So both reach $\\sqrt{2gh}$."],
       "The mass cancels: the same speed, $\\sqrt{2gh}$.")],
-  prediction=PRED("friction",
-    "The start height stays at 4 m. You will increase the energy loss from 5% to 30%.",
-    "Energy is conserved, but more of it now goes into heat on the way down, so less is left for the kinetic store. The speed at the bottom falls, from about 8.6 m/s to 7.4 m/s.",
-    look="A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading at the top shows its speed at the bottom.",
+  prediction=PRED("loss",
+    "The first hill stays 30 m high. You will raise the energy lost as heat on the way down from 5% to 30%.",
+    "Energy is conserved: each kilogram starts with 294 J and the total stays at 294 J all the way. But more of it now goes into heat on the way down, so less is left for the kinetic store. The speed at the bottom falls, from about 23.6 m/s to 20.3 m/s, and at 30% the car can no longer climb the 20 m hill.",
+    look="A roller coaster car starts from rest at the top of the first hill. In the graph, the coloured bands show how its energy is shared between potential, kinetic and heat at each place along the track. Watch the line across the top: the total.",
     frm=5, to=30,
     caption="More energy to heat on the way down leaves less for speed at the bottom."),
   inv=INV("How does the speed of a toy car at the bottom of a ramp depend on the height it starts from?",

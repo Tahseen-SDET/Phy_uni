@@ -16,7 +16,7 @@ export function motionGraphs(g,t,L=GRAPHS_WIDE){
  const g0=ext(xg,turn(u)),tr=scale([Math.min(g0[0],0),Math.max(g0[1],ob*T)],[20,40,80]),[tx0,tw,ry]=L.track,TX=m=>tx0+(m-tr[0])/(tr[1]-tr[0])*tw;
  line(g,tx0-18,ry,tx0+tw+18,ry,'#8a9bb8',4);
  for(let i=0;i<=4;i++){const m=tr[0]+(tr[1]-tr[0])*i/4;line(g,TX(m),ry,TX(m),ry+9,'#8a9bb8',2);text(g,sg(m)+' m',TX(m),ry+20,fs,muted,'750','center')}
- line(g,TX(0),ry-40,TX(0),ry,'#9aa8bd',2,[4,4]);text(g,'start',TX(0)+5,ry-36,fs,muted,'750','left');
+ line(g,TX(0),ry-40,TX(0),ry,'#9aa8bd',2,[4,4]);if(!ob||Math.abs(ob*tau)>4)text(g,'start',TX(0)+5,ry-36,fs,muted,'750','left');
  for(let k=0;k<=Math.floor(tau+1e-6);k++)circ(g,TX(xg(k)),ry,5,'#ffb66b','#cb7d4a');
  if(ob){const jx=TX(ob*tau),sw=6*Math.sin(tau*9);circ(g,jx,ry-36,6,'#0da4a6');line(g,jx,ry-30,jx,ry-15,teal,4);line(g,jx,ry-15,jx-sw,ry-2,teal,3);line(g,jx,ry-15,jx+sw,ry-2,teal,3);text(g,'jogger',jx,ry-49,fs,'#0b7d7f','850','center')}
  const cx=TX(xg(tau)),vg=u+ac*tau;rect(g,cx-24,ry-29,48,17,'#6c83eb',6);circ(g,cx-13,ry-8,6,'#2b496c');circ(g,cx+13,ry-8,6,'#2b496c');line(g,cx,ry-12,cx,ry,ink,2);

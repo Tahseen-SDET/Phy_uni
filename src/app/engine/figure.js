@@ -16,11 +16,18 @@
 //   { text: 'words', at: [x, y], anchor, c, size, bold } { box: [x, y, w, h], c, fill, label }
 //   { circle: [x, y, r], c, fill, label }               { arc: [[cx, cy], fromDeg, toDeg, r], c, label }
 //   { rise: [[x1, y1], [x2, y2]], run: 'label', riseLabel: 'label' }  (a gradient triangle)
+//   { icon: 'car', at: [x, y], w, c, flip, rot, mid }   a drawing of a real thing (icons.js), w wide in the figure's units,
+//     standing with its bottom centre at (x, y); mid: true puts its middle there; rot turns it, in degrees anticlockwise
+//   { ellipse: [x, y, rx, ry], c, fill, dash }
+//   { gear: [x, y, r, teeth, angle], c, fill }          { coil: [[x1, y1], [x2, y2]], n, r, c }   (a spring)
+//   { swatch: [x, y, w, h], color: '#rrggbb' }          a plain coloured patch, for colours that mean something
+//   A line may be `smooth: true` (a curve through its points); an arc may have `head: true` (an arrowhead at its end).
 // Labels: `at` is 'end' (default for lines and arrows), 'mid', 'start' or [x, y]; `dx`, `dy` nudge in px.
 // Explorable figures: any number may be a string starting with "=", evaluated with the figure's parameters,
 // and labels may hold {expression} placeholders, shown to 3 significant figures. An item with `show` is drawn only
 // while that expression is above zero, such as a scale's marks that come into view (stage 4e's vernier and screw gauge).
 import { tryEvaluate } from './expr.js';
+import { iconSvg } from './icons.js';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const r2 = n => Math.round(n * 100) / 100;
@@ -141,6 +148,13 @@ function labelAt(it, pts, F, P, def = 'end') {
   return label(text, x, y, it, it.anchor || anchor);
 }
 const pathOf = (pts, F) => pts.map((p, i) => `${i ? 'L' : 'M'}${r2(F.X(p[0]))} ${r2(F.Y(p[1]))}`).join(' ');
+// A smooth curve through the points that never overshoots them (monotone in x), so a graph that only rises looks it.
+function smoothPath(pts, F) {
+  const P = pts.map(p => [F.X(p[0]), F.Y(p[1])]), n = P.length; if (n < 3) return pathOf(pts, F);
+  const d = [], m = []; for (let i = 0; i < n - 1; i++) d.push((P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0]));
+  m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
+  return `M${r2(P[0][0])} ${r2(P[0][1])}` + P.slice(1).map((q, i) => { const p = P[i], h = (q[0] - p[0]) / 3; return ` C${r2(p[0] + h)} ${r2(p[1] + m[i] * h)} ${r2(q[0] - h)} ${r2(q[1] - m[i + 1] * h)} ${r2(q[0])} ${r2(q[1])}`; }).join('');
+}
 const col = it => it.c || 1;
 
 function arrowHead(x1, y1, x2, y2, size, c) {
@@ -155,7 +169,7 @@ function item(it, spec, F, P) {
   if (it.line) {
     const pts = it.line.map(p => pt(p, P));
     if (it.cls === 'grid') return `<path class="pu-fig-grid" d="${pathOf(pts, F)}"/>`;
-    return `<path class="pu-stroke pu-c${c}${it.dash ? ' pu-dash' : ''}" stroke-width="${it.w || 2.5}" d="${pathOf(pts, F)}"/>${labelAt(it, pts, F, P)}`;
+    return `<path class="pu-stroke pu-c${c}${it.dash ? ' pu-dash' : ''}" stroke-width="${it.w || 2.5}" d="${it.smooth ? smoothPath(pts, F) : pathOf(pts, F)}"/>${labelAt(it, pts, F, P)}`;
   }
   if (it.curve) {
     const a = num(it.from ?? (spec.x ? spec.x.min : 0), P), b = num(it.to ?? (spec.x ? spec.x.max : 1), P), n = 60, pts = [];
@@ -188,17 +202,43 @@ function item(it, spec, F, P) {
   if (it.box) {
     const [x, y, w, h] = it.box.map(v => num(v, P));
     const X1 = F.X(x), Y1 = F.Y(y + h), W = F.X(x + w) - X1, H = F.Y(y) - Y1;
-    return `<rect class="pu-stroke pu-c${c} ${it.fill ? 'pu-fill-soft' : 'pu-nofill'}" stroke-width="${it.w || 2}" x="${r2(X1)}" y="${r2(Y1)}" width="${r2(W)}" height="${r2(H)}" rx="3"/>${it.label ? label(fill(it.label, P), X1 + W / 2, Y1 + H / 2 + 4, it, 'middle') : ''}`;
+    return `<rect class="pu-stroke pu-c${c} ${it.fill ? 'pu-fill-soft' : 'pu-nofill'}${it.dash ? ' pu-dash' : ''}" stroke-width="${it.w || 2}" x="${r2(X1)}" y="${r2(Y1)}" width="${r2(W)}" height="${r2(H)}" rx="3"/>${it.label ? label(fill(it.label, P), X1 + W / 2, Y1 + H / 2 + 4, it, 'middle') : ''}`;
   }
   if (it.circle) {
     const [x, y, rr] = it.circle.map(v => num(v, P));
-    return `<circle class="pu-stroke pu-c${c} ${it.fill ? 'pu-fill-soft' : 'pu-nofill'}" stroke-width="${it.w || 2}" cx="${r2(F.X(x))}" cy="${r2(F.Y(y))}" r="${r2(rr * (F.scale || 1))}"/>${it.label ? label(fill(it.label, P), F.X(x), F.Y(y) + 4, it, 'middle') : ''}`;
+    return `<circle class="pu-stroke pu-c${c} ${it.fill ? 'pu-fill-soft' : 'pu-nofill'}${it.dash ? ' pu-dash' : ''}" stroke-width="${it.w || 2}" cx="${r2(F.X(x))}" cy="${r2(F.Y(y))}" r="${r2(rr * (F.scale || 1))}"/>${it.label ? label(fill(it.label, P), F.X(x), F.Y(y) + 4, it, 'middle') : ''}`;
+  }
+  if (it.ellipse) {
+    const [x, y, rx, ry] = it.ellipse.map(v => num(v, P)), k = F.scale || 1;
+    return `<ellipse class="pu-stroke pu-c${c} ${it.fill ? 'pu-fill-soft' : 'pu-nofill'}${it.dash ? ' pu-dash' : ''}" stroke-width="${it.w || 2}" cx="${r2(F.X(x))}" cy="${r2(F.Y(y))}" rx="${r2(rx * k)}" ry="${r2(ry * k)}"/>`;
   }
   if (it.arc) {
     const [cc, a1, a2, rr] = it.arc; const [cx, cy] = pt(cc, P), A1 = num(a1, P) * Math.PI / 180, A2 = num(a2, P) * Math.PI / 180, R = num(rr, P) * (F.scale || 1);
     const sx = F.X(cx) + R * Math.cos(A1), sy = F.Y(cy) - R * Math.sin(A1), ex = F.X(cx) + R * Math.cos(A2), ey = F.Y(cy) - R * Math.sin(A2);
     const large = Math.abs(A2 - A1) > Math.PI ? 1 : 0, sweep = A2 > A1 ? 0 : 1, mid = (A1 + A2) / 2;
-    return `<path class="pu-stroke pu-c${c}" stroke-width="1.6" d="M${r2(sx)} ${r2(sy)} A${r2(R)} ${r2(R)} 0 ${large} ${sweep} ${r2(ex)} ${r2(ey)}"/>${it.label ? label(fill(it.label, P), F.X(cx) + (R + 10) * Math.cos(mid), F.Y(cy) - (R + 10) * Math.sin(mid) + 4, it, 'middle') : ''}`;
+    const tip = it.head ? arrowHead(ex + (A2 > A1 ? 1 : -1) * 6 * Math.sin(A2), ey + (A2 > A1 ? 1 : -1) * 6 * Math.cos(A2), ex, ey, 11, c) : '';
+    return `${tip}<path class="pu-stroke pu-c${c}" stroke-width="${it.w || 1.6}" d="M${r2(sx)} ${r2(sy)} A${r2(R)} ${r2(R)} 0 ${large} ${sweep} ${r2(ex)} ${r2(ey)}"/>${it.label ? label(fill(it.label, P), F.X(cx) + (R + 10) * Math.cos(mid), F.Y(cy) - (R + 10) * Math.sin(mid) + 4, it, 'middle') : ''}`;
+  }
+  if (it.icon) {
+    const p = pt(it.at || [0, 0], P), w = num(it.w || 40, P) * (F.scale || 1);
+    return iconSvg(it.icon, F.X(p[0]), F.Y(p[1]), w, { flip: it.flip, rot: it.rot === undefined ? 0 : -num(it.rot, P), mid: it.mid, c });
+  }
+  if (it.gear) {
+    // Teeth are spaced evenly round the rim; their size depends only on r ÷ teeth, so gears that mesh match.
+    const [x, y, rr, nt, ang] = it.gear.map(v => num(v === undefined ? 0 : v, P)), N = Math.max(4, Math.round(nt)), R = rr * (F.scale || 1), cx = F.X(x), cy = F.Y(y), t = Math.min(R * 0.4, R * 2.6 / N), a0 = -(ang || 0) * Math.PI / 180, st = 2 * Math.PI / N, pts = [];
+    for (let i = 0; i < N; i++) for (const [f, q] of [[-0.29, -1], [-0.16, 1], [0.16, 1], [0.29, -1]]) { const a = a0 + (i + f) * st, d = R + q * t * 0.8; pts.push([r2(cx + d * Math.cos(a)), r2(cy + d * Math.sin(a))]); }
+    const spoke = [cx + (R - t * 1.6) * Math.cos(a0), cy + (R - t * 1.6) * Math.sin(a0)];
+    return `<path class="pu-c${c} pu-stroke pu-fill-soft" stroke-width="1.8" d="M${pts.map(p => p.join(' ')).join('L')}Z"/><line class="pu-stroke pu-c${c}" stroke-width="3" x1="${r2(cx)}" y1="${r2(cy)}" x2="${r2(spoke[0])}" y2="${r2(spoke[1])}"/><circle class="pu-fill-solid pu-c${c}" cx="${r2(cx)}" cy="${r2(cy)}" r="4.5"/>`;
+  }
+  if (it.coil) {
+    const [a, b] = it.coil.map(p => pt(p, P)), x1 = F.X(a[0]), y1 = F.Y(a[1]), x2 = F.X(b[0]), y2 = F.Y(b[1]), len = Math.hypot(x2 - x1, y2 - y1) || 1, u = [(x2 - x1) / len, (y2 - y1) / len], n = (it.n || 8) * 2, rr = it.r || 9, e = Math.min(6, len * 0.08), q = [[x1, y1], [x1 + u[0] * e, y1 + u[1] * e]];
+    for (let i = 0; i < n; i++) { const s = e + (len - 2 * e) * (i + 0.5) / n, o = i % 2 ? -rr : rr; q.push([x1 + u[0] * s - u[1] * o, y1 + u[1] * s + u[0] * o]); }
+    q.push([x2 - u[0] * e, y2 - u[1] * e], [x2, y2]);
+    return `<path class="pu-stroke pu-c${c}" stroke-width="${it.w || 2}" d="M${q.map(p => r2(p[0]) + ' ' + r2(p[1])).join('L')}"/>`;
+  }
+  if (it.swatch) {
+    const [x, y, w, h] = it.swatch.map(v => num(v, P)), X1 = F.X(x), Y1 = F.Y(y + h);
+    return `<rect x="${r2(X1)}" y="${r2(Y1)}" width="${r2(F.X(x + w) - X1)}" height="${r2(F.Y(y) - Y1)}" style="fill:${/^#[0-9a-f]{6}$/i.test(it.color || '') ? it.color : '#888888'}"/>`;
   }
   if (it.rise) {
     const [a, b] = it.rise.map(p => pt(p, P));
@@ -234,12 +274,14 @@ export function figureHtml(spec, P = {}, fit = true) {
 }
 
 // ---------- explorable figures: sliders that redraw the figure (no maths shown to the learner) ----------
+// A slider's value in words: its number and unit, or a name when the choices are named (names: ['platform', 'train']).
+export const paramText = (p, v) => p.names ? p.names[Math.round((v - p.min) / (p.step || 1))] : sig3(v) + (p.unit ? ' ' + p.unit : '');
 export const exploreDefaults = ex => Object.fromEntries((ex.params || []).map(p => [p.id, p.value]));
 export function readouts(ex, P) {
   return (ex.readout || []).map(r => `<span class="pu-xread"><b>${esc(plain(r.label))}</b> ${esc(sig3(tryEvaluate(r.expr, P) ?? NaN))}${r.unit ? ' ' + esc(r.unit) : ''}</span>`).join('');
 }
 export function exploreHtml(ex, key) {
   const P = exploreDefaults(ex);
-  const sliders = (ex.params || []).map(p => `<label class="pu-xslider"><span>${esc(plain(p.label))}: <output data-pu-xout="${esc(p.id)}">${esc(sig3(p.value))}${p.unit ? ' ' + esc(p.unit) : ''}</output></span><input type="range" min="${p.min}" max="${p.max}" step="${p.step || 1}" value="${p.value}" data-pu-xparam="${esc(p.id)}" aria-label="${esc(plain(p.label))}"></label>`).join('');
+  const sliders = (ex.params || []).map(p => `<label class="pu-xslider"><span>${esc(plain(p.label))}: <output data-pu-xout="${esc(p.id)}">${esc(paramText(p, p.value))}</output></span><input type="range" min="${p.min}" max="${p.max}" step="${p.step || 1}" value="${p.value}" data-pu-xparam="${esc(p.id)}" aria-label="${esc(plain(p.label))}"${p.names ? ` aria-valuetext="${esc(paramText(p, p.value))}"` : ''}></label>`).join('');
   return `<div class="pu-explore" data-pu-explore="${esc(key)}"><div class="eyebrow">TRY IT</div>${ex.title ? `<h3>${esc(ex.title)}</h3>` : ''}${ex.text ? `<p class="small">${esc(ex.text)}</p>` : ''}<div class="pu-xfig">${figureHtml(ex.figure, P, false)}</div><div class="pu-xcontrols">${sliders}</div><div class="pu-xreadouts" aria-live="polite">${readouts(ex, P)}</div></div>`;
 }

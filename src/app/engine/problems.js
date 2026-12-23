@@ -1,5 +1,6 @@
 // Problem cards: rendering, checking, the four-rung hint ladder, confidence, model answers after an attempt,
 // the attempt log, review scheduling and bridge (gap-repair) offers.
+import { iconSvg, iconSize } from './icons.js';
 import { esc, rich, toast } from '../core/dom.js';
 import * as store from '../core/store.js';
 import { check, expectedValue, fmt, FBD_DIRS } from './checkers.js';
@@ -74,19 +75,27 @@ function fbdLines(s, max = 18) {
   if (line) out.push(line);
   return out;
 }
+// The object is drawn as itself where there is a drawing of it (icons.js), inside a faint outline: the arrows start there.
+const FBD_ICON = { book: 'book', car: 'car', lamp: 'lamp', sledge: 'sledge', girl: 'girl', skater: 'skater', rocket: 'rocket', box: 'box', skydiver: 'skydiver', crate: 'crate', bucket: 'bucket', ball: 'ball' };
 function fbdSvg(p, state) {
-  const W = 340, H = 270, cx = 170, cy = 135, bw = 70, bh = 50, L = 11, LH = 13, label = p.object || 'object';
+  const label = p.object || 'object', icon = p.icon || FBD_ICON[label], size = icon ? iconSize(icon, 1) : null, tall = size && size[1] > 1.4, pulley = /pulley/i.test(label);
+  const W = 340, H = 270, cx = 170, cy = 135, bw = pulley ? 104 : tall ? 58 : 76, bh = tall ? 92 : pulley ? 74 : 56, L = tall ? 10 : 11, LH = 13;
   const offered = [...(p.forces || []), ...(p.distractors || [])], used = {};
+  const total = {}; for (const f of Object.values(state || {})) if (f && f.dir) total[f.dir] = (total[f.dir] || 0) + 1;
   const arrows = Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f], k) => {
-    const [ux, uy] = FBD_VEC[f.dir], n = used[f.dir] = (used[f.dir] || 0) + 1, side = (n - 1) * 14 * (n % 2 ? 1 : -1);
+    const name = (offered.find(o => o.id === id) || {}).label || id, [ux, uy] = FBD_VEC[f.dir], n = used[f.dir] = (used[f.dir] || 0) + 1;
+    // Two forces the same way go side by side, a strand's force on its own strand ("the left strand"), with their names apart.
+    const strand = pulley && uy < 0 && ux === 0 ? (/left/i.test(name) ? -1 : /right/i.test(name) ? 1 : 0) : 0, pair = strand || (total[f.dir] > 1 ? (n % 2 ? -1 : 1) * Math.ceil(n / 2) : 0);
+    const side = pair * 14 * (uy === 0 ? (ux > 0 ? 1 : -1) : -uy);
     // Every arrow starts at the edge of the box and runs out by its size, so none crosses the object's name.
     const x1 = cx + ux * bw / 2 - uy * side, y1 = cy + uy * bh / 2 + ux * side, len = L * Math.max(1, Math.min(5, f.size || 3)) + 10;
-    const x2 = x1 + ux * len, y2 = y1 + uy * len, name = (offered.find(o => o.id === id) || {}).label || id, lines = fbdLines(name);
+    const x2 = x1 + ux * len, y2 = y1 + uy * len, lines = fbdLines(name, pair && ux === 0 ? 12 : 18);
     // Vertical arrows: the label sits beyond the tip, centred. Sideways arrows: above the shaft, from the box outwards.
     // Slanted arrows: beyond the tip, on the outer side.
     let lx, ly0, anchor, step;
-    if (ux === 0) { lx = x2; anchor = 'middle'; step = uy < 0 ? -1 : 1; ly0 = uy < 0 ? y2 - 8 : y2 + 16; }
-    else if (uy === 0) { lx = x1 + ux * 6; anchor = ux > 0 ? 'start' : 'end'; step = -1; ly0 = y1 - 8; }
+    if (ux === 0 && pair) { lx = x2 + Math.sign(pair) * 9; anchor = pair < 0 ? 'end' : 'start'; step = 1; ly0 = Math.min(y1, y2) + 8; }
+    else if (ux === 0) { lx = x2; anchor = 'middle'; step = uy < 0 ? -1 : 1; ly0 = uy < 0 ? y2 - 8 : y2 + 16; }
+    else if (uy === 0) { lx = x1 + ux * 6; anchor = ux > 0 ? 'start' : 'end'; step = pair > 0 ? 1 : -1; ly0 = pair > 0 ? y1 + 17 : y1 - 8; }
     else { lx = x2 + ux * 6; anchor = ux > 0 ? 'start' : 'end'; step = uy < 0 ? -1 : 1; ly0 = uy < 0 ? y2 - 4 : y2 + 14; }
     const order = step < 0 ? [...lines].reverse() : lines;
     const tspans = order.map((s, i) => `<tspan x="${lx.toFixed(1)}" y="${(ly0 + step * i * LH).toFixed(1)}">${esc(s)}</tspan>`).join('');
@@ -94,8 +103,14 @@ function fbdSvg(p, state) {
     const hx = x2 - ux * 9, hy = y2 - uy * 9, head = [[x2, y2], [hx - uy * 5, hy + ux * 5], [hx + uy * 5, hy - ux * 5]].map(q => q.map(v => v.toFixed(1)).join(',')).join(' ');
     return `<g class="pu-c${(k % 4) + 1}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="currentColor" stroke-width="3"/><polygon points="${head}" fill="currentColor"/><text class="pu-fbd-lab" text-anchor="${anchor}" font-size="11" font-weight="700" fill="currentColor">${tspans}</text></g>`;
   }).join('');
-  const floor = p.surface === 'floor' ? `<line x1="30" y1="${cy + bh / 2}" x2="${W - 30}" y2="${cy + bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : p.surface === 'rope' ? `<line x1="${cx - 30}" y1="8" x2="${cx - 30}" y2="${cy - bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : '';
-  return `<svg class="pu-fbd-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`Your free-body diagram of the ${label}: ${Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${((offered.find(o => o.id === id) || {}).label || id).toLowerCase()} ${dirWord(f.dir)}, size ${f.size}`).join('; ') || 'no forces yet'}`)}">${floor}<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="6" class="pu-fbd-obj"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" class="pu-fbd-objlabel">${esc(label)}</text>${arrows}</svg>`;
+  const up = Object.values(state || {}).filter(f => f && f.dir === 'up'), ropeEnd = up.length ? Math.max(12, cy - bh / 2 - (L * Math.max(...up.map(f => Math.min(5, f.size || 3))) + 10) - 40) : cy - bh / 2;
+  const ropes = (pulley ? [cx - 14, cx + 14] : [cx]).map(x => `<line x1="${x}" y1="6" x2="${x}" y2="${ropeEnd}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>`).join('');
+  // On a floor the name goes above the drawing, so the object still stands on the floor; otherwise below it.
+  const above = p.surface === 'floor', room = bh - 19, iw = icon ? Math.min(bw - 10, room / size[1]) : 0;
+  const pic = pulley ? `<g class="pu-c1"><circle cx="${cx}" cy="${cy - bh / 2 + 17}" r="14" class="pu-stroke pu-c1 pu-fill-soft" stroke-width="2"/><circle cx="${cx}" cy="${cy - bh / 2 + 17}" r="3" class="pu-fill-solid pu-c1"/><line x1="${cx}" y1="${cy - bh / 2 + 20}" x2="${cx}" y2="${cy - 2}" class="pu-stroke pu-c1" stroke-width="2"/></g>${iconSvg('weight', cx, cy + bh / 2 - 17, 22)}` : icon ? iconSvg(icon, cx, above ? cy + bh / 2 - 1 : cy - bh / 2 + 3 + iw * size[1], iw) : '';
+  const labelY = !pic ? cy + 4 : above ? cy - bh / 2 + 12 : cy + bh / 2 - 5;
+  const floor = p.surface === 'floor' ? `<line x1="30" y1="${cy + bh / 2}" x2="${W - 30}" y2="${cy + bh / 2}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>` : p.surface === 'rope' ? ropes : '';
+  return `<svg class="pu-fbd-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`Your free-body diagram of the ${label}: ${Object.entries(state || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${((offered.find(o => o.id === id) || {}).label || id).toLowerCase()} ${dirWord(f.dir)}, size ${f.size}`).join('; ') || 'no forces yet'}`)}">${floor}<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="6" class="pu-fbd-obj${pic ? ' pic' : ''}"/>${pic}<text x="${cx}" y="${labelY}" text-anchor="middle" font-size="12" font-weight="700" class="pu-fbd-objlabel">${esc(label)}</text>${arrows}</svg>`;
 }
 function fbdHtml(inst) {
   const p = inst.problem, st = inst.fbd || {}, dirs = fbdDirs(p), dis = inst.solved ? ' disabled' : '';

@@ -4,23 +4,7 @@ kinetic and potential energy: ½mv² (from last week's work–energy theorem), m
 height counting, and energy moving between stores. Hooke's law and ½kx² move to A6, Springs and elastic energy; this
 week keeps elastic energy in words. The review's fixes: exit questions on o3 and o4."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, box, dim, gl, ic, ln, stairs, text, tx
 
 DOUBLES = "If speed doubles, kinetic energy doubles."
 ROUTE = "Gravitational potential energy depends on the route taken to get up there."
@@ -39,11 +23,9 @@ W11 = pack2(11, sim="energy", covers=["en.kinetic", "en.potential"], prereq=["en
         "Last week's work–energy theorem says that the work needed to speed an object of mass $m$ up from rest to a speed $v$ is $\\tfrac12 mv^2$. That is its **kinetic energy**, the energy it has because it moves: $E_k = \\tfrac12 mv^2$, in joules. A 0.16 kg cricket ball bowled at 30 m/s has $\\tfrac12 \\times 0.16 \\times 30^2 = 72$ J. Try changing the mass and the speed below.",
         explore=EXPLORE([("m", "Mass", 1, 8, 1, 4, "kg"), ("v", "Speed", 1, 8, 1, 4, "m/s")],
             DIAG([-4.6, -1.8, 4.6, 2.2], [
-                dict(line=[[-4.4, -0.6], [4.4, -0.6]], c=4, w=2),
-                dict(box=[-3.6, -0.6, 1.6, 1.0], c=4, fill=True, label="{m} kg"),
-                arrow([-2.0, -0.1], ["=-2.0+0.45*v", -0.1], "v", c=1, at="end", dy=-12),
-                dict(box=[-4.2, 1.4, "=0.032*0.5*m*v^2", 0.4], c=2, fill=True),
-                text("kinetic energy", [-4.2, 1.0], c=2, anchor="start")],
+                dict(line=[[-4.4, -0.9], [4.4, -0.9]], c=4, w=2), dict(icon='trolley', at=[-3.1, -0.87], w=2.0), text("{m} kg", [-3.1, -1.5], c=4),
+                arrow([-2.0, -0.45], ["=-2.0+0.45*v", -0.45], "v", c=1, at="end"),
+                dict(box=[-4.2, 1.1, "=0.032*0.5*m*v^2", 0.45], c=2, fill=True), text("kinetic energy", [-4.2, 1.8], c=2, anchor="start")],
                 "A trolley labelled with its mass, a velocity arrow whose length follows the speed, and above it a bar whose length follows the kinetic energy.", w=320, h=150),
             readout=[("Kinetic energy", "0.5*m*v^2", "J")],
             title="Mass and speed", text="Double the mass: the energy doubles. Double the speed: it becomes four times as big.")),
@@ -56,23 +38,18 @@ W11 = pack2(11, sim="energy", covers=["en.kinetic", "en.potential"], prereq=["en
             caption="Kinetic energy of a 1000 kg car: twice the speed, four times the energy.", w=300, h=210)),
     SEC("Gravitational potential energy",
         "Lifting an object of mass $m$ up a height $h$ takes work $mgh$, and that energy is stored: the object can give it back by falling. This is its **gravitational potential energy**, $E_p = mgh$. The height is measured from a level you choose, such as the floor or a table top. A book on a shelf has more potential energy measured from the floor than from the table, but the *change* when it falls a given distance is the same either way.",
-        figure=DIAG([-3.6, -0.4, 5.0, 4.0], [
-            dict(line=[[-3.4, 0], [4.8, 0]], c=4, w=2), dict(box=[-3.0, 0, 2.4, 0.93], c=4), text("table", [-1.8, 0.4], c=4),
-            dict(line=[[0.6, 2.8], [3.0, 2.8]], c=4, w=3), dict(box=[1.1, 2.8, 1.4, 0.6], c=1, fill=True, label="book"),
-            dict(line=[[-1.0, 2.8], [0.6, 2.8]], c=4, dash=True),
-            arrow([3.5, 0], [3.5, 2.8], "1.8 m", c=2, at="mid", dx=46), arrow([-1.0, 0.93], [-1.0, 2.8], "1.2 m", c=3, at="mid", dx=-44)],
-            "A book on a shelf 1.8 m above the floor, beside a table 0.6 m high: the book is 1.8 m above the floor and 1.2 m above the table top.",
-            caption="The same book is 1.8 m above the floor but 1.2 m above the table.", w=280, h=190)),
+        figure=P(170, [gl(0, 320), ic('table', 100, 9, 92), ln([[172, 135], [262, 135]], 4, 4), ic('book', 214, 138, 62, 1), tx("book", 214, 158, 1), tx("table", 100, 24, 4),
+            dict(line=[[70, 135], [172, 135]], c=3, w=1.4, dash=True), dim(100, 52, 100, 135, "1.2 m", -10, -4, 3, 'end'), dim(290, 9, 290, 135, "1.8 m", -10, -4, 2, 'end')],
+            "A book on a shelf 1.8 m above the floor, near a table 0.6 m high: the book is 1.8 m above the floor and 1.2 m above the table top.",
+            "The same book is 1.8 m above the floor but 1.2 m above the table.", W=320)),
     SEC("Only the height counts",
         "Climb to the first floor by the stairs, by a ramp, or in a lift: you gain the same potential energy, $mgh$, because only the height gained counts. A ramp lets you push with a smaller force, but over a longer distance, so the work against gravity comes out the same. Walking along a level corridor changes your potential energy not at all. Coming back down, you lose exactly what you gained, whichever way you take: the energy goes into your kinetic store or, if you walk slowly, warms your muscles.",
-        figure=DIAG([-0.6, -0.4, 9.6, 3.6], [
-            dict(line=[[0, 0], [9.2, 0]], c=4, w=2), dict(line=[[0, 3], [9.2, 3]], c=4, dash=True),
-            dict(line=[[0.2, 0], [0.2, 3]], c=1, w=3), text("lift", [0.6, 1.5], c=1, anchor="start"),
-            dict(line=[[2.4, 0], [2.4, 0.75], [3.0, 0.75], [3.0, 1.5], [3.6, 1.5], [3.6, 2.25], [4.2, 2.25], [4.2, 3]], c=2, w=3), text("stairs", [3.9, 1.1], c=2),
-            dict(line=[[5.4, 0], [9.0, 3]], c=3, w=3), text("ramp", [7.9, 1.0], c=3),
-            text("same height, same mgh", [4.6, 3.35], c=4)],
+        figure=P(158, [gl(), dict(line=[[0, 128], [340, 128]], c=4, w=1.6, dash=True), tx("same height, same mgh", 170, 140, 4),
+            ln([[14, 8], [14, 128]], 1, 2), ln([[56, 8], [56, 128]], 1, 2), box(17, 46, 36, 56, 1), ic('person', 35, 47, 18, 1), ar(35, 104, 35, 126, 1, 2), tx("lift", 64, 24, 1, 'start'),
+            stairs(104, 8, 6, 14, 20, 2), ic('walker', 153, 68, 20, 2), tx("stairs", 104, 90, 2),
+            ln([[212, 8], [334, 128]], 3, 4), ic('walker', 262, 57, 20, 3), tx("ramp", 306, 40, 3)],
             "Three ways up to the same height: straight up in a lift, up a staircase, and along a long ramp. A dashed line marks the common height.",
-            caption="Lift, stairs or ramp: the same height gained, the same potential energy.", w=320, h=150, stretch=True)),
+            "Lift, stairs or ramp: the same height gained, the same potential energy.")),
     SEC("Elastic energy, and changing stores",
         "A stretched rubber band, a drawn bow and a squashed spring store **elastic potential energy**: work was done to change their shape, and they give it back as they spring back. You will calculate it in week 21. Energy keeps moving between stores. A falling apple's gravitational store empties as its kinetic store fills; a bow's elastic store fills the arrow's kinetic store; a ball thrown up turns kinetic energy into gravitational energy as it slows.")],
   points=["Kinetic energy: $E_k = \\tfrac12 mv^2$, the work needed to reach that speed from rest.",
@@ -174,7 +151,7 @@ W11 = pack2(11, sim="energy", covers=["en.kinetic", "en.potential"], prereq=["en
       "Overall it is 0.50 m lower: $0.50 \\times 9.8 \\times 0.50 \\approx 2.5$ J."), ch=True),
     # ---- Day 3: the model, and changing stores ----
     MODEL(N(1, "o2", "In the model, set the start height to 3 m. How much gravitational potential energy does each kilogram of the ball have at the start, measured from the bottom of the track?", 29.4, "J/kg", "9.8*3",
-      ["For each kilogram, $E_p = gh$.", "$9.8 \\times 3$.", "29.4 J for each kilogram.", "The orange bar starts full."],
+      ["For each kilogram, $E_p = gh$.", "$9.8 \\times 3$.", "29.4 J for each kilogram.", "The orange bar starts at 29.4 J."],
       "$9.8 \\times 3 = 29.4$ J for each kilogram.")),
     MODEL(C(2, "o4", "Watch the bars as the ball rolls down to the bottom of the track. What happens to its energy stores?",
       [("Its potential store empties as its kinetic store fills", "Yes: at the bottom its kinetic energy is largest and its potential energy smallest."),
@@ -256,7 +233,7 @@ W11 = pack2(11, sim="energy", covers=["en.kinetic", "en.potential"], prereq=["en
   prediction=PRED("height",
     "The energy loss stays at 5%. You will raise the starting height from 1 m to 4 m, four times as high.",
     "At four times the height, the ball has four times the potential energy at the start, so about four times the kinetic energy at the bottom. But kinetic energy goes with the square of the speed, so four times the energy means only twice the speed: from about 4.3 m/s to 8.6 m/s.",
-    look="A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading at the top shows its speed at the bottom.",
+    look="A ball rolls down a curved track and up the other side. The bars show the kinetic energy, potential energy and heat for each kilogram, all on one scale, so you can compare one start with another. The reading at the top shows the speed at the bottom.",
     frm=1, to=4,
     caption="Four times the height: four times the energy, but only twice the speed."),
   inv=INV("How much gravitational potential energy do you gain climbing a staircase?",

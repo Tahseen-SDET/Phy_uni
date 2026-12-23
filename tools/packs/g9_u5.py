@@ -206,7 +206,7 @@ W19 = pack(19, sim="fluid", covers=["fl.continuity"], prereq=["fl.density", "kin
   prediction=PRED("narrow",
     "The input speed stays at 2 m/s. You will make the narrow section narrower, from 3.0 cm to 1.5 cm across.",
     r"The same volume per second must pass every point: $A_1v_1 = A_2v_2$. A narrower section forces the flow to go faster; widening it slows the flow down.",
-    look="Water flows from left to right through a pipe with a narrow section. The arrows show the flow; the pills show the speed at the inlet and in the narrow neck.",
+    look="Water flows from left to right through a pipe with a narrow section. The dots drift with the water, and the arrows are its speed. The graph shows the speed in the neck for every width.",
     frm=3.0, to=1.5,
     caption="The same volume passes every point each second, so the water speeds up where the pipe narrows."),
   inv=INV("For a fixed flow of water, how does the speed of the water depend on the width of the channel?",

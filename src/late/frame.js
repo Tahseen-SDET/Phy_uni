@@ -1,6 +1,8 @@
 // The frame the later animations are drawn in. On a wide screen a scene is 960 × 480 units. On a narrow canvas that would
 // shrink its numbers past reading, so a scene can have a taller phone layout instead, 480 units across.
 
+import { inkFor } from './dark.js';
+
 export const isNarrow = canvas => canvas.clientWidth > 0 && canvas.clientWidth < 560;
 // Gives the canvas the shape its layout needs. Returns true for the phone layout, h units tall.
 export function shape(canvas, h) {
@@ -15,7 +17,7 @@ export function wide(canvas, sim) {
 }
 export function phone(canvas, sim, h) {
   const g = canvas.getContext('2d'); if (!g) return null;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 960, h * 2); g.scale(2, 2); g.lineJoin = 'round'; g.lineCap = 'round';
+  inkFor(g); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 960, h * 2); g.scale(2, 2); g.lineJoin = 'round'; g.lineCap = 'round';
   rect(g, 0, 0, 480, h, '#f7faff'); rect(g, 10, 10, 460, 36, '#fff', 12);
   text(g, simEmoji(sim) + '  ' + SIM_NAMES[sim], 22, 29, 16, ink, '850'); text(g, 'model not to scale', 458, 29, 11, muted, '650', 'right');
   return g;

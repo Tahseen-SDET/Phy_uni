@@ -3,26 +3,10 @@ standard). First written as week 1, "Scalars and vectors" (the pilot); stage 4b 
 (see tools/packs/parked/) and refocused it on NCERT Chapter 4's opening: how far, which way and how fast.
 No trigonometry: the running-track figure works its circle out in code, and the learner only moves the slider."""
 from lib import *
+from draw import P, ar, arrow, dot, gl, ic, ln, text, tx
 
 def grid(x0, y0, x1, y1):
     return [dict(line=[[x, y0], [x, y1]], cls="grid") for x in range(x0, x1 + 1)] + [dict(line=[[x0, y], [x1, y]], cls="grid") for y in range(y0, y1 + 1)]
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if side: d["side"] = side
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
 
 R = 63.66   # radius of a 400 m running track, in metres (400 ÷ 2π)
 
@@ -34,11 +18,10 @@ W1 = pack2(1, sim="graphs", covers=["kin.vectors"], prereq=["kin.distance", "kin
             "I can tell uniform from non-uniform motion using distances and times."],
   hook="A girl cycles 2 km to school and 2 km home again. How far has she travelled? How far is she from where she started? Write your guesses, and your reasons, before reading on.",
   reveal="She has travelled 4 km, but she is 0 km from where she started, because she ends at home. “How far” can mean two different things: the length of the path, called the **distance**, and the straight-line change in position, called the **displacement**.",
-  hook_figure=DIAG([-0.8, -1.4, 6.8, 1.6], [
-      dict(dot=[0, 0], c=4, label="home", dx=-4, dy=22), dict(dot=[6, 0], c=4, label="school", dx=4, dy=22),
-      arrow([0.2, 0.45], [5.8, 0.45], "2 km there", c=1, at="mid", dy=-10), arrow([5.8, -0.45], [0.2, -0.45], "2 km back", c=2, at="mid", dy=24)],
+  hook_figure=P(130, [gl(), ic('house', 34, 9, 60), ic('house', 306, 9, 66, 2), tx('home', 34, -12, 1), tx('school', 306, -12, 2),
+      ar(72, 62, 264, 62, 1, label='2 km there', at='mid'), ar(264, 34, 72, 34, 2, label='2 km back', at='mid')],
       "Home on the left and school on the right. One arrow goes from home to school, labelled 2 km there; a second arrow comes back from school to home, labelled 2 km back.",
-      caption="Distance: 4 km. Displacement: 0 km.", w=320, h=150),
+      "Distance: 4 km. Displacement: 0 km."),
   core="**Distance** is the length of the path travelled; **displacement** is the straight-line change in position, with a direction. **Speed** is distance ÷ time; **velocity** is displacement ÷ time, so it has a direction too. Quantities with a direction are **vectors**; those with a size only are **scalars**.",
   chapter=[
     SEC("Size, or size and direction",
@@ -52,32 +35,27 @@ W1 = pack2(1, sim="graphs", covers=["kin.vectors"], prereq=["kin.distance", "kin
             caption="The longer arrow is the bigger force. Direction is part of the vector.", w=330, h=220)),
     SEC("Adding along a line",
         "When vectors act along one line, choose one direction as positive. Vectors that point the other way get a minus sign, and then you simply add. If you push a book right with 5 N while friction pulls left with 3 N, the resultant force is $(+5) + (-3) = +2$ N, so 2 N to the right. The **resultant** is the single vector that has the same effect as all of them together. Displacements along a road or a corridor add in the same way.",
-        figure=DIAG([-4, -1.4, 6, 1.6], [
-            dict(box=[-0.7, -0.5, 1.4, 1], c=4, fill=True, label="book"),
-            arrow([0.7, 0.15], [5.7, 0.15], "push 5 N", c=1, at="mid"), arrow([-0.7, -0.15], [-3.7, -0.15], "friction 3 N", c=2, at="mid", side="right"),
-            text("resultant: 2 N to the right", [1, -1.15], c=3)],
-            "A book with a 5 N arrow pointing right and a 3 N arrow pointing left. A caption says the resultant is 2 N to the right.",
-            caption="Right is positive: (+5) + (−3) = +2 N.", w=340, h=150)),
+        figure=P(84, [gl(), ic('book', 150, 9, 84), ar(194, 18, 314, 18, 1, label='push 5 N', at='mid'), ar(106, 18, 34, 18, 2, label='friction 3 N', at='mid', side='right'), tx('book', 150, 36, 4),
+            tx('resultant: 2 N to the right', 170, 66, 3)],
+            "A book on a table with a 5 N arrow pointing right and a 3 N arrow pointing left. A note says the resultant is 2 N to the right.",
+            "Right is positive: (+5) + (−3) = +2 N.")),
     SEC("Distance and displacement",
         "**Distance** is the length of the path you travel. It never goes down, whichever way you turn. **Displacement** is the straight line from where you started to where you are now, with its direction. Run once round a 400 m track and your distance is 400 m, but your displacement is zero: you end where you began. Half a lap gives a distance of 200 m but a displacement of only about 127 m, straight across the track. Move the slider and watch the two separate.",
         explore=EXPLORE([("f", "Laps run", 0.1, 2.5, 0.05, 0.5, "")],
-            DIAG([-90, -82, 90, 82], [
+            DIAG([-90, -82, 96, 82], [
                 dict(circle=[0, 0, R], c=4),
-                dict(dot=[R, 0], c=4, label="start", dx=8, dy=16),
+                dict(line=[[R, -8], [R, 8]], c=4, w=3), dict(text="start", at=[R + 6, -14], c=4, anchor="start", size=11),
                 dict(line=[[R, 0], ["=63.66*cos(360*f)", "=63.66*sin(360*f)"]], c=3, dash=True),
-                dict(dot=["=63.66*cos(360*f)", "=63.66*sin(360*f)"], c=1)],
-                "A circular running track seen from above. A dot marks the start on the right of the circle; a second dot is the runner, and a dashed straight line joins the start to the runner.", w=300, h=280),
+                dict(icon='runner', at=["=63.66*cos(360*f)", "=63.66*sin(360*f)-3"], w=17, c=1)],
+                "A circular running track seen from above. A line marks the start on the right of the circle; a runner goes round it, and a dashed straight line joins the start to the runner.", w=300, h=270),
             readout=[("Distance run", "400*f", "m"), ("Displacement", "sqrt((63.66*cos(360*f)-63.66)^2+(63.66*sin(360*f))^2)", "m")],
             title="Run round the track", text="The dashed line is the runner's displacement from the start.")),
     SEC("Speed",
         "**Average speed** is the total distance travelled divided by the total time taken. A bus that covers 120 km in 3 h has an average speed of 40 km/h, even if it sometimes stopped and sometimes went faster. The SI unit is metres per second; because 1 km/h is 1000 m in 3600 s, you divide a speed in km/h by 3.6 to get m/s. When an object covers equal distances in equal times, its motion is **uniform**; when the distances in equal times change, it is **non-uniform**.",
-        figure=DIAG([-0.6, -0.9, 10.6, 2.6], [
-            dict(line=[[0, 1.6], [10, 1.6]], c=4, w=1.2), dict(line=[[0, 0], [10, 0]], c=4, w=1.2),
-            dict(dot=[0, 1.6], c=1), dict(dot=[2.5, 1.6], c=1), dict(dot=[5, 1.6], c=1), dict(dot=[7.5, 1.6], c=1), dict(dot=[10, 1.6], c=1),
-            dict(dot=[0, 0], c=2), dict(dot=[0.6, 0], c=2), dict(dot=[2.5, 0], c=2), dict(dot=[5.6, 0], c=2), dict(dot=[10, 0], c=2),
-            text("uniform: equal steps", [0, 2.2], c=1, anchor="start"), text("non-uniform: growing steps", [0, 0.6], c=2, anchor="start")],
+        figure=P(130, [gl(0, 340, 78, 4, 1.4), gl(0, 340, 12, 4, 1.4), *[dot(16 + 70 * i, 78, 1) for i in range(5)], *[dot(16 + 28 * x, 12, 2) for x in (0, 0.6, 2.5, 5.6, 10)],
+            ic('car', 296, 79, 48), ic('car', 296, 13, 48, 2), tx("uniform: equal steps", 4, 96, 1, 'start'), tx("non-uniform: growing steps", 4, 30, 2, 'start')],
             "Two rows of five dots marking a car's position once every second. In the top row the dots are equally spaced; in the bottom row the gaps get bigger and bigger.",
-            caption="A car's position every second. Top: uniform motion. Bottom: the car speeds up.", w=360, h=150, stretch=True)),
+            "A car's position every second. Top: uniform motion. Bottom: the car speeds up.")),
     SEC("Velocity",
         "**Velocity** is speed in a stated direction. Average velocity is displacement divided by time, so after one lap of the track the runner's average velocity is zero, even though her average speed is not. Along a line, velocities carry signs just like displacements: with right as positive, 3 m/s to the left is −3 m/s. A car going round a roundabout at a steady 30 km/h has a constant speed, but its velocity keeps changing because its direction does.")],
   points=["Scalars have size only; vectors have size and direction.",
@@ -93,9 +71,8 @@ W1 = pack2(1, sim="graphs", covers=["kin.vectors"], prereq=["kin.distance", "kin
   worked=[
     WX("Tug of war", "In a tug of war, one team pulls the rope to the left with 250 N and the other pulls to the right with 310 N. What is the resultant force on the rope?",
        [STEP("plan", "The forces act along one line, so give each a sign and add."),
-        STEP("draw", "Draw both forces on the rope, then choose right as positive.", DIAG([-4, -1.2, 4.4, 1.4], [
-            dict(line=[[-3.6, 0], [3.9, 0]], c=4, w=1.6), arrow([0, 0.3], [3.1, 0.3], "310 N", c=1, at="end"), arrow([0, -0.3], [-2.5, -0.3], "250 N", c=2, at="end")],
-            "A rope with a 310 N arrow pointing right and a 250 N arrow pointing left.", w=300, h=120)),
+        STEP("draw", "Draw both forces on the rope, then choose right as positive.", P(104, [gl(), ln([[70, 46], [270, 46]], 4, 3), ic('puller', 290, 9, 62, 1), ic('puller', 50, 9, 62, 2, flip=True), dot(170, 46, 4, 5), ar(178, 74, 256, 74, 1, label="310 N", at="mid"), ar(162, 74, 99, 74, 2, label="250 N", at="mid", side="right")],
+            "A tug of war: one team pulls the rope to the right with 310 N, the other pulls it to the left with 250 N.")),
         STEP("choose", "Right is $+310$ N and left is $-250$ N. Resultant = sum of the signed forces."),
         STEP("solve", "$(+310) + (-250) = +60$ N."),
         STEP("check", "The answer is smaller than either force and points the way of the bigger pull, as it should. Plus means right, so 60 N to the right.")],
@@ -114,10 +91,9 @@ W1 = pack2(1, sim="graphs", covers=["kin.vectors"], prereq=["kin.distance", "kin
        "30 m/s; 150 m in 5 s", slip="Multiplying 108 by 3.6 instead of dividing, which gives a speed bigger than the km/h number."),
     WX("There and back: speed and velocity", "Riya walks 600 m east to a shop in 8 minutes, then walks 200 m back west to meet a friend, which takes 2 minutes more. Find her average speed and her average velocity, in m/s.",
        [STEP("plan", "Speed uses the total distance; velocity uses the displacement. Both use the same total time."),
-        STEP("draw", "Draw the walk along a line, with east as positive.", DIAG([-0.5, -2.2, 6.6, 1.2], [
-            arrow([0, 0.5], [6, 0.5], "600 m east", c=1, at="mid", dy=-8), arrow([6, 0], [4, 0], "200 m west", c=2, at="end", dx=-14, dy=4),
-            arrow([0, -1.0], [4, -1.0], "displacement: 400 m east", c=3, dash=True, at="mid", side="right")],
-            "A 600 m arrow pointing east, a 200 m arrow pointing back west from its tip, and a dashed 400 m arrow from the start to where she ends.", w=320, h=150)),
+        STEP("draw", "Draw the walk along a line, with east as positive.", P(130, [gl(0, 340, 52), ic('girl', 206, 53, 24, 1), ar(14, 100, 314, 100, 1, label="600 m east", at="mid"), ar(314, 72, 214, 72, 2, label="200 m west", at="mid", side="right"),
+            dot(14, 52, 4), tx("start", 14, 62, 4), ar(14, 28, 214, 28, 3, label="displacement: 400 m east", at="mid", side="right", dash=True)],
+            "A 600 m arrow pointing east, a 200 m arrow pointing back west from its tip, and a dashed 400 m arrow from the start to where she ends.")),
         STEP("choose", "Distance $= 600 + 200 = 800$ m. Displacement $= (+600) + (-200) = +400$ m. Time $= 10$ min $= 600$ s."),
         STEP("solve", "Average speed $= 800 \\div 600 \\approx 1.33$ m/s. Average velocity $= 400 \\div 600 \\approx 0.67$ m/s east."),
         STEP("check", "The velocity is smaller than the speed because part of the walk undid the rest. It points east, the way she ended up.")],

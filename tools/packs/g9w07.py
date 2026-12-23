@@ -5,23 +5,7 @@ with clean numbers instead of rounded ones (old p4, e1, e4), no momentum in the 
 static against sliding friction. The coefficient of friction is in the Advanced tier only. This week ends Unit 4,
 so it carries the unit's mixed set."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, gl, ic, ln, text, tx
 
 AGAINST_MOTION = "Friction always acts against the direction an object moves."
 WIDE_TYRES = "Wider tyres have more friction because they have more area in contact."
@@ -47,21 +31,18 @@ W7 = pack2(7, sim="slope", covers=["dyn.friction"], prereq=["dyn.newton2", "dyn.
   chapter=[
     SEC("What causes friction",
         "Even surfaces that look smooth are rough under a microscope. Where two surfaces touch, their tiny bumps catch on each other and stick. To make one slide over the other, you have to tear those contacts apart, and that takes a force. The harder the surfaces press together, the more of their bumps touch and catch. **Friction** is the force this produces: it acts along the surfaces, and it always opposes sliding between them.",
-        figure=DIAG([-5.2, -2.0, 5.2, 2.0], [
-            dict(line=[[-4.8, 0.3], [-4, -0.2], [-3.2, 0.4], [-2.4, -0.3], [-1.6, 0.3], [-0.8, -0.2], [0, 0.4], [0.8, -0.3], [1.6, 0.3], [2.4, -0.2], [3.2, 0.4], [4, -0.3], [4.8, 0.3]], c=4, w=2),
-            dict(line=[[-4.8, -0.1], [-4, -0.6], [-3.2, 0], [-2.4, -0.7], [-1.6, -0.1], [-0.8, -0.6], [0, 0], [0.8, -0.7], [1.6, -0.1], [2.4, -0.6], [3.2, 0], [4, -0.7], [4.8, -0.1]], c=2, w=2),
-            text("block", [0, 1.4], c=4), text("floor", [0, -1.6], c=2)],
-            "Two jagged lines close together: the bottom of a block above and the top of a floor below, their bumps catching on each other.",
-            caption="Magnified, the two surfaces' bumps catch on each other.", w=320, h=130, stretch=True)),
+        figure=P(130, [dict(area=[[10, 124], *[[10 + 20 * i, 66 + (10 if i % 2 else 0) + (i % 3) * 3] for i in range(17)], [330, 124]], c=4), dict(area=[[10, 6], *[[10 + 20 * i, 56 + (11 if i % 2 else 0) + (i % 3) * 3] for i in range(17)], [330, 6]], c=2),
+            ln([[10 + 20 * i, 66 + (10 if i % 2 else 0) + (i % 3) * 3] for i in range(17)], 4, 2), ln([[10 + 20 * i, 56 + (11 if i % 2 else 0) + (i % 3) * 3] for i in range(17)], 2, 2), tx("bottom of the block", 170, 100, 4), tx("top of the floor", 170, 24, 2)],
+            "Two jagged surfaces close together, much magnified: the bottom of a block above and the top of a floor below, their bumps catching on each other.",
+            "Magnified, the two surfaces' bumps catch on each other.")),
     SEC("Static friction",
         "Push gently on a heavy box that stays still. By the first law, the forces on it balance, so friction must be pushing back exactly as hard as you push. Push harder, and friction grows to match. This **static friction** adjusts itself to stop sliding, but only up to a limit. Push beyond the limit, and the box starts to slide. Try it below: this box's static friction can reach 6 N.",
         explore=EXPLORE([("p", "Push", 0, 10, 1, 3, "N")],
-            DIAG([-4.8, -1.8, 4.8, 1.6], [
-                dict(box=[-0.8, -0.55, 1.6, 1.1], c=4, fill=True, label="box"),
-                dict(line=[[-4.6, -0.6], [4.6, -0.6]], c=4, w=2),
-                arrow([0.8, 0.25], ["=0.8+0.33*p", 0.25], "push {p} N", c=1, at="mid", dy=-12),
-                arrow([-0.8, -0.25], ["=-0.8-0.33*(min(p,6)-min(1,max(0,p-6)))", -0.25], "friction", c=2, at="mid", dy=24)],
-                "A box on a floor with a push arrow to the right and a friction arrow to the left; the friction arrow grows with the push up to 6 N, then shrinks to 5 N once the box slides.", w=320, h=150),
+            DIAG([-3.9, -1.7, 6.1, 1.3], [
+                dict(line=[[-3.7, -0.75], [5.9, -0.75]], c=4, w=2), dict(icon='crate', at=[0, -0.73], w=1.7),
+                arrow([0.85, 0.2], ["=0.85+0.27*p", 0.2], "push {p} N", c=1, at="end"),
+                arrow([-0.85, -0.55], ["=-0.85-0.27*(min(p,6)-min(1,max(0,p-6)))", -0.55], "friction", c=2, at="mid", dy=4)],
+                "A box on a floor with a push arrow to the right and, at floor level, a friction arrow to the left; the friction arrow grows with the push up to 6 N, then shrinks to 5 N once the box slides.", w=340, h=130),
             readout=[("Friction on the box", "min(p,6)-min(1,max(0,p-6))", "N"), ("Resultant force", "p-min(p,6)+min(1,max(0,p-6))", "N")],
             title="Push until it slips", text="Up to 6 N, friction matches your push and the box stays still. At 7 N it slides, and sliding friction is only 5 N.")),
     SEC("Sliding friction",
@@ -71,12 +52,9 @@ W7 = pack2(7, sim="slope", covers=["dyn.friction"], prereq=["dyn.newton2", "dyn.
         "Friction depends on the two surfaces: rubber on dry road grips far better than rubber on ice. It also depends on how hard the surfaces press together, so a heavier box needs a bigger push to slide it. Surprisingly, the area in contact hardly matters. Rolling is much easier than sliding, which is why wheels were such a useful invention. Air and water cause friction too, called **drag**, and it grows as you go faster: that is why fast cars, aircraft and even fish have smooth, pointed, **streamlined** shapes. Cyclists crouch low for the same reason."),
     SEC("Useful friction, and reducing it",
         "Friction is not just a nuisance. When you walk, your foot pushes backwards on the ground, so friction on your foot points forwards, in the direction you move: on ice, you can't walk. A car's tyres push back on the road, and the road's friction on the tyres drives the car forwards. Brakes and grip both need friction. Where friction wastes energy and wears parts out, we reduce it with oil and grease, ball bearings, wheels, and smooth, streamlined shapes.",
-        figure=DIAG([-3.4, -1.9, 3.4, 1.7], [
-            dict(line=[[-3.2, -0.6], [3.2, -0.6]], c=4, w=2), dict(box=[-1.0, -0.6, 2.0, 0.8], c=4, fill=True, label="shoe"),
-            arrow([0.6, -0.95], [-1.8, -0.95], "foot pushes ground", c=2, at="end", dy=18),
-            arrow([-0.6, 0.4], [1.8, 0.4], "friction on foot", c=1, at="end", dy=-12)],
-            "A shoe on the ground. An orange arrow shows the foot pushing the ground backwards; a blue arrow shows friction on the foot pointing forwards.",
-            caption="Walking: you push the ground backwards, and friction pushes your foot forwards.", w=300, h=130))],
+        figure=P(112, [gl(0, 340, 42), ic('shoe', 150, 43, 116, 1), ar(214, 50, 300, 50, 1, label="friction on the foot", at="mid", dy=-4), ar(150, 30, 60, 30, 2, label="foot pushes the ground", at="mid", dy=4)],
+            "A shoe on the ground. At the sole, a blue arrow shows friction on the foot pointing forwards; just below, an orange arrow shows the foot pushing the ground backwards.",
+            "Walking: you push the ground backwards, and friction pushes your foot forwards."))],
   points=["Friction acts along surfaces in contact and opposes sliding between them.",
           "Static friction matches the push on a still object, up to a limit.",
           "Sliding friction acts once surfaces slide, and is a little smaller than the static limit.",
@@ -96,10 +74,8 @@ W7 = pack2(7, sim="slope", covers=["dyn.friction"], prereq=["dyn.newton2", "dyn.
        "It stays still; friction is 50 N", slip="Writing the friction as 80 N. Static friction only reaches its limit just before sliding starts."),
     WX("Pushing a sliding crate", "A 40 kg crate slides across a floor. Sliding friction on it is 120 N. You push it with 200 N. What is its acceleration?",
        [STEP("plan", "Draw the forces along the floor, find the resultant, then use $F_{\\text{net}} = ma$."),
-        STEP("draw", "Forward is positive.", DIAG([-4.4, -1.4, 4.4, 1.4], [
-            dict(line=[[-4.2, -0.6], [4.2, -0.6]], c=4, w=2), dict(box=[-1.0, -0.6, 2.0, 1.2], c=4, fill=True, label="crate"),
-            arrow([1.0, 0], [3.8, 0], "200 N", c=1, at="end", dy=-12), arrow([-1.0, 0], [-2.7, 0], "120 N", c=2, at="end", dy=-12)],
-            "A crate on a floor with a push arrow of 200 N forwards and a friction arrow of 120 N backwards.", w=300, h=110)),
+        STEP("draw", "Forward is positive.", P(94, [gl(), ic('crate', 170, 9, 72), ar(208, 44, 314, 44, 1, label="200 N", at="mid"), ar(132, 18, 68, 18, 2, label="120 N", at="mid", side="right")],
+            "A crate on a floor with a push arrow of 200 N forwards and, at floor level, a friction arrow of 120 N backwards.")),
         STEP("choose", "$F_{\\text{net}} = 200 - 120 = 80$ N forwards."),
         STEP("solve", "$a = 80/40 = 2.0$ m/s²."),
         STEP("check", "A push of exactly 120 N would keep it sliding at a steady speed; the extra 80 N speeds it up.")],

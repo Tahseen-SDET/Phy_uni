@@ -1,4 +1,4 @@
-// Locked-in predictions for the 42 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 51 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -55,6 +55,17 @@ export const MODELS = {
   cannon: { control: 'speed', output: 'Greatest height the ball reaches above the ground', unit: 'km', f: p => cannonTop(p.speed) },
   sign: { control: 'left', output: 'Pull of the left cable', unit: 'N', f: p => p.weight * cos(rad(p.right)) / sin(rad(p.left + p.right)) },
   ripple: { control: 'freq', output: 'Wavelength of the ripples', unit: 'cm', f: p => p.speed / p.freq },
+  // The review of 23 December 2026: a speed in two units, a graph of readings (the screen is 67.5 cm from the lamp), a roller
+  // coaster, gears, timing swings of 1.6 s by hand, and heating, melting, expansion and mixing.
+  units: { control: 'kmh', output: 'Speed in metres per second', unit: 'm/s', f: p => p.kmh / 3.6 },
+  readings: { control: 'distance', output: 'Gradient of the best-fit line', unit: '', f: p => 67.5 / p.distance },
+  coaster: { control: 'loss', output: 'Speed at the bottom of the first hill', unit: 'm/s', f: p => sqrt(2 * g * p.first * (1 - p.loss / 100)) },
+  gears: { control: 'driven', output: 'Turns the driven gear makes in a minute', unit: 'turns', f: p => p.rpm * p.driver / p.driven },
+  timing: { control: 'swings', output: 'Percentage uncertainty in the period', unit: '%', f: p => 100 * p.error / (p.swings * 1.6) },
+  heating: { control: 'c', output: 'Temperature rise in 2 minutes', unit: '°C', f: p => p.power * 120 / (p.mass * p.c) },
+  melting: { control: 'power', output: 'Time to melt all the ice', unit: 's', f: p => p.mass * 334000 / p.power },
+  expansion: { control: 'rise', output: 'Extra length of the rail', unit: 'mm', f: p => p.alpha * p.length * p.rise / 1000 },
+  mixing: { control: 'm1', output: 'Final temperature of the mixture', unit: '°C', f: p => (p.m1 * p.t1 + p.m2 * p.t2) / (p.m1 + p.m2) },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -168,6 +179,16 @@ export const OUTPUTS = {
     t2grad: O('gradient of the T²–L graph', 's²/m', p => 4 * PI * PI / p.gravity)
   },
   heat: { expand: O('expansion of a 1 m steel rail warmed from 20 °C', 'mm', p => 0.012 * (p.hot - 20)) },
+  units: { time: O('time the car takes to cover the distance', 's', p => p.dist / (p.kmh / 3.6)) },
+  coaster: {
+    total: O('total energy of each kilogram, with the heat counted in', 'J', p => g * p.first),
+    top: O('speed over the top of the second hill (0 if it never gets there)', 'm/s', p => sqrt(2 * g * Math.max(0, p.first - p.second - p.loss / 100 * (p.first + p.second))))
+  },
+  gears: { effect: O('turning effect on the driven gear, compared with the driver', 'times', p => p.driven / p.driver) },
+  timing: { each: O('uncertainty in the time for one swing', 's', p => p.error / p.swings) },
+  heating: { energy: O('energy supplied in 2 minutes', 'J', p => 120 * p.power) },
+  melting: { temp: O('temperature of the ice and water while the ice melts', '°C', () => 0), energy: O('energy needed to melt all the ice', 'J', p => 334000 * p.mass) },
+  mixing: { lost: O('energy that flows from the hot water to the cold', 'J', p => 4200 * p.m1 * p.m2 * (p.t1 - p.t2) / (p.m1 + p.m2)) },
   circuit: { power: O('power transferred in the resistor', 'W', p => p.closed ? p.voltage * p.voltage / p.resistance : 0) }
 };
 const lcFirst = s => s.charAt(0).toLowerCase() + s.slice(1);

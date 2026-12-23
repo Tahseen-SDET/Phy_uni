@@ -5,7 +5,7 @@
   "title": "Wheel and axle, gears, efficiency and tension",
   "unit": "Machines and turning forces",
   "code": "A8",
-  "sim": "pulley",
+  "sim": "gears",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -41,7 +41,67 @@
   ],
   "hook": {
     "question": "A cyclist reaches a steep hill and changes to a low gear. The pedals suddenly feel easy, but her legs spin fast and the cycle only crawls. What did the gears change, and what couldn't they change?",
-    "reveal": "In a low gear the back wheel turns less for each turn of the pedals, so she moves less far with each push but pushes the road harder. The gears trade distance for force. They can't change the energy needed to climb the hill: her legs still do at least that much work, just in more, easier pushes."
+    "reveal": "In a low gear the back wheel turns less for each turn of the pedals, so she moves less far with each push but pushes the road harder. The gears trade distance for force. They can't change the energy needed to climb the hill: her legs still do at least that much work, just in more, easier pushes.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              84
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "cyclist",
+          "at": [
+            170,
+            52
+          ],
+          "w": 90,
+          "c": 1,
+          "rot": 12
+        },
+        {
+          "arrow": [
+            [
+              224,
+              104
+            ],
+            [
+              272,
+              114
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "text": "steep hill, low gear",
+          "at": [
+            250,
+            26
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A cyclist climbs a steep hill in a low gear.",
+      "w": 360,
+      "h": 150
+    }
   },
   "coreIdea": "A **wheel and axle** is a lever that keeps turning: an effort at the big radius $R$ balances a bigger load at the small radius $r$, with an ideal mechanical advantage of $R/r$. **Gears** trade speed for turning effect in the ratio of their teeth. A real machine's **efficiency** is useful work out ÷ work in, which equals mechanical advantage ÷ velocity ratio. The pull in a light string, its **tension**, is the same all along it.",
   "explanation": [
@@ -111,7 +171,7 @@
           "type": "diagram",
           "view": [
             -4.0,
-            -5.0,
+            -5.2,
             6.2,
             3.3
           ],
@@ -125,12 +185,68 @@
               "c": 4
             },
             {
+              "line": [
+                [
+                  "=-5*R*0.924",
+                  "=-5*R*0.383"
+                ],
+                [
+                  "=5*R*0.924",
+                  "=5*R*0.383"
+                ]
+              ],
+              "c": 4,
+              "w": 1.2
+            },
+            {
+              "line": [
+                [
+                  "=-5*R*0.383",
+                  "=-5*R*0.924"
+                ],
+                [
+                  "=5*R*0.383",
+                  "=5*R*0.924"
+                ]
+              ],
+              "c": 4,
+              "w": 1.2
+            },
+            {
+              "line": [
+                [
+                  "=-5*R*-0.383",
+                  "=-5*R*0.924"
+                ],
+                [
+                  "=5*R*-0.383",
+                  "=5*R*0.924"
+                ]
+              ],
+              "c": 4,
+              "w": 1.2
+            },
+            {
+              "line": [
+                [
+                  "=-5*R*-0.924",
+                  "=-5*R*0.383"
+                ],
+                [
+                  "=5*R*-0.924",
+                  "=5*R*0.383"
+                ]
+              ],
+              "c": 4,
+              "w": 1.2
+            },
+            {
               "circle": [
                 0,
                 0,
                 "=5*r"
               ],
-              "c": 4,
+              "c": 1,
               "fill": true
             },
             {
@@ -155,15 +271,21 @@
               "w": 2
             },
             {
-              "box": [
-                "=-5*r-0.95",
-                -4.7,
-                1.9,
-                1.3
+              "icon": "weight",
+              "at": [
+                "=-5*r-0.05",
+                -5.0
+              ],
+              "w": 1.3
+            },
+            {
+              "text": "300 N",
+              "at": [
+                "=-5*r-1.0",
+                -4.6
               ],
               "c": 1,
-              "fill": true,
-              "label": "300 N"
+              "anchor": "end"
             },
             {
               "arrow": [
@@ -186,11 +308,20 @@
               ],
               "c": 2,
               "anchor": "start"
+            },
+            {
+              "text": "wheel",
+              "at": [
+                "=3.8*R",
+                "=3.8*R"
+              ],
+              "c": 4,
+              "anchor": "start"
             }
           ],
           "alt": "A large wheel fixed to a small axle. A 300 N load hangs from a rope round the axle on the left, and the effort pulls down at the rim of the wheel on the right. The effort arrow is shorter when the wheel is bigger or the axle is thinner.",
           "w": 330,
-          "h": 230
+          "h": 235
         },
         "readout": [
           {
@@ -244,68 +375,28 @@
             -4.4,
             -2.9,
             4.4,
-            2.2
+            2.3
           ],
           "items": [
             {
-              "circle": [
+              "gear": [
                 "=-0.05*n1",
                 0,
-                "=0.05*n1"
-              ],
-              "c": 1,
-              "fill": true
-            },
-            {
-              "circle": [
-                "=0.05*n2",
-                0,
-                "=0.05*n2"
-              ],
-              "c": 2,
-              "fill": true
-            },
-            {
-              "dot": [
-                "=-0.05*n1",
-                0
+                "=0.05*n1",
+                "=n1",
+                "=-a"
               ],
               "c": 1
             },
             {
-              "dot": [
+              "gear": [
                 "=0.05*n2",
-                0
+                0,
+                "=0.05*n2",
+                "=n2",
+                "=180+a*n1/n2+180/n2"
               ],
               "c": 2
-            },
-            {
-              "line": [
-                [
-                  "=-0.05*n1",
-                  0
-                ],
-                [
-                  "=-0.05*n1+0.05*n1*cos(a)",
-                  "=-0.05*n1*sin(a)"
-                ]
-              ],
-              "c": 1,
-              "w": 4
-            },
-            {
-              "line": [
-                [
-                  "=0.05*n2",
-                  0
-                ],
-                [
-                  "=0.05*n2-0.05*n2*cos(a*n1/n2)",
-                  "=-0.05*n2*sin(a*n1/n2)"
-                ]
-              ],
-              "c": 2,
-              "w": 4
             },
             {
               "text": "driver: {n1} teeth",
@@ -324,9 +415,9 @@
               "c": 2
             }
           ],
-          "alt": "Two gears touching at their rims, the driver on the left and the driven gear on the right, with sizes in proportion to their teeth. A mark on each shows how far it has turned; they turn in opposite directions.",
+          "alt": "Two toothed gears meshed together, the driver on the left and the driven gear on the right, with sizes in proportion to their teeth. A mark on each shows how far it has turned; they turn in opposite directions.",
           "w": 340,
-          "h": 200
+          "h": 210
         },
         "readout": [
           {
@@ -359,125 +450,170 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -1.6,
-          -3.8,
-          10.2,
-          3.0
+          0,
+          0,
+          360,
+          200
         ],
         "items": [
           {
-            "box": [
-              -0.6,
-              -0.5,
-              1.2,
-              1.0
+            "icon": "crate",
+            "at": [
+              60,
+              72
             ],
-            "c": 4,
-            "fill": true
-          },
-          {
-            "arrow": [
-              [
-                0,
-                0.5
-              ],
-              [
-                0,
-                2.1
-              ]
-            ],
+            "w": 40,
             "c": 1
           },
           {
-            "arrow": [
+            "line": [
               [
-                0,
-                -0.5
+                60,
+                107
               ],
               [
-                0,
-                -2.1
+                60,
+                200
               ]
-            ],
-            "c": 2
-          },
-          {
-            "box": [
-              3.6,
-              -0.5,
-              1.2,
-              1.0
             ],
             "c": 4,
-            "fill": true
+            "w": 1.4
           },
           {
             "arrow": [
               [
-                4.2,
-                0.5
+                60,
+                108
               ],
               [
-                4.2,
-                2.8
+                60,
+                156
               ]
             ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                60,
+                72
+              ],
+              [
+                60,
+                24
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "icon": "crate",
+            "at": [
+              180,
+              72
+            ],
+            "w": 40,
             "c": 1
           },
           {
-            "arrow": [
+            "line": [
               [
-                4.2,
-                -0.5
+                180,
+                107
               ],
               [
-                4.2,
-                -2.1
+                180,
+                200
               ]
-            ],
-            "c": 2
-          },
-          {
-            "box": [
-              7.800000000000001,
-              -0.5,
-              1.2,
-              1.0
             ],
             "c": 4,
-            "fill": true
+            "w": 1.4
           },
           {
             "arrow": [
               [
-                8.4,
-                0.5
+                180,
+                108
               ],
               [
-                8.4,
-                1.4
+                180,
+                178
               ]
             ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                180,
+                72
+              ],
+              [
+                180,
+                24
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "icon": "crate",
+            "at": [
+              300,
+              72
+            ],
+            "w": 40,
             "c": 1
           },
           {
-            "arrow": [
+            "line": [
               [
-                8.4,
-                -0.5
+                300,
+                107
               ],
               [
-                8.4,
-                -2.1
+                300,
+                200
               ]
             ],
-            "c": 2
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "arrow": [
+              [
+                300,
+                108
+              ],
+              [
+                300,
+                135
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                300,
+                72
+              ],
+              [
+                300,
+                24
+              ]
+            ],
+            "c": 2,
+            "w": 3
           },
           {
             "text": "tension",
             "at": [
-              0.25,
-              1.5
+              70,
+              134
             ],
             "c": 1,
             "anchor": "start"
@@ -485,8 +621,8 @@
           {
             "text": "weight",
             "at": [
-              0.25,
-              -1.6
+              70,
+              44
             ],
             "c": 2,
             "anchor": "start"
@@ -494,48 +630,48 @@
           {
             "text": "at rest",
             "at": [
-              0,
-              -2.7
+              60,
+              4
             ],
             "c": 4
           },
           {
             "text": "speeding up",
             "at": [
-              4.2,
-              -2.7
+              180,
+              4
             ],
             "c": 4
           },
           {
             "text": "speeding up",
             "at": [
-              8.4,
-              -2.7
+              300,
+              4
             ],
             "c": 4
           },
           {
             "text": "upwards",
             "at": [
-              4.2,
-              -3.5
+              180,
+              -12
             ],
             "c": 4
           },
           {
             "text": "downwards",
             "at": [
-              8.4,
-              -3.5
+              300,
+              -12
             ],
             "c": 4
           }
         ],
         "alt": "The same box hanging from a string three times, with the same weight arrow. At rest the tension arrow equals the weight; speeding up upwards it is longer; speeding up downwards it is shorter.",
         "caption": "The weight never changes. The tension is bigger or smaller when the box speeds up.",
-        "w": 330,
-        "h": 180
+        "w": 380,
+        "h": 220
       }
     },
     {
@@ -544,57 +680,69 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -0.6,
-          -1.3,
-          9.0,
-          1.7
+          0,
+          0,
+          340,
+          92
         ],
         "items": [
           {
             "line": [
               [
-                -0.4,
-                0
+                0,
+                8
               ],
               [
-                8.8,
-                0
+                340,
+                8
               ]
             ],
             "c": 4,
             "w": 3
           },
           {
-            "box": [
-              0,
-              0.05,
-              1.8,
-              1.1
+            "icon": "trolley",
+            "at": [
+              46,
+              9
             ],
-            "c": 1,
-            "fill": true,
-            "label": "2.0 kg"
+            "w": 74,
+            "c": 1
           },
           {
-            "box": [
-              4.4,
-              0.05,
-              2.2,
-              1.1
+            "icon": "trolley",
+            "at": [
+              206,
+              9
             ],
-            "c": 1,
-            "fill": true,
-            "label": "4.0 kg"
+            "w": 100,
+            "c": 1
+          },
+          {
+            "text": "2.0 kg",
+            "at": [
+              46,
+              54
+            ],
+            "c": 1
+          },
+          {
+            "text": "4.0 kg",
+            "at": [
+              206,
+              64
+            ],
+            "c": 1
           },
           {
             "line": [
               [
-                1.8,
-                0.6
+                83,
+                26
               ],
               [
-                4.4,
-                0.6
+                156,
+                26
               ]
             ],
             "c": 4,
@@ -603,63 +751,60 @@
           {
             "arrow": [
               [
-                1.85,
-                0.6
+                84,
+                26
               ],
               [
-                2.75,
-                0.6
+                114,
+                26
               ]
             ],
-            "c": 3
+            "c": 3,
+            "w": 3
           },
           {
             "arrow": [
               [
-                4.35,
-                0.6
+                155,
+                26
               ],
               [
-                3.45,
-                0.6
+                125,
+                26
               ]
             ],
-            "c": 3
+            "c": 3,
+            "w": 3
           },
           {
             "text": "tension T",
             "at": [
-              3.1,
-              1.15
+              120,
+              42
             ],
             "c": 3
           },
           {
             "arrow": [
               [
-                6.6,
-                0.6
+                258,
+                30
               ],
               [
-                8.6,
-                0.6
+                332,
+                30
               ]
             ],
-            "c": 2
-          },
-          {
-            "text": "12 N",
-            "at": [
-              7.8,
-              1.0
-            ],
-            "c": 2
+            "c": 2,
+            "w": 3,
+            "label": "12 N",
+            "at": "mid"
           }
         ],
         "alt": "A 2.0 kg trolley joined by a string to a 4.0 kg trolley, which is pulled to the right with 12 N. The string pulls the 2.0 kg trolley forwards and the 4.0 kg trolley back, with equal tension.",
         "caption": "The string pulls equally on both trolleys, in opposite directions.",
-        "w": 320,
-        "h": 120
+        "w": 360,
+        "h": 112
       }
     }
   ],
@@ -758,57 +903,69 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -0.6,
-              -1.3,
-              9.0,
-              1.7
+              0,
+              0,
+              340,
+              92
             ],
             "items": [
               {
                 "line": [
                   [
-                    -0.4,
-                    0
+                    0,
+                    8
                   ],
                   [
-                    8.8,
-                    0
+                    340,
+                    8
                   ]
                 ],
                 "c": 4,
                 "w": 3
               },
               {
-                "box": [
-                  0,
-                  0.05,
-                  1.8,
-                  1.1
+                "icon": "trolley",
+                "at": [
+                  46,
+                  9
                 ],
-                "c": 1,
-                "fill": true,
-                "label": "2.0 kg"
+                "w": 74,
+                "c": 1
               },
               {
-                "box": [
-                  4.4,
-                  0.05,
-                  2.2,
-                  1.1
+                "icon": "trolley",
+                "at": [
+                  206,
+                  9
                 ],
-                "c": 1,
-                "fill": true,
-                "label": "4.0 kg"
+                "w": 100,
+                "c": 1
+              },
+              {
+                "text": "2.0 kg",
+                "at": [
+                  46,
+                  54
+                ],
+                "c": 1
+              },
+              {
+                "text": "4.0 kg",
+                "at": [
+                  206,
+                  64
+                ],
+                "c": 1
               },
               {
                 "line": [
                   [
-                    1.8,
-                    0.6
+                    83,
+                    26
                   ],
                   [
-                    4.4,
-                    0.6
+                    156,
+                    26
                   ]
                 ],
                 "c": 4,
@@ -817,63 +974,60 @@
               {
                 "arrow": [
                   [
-                    1.85,
-                    0.6
+                    84,
+                    26
                   ],
                   [
-                    2.75,
-                    0.6
+                    114,
+                    26
                   ]
                 ],
-                "c": 3
+                "c": 3,
+                "w": 3
               },
               {
                 "arrow": [
                   [
-                    4.35,
-                    0.6
+                    155,
+                    26
                   ],
                   [
-                    3.45,
-                    0.6
+                    125,
+                    26
                   ]
                 ],
-                "c": 3
+                "c": 3,
+                "w": 3
               },
               {
                 "text": "tension T",
                 "at": [
-                  3.1,
-                  1.15
+                  120,
+                  42
                 ],
                 "c": 3
               },
               {
                 "arrow": [
                   [
-                    6.6,
-                    0.6
+                    258,
+                    30
                   ],
                   [
-                    8.6,
-                    0.6
+                    332,
+                    30
                   ]
                 ],
-                "c": 2
-              },
-              {
-                "text": "12 N",
-                "at": [
-                  7.8,
-                  1.0
-                ],
-                "c": 2
+                "c": 2,
+                "w": 3,
+                "label": "12 N",
+                "at": "mid"
               }
             ],
             "alt": "A 2.0 kg trolley joined by a string to a 4.0 kg trolley, which is pulled to the right with 12 N. The string pulls the 2.0 kg trolley forwards and the 4.0 kg trolley back, with equal tension.",
             "caption": "The string pulls equally on both trolleys, in opposite directions.",
-            "w": 320,
-            "h": 120
+            "w": 360,
+            "h": 112
           }
         },
         {
@@ -1286,22 +1440,22 @@
       "id": "g9-a8-p15",
       "type": "numeric",
       "difficulty": 1,
-      "topic": "en.efficiency",
-      "outcome": "o3",
-      "prompt": "In the model, set the load to 120 N, 4 supporting strands and 25% friction. What effort does it show? Check it: ideal effort ÷ efficiency.",
+      "topic": "en.gears",
+      "outcome": "o2",
+      "prompt": "In the model, set the driver to 20 teeth at 60 turns a minute, and the driven gear to 30 teeth. How many turns a minute does the driven gear make? Check it with teeth × turns.",
       "answer": {
         "value": 40,
-        "unit": "N",
+        "unit": "",
         "tolerance": 0.02
       },
-      "check": "120/4/0.75",
+      "check": "20*60/30",
       "hints": [
-        "Read the effort pill.",
-        "Ideal effort: $120/4 = 30$ N.",
-        "The efficiency is 75%, so divide by 0.75.",
-        "$30/0.75 = 40$ N, as the model shows."
+        "Read the first pill.",
+        "Teeth × turns is the same for both gears.",
+        "$20 \\times 60 = 30 \\times$ turns.",
+        "$1200/30 = 40$ turns a minute, as the model shows."
       ],
-      "solution": "$30/0.75 = 40$ N.",
+      "solution": "$20 \\times 60 = 1200$ teeth pass each minute, and $1200/30 = 40$ turns.",
       "day": 3,
       "usesModel": true
     },
@@ -1309,22 +1463,22 @@
       "id": "g9-a8-p16",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "en.efficiency",
-      "outcome": "o3",
-      "prompt": "Set the load to 90 N, 3 strands and 25% friction. How much work do you do on the rope to raise the load by 1.0 m?",
+      "topic": "en.gears",
+      "outcome": "o2",
+      "prompt": "Keep the driver at 20 teeth. How many teeth must the driven gear have for a turning effect 2.5 times as big? Work it out, then set it.",
       "answer": {
-        "value": 120,
-        "unit": "J",
+        "value": 50,
+        "unit": "",
         "tolerance": 0.02
       },
-      "check": "90/3/0.75*3",
+      "check": "20*2.5",
       "hints": [
-        "The model shows an effort of 40 N.",
-        "It also shows how far the effort moves: 3 m for each metre.",
-        "Work in $= 40 \\times 3.0$.",
-        "120 J: 90 J lifts the load, and 30 J warms the pulleys."
+        "Turning effect = driven teeth ÷ driver teeth.",
+        "$2.5 = $ teeth $/20$.",
+        "$2.5 \\times 20$.",
+        "50 teeth. The driven gear then turns 2.5 times more slowly."
       ],
-      "solution": "Work in $= 40 \\times 3.0 = 120$ J, for 90 J of useful work: 75% efficient.",
+      "solution": "$2.5 \\times 20 = 50$ teeth, and the speed is divided by 2.5.",
       "day": 3,
       "usesModel": true
     },
@@ -1771,7 +1925,96 @@
         "Effort $= 250/5.0$.",
         "50 N."
       ],
-      "solution": "MA 5.0, so the effort is $250/5.0 = 50$ N."
+      "solution": "MA 5.0, so the effort is $250/5.0 = 50$ N.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          160
+        ],
+        "items": [
+          {
+            "circle": [
+              120,
+              100,
+              54
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "circle": [
+              120,
+              100,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                106,
+                100
+              ],
+              [
+                106,
+                34
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "box": [
+              84,
+              8,
+              44,
+              26
+            ],
+            "c": 1,
+            "fill": true,
+            "label": "250 N"
+          },
+          {
+            "arrow": [
+              [
+                174,
+                100
+              ],
+              [
+                174,
+                56
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "effort ?",
+            "at": "end"
+          },
+          {
+            "text": "wheel radius 0.45 m",
+            "at": [
+              260,
+              136
+            ],
+            "c": 4
+          },
+          {
+            "text": "axle radius 0.090 m",
+            "at": [
+              260,
+              118
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A windlass: a wheel of radius 0.45 m on an axle of radius 0.090 m, lifting a 250 N load.",
+        "w": 360,
+        "h": 180
+      }
     },
     {
       "id": "g9-a8-e2",
@@ -1806,7 +2049,66 @@
         "What is gained when speed is lost?",
         "Turning effect: three times as much."
       ],
-      "solution": "A third of the speed, with three times the turning effect."
+      "solution": "A third of the speed, with three times the turning effect.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          380,
+          164
+        ],
+        "items": [
+          {
+            "gear": [
+              92,
+              82,
+              24,
+              12,
+              0
+            ],
+            "c": 1
+          },
+          {
+            "gear": [
+              189,
+              82,
+              72,
+              36,
+              5
+            ],
+            "c": 2
+          },
+          {
+            "text": "12 teeth",
+            "at": [
+              60,
+              134
+            ],
+            "c": 1
+          },
+          {
+            "text": "driver",
+            "at": [
+              60,
+              118
+            ],
+            "c": 1
+          },
+          {
+            "text": "36 teeth",
+            "at": [
+              290,
+              134
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A gear with 12 teeth drives a gear with 36 teeth.",
+        "w": 400,
+        "h": 184
+      }
     },
     {
       "id": "g9-a8-e3",
@@ -1852,14 +2154,19 @@
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "Two supporting strands hold up a 120 N load. You will raise the friction in the pulleys from 0% to 30%.",
-    "explain": "The number of strands doesn't change, so the effort still moves 2 m for each metre the load rises: the velocity ratio stays at 2. But friction makes the effort bigger, 86 N instead of 60 N, so the mechanical advantage falls from 2.0 to 1.4 and the efficiency from 100% to 70%.",
-    "look": "A pulley system lifts a load. The strands share its weight, so each one's tension is half the load here when there is no friction. The pills show the effort, the mechanical advantage and the efficiency.",
-    "output": "ma",
-    "caption": "Friction raises the effort, so the mechanical advantage falls below the number of strands.",
-    "from": 0,
-    "to": 30
+    "control": "driven",
+    "setup": "A gear with 20 teeth turns 30 times a minute and drives a second gear. You will change the second gear from 20 teeth to 40 teeth.",
+    "explain": "The teeth can't slip, so the same number pass the meeting point on both gears: 20 × 30 = 600 a minute. With 40 teeth, the driven gear needs only 600 ÷ 40 = 15 turns to pass them, half as many as before. What it loses in speed it gains in turning effect, which doubles. Now open the pulleys, below, and add friction to see where a real machine loses energy.",
+    "look": "Two gears mesh together, and a red dot on each lets you count its turns. The bars compare their turns in a minute and their turning effects.",
+    "caption": "Twice the teeth, half the speed, and twice the turning effect.",
+    "from": 20,
+    "to": 40,
+    "more": [
+      {
+        "sim": "pulley",
+        "text": "Raise the friction and watch the efficiency fall: more work goes in than comes out."
+      }
+    ]
   },
   "investigation": {
     "question": "How does a cycle's gear change the distance it goes for one turn of the pedals?",
@@ -1914,7 +2221,170 @@
         3.0,
         6.22
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "bicycle",
+          "at": [
+            142,
+            9
+          ],
+          "w": 150,
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              98,
+              -1
+            ],
+            [
+              98,
+              17
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "",
+          "at": [
+            98,
+            -14
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              300,
+              -1
+            ],
+            [
+              300,
+              17
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "",
+          "at": [
+            300,
+            -14
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              199.0,
+              124.0
+            ],
+            [
+              98,
+              124
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              199.0,
+              124.0
+            ],
+            [
+              300,
+              124
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "distance for one turn of the pedals",
+          "at": [
+            199.0,
+            131.0
+          ],
+          "c": 3
+        },
+        {
+          "line": [
+            [
+              98,
+              14
+            ],
+            [
+              98,
+              118
+            ]
+          ],
+          "c": 2,
+          "w": 1.4,
+          "dash": true
+        },
+        {
+          "line": [
+            [
+              300,
+              14
+            ],
+            [
+              300,
+              118
+            ]
+          ],
+          "c": 2,
+          "w": 1.4,
+          "dash": true
+        },
+        {
+          "text": "mark the",
+          "at": [
+            260,
+            44
+          ],
+          "c": 2
+        },
+        {
+          "text": "ground",
+          "at": [
+            260,
+            28
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A bicycle beside two marks on the ground that show how far it rolls for one turn of the pedals.",
+      "w": 360,
+      "h": 160
+    }
   },
   "vocabulary": [
     [

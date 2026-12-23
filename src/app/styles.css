@@ -350,6 +350,7 @@ body:has(#puTutor) .back-to-top{display:none!important}
 @media (max-width: 640px) { .pu-fbd { grid-template-columns: 1fr; } }
 .pu-fbd-svg { width: 100%; height: auto; max-width: 340px; background: var(--surface-tint, #f3f5ff); border-radius: 12px; }
 .pu-fbd-obj { fill: var(--card, #fff); stroke: var(--ink, #17233b); stroke-width: 2; }
+.pu-fbd-obj.pic { fill: none; stroke: var(--muted, #5b6b86); stroke-width: 1; stroke-dasharray: 3 4; }
 .pu-fbd-objlabel { fill: var(--ink, #17233b); }
 .pu-fbd-lab { paint-order: stroke; stroke: var(--surface-tint, #f3f5ff); stroke-width: 4px; stroke-linejoin: round; }
 .pu-fbd-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--stroke, #d9e1ec); }
@@ -379,3 +380,16 @@ canvas.pu-simgraph { width: 100%; height: 230px; aspect-ratio: auto; border: 1px
 .pu-watchplot { display: block; width: 100%; max-width: 520px; } .pu-watchplot text { font: 700 11px system-ui, sans-serif; fill: var(--muted, #5b6b84); }
 .pu-watchplot .band { fill: #7a5fc0; opacity: .18; } .pu-watchplot .mean { stroke: #7a5fc0; stroke-width: 3; } .pu-watchplot .real { stroke: #0b8f91; stroke-width: 2; stroke-dasharray: 5 4; } .pu-watchplot .dot { fill: #d9773b; stroke: #fff; } .pu-watchplot .axis { stroke: #8a9bb8; stroke-width: 1.5; }
 .pu-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--stroke, #d9e1ec); } .pu-more p { margin: 6px 0 0; }
+
+/* icons */
+/* Drawings of real things in figures (engine/icons.js): soft fills, one outline colour, light and dark. */
+:root { --ic-line: #46536e; --ic-hair: #4d3b36; --ic-white: #ffffff; --ic-dark: #39465f; --ic-metal: #c3cddd; --ic-metal2: #a4b1c6; --ic-wood: #d6ab78; --ic-green: #7cc495; --ic-yellow: #ffd15c; --ic-red: #ec8a6d; --ic-skin: #f0be98; --ic-water: #a9d6f4; --ic-mix: #ffffff; }
+[data-theme="dark"] { --ic-line: #c3cde2; --ic-hair: #6e4939; --ic-white: #3a4461; --ic-dark: #9fadc9; --ic-metal: #66738f; --ic-metal2: #505d79; --ic-wood: #95714a; --ic-green: #3f8a5c; --ic-yellow: #c99a2c; --ic-red: #b9573c; --ic-skin: #c08e68; --ic-water: #35688f; --ic-mix: #1c2338; }
+.pu-icon { stroke-linejoin: round; stroke-linecap: round; }
+.pu-icon .ic-a, .pu-icon .ic-d, .pu-icon .ic-w, .pu-icon .ic-m, .pu-icon .ic-n, .pu-icon .ic-g, .pu-icon .ic-y, .pu-icon .ic-r, .pu-icon .ic-s, .pu-icon .ic-h, .pu-icon .ic-b { stroke: var(--ic-line); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.ic-a { fill: color-mix(in srgb, currentColor 38%, var(--ic-mix)); } .ic-d { fill: var(--ic-dark); } .ic-w { fill: var(--ic-white); } .ic-m { fill: var(--ic-metal); } .pu-icon .ic-m2 { fill: var(--ic-metal2); stroke: none; }
+.ic-h { fill: var(--ic-hair); } [data-theme="dark"] .pu-icon .ic-h { stroke: #8a6150; } .ic-n { fill: var(--ic-wood); } .ic-g { fill: var(--ic-green); } .ic-y { fill: var(--ic-yellow); } .ic-r { fill: var(--ic-red); } .ic-s { fill: var(--ic-skin); } .ic-b { fill: var(--ic-water); }
+.pu-icon .ic-sa, .pu-icon .ic-sd, .pu-icon .ic-sw, .pu-icon .ic-sm, .pu-icon .ic-sn, .pu-icon .ic-sg, .pu-icon .ic-sy, .pu-icon .ic-sr, .pu-icon .ic-ss, .pu-icon .ic-sb { fill: none; }
+.pu-icon .ic-sa { stroke: color-mix(in srgb, currentColor 62%, var(--ic-mix)); } .pu-icon .ic-sd { stroke: var(--ic-dark); } .pu-icon .ic-sw { stroke: var(--ic-line); } .pu-icon .ic-sm { stroke: var(--ic-metal2); } .pu-icon .ic-sn { stroke: var(--ic-wood); }
+.pu-icon .ic-sg { stroke: var(--ic-green); } .pu-icon .ic-sy { stroke: var(--ic-yellow); } .pu-icon .ic-sr { stroke: var(--ic-red); } .pu-icon .ic-ss { stroke: var(--ic-skin); } .pu-icon .ic-sb { stroke: color-mix(in srgb, var(--ic-water) 70%, var(--ic-line)); }
+/* end icons */

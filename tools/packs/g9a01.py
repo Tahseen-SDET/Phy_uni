@@ -5,24 +5,7 @@ only at the end, and orders of magnitude. The Day 3 model is the pendulum, read 
 ends Unit 1 (How physics works), so it carries the unit's mixed set, which also draws on T1 (questions, models and fair
 tests)."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if w: d["w"] = w
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, arrow, ic, text, tx
 
 def _prefixes():
     names = ["nano", "micro", "milli", "unit", "kilo", "mega", "giga"]
@@ -38,7 +21,7 @@ def _prefixes():
                 caption="Each prefix is 1000 times the one before it. Centi (c, 10⁻²) is the odd one out.", w=340, h=110, stretch=True)
 
 def _ruler():
-    items = [dict(box=[0, 0, 6.5, 0.9], c=4, fill=True), dict(box=[0, 1.0, 4.35, 0.32], c=2, fill=True)]
+    items = [dict(box=[-0.25, 0, 6.75, 0.9], c=4, fill=True), dict(box=[0, 1.0, 4.35, 0.32], c=2, fill=True)]
     for i in range(0, 66):
         x = i / 10
         top = 0.9
@@ -63,7 +46,7 @@ DIGITS = "Copying every digit from the calculator makes an answer more accurate.
 SQUARE = "1 m² is 100 cm², because 1 m is 100 cm."
 KMH = "To change km/h into m/s, multiply by 3.6."
 
-A1 = pack2("A1", sim="pendulum", covers=["meth.units", "meth.sigfigs"], prereq=["math.sci-notation", "math.ratio"],
+A1 = pack2("A1", sim="units", covers=["meth.units", "meth.sigfigs"], prereq=["math.sci-notation", "math.ratio"],
   outcomes=["I can use SI units and the prefixes from nano to giga, and write very large and very small numbers in standard form.",
             "I can convert between units, including km/h and m/s, the cgs and fps units, and units of area and volume.",
             "I can give an answer to a sensible number of significant figures, rounding only at the end.",
@@ -117,10 +100,8 @@ A1 = pack2("A1", sim="pendulum", covers=["meth.units", "meth.sigfigs"], prereq=[
        "8.13 m/s", slip="Writing down every digit from the calculator."),
     WX("An area in square metres", "A sheet of A4 paper is 21.0 cm by 29.7 cm. What is its area in m²?",
        [STEP("plan", "Find the area in cm², then convert, remembering to square the factor."),
-        STEP("draw", "Sketch the sheet with its sides.", DIAG([-0.7, -0.75, 4.2, 3.35], [
-            dict(box=[0, 0, 2.1, 2.97], c=1, fill=True, label="A4"),
-            text("21.0 cm", [1.05, -0.38]), text("29.7 cm", [2.3, 1.485], anchor="start")],
-            "A rectangle labelled A4, 21.0 cm wide and 29.7 cm tall.", w=200, h=150)),
+        STEP("draw", "Sketch the sheet with its sides.", P(130, [ic('paper', 160, 14, 86), tx('21.0 cm', 160, -4), tx('29.7 cm', 212, 66, a='start'), tx('A4', 96, 66, 1)],
+            "A sheet of A4 paper, 21.0 cm wide and 29.7 cm tall.", W=300)),
         STEP("solve", "Area $= 21.0 \\times 29.7 = 623.7$ cm²."),
         STEP("choose", "1 m² = 10 000 cm², so divide by 10 000: 0.06237 m²."),
         STEP("check", "To 3 significant figures, 0.0624 m². Sixteen sheets cover about 1 m², which sounds right.")],
@@ -185,12 +166,12 @@ A1 = pack2("A1", sim="pendulum", covers=["meth.units", "meth.sigfigs"], prereq=[
       ["Change miles to metres: $15 \\times 1609$.", "That is 24 135 m in one hour.", "An hour is 3600 s.", "$24\\,135 \\div 3600 \\approx 6.70$ m/s."],
       "$15 \\times 1609 \\div 3600 \\approx 6.70$ m/s."), ch=True),
     # ---- Day 3: the model and significant figures ----
-    MODEL(N(1, "o3", "In the model, set the length to 0.50 m. The pill shows the period to three significant figures. What is the period to two significant figures?", 1.4, "s", "1.4",
-      ["Read the pill: T ≈ 1.42 s.", "Two significant figures keep the 1 and the 4.", "The next digit is 2, so round down.", "1.4 s."],
-      "1.42 s to two significant figures is 1.4 s.")),
-    MODEL(N(2, "o2", "Now set the length to 1.00 m. What period does the model show, in milliseconds?", 2007, "ms", "2.007*1000",
-      ["Read the pill: T ≈ 2.01 s.", "1 s = 1000 ms.", "Multiply by 1000.", "About 2010 ms."],
-      "2.01 s × 1000 = 2010 ms.", tol=0.01)),
+    MODEL(N(1, "o3", "In the model, set the speed to 54 km/h and the distance to 200 m. How long does the car take, to two significant figures?", 13, "s", "13",
+      ["Read the speed in m/s: 15 m/s.", "Time = distance ÷ speed = $200/15$.", "The model shows 13.3 s.", "To two significant figures: 13 s."],
+      "$54/3.6 = 15$ m/s, and $200/15 = 13.3$ s, which is 13 s to two significant figures.", tol=0.03)),
+    MODEL(N(2, "o2", "Now set the speed to 108 km/h and the distance to 50 m. How long does the car take, in milliseconds? Give three significant figures.", 1670, "ms", "50/(108/3.6)*1000",
+      ["108 km/h is 30 m/s.", "$50/30 = 1.67$ s, as the model shows.", "1 s = 1000 ms.", "About 1670 ms."],
+      "$50/30 = 1.67$ s, and $1.67 \\times 1000 = 1670$ ms.", tol=0.01)),
     D(3, C(1, "o3", "How many significant figures does 0.00520 m have?",
       [("Three", "Yes: 5, 2 and the final 0."), ("Two", "The final zero, after the 2, shows the reading was made to that place, so it counts."), ("Six", "Zeros at the front only place the decimal point."), ("Four", "Only the zero at the end counts, not those at the front.")],
       ["Zeros at the front don't count.", "Which digits are left?", "5, 2 and a final 0.", "A final zero after the decimal point counts: three."],
@@ -253,13 +234,12 @@ A1 = pack2("A1", sim="pendulum", covers=["meth.units", "meth.sigfigs"], prereq=[
       [("10⁻¹ kg", "Yes: about 0.1 kg, or 100 g."), ("10⁻³ kg", "That is a gram: about a paper clip."), ("10¹ kg", "That is 10 kg: a big bag of rice."), ("10³ kg", "That is a tonne: a small car.")],
       ["About how many grams is an apple?", "Roughly 100–200 g.", "100 g = 0.1 kg.", "0.1 kg = 10⁻¹ kg."],
       "About 0.1 kg = 10⁻¹ kg.")],
-  prediction=PRED("length",
-    "Gravity stays at 9.8 m/s². You will change the length of the pendulum from 0.50 m to 1.00 m, and count the complete swings in one minute.",
-    "A longer pendulum swings more slowly: its period grows from 1.42 s to 2.01 s, about 1.4 times longer, not twice. A minute is 60 s, so the number of swings in it falls from 60 ÷ 1.42 ≈ 42 to 60 ÷ 2.01 ≈ 30. Changing minutes to seconds first is what makes the sum work.",
-    look="A pendulum swings from its pivot. The pill at the top shows its period, the time for one complete swing, to three significant figures.",
-    output="perMin",
-    frm=0.5, to=1.0,
-    caption="A longer pendulum takes longer over each swing, so fewer swings fit into a minute."),
+  prediction=PRED("kmh",
+    "The road is 100 m long. You will change the car's speed from 36 km/h to 72 km/h. The speedometer reads km/h, but the road is in metres and the timer in seconds.",
+    "Change the units first: 36 km/h is 36 000 m in 3600 s, or 10 m/s, and 72 km/h is 20 m/s. Then time = distance ÷ speed: 100 ÷ 10 = 10 s at first, and 100 ÷ 20 = 5.0 s afterwards. Twice the speed takes half the time. Dividing 100 by 36 or 72 would mix metres with kilometres and seconds with hours.",
+    look="A car drives along a road marked in metres. Its speedometer reads km/h, and a timer counts seconds. The other panel shows the same speed on two scales, km/h above and m/s below, and works out the conversion.",
+    output="time", frm=36, to=72,
+    caption="Change km/h into m/s before you divide: twice the speed, half the time."),
   inv=INV("How thick is one sheet of paper?",
           "Number of sheets in the stack: 50, 100, 150, 200 and 250", "Height of the stack (mm), read on a ruler",
           ["The same kind of paper, from one new pack", "Sheets squeezed flat, with no gaps", "The same ruler, read at eye level"],

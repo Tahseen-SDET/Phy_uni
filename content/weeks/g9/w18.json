@@ -41,7 +41,140 @@
   ],
   "hook": {
     "question": "A hammer raised high above a nail can drive it in when you let it drop. A hammer swung fast can drive it in too. Where does the hammer get its energy in each case?",
-    "reveal": "The raised hammer has gravitational potential energy: you did work lifting it, and that energy is stored by its height. The swung hammer has kinetic energy: your arm did work speeding it up. Either store can do work on the nail."
+    "reveal": "The raised hammer has gravitational potential energy: you did work lifting it, and that energy is stored by its height. The swung hammer has kinetic energy: your arm did work speeding it up. Either store can do work on the nail.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            30,
+            9,
+            90,
+            12
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "icon": "nail",
+          "at": [
+            75,
+            21
+          ],
+          "w": 9,
+          "c": 1
+        },
+        {
+          "icon": "hammer",
+          "at": [
+            92,
+            122
+          ],
+          "w": 64,
+          "c": 1,
+          "rot": 20,
+          "mid": true
+        },
+        {
+          "arrow": [
+            [
+              75,
+              104
+            ],
+            [
+              75,
+              78
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "text": "raised high",
+          "at": [
+            36,
+            140
+          ],
+          "c": 2
+        },
+        {
+          "box": [
+            220,
+            9,
+            90,
+            12
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "icon": "nail",
+          "at": [
+            265,
+            21
+          ],
+          "w": 9,
+          "c": 1
+        },
+        {
+          "icon": "hammer",
+          "at": [
+            226,
+            82
+          ],
+          "w": 64,
+          "c": 1,
+          "rot": 60,
+          "mid": true,
+          "flip": false
+        },
+        {
+          "arc": [
+            [
+              196,
+              56
+            ],
+            70,
+            20,
+            74
+          ],
+          "c": 1,
+          "w": 2.5,
+          "head": true
+        },
+        {
+          "text": "swung fast",
+          "at": [
+            300,
+            116
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A hammer held high above a nail, and a hammer swung fast at a nail.",
+      "w": 360,
+      "h": 160
+    }
   },
   "coreIdea": "A moving object has **kinetic energy**, $E_k = \\tfrac12 mv^2$: the work needed to speed it up from rest. A raised object has **gravitational potential energy**, $E_p = mgh$: the work done lifting it a height $h$ above a chosen level. Only the height gained counts, not the route. Stretched and squashed objects store **elastic potential energy**. Energy moves between these stores, but its total doesn't change.",
   "explanation": [
@@ -120,49 +253,53 @@
               "line": [
                 [
                   -4.4,
-                  -0.6
+                  -0.9
                 ],
                 [
                   4.4,
-                  -0.6
+                  -0.9
                 ]
               ],
               "c": 4,
               "w": 2
             },
             {
-              "box": [
-                -3.6,
-                -0.6,
-                1.6,
-                1.0
+              "icon": "trolley",
+              "at": [
+                -3.1,
+                -0.87
               ],
-              "c": 4,
-              "fill": true,
-              "label": "{m} kg"
+              "w": 2.0
+            },
+            {
+              "text": "{m} kg",
+              "at": [
+                -3.1,
+                -1.5
+              ],
+              "c": 4
             },
             {
               "arrow": [
                 [
                   -2.0,
-                  -0.1
+                  -0.45
                 ],
                 [
                   "=-2.0+0.45*v",
-                  -0.1
+                  -0.45
                 ]
               ],
               "c": 1,
               "label": "v",
-              "at": "end",
-              "dy": -12
+              "at": "end"
             },
             {
               "box": [
                 -4.2,
-                1.4,
+                1.1,
                 "=0.032*0.5*m*v^2",
-                0.4
+                0.45
               ],
               "c": 2,
               "fill": true
@@ -171,7 +308,7 @@
               "text": "kinetic energy",
               "at": [
                 -4.2,
-                1.0
+                1.8
               ],
               "c": 2,
               "anchor": "start"
@@ -309,118 +446,167 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -3.6,
-          -0.4,
-          5.0,
-          4.0
+          0,
+          0,
+          320,
+          170
         ],
         "items": [
           {
             "line": [
               [
-                -3.4,
-                0
+                0,
+                8
               ],
               [
-                4.8,
-                0
-              ]
-            ],
-            "c": 4,
-            "w": 2
-          },
-          {
-            "box": [
-              -3.0,
-              0,
-              2.4,
-              0.93
-            ],
-            "c": 4
-          },
-          {
-            "text": "table",
-            "at": [
-              -1.8,
-              0.4
-            ],
-            "c": 4
-          },
-          {
-            "line": [
-              [
-                0.6,
-                2.8
-              ],
-              [
-                3.0,
-                2.8
+                320,
+                8
               ]
             ],
             "c": 4,
             "w": 3
           },
           {
-            "box": [
-              1.1,
-              2.8,
-              1.4,
-              0.6
+            "icon": "table",
+            "at": [
+              100,
+              9
             ],
-            "c": 1,
-            "fill": true,
-            "label": "book"
+            "w": 92,
+            "c": 1
           },
           {
             "line": [
               [
-                -1.0,
-                2.8
+                172,
+                135
               ],
               [
-                0.6,
-                2.8
+                262,
+                135
               ]
             ],
             "c": 4,
+            "w": 4
+          },
+          {
+            "icon": "book",
+            "at": [
+              214,
+              138
+            ],
+            "w": 62,
+            "c": 1
+          },
+          {
+            "text": "book",
+            "at": [
+              214,
+              158
+            ],
+            "c": 1
+          },
+          {
+            "text": "table",
+            "at": [
+              100,
+              24
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                70,
+                135
+              ],
+              [
+                172,
+                135
+              ]
+            ],
+            "c": 3,
+            "w": 1.4,
             "dash": true
           },
           {
             "arrow": [
               [
-                3.5,
-                0
+                100.0,
+                93.5
               ],
               [
-                3.5,
-                2.8
+                100,
+                52
               ]
             ],
-            "c": 2,
-            "label": "1.8 m",
-            "at": "mid",
-            "dx": 46
+            "c": 3,
+            "w": 2
           },
           {
             "arrow": [
               [
-                -1.0,
-                0.93
+                100.0,
+                93.5
               ],
               [
-                -1.0,
-                2.8
+                100,
+                135
               ]
             ],
             "c": 3,
-            "label": "1.2 m",
-            "at": "mid",
-            "dx": -44
+            "w": 2
+          },
+          {
+            "text": "1.2 m",
+            "at": [
+              90.0,
+              89.5
+            ],
+            "c": 3,
+            "anchor": "end"
+          },
+          {
+            "arrow": [
+              [
+                290.0,
+                72.0
+              ],
+              [
+                290,
+                9
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                290.0,
+                72.0
+              ],
+              [
+                290,
+                135
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "1.8 m",
+            "at": [
+              280.0,
+              68.0
+            ],
+            "c": 2,
+            "anchor": "end"
           }
         ],
-        "alt": "A book on a shelf 1.8 m above the floor, beside a table 0.6 m high: the book is 1.8 m above the floor and 1.2 m above the table top.",
+        "alt": "A book on a shelf 1.8 m above the floor, near a table 0.6 m high: the book is 1.8 m above the floor and 1.2 m above the table top.",
         "caption": "The same book is 1.8 m above the floor but 1.2 m above the table.",
-        "w": 280,
+        "w": 340,
         "h": 190
       }
     },
@@ -430,59 +616,115 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -0.6,
-          -0.4,
-          9.6,
-          3.6
+          0,
+          0,
+          340,
+          158
         ],
         "items": [
           {
             "line": [
               [
                 0,
-                0
+                8
               ],
               [
-                9.2,
-                0
+                340,
+                8
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 3
           },
           {
             "line": [
               [
                 0,
-                3
+                128
               ],
               [
-                9.2,
-                3
+                340,
+                128
               ]
             ],
             "c": 4,
+            "w": 1.6,
             "dash": true
+          },
+          {
+            "text": "same height, same mgh",
+            "at": [
+              170,
+              140
+            ],
+            "c": 4
           },
           {
             "line": [
               [
-                0.2,
-                0
+                14,
+                8
               ],
               [
-                0.2,
-                3
+                14,
+                128
               ]
             ],
             "c": 1,
-            "w": 3
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                56,
+                8
+              ],
+              [
+                56,
+                128
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "box": [
+              17,
+              46,
+              36,
+              56
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "icon": "person",
+            "at": [
+              35,
+              47
+            ],
+            "w": 18,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                35,
+                104
+              ],
+              [
+                35,
+                126
+              ]
+            ],
+            "c": 1,
+            "w": 2
           },
           {
             "text": "lift",
             "at": [
-              0.6,
-              1.5
+              64,
+              24
             ],
             "c": 1,
             "anchor": "start"
@@ -490,85 +732,118 @@
           {
             "line": [
               [
-                2.4,
-                0
+                104,
+                8
               ],
               [
-                2.4,
-                0.75
+                104,
+                28
               ],
               [
-                3.0,
-                0.75
+                118,
+                28
               ],
               [
-                3.0,
-                1.5
+                118,
+                48
               ],
               [
-                3.6,
-                1.5
+                132,
+                48
               ],
               [
-                3.6,
-                2.25
+                132,
+                68
               ],
               [
-                4.2,
-                2.25
+                146,
+                68
               ],
               [
-                4.2,
-                3
+                146,
+                88
+              ],
+              [
+                160,
+                88
+              ],
+              [
+                160,
+                108
+              ],
+              [
+                174,
+                108
+              ],
+              [
+                174,
+                128
+              ],
+              [
+                188,
+                128
+              ],
+              [
+                188,
+                8
               ]
             ],
             "c": 2,
-            "w": 3
+            "w": 2.5
+          },
+          {
+            "icon": "walker",
+            "at": [
+              153,
+              68
+            ],
+            "w": 20,
+            "c": 2
           },
           {
             "text": "stairs",
             "at": [
-              3.9,
-              1.1
+              104,
+              90
             ],
             "c": 2
           },
           {
             "line": [
               [
-                5.4,
-                0
+                212,
+                8
               ],
               [
-                9.0,
-                3
+                334,
+                128
               ]
             ],
             "c": 3,
-            "w": 3
+            "w": 4
+          },
+          {
+            "icon": "walker",
+            "at": [
+              262,
+              57
+            ],
+            "w": 20,
+            "c": 3
           },
           {
             "text": "ramp",
             "at": [
-              7.9,
-              1.0
+              306,
+              40
             ],
             "c": 3
-          },
-          {
-            "text": "same height, same mgh",
-            "at": [
-              4.6,
-              3.35
-            ],
-            "c": 4
           }
         ],
         "alt": "Three ways up to the same height: straight up in a lift, up a staircase, and along a long ramp. A dashed line marks the common height.",
-        "stretch": true,
         "caption": "Lift, stairs or ramp: the same height gained, the same potential energy.",
-        "w": 320,
-        "h": 150
+        "w": 360,
+        "h": 178
       }
     },
     {
@@ -599,7 +874,68 @@
         }
       ],
       "answer": "72 J",
-      "commonSlip": "Forgetting to square the speed."
+      "commonSlip": "Forgetting to square the speed.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          56
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "ball",
+            "at": [
+              60,
+              12
+            ],
+            "w": 26,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                80,
+                25
+              ],
+              [
+                170,
+                25
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "30 m/s",
+            "at": "mid"
+          },
+          {
+            "text": "0.16 kg",
+            "at": [
+              60,
+              48
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A 0.16 kg cricket ball moving at 30 m/s.",
+        "w": 360,
+        "h": 76
+      }
     },
     {
       "title": "A book on a shelf",
@@ -646,7 +982,85 @@
           "text": "Twice the speed, four times the energy: her brakes need four times the distance to stop her."
         }
       ],
-      "answer": "1000 J, then 4000 J"
+      "answer": "1000 J, then 4000 J",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          84
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "cyclist",
+            "at": [
+              60,
+              9
+            ],
+            "w": 66,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                98,
+                34
+              ],
+              [
+                136,
+                34
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "5.0 m/s",
+            "at": "mid"
+          },
+          {
+            "icon": "cyclist",
+            "at": [
+              220,
+              9
+            ],
+            "w": 66,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                258,
+                34
+              ],
+              [
+                330,
+                34
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "10 m/s",
+            "at": "mid"
+          }
+        ],
+        "alt": "The same cyclist at 5.0 m/s, and then at 10 m/s.",
+        "w": 360,
+        "h": 104
+      }
     },
     {
       "title": "How fast is the sprinter?",
@@ -697,6 +1111,67 @@
           ],
           "solution": "$v = \\sqrt{90} \\approx 9.5$ m/s."
         }
+      },
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          84
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "runner",
+            "at": [
+              90,
+              9
+            ],
+            "w": 50,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                124,
+                40
+              ],
+              [
+                184,
+                40
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "v = ?",
+            "at": "mid"
+          },
+          {
+            "text": "60 kg, 2700 J",
+            "at": [
+              250,
+              34
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A 60 kg sprinter with 2700 J of kinetic energy and an unknown speed.",
+        "w": 360,
+        "h": 104
       }
     }
   ],
@@ -1067,7 +1542,7 @@
         "For each kilogram, $E_p = gh$.",
         "$9.8 \\times 3$.",
         "29.4 J for each kilogram.",
-        "The orange bar starts full."
+        "The orange bar starts at 29.4 J."
       ],
       "solution": "$9.8 \\times 3 = 29.4$ J for each kilogram.",
       "day": 3,
@@ -1433,7 +1908,139 @@
         "29.4 J.",
         "About 29 J."
       ],
-      "solution": "$E_p = 0.50 \\times 9.8 \\times 6.0 \\approx 29$ J."
+      "solution": "$E_p = 0.50 \\times 9.8 \\times 6.0 \\approx 29$ J.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              60,
+              9,
+              90,
+              130
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              78,
+              92,
+              46,
+              34
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "line": [
+              [
+                70,
+                90
+              ],
+              [
+                166,
+                90
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "icon": "shortplant",
+            "at": [
+              156,
+              92
+            ],
+            "w": 30,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                200.0,
+                49.5
+              ],
+              [
+                200,
+                9
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                200.0,
+                49.5
+              ],
+              [
+                200,
+                90
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "6.0 m",
+            "at": [
+              210.0,
+              45.5
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                166,
+                90
+              ],
+              [
+                206,
+                90
+              ]
+            ],
+            "c": 3,
+            "w": 1.4,
+            "dash": true
+          },
+          {
+            "text": "0.50 kg",
+            "at": [
+              176,
+              118
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A flowerpot on a windowsill 6.0 m above the ground.",
+        "w": 360,
+        "h": 170
+      }
     },
     {
       "id": "g9-w11-e3",
@@ -1510,7 +2117,7 @@
     "control": "height",
     "setup": "The energy loss stays at 5%. You will raise the starting height from 1 m to 4 m, four times as high.",
     "explain": "At four times the height, the ball has four times the potential energy at the start, so about four times the kinetic energy at the bottom. But kinetic energy goes with the square of the speed, so four times the energy means only twice the speed: from about 4.3 m/s to 8.6 m/s.",
-    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading at the top shows its speed at the bottom.",
+    "look": "A ball rolls down a curved track and up the other side. The bars show the kinetic energy, potential energy and heat for each kilogram, all on one scale, so you can compare one start with another. The reading at the top shows the speed at the bottom.",
     "caption": "Four times the height: four times the energy, but only twice the speed.",
     "from": 1,
     "to": 4
@@ -1567,7 +2174,169 @@
         12,
         2.05
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        360,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              90,
+              8
+            ],
+            [
+              90,
+              26
+            ],
+            [
+              124,
+              26
+            ],
+            [
+              124,
+              44
+            ],
+            [
+              158,
+              44
+            ],
+            [
+              158,
+              62
+            ],
+            [
+              192,
+              62
+            ],
+            [
+              192,
+              80
+            ],
+            [
+              226,
+              80
+            ],
+            [
+              226,
+              98
+            ],
+            [
+              260,
+              98
+            ],
+            [
+              260,
+              116
+            ],
+            [
+              294,
+              116
+            ],
+            [
+              294,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "icon": "walker",
+          "at": [
+            176,
+            62
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "icon": "ruler",
+          "at": [
+            72,
+            66.0
+          ],
+          "w": 116,
+          "c": 1,
+          "rot": 90,
+          "mid": true
+        },
+        {
+          "arrow": [
+            [
+              52.0,
+              35.0
+            ],
+            [
+              52,
+              8
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              52.0,
+              35.0
+            ],
+            [
+              52,
+              62
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "height risen",
+          "at": [
+            44.0,
+            31.0
+          ],
+          "c": 3,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              52,
+              62
+            ],
+            [
+              160,
+              62
+            ]
+          ],
+          "c": 3,
+          "w": 1.4,
+          "dash": true
+        }
+      ],
+      "alt": "A person climbs a staircase; a tape measure held upright gives the height of the step reached.",
+      "w": 380,
+      "h": 160
+    }
   },
   "vocabulary": [
     [

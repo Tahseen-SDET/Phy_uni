@@ -5,59 +5,34 @@ compares mechanical advantage with velocity ratio; tension in light strings is f
 uses the pulley model with friction, whose strands carry the tension. Unit 7's mixed set ends the unit.
 Uses g = 9.8 m/s²."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    if w: d["w"] = w
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, gl, ic, ln, text, tx
 
 ENERGY = "A low gear gives you extra energy for climbing."
 SUM = "If both ends of a string are pulled with 10 N, its tension is 20 N."
 BIGMA = "A machine with a big mechanical advantage must be very efficient."
 
 def _gears():
-    s = "0.05"
-    d = "a*n1/n2"
-    return DIAG([-4.4, -2.9, 4.4, 2.2], [
-        dict(circle=[f"=-{s}*n1", 0, f"={s}*n1"], c=1, fill=True), dict(circle=[f"={s}*n2", 0, f"={s}*n2"], c=2, fill=True),
-        dict(dot=[f"=-{s}*n1", 0], c=1), dict(dot=[f"={s}*n2", 0], c=2),
-        dict(line=[[f"=-{s}*n1", 0], [f"=-{s}*n1+{s}*n1*cos(a)", f"=-{s}*n1*sin(a)"]], c=1, w=4),
-        dict(line=[[f"={s}*n2", 0], [f"={s}*n2-{s}*n2*cos({d})", f"=-{s}*n2*sin({d})"]], c=2, w=4),
+    # Pitch circles touch at the middle. The driven gear starts half a tooth round, so that its gap meets the driver's tooth.
+    return DIAG([-4.4, -2.9, 4.4, 2.3], [
+        dict(gear=["=-0.05*n1", 0, "=0.05*n1", "=n1", "=-a"], c=1), dict(gear=["=0.05*n2", 0, "=0.05*n2", "=n2", "=180+a*n1/n2+180/n2"], c=2),
         text("driver: {n1} teeth", [-2.2, -2.7], c=1), text("driven: {n2} teeth", [2.2, -2.7], c=2)],
-        "Two gears touching at their rims, the driver on the left and the driven gear on the right, with sizes in proportion to their teeth. A mark on each shows how far it has turned; they turn in opposite directions.", w=340, h=200)
+        "Two toothed gears meshed together, the driver on the left and the driven gear on the right, with sizes in proportion to their teeth. A mark on each shows how far it has turned; they turn in opposite directions.", w=340, h=210)
 
 def _lifts():
     items = []
-    for x, up in ((0, 1.6), (4.2, 2.3), (8.4, 0.9)):
-        items += [dict(box=[x - 0.6, -0.5, 1.2, 1.0], c=4, fill=True), arrow([x, 0.5], [x, 0.5 + up], c=1), arrow([x, -0.5], [x, -2.1], c=2)]
-    items += [text("tension", [0.25, 1.5], c=1, anchor="start"), text("weight", [0.25, -1.6], c=2, anchor="start"),
-              text("at rest", [0, -2.7], c=4), text("speeding up", [4.2, -2.7], c=4), text("speeding up", [8.4, -2.7], c=4), text("upwards", [4.2, -3.5], c=4), text("downwards", [8.4, -3.5], c=4)]
-    return DIAG([-1.6, -3.8, 10.2, 3.0], items,
-                "The same box hanging from a string three times, with the same weight arrow. At rest the tension arrow equals the weight; speeding up upwards it is longer; speeding up downwards it is shorter.",
-                caption="The weight never changes. The tension is bigger or smaller when the box speeds up.", w=330, h=180)
+    for x, up in ((60, 48), (180, 70), (300, 27)):
+        items += [ic('crate', x, 72, 40), ln([[x, 107], [x, 200]], 4, 1.4), ar(x, 108, x, 108 + up, 1), ar(x, 72, x, 24, 2)]
+    items += [tx("tension", 70, 134, 1, 'start'), tx("weight", 70, 44, 2, 'start'),
+              tx("at rest", 60, 4, 4), tx("speeding up", 180, 4, 4), tx("speeding up", 300, 4, 4), tx("upwards", 180, -12, 4), tx("downwards", 300, -12, 4)]
+    return P(200, items, "The same box hanging from a string three times, with the same weight arrow. At rest the tension arrow equals the weight; speeding up upwards it is longer; speeding up downwards it is shorter.",
+             "The weight never changes. The tension is bigger or smaller when the box speeds up.", W=360)
 
 def _trolleys():
-    return DIAG([-0.6, -1.3, 9.0, 1.7], [
-        dict(line=[[-0.4, 0], [8.8, 0]], c=4, w=3), dict(box=[0, 0.05, 1.8, 1.1], c=1, fill=True, label="2.0 kg"), dict(box=[4.4, 0.05, 2.2, 1.1], c=1, fill=True, label="4.0 kg"),
-        dict(line=[[1.8, 0.6], [4.4, 0.6]], c=4, w=2), arrow([1.85, 0.6], [2.75, 0.6], c=3), arrow([4.35, 0.6], [3.45, 0.6], c=3), text("tension T", [3.1, 1.15], c=3),
-        arrow([6.6, 0.6], [8.6, 0.6], c=2), text("12 N", [7.8, 1.0], c=2)],
+    return P(92, [gl(), ic('trolley', 46, 9, 74), ic('trolley', 206, 9, 100), tx("2.0 kg", 46, 54, 1), tx("4.0 kg", 206, 64, 1), ln([[83, 26], [156, 26]], 4, 2), ar(84, 26, 114, 26, 3), ar(155, 26, 125, 26, 3), tx("tension T", 120, 42, 3), ar(258, 30, 332, 30, 2, label="12 N", at="mid")],
         "A 2.0 kg trolley joined by a string to a 4.0 kg trolley, which is pulled to the right with 12 N. The string pulls the 2.0 kg trolley forwards and the 4.0 kg trolley back, with equal tension.",
-        caption="The string pulls equally on both trolleys, in opposite directions.", w=320, h=120)
+        "The string pulls equally on both trolleys, in opposite directions.")
 
-A8 = pack2("A8", sim="pulley", covers=["en.gears", "dyn.tension"], prereq=["en.machines", "dyn.newton2"],
+A8 = pack2("A8", sim="gears", covers=["en.gears", "dyn.tension"], prereq=["en.machines", "dyn.newton2"],
   outcomes=["I can explain why a wheel and axle multiplies force, and find its ideal effort from the two radii.",
             "I can use tooth numbers to find how a pair of gears changes speed, direction and turning effect.",
             "I can calculate a machine's efficiency from work or from its mechanical advantage and velocity ratio.",
@@ -69,11 +44,11 @@ A8 = pack2("A8", sim="pulley", covers=["en.gears", "dyn.tension"], prereq=["en.m
     SEC("The wheel and axle",
         "A steering wheel, a screwdriver, a round tap and the windlass over a well are all a **wheel and axle**: a big wheel fixed to a thin axle, so that both turn together. Think of it as a lever that never runs out of turn. The effort acts at the wheel's radius $R$ and the load at the axle's radius $r$. When the moments balance, effort × $R$ = load × $r$, so the ideal mechanical advantage is $R/r$. The price is distance: in one turn the effort moves round the big circle while the load moves only round the small one.",
         explore=EXPLORE([("R", "Wheel radius", 0.2, 0.6, 0.1, 0.4, "m"), ("r", "Axle radius", 0.05, 0.15, 0.05, 0.1, "m")],
-            DIAG([-4.0, -5.0, 6.2, 3.3], [
-                dict(circle=[0, 0, "=5*R"], c=4), dict(circle=[0, 0, "=5*r"], c=4, fill=True), dict(dot=[0, 0], c=4), dict(line=[["=-5*r", 0], ["=-5*r", -3.4]], c=1, w=2),
-                dict(box=["=-5*r-0.95", -4.7, 1.9, 1.3], c=1, fill=True, label="300 N"),
-                arrow(["=5*R", 0], ["=5*R", "=-0.5-4.4*r/R"], c=2), text("effort", ["=5*R+0.25", -0.9], c=2, anchor="start")],
-                "A large wheel fixed to a small axle. A 300 N load hangs from a rope round the axle on the left, and the effort pulls down at the rim of the wheel on the right. The effort arrow is shorter when the wheel is bigger or the axle is thinner.", w=330, h=230),
+            DIAG([-4.0, -5.2, 6.2, 3.3], [
+                dict(circle=[0, 0, "=5*R"], c=4), *[dict(line=[["=-5*R*%s" % c, "=-5*R*%s" % s], ["=5*R*%s" % c, "=5*R*%s" % s]], c=4, w=1.2) for c, s in ((0.924, 0.383), (0.383, 0.924), (-0.383, 0.924), (-0.924, 0.383))], dict(circle=[0, 0, "=5*r"], c=1, fill=True), dict(dot=[0, 0], c=4), dict(line=[["=-5*r", 0], ["=-5*r", -3.4]], c=1, w=2),
+                dict(icon='weight', at=["=-5*r-0.05", -5.0], w=1.3), text("300 N", ["=-5*r-1.0", -4.6], c=1, anchor="end"),
+                arrow(["=5*R", 0], ["=5*R", "=-0.5-4.4*r/R"], c=2), text("effort", ["=5*R+0.25", -0.9], c=2, anchor="start"), text("wheel", ["=3.8*R", "=3.8*R"], c=4, anchor="start")],
+                "A large wheel fixed to a small axle. A 300 N load hangs from a rope round the axle on the left, and the effort pulls down at the rim of the wheel on the right. The effort arrow is shorter when the wheel is bigger or the axle is thinner.", w=330, h=235),
             readout=[("Ideal effort", "300*r/R", "N"), ("Mechanical advantage", "R/r", "")],
             title="A big wheel on a small axle", text="Make the wheel bigger, or the axle thinner, and the effort falls.")),
     SEC("Gears",
@@ -187,12 +162,12 @@ A8 = pack2("A8", sim="pulley", covers=["en.gears", "dyn.tension"], prereq=["en.m
       ["Useful work: $200 \\times 6.0 = 1200$ J.", "Multiply the efficiencies: $0.85 \\times 0.70 = 0.595$.", "Energy in × 0.595 = 1200 J.", "$1200/0.595 \\approx 2020$ J."],
       "$1200/0.595 \\approx 2020$ J."), ch=True),
     # ---- Day 3: the pulley model with friction, and tension ----
-    MODEL(N(1, "o3", "In the model, set the load to 120 N, 4 supporting strands and 25% friction. What effort does it show? Check it: ideal effort ÷ efficiency.", 40, "N", "120/4/0.75",
-      ["Read the effort pill.", "Ideal effort: $120/4 = 30$ N.", "The efficiency is 75%, so divide by 0.75.", "$30/0.75 = 40$ N, as the model shows."],
-      "$30/0.75 = 40$ N.")),
-    MODEL(N(2, "o3", "Set the load to 90 N, 3 strands and 25% friction. How much work do you do on the rope to raise the load by 1.0 m?", 120, "J", "90/3/0.75*3",
-      ["The model shows an effort of 40 N.", "It also shows how far the effort moves: 3 m for each metre.", "Work in $= 40 \\times 3.0$.", "120 J: 90 J lifts the load, and 30 J warms the pulleys."],
-      "Work in $= 40 \\times 3.0 = 120$ J, for 90 J of useful work: 75% efficient.")),
+    MODEL(N(1, "o2", "In the model, set the driver to 20 teeth at 60 turns a minute, and the driven gear to 30 teeth. How many turns a minute does the driven gear make? Check it with teeth × turns.", 40, "", "20*60/30",
+      ["Read the first pill.", "Teeth × turns is the same for both gears.", "$20 \\times 60 = 30 \\times$ turns.", "$1200/30 = 40$ turns a minute, as the model shows."],
+      "$20 \\times 60 = 1200$ teeth pass each minute, and $1200/30 = 40$ turns.")),
+    MODEL(N(2, "o2", "Keep the driver at 20 teeth. How many teeth must the driven gear have for a turning effect 2.5 times as big? Work it out, then set it.", 50, "", "20*2.5",
+      ["Turning effect = driven teeth ÷ driver teeth.", "$2.5 = $ teeth $/20$.", "$2.5 \\times 20$.", "50 teeth. The driven gear then turns 2.5 times more slowly."],
+      "$2.5 \\times 20 = 50$ teeth, and the speed is divided by 2.5.")),
     D(3, N(1, "o4", "A 3.0 kg lamp hangs still from a light cord. What is the tension in the cord? Take g = 9.8 m/s².", 29.4, "N", "3*9.8",
       ["The lamp is at rest, so the forces balance.", "Tension = weight = $mg$.", "$3.0 \\times 9.8$.", "29 N."],
       "$T = 3.0 \\times 9.8 = 29$ N.")),
@@ -265,12 +240,12 @@ A8 = pack2("A8", sim="pulley", covers=["en.gears", "dyn.tension"], prereq=["en.m
     N(2, "o4", "A rope pulls a 20 kg bucket upwards so that it speeds up at 0.70 m/s². What is the tension in the rope? Take g = 9.8 m/s².", 210, "N", "20*(9.8+0.7)",
       ["$T - mg = ma$.", "$T = m(g + a)$.", "$20 \\times 10.5$.", "210 N."],
       "$T = 20 \\times 10.5 = 210$ N.")],
-  prediction=PRED("friction",
-    "Two supporting strands hold up a 120 N load. You will raise the friction in the pulleys from 0% to 30%.",
-    "The number of strands doesn't change, so the effort still moves 2 m for each metre the load rises: the velocity ratio stays at 2. But friction makes the effort bigger, 86 N instead of 60 N, so the mechanical advantage falls from 2.0 to 1.4 and the efficiency from 100% to 70%.",
-    look="A pulley system lifts a load. The strands share its weight, so each one's tension is half the load here when there is no friction. The pills show the effort, the mechanical advantage and the efficiency.",
-    output="ma", frm=0, to=30,
-    caption="Friction raises the effort, so the mechanical advantage falls below the number of strands."),
+  prediction=PRED("driven",
+    "A gear with 20 teeth turns 30 times a minute and drives a second gear. You will change the second gear from 20 teeth to 40 teeth.",
+    "The teeth can't slip, so the same number pass the meeting point on both gears: 20 × 30 = 600 a minute. With 40 teeth, the driven gear needs only 600 ÷ 40 = 15 turns to pass them, half as many as before. What it loses in speed it gains in turning effect, which doubles. Now open the pulleys, below, and add friction to see where a real machine loses energy.",
+    look="Two gears mesh together, and a red dot on each lets you count its turns. The bars compare their turns in a minute and their turning effects.",
+    frm=20, to=40, more=[("pulley", "Raise the friction and watch the efficiency fall: more work goes in than comes out.")],
+    caption="Twice the teeth, half the speed, and twice the turning effect."),
   inv=INV("How does a cycle's gear change the distance it goes for one turn of the pedals?",
           "Gear ratio: front teeth ÷ rear teeth, for six different gears", "Distance rolled (m) for one full turn of the pedals",
           ["The same cycle, with the same tyre pressure", "Level ground, in a straight line", "The chain kept tight, so the wheel can't roll on ahead of the pedals"],

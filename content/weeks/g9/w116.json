@@ -39,7 +39,70 @@
   ],
   "hook": {
     "question": "If you could throw a ball upwards fast enough, would it never come back down? How fast would 'fast enough' be for Earth? Guess before reading on.",
-    "reveal": "About 11.2 km/s (around 40 000 km/h) from Earth's surface, ignoring air resistance. Above that speed, gravity keeps slowing the ball forever but never quite stops it."
+    "reveal": "About 11.2 km/s (around 40 000 km/h) from Earth's surface, ignoring air resistance. Above that speed, gravity keeps slowing the ball forever but never quite stops it.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        190
+      ],
+      "items": [
+        {
+          "icon": "earth",
+          "at": [
+            170,
+            50
+          ],
+          "w": 100,
+          "c": 1,
+          "mid": true
+        },
+        {
+          "icon": "reacher",
+          "at": [
+            170,
+            98
+          ],
+          "w": 26,
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              184,
+              158
+            ],
+            [
+              184,
+              186
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "back down again…",
+          "at": [
+            90,
+            162
+          ],
+          "c": 1
+        },
+        {
+          "text": "…or never?",
+          "at": [
+            256,
+            162
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A person on the Earth throws a ball straight up.",
+      "w": 360,
+      "h": 210
+    }
   },
   "coreIdea": "A ball thrown upwards slows down as it rises, because it is trading kinetic energy for gravitational potential energy. Far from a planet, gravity weakens, so the energy needed to climb each extra metre gets smaller. The total energy needed to escape completely is finite: $GMm/R$.\n\nIf the launch kinetic energy is at least that much, $\\tfrac12 mv^2 \\ge GMm/R$, the object never comes back. The minimum speed is the **escape velocity**, $v_{\\text{esc}} = \\sqrt{2GM/R}$. The object's mass cancels, and the direction doesn't matter, as long as the path doesn't hit the planet. It is exactly $\\sqrt{2}$ times the speed of an orbit just above the surface.",
   "explanation": [
@@ -99,7 +162,72 @@
         "$v = \\sqrt{2 \\times 4.9 \\times 10^{12}/1.74 \\times 10^6}$.",
         "$= \\sqrt{5.63 \\times 10^6} \\approx 2370$ m/s."
       ],
-      "answer": "About 2.4 km/s"
+      "answer": "About 2.4 km/s",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "icon": "moon",
+            "at": [
+              90,
+              60
+            ],
+            "w": 84,
+            "c": 1,
+            "mid": true
+          },
+          {
+            "icon": "rocket",
+            "at": [
+              148,
+              72
+            ],
+            "w": 22,
+            "c": 2,
+            "rot": -70,
+            "mid": true
+          },
+          {
+            "arrow": [
+              [
+                170,
+                80
+              ],
+              [
+                240,
+                104
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "GM and R are both smaller",
+            "at": [
+              236,
+              40
+            ],
+            "c": 4
+          },
+          {
+            "text": "v = ?",
+            "at": [
+              262,
+              112
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A rocket leaving the Moon at an unknown escape velocity.",
+        "w": 360,
+        "h": 140
+      }
     },
     {
       "title": "Orbit versus escape",
@@ -391,7 +519,65 @@
         "Does the object's mass appear in the formula?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "The same."
+      "solution": "The same.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "icon": "earth",
+            "at": [
+              60,
+              62
+            ],
+            "w": 110,
+            "c": 1,
+            "mid": true
+          },
+          {
+            "icon": "satellite",
+            "at": [
+              160,
+              98
+            ],
+            "w": 40,
+            "c": 1
+          },
+          {
+            "icon": "satellite",
+            "at": [
+              260,
+              84
+            ],
+            "w": 100,
+            "c": 2
+          },
+          {
+            "text": "2 kg probe",
+            "at": [
+              160,
+              126
+            ],
+            "c": 1
+          },
+          {
+            "text": "2000 kg probe",
+            "at": [
+              262,
+              126
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A 2 kg probe and a 2000 kg probe on their way out from Earth.",
+        "w": 360,
+        "h": 170
+      }
     },
     {
       "id": "g9-w16-e4",
@@ -462,7 +648,124 @@
         "unit": "km/s"
       }
     ],
-    "analysis": "Fit a straight line through the origin. A gradient close to 1 shows the formula works across worlds 3000 times different in mass. Which points differ most, and why might they?"
+    "analysis": "Fit a straight line through the origin. A gradient close to 1 shows the formula works across worlds 3000 times different in mass. Which points differ most, and why might they?",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        112
+      ],
+      "items": [
+        {
+          "circle": [
+            18,
+            66,
+            5
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "Moon",
+          "at": [
+            18,
+            6
+          ],
+          "c": 4
+        },
+        {
+          "circle": [
+            70,
+            66,
+            7
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "Mercury",
+          "at": [
+            70,
+            6
+          ],
+          "c": 4
+        },
+        {
+          "circle": [
+            124,
+            66,
+            9
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "Mars",
+          "at": [
+            124,
+            6
+          ],
+          "c": 2
+        },
+        {
+          "circle": [
+            172,
+            66,
+            15
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "Venus",
+          "at": [
+            172,
+            6
+          ],
+          "c": 2
+        },
+        {
+          "circle": [
+            224,
+            66,
+            16
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "Earth",
+          "at": [
+            224,
+            6
+          ],
+          "c": 1
+        },
+        {
+          "circle": [
+            298,
+            66,
+            38
+          ],
+          "c": 3,
+          "fill": true
+        },
+        {
+          "text": "Jupiter",
+          "at": [
+            298,
+            6
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "The Moon, Mercury, Mars, Venus, Earth and Jupiter in order of size (not to scale).",
+      "caption": "Not to scale: Jupiter is really 11 times as wide as Earth.",
+      "w": 360,
+      "h": 132
+    }
   },
   "vocabulary": [
     [
@@ -501,5 +804,88 @@
   "puzzle": {
     "question": "A black hole is an object whose escape velocity at its surface equals the speed of light, 3 × 10⁸ m/s. How small would Earth have to be squashed to become a black hole?",
     "approach": "Set $\\sqrt{2GM/R} = c$, so $R = 2GM/c^2 = 2 \\times 3.98 \\times 10^{14}/(9 \\times 10^{16}) \\approx 0.009$ m: about 9 mm, the size of a marble. Newtonian reasoning happens to give the same radius as Einstein's general relativity, though the true explanation of black holes needs relativity."
+  },
+  "picture": {
+    "type": "diagram",
+    "view": [
+      0,
+      0,
+      340,
+      170
+    ],
+    "items": [
+      {
+        "icon": "earth",
+        "at": [
+          90,
+          60
+        ],
+        "w": 88,
+        "c": 1,
+        "mid": true
+      },
+      {
+        "line": [
+          [
+            100,
+            104
+          ],
+          [
+            118,
+            126
+          ],
+          [
+            136,
+            104
+          ]
+        ],
+        "c": 1,
+        "w": 2,
+        "smooth": true,
+        "dash": true
+      },
+      {
+        "line": [
+          [
+            90,
+            105
+          ],
+          [
+            140,
+            146
+          ],
+          [
+            230,
+            164
+          ],
+          [
+            330,
+            168
+          ]
+        ],
+        "c": 2,
+        "w": 2.5,
+        "smooth": true
+      },
+      {
+        "text": "too slow: falls back",
+        "at": [
+          200,
+          100
+        ],
+        "c": 1
+      },
+      {
+        "text": "11.2 km/s or more: never returns",
+        "at": [
+          240,
+          134
+        ],
+        "c": 2
+      }
+    ],
+    "alt": "Two launches from Earth. The slow one curves back to the ground; at 11.2 km/s or more the path never returns.",
+    "w": 360,
+    "h": 190
   }
 }

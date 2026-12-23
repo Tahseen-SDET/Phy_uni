@@ -103,8 +103,8 @@ def DIAG(view, items, alt, caption=None, w=None, h=None, wide=False, stretch=Fal
     return d
 
 def EXPLORE(params, figure, readout=(), title=None, text=None):
-    """params: (id, label, min, max, step, value, unit); readout: (label, expression, unit)."""
-    d = dict(params=[dict(id=a, label=b, min=c, max=e, step=f, value=g, **({"unit": u} if u else {})) for a, b, c, e, f, g, u in params], figure=figure)
+    """params: (id, label, min, max, step, value, unit), where unit may be a list of names, one for each step; readout: (label, expression, unit)."""
+    d = dict(params=[dict(id=a, label=b, min=c, max=e, step=f, value=g, **({"names": list(u)} if isinstance(u, (list, tuple)) else {"unit": u} if u else {})) for a, b, c, e, f, g, u in params], figure=figure)
     if readout: d["readout"] = [dict(label=a, expr=b, **({"unit": c} if c else {})) for a, b, c in readout]
     if title: d["title"] = title
     if text: d["text"] = text

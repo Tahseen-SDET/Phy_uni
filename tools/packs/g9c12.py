@@ -4,23 +4,7 @@ deeper standard). It has no older pack, so its id is the slot's code: g9-c12. NC
 so a smaller effort must move further. Moments, with several forces and a lever's own weight, are A7's (week 24).
 The Day 3 animation is the new lever model. ICSE's velocity ratio and efficiency are the Additional section."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, dim, gl, ic, ln, text, tx
 
 def fulcrum(x, y, c=4):
     """A small triangle under a lever, its tip at (x, y)."""
@@ -41,33 +25,28 @@ C12 = pack2("C12", sim="lever", covers=["en.levers"], prereq=["en.work", "dyn.fo
   chapter=[
     SEC("Fulcrum, load and effort",
         "A **lever** is a rigid bar that turns about a fixed point called the **fulcrum**. You push or pull on it with the **effort**; it moves or holds the **load**. A crowbar levering up a rock, a see-saw, a bottle opener and your own forearm are all levers. The distance from the fulcrum to the load is the **load arm**, and to the effort, the **effort arm**. Each arm is measured to where its force acts, along the bar.",
-        figure=DIAG([-5.0, -1.4, 5.4, 2.6], [
-            dict(line=[[-4.4, 0.3], [4.6, 0.3]], c=4, w=6), fulcrum(-1.6, 0.25),
-            dict(box=[-4.6, 0.35, 1.4, 1.0], c=1, fill=True, label="load"),
-            arrow([4.2, 2.3], [4.2, 0.5], "effort", c=2, at="start", dy=-12),
-            text("fulcrum", [-1.6, -1.1], c=4)],
-            "A lever bar on a triangular fulcrum near its left end. A load box sits on the left end; an effort arrow pushes down on the right end.",
-            caption="The fulcrum near the load and the effort far away: a small push lifts a big load.", w=320, h=130)),
+        figure=P(122, [gl(20, 330), ln([[24, 52], [318, 52]], 4, 7), ln([[112, 47], [98, 9], [126, 9], [112, 47]], 4, 3), ic('crate', 48, 56, 44), tx("load", 48, 102, 1), ar(306, 112, 306, 58, 2, label="effort", at="start"), tx("fulcrum", 136, 20, 4, 'start')],
+            "A lever bar on a triangular fulcrum near its left end. A crate, the load, sits on the left end; an effort arrow pushes down on the right end.",
+            "The fulcrum near the load and the effort far away: a small push lifts a big load.")),
     SEC("Mechanical advantage",
         "How much a machine multiplies your force is its **mechanical advantage**: MA = load ÷ effort. It has no unit. A crowbar that lets a 50 N push lift a 600 N rock has an MA of 12. An MA above 1 multiplies force. An MA below 1 means the effort is bigger than the load, but the load moves further and faster than your hand: tweezers and your forearm work like this, trading force for speed and precision. Every machine you will meet, from a lever to a pulley or a ramp, is described by the same two questions: how much does it multiply the force, and how much further must the effort move?"),
     SEC("The lever rule",
         "For an ideal lever, with no friction and a weightless bar, the effort and load balance when effort × effort arm = load × load arm. So the MA is effort arm ÷ load arm: put the fulcrum close to the load and push far from it. Try it below with a 60 N load.",
         explore=EXPLORE([("la", "Load arm", 0.2, 1.0, 0.1, 0.4, "m"), ("ea", "Effort arm", 0.2, 1.6, 0.1, 0.8, "m")],
-            DIAG([-5.0, -1.2, 8.4, 4.4], [
-                dict(line=[["=-4*la", 0.3], ["=4*ea", 0.3]], c=4, w=6), fulcrum(0, 0.25),
-                dict(box=["=-4*la-0.8", 0.35, 1.6, 1.0], c=1, fill=True, label="60 N"),
-                arrow(["=4*ea", "=1.0+0.01*60*la/ea"], ["=4*ea", 0.5], "effort", c=2, at="start", dy=-12)],
-                "A lever on a fulcrum with a 60 N load at the end of the load arm and an effort arrow at the end of the effort arm; the arms follow the sliders and the effort arrow's length follows the effort needed.", w=340, h=170),
+            DIAG([-5.0, -1.2, 8.4, 3.8], [
+                dict(line=[["=-4*la-0.4", 0.3], ["=4*ea+0.2", 0.3]], c=4, w=6), fulcrum(0, 0.25),
+                dict(icon='crate', at=["=-4*la", 0.45], w=1.5), text("60 N", ["=-4*la", 2.1], c=1),
+                arrow(["=4*ea", "=1.0+0.01*60*la/ea"], ["=4*ea", 0.5], "effort", c=2, at="start", dy=-4)],
+                "A lever on a fulcrum with a 60 N crate at the end of the load arm and an effort arrow at the end of the effort arm; the arms follow the sliders and the effort arrow's length follows the effort needed.", w=340, h=160),
             readout=[("Effort needed", "60*la/ea", "N"), ("Mechanical advantage", "ea/la", "")],
             title="Effort arm and load arm", text="Double the effort arm and the effort halves.")),
     SEC("Three classes of lever",
         "Levers come in three classes, by what sits in the middle. In a **class 1** lever the fulcrum is between the load and the effort: a see-saw, scissors, a crowbar. In a **class 2** lever the load is in the middle: a wheelbarrow, a nutcracker, a bottle opener; its effort arm is always longer, so its MA is always above 1. In a **class 3** lever the effort is in the middle: tweezers, a fishing rod, your forearm; its MA is always below 1.",
-        figure=DIAG([-0.6, -1.8, 15.6, 2.2], [
-            dict(line=[[0, 0.3], [4.4, 0.3]], c=4, w=5), fulcrum(2.2, 0.25), dict(box=[0, 0.35, 0.8, 0.7], c=1, fill=True), arrow([4.1, 1.8], [4.1, 0.45], None, c=2), text("class 1", [2.2, -1.3], c=4),
-            dict(line=[[5.6, 0.3], [10.0, 0.3]], c=4, w=5), fulcrum(5.8, 0.25), dict(box=[7.4, 0.35, 0.8, 0.7], c=1, fill=True), arrow([9.7, 0.45], [9.7, 1.8], None, c=2), text("class 2", [7.8, -1.3], c=4),
-            dict(line=[[11.2, 0.3], [15.4, 0.3]], c=4, w=5), fulcrum(11.4, 0.25), dict(box=[14.6, 0.35, 0.8, 0.7], c=1, fill=True), arrow([13.0, 0.45], [13.0, 1.8], None, c=2), text("class 3", [13.2, -1.3], c=4)],
-            "Three levers. Class 1: fulcrum in the middle, load at one end, effort at the other. Class 2: fulcrum at one end, load in the middle, effort lifting at the other end. Class 3: fulcrum at one end, effort lifting in the middle, load at the far end.",
-            caption="Triangle: fulcrum. Box: load. Arrow: effort. What sits in the middle decides the class.", w=340, h=110, stretch=True)),
+        figure=P(176, [*[z for x0, f, l, e, up, n, i, w in ((6, 50, 14, 94, 0, 'class 1', 'scissors', 74), (128, 4, 44, 92, 1, 'class 2', 'wheelbarrow', 78), (250, 4, 88, 46, 1, 'class 3', 'tweezers', 78)) for z in (
+                ln([[x0, 108], [x0 + 100, 108]], 4, 6), ln([[x0 + f, 104], [x0 + f - 10, 86], [x0 + f + 10, 86], [x0 + f, 104]], 4, 2.5), ic('crate', x0 + l, 111, 24),
+                ar(x0 + e, 114, x0 + e, 150, 2) if up else ar(x0 + e, 150, x0 + e, 114, 2), tx(n, x0 + 50, 60, 4), ic(i, x0 + 50, 14, w), tx(i, x0 + 50, -8, 1))]],
+            "Three levers, each with an example. Class 1, like scissors: fulcrum in the middle, load at one end, effort at the other. Class 2, like a wheelbarrow: fulcrum at one end, load in the middle, effort lifting at the other end. Class 3, like tweezers: fulcrum at one end, effort in the middle, load at the far end.",
+            "Triangle: fulcrum. Crate: load. Arrow: effort. What sits in the middle decides the class.", W=356)),
     SEC("Nothing for free",
         "A lever can't create energy. As it turns, every point on the bar turns through the same angle, so the effort end, further from the fulcrum, moves further than the load. With an MA of 4, a 50 N effort lifts a 200 N load, but your hand moves 20 cm to lift the load 5 cm: $50 \\times 0.20 = 200 \\times 0.05 = 10$ J. For an ideal lever, work in equals work out; a real lever loses a little to friction at the fulcrum.")],
   points=["A lever turns about a fulcrum; you apply the effort, and it moves the load.",
@@ -84,12 +63,9 @@ C12 = pack2("C12", sim="lever", covers=["en.levers"], prereq=["en.work", "dyn.fo
   worked=[
     WX("A crowbar", "A crowbar's fulcrum is 0.10 m from a 600 N rock. You push down 1.2 m from the fulcrum. What effort is needed, and what is the mechanical advantage?",
        [STEP("plan", "Use the lever rule, then MA = load ÷ effort."),
-        STEP("draw", "Mark the arms.", DIAG([-2.0, -1.4, 6.2, 2.6], [
-            dict(line=[[-1.4, 0.3], [5.8, 0.3]], c=4, w=6), fulcrum(-0.6, 0.25),
-            dict(box=[-1.8, 0.35, 1.2, 1.0], c=1, fill=True, label="600 N"),
-            arrow([5.5, 2.3], [5.5, 0.5], "effort", c=2, at="start", dy=-12),
-            arrow([-0.6, -1.1], [5.5, -1.1], "1.2 m", c=2, at="mid", dy=2)],
-            "A crowbar on a fulcrum close to a 600 N rock, with the effort pushing down at the far end, 1.2 m from the fulcrum.", w=300, h=120)),
+        STEP("draw", "Mark the arms.", P(128, [gl(20, 330, 32), ln([[30, 62], [318, 62]], 4, 6), ln([[80, 58], [68, 34], [92, 34], [80, 58]], 4, 3), dict(area=[[18, 66], [14, 88], [30, 102], [52, 98], [62, 80], [56, 66]], c=1), ln([[18, 66], [14, 88], [30, 102], [52, 98], [62, 80], [56, 66], [18, 66]], 1, 2), tx("600 N", 76, 92, 1, 'start'),
+            ar(306, 118, 306, 68, 2, label="effort", at="start"), dim(80, 16, 306, 16, "1.2 m", 0, -16)],
+            "A crowbar on a fulcrum close to a 600 N rock, with the effort pushing down at the far end, 1.2 m from the fulcrum.")),
         STEP("choose", "effort × 1.2 = 600 × 0.10 = 60."),
         STEP("solve", "Effort $= 60/1.2 = 50$ N; MA $= 600/50 = 12$."),
         STEP("check", "MA is also effort arm ÷ load arm: $1.2/0.10 = 12$. The same.")],
@@ -181,7 +157,7 @@ C12 = pack2("C12", sim="lever", covers=["en.levers"], prereq=["en.work", "dyn.fo
     MODEL(N(1, "o3", "In the model, set the load to 60 N, the load arm to 0.4 m and the effort arm to 0.8 m. What effort does it show? Check it with the lever rule.", 30, "N", "60*0.4/0.8",
       ["Read the effort pill.", "Lever rule: effort × 0.8 = 60 × 0.4 = 24.", "$24/0.8$.", "30 N, as the model shows."],
       "effort $= 60 \\times 0.4/0.8 = 30$ N.")),
-    MODEL(N(2, "o4", "Keep the load arm at 0.4 m and set the effort arm to 1.6 m. The orange pill tells you how much further the effort end moves than the load. If the load rises 5.0 cm, how far does the effort end move?", 20, "cm", "5*1.6/0.4",
+    MODEL(N(2, "o4", "Keep the load arm at 0.4 m and set the effort arm to 1.6 m. The last pill tells you how much further the effort end moves than the load. If the load rises 5.0 cm, how far does the effort end move?", 20, "cm", "5*1.6/0.4",
       ["The pill shows 4.0× as far.", "Every point turns through the same angle, so distance ∝ distance from the fulcrum.", "$5.0 \\times 4.0$.", "20 cm."],
       "The effort end moves $1.6/0.4 = 4$ times as far: 20 cm.")),
     D(3, N(1, "o3", "A wheelbarrow carries a 600 N load 0.40 m from the wheel's axle. You lift the handles 1.2 m from the axle. What lifting force do you need?", 200, "N", "600*0.4/1.2",
@@ -267,7 +243,7 @@ C12 = pack2("C12", sim="lever", covers=["en.levers"], prereq=["en.work", "dyn.fo
   prediction=PRED("effortArm",
     "The load stays at 60 N and the load arm at 0.4 m. You will lengthen the effort arm from 0.4 m to 1.2 m.",
     "The lever rule says effort × effort arm = load × load arm = 24. Three times the effort arm needs a third of the effort: from 60 N down to 20 N. But the effort end now moves three times as far as the load.",
-    look="A lever rocks on its fulcrum. The orange arrow is the effort and the blue box is the load; the pills show the effort needed, the mechanical advantage, and how much further the effort end moves.",
+    look="A lever rocks on its fulcrum. The orange arrow is the effort and the blue box is the load; the pills show the effort needed, the mechanical advantage, and how much further the effort end moves. The graph shows the effort for every effort arm.",
     frm=0.4, to=1.2,
     caption="A longer effort arm needs a smaller effort, but the effort end moves further."),
   inv=INV("How does the mechanical advantage of a metre-rule lever depend on its arms?",

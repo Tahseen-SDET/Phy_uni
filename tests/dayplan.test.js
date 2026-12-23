@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { dayStages, finishCheck, words, dayProblems, flat } from '../src/app/engine/dayplan.js';
 import { speakable, texToWords } from '../src/app/engine/speech.js';
+import { turn } from '../src/late/dark.js';
 import { MODELS, OUTPUTS, outputFor } from '../src/app/engine/predict.js';
 import fs from 'node:fs';
 
@@ -144,6 +145,27 @@ describe('prediction quantities', () => {
     expect(f('fall', null, { mass: 80, area: 0.8, place: 1 })).toBeCloseTo(40.4, 1); expect(f('fall', null, { mass: 80, area: 0.8, place: 0 })).toBe(Infinity);
     expect([f('fall', 'accel', { mass: 40, area: 6, place: 0 }), f('fall', 'accel', { mass: 120, area: 0.4, place: 0 })]).toEqual([1.6, 1.6]);
     expect(f('ripple', null, { speed: 20, freq: 4 })).toBe(5); expect(f('ripple', 'shallow', { speed: 20, freq: 4 })).toBeCloseTo(3, 9);
+  });
+  it('the animations of December 2026: units, readings, a roller coaster, gears, timings and heat', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    expect(f('units', null, { kmh: 72, dist: 100 })).toBeCloseTo(20, 9); expect([f('units', 'time', { kmh: 36, dist: 100 }), f('units', 'time', { kmh: 72, dist: 100 })]).toEqual([10, 5]);
+    expect(f('readings', null, { distance: 19 }) / f('readings', null, { distance: 38 })).toBeCloseTo(2, 9);
+    // Roller coaster: ½v² is what is left of g × height; the total never depends on the loss; the second hill needs height to spare.
+    expect(f('coaster', null, { first: 20, second: 5, loss: 20 }) ** 2 / 2).toBeCloseTo(0.8 * 9.8 * 20, 9); expect(f('coaster', 'total', { first: 30, second: 20, loss: 40 })).toBe(f('coaster', 'total', { first: 30, second: 20, loss: 0 }));
+    expect(f('coaster', 'top', { first: 30, second: 25, loss: 20 })).toBe(0); expect(f('coaster', 'top', { first: 30, second: 20, loss: 0 })).toBeCloseTo(Math.sqrt(2 * 9.8 * 10), 9);
+    // Gears: the same number of teeth pass on both, so speed × turning effect is unchanged.
+    const w = { driver: 20, driven: 40, rpm: 30 }; expect(f('gears', null, w)).toBe(15); expect(f('gears', null, w) * f('gears', 'effect', w)).toBe(30);
+    expect(f('timing', null, { swings: 1, error: 0.1 })).toBeCloseTo(6.25, 9); expect(f('timing', null, { swings: 10, error: 0.1 })).toBeCloseTo(0.625, 9);
+    // Heat: Q = mcΔT, Q = mL at a steady 0 °C, ΔL = αLΔT, and energy lost by the hot water = energy gained by the cold.
+    const h = { c: 4200, mass: 1, power: 500 }; expect(1 * 4200 * f('heating', null, h)).toBeCloseTo(f('heating', 'energy', h), 6); expect(f('heating', null, { ...h, c: 900 })).toBeCloseTo(66.67, 2);
+    expect(f('melting', null, { mass: 0.5, power: 500 })).toBeCloseTo(334, 9); expect([500, 1000].map(power => f('melting', 'temp', { mass: 0.5, power }))).toEqual([0, 0]);
+    expect(f('expansion', null, { alpha: 12, length: 25, rise: 30 })).toBeCloseTo(9, 9);
+    const x = { m1: 3, t1: 80, m2: 1, t2: 20 }, T = f('mixing', null, x); expect(T).toBe(65); expect(4200 * 3 * (80 - T)).toBeCloseTo(f('mixing', 'lost', x), 6); expect(4200 * 1 * (T - 20)).toBeCloseTo(f('mixing', 'lost', x), 6);
+  });
+  it('dark mode turns surfaces dark and ink light, and leaves strong colours and white words alone', () => {
+    const light = c => Number(/,([\d.]+)%,[\d.]+\)$/.exec(c)[1]);
+    expect(light(turn('#ffffff', 'area'))).toBeLessThan(15); expect(light(turn('#e6edff', 'area'))).toBeLessThan(25); expect(light(turn('#ffffff', 'text'))).toBeGreaterThan(95);
+    expect(light(turn('#263c5f', 'text'))).toBeGreaterThan(80); expect(light(turn('#657d9c', 'text'))).toBeGreaterThan(70); expect(light(turn('#ed9660', 'line'))).toBeGreaterThan(55); expect(turn('!#123456', 'area')).toBe('#123456');
   });
   it('Newton\'s cannon agrees with following the ball step by step', () => {
     const top = v => {

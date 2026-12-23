@@ -6,24 +6,11 @@ investigation needs no data from the internet (falling paper cases). The Day 3 m
 animation (from Phase 5's A3). Centripetal and centrifugal force is the Additional section (IGCSE 1.5.1; ICSE 10). The week
 ends Unit 5 (Gravitation), so it carries the unit's mixed set."""
 from lib import *
+from draw import P, ar, arrow, ic, ln, text, tx
 import math
 
 GM = "For Earth, use $GM = 3.98 \\times 10^{14}$ N m²/kg."
 g98 = "Take g = 9.8 m/s² and ignore air resistance."
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, w=None, dash=False):
-    d = dict(arrow=[a, b], c=c)
-    for k, v in dict(w=w, label=label, at=at, dx=dx, dy=dy).items():
-        if v is not None: d[k] = v
-    if dash: d["dash"] = True
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
 
 def _shot(k, r0=1.25, dt=0.002):
     # A cannonball fired sideways from height r0 (Earth radii) at k times the circular speed, followed until it lands.
@@ -39,12 +26,10 @@ def _shot(k, r0=1.25, dt=0.002):
 
 def _cannon():
     ring = [[round(1.25 * math.sin(math.pi * i / 30), 3), round(1.25 * math.cos(math.pi * i / 30), 3)] for i in range(61)]
-    return DIAG([-2.3, -1.6, 2.9, 1.7], [
-        dict(circle=[0, 0, 1], c=1, fill=True), dict(line=[[-0.12, 0.98], [0, 1.24], [0.12, 0.98]], c=4, w=2), text("Earth", [0, -0.1], c=1),
-        dict(line=_shot(0.45), c=4, w=2), dict(line=_shot(0.88), c=2, w=2), dict(line=ring, c=3, w=3),
-        text("slow", [0.42, 1.48], c=4, anchor="start"), text("faster", [1.4, 0.45], c=2, anchor="start"), text("fast enough: orbit", [1.0, -1.35], c=3, anchor="start")],
+    return P(206, [*[dict(line=[[round(104 + 74 * x, 1), round(100 + 74 * y, 1)] for x, y in pts], c=c, w=w) for pts, c, w in ((ring, 3, 3), (_shot(0.88), 2, 2.5), (_shot(0.45), 4, 2.5))], ic('earth', 104, 100, 148, mid=True), dict(area=[[91, 171], [104, 194], [117, 171]], c=4), ln([[91, 171], [104, 194], [117, 171]], 4, 2),
+        tx("slow: lands nearby", 208, 184, 4, 'start'), tx("faster: lands further", 208, 162, 2, 'start'), tx("fast enough: orbit", 208, 30, 3, 'start')],
         "Earth with a tall mountain at the top. A slow cannonball curves down and lands nearby, a faster one lands much further round, and the fastest follows a complete circle around Earth.",
-        caption="Newton's cannon: fire fast enough, and the ball falls round Earth without ever landing.", w=330, h=210)
+        "Newton's cannon: fire fast enough, and the ball falls round Earth without ever landing.", W=350)
 
 def _speed(vt, u):
     return vt * math.tanh(9.8 * u / vt)
@@ -65,14 +50,12 @@ def _jump():
 
 def _stages():
     items = []
-    for x, up, t1 in ((0, 0, "just jumped"), (4, 0.75, "speeding up"), (8, 1.5, "terminal velocity")):
-        items += [dict(circle=[x, 0, 0.3], c=1, fill=True), arrow([x, -0.32], [x, -1.82], c=2, w=3), text(t1, [x, 2.35])]
-        if up: items.append(arrow([x, 0.32], [x, 0.32 + up], c=3, w=3))
-    items += [text("weight", [0.25, -1.1], c=2, anchor="start"), text("weight", [4.25, -1.1], c=2, anchor="start"), text("weight", [8.25, -1.1], c=2, anchor="start"),
-              text("air resistance", [4.25, 0.75], c=3, anchor="start"), text("air resistance", [8.25, 1.1], c=3, anchor="start")]
-    return DIAG([-2.0, -2.1, 11.6, 2.8], items,
-                "Three stages of a skydive, with the same weight arrow each time. Just after jumping there is no air resistance; while speeding up the air resistance arrow is half as long as the weight; at terminal velocity the two arrows are equal.",
-                caption="The weight never changes; air resistance grows until the two balance.", w=350, h=170)
+    for x, up, t1 in ((52, 0, "just jumped"), (170, 25, "speeding up"), (296, 50, "terminal velocity")):
+        items += [ic('skydiver', x, 84, 62, mid=True), ar(x, 68, x, 18, 2, 3), tx(t1, x, 172)]
+        if up: items.append(ar(x, 100, x, 100 + up, 3, 3))
+    items += [tx("weight", 60, 36, 2, 'start'), tx("weight", 178, 36, 2, 'start'), tx("weight", 304, 36, 2, 'start'), tx("air", 178, 112, 3, 'start'), tx("air resistance", 304, 128, 3, 'start')]
+    return P(180, items, "Three stages of a skydive, with the same weight arrow each time. Just after jumping there is no air resistance; while speeding up the air resistance arrow is half as long as the weight; at terminal velocity the two arrows are equal.",
+             "The weight never changes; air resistance grows until the two balance.", W=370)
 
 ENGINE = "Satellites need their engines on to stay in orbit."
 FLOAT = "Astronauts float because there is no gravity in orbit."
@@ -93,10 +76,10 @@ W15 = pack2(15, sim="fall", covers=["grav.orbits", "kin.freefall", "dyn.terminal
     SEC("Speed and period of an orbit",
         "For a circular orbit, gravity supplies exactly the centripetal force needed: $GMm/r^2 = mv^2/r$. The satellite's mass $m$ cancels, leaving $v = \\sqrt{GM/r}$, where $r$ is measured from Earth's centre. One orbit takes $T = 2\\pi r/v$. Further out, gravity is weaker, so the satellite moves more slowly, and it also has further to go. Low satellites a few hundred kilometres up go round in about 90 minutes and are used for photographs and the Space Station. At a height of 36 000 km an orbit takes 24 hours, so a satellite above the equator stays over one spot: a **geostationary** orbit, ideal for television and weather.",
         explore=EXPLORE([("h", "Height above the ground", 1, 36, 1, 12, "thousand km")],
-            DIAG([-7.4, -7.4, 7.4, 7.4], [
-                dict(circle=[0, 0, 1], c=1, fill=True), dict(circle=[0, 0, "=(6.37+h)/6.37"], c=3),
-                dict(dot=["=(6.37+h)/6.37", 0], c=2), arrow(["=(6.37+h)/6.37", 0], ["=(6.37+h)/6.37", "=sqrt(398/(6.37+h))*0.45"], c=2, w=3)],
-                "Earth with a circular orbit around it whose size follows the slider. An arrow on the satellite shows its speed: the arrow is shorter for higher orbits.", w=250, h=250),
+            DIAG([-7.0, -6.6, 7.0, 6.6], [
+                dict(circle=[0, 0, "=(6.37+h)/6.37"], c=3), dict(icon='earth', at=[0, 0], w=2, mid=True),
+                arrow(["=(6.37+h)/6.37", 0], ["=(6.37+h)/6.37", "=sqrt(398/(6.37+h))*0.45"], c=2, w=3), dict(icon='satellite', at=["=(6.37+h)/6.37", 0], w=1.7, mid=True)],
+                "Earth with a satellite on a circular orbit around it whose size follows the slider. An arrow on the satellite shows its speed: the arrow is shorter for higher orbits.", w=270, h=255),
             readout=[("Speed, √(GM/r)", "sqrt(398/(6.37+h))", "km/s"), ("Time for one orbit", "2*pi*(6.37+h)/sqrt(398/(6.37+h))/3.6", "h")],
             title="Raise the orbit", text="Go higher and the satellite slows down. Find the height at which one orbit takes about 24 hours.")),
     SEC("Falling with no air",
@@ -133,10 +116,8 @@ W15 = pack2(15, sim="fall", covers=["grav.orbits", "kin.freefall", "dyn.terminal
        "29.4 m/s; 44.1 m", slip="Forgetting to square the time."),
     WX("Partway through a skydive", "An 80 kg skydiver feels 500 N of air resistance at one moment of her fall. What is her acceleration? Take g = 9.8 m/s².",
        [STEP("plan", "Find the resultant force, then use $a = F/m$."),
-        STEP("draw", "Mark the two forces on her.", DIAG([-2.6, -2.1, 3.2, 1.7], [
-            dict(circle=[0, 0, 0.3], c=1, fill=True), arrow([0, 0.32], [0, 1.35], c=3, w=3), arrow([0, -0.32], [0, -1.9], c=2, w=3),
-            text("500 N", [0.3, 0.85], c=3, anchor="start"), text("784 N", [0.3, -1.1], c=2, anchor="start")],
-            "A skydiver with a 784 N weight arrow pointing down and a shorter 500 N air resistance arrow pointing up.", w=200, h=150)),
+        STEP("draw", "Mark the two forces on her.", P(200, [ic('skydiver', 140, 116, 84, mid=True), ar(140, 136, 140, 190, 3, label="500 N", at="mid", side="right"), ar(140, 98, 140, 13, 2, label="784 N", at="mid")],
+            "A skydiver with a 784 N weight arrow pointing down and a shorter 500 N air resistance arrow pointing up.", W=280)),
         STEP("choose", "Weight $= 80 \\times 9.8 = 784$ N down; resultant $= 784 - 500 = 284$ N down."),
         STEP("solve", "$a = 284/80 \\approx 3.6$ m/s² downwards."),
         STEP("check", "Less than 9.8 m/s² but still downwards: she is speeding up, only more slowly than before.")],

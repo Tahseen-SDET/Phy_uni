@@ -40,7 +40,112 @@
   ],
   "hook": {
     "question": "Survey ships in the Bay of Bengal map a seabed thousands of metres down, without anyone going below the surface. How do they measure the depth?",
-    "reveal": "They send short pulses of sound down and time the echoes from the seabed. Sound travels about 1500 m/s in sea water, so an echo that returns after 4.0 s has travelled 6000 m: 3000 m down and 3000 m back up."
+    "reveal": "They send short pulses of sound down and time the echoes from the seabed. Sound travels about 1500 m/s in sea water, so an echo that returns after 4.0 s has travelled 6000 m: 3000 m down and 3000 m back up.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            20,
+            340,
+            78
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              0,
+              24
+            ],
+            [
+              70,
+              16
+            ],
+            [
+              150,
+              26
+            ],
+            [
+              240,
+              14
+            ],
+            [
+              340,
+              22
+            ]
+          ],
+          "c": 4,
+          "w": 4,
+          "smooth": true
+        },
+        {
+          "icon": "ship",
+          "at": [
+            170,
+            92
+          ],
+          "w": 110,
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              240.0,
+              57.0
+            ],
+            [
+              240,
+              22
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              240.0,
+              57.0
+            ],
+            [
+              240,
+              92
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "how deep?",
+          "at": [
+            250.0,
+            53.0
+          ],
+          "c": 3,
+          "anchor": "start"
+        },
+        {
+          "text": "seabed",
+          "at": [
+            40,
+            4
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A survey ship floats on the sea, far above the seabed.",
+      "w": 360,
+      "h": 160
+    }
   },
   "coreIdea": "Sound reflects from surfaces just as light does. A reflection heard separately from the original sound is an **echo**; it needs a reflector at least about 17 m away in air. An echo travels there and back, so $2d = vt$. Many quick reflections blend into **reverberation**, which soft, porous surfaces reduce. Bats and dolphins (**echolocation**), ships (**sonar**) and hospital scanners (**ultrasound**) all find distances by timing echoes.",
   "explanation": [
@@ -91,7 +196,7 @@
           -4.0,
           -0.75,
           4.0,
-          3.55
+          3.75
         ],
         "items": [
           {
@@ -180,40 +285,61 @@
             "dash": true
           },
           {
-            "dot": [
-              -2.85,
-              2.85
+            "icon": "clock",
+            "at": [
+              -3.0,
+              3.0
             ],
-            "c": 3
+            "w": 0.85,
+            "c": 3,
+            "mid": true
           },
           {
-            "dot": [
-              2.85,
-              2.85
+            "ellipse": [
+              2.98,
+              2.98,
+              0.26,
+              0.38
             ],
-            "c": 2
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arc": [
+              [
+                2.98,
+                2.98
+              ],
+              100,
+              260,
+              0.13
+            ],
+            "c": 2,
+            "w": 2
           },
           {
             "text": "ticking clock",
             "at": [
-              -2.6,
-              3.3
+              -2.4,
+              3.35
             ],
-            "c": 3
+            "c": 3,
+            "anchor": "start"
           },
           {
             "text": "ear",
             "at": [
-              2.85,
-              3.3
+              2.55,
+              3.35
             ],
-            "c": 2
+            "c": 2,
+            "anchor": "end"
           },
           {
             "text": "normal",
             "at": [
               0.15,
-              2.55
+              2.4
             ],
             "anchor": "start"
           },
@@ -254,7 +380,7 @@
         "alt": "Two tubes meeting at a hard board, one from a ticking clock and one to an ear, each making the same angle with a dashed normal line: angle i and angle r are equal.",
         "caption": "The angle of reflection, r, equals the angle of incidence, i.",
         "w": 320,
-        "h": 175
+        "h": 180
       }
     },
     {
@@ -263,166 +389,171 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -0.8,
-          -1.3,
-          7.6,
-          3.0
+          0,
+          0,
+          340,
+          142
         ],
         "items": [
           {
-            "circle": [
-              0,
-              2.15,
-              0.25
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "person",
+            "at": [
+              36,
+              9
+            ],
+            "w": 40,
+            "c": 1
+          },
+          {
+            "area": [
+              [
+                266,
+                9
+              ],
+              [
+                274,
+                60
+              ],
+              [
+                268,
+                96
+              ],
+              [
+                282,
+                132
+              ],
+              [
+                336,
+                138
+              ],
+              [
+                338,
+                9
+              ]
             ],
             "c": 4
           },
           {
             "line": [
               [
-                0,
-                1.9
+                266,
+                9
               ],
               [
-                0,
-                0.8
+                274,
+                60
+              ],
+              [
+                268,
+                96
+              ],
+              [
+                282,
+                132
+              ],
+              [
+                336,
+                138
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 2.5
           },
           {
-            "line": [
-              [
-                0,
-                0.8
-              ],
-              [
-                -0.3,
-                0
-              ]
+            "text": "cliff",
+            "at": [
+              306,
+              68
             ],
-            "c": 4,
-            "w": 2
-          },
-          {
-            "line": [
-              [
-                0,
-                0.8
-              ],
-              [
-                0.3,
-                0
-              ]
-            ],
-            "c": 4,
-            "w": 2
-          },
-          {
-            "box": [
-              6.0,
-              0,
-              1.3,
-              2.8
-            ],
-            "c": 4,
-            "fill": true
-          },
-          {
-            "line": [
-              [
-                -0.6,
-                0
-              ],
-              [
-                7.4,
-                0
-              ]
-            ],
-            "c": 4,
-            "w": 1
+            "c": 4
           },
           {
             "arrow": [
               [
-                0.6,
-                1.6
+                66,
+                92
               ],
               [
-                5.8,
-                1.6
+                264,
+                92
               ]
             ],
             "c": 3,
-            "w": 2
+            "w": 2.5,
+            "label": "sound out",
+            "at": "mid"
           },
           {
             "arrow": [
               [
-                5.8,
-                1.0
+                264,
+                66
               ],
               [
-                0.6,
-                1.0
+                66,
+                66
               ]
             ],
             "c": 2,
-            "w": 2
-          },
-          {
-            "text": "sound out",
-            "at": [
-              3.2,
-              1.95
-            ],
-            "c": 3
-          },
-          {
-            "text": "echo back",
-            "at": [
-              3.2,
-              0.62
-            ],
-            "c": 2
+            "w": 2.5,
+            "label": "echo back",
+            "at": "mid"
           },
           {
             "arrow": [
               [
-                0,
-                -0.45
+                151.0,
+                -8.0
               ],
               [
-                6.0,
-                -0.45
-              ]
-            ],
-            "c": 1,
-            "w": 2,
-            "label": "d",
-            "at": "mid",
-            "dy": 26
-          },
-          {
-            "arrow": [
-              [
-                3.0,
-                -0.45
-              ],
-              [
-                0,
-                -0.45
+                36,
+                -8
               ]
             ],
             "c": 1,
             "w": 2
+          },
+          {
+            "arrow": [
+              [
+                151.0,
+                -8.0
+              ],
+              [
+                266,
+                -8
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "text": "d",
+            "at": [
+              151.0,
+              -23.0
+            ],
+            "c": 1
           }
         ],
         "alt": "A person facing a cliff a distance d away. An arrow shows the sound going out to the cliff, and a second arrow shows the echo coming back.",
         "caption": "The echo travels to the cliff and back: a total distance of 2d.",
-        "w": 320,
-        "h": 160
+        "w": 360,
+        "h": 162
       }
     },
     {
@@ -450,32 +581,28 @@
             -4.6,
             -4.6,
             4.6,
-            1.2
+            1.3
           ],
           "items": [
             {
-              "line": [
-                [
-                  -4.6,
-                  0
-                ],
-                [
-                  4.6,
-                  0
-                ]
+              "box": [
+                -4.6,
+                "=-d/1000",
+                9.2,
+                "=d/1000"
               ],
               "c": 1,
-              "w": 2
+              "fill": true,
+              "w": 1
             },
             {
-              "box": [
-                -1.4,
+              "icon": "ship",
+              "at": [
                 0,
-                2.8,
-                0.6
+                -0.2
               ],
-              "c": 4,
-              "fill": true
+              "w": 3.4,
+              "c": 2
             },
             {
               "line": [
@@ -489,16 +616,16 @@
                 ]
               ],
               "c": 4,
-              "w": 4
+              "w": 5
             },
             {
               "arrow": [
                 [
-                  -1.0,
-                  -0.1
+                  -0.9,
+                  -0.25
                 ],
                 [
-                  -1.0,
+                  -0.9,
                   "=-d/1000+0.1"
                 ]
               ],
@@ -507,12 +634,12 @@
             {
               "arrow": [
                 [
-                  1.0,
+                  0.9,
                   "=-d/1000+0.1"
                 ],
                 [
-                  1.0,
-                  -0.1
+                  0.9,
+                  -0.25
                 ]
               ],
               "c": 2
@@ -520,7 +647,7 @@
             {
               "text": "pulse",
               "at": [
-                -1.3,
+                -1.2,
                 "=-d/2000"
               ],
               "c": 3,
@@ -529,7 +656,7 @@
             {
               "text": "echo",
               "at": [
-                1.3,
+                1.2,
                 "=-d/2000"
               ],
               "c": 2,
@@ -538,11 +665,11 @@
             {
               "arrow": [
                 [
-                  3.0,
+                  3.2,
                   0
                 ],
                 [
-                  3.0,
+                  3.2,
                   "=-d/1000"
                 ]
               ],
@@ -552,15 +679,16 @@
             {
               "text": "depth",
               "at": [
-                3.25,
+                3.4,
                 "=-d/2000"
               ],
+              "c": 1,
               "anchor": "start"
             }
           ],
           "alt": "A ship on the sea surface sends a pulse straight down to the seabed, and the echo returns to it. The depth follows the slider.",
-          "w": 300,
-          "h": 220
+          "w": 310,
+          "h": 215
         },
         "readout": [
           {
@@ -715,68 +843,41 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -0.6,
-              -1.15,
-              7.4,
-              2.4
+              0,
+              0,
+              340,
+              126
             ],
             "items": [
               {
-                "circle": [
-                  0,
-                  1.75,
-                  0.22
-                ],
-                "c": 4
-              },
-              {
                 "line": [
                   [
                     0,
-                    1.53
+                    8
                   ],
                   [
-                    0,
-                    0.6
+                    340,
+                    8
                   ]
                 ],
                 "c": 4,
-                "w": 2
+                "w": 3
               },
               {
-                "line": [
-                  [
-                    0,
-                    0.6
-                  ],
-                  [
-                    -0.25,
-                    0
-                  ]
+                "icon": "girl",
+                "at": [
+                  36,
+                  9
                 ],
-                "c": 4,
-                "w": 2
-              },
-              {
-                "line": [
-                  [
-                    0,
-                    0.6
-                  ],
-                  [
-                    0.25,
-                    0
-                  ]
-                ],
-                "c": 4,
-                "w": 2
+                "w": 40,
+                "c": 2
               },
               {
                 "box": [
-                  6.0,
-                  0,
-                  1.1,
-                  2.2
+                  276,
+                  9,
+                  40,
+                  108
                 ],
                 "c": 4,
                 "fill": true
@@ -784,80 +885,145 @@
               {
                 "line": [
                   [
-                    -0.5,
-                    0
+                    276,
+                    27
                   ],
                   [
-                    7.2,
-                    0
+                    316,
+                    27
                   ]
                 ],
                 "c": 4,
-                "w": 1
+                "w": 1.2
+              },
+              {
+                "line": [
+                  [
+                    276,
+                    45
+                  ],
+                  [
+                    316,
+                    45
+                  ]
+                ],
+                "c": 4,
+                "w": 1.2
+              },
+              {
+                "line": [
+                  [
+                    276,
+                    63
+                  ],
+                  [
+                    316,
+                    63
+                  ]
+                ],
+                "c": 4,
+                "w": 1.2
+              },
+              {
+                "line": [
+                  [
+                    276,
+                    81
+                  ],
+                  [
+                    316,
+                    81
+                  ]
+                ],
+                "c": 4,
+                "w": 1.2
+              },
+              {
+                "line": [
+                  [
+                    276,
+                    99
+                  ],
+                  [
+                    316,
+                    99
+                  ]
+                ],
+                "c": 4,
+                "w": 1.2
               },
               {
                 "arrow": [
                   [
-                    0.5,
-                    1.3
+                    66,
+                    88
                   ],
                   [
-                    5.8,
-                    1.3
+                    272,
+                    88
                   ]
                 ],
                 "c": 3,
-                "w": 2
+                "w": 2.5,
+                "label": "clap",
+                "at": "mid"
               },
               {
                 "arrow": [
                   [
-                    5.8,
-                    0.8
+                    272,
+                    64
                   ],
                   [
-                    0.5,
-                    0.8
+                    66,
+                    64
                   ]
                 ],
                 "c": 2,
+                "w": 2.5,
+                "label": "echo",
+                "at": "mid"
+              },
+              {
+                "arrow": [
+                  [
+                    156.0,
+                    -8.0
+                  ],
+                  [
+                    36,
+                    -8
+                  ]
+                ],
+                "c": 1,
                 "w": 2
               },
               {
                 "arrow": [
                   [
-                    0,
-                    -0.4
+                    156.0,
+                    -8.0
                   ],
                   [
-                    6.0,
-                    -0.4
-                  ]
-                ],
-                "c": 1,
-                "w": 2,
-                "label": "170 m",
-                "at": "mid",
-                "dy": 26
-              },
-              {
-                "arrow": [
-                  [
-                    3.0,
-                    -0.4
-                  ],
-                  [
-                    0,
-                    -0.4
+                    276,
+                    -8
                   ]
                 ],
                 "c": 1,
                 "w": 2
+              },
+              {
+                "text": "170 m",
+                "at": [
+                  156.0,
+                  -23.0
+                ],
+                "c": 1
               }
             ],
             "alt": "Kavya 170 m from a wall, with arrows for the clap going out and the echo coming back.",
-            "w": 280,
-            "h": 135
+            "w": 360,
+            "h": 146
           }
         },
         {
@@ -1815,7 +1981,119 @@
         "$6000/1500$.",
         "4.0 s."
       ],
-      "solution": "$t = 6000/1500 = 4.0$ s."
+      "solution": "$t = 6000/1500 = 4.0$ s.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              18,
+              340,
+              78
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0,
+                16
+              ],
+              [
+                340,
+                16
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "ship",
+            "at": [
+              110,
+              90
+            ],
+            "w": 90,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                100,
+                86
+              ],
+              [
+                100,
+                22
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                124,
+                22
+              ],
+              [
+                124,
+                86
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                240.0,
+                55.0
+              ],
+              [
+                240,
+                18
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                240.0,
+                55.0
+              ],
+              [
+                240,
+                92
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "3000 m",
+            "at": [
+              250.0,
+              51.0
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A ship sends a sonar pulse down to the seabed 3000 m below, and it returns.",
+        "w": 360,
+        "h": 140
+      }
     },
     {
       "id": "g9-w23-e4",
@@ -1891,7 +2169,7 @@
     "control": "distance",
     "setup": "The speed of sound stays at 340 m/s. You will move the wall from 100 m to 200 m away.",
     "explain": "The sound has to go to the wall and back, so the echo time is $t = 2d/v$. Twice the distance means twice the journey, and twice the echo time: from about 0.59 s to about 1.18 s.",
-    "look": "A person claps in front of a wall. Orange arcs show the clap travelling out; blue arcs show the echo coming back. The timer stops when the echo returns, and the time line below marks when.",
+    "look": "A person claps in front of a wall. Orange arcs show the clap travelling out; blue arcs show the echo coming back. The timer stops when the echo returns, and the graph shows how far away the sound is at each moment.",
     "caption": "An echo travels to the wall and back, so the echo time is t = 2d ÷ v.",
     "from": 100,
     "to": 200,
@@ -1960,7 +2238,123 @@
         0.35,
         120
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        120
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "person",
+          "at": [
+            50,
+            9
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "text": "clap!",
+          "at": [
+            88,
+            76
+          ],
+          "c": 2
+        },
+        {
+          "box": [
+            290,
+            9,
+            26,
+            104
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "tall wall",
+          "at": [
+            262,
+            100
+          ],
+          "c": 4
+        },
+        {
+          "arrow": [
+            [
+              179.0,
+              56.0
+            ],
+            [
+              70,
+              56
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              179.0,
+              56.0
+            ],
+            [
+              288,
+              56
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "20 m to 60 m",
+          "at": [
+            179.0,
+            64.0
+          ],
+          "c": 3
+        },
+        {
+          "icon": "phone",
+          "at": [
+            104,
+            9
+          ],
+          "w": 20,
+          "c": 1
+        },
+        {
+          "text": "timer",
+          "at": [
+            136,
+            20
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A person claps at a measured distance, from 20 m to 60 m, in front of a tall wall; a phone times the echo.",
+      "w": 360,
+      "h": 140
+    }
   },
   "vocabulary": [
     [

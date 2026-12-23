@@ -43,7 +43,86 @@
   ],
   "hook": {
     "question": "A horse pulls a cart. By Newton's third law, the cart pulls back on the horse with an equal force. So how do they ever get moving? Write your answer.",
-    "reveal": "The two equal forces act on different objects, so they never cancel each other. Whether the cart speeds up depends only on the forces on the cart; whether the horse speeds up depends on the forces on the horse, including the ground pushing its hooves forwards."
+    "reveal": "The two equal forces act on different objects, so they never cancel each other. Whether the cart speeds up depends only on the forces on the cart; whether the horse speeds up depends on the forces on the horse, including the ground pushing its hooves forwards.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        110
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "cart",
+          "at": [
+            84,
+            9
+          ],
+          "w": 120,
+          "c": 1
+        },
+        {
+          "icon": "horse",
+          "at": [
+            192,
+            9
+          ],
+          "w": 110,
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              258,
+              60
+            ],
+            [
+              316,
+              60
+            ]
+          ],
+          "c": 1,
+          "w": 3,
+          "label": "pull",
+          "at": "mid"
+        },
+        {
+          "arrow": [
+            [
+              150,
+              84
+            ],
+            [
+              112,
+              84
+            ]
+          ],
+          "c": 2,
+          "w": 3,
+          "label": "pull back",
+          "at": "mid",
+          "side": "right"
+        }
+      ],
+      "alt": "A horse is harnessed to a cart.",
+      "w": 360,
+      "h": 130
+    }
   },
   "coreIdea": "When the forces on an object are unbalanced, it accelerates in the direction of the resultant force: $F_{\\text{net}} = ma$. That is **Newton's second law**. An object's **weight** is the pull of gravity on it, $W = mg$, with $g = 9.8$ N/kg. **Newton's third law** says forces come in pairs: if A pushes on B, then B pushes on A just as hard, the opposite way. The two forces act on different objects, so they never cancel.",
   "explanation": [
@@ -113,42 +192,61 @@
           "type": "diagram",
           "view": [
             -4.4,
-            -1.6,
+            -1.4,
             4.6,
-            1.6
+            1.9
           ],
           "items": [
             {
-              "box": [
-                -1.0,
-                -0.7,
-                2.0,
-                1.4
+              "line": [
+                [
+                  -4.3,
+                  -0.9
+                ],
+                [
+                  4.5,
+                  -0.9
+                ]
               ],
               "c": 4,
-              "fill": true,
-              "label": "{m} kg"
+              "w": 2
+            },
+            {
+              "icon": "crate",
+              "at": [
+                -1.6,
+                -0.88
+              ],
+              "w": "=0.9+0.22*m"
+            },
+            {
+              "text": "{m} kg",
+              "at": [
+                -1.6,
+                "=0.12+0.198*m"
+              ],
+              "c": 4
             },
             {
               "arrow": [
                 [
-                  1.0,
-                  0
+                  "=-1.15+0.11*m",
+                  -0.4
                 ],
                 [
-                  "=1.0+0.28*F",
-                  0
+                  "=-1.15+0.11*m+0.28*F",
+                  -0.4
                 ]
               ],
               "c": 1,
               "label": "{F} N",
               "at": "mid",
-              "dy": -12
+              "dy": -4
             }
           ],
-          "alt": "A box labelled with its mass, with a force arrow to the right whose length follows the force slider.",
-          "w": 320,
-          "h": 130
+          "alt": "A box labelled with its mass, bigger for a bigger mass, with a force arrow to the right whose length follows the force slider.",
+          "w": 340,
+          "h": 140
         },
         "readout": [
           {
@@ -167,60 +265,59 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -3.2,
-          -3.0,
-          3.2,
-          3.0
+          0,
+          0,
+          300,
+          196
         ],
         "items": [
           {
-            "box": [
-              -0.8,
-              -0.8,
-              1.6,
-              1.6
+            "icon": "bucket",
+            "at": [
+              130,
+              56
             ],
-            "c": 4,
-            "fill": true,
-            "label": "bucket"
+            "w": 72,
+            "c": 1
           },
           {
             "arrow": [
               [
-                0,
-                0.8
+                130,
+                126
               ],
               [
-                0,
-                2.6
+                130,
+                192
               ]
             ],
             "c": 1,
+            "w": 3,
             "label": "tension 60 N",
-            "at": "end",
-            "dx": 12
+            "at": "mid",
+            "side": "right"
           },
           {
             "arrow": [
               [
-                0,
-                -0.8
+                130,
+                54
               ],
               [
-                0,
-                -2.3
+                130,
+                0
               ]
             ],
             "c": 2,
+            "w": 3,
             "label": "weight 49 N",
-            "at": "end",
-            "dx": 12
+            "at": "mid"
           }
         ],
         "alt": "A bucket with an arrow up labelled tension 60 N and a shorter arrow down labelled weight 49 N.",
         "caption": "Free-body diagram of the bucket: the resultant is 60 − 49 = 11 N upwards.",
-        "w": 240,
-        "h": 220
+        "w": 320,
+        "h": 216
       }
     },
     {
@@ -233,91 +330,96 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -5.4,
-          -1.4,
-          5.4,
-          1.6
+          0,
+          0,
+          340,
+          84
         ],
         "items": [
           {
-            "box": [
-              -3.4,
-              -0.5,
-              2.4,
-              1.0
+            "icon": "springbalance",
+            "at": [
+              120,
+              40
             ],
-            "c": 4,
-            "label": "A"
+            "w": 24,
+            "c": 1,
+            "rot": 90,
+            "mid": true
           },
           {
-            "box": [
-              1.0,
-              -0.5,
-              2.4,
-              1.0
+            "icon": "springbalance",
+            "at": [
+              212,
+              40
             ],
-            "c": 4,
-            "label": "B"
-          },
-          {
-            "line": [
-              [
-                -1.0,
-                0
-              ],
-              [
-                1.0,
-                0
-              ]
-            ],
-            "c": 4,
-            "w": 2
+            "w": 24,
+            "c": 2,
+            "rot": -90,
+            "mid": true
           },
           {
             "arrow": [
               [
-                -3.4,
-                0
+                66,
+                40
               ],
               [
-                -5.2,
-                0
+                16,
+                40
               ]
             ],
             "c": 1,
+            "w": 3,
             "label": "pull",
-            "at": "end",
-            "dy": -12
+            "at": "mid",
+            "side": "right"
           },
           {
             "arrow": [
               [
-                3.4,
-                0
+                266,
+                40
               ],
               [
-                5.2,
-                0
+                316,
+                40
               ]
             ],
             "c": 1,
+            "w": 3,
             "label": "pull",
-            "at": "end",
-            "dy": -12
+            "at": "mid"
+          },
+          {
+            "text": "A",
+            "at": [
+              104,
+              62
+            ],
+            "c": 1
+          },
+          {
+            "text": "B",
+            "at": [
+              228,
+              62
+            ],
+            "c": 2
           },
           {
             "text": "both read 4 N",
             "at": [
-              0,
-              -1.1
+              166,
+              6
             ],
             "c": 3
           }
         ],
         "alt": "Two spring balances, A and B, hooked together and pulled apart from both ends. A note says both read 4 N.",
         "caption": "Two balances pulling on each other always read the same.",
-        "w": 330,
-        "h": 120
+        "w": 360,
+        "h": 104
       }
     },
     {
@@ -326,84 +428,101 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -5.6,
-          -1.6,
-          5.6,
-          1.8
+          0,
+          0,
+          340,
+          124
         ],
         "items": [
           {
-            "box": [
-              -5.2,
-              -0.6,
-              3.0,
-              1.2
-            ],
-            "c": 4,
-            "fill": true,
-            "label": "cart"
-          },
-          {
-            "box": [
-              2.0,
-              -0.6,
-              3.0,
-              1.2
-            ],
-            "c": 4,
-            "fill": true,
-            "label": "horse"
-          },
-          {
             "line": [
               [
-                -2.2,
-                0
+                0,
+                8
               ],
               [
-                2.0,
-                0
+                340,
+                8
               ]
             ],
-            "c": 4
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "cart",
+            "at": [
+              80,
+              9
+            ],
+            "w": 116,
+            "c": 1
+          },
+          {
+            "icon": "horse",
+            "at": [
+              194,
+              9
+            ],
+            "w": 112,
+            "c": 1
           },
           {
             "arrow": [
               [
-                -2.2,
-                0.25
+                136,
+                92
               ],
               [
-                -0.4,
-                0.25
+                192,
+                92
               ]
             ],
             "c": 1,
+            "w": 3,
             "label": "on the cart",
-            "at": "mid",
-            "dy": -12
+            "at": "mid"
           },
           {
             "arrow": [
               [
-                2.0,
-                -0.25
+                150,
+                20
               ],
               [
-                0.4,
-                -0.25
+                98,
+                20
               ]
             ],
             "c": 2,
-            "label": "on the horse",
-            "at": "mid",
-            "dy": 24
+            "w": 3
+          },
+          {
+            "text": "on the horse",
+            "at": [
+              262,
+              100
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                300,
+                84
+              ],
+              [
+                244,
+                84
+              ]
+            ],
+            "c": 2,
+            "w": 3
           }
         ],
-        "alt": "A cart on the left and a horse on the right, joined by a rope. A blue arrow on the cart points towards the horse; an orange arrow on the horse points back towards the cart.",
+        "alt": "A horse harnessed to a cart. A blue arrow on the cart points towards the horse; an orange arrow on the horse points back towards the cart.",
         "caption": "Equal and opposite, but on different objects: each acts on a different free-body diagram.",
-        "w": 340,
-        "h": 130
+        "w": 360,
+        "h": 144
       }
     }
   ],
@@ -422,59 +541,72 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -4.4,
-              -1.2,
-              4.4,
-              1.4
+              0,
+              0,
+              340,
+              74
             ],
             "items": [
               {
-                "box": [
-                  -1.2,
-                  -0.6,
-                  2.4,
-                  1.2
+                "line": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    340,
+                    8
+                  ]
                 ],
                 "c": 4,
-                "fill": true,
-                "label": "car"
+                "w": 3
+              },
+              {
+                "icon": "car",
+                "at": [
+                  150,
+                  9
+                ],
+                "w": 96,
+                "c": 1
               },
               {
                 "arrow": [
                   [
-                    1.2,
-                    0
+                    202,
+                    30
                   ],
                   [
-                    3.8,
-                    0
+                    322,
+                    30
                   ]
                 ],
                 "c": 1,
+                "w": 3,
                 "label": "3600 N",
-                "at": "end",
-                "dy": -12
+                "at": "mid"
               },
               {
                 "arrow": [
                   [
-                    -1.2,
-                    0
+                    98,
+                    30
                   ],
                   [
-                    -2.2,
-                    0
+                    62,
+                    30
                   ]
                 ],
                 "c": 2,
+                "w": 3,
                 "label": "600 N",
-                "at": "end",
-                "dy": -12
+                "at": "mid",
+                "side": "right"
               }
             ],
             "alt": "A car with a long forward arrow labelled 3600 N and a short backward arrow labelled 600 N.",
-            "w": 300,
-            "h": 110
+            "w": 360,
+            "h": 94
           }
         },
         {
@@ -555,59 +687,80 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -4.4,
-              -1.2,
-              4.4,
-              1.4
+              0,
+              0,
+              340,
+              82
             ],
             "items": [
               {
-                "box": [
-                  -1.0,
-                  -0.6,
-                  2.0,
-                  1.2
+                "line": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    340,
+                    8
+                  ]
                 ],
                 "c": 4,
-                "fill": true,
-                "label": "2.0 kg"
+                "w": 3
+              },
+              {
+                "icon": "trolley",
+                "at": [
+                  150,
+                  9
+                ],
+                "w": 90,
+                "c": 1
+              },
+              {
+                "text": "2.0 kg",
+                "at": [
+                  150,
+                  60
+                ],
+                "c": 4
               },
               {
                 "arrow": [
                   [
-                    1.0,
-                    0
+                    198,
+                    28
                   ],
                   [
-                    3.6,
-                    0
+                    312,
+                    28
                   ]
                 ],
                 "c": 1,
+                "w": 3,
                 "label": "15 N",
-                "at": "end",
-                "dy": -12
+                "at": "mid"
               },
               {
                 "arrow": [
                   [
-                    -1.0,
-                    0
+                    102,
+                    28
                   ],
                   [
-                    -2.0,
-                    0
+                    64,
+                    28
                   ]
                 ],
                 "c": 2,
+                "w": 3,
                 "label": "5.0 N",
-                "at": "end",
-                "dy": -12
+                "at": "mid",
+                "side": "right"
               }
             ],
             "alt": "A trolley with a long forward arrow labelled 15 N and a short backward arrow labelled 5.0 N.",
-            "w": 300,
-            "h": 110
+            "w": 360,
+            "h": 102
           }
         },
         {
@@ -1664,7 +1817,128 @@
         6.0,
         6.1
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        92
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              14,
+              20
+            ],
+            [
+              14,
+              72
+            ]
+          ],
+          "c": 4,
+          "w": 6
+        },
+        {
+          "line": [
+            [
+              14,
+              46
+            ],
+            [
+              34,
+              46
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "springbalance",
+          "at": [
+            86,
+            46
+          ],
+          "w": 24,
+          "c": 2,
+          "rot": 90,
+          "mid": true
+        },
+        {
+          "icon": "springbalance",
+          "at": [
+            184,
+            46
+          ],
+          "w": 24,
+          "c": 1,
+          "rot": -90,
+          "mid": true
+        },
+        {
+          "icon": "hand",
+          "at": [
+            264,
+            46
+          ],
+          "w": 54,
+          "c": 1,
+          "flip": true,
+          "mid": true
+        },
+        {
+          "arrow": [
+            [
+              292,
+              46
+            ],
+            [
+              330,
+              46
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "text": "B",
+          "at": [
+            86,
+            72
+          ],
+          "c": 2
+        },
+        {
+          "text": "A",
+          "at": [
+            184,
+            72
+          ],
+          "c": 1
+        },
+        {
+          "text": "fixed end",
+          "at": [
+            30,
+            6
+          ],
+          "c": 4
+        },
+        {
+          "text": "pull",
+          "at": [
+            310,
+            62
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "Two spring balances hooked together, end to end. B is fixed at one end; a hand pulls A.",
+      "w": 360,
+      "h": 112
+    }
   },
   "vocabulary": [
     [

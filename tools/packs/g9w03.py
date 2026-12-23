@@ -8,10 +8,11 @@ def ST(tmax, smax, items, alt, caption=None, w=300, h=200, step=None, xstep=None
 def VT(tmax, vmin, vmax, items, alt, caption=None, w=300, h=200, step=None, xstep=None):
     return PLOT((0, tmax, "time t (s)") + ((xstep,) if xstep else ()), (vmin, vmax, "velocity v (m/s)") + ((step,) if step else ()), items, alt, caption=caption, w=w, h=h)
 
-def mini(kind, pts, alt):
-    """A small graph for picture options: kind 's' (distance–time) or 'v' (velocity–time); no numbers."""
+def mini(kind, pts, alt, smooth=False, then=None):
+    """A small graph for picture options: kind 's' (distance–time) or 'v' (velocity–time); no numbers.
+    smooth: a curve through the points, not straight lines joining them; then: a straight part after the curve."""
     lo = -10 if kind == 'v' and any(y < 0 for _, y in pts) else 0
-    return PLOT((0, 10, "t"), (lo, 10, "s" if kind == 's' else "v"), [dict(line=pts, c=1)], alt, w=160, h=120) | {"x": dict(min=0, max=10, label="t", ticks=False, grid=False), "y": dict(min=lo, max=10, label="s" if kind == 's' else "v", ticks=False, grid=False)}
+    return PLOT((0, 10, "t"), (lo, 10, "s" if kind == 's' else "v"), [dict(line=pts, c=1, **({'smooth': True} if smooth else {}))] + ([dict(line=then, c=1)] if then else []), alt, w=160, h=120) | {"x": dict(min=0, max=10, label="t", ticks=False, grid=False), "y": dict(min=lo, max=10, label="s" if kind == 's' else "v", ticks=False, grid=False)}
 
 WALK = [[0, 0], [100, 150], [160, 150], [220, 300]]
 
@@ -118,7 +119,7 @@ W3 = pack2(3, sim="graphs", covers=["kin.graphs"], prereq=["kin.accel", "math.gr
     D(1, C(2, "o5", "Which distance–time graph shows a car that waits at the lights, then moves away at a steady speed?",
       [dict(text="Flat, then rising in a straight line", figure=mini('s', [[0, 2], [4, 2], [10, 9]], "Flat, then a straight rising line.")),
        dict(text="Rising in a straight line, then flat", figure=mini('s', [[0, 1], [6, 8], [10, 8]], "A rising line, then flat.")),
-       dict(text="Rising in a curve that gets steeper", figure=mini('s', [[0, 1], [3, 1.6], [6, 3.6], [8, 5.8], [10, 9]], "A curve getting steeper.")),
+       dict(text="Rising in a curve that gets steeper", figure=mini('s', [[0, 1], [3, 1.6], [6, 3.6], [8, 5.8], [10, 9]], "A curve getting steeper.", smooth=True)),
        dict(text="Falling in a straight line", figure=mini('s', [[0, 9], [10, 1]], "A falling straight line."))],
       ["What does a flat distance–time line mean?", "Waiting means the distance isn't changing: flat.", "A steady speed means a straight sloping line.", "Flat first (waiting), then a straight rising line (steady speed)."],
       "Waiting = flat; steady speed = straight rising line.")),
@@ -197,7 +198,7 @@ W3 = pack2(3, sim="graphs", covers=["kin.graphs"], prereq=["kin.accel", "math.gr
     D(3, C(3, "o5", "The velocity–time graph shows a car at a steady positive velocity, then stopped. Which is its distance–time graph?",
       [dict(text="A straight rising line, then flat", figure=mini('s', [[0, 1], [6, 8], [10, 8]], "A straight rising line, then flat.")),
        dict(text="Flat, then falling to zero", figure=mini('s', [[0, 7], [6, 7], [10, 1]], "Flat, then a falling line.")),
-       dict(text="A curve, then flat", figure=mini('s', [[0, 1], [3, 1.5], [6, 8], [10, 8]], "A curve rising more steeply, then flat.")),
+       dict(text="A curve, then flat", figure=mini('s', [[0, 1], [2, 1.5], [4, 3.6], [6, 8]], "A curve rising more steeply, then flat.", smooth=True, then=[[6, 8], [10, 8]])),
        dict(text="Flat, then rising", figure=mini('s', [[0, 2], [6, 2], [10, 9]], "Flat, then rising."))],
       ["A steady velocity gives what kind of distance–time line?", "A straight sloping line.", "Stopped means the distance stays the same.", "A straight rising line, then flat."],
       "Steady velocity: straight rising line; stopped: flat."), ch=True),
@@ -247,7 +248,7 @@ W3 = pack2(3, sim="graphs", covers=["kin.graphs"], prereq=["kin.accel", "math.gr
       figure=VT(15, 0, 4, [dict(line=[[0, 0], [2, 3], [12, 3], [14, 0]], c=1)], "A velocity–time graph for a lift: rising to 3 m/s in 2 s, flat until 12 s, then falling to zero at 14 s.", step=1)),
     C(2, "o5", "A car slows down steadily and stops. Which is its velocity–time graph?",
       [dict(text="A straight line falling to zero", figure=mini('v', [[0, 8], [8, 0], [10, 0]], "A straight line falling to zero, then flat on the axis.")),
-       dict(text="A curve falling quickly, then levelling at zero", figure=mini('v', [[0, 8], [1, 4.5], [3, 1.5], [6, 0.3], [10, 0]], "A curve dropping quickly then levelling out at zero.")),
+       dict(text="A curve falling quickly, then levelling at zero", figure=mini('v', [[0, 8], [1, 4.5], [3, 1.5], [6, 0.3], [10, 0]], "A curve dropping quickly then levelling out at zero.", smooth=True)),
        dict(text="A straight line rising from low to high", figure=mini('v', [[0, 1], [10, 8]], "A straight rising line.")),
        dict(text="A flat line at a steady speed", figure=mini('v', [[0, 6], [10, 6]], "A horizontal line."))],
       ["Slowing down steadily means a constant (negative) acceleration.", "A constant acceleration gives a straight line on a velocity–time graph.", "Which straight line goes down to zero?", "A straight line falling to zero."],

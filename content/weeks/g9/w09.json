@@ -41,7 +41,119 @@
   ],
   "hook": {
     "question": "A spacecraft far from any star switches its engines off. Does it slow down, stop, or keep going? Write your answer and your reason.",
-    "reveal": "It keeps going in a straight line at a constant speed. Nothing out there pushes against it, so nothing changes its motion. On Earth, things slow down because friction and air resistance act on them, not because motion naturally runs out."
+    "reveal": "It keeps going in a straight line at a constant speed. Nothing out there pushes against it, so nothing changes its motion. On Earth, things slow down because friction and air resistance act on them, not because motion naturally runs out.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        110
+      ],
+      "items": [
+        {
+          "dot": [
+            20,
+            90
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "dot": [
+            60,
+            30
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "dot": [
+            110,
+            96
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "dot": [
+            240,
+            20
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "dot": [
+            300,
+            90
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "dot": [
+            326,
+            40
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "dot": [
+            200,
+            100
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "dot": [
+            30,
+            56
+          ],
+          "c": 4,
+          "r": 1.8
+        },
+        {
+          "icon": "spacecraft",
+          "at": [
+            160,
+            56
+          ],
+          "w": 110,
+          "c": 1,
+          "mid": true
+        },
+        {
+          "text": "engines off",
+          "at": [
+            160,
+            14
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              226,
+              56
+            ],
+            [
+              286,
+              56
+            ]
+          ],
+          "c": 1,
+          "w": 3,
+          "label": "moving",
+          "at": "mid"
+        }
+      ],
+      "alt": "A spacecraft drifts among distant stars with its engines switched off.",
+      "w": 360,
+      "h": 130
+    }
   },
   "coreIdea": "A **force** is a push or a pull. When the forces on an object add up to zero, they are **balanced**, and the object's motion does not change: it stays at rest, or keeps moving at the same speed in the same direction. That is **Newton's first law**. An object's resistance to any change in its motion is its **inertia**, and its mass measures it.",
   "explanation": [
@@ -85,43 +197,64 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -3.4,
-          -1.4,
-          4.6,
-          1.4
+          0,
+          0,
+          340,
+          100
         ],
         "items": [
           {
-            "box": [
-              -1.1,
-              -0.7,
-              2.2,
-              1.4
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
             ],
             "c": 4,
-            "fill": true,
-            "label": "box"
+            "w": 3
+          },
+          {
+            "icon": "pusher",
+            "at": [
+              90,
+              9
+            ],
+            "w": 62,
+            "c": 1
+          },
+          {
+            "icon": "crate",
+            "at": [
+              158,
+              9
+            ],
+            "w": 62,
+            "c": 1
           },
           {
             "arrow": [
               [
-                1.1,
-                0
+                192,
+                40
               ],
               [
-                3.8,
-                0
+                306,
+                40
               ]
             ],
             "c": 1,
+            "w": 3,
             "label": "push 5 N",
-            "at": "mid",
-            "dy": -10
+            "at": "mid"
           }
         ],
-        "alt": "A box with one arrow pushing it to the right, labelled push 5 N.",
+        "alt": "A person pushes a box; one arrow on the box points to the right, labelled push 5 N.",
         "caption": "A force is drawn as an arrow from the object, pointing the way it acts.",
-        "w": 300,
+        "w": 360,
         "h": 120
       }
     },
@@ -152,59 +285,69 @@
         "figure": {
           "type": "diagram",
           "view": [
-            -4.6,
-            -1.8,
-            4.6,
-            1.6
+            -3.9,
+            -1.7,
+            6.1,
+            1.3
           ],
           "items": [
             {
-              "box": [
-                -0.8,
-                -0.55,
-                1.6,
-                1.1
+              "line": [
+                [
+                  -3.7,
+                  -0.75
+                ],
+                [
+                  5.9,
+                  -0.75
+                ]
               ],
               "c": 4,
-              "fill": true,
-              "label": "box"
+              "w": 2
+            },
+            {
+              "icon": "crate",
+              "at": [
+                0,
+                -0.73
+              ],
+              "w": 1.7
             },
             {
               "arrow": [
                 [
-                  0.8,
-                  0.25
+                  0.85,
+                  0.2
                 ],
                 [
-                  "=0.8+0.33*p",
-                  0.25
+                  "=0.85+0.27*p",
+                  0.2
                 ]
               ],
               "c": 1,
               "label": "push {p} N",
-              "at": "mid",
-              "dy": -12
+              "at": "end"
             },
             {
               "arrow": [
                 [
-                  -0.8,
-                  -0.25
+                  -0.85,
+                  -0.55
                 ],
                 [
-                  "=-0.8-0.33*f",
-                  -0.25
+                  "=-0.85-0.27*f",
+                  -0.55
                 ]
               ],
               "c": 2,
               "label": "friction {f} N",
               "at": "mid",
-              "dy": 24
+              "dy": 4
             }
           ],
-          "alt": "A box with a push arrow to the right and a friction arrow to the left; their lengths follow the sliders.",
-          "w": 320,
-          "h": 150
+          "alt": "A box on a floor with a push arrow to the right and, at floor level, a friction arrow to the left; their lengths follow the sliders.",
+          "w": 340,
+          "h": 130
         },
         "readout": [
           {
@@ -223,75 +366,108 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -0.6,
-          -0.8,
-          12.6,
-          4.2
+          0,
+          0,
+          340,
+          126
         ],
         "items": [
           {
             "line": [
               [
-                0,
-                3
+                10,
+                104
               ],
               [
-                3,
-                0
+                92,
+                16
               ],
               [
-                9,
-                0
+                240,
+                16
               ]
             ],
             "c": 4,
-            "w": 2
+            "w": 3
           },
           {
             "line": [
               [
-                9,
-                0
+                240,
+                16
               ],
               [
-                12,
-                3
+                322,
+                104
               ]
             ],
             "c": 4,
-            "w": 2,
+            "w": 2.5,
             "dash": true
           },
           {
-            "dot": [
-              0.15,
-              3.3
+            "icon": "ball",
+            "at": [
+              28.5,
+              101
             ],
+            "w": 22,
+            "c": 1,
+            "mid": true
+          },
+          {
+            "icon": "ball",
+            "at": [
+              160,
+              17.5
+            ],
+            "w": 22,
             "c": 1
+          },
+          {
+            "arrow": [
+              [
+                176,
+                28
+              ],
+              [
+                218,
+                28
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
           },
           {
             "text": "start",
             "at": [
-              0.9,
-              3.75
+              44,
+              112
             ],
             "c": 1,
             "anchor": "start"
           },
           {
-            "text": "flat and smooth: it never stops",
+            "text": "flat and smooth:",
             "at": [
-              6,
-              1.5
+              166,
+              66
+            ],
+            "c": 3
+          },
+          {
+            "text": "it never stops",
+            "at": [
+              166,
+              49
             ],
             "c": 3
           }
         ],
-        "alt": "A ball at the top of a ramp on the left. The ramp leads to a long flat track; a dashed ramp rises at the far right.",
-        "stretch": true,
+        "alt": "A ball at the top of a ramp on the left. The ramp leads to a long flat track, where the ball keeps rolling; a dashed ramp rises at the far right.",
         "caption": "Galileo's ramps: the flatter the second ramp, the further the ball rolls.",
-        "w": 340,
-        "h": 140
+        "w": 360,
+        "h": 146
       }
     },
     {
@@ -304,62 +480,95 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -3.2,
-          -2.6,
-          3.6,
-          1.6
+          0,
+          0,
+          340,
+          152
         ],
         "items": [
           {
-            "box": [
-              -1.0,
-              -2.4,
-              2.0,
-              2.2
+            "line": [
+              [
+                60,
+                8
+              ],
+              [
+                300,
+                8
+              ]
             ],
-            "c": 4
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "glass",
+            "at": [
+              180,
+              9
+            ],
+            "w": 82,
+            "c": 1
           },
           {
             "box": [
-              -1.4,
-              -0.2,
-              2.8,
-              0.2
+              118,
+              124,
+              124,
+              6
             ],
             "c": 2,
             "fill": true
           },
           {
-            "dot": [
-              0,
-              0.25
+            "icon": "coin",
+            "at": [
+              180,
+              131
             ],
+            "w": 38,
+            "c": 1
+          },
+          {
+            "text": "coin",
+            "at": [
+              212,
+              140
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "icon": "hand",
+            "at": [
+              70,
+              127
+            ],
+            "w": 50,
             "c": 1,
-            "label": "coin",
-            "dx": 14,
-            "dy": -10
+            "mid": true
           },
           {
             "arrow": [
               [
-                -3.0,
-                -0.1
+                62,
+                96
               ],
               [
-                -1.6,
-                -0.1
+                116,
+                96
               ]
             ],
             "c": 3,
+            "w": 3,
             "label": "flick",
-            "at": "start",
-            "dy": -12
+            "at": "mid",
+            "side": "right"
           }
         ],
-        "alt": "A glass with a card across its top and a coin resting on the card. An arrow from the left shows the card being flicked away.",
+        "alt": "A glass with a card across its top and a coin lying on the card. A hand from the left flicks the card away.",
         "caption": "Flick the card: the coin's inertia keeps it in place, so it falls into the glass.",
-        "w": 260,
-        "h": 160
+        "w": 360,
+        "h": 172
       }
     }
   ],
@@ -378,59 +587,72 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -4.4,
-              -1.2,
-              4.4,
-              1.4
+              0,
+              0,
+              340,
+              74
             ],
             "items": [
               {
-                "box": [
-                  -1.2,
-                  -0.6,
-                  2.4,
-                  1.2
+                "line": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    340,
+                    8
+                  ]
                 ],
                 "c": 4,
-                "fill": true,
-                "label": "car"
+                "w": 3
+              },
+              {
+                "icon": "car",
+                "at": [
+                  170,
+                  9
+                ],
+                "w": 96,
+                "c": 1
               },
               {
                 "arrow": [
                   [
-                    1.2,
-                    0
+                    222,
+                    30
                   ],
                   [
-                    3.6,
-                    0
+                    312,
+                    30
                   ]
                 ],
                 "c": 1,
+                "w": 3,
                 "label": "800 N",
-                "at": "end",
-                "dy": -12
+                "at": "mid"
               },
               {
                 "arrow": [
                   [
-                    -1.2,
-                    0
+                    118,
+                    30
                   ],
                   [
-                    -3.6,
-                    0
+                    28,
+                    30
                   ]
                 ],
                 "c": 2,
+                "w": 3,
                 "label": "?",
-                "at": "end",
-                "dy": -12
+                "at": "mid",
+                "side": "right"
               }
             ],
             "alt": "A car with a forward arrow labelled 800 N and a backward arrow labelled with a question mark.",
-            "w": 300,
-            "h": 110
+            "w": 360,
+            "h": 94
           }
         },
         {
@@ -510,58 +732,65 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -2.6,
-              -2.8,
-              2.6,
-              2.8
+              0,
+              0,
+              300,
+              206
             ],
             "items": [
               {
-                "box": [
-                  -0.6,
-                  -0.6,
-                  1.2,
-                  1.2
+                "icon": "parachute",
+                "at": [
+                  130,
+                  50
                 ],
-                "c": 4,
-                "fill": true
+                "w": 100,
+                "c": 1
               },
               {
                 "arrow": [
                   [
-                    0,
-                    0.6
+                    196,
+                    66
                   ],
                   [
-                    0,
-                    2.3
+                    196,
+                    130
                   ]
                 ],
                 "c": 2,
+                "w": 3,
                 "label": "air resistance",
-                "at": "end",
-                "dx": 10
+                "at": "mid",
+                "side": "right"
               },
               {
                 "arrow": [
                   [
-                    0,
-                    -0.6
+                    130,
+                    48
                   ],
                   [
-                    0,
-                    -2.3
+                    130,
+                    2
                   ]
                 ],
                 "c": 1,
-                "label": "weight 700 N",
-                "at": "end",
-                "dx": 10
+                "w": 3
+              },
+              {
+                "text": "weight 700 N",
+                "at": [
+                  142,
+                  14
+                ],
+                "c": 1,
+                "anchor": "start"
               }
             ],
-            "alt": "A small box for the parachutist with an arrow up labelled air resistance and an arrow down labelled weight 700 N.",
-            "w": 200,
-            "h": 200
+            "alt": "A parachutist under an open parachute, with an arrow up labelled air resistance and an arrow down labelled weight 700 N.",
+            "w": 320,
+            "h": 226
           }
         },
         {
@@ -1639,7 +1868,7 @@
     "control": "mass",
     "setup": "The push stays at 7 N and the friction at 3 N. You will increase the mass of the cart from 2 kg to 4 kg.",
     "explain": "The forces on the cart do not change, but a cart with more mass has more inertia: it is harder to speed up. So its acceleration falls, from 2 m/s² to 1 m/s². Next week, $F = ma$ puts numbers on exactly this.",
-    "look": "The pills at the top show the net force on the cart and its acceleration. Watch the acceleration as the mass changes.",
+    "look": "The arrows show the four forces on the cart: the push on its back, friction at its wheels, its weight and the push of the ground. The graph draws its speed; the slope of the line is the acceleration.",
     "caption": "Same forces, more mass: more inertia, so the cart speeds up more slowly.",
     "from": 2,
     "to": 4,
@@ -1703,7 +1932,113 @@
         0.6,
         5.89
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        176
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              72,
+              8
+            ],
+            [
+              116,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              90,
+              8
+            ],
+            [
+              90,
+              168
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              90,
+              162
+            ],
+            [
+              170,
+              162
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "icon": "springbalance",
+          "at": [
+            164,
+            56
+          ],
+          "w": 24,
+          "c": 1
+        },
+        {
+          "icon": "weight",
+          "at": [
+            160,
+            34
+          ],
+          "w": 28,
+          "c": 1
+        },
+        {
+          "text": "read it at eye level",
+          "at": [
+            196,
+            104
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "text": "0.1 kg masses",
+          "at": [
+            196,
+            46
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "line": [
+            [
+              176,
+              100
+            ],
+            [
+              192,
+              104
+            ]
+          ],
+          "c": 1,
+          "w": 1.5
+        }
+      ],
+      "alt": "A spring balance hangs from a stand with a mass on its hook.",
+      "w": 360,
+      "h": 196
+    }
   },
   "vocabulary": [
     [

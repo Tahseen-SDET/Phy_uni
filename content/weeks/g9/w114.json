@@ -41,7 +41,93 @@
   ],
   "hook": {
     "question": "An astronaut on the Moon drops a hammer and a feather at the same moment. Which lands first?",
-    "reveal": "They land together. Apollo 15 astronaut David Scott did exactly this in 1971. With no air, every object falls with the same acceleration."
+    "reveal": "They land together. Apollo 15 astronaut David Scott did exactly this in 1971. With no air, every object falls with the same acceleration.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              22
+            ],
+            [
+              90,
+              14
+            ],
+            [
+              190,
+              20
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3,
+          "smooth": true
+        },
+        {
+          "icon": "reacher",
+          "at": [
+            170,
+            18
+          ],
+          "w": 46,
+          "c": 1
+        },
+        {
+          "icon": "hammer",
+          "at": [
+            216,
+            110
+          ],
+          "w": 44,
+          "c": 1,
+          "rot": 60,
+          "mid": true
+        },
+        {
+          "icon": "feather",
+          "at": [
+            126,
+            110
+          ],
+          "w": 44,
+          "c": 1,
+          "rot": 80,
+          "mid": true
+        },
+        {
+          "icon": "earth",
+          "at": [
+            306,
+            112
+          ],
+          "w": 34,
+          "c": 1,
+          "mid": true
+        },
+        {
+          "text": "on the Moon",
+          "at": [
+            46,
+            126
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "An astronaut on the Moon holds a hammer and a feather, ready to drop them.",
+      "w": 360,
+      "h": 160
+    }
   },
   "coreIdea": "**Gravitational field strength** $g$ is the force of gravity on each kilogram: 9.8 N/kg at Earth's surface, 1.6 N/kg on the Moon, about 25 N/kg on Jupiter. An object's **weight** is $W = mg$. Its mass (the amount of matter) is the same everywhere; its weight depends on where it is.\n\nIn **free fall**, gravity is the only force. Then $a = W/m = mg/m = g$: the mass cancels, so all objects fall with the same acceleration. That is why $g$ has two units that mean the same thing: 9.8 N/kg (the pull on each kilogram) and 9.8 m/s² (how much a falling object's speed grows each second), because 1 N/kg = 1 (kg m/s²)/kg = 1 m/s². On Earth, air resistance spoils this for light, wide objects; as a falling object speeds up, air resistance grows until it balances the weight, and the object falls at a steady **terminal velocity**.",
   "explanation": [
@@ -100,7 +186,118 @@
         "$v = gt = 9.8 \\times 3.0 = 29.4$ m/s.",
         "$s = \\tfrac12 gt^2 = 4.9 \\times 9 = 44.1$ m."
       ],
-      "answer": "29.4 m/s; 44.1 m"
+      "answer": "29.4 m/s; 44.1 m",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "box": [
+              10,
+              20,
+              90,
+              120
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              100,
+              6,
+              230,
+              16
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "icon": "person",
+            "at": [
+              78,
+              140
+            ],
+            "w": 0.1,
+            "c": 1
+          },
+          {
+            "dot": [
+              112,
+              136
+            ],
+            "c": 2,
+            "r": 6
+          },
+          {
+            "arrow": [
+              [
+                112,
+                128
+              ],
+              [
+                112,
+                28
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "text": "3.0 s",
+            "at": [
+              134,
+              80
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                230.0,
+                80.0
+              ],
+              [
+                230,
+                22
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                230.0,
+                80.0
+              ],
+              [
+                230,
+                138
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "how high?",
+            "at": [
+              240.0,
+              76.0
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A stone dropped from a cliff hits the sea 3.0 s later.",
+        "w": 360,
+        "h": 170
+      }
     },
     {
       "title": "g on Mars",
@@ -386,7 +583,72 @@
         "Constant velocity means what resultant force?",
         "Rule out the options you are sure are wrong, then test the ones left against the definition."
       ],
-      "solution": "Equal to her weight."
+      "solution": "Equal to her weight.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "icon": "skydiver",
+            "at": [
+              150,
+              62
+            ],
+            "w": 84,
+            "c": 2,
+            "mid": true
+          },
+          {
+            "arrow": [
+              [
+                150,
+                88
+              ],
+              [
+                150,
+                122
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "air resistance",
+            "at": "mid",
+            "side": "right"
+          },
+          {
+            "arrow": [
+              [
+                150,
+                38
+              ],
+              [
+                150,
+                4
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "weight",
+            "at": "mid"
+          },
+          {
+            "text": "steady speed",
+            "at": [
+              60,
+              60
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A skydiver falling at a steady terminal velocity, with her weight down and air resistance up.",
+        "w": 360,
+        "h": 150
+      }
     },
     {
       "id": "g9-w14-e4",
@@ -414,7 +676,7 @@
     "control": "gravity",
     "setup": "The launch angle and speed stay fixed. You will make gravity stronger, as if moving to another world.",
     "explain": "Stronger gravity gives a bigger downward acceleration, so the ball's upward velocity is used up sooner and it falls back faster. The time in the air is inversely proportional to $g$: it drops from about 2.9 s to 1.8 s. On the Moon ($g = 1.6$ m/s²) the same throw would stay up for about 18 s.",
-    "look": "A ball is launched at 45° and 20 m/s, with no air resistance. The orange arrow is gravity's pull. The pills show the range and the highest point; the reading under the model shows the time the ball spends in the air.",
+    "look": "A ball is launched at 45° and 20 m/s, with no air resistance. The orange arrow is gravity's pull. The pills show the range, the highest point and the time the ball spends in the air; the graph shows its height all the way.",
     "output": "time",
     "caption": "With no air resistance, everything falls with the same acceleration g. Stronger g, shorter flight.",
     "from": 9.8,
@@ -447,7 +709,186 @@
       }
     ],
     "analysis": "Fit a power law: free fall gives $t \\propto \\sqrt{h}$, an exponent near 0.5. Work out $g = 2h/t^2$ for each row and take the mean. How close to 9.8 m/s² do you get?",
-    "sensorLab": "drop"
+    "sensorLab": "drop",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "ruler",
+          "at": [
+            60,
+            84.0
+          ],
+          "w": 150,
+          "c": 1,
+          "rot": 90,
+          "mid": true
+        },
+        {
+          "circle": [
+            196,
+            146,
+            7
+          ],
+          "c": 2,
+          "fill": false,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              196,
+              139
+            ],
+            [
+              196,
+              120
+            ]
+          ],
+          "c": 2,
+          "w": 3.5
+        },
+        {
+          "line": [
+            [
+              196,
+              126
+            ],
+            [
+              204,
+              126
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "keys",
+          "at": [
+            228,
+            142
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              196,
+              112
+            ],
+            [
+              196,
+              30
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "box": [
+            166,
+            9,
+            60,
+            8
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "tray",
+          "at": [
+            246,
+            16
+          ],
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              96.0,
+              69.0
+            ],
+            [
+              96,
+              18
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              96.0,
+              69.0
+            ],
+            [
+              96,
+              120
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "drop height",
+          "at": [
+            104.0,
+            95.0
+          ],
+          "c": 3,
+          "anchor": "start"
+        },
+        {
+          "icon": "phone",
+          "at": [
+            300,
+            9
+          ],
+          "w": 30,
+          "c": 1
+        },
+        {
+          "text": "two-click",
+          "at": [
+            300,
+            94
+          ],
+          "c": 4
+        },
+        {
+          "text": "timer",
+          "at": [
+            300,
+            78
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "Keys are dropped onto a tray from a measured height beside an upright ruler; a phone times the fall.",
+      "w": 360,
+      "h": 190
+    }
   },
   "vocabulary": [
     [
@@ -486,5 +927,136 @@
   "puzzle": {
     "question": "Galileo is said to have dropped balls from the Leaning Tower of Pisa, about 56 m high. Ignoring air resistance, how long would they take to land, and how fast would they be going? With air, which would land first: a wooden ball or an iron ball of the same size?",
     "approach": "$t = \\sqrt{2 \\times 56/9.8} \\approx 3.4$ s and $v = gt \\approx 33$ m/s. With air, both balls feel the same air resistance at the same speed (same size and shape), but the iron ball is much heavier, so drag is a smaller fraction of its weight. It lands first, by a small margin."
+  },
+  "picture": {
+    "type": "diagram",
+    "view": [
+      0,
+      0,
+      340,
+      150
+    ],
+    "items": [
+      {
+        "line": [
+          [
+            0,
+            8
+          ],
+          [
+            160,
+            8
+          ]
+        ],
+        "c": 4,
+        "w": 3
+      },
+      {
+        "line": [
+          [
+            180,
+            8
+          ],
+          [
+            340,
+            8
+          ]
+        ],
+        "c": 4,
+        "w": 3
+      },
+      {
+        "icon": "person",
+        "at": [
+          60,
+          9
+        ],
+        "w": 46,
+        "c": 1
+      },
+      {
+        "icon": "person",
+        "at": [
+          240,
+          9
+        ],
+        "w": 46,
+        "c": 1
+      },
+      {
+        "arrow": [
+          [
+            100,
+            116
+          ],
+          [
+            100,
+            30
+          ]
+        ],
+        "c": 2,
+        "w": 3,
+        "label": "490 N",
+        "at": "mid"
+      },
+      {
+        "arrow": [
+          [
+            280,
+            78
+          ],
+          [
+            280,
+            64
+          ]
+        ],
+        "c": 2,
+        "w": 3
+      },
+      {
+        "text": "80 N",
+        "at": [
+          308,
+          68
+        ],
+        "c": 2
+      },
+      {
+        "text": "Earth",
+        "at": [
+          60,
+          124
+        ],
+        "c": 1
+      },
+      {
+        "text": "Moon",
+        "at": [
+          240,
+          124
+        ],
+        "c": 1
+      },
+      {
+        "text": "50 kg",
+        "at": [
+          136,
+          24
+        ],
+        "c": 4
+      },
+      {
+        "text": "50 kg",
+        "at": [
+          316,
+          24
+        ],
+        "c": 4
+      }
+    ],
+    "alt": "The same 50 kg person on Earth and on the Moon. The weight arrow is 490 N long on Earth and only 80 N on the Moon; the mass is the same.",
+    "caption": "The same mass, a different weight.",
+    "w": 360,
+    "h": 170
   }
 }

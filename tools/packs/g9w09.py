@@ -4,23 +4,7 @@ positive, negative and zero work, work against gravity, and the work–energy th
 The review's fixes: no cos θ (a slanted pull appears only in the Advanced tier, with its part along the motion given),
 no momentum in the puzzle, the braking problems lean on C2's v² = u² + 2as, and an exit question for every outcome."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, dim, gl, ic, text, tx
 
 EFFORT = "Any effort, such as holding something up, is work in the physics sense."
 EVERY_FORCE = "Every force acting on a moving object does work on it."
@@ -37,44 +21,35 @@ W9 = pack2(9, sim="pushbox", covers=["en.work"], prereq=["en.forms", "dyn.newton
   chapter=[
     SEC("Work in physics",
         "In everyday speech, anything tiring is work. In physics, **work** is done only when a force moves an object in the direction of the force. The work done is the force times the distance moved along it: $W = Fs$. Force is in newtons and distance in metres, so work is in newton metres, called **joules** (J). Push hard on a wall that doesn't move, and you do no work on it at all: $s = 0$. Work has a size but no direction: it is a scalar, like energy.",
-        figure=DIAG([-4.6, -2.0, 4.6, 1.8], [
-            dict(line=[[-4.4, -0.6], [4.4, -0.6]], c=4, w=2),
-            dict(box=[-3.8, -0.6, 1.4, 1.1], c=4, w=1), dict(box=[1.6, -0.6, 1.4, 1.1], c=4, fill=True, label="box"),
-            arrow([3.0, 0.0], [4.3, 0.0], "F", c=1, at="end", dy=-12),
-            arrow([-3.1, -1.5], [2.3, -1.5], "distance s", c=2, at="mid", dy=2)],
+        figure=P(116, [gl(0, 340, 40), dict(box=[34, 41, 54, 47], c=4, w=1.6, dash=True), ic('pusher', 180, 41, 52, 1), ic('crate', 238, 41, 54), ar(268, 66, 322, 66, 1, label="F", at="mid"), dim(61, 20, 238, 20, "distance s", 0, -16, 2)],
             "A box pushed along a floor by a force F, from a dashed starting position on the left to its new position on the right; an arrow below marks the distance s.",
-            caption="Work done = force × distance moved in the direction of the force.", w=320, h=130)),
+            "Work done = force × distance moved in the direction of the force.")),
     SEC("Positive, negative and zero work",
         "A force along the motion does **positive work**: it gives the object energy, as your push gives a trolley. A force against the motion does **negative work**: it takes energy away, as friction does on a sliding box, or brakes on a car. A force at right angles to the motion does **no work**: the floor's upward push on a sliding box, your upward push on a bag carried along a corridor, or the thread pulling a whirled stone towards the centre. The sign tells you which way energy flows: into the object for positive work, out of it for negative work.",
-        figure=DIAG([-6.0, -1.6, 6.0, 2.2], [
-            dict(box=[-5.4, -0.5, 1.6, 1.0], c=4, fill=True), arrow([-3.8, 0], [-2.6, 0], None, c=1), text("positive", [-4.6, 1.4], c=1),
-            dict(box=[-0.8, -0.5, 1.6, 1.0], c=4, fill=True), arrow([-0.8, 0], [-2.0, 0], None, c=2), text("negative", [0, 1.4], c=2),
-            dict(box=[3.8, -0.5, 1.6, 1.0], c=4, fill=True), arrow([4.6, 0.5], [4.6, 1.5], None, c=3), text("zero", [5.6, 1.7], c=3),
-            arrow([-5.4, -1.1], [-3.8, -1.1], None, c=4, dash=True), arrow([-0.8, -1.1], [0.8, -1.1], None, c=4, dash=True), arrow([3.8, -1.1], [5.4, -1.1], None, c=4, dash=True)],
-            "Three boxes, each moving to the right (dashed arrows underneath). The first has a force pointing right, labelled positive; the second a force pointing left, labelled negative; the third a force pointing up, labelled zero.",
-            caption="The same motion to the right: the force along it, against it, or at right angles.", w=340, h=130)),
+        figure=P(150, [gl(0, 340, 40), ic('pusher', 22, 41, 38, 1), ic('crate', 62, 41, 40), ar(84, 60, 118, 60, 1), tx("positive", 64, 134, 1),
+            ic('sledge', 176, 41, 62, 2), ar(143, 47, 112, 47, 2), tx("negative", 176, 134, 2),
+            ic('walker', 282, 41, 34, 3), ic('box', 304, 56, 22, 3), ar(304, 74, 304, 116, 3), tx("zero", 290, 134, 3),
+            ar(44, 20, 96, 20, 4, 2, dash=True), ar(150, 20, 202, 20, 4, 2, dash=True), ar(262, 20, 314, 20, 4, 2, dash=True)],
+            "Three objects, each moving to the right (dashed arrows underneath). A crate is pushed to the right: positive work. Friction pulls back on a sliding sledge: negative. A bag is carried along with an upward force: zero.",
+            "The same motion to the right: the force along it, against it, or at right angles.")),
     SEC("Lifting: work against gravity",
         "To lift an object at a steady speed, you push up with a force equal to its weight, $mg$. Moving it up a height $h$, you do work $W = mgh$. Lifting a 2 kg bag onto a 1.5 m shelf takes $2 \\times 9.8 \\times 1.5 \\approx 29$ J. Only the height gained matters, not the route: a ramp needs a smaller force over a longer distance. Try it below.",
         explore=EXPLORE([("m", "Mass", 1, 10, 1, 4, "kg"), ("h", "Height lifted", 0.5, 3, 0.5, 1.5, "m")],
-            DIAG([-3.4, -0.6, 3.4, 5.0], [
-                dict(line=[[-3.2, 0], [3.2, 0]], c=4, w=2),
-                dict(box=[-1.6, 0, 1.0, 0.7], c=4, dash=True), dict(box=[0.6, "=h", 1.0, 0.7], c=4, fill=True, label="{m} kg"),
-                arrow([2.2, 0], [2.2, "=h"], "h", c=2, at="mid", dx=10),
-                arrow([1.1, "=h+0.7"], [1.1, "=h+1.4"], "mg", c=1, at="end", dx=10)],
-                "A box on the floor (dashed) and the same box lifted up by a height h, with an upward force arrow labelled mg above it.", w=260, h=200),
+            DIAG([-3.4, -0.5, 4.2, 4.9], [
+                dict(line=[[-3.2, 0], [4.0, 0]], c=4, w=2),
+                dict(box=[-1.9, 0, 1.0, 0.86], c=4, w=1.6, dash=True), dict(icon='crate', at=[0.8, "=h"], w=1.0), text("{m} kg", [0.1, "=h+0.35"], c=4, anchor="end"),
+                arrow([1.9, 0], [1.9, "=h"], c=2, w=2), text("h", [2.1, "=h/2-0.1"], c=2, anchor="start"),
+                arrow([0.8, "=h+0.86"], [0.8, "=h+1.7"], c=1), text("lifting force = mg", [1.0, "=h+1.35"], c=1, anchor="start")],
+                "A box on the floor (dashed) and the same box lifted up by a height h, with an upward arrow above it labelled lifting force = mg.", w=300, h=215),
             readout=[("Weight", "9.8*m", "N"), ("Work done lifting", "9.8*m*h", "J")],
             title="Work done lifting", text="Double the mass or double the height, and the work doubles.")),
     SEC("Energy: the ability to do work",
         "Doing work transfers **energy**, and energy is measured in joules too. When you do work on a trolley, it gains energy; when a moving trolley does work pushing something else, it loses energy. Energy sits in different **stores**: kinetic (moving things), gravitational (things raised up), elastic (stretched springs), chemical (food and fuel) and thermal (hot things). Work is one way energy moves from store to store. A falling apple shows it: gravity does work on the apple, and the apple's kinetic store fills up as it speeds up."),
     SEC("The work–energy theorem",
         "Push a trolley of mass $m$ with a resultant force $F$ over a distance $s$, and it speeds up from $u$ to $v$. Newton's second law gives $a = F/m$, and from week 4, $v^2 = u^2 + 2as$. Put them together: $Fs = \\tfrac12 mv^2 - \\tfrac12 mu^2$. The quantity $\\tfrac12 mv^2$ is the trolley's **kinetic energy**. So the net work done on an object equals its change in kinetic energy: that is the **work–energy theorem**.",
-        figure=DIAG([-5.0, -2.0, 5.0, 1.8], [
-            dict(line=[[-4.8, -0.6], [4.8, -0.6]], c=4, w=2),
-            dict(box=[-4.4, -0.6, 1.4, 1.0], c=4, fill=True, label="u"), dict(box=[2.6, -0.6, 1.4, 1.0], c=4, fill=True, label="v"),
-            arrow([-3.0, -0.1], [-1.4, -0.1], "F", c=1, at="end", dx=8),
-            arrow([-3.7, -1.5], [3.3, -1.5], "s", c=2, at="mid", dy=2)],
-            "A trolley at the left moving at speed u and later at the right moving at speed v, pushed by a force F over a distance s.",
-            caption="The resultant force F acts over the distance s: Fs = ½mv² − ½mu².", w=320, h=130))],
+        figure=P(118, [gl(0, 340, 40), ic('trolley', 56, 41, 78), ic('trolley', 270, 41, 78), ar(98, 58, 150, 58, 1, label="F", at="end"), ar(36, 88, 70, 88, 3, 2.5), tx("u", 80, 84, 3), ar(238, 88, 304, 88, 3, 2.5), tx("v", 314, 84, 3), dim(56, 20, 270, 20, "s", 0, -16, 2)],
+            "A trolley at the left moving at speed u and later at the right moving faster, at speed v, pushed by a force F over a distance s.",
+            "The resultant force F acts over the distance s: Fs = ½mv² − ½mu²."))],
   points=["Work is done when a force moves an object along the force: $W = Fs$, in joules.",
           "A force along the motion does positive work; against it, negative work; at right angles, none.",
           "Lifting an object a height $h$ at a steady speed takes work $mgh$.",
@@ -89,10 +64,8 @@ W9 = pack2(9, sim="pushbox", covers=["en.work"], prereq=["en.forms", "dyn.newton
   worked=[
     WX("Pushing a trolley", "You push a supermarket trolley along a 12 m aisle with a steady force of 30 N, in the direction it moves. How much work do you do?",
        [STEP("plan", "The force is along the motion, so use $W = Fs$."),
-        STEP("draw", "Mark the force and the distance moved along it.", DIAG([-4.4, -2.0, 4.4, 1.4], [
-            dict(line=[[-4.2, -0.6], [4.2, -0.6]], c=4, w=2), dict(box=[-1.0, -0.6, 2.0, 1.1], c=4, fill=True, label="trolley"),
-            arrow([1.0, 0], [2.8, 0], "30 N", c=1, at="end", dy=-12), arrow([-3.8, -1.5], [3.8, -1.5], "12 m", c=2, at="mid", dy=2)],
-            "A trolley with a 30 N force arrow to the right and a 12 m distance arrow underneath.", w=300, h=120)),
+        STEP("draw", "Mark the force and the distance moved along it.", P(116, [gl(0, 340, 40), ic('pusher', 60, 41, 52, 1), ic('trolley', 130, 41, 84), ar(176, 60, 244, 60, 1, label="30 N", at="mid"), dim(130, 20, 324, 20, "12 m", 0, -16, 2)],
+            "A person pushing a trolley with a 30 N force to the right; a 12 m distance arrow underneath.")),
         STEP("choose", "$F = 30$ N and $s = 12$ m."),
         STEP("solve", "$W = 30 \\times 12 = 360$ J."),
         STEP("check", "Newtons times metres gives joules. Pushing twice as far would take twice the work.")],

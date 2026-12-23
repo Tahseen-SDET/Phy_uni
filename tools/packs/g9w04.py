@@ -1,20 +1,6 @@
 """Grade 9, week 4: Relative motion (version 2, the deeper week standard), with the Unit 1 mixed problem set."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, side=None, dash=False):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if side: d["side"] = side
-    if dash: d["dash"] = True
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, box, circ, dim, gl, ic, ln, text, tx
 
 def car(x, y, label, c=4, w=3.2, h=1.2):
     return dict(box=[x, y, w, h], c=c, fill=True, label=label)
@@ -36,33 +22,30 @@ W4 = pack2(4, sim="graphs", covers=["kin.relative"], prereq=["kin.vectors", "kin
         "Sitting on a train, you are at rest compared with your seat but moving at 30 m/s compared with the platform. Both are true. A velocity only means something once you say what it is measured against: the **frame of reference**, an observer with a ruler and a clock.\n\nEven \"at rest\" depends on the frame. Earth spins once a day, so a building in Delhi moves at about 410 m/s compared with Earth's axis. We don't notice, because we, the ground and the air all move together. Unless a problem says otherwise, velocities are measured relative to the ground."),
     SEC("Relative velocity along a line",
         "Car A drives east at 30 m/s and car B drives east at 20 m/s. From B, A pulls ahead at 10 m/s: the velocity of A relative to B is $v_A - v_B = 30 - 20 = 10$ m/s. From A, B seems to drift backwards at 10 m/s. Give one direction the plus sign and the rule $v_A - v_B$ handles every case.",
-        figure=DIAG([-1, -1.2, 23, 4.2], [
-            dict(line=[[-1, 0], [23, 0]], c=4, w=1.4), dict(line=[[-1, 2.1], [23, 2.1]], c=4, w=1.4),
-            car(1, 2.15, "A", c=1, w=4, h=1.1), arrow([5.3, 2.7], [11.3, 2.7], "30 m/s", c=1, at="end"),
-            car(1, 0.05, "B", c=2, w=4, h=1.1), arrow([5.3, 0.6], [9.3, 0.6], "20 m/s", c=2, at="end"),
-            dict(text="A relative to B: 30 − 20 = 10 m/s ahead", at=[11, -0.8], c=3)],
+        figure=P(124, [gl(0, 340, 74, 4, 2), gl(0, 340, 14, 4, 2), ic('car', 60, 75, 70, 1), tx("A", 14, 84, 1), ic('car', 60, 15, 70, 2), tx("B", 14, 24, 2), ar(100, 88, 190, 88, 1, label="30 m/s", at="end"), ar(100, 28, 160, 28, 2, label="20 m/s", at="end"),
+            tx("A relative to B: 30 − 20 = 10 m/s ahead", 170, -8, 3)],
             "Two cars on a two-lane road, both heading right: car A with a longer 30 m/s arrow and car B with a shorter 20 m/s arrow. A note says A moves ahead of B at 10 m/s.",
-            caption="Same direction: the velocities subtract.", w=340, h=130, stretch=True)),
+            "Same direction: the velocities subtract.")),
     SEC("Closing speeds and overtaking",
         "When two objects move towards each other, the gap shrinks at the **sum** of their speeds: two trains at 25 m/s and 15 m/s approach at 40 m/s, which is why head-on crashes are so violent. When one overtakes another going the same way, the gap closes at the **difference**. In both cases, the time is the gap divided by the relative speed."),
     SEC("Two views of one scene",
         "Watch a passenger walking forwards at 1.5 m/s in a train moving at 20 m/s, first from the platform, then from the train. Switch the frame and the same events look different: from the train, the passenger strolls along and the platform pole slides backwards; from the platform, both the train and the passenger rush forwards.",
-        explore=EXPLORE([("t", "Time", 0, 6, 0.5, 2, "s"), ("f", "Frame: 0 = platform, 1 = train", 0, 1, 1, 0, "")],
-            DIAG([-40, -1.0, 165, 5.2], [
-                dict(line=[[-40, 0], [165, 0]], c=4, w=1.4), dict(line=[["=100-f*20*t", 0], ["=100-f*20*t", 4.2]], c=3, w=3, label="pole", at="end"),
-                dict(box=["=20*t*(1-f)", 0.2, 40, 2], c=1, fill=True), dict(text="train", at=["=20*t*(1-f)+30", 0.95], c=1),
-                dict(dot=["=20*t*(1-f)+5+1.5*t", 1.2], c=2, r=6, label="passenger", at=["=20*t*(1-f)+5+1.5*t", 3.0])],
-                "A train on a track with a passenger inside and a pole on the platform; the positions change with the time and frame sliders.", w=340, h=120, stretch=True),
+        explore=EXPLORE([("t", "Time", 0, 6, 0.5, 2, "s"), ("f", "Seen from", 0, 1, 1, 0, ["the platform", "the train"])],
+            DIAG([-28, -8, 180, 60], [
+                dict(line=[[-28, 0], [180, 0]], c=4, w=2), dict(line=[["=100-f*20*t", 0], ["=100-f*20*t", 46]], c=3, w=4), dict(text="pole", at=["=100-f*20*t", 51], c=3),
+                *[dict(circle=[f"=20*t*(1-f)+{k}", 2.6, 2.6], c=4, fill=True) for k in (8, 16, 38, 46)], dict(box=["=20*t*(1-f)", 5, 54, 29], c=1, fill=True), *[dict(box=[f"=20*t*(1-f)+{k}", 20, 9, 8], c=4, w=1.5) for k in (3, 15, 27, 39)],
+                dict(icon='walker', at=["=20*t*(1-f)+7+1.5*t", 6], w=10, c=2), dict(text="passenger", at=["=20*t*(1-f)+7+1.5*t", 39], c=2), dict(text="train", at=["=20*t*(1-f)+48", 9], c=1, size=11)],
+                "A train on a track with a passenger walking inside it and a pole on the platform; the positions change with the time and frame sliders.", w=340, h=140),
             readout=[("Passenger's velocity in this frame:", "1.5+20*(1-f)", "m/s"), ("Pole's velocity in this frame:", "-20*f", "m/s")],
             title="Switch the frame", text="Move the time slider, then switch the frame and move it again.")),
     SEC("Velocities at right angles",
         "A boat heading straight across a river is also carried downstream by the current. Its velocity relative to the bank is its velocity relative to the water plus the water's velocity relative to the bank, added tip to tail. If it heads across at 2.4 m/s in a 1.0 m/s current, its speed over the ground is $\\sqrt{2.4^2 + 1.0^2} = 2.6$ m/s. The current doesn't change how long the crossing takes, because it pushes along the river, not across it; it only decides where the boat lands.",
         explore=EXPLORE([("h", "Boat's speed across the water", 1, 4, 0.2, 2.4, "m/s"), ("c", "Speed of the current", 0, 2, 0.2, 1.0, "m/s")],
-            DIAG([-16, -14, 132, 74], [
-                dict(line=[[-16, 0], [132, 0]], c=4, w=3), dict(line=[[-16, 60], [132, 60]], c=4, w=3),
+            DIAG([-20, -14, 132, 74], [
+                dict(box=[-20, 0, 152, 60], c=1, fill=True), dict(line=[[-20, 0], [132, 0]], c=4, w=4), dict(line=[[-20, 60], [132, 60]], c=4, w=4),
                 dict(line=[[0, 0], [0, 60]], c=1, w=1.6, dash=True), dict(line=[[0, 0], ["=60*c/h", 60]], c=3, w=3),
-                dict(dot=[0, 0], c=1, label="start", at=[0, -10]), dict(dot=["=60*c/h", 60], c=3),
-                arrow([86, 12], [112, 12], "current", c=2, at="mid"), text("far bank, 60 m away", [-14, 68], anchor="start", size=11)],
+                dict(icon='rowboat', at=["=20*c/h", 20], w=17, rot=90, mid=True), dict(text="start", at=[0, -10], c=1), dict(dot=["=60*c/h", 60], c=3),
+                arrow([92, 12], [118, 12], "current", c=2, at="mid"), text("far bank, 60 m away", [-14, 68], anchor="start", size=11)],
                 "A river 60 m wide seen from above. A dashed line points straight across from the start; a solid line shows the boat's path, slanting downstream to where it lands.", w=330, h=200),
             readout=[("Time to cross:", "60/h", "s"), ("Lands downstream by:", "60*c/h", "m"), ("Speed over the ground:", "sqrt(h^2+c^2)", "m/s")],
             title="Cross the river", text="Change the current first: which readings change, and which one doesn't?")),
@@ -78,12 +61,10 @@ W4 = pack2(4, sim="graphs", covers=["kin.relative"], prereq=["kin.vectors", "kin
             title="Rain on the side window", text="The rain falls straight down at 8 m/s. Park the car first, then drive faster.")),
     SEC("Accelerating frames and pseudo force",
         "So far every frame has moved at a steady velocity. Inside a frame that is **accelerating**, such as a bus pulling away, odd things seem to happen: a ball on the floor rolls backwards, and you feel pressed back into your seat, though nothing is pushing you. Seen from the road, the ball simply stays put while the bus speeds up underneath it. Seen from inside the bus, it looks as if a force pushes the ball backwards. This apparent force is called a **pseudo force**. Its size is the object's mass times the frame's acceleration, $F = ma$, just as Newton's second law from last week gives, and it points opposite to that acceleration. When the bus brakes, the pseudo force points forwards, which is why standing passengers lurch forwards. A frame moving at a steady velocity has no pseudo force.",
-        figure=DIAG([-0.6, -0.9, 9.6, 3.8], [
-            dict(box=[0, 0, 8, 2.4], c=4), dict(dot=[5.4, 0.35], c=2),
-            arrow([2.2, 3.2], [6.4, 3.2], "the bus accelerates", c=1, at="mid"),
-            arrow([5.1, 0.35], [2.4, 0.35], "pseudo force on the ball", c=2, at="mid", dash=True)],
+        figure=P(152, [gl(), *[circ(x, 18, 11, 4) for x in (92, 246)], box(50, 28, 240, 82, 1), *[box(62 + 46 * i, 76, 34, 24, 4, False) for i in range(5)], ic('ball', 214, 29, 22, 2), ar(110, 130, 236, 130, 1, label="the bus accelerates", at="mid"),
+            ar(200, 40, 92, 40, 2, dash=True), tx("pseudo force on the ball", 146, 54, 2)],
             "A bus seen from the side. An arrow above it points forwards, labelled the bus accelerates. Inside, a ball on the floor has a dashed arrow pointing backwards, labelled pseudo force on the ball.",
-            caption="Inside the bus, the ball seems to be pushed backwards. From the road, it just stays where it was.", w=330, h=150))],
+            "Inside the bus, the ball seems to be pushed backwards. From the road, it just stays where it was."))],
   points=["Every velocity is measured relative to a frame of reference, usually the ground.",
           "Along a line: velocity of A relative to B $= v_A - v_B$.",
           "Opposite directions: closing speed = sum of the speeds. Same direction: the difference.",
@@ -98,40 +79,32 @@ W4 = pack2(4, sim="graphs", covers=["kin.relative"], prereq=["kin.vectors", "kin
   worked=[
     WX("Overtaking a lorry", "A car at 30 m/s is 20 m behind a lorry doing 22 m/s. To overtake safely it must end up 20 m ahead of the lorry. How long does the overtaking take?",
        [STEP("plan", "Work in the lorry's frame. There the lorry is still and the car approaches at the relative speed."),
-        STEP("draw", "In the lorry's frame the car must move from 20 m behind to 20 m ahead.", DIAG([-27, -1.4, 27, 3.6], [
-            dict(line=[[-27, 0], [27, 0]], c=4, w=1.4), car(-4, 0.05, "lorry", c=2, w=8, h=1.1),
-            car(-23, 0.05, "car", c=1, w=6, h=1.1), dict(text="now", at=[-20, -0.85], c=1), car(17, 0.05, "car", c=1, w=6, h=1.1), dict(text="after", at=[20, -0.85], c=1),
-            arrow([-20, 2.3], [20, 2.3], "40 m to gain", c=3, at="mid")],
-            "In the lorry's frame: the lorry in the middle, the car's position 20 m behind it, and its position 20 m ahead, with a 40 m arrow between them.", w=320, h=110, stretch=True)),
+        STEP("draw", "In the lorry's frame the car must move from 20 m behind to 20 m ahead.", P(100, [gl(0, 340, 14), ic('car', 40, 15, 50, 1), ic('lorry', 170, 15, 84, 2), ic('car', 300, 15, 50, 1), tx("now", 40, -6, 1), tx("lorry", 170, -6, 2), tx("after", 300, -6, 1), dim(40, 76, 300, 76, "40 m to gain", 0, 8)],
+            "In the lorry's frame: the lorry in the middle, the car's position 20 m behind it, and its position 20 m ahead, with a 40 m arrow between them.")),
         STEP("choose", "Relative speed $= 30 - 22 = 8$ m/s; time $=$ gap $\\div$ relative speed."),
         STEP("solve", "Gap to gain $= 20 + 20 = 40$ m (the lorry's length is ignored here). Time $= 40 \\div 8 = 5$ s."),
         STEP("check", "In 5 s the car travels $30 \\times 5 = 150$ m and the lorry $22 \\times 5 = 110$ m: the car gains 40 m, as needed. 150 m of clear road is a lot, which is why overtaking needs care.")],
        "5 s", slip="Dividing by 30 m/s, the car's speed relative to the road, instead of the 8 m/s relative to the lorry."),
     WX("Two trains approaching", "Two trains on parallel tracks are 2 km apart and approach each other at 25 m/s and 15 m/s. When and where do they pass?",
        [STEP("plan", "The gap closes at the sum of the speeds. Find the time, then how far one train travels in that time."),
-        STEP("draw", "Draw the two trains with their arrows pointing at each other, 2000 m apart.", DIAG([-1, -1.0, 26, 3.8], [
-            dict(line=[[-1, 0.6], [26, 0.6]], c=4, w=1.4), car(0, 0.62, "train 1", c=1, w=5, h=1.05), arrow([0.5, 2.5], [6, 2.5], "25 m/s", c=1, at="mid"),
-            car(20, 0.62, "train 2", c=2, w=5, h=1.05), arrow([24.5, 2.5], [19, 2.5], "15 m/s", c=2, at="mid", side="right"), dict(text="2000 m apart", at=[12.5, -0.55])],
-            "Two trains 2000 m apart moving towards each other, at 25 m/s and 15 m/s.", w=320, h=110, stretch=True)),
+        STEP("draw", "Draw the two trains with their arrows pointing at each other, 2000 m apart.", P(92, [gl(0, 340, 18), ic('train', 60, 19, 100, 1), ic('train', 280, 19, 100, 2, flip=True), ar(50, 66, 110, 66, 1, label="25 m/s", at="mid"), ar(290, 66, 246, 66, 2, label="15 m/s", at="mid", side="right"), dim(110, 6, 230, 6, "2000 m", 0, -15)],
+            "Two trains 2000 m apart moving towards each other, at 25 m/s and 15 m/s.")),
         STEP("choose", "Closing speed $= 25 + 15 = 40$ m/s; time $= 2000 \\div 40$."),
         STEP("solve", "$t = 2000 \\div 40 = 50$ s. The faster train goes $25 \\times 50 = 1250$ m from its start."),
         STEP("check", "The slower train goes $15 \\times 50 = 750$ m, and $1250 + 750 = 2000$ m: the full gap.")],
        "After 50 s, 1250 m from the faster train's start"),
     WX("A boat crossing a river", "A boat heads straight across a river 60 m wide at 2.4 m/s relative to the water. The current flows at 1.0 m/s. How long does the crossing take, how far downstream does the boat land, and what is its speed over the ground?",
        [STEP("plan", "Treat the across and downstream motions separately: the current only acts along the river."),
-        STEP("draw", "Draw the heading across and the current along the river, tip to tail.", DIAG([-0.6, -0.6, 3.4, 3.2], [
-            dict(line=[[-0.6, 0], [3.4, 0]], c=4, w=1.4), dict(line=[[-0.6, 2.8], [3.4, 2.8]], c=4, w=1.4),
-            arrow([0, 0], [0, 2.4], "2.4 m/s", c=1, at="mid"), arrow([0, 2.4], [1.0, 2.4], "1.0 m/s", c=2, at="end"), arrow([0, 0], [1.0, 2.4], "?", c=3, at="mid", side="right")],
-            "A river with the boat's 2.4 m/s heading across, the 1.0 m/s current from its tip, and the unknown resultant.", w=240, h=200)),
+        STEP("draw", "Draw the heading across and the current along the river, tip to tail.", P(196, [box(20, 14, 280, 168, 1), ln([[20, 14], [300, 14]], 4, 4), ln([[20, 182], [300, 182]], 4, 4), ar(120, 16, 120, 160, 1, label="2.4 m/s", at="mid"), ar(120, 160, 180, 160, 2, label="1.0 m/s", at="end"), ar(120, 16, 180, 160, 3, label="?", at="mid", side="right"), ic('rowboat', 120, 22, 40, rot=90, mid=True)],
+            "A boat on a river with its 2.4 m/s heading across, the 1.0 m/s current from its tip, and the unknown resultant.", W=320)),
         STEP("choose", "Crossing time $= 60 \\div 2.4$; downstream drift $=$ current $\\times$ time; ground speed by Pythagoras."),
         STEP("solve", "$t = 60 \\div 2.4 = 25$ s. Drift $= 1.0 \\times 25 = 25$ m downstream. Speed $= \\sqrt{2.4^2 + 1.0^2} = \\sqrt{6.76} = 2.6$ m/s."),
         STEP("check", "Distance over the ground $= 2.6 \\times 25 = 65$ m, and $\\sqrt{60^2 + 25^2} = 65$ m. The two ways agree.")],
        "25 s; 25 m downstream; 2.6 m/s", slip="Thinking the current makes the crossing take longer. It only carries the boat sideways."),
     WX("A moving walkway", "At an airport, a walkway 50 m long moves at 1.2 m/s. Meena walks along it at 1.3 m/s relative to the walkway. How long does she take to reach the end?",
        [STEP("plan", "Find her velocity relative to the ground, then the time for 50 m."),
-        STEP("draw", "Her velocity relative to the walkway and the walkway's velocity point the same way.", DIAG([-1, -0.8, 13, 2.6], [
-            dict(box=[0, 0, 12, 0.5], c=4, fill=True), arrow([1, 1.1], [6.2, 1.1], "1.2 m/s walkway", c=2, at="mid"), arrow([6.2, 1.1], [11.8, 1.1], "1.3 m/s walking", c=1, at="mid")],
-            "A walkway with two arrows end to end, both pointing right: 1.2 m/s for the walkway and 1.3 m/s for Meena's walking.", w=320, h=100)),
+        STEP("draw", "Her velocity relative to the walkway and the walkway's velocity point the same way.", P(108, [box(10, 8, 320, 12, 4), circ(18, 14, 6, 4), circ(322, 14, 6, 4), ic('walker', 40, 21, 30, 1), ar(70, 46, 194, 46, 2, label="1.2 m/s walkway", at="mid"), ar(194, 46, 328, 46, 1, label="1.3 m/s walking", at="mid")],
+            "Meena on a moving walkway, with two arrows end to end, both pointing right: 1.2 m/s for the walkway and 1.3 m/s for her walking.")),
         STEP("choose", "Same direction, so the velocities add: $v = 1.2 + 1.3$. Then $t = 50 \\div v$."),
         STEP("solve", "$v = 2.5$ m/s relative to the ground, so $t = 50 \\div 2.5 = 20$ s."),
         STEP("check", "Walking on the floor at 1.3 m/s would take $50 \\div 1.3 \\approx 38$ s, so the walkway nearly halves the time. Sensible.")],

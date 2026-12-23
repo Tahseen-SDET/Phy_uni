@@ -41,7 +41,116 @@
   ],
   "hook": {
     "question": "You and a friend, each 60 kg, stand 1 m apart. Do you attract each other gravitationally? If so, roughly how strong is the pull?",
-    "reveal": "Yes, but the pull is only about 2.4 × 10⁻⁷ N, about the weight of one small grain of sand. Earth pulls each of you with nearly 600 N, because Earth's mass is enormous. This week: the law behind both pulls, and the difference between your mass and your weight."
+    "reveal": "Yes, but the pull is only about 2.4 × 10⁻⁷ N, about the weight of one small grain of sand. Earth pulls each of you with nearly 600 N, because Earth's mass is enormous. This week: the law behind both pulls, and the difference between your mass and your weight.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "person",
+          "at": [
+            100,
+            9
+          ],
+          "w": 44,
+          "c": 1
+        },
+        {
+          "icon": "girl",
+          "at": [
+            240,
+            9
+          ],
+          "w": 48,
+          "c": 2
+        },
+        {
+          "text": "60 kg",
+          "at": [
+            60,
+            60
+          ],
+          "c": 1,
+          "anchor": "end"
+        },
+        {
+          "text": "60 kg",
+          "at": [
+            284,
+            60
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "arrow": [
+            [
+              170.0,
+              122.0
+            ],
+            [
+              100,
+              122
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              170.0,
+              122.0
+            ],
+            [
+              240,
+              122
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "1 m",
+          "at": [
+            170.0,
+            106.0
+          ],
+          "c": 3
+        },
+        {
+          "text": "?",
+          "at": [
+            170,
+            48
+          ],
+          "c": 4,
+          "size": 20
+        }
+      ],
+      "alt": "Two friends, each of mass 60 kg, stand 1 m apart.",
+      "w": 360,
+      "h": 150
+    }
   },
   "coreIdea": "Every mass attracts every other mass. **Newton's law of gravitation** gives the size of the pull: $F = Gm_1m_2/r^2$, where $r$ is the distance between the centres and $G$ is tiny. The force follows an **inverse-square law**: twice as far, a quarter of the pull. A planet's **gravitational field strength** $g = GM/r^2$ is its pull on each kilogram, 9.8 N/kg at Earth's surface. **Mass** is the amount of matter, in kg, the same everywhere; **weight** $W = mg$ is a force, in N, and changes from world to world.",
   "explanation": [
@@ -89,94 +198,90 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -1.6,
-          -1.75,
-          7.2,
-          1.5
+          0,
+          0,
+          340,
+          126
         ],
         "items": [
           {
-            "circle": [
-              0,
-              0,
-              1.1
+            "icon": "earth",
+            "at": [
+              62,
+              78
             ],
+            "w": 88,
             "c": 1,
-            "fill": true
+            "mid": true
           },
           {
-            "circle": [
-              6,
-              0,
-              0.6
+            "icon": "moon",
+            "at": [
+              288,
+              78
             ],
-            "c": 2,
-            "fill": true
+            "w": 46,
+            "c": 1,
+            "mid": true
           },
           {
             "text": "m₁",
             "at": [
-              0,
-              0.35
+              62,
+              126
             ],
             "c": 1
           },
           {
             "text": "m₂",
             "at": [
-              6,
-              0.95
+              288,
+              108
             ],
-            "c": 2
+            "c": 4
           },
           {
             "arrow": [
               [
-                1.15,
-                0
+                108,
+                78
               ],
               [
-                2.6,
-                0
+                172,
+                78
+              ]
+            ],
+            "c": 3,
+            "w": 3,
+            "label": "F",
+            "at": "mid"
+          },
+          {
+            "arrow": [
+              [
+                263,
+                78
+              ],
+              [
+                199,
+                78
               ]
             ],
             "c": 3,
             "w": 3,
             "label": "F",
             "at": "mid",
-            "dy": 2
+            "side": "right"
           },
           {
             "arrow": [
               [
-                5.35,
-                0
+                175.0,
+                18.0
               ],
               [
-                3.9,
-                0
-              ]
-            ],
-            "c": 3,
-            "w": 3
-          },
-          {
-            "text": "F",
-            "at": [
-              4.62,
-              0.32
-            ],
-            "c": 3
-          },
-          {
-            "arrow": [
-              [
-                3,
-                -1.35
-              ],
-              [
-                0,
-                -1.35
+                62,
+                18
               ]
             ],
             "c": 4,
@@ -185,12 +290,12 @@
           {
             "arrow": [
               [
-                3,
-                -1.35
+                175.0,
+                18.0
               ],
               [
-                6,
-                -1.35
+                288,
+                18
               ]
             ],
             "c": 4,
@@ -199,16 +304,16 @@
           {
             "text": "r",
             "at": [
-              3,
-              -1.05
+              175.0,
+              3.0
             ],
             "c": 4
           }
         ],
         "alt": "Two spheres, a large one of mass m1 and a small one of mass m2, pulling on each other with equal arrows labelled F. A double arrow marked r runs from the centre of one to the centre of the other.",
         "caption": "Equal and opposite pulls; r is measured from centre to centre.",
-        "w": 330,
-        "h": 130
+        "w": 360,
+        "h": 146
       }
     },
     {
@@ -301,15 +406,6 @@
           3.1
         ],
         "items": [
-          {
-            "circle": [
-              0,
-              0,
-              1
-            ],
-            "c": 1,
-            "fill": true
-          },
           {
             "arrow": [
               [
@@ -423,15 +519,16 @@
             "w": 2
           },
           {
-            "text": "Earth",
+            "icon": "earth",
             "at": [
               0,
-              -0.1
+              0
             ],
-            "c": 1
+            "w": 2,
+            "mid": true
           }
         ],
-        "alt": "Earth drawn as a circle with eight straight arrows around it, all pointing in towards its centre. The arrows are close together near the surface and further apart away from it.",
+        "alt": "Earth with eight straight arrows around it, all pointing in towards its centre. The arrows are close together near the surface and further apart away from it.",
         "caption": "Earth's gravitational field: every arrow points to the centre, and they spread out as the field weakens.",
         "w": 300,
         "h": 200
@@ -609,52 +706,57 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -1.3,
-              -1.75,
-              3.0,
-              1.2
+              0,
+              0,
+              280,
+              150
             ],
             "items": [
               {
-                "circle": [
-                  0,
-                  0,
-                  1
+                "icon": "earth",
+                "at": [
+                  90,
+                  90
                 ],
+                "w": 112,
                 "c": 1,
-                "fill": true
+                "mid": true
               },
               {
                 "dot": [
-                  0,
-                  0
+                  90,
+                  90
                 ],
-                "c": 4
+                "c": 4,
+                "r": 4.5
               },
               {
-                "dot": [
-                  2,
-                  0
+                "icon": "satellite",
+                "at": [
+                  202,
+                  90
                 ],
-                "c": 2
+                "w": 46,
+                "c": 1,
+                "mid": true
               },
               {
                 "text": "satellite",
                 "at": [
-                  2.1,
-                  0.35
+                  202,
+                  112
                 ],
                 "c": 2
               },
               {
                 "arrow": [
                   [
-                    0.5,
-                    -1.3
+                    118.0,
+                    18.0
                   ],
                   [
-                    0,
-                    -1.3
+                    90,
+                    18
                   ]
                 ],
                 "c": 4,
@@ -663,64 +765,64 @@
               {
                 "arrow": [
                   [
-                    0.5,
-                    -1.3
+                    118.0,
+                    18.0
                   ],
                   [
-                    1,
-                    -1.3
+                    146,
+                    18
                   ]
                 ],
                 "c": 4,
-                "w": 2
-              },
-              {
-                "arrow": [
-                  [
-                    1.5,
-                    -1.3
-                  ],
-                  [
-                    1,
-                    -1.3
-                  ]
-                ],
-                "c": 3,
-                "w": 2
-              },
-              {
-                "arrow": [
-                  [
-                    1.5,
-                    -1.3
-                  ],
-                  [
-                    2,
-                    -1.3
-                  ]
-                ],
-                "c": 3,
                 "w": 2
               },
               {
                 "text": "R",
                 "at": [
-                  0.5,
-                  -1.55
+                  118.0,
+                  3.0
                 ],
                 "c": 4
               },
               {
+                "arrow": [
+                  [
+                    174.0,
+                    18.0
+                  ],
+                  [
+                    146,
+                    18
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    174.0,
+                    18.0
+                  ],
+                  [
+                    202,
+                    18
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
                 "text": "R",
                 "at": [
-                  1.5,
-                  -1.55
+                  174.0,
+                  3.0
                 ],
                 "c": 3
               }
             ],
             "alt": "Earth with a satellite one Earth radius above its surface. The distance from the centre to the ground is R, and from the ground to the satellite another R.",
-            "w": 250,
+            "w": 300,
             "h": 170
           }
         },
@@ -1475,7 +1577,85 @@
         "$6.67 \\times 10^{-11} \\times 2.5 \\times 10^{15}/(4.0 \\times 10^4)$.",
         "About 4.2 N."
       ],
-      "solution": "$F \\approx 4.2$ N: less than the weight of a bag of rice."
+      "solution": "$F \\approx 4.2$ N: less than the weight of a bag of rice.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          84
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              340,
+              18
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "icon": "ship",
+            "at": [
+              70,
+              12
+            ],
+            "w": 110,
+            "c": 1
+          },
+          {
+            "icon": "ship",
+            "at": [
+              270,
+              12
+            ],
+            "w": 110,
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                170.0,
+                74.0
+              ],
+              [
+                70,
+                74
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                170.0,
+                74.0
+              ],
+              [
+                270,
+                74
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "200 m, centre to centre",
+            "at": [
+              170.0,
+              58.0
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two ships afloat with their centres 200 m apart.",
+        "w": 360,
+        "h": 104
+      }
     },
     {
       "id": "g9-w13-e2",
@@ -1683,7 +1863,133 @@
         1.56,
         17
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        104
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              10,
+              8
+            ],
+            [
+              330,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "torch",
+          "at": [
+            60,
+            24
+          ],
+          "w": 64,
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              92,
+              34
+            ],
+            [
+              240,
+              60
+            ]
+          ],
+          "c": 2,
+          "w": 1.2
+        },
+        {
+          "line": [
+            [
+              92,
+              34
+            ],
+            [
+              240,
+              10
+            ]
+          ],
+          "c": 2,
+          "w": 1.2
+        },
+        {
+          "icon": "phone",
+          "at": [
+            252,
+            11
+          ],
+          "w": 30,
+          "c": 1
+        },
+        {
+          "text": "light meter",
+          "at": [
+            288,
+            72
+          ],
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              166.0,
+              86.0
+            ],
+            [
+              92,
+              86
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              166.0,
+              86.0
+            ],
+            [
+              240,
+              86
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "0.20 m to 0.80 m",
+          "at": [
+            166.0,
+            94.0
+          ],
+          "c": 3
+        },
+        {
+          "text": "small lamp",
+          "at": [
+            50,
+            56
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A small lamp shines at a phone used as a light meter, 0.20 m to 0.80 m away, in a dark room.",
+      "w": 360,
+      "h": 124
+    }
   },
   "vocabulary": [
     [

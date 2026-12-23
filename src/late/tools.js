@@ -4,6 +4,7 @@
 import { TRACES, STILL } from './traces.js';
 import { SAY } from './describe.js';
 import { values, fmt, ticks } from './frame.js';
+import { inkFor } from './dark.js';
 import { watchHtml, watchClick, watchReset, WATCHED } from './stopwatch.js';
 
 const RATES = [[1, 'normal'], [0.5, '½ speed'], [0.25, '¼ speed']];
@@ -95,7 +96,7 @@ function graphCanvas() {
   const c = q('#simGraph'); if (!c || !c.clientWidth) return null;
   const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, h = 230;
   if (c.width !== Math.round(w * dpr) || c.height !== h * dpr) { c.width = Math.round(w * dpr); c.height = h * dpr; }
-  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = 'round'; g.lineCap = 'round'; rect(g, 0, 0, w, h, '#fbfdff');
+  const g = c.getContext('2d'); inkFor(g); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = 'round'; g.lineCap = 'round'; rect(g, 0, 0, w, h, '#fbfdff');
   return { g, w, h };
 }
 function frameAxes(G, xs, lo, hi, xl, yl) {

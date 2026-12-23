@@ -5,23 +5,7 @@ review's fixes: the energy model's part in the week is now its energy loss, read
 time, so power itself is worked on paper); the judge task no longer repeats a misconception; an exit question for
 every outcome; and level-3 problems on every day. Unit 6's mixed set belongs to A6 (week 21), written in stage 4d."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, arrow, gl, ic, stairs, text, tx
 
 MORE_ENERGY = "A more powerful appliance always uses more energy."
 SAME_THING = "Power and energy are the same thing."
@@ -38,13 +22,10 @@ W12 = pack2(12, sim="motor", covers=["en.power", "en.efficiency"], prereq=["en.w
   chapter=[
     SEC("Power: how fast work is done",
         "Two machines can do the same work, but one may do it faster. **Power** is the rate of doing work: $P = W/t$, the work done divided by the time taken. Its unit is the **watt** (W): 1 W is 1 joule each second. A student who climbs 3 m in 4 s does the same work as one who takes 12 s, but with three times the power. Large powers are given in **kilowatts** (kW): 1 kW = 1000 W.",
-        figure=DIAG([-0.6, -0.6, 9.6, 3.6], [
-            dict(line=[[0, 0], [9.2, 0]], c=4, w=2), dict(line=[[0, 3], [9.2, 3]], c=4, dash=True),
-            dict(line=[[0.4, 0], [0.4, 0.75], [1.0, 0.75], [1.0, 1.5], [1.6, 1.5], [1.6, 2.25], [2.2, 2.25], [2.2, 3]], c=2, w=3), text("walks: 12 s", [2.6, 1.2], c=2, anchor="start"),
-            dict(line=[[5.4, 0], [5.4, 0.75], [6.0, 0.75], [6.0, 1.5], [6.6, 1.5], [6.6, 2.25], [7.2, 2.25], [7.2, 3]], c=1, w=3), text("runs: 4 s", [7.6, 1.2], c=1, anchor="start"),
-            text("same height, same work", [4.6, 3.35], c=4)],
+        figure=P(158, [gl(), dict(line=[[0, 108], [340, 108]], c=4, w=1.6, dash=True), tx("same height, same work", 170, 146, 4), stairs(10, 8, 5, 20, 20, 2), ic('walker', 60, 68, 26, 2), tx("walks: 12 s", 118, 40, 2, 'start'),
+            stairs(200, 8, 5, 20, 20, 1), ic('runner', 252, 68, 32, 1), tx("runs: 4 s", 304, 40, 1, 'start')],
             "Two identical flights of stairs up to the same height. One climber walks up in 12 s, the other runs up in 4 s.",
-            caption="The same work done: in a third of the time, it takes three times the power.", w=320, h=150, stretch=True)),
+            "The same work done: in a third of the time, it takes three times the power.", W=360)),
     SEC("Average power",
         "Power often changes from moment to moment: a cyclist pushes harder uphill than on the flat. The **average power** is the total work done divided by the total time. A pump that lifts 120 kg of water through 15 m every minute does $120 \\times 9.8 \\times 15 = 17\\,640$ J of work each 60 s, so its average power is about 290 W. A fit person can keep up about 100 W for hours, and reach over 1 kW for a few seconds. A car engine delivers tens of kilowatts, and a large power station about a thousand megawatts. The same idea works for any machine: measure the work it does, measure the time, and divide."),
     SEC("Kilowatts and kilowatt hours",

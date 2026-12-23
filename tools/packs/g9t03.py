@@ -4,7 +4,7 @@ scales, best-fit lines, gradients from a large triangle, intercepts, reading bet
 a curve (T^2 against l). It comes back to week 1's lamp and shadow, this time to graph it. Examples come from biology and
 chemistry too. A week about graphs, so it sets its own mix (focus), as C3 does."""
 from lib import *
-from draw import arrow, text, set_topics
+from draw import arrow, set_topics, text
 
 DOTS = "A best-fit line must go through every point."
 ORIGIN = "A best-fit line must always start at the origin."
@@ -26,7 +26,7 @@ def _straight():
                 "The square of the period against length for the same pendulum. The points now lie on a straight line through the origin.",
                 caption="The same readings with T² up the side: a straight line through the origin.", w=300, h=170)
 
-T3 = pack2("T3", sim="shadow", covers=["prac.graph-analysis"], prereq=["math.graphs", "math.gradient"], focus="graphs and data",
+T3 = pack2("T3", sim="readings", covers=["prac.graph-analysis"], prereq=["math.graphs", "math.gradient"], focus="graphs and data",
   outcomes=["I can draw up a results table with a quantity and a unit in every heading, and the same number of decimal places down a column.",
             "I can plot a graph with sensible scales, draw a best-fit line and spot an anomaly.",
             "I can find a gradient and an intercept, with their units, and use a graph to read between and beyond its points.",
@@ -169,12 +169,12 @@ T3 = pack2("T3", sim="shadow", covers=["prac.graph-analysis"], prereq=["math.gra
       ["Gradient $= (19 - 7)/(6 - 2) = 3$.", "From $x = 6$ to $x = 10$ is 4 more.", "$y$ rises by $4 \\times 3 = 12$.", "$19 + 12 = 31$."],
       "Gradient 3, so $19 + 4 \\times 3 = 31$. The intercept is 1: $y = 3x + 1$."), ch=True),
     # ---- Day 3: patterns, and the shadow model ----
-    MODEL(N(1, "o4", "Set the lamp-to-object distance to 27 cm. Read the shadow for an object 4 cm tall, then 8 cm. How tall is the shadow of the 8 cm object?", 20, "cm", "8*67.5/27",
-      ["Set the distance first, then the height.", "4 cm gives a 10 cm shadow.", "Twice the height gives twice the shadow.", "20 cm: the shadow is proportional to the object's height."],
-      "10 cm, then 20 cm: double the height, double the shadow.")),
-    MODEL(N(2, "o3", "Set the distance to 30 cm. Read the shadow's height for objects 4 cm and 12 cm tall. What would be the gradient of a graph of shadow height against object height?", 2.25, "", "(12*67.5/30-4*67.5/30)/(12-4)",
-      ["Read the shadows: 9.0 cm and 27.0 cm.", "Rise $= 27.0 - 9.0 = 18$ cm.", "Run $= 12 - 4 = 8$ cm.", "$18/8 = 2.25$, with no unit: cm ÷ cm."],
-      "$18/8 = 2.25$: every shadow is 2.25 times as tall as its object.")),
+    MODEL(N(1, "o4", "Set the distance to 27 cm and the reading error to 0. Wait for the line, and read its gradient. How tall is the shadow of an 8 cm object?", 20, "cm", "8*67.5/27",
+      ["The gradient is 2.5.", "Every shadow is 2.5 times as tall as its object.", "$2.5 \\times 8$.", "20 cm. Check it against the point at 8 cm."],
+      "The gradient is 2.5, so the shadow is $2.5 \\times 8 = 20$ cm tall.")),
+    MODEL(N(2, "o3", "Set the distance to 30 cm and keep the reading error at 0. The triangle's run is 6 cm. What is its rise? Check it with the gradient.", 13.5, "cm", "6*67.5/30",
+      ["Read the gradient: 2.25.", "Gradient = rise ÷ run.", "Rise $= 2.25 \\times 6$.", "13.5 cm, as the triangle shows."],
+      "Rise = gradient × run $= 2.25 \\times 6 = 13.5$ cm. Now raise the reading error: the points scatter, but the gradient hardly changes.")),
     D(3, K(2, "o4", "The object's height stays the same. Which graph shows how its shadow's height depends on its distance from the lamp?", "shadow height (up) against distance (across)",
       ["falling-curve", "falling-line", "through-origin", "flat"], "falling-curve", "Correct. Doubling the distance halves the shadow, again and again: a falling curve.",
       {"falling-line": "A straight line would reach zero at some distance, but the shadow only halves each time the distance doubles.", "through-origin": "The shadow gets smaller with distance, not bigger.", "flat": "The distance does matter."},
@@ -246,10 +246,10 @@ T3 = pack2("T3", sim="shadow", covers=["prac.graph-analysis"], prereq=["math.gra
       ["What happens to $y$ when $x$ doubles?", "It halves.", "Work out $x \\times y$.", "Always 40: inversely proportional."],
       "$x \\times y$ is always 40: inversely proportional.")],
   prediction=PRED("distance",
-    "Imagine measuring the shadows of objects of many heights and plotting shadow height (up) against object height (across). You will move the objects from 19 cm to 38 cm from the lamp and draw the graph again.",
-    "At 19 cm from the lamp every shadow is about 3.6 times as tall as its object; at 38 cm it is only about 1.8 times as tall. That number is the gradient of the graph. Both graphs are straight lines through the origin, but the second is only half as steep.",
-    look="A lamp casts an object's shadow on a screen. At one distance, a taller object casts a taller shadow in proportion, so a graph of shadow height against object height is a straight line. The reading under the model shows its gradient.",
-    output="grad", frm=19, to=38,
+    "You measure the shadows of six objects, 2 cm to 12 cm tall, and plot shadow height (up) against object height (across). Then you move the objects from 19 cm to 38 cm from the lamp and do it all again.",
+    "At 19 cm from the lamp every shadow is about 3.6 times as tall as its object; at 38 cm it is only about 1.8 times as tall. That number is the gradient of the best-fit line. Both graphs are straight lines through the origin, but the second is only half as steep. The points don't sit exactly on either line, because every reading has a small error.",
+    look="Six objects take turns in front of a lamp. Each one's shadow is measured and plotted as a point, with a short bar showing how far out the reading could be. Then the best-fit line is drawn, with a triangle to find its gradient.",
+    frm=19, to=38,
     caption="Further from the lamp, each shadow is a smaller multiple of its object: a less steep line."),
   inv=INV("How does a pendulum's period depend on its length?",
           "Length (m), from the support to the centre of the bob: 0.20 to 1.00 m", "Period (s): the time for 20 complete swings ÷ 20",

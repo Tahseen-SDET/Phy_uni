@@ -42,7 +42,65 @@
   ],
   "hook": {
     "question": "A steel ship weighs thousands of tonnes and floats. A steel nail sinks. What's the difference?",
-    "reveal": "The ship's hollow shape displaces a huge volume of water. Upthrust equals the weight of the water displaced, and the ship sinks only until it has pushed aside its own weight of water."
+    "reveal": "The ship's hollow shape displaces a huge volume of water. Upthrust equals the weight of the water displaced, and the ship sinks only until it has pushed aside its own weight of water.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            8,
+            340,
+            70
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "icon": "ship",
+          "at": [
+            110,
+            52
+          ],
+          "w": 140,
+          "c": 2
+        },
+        {
+          "icon": "nail",
+          "at": [
+            280,
+            9
+          ],
+          "w": 12,
+          "c": 1
+        },
+        {
+          "text": "thousands of tonnes",
+          "at": [
+            110,
+            124
+          ],
+          "c": 2
+        },
+        {
+          "text": "a few grams",
+          "at": [
+            280,
+            92
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A huge steel ship floats on the sea while a small steel nail lies on the bottom.",
+      "w": 360,
+      "h": 150
+    }
   },
   "coreIdea": "Pressure in a liquid increases with depth: $p = \\rho g h$. It depends only on depth and the liquid's density, not on the shape of the container, and it pushes equally in all directions.\n\n**Pascal's principle:** pressure applied to an enclosed liquid is passed on equally throughout it. In a hydraulic jack, a small force on a small piston creates a pressure that pushes on a large piston with a large force: $F_1/A_1 = F_2/A_2$.\n\n**Archimedes' principle:** an object in a fluid feels an upward force, the **upthrust**, equal to the weight of the fluid it displaces. An object floats if it can displace its own weight of fluid before it is completely submerged, which happens when its average density is less than the fluid's.",
   "explanation": [
@@ -91,7 +149,78 @@
         "$p = \\rho g h = 1000 \\times 9.8 \\times 10$.",
         "= 98 000 Pa."
       ],
-      "answer": "About 98 000 Pa: roughly one extra atmosphere"
+      "answer": "About 98 000 Pa: roughly one extra atmosphere",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              8,
+              300,
+              116
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "icon": "skydiver",
+            "at": [
+              120,
+              40
+            ],
+            "w": 76,
+            "c": 3,
+            "mid": true
+          },
+          {
+            "arrow": [
+              [
+                230.0,
+                82.0
+              ],
+              [
+                230,
+                40
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                230.0,
+                82.0
+              ],
+              [
+                230,
+                124
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "10 m",
+            "at": [
+              240.0,
+              78.0
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A diver 10 m below the surface of a lake.",
+        "w": 360,
+        "h": 160
+      }
     },
     {
       "title": "A hydraulic jack",
@@ -100,7 +229,120 @@
         "$F_2 = F_1 \\times A_2/A_1 = 200 \\times 100/2$.",
         "= 10 000 N."
       ],
-      "answer": "10 000 N"
+      "answer": "10 000 N",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "box": [
+              50,
+              20,
+              34,
+              56
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              230,
+              20,
+              86,
+              56
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              50,
+              14,
+              266,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                52,
+                76
+              ],
+              [
+                82,
+                76
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "line": [
+              [
+                232,
+                76
+              ],
+              [
+                314,
+                76
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "arrow": [
+              [
+                67,
+                122
+              ],
+              [
+                67,
+                82
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "200 N",
+            "at": "start"
+          },
+          {
+            "icon": "car",
+            "at": [
+              273,
+              80
+            ],
+            "w": 74,
+            "c": 2
+          },
+          {
+            "text": "2 cm²",
+            "at": [
+              24,
+              46
+            ],
+            "c": 1
+          },
+          {
+            "text": "100 cm²",
+            "at": [
+              196,
+              46
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A hydraulic jack: 200 N on a 2 square centimetre piston lifts a car on a 100 square centimetre piston.",
+        "w": 360,
+        "h": 150
+      }
     },
     {
       "title": "A stone under water",
@@ -347,7 +589,127 @@
         "4000 N.",
         "4000 N."
       ],
-      "solution": "4000 N."
+      "solution": "4000 N.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "box": [
+              50,
+              20,
+              40,
+              56
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              220,
+              20,
+              96,
+              56
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              50,
+              14,
+              266,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                52,
+                76
+              ],
+              [
+                88,
+                76
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "line": [
+              [
+                222,
+                76
+              ],
+              [
+                314,
+                76
+              ]
+            ],
+            "c": 4,
+            "w": 6
+          },
+          {
+            "arrow": [
+              [
+                70,
+                122
+              ],
+              [
+                70,
+                82
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "100 N",
+            "at": "start"
+          },
+          {
+            "arrow": [
+              [
+                268,
+                82
+              ],
+              [
+                268,
+                124
+              ]
+            ],
+            "c": 3,
+            "w": 3,
+            "label": "? N",
+            "at": "mid"
+          },
+          {
+            "text": "10 cm²",
+            "at": [
+              22,
+              46
+            ],
+            "c": 1
+          },
+          {
+            "text": "400 cm²",
+            "at": [
+              184,
+              46
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A hydraulic press with a 10 square centimetre input piston pushed with 100 N and a 400 square centimetre output piston.",
+        "w": 360,
+        "h": 150
+      }
     },
     {
       "id": "g9-w18-e3",
@@ -439,7 +801,194 @@
         "unit": "N"
       }
     ],
-    "analysis": "Fit a straight line through the origin. Archimedes' principle predicts a gradient of $\\rho g$ = 0.0098 N per cm³ for water. Is your gradient close?"
+    "analysis": "Fit a straight line through the origin. Archimedes' principle predicts a gradient of $\\rho g$ = 0.0098 N per cm³ for water. Is your gradient close?",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        180
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              60,
+              172
+            ],
+            [
+              200,
+              172
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "springbalance",
+          "at": [
+            134,
+            78
+          ],
+          "w": 22,
+          "c": 1
+        },
+        {
+          "box": [
+            116,
+            34,
+            32,
+            46
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "sealed can",
+          "at": [
+            182,
+            64
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "line": [
+            [
+              116,
+              42
+            ],
+            [
+              124,
+              42
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "line": [
+            [
+              116,
+              50
+            ],
+            [
+              124,
+              50
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "line": [
+            [
+              116,
+              58
+            ],
+            [
+              124,
+              58
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "line": [
+            [
+              116,
+              66
+            ],
+            [
+              124,
+              66
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "line": [
+            [
+              116,
+              74
+            ],
+            [
+              124,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "line": [
+            [
+              78,
+              60
+            ],
+            [
+              90,
+              6
+            ],
+            [
+              176,
+              6
+            ],
+            [
+              188,
+              60
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              81,
+              46
+            ],
+            [
+              90,
+              8
+            ],
+            [
+              176,
+              8
+            ],
+            [
+              185,
+              46
+            ]
+          ],
+          "c": 1
+        },
+        {
+          "text": "water",
+          "at": [
+            208,
+            24
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "text": "read the newton-meter",
+          "at": [
+            160,
+            130
+          ],
+          "c": 3,
+          "anchor": "start"
+        }
+      ],
+      "alt": "A sealed can hangs from a newton-meter and is lowered into a bucket of water, one mark at a time.",
+      "w": 360,
+      "h": 200
+    }
   },
   "vocabulary": [
     [
@@ -477,5 +1026,110 @@
   "puzzle": {
     "question": "An ice cube floats in a glass filled to the brim with water. When it melts, does the glass overflow? What if the ice cube had a small stone frozen inside it?",
     "approach": "Floating ice displaces exactly its own weight of water. When it melts, it becomes exactly that much water, which fills the space it displaced, so the level stays the same: no overflow. With a stone inside, the floating ice displaced water equal to the weight of ice plus stone. After melting, the stone sinks and displaces only its own volume, which is less water than its weight's worth (it's denser than water), so the level falls slightly."
+  },
+  "picture": {
+    "type": "diagram",
+    "view": [
+      0,
+      0,
+      340,
+      150
+    ],
+    "items": [
+      {
+        "box": [
+          20,
+          8,
+          300,
+          84
+        ],
+        "c": 1,
+        "fill": true
+      },
+      {
+        "box": [
+          120,
+          50,
+          100,
+          62
+        ],
+        "c": 2,
+        "fill": true
+      },
+      {
+        "arrow": [
+          [
+            150,
+            80
+          ],
+          [
+            150,
+            18
+          ]
+        ],
+        "c": 2,
+        "w": 3.5
+      },
+      {
+        "text": "weight",
+        "at": [
+          160,
+          26
+        ],
+        "c": 2,
+        "anchor": "start"
+      },
+      {
+        "arrow": [
+          [
+            190,
+            80
+          ],
+          [
+            190,
+            142
+          ]
+        ],
+        "c": 1,
+        "w": 3.5,
+        "label": "upthrust",
+        "at": "end"
+      },
+      {
+        "text": "water",
+        "at": [
+          70,
+          64
+        ],
+        "c": 1
+      },
+      {
+        "text": "pushed aside",
+        "at": [
+          70,
+          48
+        ],
+        "c": 1
+      },
+      {
+        "line": [
+          [
+            120,
+            92
+          ],
+          [
+            220,
+            92
+          ]
+        ],
+        "c": 1,
+        "w": 1.6,
+        "dash": true
+      }
+    ],
+    "alt": "A floating block with equal arrows: its weight down and the upthrust up. The upthrust is the weight of the water pushed aside.",
+    "caption": "It sinks until the upthrust equals its weight.",
+    "w": 360,
+    "h": 170
   }
 }

@@ -3,8 +3,8 @@ standard). Its id is the slot's code: g9-t2. ICSE 9 Unit 1 and IGCSE 1.1. Least 
 error; reading vernier callipers and a screw gauge, with explorable scales (gauges.py); and timing a pendulum well. The
 Day 3 model is the pendulum. ICSE's simple pendulum, with g from an l-T^2 graph, is the Additional section."""
 from lib import *
-from draw import arrow, text, set_topics
-from gauges import vernier, vernier_explore, screw, screw_explore, callipers
+from draw import arrow, set_topics, text
+from gauges import vernier, vernier_explore, screw, screw_explore, callipers, whole_screw
 
 DIGITS = "A reading is as accurate as the smallest digit the instrument shows."
 ZERO = "You can get rid of a zero error by taking more readings."
@@ -25,7 +25,8 @@ T2 = pack2("T2", sim="pendulum", covers=["meth.instruments"], prereq=["meth.unit
   core="An instrument's **least count** is the smallest amount its scale can show: 1 mm for a ruler, 0.1 mm for vernier callipers and 0.01 mm for a screw gauge. To read a vernier, add the main scale to the vernier mark that lines up; to read a screw gauge, add the sleeve to the thimble. Check for a **zero error** first, and subtract it from every reading. To measure something small, such as one swing's time, measure many and divide.",
   chapter=[
     SEC("Least count, parallax and zero error",
-        "The **least count** of an instrument is the value of its smallest division. If a scale has 10 divisions between 20 mL and 40 mL, each is worth 2 mL. When the divisions are wide enough, read to the nearest *half* division. Look straight at the mark: from an angle the reading shifts, which is called **parallax** error. And check what the instrument reads when it should read zero. A balance that shows 2 g with nothing on it has a **zero error** of +2 g, and every reading is 2 g too big. Repeating won't help; subtracting the zero error will."),
+        "The **least count** of an instrument is the value of its smallest division. If a scale has 10 divisions between 20 mL and 40 mL, each is worth 2 mL. When the divisions are wide enough, read to the nearest *half* division. Look straight at the mark: from an angle the reading shifts, which is called **parallax** error. And check what the instrument reads when it should read zero. A balance that shows 2 g with nothing on it has a **zero error** of +2 g, and every reading is 2 g too big. Repeating won't help; subtracting the zero error will.",
+        figure=vernier(0.03, "Jaws closed, but this vernier's 0 is not at 0. Mark 3 lines up: a zero error of +0.03 cm.", mark=True)),
     SEC("Vernier callipers",
         "Callipers hold an object between their **outer jaws**. The smaller **inner jaws** open out to measure the inside of a tube, and the **depth rod** measures how deep a hole is. A second scale, the **vernier**, slides along the main scale and measures fractions of a millimetre. On a common type, 10 vernier divisions are as long as 9 mm, so each is 0.1 mm shorter than a main-scale division. The least count is that difference: 0.1 mm, or 0.01 cm.",
         figure=callipers("The outer jaws grip the object; the vernier slides along the main scale.")),
@@ -34,6 +35,7 @@ T2 = pack2("T2", sim="pendulum", covers=["meth.instruments"], prereq=["meth.unit
         explore=vernier_explore("Read a vernier", "Slide the jaws open. The arrow shows which vernier mark lines up; try to read the scale before you look at the numbers.")),
     SEC("The screw gauge",
         "A **screw gauge**, or micrometer, turns a screw to close a small gap. One full turn of its **thimble** moves the screw 0.5 mm, and the thimble's edge has 50 divisions, so each is worth $0.5/50 = 0.01$ mm. Read the **sleeve** first, *including any half-millimetre mark that shows* below the line. Then add the thimble division on the line. Turn it gently with the small ratchet at the end until it clicks, so that you never squash the object.",
+        figure=whole_screw("Turning the thimble moves the spindle. The next picture enlarges the sleeve and thimble."),
         explore=screw_explore("Read a screw gauge", "Open the gap slowly and watch: after 50 thimble divisions the next half-millimetre mark appears.")),
     SEC("Timing a pendulum",
         "A stopwatch may show hundredths of a second, but you can't press the button that precisely: your reaction time is about 0.2 s. So don't time one swing. Time 20 and divide by 20, and the error in each swing becomes 20 times smaller. One **complete swing** is there *and* back. Start and stop as the bob passes its lowest point, where it moves fastest and is easiest to time. Do it three times, and take the mean.")],
@@ -205,7 +207,7 @@ T2 = pack2("T2", sim="pendulum", covers=["meth.instruments"], prereq=["meth.unit
   prediction=PRED("length",
     "Gravity stays at 9.8 m/s². You will make the pendulum twice as long, from 0.70 m to 1.40 m, and time ten complete swings.",
     "A longer pendulum swings more slowly, so ten swings take longer: 23.7 s instead of 16.8 s. But twice the length doesn't take twice the time: it is only about 1.4 times as long. Timing ten swings instead of one makes a difference like this easy to measure, because your reaction time is shared between ten swings.",
-    look="A pendulum swings to and fro. The pill shows its period: the time for one complete swing, there and back. You can time it yourself with the stopwatch under the model: try one swing, then ten.",
+    look="A pendulum swings to and fro. The pill shows its period: the time for one complete swing, there and back. Time it yourself with the stopwatch under the model: try one swing, then ten. The box in the picture counts the time and the swings, so you can check.",
     output="ten", frm=0.7, to=1.4,
     caption="A longer pendulum takes longer to swing, but twice the length isn't twice the time."),
   inv=INV("How thick is one sheet of paper?",

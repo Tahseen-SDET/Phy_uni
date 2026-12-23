@@ -6,26 +6,9 @@ The review's fixes: the animation now bunches its particles at compressions and 
 them; the week has level-3 problems; the exit check mixes levels and tests o4. Measuring the speed of sound outdoors
 is the Additional section (IGCSE 3.4; ICSE 9 Sound)."""
 from lib import *
+from draw import P, arrow, dim, gl, ic, ln, text
 
 V = "Take the speed of sound in air as 340 m/s."
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if w: d["w"] = w
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
 
 def _dots():
     # Three rows of air particles in a sound wave: displacement 0.3 sin(2πx/3), so compressions sit at x = 1.5, 4.5, 7.5.
@@ -110,13 +93,8 @@ W22 = pack2(22, sim="sound", covers=["snd.characteristics", "wave.speed"], prere
        "$2.0 \\times 10^{-5}$ s; about 7 mm"),
     WX("How far is the storm?", "You see lightning and hear the thunder 3.0 s later. How far away was the strike? " + V,
        [STEP("plan", "Light arrives almost at once, so the delay is the sound's travel time."),
-        STEP("draw", "Mark the strike, you, and the unknown distance.", DIAG([-0.6, -1.15, 7.0, 3.2], [
-            dict(line=[[0.6, 3.0], [0.1, 1.9], [0.7, 1.9], [0.2, 0.6]], c=3, w=3),
-            dict(circle=[6.2, 1.6, 0.25], c=4), dict(line=[[6.2, 1.35], [6.2, 0.55]], c=4, w=2),
-            dict(line=[[6.2, 0.55], [5.95, 0]], c=4, w=2), dict(line=[[6.2, 0.55], [6.45, 0]], c=4, w=2),
-            dict(line=[[-0.4, 0], [6.8, 0]], c=4, w=1),
-            arrow([0.6, -0.35], [5.9, -0.35], "d = ?", c=2, at="mid", dy=26, w=2)],
-            "Lightning striking the ground on the left, and a person standing on the right, with an arrow marking the distance d between them.", w=280, h=150)),
+        STEP("draw", "Mark the strike, you, and the unknown distance.", P(150, [gl(), ic('cloud', 56, 104, 92), ln([[60, 104], [44, 66], [62, 66], [48, 14]], 3, 3.5), ic('girl', 306, 9, 32, 2), dim(48, 40, 306, 40, "d = ?", 0, 8, 2)],
+            "Lightning striking the ground under a cloud on the left, and a girl standing on the right, with an arrow marking the distance d between them.")),
         STEP("choose", "$d = vt$ with $v = 340$ m/s and $t = 3.0$ s."),
         STEP("solve", "$d = 340 \\times 3.0 = 1020$ m, about 1 km."),
         STEP("check", "A rule of thumb: every 3 seconds of delay is about a kilometre.")],

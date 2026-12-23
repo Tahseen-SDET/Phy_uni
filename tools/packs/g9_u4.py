@@ -63,7 +63,7 @@ W14 = pack(14, sim="projectile", covers=["grav.field", "kin.freefall"], prereq=[
   prediction=PRED("gravity",
     "The launch angle and speed stay fixed. You will make gravity stronger, as if moving to another world.",
     "Stronger gravity gives a bigger downward acceleration, so the ball's upward velocity is used up sooner and it falls back faster. The time in the air is inversely proportional to $g$: it drops from about 2.9 s to 1.8 s. On the Moon ($g = 1.6$ m/s²) the same throw would stay up for about 18 s.",
-    look="A ball is launched at 45° and 20 m/s, with no air resistance. The orange arrow is gravity's pull. The pills show the range and the highest point; the reading under the model shows the time the ball spends in the air.",
+    look="A ball is launched at 45° and 20 m/s, with no air resistance. The orange arrow is gravity's pull. The pills show the range, the highest point and the time the ball spends in the air; the graph shows its height all the way.",
     output="time",
     frm=9.8, to=16,
     caption="With no air resistance, everything falls with the same acceleration g. Stronger g, shorter flight."),

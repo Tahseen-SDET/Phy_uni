@@ -4,23 +4,7 @@ F = ma, weight = mg and the third law, with free-body diagram problems throughou
 experiment 12, two spring balances pulling on each other. The review's fixes: the third-law explanation problem uses
 a new situation instead of re-asking the hook, and no part of one problem gives away another's answer."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, gl, ic, text, tx
 
 PAIRS_CANCEL = "Third-law pairs cancel out, so nothing could ever accelerate."
 WEIGHT_PAIR = "A book's weight and the table's upward push on it are a third-law pair."
@@ -39,39 +23,29 @@ W6 = pack2(6, sim="lift", covers=["dyn.newton2", "dyn.newton3", "dyn.fbd"], prer
     SEC("Newton's second law",
         "Last week you saw that balanced forces leave an object's motion unchanged. When the forces are unbalanced, the object accelerates, in the direction of the resultant force. Newton found that the acceleration is bigger when the resultant force is bigger, and smaller when the mass is bigger: $F_{\\text{net}} = ma$. This also defines the **newton**: 1 N is the force that gives a 1 kg mass an acceleration of 1 m/s². Try changing the force and the mass below.",
         explore=EXPLORE([("F", "Resultant force", 1, 12, 1, 6, "N"), ("m", "Mass", 1, 6, 1, 2, "kg")],
-            DIAG([-4.4, -1.6, 4.6, 1.6], [
-                dict(box=[-1.0, -0.7, 2.0, 1.4], c=4, fill=True, label="{m} kg"),
-                arrow([1.0, 0], ["=1.0+0.28*F", 0], "{F} N", c=1, at="mid", dy=-12)],
-                "A box labelled with its mass, with a force arrow to the right whose length follows the force slider.", w=320, h=130),
+            DIAG([-4.4, -1.4, 4.6, 1.9], [
+                dict(line=[[-4.3, -0.9], [4.5, -0.9]], c=4, w=2), dict(icon='crate', at=[-1.6, -0.88], w="=0.9+0.22*m"), text("{m} kg", [-1.6, "=0.12+0.198*m"], c=4),
+                arrow(["=-1.15+0.11*m", -0.4], ["=-1.15+0.11*m+0.28*F", -0.4], "{F} N", c=1, at="mid", dy=-4)],
+                "A box labelled with its mass, bigger for a bigger mass, with a force arrow to the right whose length follows the force slider.", w=340, h=140),
             readout=[("Acceleration", "F/m", "m/s²")],
             title="Force, mass and acceleration", text="Double the force: the acceleration doubles. Double the mass: it halves.")),
     SEC("Find the resultant first",
         "Newton's second law uses the **resultant** force, not the biggest one. So start with a **free-body diagram**: draw the object on its own, with an arrow for every force acting on it. Add the forces along each line, then divide by the mass. A 5 kg bucket hauled up on a rope with 60 N has its weight acting down as well, so the resultant is much smaller than 60 N.",
-        figure=DIAG([-3.2, -3.0, 3.2, 3.0], [
-            dict(box=[-0.8, -0.8, 1.6, 1.6], c=4, fill=True, label="bucket"),
-            arrow([0, 0.8], [0, 2.6], "tension 60 N", c=1, at="end", dx=12), arrow([0, -0.8], [0, -2.3], "weight 49 N", c=2, at="end", dx=12)],
+        figure=P(196, [ic('bucket', 130, 56, 72), ar(130, 126, 130, 192, 1, label="tension 60 N", at="mid", side="right"), ar(130, 54, 130, 0, 2, label="weight 49 N", at="mid")],
             "A bucket with an arrow up labelled tension 60 N and a shorter arrow down labelled weight 49 N.",
-            caption="Free-body diagram of the bucket: the resultant is 60 − 49 = 11 N upwards.", w=240, h=220)),
+            "Free-body diagram of the bucket: the resultant is 60 − 49 = 11 N upwards.", W=300)),
     SEC("Mass and weight",
         "Mass and weight are different. **Mass**, in kilograms, is how much matter an object has, and it measures inertia. **Weight**, in newtons, is the force of gravity on the object. Near Earth's surface each kilogram is pulled with about 9.8 N, so weight $W = mg$, with $g = 9.8$ N/kg: you found this number last week by hanging masses on a spring balance. Your mass is the same on the Moon; your weight there is about a sixth as much. So a bathroom scale really measures how hard the floor must push to hold you up, then divides by 9.8 to show kilograms. That is why the reading changes in a lift that is speeding up or slowing down."),
     SEC("Newton's third law",
         "Hook two spring balances together and pull them apart: whatever one reads, the other reads the same. Forces always come in pairs. If object A pushes or pulls on object B, then B pushes or pulls on A with a force of the same size, in the opposite direction, and of the same kind. That is **Newton's third law**. When you push on a wall, the wall pushes back on you; when a rocket pushes its exhaust gas down, the gas pushes the rocket up.",
-        figure=DIAG([-5.4, -1.4, 5.4, 1.6], [
-            dict(box=[-3.4, -0.5, 2.4, 1.0], c=4, label="A"), dict(box=[1.0, -0.5, 2.4, 1.0], c=4, label="B"),
-            dict(line=[[-1.0, 0], [1.0, 0]], c=4, w=2),
-            arrow([-3.4, 0], [-5.2, 0], "pull", c=1, at="end", dy=-12), arrow([3.4, 0], [5.2, 0], "pull", c=1, at="end", dy=-12),
-            text("both read 4 N", [0, -1.1], c=3)],
+        figure=P(84, [ic('springbalance', 120, 40, 24, 1, rot=90, mid=True), ic('springbalance', 212, 40, 24, 2, rot=-90, mid=True), ar(66, 40, 16, 40, 1, label="pull", at="mid", side="right"), ar(266, 40, 316, 40, 1, label="pull", at="mid"), tx("A", 104, 62, 1), tx("B", 228, 62, 2), tx("both read 4 N", 166, 6, 3)],
             "Two spring balances, A and B, hooked together and pulled apart from both ends. A note says both read 4 N.",
-            caption="Two balances pulling on each other always read the same.", w=330, h=120)),
+            "Two balances pulling on each other always read the same.")),
     SEC("Why the pairs don't cancel",
         "The two forces in a third-law pair act on *different* objects, so they can never cancel each other. To find how one object moves, add only the forces acting on that object. The horse pulls the cart forwards, and the cart's backward pull acts on the horse, not on the cart. If the horse's pull is bigger than the friction on the cart, the cart speeds up. The horse speeds up because the ground pushes its hooves forwards harder than the cart pulls it back.",
-        figure=DIAG([-5.6, -1.6, 5.6, 1.8], [
-            dict(box=[-5.2, -0.6, 3.0, 1.2], c=4, fill=True, label="cart"), dict(box=[2.0, -0.6, 3.0, 1.2], c=4, fill=True, label="horse"),
-            dict(line=[[-2.2, 0], [2.0, 0]], c=4),
-            arrow([-2.2, 0.25], [-0.4, 0.25], "on the cart", c=1, at="mid", dy=-12),
-            arrow([2.0, -0.25], [0.4, -0.25], "on the horse", c=2, at="mid", dy=24)],
-            "A cart on the left and a horse on the right, joined by a rope. A blue arrow on the cart points towards the horse; an orange arrow on the horse points back towards the cart.",
-            caption="Equal and opposite, but on different objects: each acts on a different free-body diagram.", w=340, h=130))],
+        figure=P(124, [gl(), ic('cart', 80, 9, 116), ic('horse', 194, 9, 112), ar(136, 92, 192, 92, 1, label="on the cart", at="mid"), ar(150, 20, 98, 20, 2), tx("on the horse", 262, 100, 2), ar(300, 84, 244, 84, 2)],
+            "A horse harnessed to a cart. A blue arrow on the cart points towards the horse; an orange arrow on the horse points back towards the cart.",
+            "Equal and opposite, but on different objects: each acts on a different free-body diagram."))],
   points=["Unbalanced forces make an object accelerate in the direction of the resultant force.",
           "Newton's second law: $F_{\\text{net}} = ma$. Find the resultant force first.",
           "1 newton gives a 1 kg mass an acceleration of 1 m/s².",
@@ -86,10 +60,8 @@ W6 = pack2(6, sim="lift", covers=["dyn.newton2", "dyn.newton3", "dyn.fbd"], prer
   worked=[
     WX("A car speeding up", "A 1200 kg car has a driving force of 3600 N, and resistive forces of 600 N act on it. What is its acceleration?",
        [STEP("plan", "Draw the forces along the road, find the resultant, then use $F_{\\text{net}} = ma$."),
-        STEP("draw", "Forward is positive.", DIAG([-4.4, -1.2, 4.4, 1.4], [
-            dict(box=[-1.2, -0.6, 2.4, 1.2], c=4, fill=True, label="car"),
-            arrow([1.2, 0], [3.8, 0], "3600 N", c=1, at="end", dy=-12), arrow([-1.2, 0], [-2.2, 0], "600 N", c=2, at="end", dy=-12)],
-            "A car with a long forward arrow labelled 3600 N and a short backward arrow labelled 600 N.", w=300, h=110)),
+        STEP("draw", "Forward is positive.", P(74, [gl(), ic('car', 150, 9, 96), ar(202, 30, 322, 30, 1, label="3600 N", at="mid"), ar(98, 30, 62, 30, 2, label="600 N", at="mid", side="right")],
+            "A car with a long forward arrow labelled 3600 N and a short backward arrow labelled 600 N.")),
         STEP("choose", "$F_{\\text{net}} = 3600 - 600 = 3000$ N forwards."),
         STEP("solve", "$a = F_{\\text{net}}/m = 3000/1200 = 2.5$ m/s²."),
         STEP("check", "Using 3600 N would give 3.0 m/s², too big: the resistance takes some of the driving force.")],
@@ -108,10 +80,8 @@ W6 = pack2(6, sim="lift", covers=["dyn.newton2", "dyn.newton3", "dyn.fbd"], prer
        "100 N from the wall; 2.0 m/s² away from it", slip="Saying her own 100 N push on the wall is the force that moves her."),
     WX("A trolley with friction", "A 2.0 kg trolley is pulled forwards with a force of 15 N, and friction on it is 5.0 N. What is its acceleration?",
        [STEP("plan", "Draw the forces along the bench, find the resultant, then use $F_{\\text{net}} = ma$."),
-        STEP("draw", "Forward is positive.", DIAG([-4.4, -1.2, 4.4, 1.4], [
-            dict(box=[-1.0, -0.6, 2.0, 1.2], c=4, fill=True, label="2.0 kg"),
-            arrow([1.0, 0], [3.6, 0], "15 N", c=1, at="end", dy=-12), arrow([-1.0, 0], [-2.0, 0], "5.0 N", c=2, at="end", dy=-12)],
-            "A trolley with a long forward arrow labelled 15 N and a short backward arrow labelled 5.0 N.", w=300, h=110)),
+        STEP("draw", "Forward is positive.", P(82, [gl(), ic('trolley', 150, 9, 90), tx("2.0 kg", 150, 60, 4), ar(198, 28, 312, 28, 1, label="15 N", at="mid"), ar(102, 28, 64, 28, 2, label="5.0 N", at="mid", side="right")],
+            "A trolley with a long forward arrow labelled 15 N and a short backward arrow labelled 5.0 N.")),
         STEP("choose", "Resultant $= 15 - 5.0 = 10$ N forwards. Now divide by the mass."),
         STEP("solve", "$a = F_{\\text{net}}/m = 10/2.0 = 5.0$ m/s² forwards."),
         STEP("check", "With no friction it would be $15/2.0 = 7.5$ m/s²; friction makes it less, as it should.")],

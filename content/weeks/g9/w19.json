@@ -5,7 +5,7 @@
   "title": "Conservation of energy",
   "unit": "Work and energy",
   "code": "C10",
-  "sim": "energy",
+  "sim": "coaster",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -40,7 +40,169 @@
   ],
   "hook": {
     "question": "On every roller coaster, the first hill is the highest. Why can no later hill be taller than the first one? Write your answer before reading on.",
-    "reveal": "The car gets its energy from being hauled up the first hill. After that, nothing adds energy: gravitational energy and kinetic energy swap back and forth, while friction and air resistance steadily take some away as heat. So the car can never again climb as high as it started."
+    "reveal": "The car gets its energy from being hauled up the first hill. After that, nothing adds energy: gravitational energy and kinetic energy swap back and forth, while friction and air resistance steadily take some away as heat. So the car can never again climb as high as it started.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              6,
+              20
+            ],
+            [
+              60,
+              108
+            ],
+            [
+              110,
+              30
+            ],
+            [
+              160,
+              74
+            ],
+            [
+              206,
+              24
+            ],
+            [
+              252,
+              60
+            ],
+            [
+              300,
+              16
+            ],
+            [
+              336,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 4,
+          "smooth": true
+        },
+        {
+          "line": [
+            [
+              60,
+              8
+            ],
+            [
+              60,
+              108
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              110,
+              8
+            ],
+            [
+              110,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              160,
+              8
+            ],
+            [
+              160,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              206,
+              8
+            ],
+            [
+              206,
+              24
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              252,
+              8
+            ],
+            [
+              252,
+              60
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "icon": "coaster",
+          "at": [
+            60,
+            110
+          ],
+          "w": 44,
+          "c": 1
+        },
+        {
+          "text": "first hill",
+          "at": [
+            118,
+            116
+          ],
+          "c": 1
+        },
+        {
+          "text": "later hills",
+          "at": [
+            210,
+            88
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A roller coaster with a car at the top of its first and highest hill; the later hills are lower.",
+      "w": 360,
+      "h": 150
+    }
   },
   "coreIdea": "Energy cannot be created or destroyed; it can only move from one store to another, so the total stays the same. That is the **law of conservation of energy**. For a falling or sliding object with no friction, the gravitational energy it loses becomes kinetic energy: $mgh = \\tfrac12 mv^2$, so $v = \\sqrt{2gh}$, whatever its mass. Friction and air resistance move some energy into the surroundings as heat, where it spreads out and is hard to use again.",
   "explanation": [
@@ -196,20 +358,20 @@
         "figure": {
           "type": "diagram",
           "view": [
-            -1.4,
-            -0.6,
+            -1.1,
+            -0.5,
             8.6,
-            5.4
+            5.6
           ],
           "items": [
             {
               "line": [
                 [
-                  0,
+                  -0.9,
                   0
                 ],
                 [
-                  6.6,
+                  8.4,
                   0
                 ]
               ],
@@ -231,47 +393,65 @@
               "w": 3
             },
             {
-              "dot": [
-                0.2,
-                "=h+0.25"
+              "icon": "ball",
+              "at": [
+                0.37,
+                "=h+0.05"
               ],
+              "w": 0.52,
+              "c": 1,
+              "mid": true
+            },
+            {
+              "arrow": [
+                [
+                  -0.35,
+                  0
+                ],
+                [
+                  -0.35,
+                  "=h"
+                ]
+              ],
+              "c": 2,
+              "w": 2
+            },
+            {
+              "text": "h",
+              "at": [
+                -0.6,
+                "=h/2-0.1"
+              ],
+              "c": 2,
+              "anchor": "end"
+            },
+            {
+              "icon": "ball",
+              "at": [
+                "=1.2*h+0.35",
+                0.02
+              ],
+              "w": 0.52,
               "c": 1
             },
             {
               "arrow": [
                 [
-                  -0.3,
-                  0
+                  "=1.2*h+0.75",
+                  0.28
                 ],
                 [
-                  -0.3,
-                  "=h"
-                ]
-              ],
-              "c": 2,
-              "label": "h",
-              "at": "mid",
-              "dx": -14
-            },
-            {
-              "arrow": [
-                [
-                  "=1.2*h+0.2",
-                  0.3
-                ],
-                [
-                  "=1.2*h+0.2+0.15*sqrt(2*9.8*h)",
-                  0.3
+                  "=1.2*h+0.75+0.15*sqrt(2*9.8*h)",
+                  0.28
                 ]
               ],
               "c": 1,
               "label": "v",
-              "at": "end",
-              "dy": -12
+              "at": "end"
             }
           ],
-          "alt": "A straight smooth slope whose top follows the height slider, with a ball at the top and an arrow at the bottom whose length follows the speed.",
-          "w": 300,
+          "alt": "A straight smooth slope whose top follows the height slider, with a ball resting at the top and again at the bottom, where an arrow's length follows its speed.",
+          "w": 330,
           "h": 220
         },
         "readout": [
@@ -282,7 +462,7 @@
           }
         ],
         "title": "Height and speed",
-        "text": "Four times the height gives only twice the speed: $v = \\sqrt{2gh}$."
+        "text": "Four times the height gives only twice the speed, because v = √(2gh)."
       }
     },
     {
@@ -291,86 +471,105 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -5.2,
-          -3.4,
-          5.2,
-          0.6
+          0,
+          0,
+          340,
+          150
         ],
         "items": [
           {
-            "dot": [
-              0,
-              0
+            "line": [
+              [
+                120,
+                142
+              ],
+              [
+                220,
+                142
+              ]
             ],
-            "c": 4
+            "c": 4,
+            "w": 5
           },
           {
             "line": [
               [
-                0,
-                0
+                170,
+                142
               ],
               [
-                -1.67,
-                -1.99
+                102,
+                64
               ]
             ],
             "c": 4,
+            "w": 1.6,
             "dash": true
           },
           {
             "line": [
               [
-                0,
-                0
+                170,
+                142
               ],
               [
-                0,
-                -2.6
+                238,
+                64
               ]
             ],
-            "c": 4
+            "c": 4,
+            "w": 1.6,
+            "dash": true
           },
           {
             "line": [
               [
-                0,
-                0
+                170,
+                142
               ],
               [
-                1.67,
-                -1.99
+                170,
+                38
               ]
             ],
             "c": 4,
-            "dash": true
+            "w": 2
           },
           {
-            "dot": [
-              -1.67,
-              -1.99
+            "icon": "ball",
+            "at": [
+              98,
+              58
             ],
-            "c": 2
+            "w": 20,
+            "c": 2,
+            "mid": true
           },
           {
-            "dot": [
-              0,
-              -2.6
+            "icon": "ball",
+            "at": [
+              242,
+              58
             ],
-            "c": 1
+            "w": 20,
+            "c": 2,
+            "mid": true
           },
           {
-            "dot": [
-              1.67,
-              -1.99
+            "icon": "ball",
+            "at": [
+              170,
+              30
             ],
-            "c": 2
+            "w": 20,
+            "c": 1,
+            "mid": true
           },
           {
             "text": "all gravitational",
             "at": [
-              -1.95,
-              -1.75
+              82,
+              54
             ],
             "c": 2,
             "anchor": "end"
@@ -378,8 +577,8 @@
           {
             "text": "all gravitational",
             "at": [
-              1.95,
-              -1.75
+              258,
+              54
             ],
             "c": 2,
             "anchor": "start"
@@ -387,17 +586,16 @@
           {
             "text": "all kinetic",
             "at": [
-              0,
-              -3.1
+              170,
+              0
             ],
-            "c": 1,
-            "anchor": "middle"
+            "c": 1
           }
         ],
-        "alt": "A pendulum from a pivot, drawn at the left end of its swing, at the bottom and at the right end. Both ends are marked all gravitational; the bottom is marked all kinetic.",
+        "alt": "A pendulum drawn at the left end of its swing, at the bottom and at the right end. Both ends are marked all gravitational; the bottom is marked all kinetic.",
         "caption": "At the ends the bob stops: all gravitational. At the bottom it is fastest: all kinetic.",
-        "w": 320,
-        "h": 125
+        "w": 360,
+        "h": 170
       }
     },
     {
@@ -428,7 +626,104 @@
         }
       ],
       "answer": "7.0 m/s",
-      "commonSlip": "Forgetting the square root and giving 49 m/s."
+      "commonSlip": "Forgetting the square root and giving 49 m/s.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "tree",
+            "at": [
+              90,
+              9
+            ],
+            "w": 96,
+            "c": 1
+          },
+          {
+            "icon": "apple",
+            "at": [
+              150,
+              104
+            ],
+            "w": 20,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                150,
+                100
+              ],
+              [
+                150,
+                12
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                190.0,
+                56.5
+              ],
+              [
+                190,
+                9
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                190.0,
+                56.5
+              ],
+              [
+                190,
+                104
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "2.5 m",
+            "at": [
+              200.0,
+              52.5
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "An apple falls 2.5 m from the branch of a tree.",
+        "w": 360,
+        "h": 160
+      }
     },
     {
       "title": "An energy table",
@@ -451,7 +746,156 @@
           "text": "$58.8 + 39.2 = 98$ J: the total is unchanged, as it must be."
         }
       ],
-      "answer": "58.8 J gravitational, 39.2 J kinetic"
+      "answer": "58.8 J gravitational, 39.2 J kinetic",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "ball",
+            "at": [
+              100,
+              128
+            ],
+            "w": 22,
+            "c": 2
+          },
+          {
+            "circle": [
+              100,
+              88,
+              11
+            ],
+            "c": 2,
+            "w": 1.5
+          },
+          {
+            "arrow": [
+              [
+                100,
+                126
+              ],
+              [
+                100,
+                102
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                150.0,
+                74.0
+              ],
+              [
+                150,
+                9
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                150.0,
+                74.0
+              ],
+              [
+                150,
+                139
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "5.0 m",
+            "at": [
+              158.0,
+              108.0
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                230.0,
+                48.5
+              ],
+              [
+                230,
+                9
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                230.0,
+                48.5
+              ],
+              [
+                230,
+                88
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "text": "3.0 m",
+            "at": [
+              240.0,
+              44.5
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                112,
+                88
+              ],
+              [
+                236,
+                88
+              ]
+            ],
+            "c": 1,
+            "w": 1.4,
+            "dash": true
+          }
+        ],
+        "alt": "A ball dropped from 5.0 m, shown again as it passes a point 3.0 m above the ground.",
+        "w": 360,
+        "h": 170
+      }
     },
     {
       "title": "A sledge with friction",
@@ -475,7 +919,125 @@
         }
       ],
       "answer": "About 730 J",
-      "commonSlip": "Saying the missing energy was destroyed."
+      "commonSlip": "Saying the missing energy was destroyed.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                10,
+                100
+              ],
+              [
+                60,
+                96
+              ],
+              [
+                150,
+                40
+              ],
+              [
+                230,
+                10
+              ],
+              [
+                330,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 4,
+            "smooth": true
+          },
+          {
+            "icon": "sledge",
+            "at": [
+              44,
+              100
+            ],
+            "w": 40,
+            "c": 1
+          },
+          {
+            "icon": "sledge",
+            "at": [
+              280,
+              11
+            ],
+            "w": 40,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                304,
+                26
+              ],
+              [
+                336,
+                26
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "9.0 m/s",
+            "at": [
+              306,
+              40
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                110.0,
+                53.0
+              ],
+              [
+                110,
+                8
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                110.0,
+                53.0
+              ],
+              [
+                110,
+                98
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "6.0 m",
+            "at": [
+              102.0,
+              33.0
+            ],
+            "c": 3,
+            "anchor": "end"
+          }
+        ],
+        "alt": "A sledge starts at rest at the top of a hill 6.0 m high and reaches the bottom at 9.0 m/s.",
+        "w": 360,
+        "h": 140
+      }
     },
     {
       "title": "How high does it swing?",
@@ -526,6 +1088,149 @@
           ],
           "solution": "$h = 4.0/19.6 \\approx 0.20$ m."
         }
+      },
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                110,
+                144
+              ],
+              [
+                230,
+                144
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                170,
+                144
+              ],
+              [
+                170,
+                36
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "circle": [
+              170,
+              28,
+              8
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                170,
+                144
+              ],
+              [
+                240,
+                62
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "circle": [
+              246,
+              56,
+              8
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                178,
+                28
+              ],
+              [
+                226,
+                28
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "2.0 m/s",
+            "at": "mid",
+            "side": "right"
+          },
+          {
+            "arrow": [
+              [
+                290.0,
+                42.0
+              ],
+              [
+                290,
+                28
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                290.0,
+                42.0
+              ],
+              [
+                290,
+                56
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "h = ?",
+            "at": [
+              300.0,
+              38.0
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                256,
+                56
+              ],
+              [
+                296,
+                56
+              ]
+            ],
+            "c": 3,
+            "w": 1.4,
+            "dash": true
+          }
+        ],
+        "alt": "A pendulum bob passes its lowest point at 2.0 m/s and swings up to an unknown height h.",
+        "w": 360,
+        "h": 170
       }
     }
   ],
@@ -944,20 +1649,20 @@
       "difficulty": 2,
       "topic": "en.conservation",
       "outcome": "o3",
-      "prompt": "In the model, set the start height to 5 m and the energy loss to 20%. Only 80% of the gravitational energy becomes kinetic energy. Work out the speed at the bottom, then check the model.",
+      "prompt": "In the model, set the first hill to 20 m and the energy loss to 20%. Only 80% of the gravitational energy becomes kinetic energy. Work out the speed at the bottom, then check the model.",
       "answer": {
-        "value": 8.85,
+        "value": 17.7,
         "unit": "m/s",
         "tolerance": 0.02
       },
-      "check": "sqrt(0.8*2*9.8*5)",
+      "check": "sqrt(0.8*2*9.8*20)",
       "hints": [
-        "For each kilogram, the gravitational energy is $9.8 \\times 5 = 49$ J.",
-        "80% of it becomes kinetic: 39.2 J.",
-        "$\\tfrac12 v^2 = 39.2$, so $v^2 = 78.4$.",
-        "$v \\approx 8.9$ m/s, as the model shows."
+        "For each kilogram, the gravitational energy is $9.8 \\times 20 = 196$ J.",
+        "80% of it becomes kinetic: 156.8 J.",
+        "$\\tfrac12 v^2 = 156.8$, so $v^2 = 313.6$.",
+        "$v \\approx 17.7$ m/s, as the model shows."
       ],
-      "solution": "$\\tfrac12 v^2 = 0.80 \\times 49 = 39.2$, so $v \\approx 8.9$ m/s.",
+      "solution": "$\\tfrac12 v^2 = 0.80 \\times 196 = 156.8$, so $v \\approx 17.7$ m/s.",
       "day": 3,
       "usesModel": true
     },
@@ -967,34 +1672,34 @@
       "difficulty": 2,
       "topic": "en.conservation",
       "outcome": "o3",
-      "prompt": "Set the energy loss to 30% and watch the ball roll back and forth for a while. What happens?",
+      "prompt": "Set the first hill to 30 m, the second to 25 m and the energy loss to 20%. What happens to the car, and to the total energy?",
       "options": [
         {
-          "text": "It rises a little lower each time, as the heat bar grows",
+          "text": "The car rolls back before the top, but the total stays the same",
           "correct": true,
-          "feedback": "Yes: each trip moves more energy to the surroundings."
+          "feedback": "Yes: too much energy has become heat for a climb of 25 m, yet none has gone missing."
         },
         {
-          "text": "It rises to the same height each time, for ever",
-          "feedback": "That only happens with no energy loss at all."
+          "text": "The car gets over the second hill, and the total stays the same",
+          "feedback": "The total does stay the same, but look at the car: it stops short of the top."
         },
         {
-          "text": "It stops at once, because its energy is used up",
-          "feedback": "Energy isn't used up; it moves gradually into heat.",
+          "text": "The car rolls back before the top, because energy has been used up",
+          "feedback": "It does roll back, but energy isn't used up; some of it has moved into heat.",
           "misconception": "Energy is used up, or destroyed, when things slow down and stop."
         },
         {
-          "text": "It rises higher each time, as it builds up speed",
-          "feedback": "Nothing adds energy to the ball."
+          "text": "The car gets over the second hill, because it is lower than the first",
+          "feedback": "A lower hill isn't enough: it must be low enough for the energy that is left."
         }
       ],
       "hints": [
-        "What happens to the grey bar as the ball rolls?",
-        "It grows: more energy has gone to heat.",
-        "What does that leave for the ball?",
-        "Less each time: so it rises lower and lower."
+        "Watch where the car stops.",
+        "It turns round before the top of the second hill.",
+        "Now look at the line across the top of the graph.",
+        "It is level: the total never changes, although more of it is heat."
       ],
-      "solution": "Each trip moves more energy into heat, so the ball rises lower each time.",
+      "solution": "The car rolls back, because too much energy has gone to heat. The total stays at 294 J for each kilogram.",
       "day": 3,
       "usesModel": true
     },
@@ -1320,7 +2025,104 @@
         "Take the square root.",
         "About 5.9 m/s."
       ],
-      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 1.8} \\approx 5.9$ m/s."
+      "solution": "$v = \\sqrt{2 \\times 9.8 \\times 1.8} \\approx 5.9$ m/s.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              40,
+              9,
+              40,
+              92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "dot": [
+              92,
+              98
+            ],
+            "c": 2,
+            "r": 7
+          },
+          {
+            "arrow": [
+              [
+                92,
+                90
+              ],
+              [
+                92,
+                14
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                140.0,
+                54.5
+              ],
+              [
+                140,
+                9
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                140.0,
+                54.5
+              ],
+              [
+                140,
+                100
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "1.8 m",
+            "at": [
+              150.0,
+              50.5
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A stone falls 1.8 m from the top of a wall.",
+        "w": 360,
+        "h": 140
+      }
     },
     {
       "id": "g9-w10-e3",
@@ -1395,10 +2197,10 @@
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "The start height stays at 4 m. You will increase the energy loss from 5% to 30%.",
-    "explain": "Energy is conserved, but more of it now goes into heat on the way down, so less is left for the kinetic store. The speed at the bottom falls, from about 8.6 m/s to 7.4 m/s.",
-    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat; the reading at the top shows its speed at the bottom.",
+    "control": "loss",
+    "setup": "The first hill stays 30 m high. You will raise the energy lost as heat on the way down from 5% to 30%.",
+    "explain": "Energy is conserved: each kilogram starts with 294 J and the total stays at 294 J all the way. But more of it now goes into heat on the way down, so less is left for the kinetic store. The speed at the bottom falls, from about 23.6 m/s to 20.3 m/s, and at 30% the car can no longer climb the 20 m hill.",
+    "look": "A roller coaster car starts from rest at the top of the first hill. In the graph, the coloured bands show how its energy is shared between potential, kinetic and heat at each place along the track. Watch the line across the top: the total.",
     "caption": "More energy to heat on the way down leaves less for speed at the bottom.",
     "from": 5,
     "to": 30
@@ -1456,7 +2258,203 @@
         0.3,
         5.31
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        120
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              14,
+              80
+            ],
+            [
+              130,
+              9
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "toycar",
+          "at": [
+            46,
+            72
+          ],
+          "w": 36,
+          "c": 1,
+          "rot": -31,
+          "mid": true
+        },
+        {
+          "arrow": [
+            [
+              12.0,
+              44.5
+            ],
+            [
+              12,
+              9
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              12.0,
+              44.5
+            ],
+            [
+              12,
+              80
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "",
+          "at": [
+            12.0,
+            44.5
+          ],
+          "c": 3
+        },
+        {
+          "text": "starting height",
+          "at": [
+            74,
+            90
+          ],
+          "c": 3,
+          "anchor": "start"
+        },
+        {
+          "line": [
+            [
+              180,
+              -2
+            ],
+            [
+              180,
+              18
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "",
+          "at": [
+            180,
+            -15
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              270,
+              -2
+            ],
+            [
+              270,
+              18
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "",
+          "at": [
+            270,
+            -15
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              225.0,
+              40.0
+            ],
+            [
+              180,
+              40
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              225.0,
+              40.0
+            ],
+            [
+              270,
+              40
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "0.50 m timing zone",
+          "at": [
+            225.0,
+            48.0
+          ],
+          "c": 2
+        },
+        {
+          "icon": "toycar",
+          "at": [
+            212,
+            9
+          ],
+          "w": 36,
+          "c": 1
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            312,
+            50
+          ],
+          "w": 34,
+          "c": 1
+        }
+      ],
+      "alt": "A toy car runs down a ramp and across a marked 0.50 m timing zone at the bottom, timed with a stopwatch.",
+      "w": 360,
+      "h": 140
+    }
   },
   "vocabulary": [
     [

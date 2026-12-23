@@ -6,24 +6,7 @@ splitting a vector into two perpendicular parts by drawing. It takes in week 1's
 The Day 3 model is the new Adding vectors animation (from Phase 5's A3). Perpendicular vectors and bearings, IGCSE style,
 are the Additional section."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):
-    d = dict(arrow=[a, b], c=c)
-    if w: d["w"] = w
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, dot, gl, ic, ln, text, tx
 
 GRID = dict(min=[-1, -1], max=[5, 4], step=1, unit="N", names=["right", "left", "up", "down"])
 
@@ -48,12 +31,10 @@ W33 = pack2(33, sim="vectors", covers=["meth.vector-diagrams"], prereq=["kin.vec
   chapter=[
     SEC("Vectors along a line",
         "Forces, displacements and velocities are **vectors**: each has a size and a direction. When vectors act along one line, choose one direction as positive. Vectors pointing that way add; vectors pointing the other way subtract. In a tug of war, 800 N to the left and 650 N to the right leave a resultant of 150 N to the left. Two forces of 3 N and 4 N make 7 N only if they point the same way.",
-        figure=DIAG([-5, -1.4, 5, 1.4], [
-            arrow([0, 0.4], [-4, 0.4], c=2, w=3), arrow([0, 0.4], [3.25, 0.4], c=1, w=3), dict(dot=[0, 0.4], c=4),
-            text("800 N", [-2, 0.85], c=2), text("650 N", [1.6, 0.85], c=1),
-            arrow([0, -0.7], [-0.75, -0.7], c=3, w=4), text("resultant: 150 N to the left", [0.3, -0.7], c=3, anchor="start")],
-            "A tug of war: an 800 N arrow pulling left and a shorter 650 N arrow pulling right from the same knot, with a short resultant arrow of 150 N pointing left below them.",
-            caption="Along one line, take right as positive: 650 − 800 = −150 N, so 150 N to the left.", w=320, h=110)),
+        figure=P(118, [gl(), ln([[74, 46], [270, 46]], 4, 3), ic('puller', 292, 9, 60, 1), ic('puller', 50, 9, 60, 2, flip=True), dot(170, 46, 4, 5), ar(162, 74, 82, 74, 2, label="800 N", at="mid", side="right"), ar(178, 74, 243, 74, 1, label="650 N", at="mid"),
+            ar(170, 106, 155, 106, 3, 3), tx("resultant: 150 N to the left", 178, 102, 3, 'start')],
+            "A tug of war: an 800 N arrow pulling left and a shorter 650 N arrow pulling right from the same knot, with a short resultant arrow of 150 N pointing left above them.",
+            "Along one line, take right as positive: 650 − 800 = −150 N, so 150 N to the left.")),
     SEC("Tip to tail",
         "When vectors point in different directions, draw them **tip to tail**: start the second arrow where the first one ends. The **resultant** runs from the start of the first arrow to the end of the last. It is the single vector with the same effect as all of them together. The order doesn't matter: drawing B first and then A gives the same resultant, and the two routes make a parallelogram with the resultant as its diagonal.",
         figure=DIAG([-0.6, -0.8, 6.4, 3.2], [
@@ -68,20 +49,20 @@ W33 = pack2(33, sim="vectors", covers=["meth.vector-diagrams"], prereq=["kin.vec
         "When two vectors are at right angles, tip to tail they make a right-angled triangle with the resultant as its longest side. So Pythagoras gives its size exactly: $R^2 = A^2 + B^2$. Forces of 3 N and 4 N at right angles make $\\sqrt{9 + 16} = 5$ N. The direction can still be measured from a scale drawing. A boat crossing a river is a good example: its own velocity and the current's add at right angles. Try it below.",
         explore=EXPLORE([("u", "Boat's speed across", 2, 5, 0.5, 4, "m/s"), ("w", "Current's speed", 0.5, 3, 0.5, 3, "m/s")],
             DIAG([-22, -8, 72, 50], [
-                dict(box=[-22, 0, 94, 40], c=1, fill=True),
-                arrow([0, 0], ["=40*w/u", 40], c=3, w=3), arrow([0, 0], [0, "=u*6"], c=2, w=2), arrow([0, "=u*6"], ["=w*6", "=u*6"], c=4, w=2),
-                text("heading", [-1.5, "=u*3"], c=2, anchor="end"), text("current", ["=w*3", "=u*6+3.5"], c=4),
-                text("start", [0, -4]), text("lands here", ["=40*w/u", 44])],
-                "A river 40 m wide. From the starting point, a heading arrow points straight across and a current arrow points downstream from its tip; the boat's actual path slants downstream to where it lands on the far bank.", w=320, h=220),
+                dict(box=[-22, 0, 94, 40], c=1, fill=True), dict(line=[[-22, 0], [72, 0]], c=3, w=4), dict(line=[[-22, 40], [72, 40]], c=3, w=4),
+                arrow([0, 0], ["=40*w/u", 40], c=3, w=3), arrow([0, 0], [0, "=u*6"], c=2, w=2), arrow([0, "=u*6"], ["=w*6", "=u*6"], c=4, w=2), dict(icon='rowboat', at=[0, 0], w=11, rot=90, mid=True),
+                text("heading", [-4, "=u*6-3"], c=2, anchor="end"), text("current", ["=w*3", "=u*6+3.5"], c=4),
+                text("start", [-8, 1.5], c=4, anchor="end"), text("lands here", ["=40*w/u", 44])],
+                "A river 40 m wide with a boat at the near bank. From the starting point, a heading arrow points straight across and a current arrow points downstream from its tip; the boat's actual path slants downstream to where it lands on the far bank.", w=320, h=220),
             readout=[("Speed over the ground, √(u² + w²)", "sqrt(u*u+w*w)", "m/s"), ("Drift downstream while crossing 40 m", "40*w/u", "m")],
             title="Crossing a river", text="A faster current carries the boat further downstream, but it doesn't change how long the crossing takes: only the boat's own speed across does that.")),
     SEC("Balanced forces and perpendicular parts",
         "If the forces on an object balance, their resultant is zero, so drawn tip to tail they close up into a triangle (or a polygon), ending where they began. A hanging picture, its two strings and its weight make such a triangle. Going the other way, any vector can be replaced by two perpendicular parts that do the same job together. Draw it to scale on squared paper and count the squares it goes across and up. Engineers use these parts to work out how a slope, a crane or a bridge carries its load.",
         figure=DIAG([-0.6, -0.9, 6.4, 4.0], [
-            *[dict(line=[[x, 0], [x, 3.4]], c=4, w=1) for x in range(0, 5)], *[dict(line=[[0, y], [4.4, y]], c=4, w=1) for y in range(0, 4)],
-            dict(line=[[0, 0], [4, 0]], c=2, w=3, dash=True), dict(line=[[4, 0], [4, 3]], c=2, w=3, dash=True),
+            *[dict(line=[[x, 0], [x, 3.6]], cls='grid') for x in range(0, 6)], *[dict(line=[[0, y], [5.4, y]], cls='grid') for y in range(0, 4)],
+            dict(line=[[0, 0], [4, 0]], c=2, w=3, dash=True), dict(line=[[4, 0], [4, 3]], c=1, w=3, dash=True),
             arrow([0, 0], [4, 3], c=3, w=3),
-            text("50 N", [1.55, 2.05], c=3), text("40 N across", [2, -0.45], c=2), text("30 N up", [4.25, 1.5], c=2, anchor="start")],
+            text("50 N", [1.55, 2.05], c=3), text("40 N across", [2, -0.45], c=2), text("30 N up", [4.25, 1.5], c=1, anchor="start")],
             "A 50 N force drawn on squared paper, going 4 squares across and 3 squares up, with dashed lines marking its 40 N horizontal part and 30 N vertical part.",
             caption="Drawn to scale (1 square = 10 N), a 50 N force goes 4 squares across and 3 up: 40 N across plus 30 N up.", w=300, h=180))],
   points=["Vectors have size and direction; along one line, add those pointing the same way and subtract the others.",
@@ -97,10 +78,8 @@ W33 = pack2(33, sim="vectors", covers=["meth.vector-diagrams"], prereq=["kin.vec
   worked=[
     WX("A walk", "Priya walks 120 m east, then 50 m north. How far is she from where she started?",
        [STEP("plan", "The two displacements are at right angles, so use Pythagoras."),
-        STEP("draw", "Draw them tip to tail.", DIAG([-0.8, -0.95, 6.3, 3.0], [
-            arrow([0, 0], [4.8, 0], c=1, w=3), arrow([4.8, 0], [4.8, 2], c=2, w=3), arrow([0, 0], [4.8, 2], c=3, w=3),
-            text("120 m", [2.4, -0.6], c=1), text("50 m", [5.05, 1], c=2, anchor="start"), text("R = ?", [2.1, 1.4], c=3)],
-            "A right-angled triangle: 120 m east, then 50 m north, with the resultant from the start to the finish.", w=260, h=120)),
+        STEP("draw", "Draw them tip to tail.", P(126, [ar(30, 24, 246, 24, 1, label="120 m east", at="mid", side="right"), ar(246, 24, 246, 114, 2, label="50 m north", at="mid", side="right"), ar(30, 24, 246, 114, 3), tx("R = ?", 116, 82, 3), ic('walker', 14, 12, 24, 1)],
+            "A walker's right-angled path: 120 m east, then 50 m north, with the resultant from the start to the finish.")),
         STEP("choose", "$R^2 = 120^2 + 50^2$."),
         STEP("solve", "$R^2 = 14\\,400 + 2500 = 16\\,900$, so $R = 130$ m."),
         STEP("check", "130 m is more than either leg but less than their sum, 170 m, as it must be.")],
@@ -114,10 +93,10 @@ W33 = pack2(33, sim="vectors", covers=["meth.vector-diagrams"], prereq=["kin.vec
     WX("By scale drawing", "A crate is pulled by 40 N to the east and by 30 N at 60° north of east. Find the resultant by scale drawing, using 1 cm = 10 N.",
        [STEP("plan", "Draw the forces tip to tail to scale, then measure."),
         STEP("draw", "Draw 4.0 cm east, then 3.0 cm at 60° from its tip.", DIAG([-0.5, -0.7, 6.6, 3.2], [
-            arrow([0, 0], [4, 0], c=1, w=3), arrow([4, 0], [5.5, 2.6], c=2, w=3), arrow([0, 0], [5.5, 2.6], c=3, w=3),
-            dict(arc=[[4, 0], 0, 60, 0.6], c=2, label="60°"),
-            text("4.0 cm", [2, -0.4], c=1), text("3.0 cm", [5.15, 1.2], c=2, anchor="start"), text("6.1 cm", [2.35, 1.75], c=3)],
-            "A 4.0 cm arrow east, a 3.0 cm arrow at 60° from its tip, and the resultant from the start to the end, measuring 6.1 cm.", w=270, h=140)),
+            dict(line=[[4, 0], [5.6, 0]], c=4, w=1.4, dash=True), arrow([0, 0], [4, 0], c=1, w=3), arrow([4, 0], [5.5, 2.6], c=2, w=3), arrow([0, 0], [5.5, 2.6], c=3, w=3),
+            dict(arc=[[4, 0], 0, 60, 0.6], c=2, w=2), text("60°", [4.68, 0.24], c=2, anchor="start"),
+            text("4.0 cm", [2, -0.4], c=1), text("3.0 cm", [5.15, 1.5], c=2, anchor="start"), text("6.1 cm", [2.35, 1.75], c=3)],
+            "A 4.0 cm arrow east, a 3.0 cm arrow at 60° from its tip, and the resultant from the start to the end, measuring 6.1 cm.", w=290, h=150)),
         STEP("solve", "The resultant measures 6.1 cm, so $R = 6.1 \\times 10 = 61$ N."),
         STEP("solve", "Its angle, measured with a protractor, is about 25° north of east."),
         STEP("check", "61 N is less than 40 + 30 = 70 N, because the pulls aren't in the same direction.")],
@@ -256,7 +235,7 @@ W33 = pack2(33, sim="vectors", covers=["meth.vector-diagrams"], prereq=["kin.vec
   prediction=PRED("angle",
     "Forces A = 4 N and B = 3 N stay the same. You will open the angle between them from 0° to 180°.",
     "Pointing the same way, the forces add: 7 N. As the angle opens, B pulls more and more against A, so the resultant shrinks: 5 N at 90°, where Pythagoras applies, and 1 N at 180°, where B pulls straight against A.",
-    look="Force A (blue) points right. Force B (orange) slides so its tail sits on A's tip. The purple resultant runs from the start of A to the end of B; each square is 1 N.",
+    look="Force A (blue) points right. Force B (orange) slides so its tail sits on A's tip. The purple resultant runs from the start of A to the end of B; each square is 1 N. The graph shows the size of the resultant at every angle.",
     frm=0, to=180,
     caption="Two forces add tip to tail: the wider the angle between them, the smaller the resultant.",
     more=[("sign", "Hang a sign from two cables and see its three forces close into a triangle. What happens as the cables get flatter?")]),

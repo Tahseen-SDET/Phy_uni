@@ -101,3 +101,17 @@ def callipers(caption=None):
         _text("vernier scale", [6.2, 2.9], c=1, anchor="start"), _text("depth rod", [15.0, 4.0], c=2, anchor="end")],
         "Vernier callipers holding a round object between the outer jaws. Smaller inner jaws point up, the main scale runs along the bar, the vernier scale slides under it, and a thin depth rod sticks out at the far end.",
         caption=caption, w=340, h=200)
+
+def whole_screw(caption=None):
+    """The whole screw gauge, with its parts named."""
+    P = lambda *a: [list(p) for p in a]
+    return DIAG([0, 0, 340, 190], [
+        dict(area=P([40, 128], [40, 60], [62, 22], [122, 10], [168, 30], [178, 72], [178, 108], [158, 108], [156, 76], [146, 46], [116, 34], [80, 42], [66, 68], [66, 128]), c=4),
+        dict(line=P([40, 128], [40, 60], [62, 22], [122, 10], [168, 30], [178, 72], [178, 108], [158, 108], [156, 76], [146, 46], [116, 34], [80, 42], [66, 68], [66, 128], [40, 128]), c=4, w=2),
+        dict(box=[66, 100, 12, 16], c=4, fill=True), dict(box=[98, 101, 60, 14], c=1, fill=True), dict(box=[78, 98, 20, 20], c=3, fill=True), dict(box=[158, 94, 64, 28], c=4, fill=True),
+        _line([[166, 108], [222, 108]]), *[_line([[170 + 10 * k, 108], [170 + 10 * k, 117 if k % 5 == 0 else 114]]) for k in range(5)], *[_line([[175 + 10 * k, 108], [175 + 10 * k, 102]]) for k in range(5)],
+        dict(box=[222, 84, 66, 48], c=1, fill=True), *[_line([[222, 90 + 9 * k], [234 if k == 2 else 230, 90 + 9 * k]], c=1) for k in range(5)], dict(box=[288, 96, 26, 24], c=2, fill=True), *[_line([[293 + 5 * k, 97], [293 + 5 * k, 119]], c=2, w=1.2) for k in range(4)],
+        _text("object", [88, 74], c=3), _line([[88, 86], [88, 96]], c=3, w=1.4), _text("anvil", [44, 146], c=4), _line([[52, 142], [70, 118]], c=4, w=1.4), _text("spindle", [124, 146], c=1), _line([[126, 142], [126, 117]], c=1, w=1.4),
+        _text("sleeve", [190, 146], c=4), _line([[190, 142], [190, 124]], c=4, w=1.4), _text("thimble", [255, 146], c=1), _text("ratchet", [302, 64], c=2), _line([[302, 78], [302, 93]], c=2, w=1.4), _text("frame", [112, 20], c=4)],
+        "A whole screw gauge. A U-shaped frame holds the anvil at one end. The spindle comes in from the other end and grips a small object against the anvil. The sleeve carries the millimetre scale, the thimble turns round it, and a small ratchet is at the far end.",
+        caption=caption, w=360, h=190)

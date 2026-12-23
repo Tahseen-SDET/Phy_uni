@@ -7,7 +7,7 @@ percentage uncertainties, which boards teach later, stays as a challenge only. J
 sets its own mix (focus)."""
 import math
 from lib import *
-from draw import arrow, text, set_topics
+from draw import arrow, set_topics, text
 
 REPEAT = "Repeating a measurement gets rid of all errors."
 MISTAKE = "An error means that somebody made a mistake."
@@ -38,7 +38,7 @@ def _ranges():
                 "Three results for the strength of gravity, drawn as bars on a number line. Asha's bar runs from 9.5 to 9.9, Ben's from 9.7 to 10.1, and Chitra's from 10.3 to 10.5.",
                 caption="Asha's and Ben's ranges overlap, so their results agree. Chitra's doesn't overlap with either.", w=340, h=150, stretch=True)
 
-W34 = pack2(34, sim="pendulum", covers=["meth.errors"], prereq=["meth.instruments", "prac.graph-analysis"], focus="practical skills",
+W34 = pack2(34, sim="timing", covers=["meth.errors"], prereq=["meth.instruments", "prac.graph-analysis"], focus="practical skills",
   outcomes=["I can tell random errors from systematic errors, and reduce each kind.",
             "I can give a result as a mean with an uncertainty, and work out the percentage uncertainty.",
             "I can use the words accurate, precise, repeatable and reproducible, and decide whether two results agree.",
@@ -164,12 +164,12 @@ W34 = pack2(34, sim="pendulum", covers=["meth.errors"], prereq=["meth.instrument
       ["In the worst case, both errors push the answer the same way.", "$2\\% + 3\\% = 5\\%$.", "5% of 4.0 m/s.", "0.2 m/s."],
       "$5\\%$ of 4.0 is 0.2: $4.0 \\pm 0.2$ m/s."), ch=True),
     # ---- Day 3: the model, and do results agree? ----
-    MODEL(N(1, "o2", "Set the length to 1.25 m and read the period. If your timing of one swing is wrong by 0.1 s, what is the percentage uncertainty?", 4.46, "%", "100*0.1/(2*pi*sqrt(1.25/9.8))",
-      ["Read T from the pill: 2.24 s.", "$0.1/2.24$.", "0.045.", "About 4.5%, as the reading under the model shows."],
-      "$0.1/2.24 \\approx 4.5\\%$.", tol=0.04)),
-    MODEL(N(2, "o2", "Now set the length to 0.5 m. If you time ten swings together and are wrong by 0.1 s in the total, what is the percentage uncertainty in the period?", 0.705, "%", "100*0.1/(10*2*pi*sqrt(0.5/9.8))",
-      ["Read T: 1.42 s.", "Ten swings take 14.2 s.", "$0.1/14.2$.", "About 0.7%."],
-      "$0.1/14.2 \\approx 0.7\\%$, against 7% for a single swing.", tol=0.05)),
+    MODEL(N(1, "o2", "Set the timing error to 0.2 s and time one swing. The period is 1.6 s. What is the percentage uncertainty? Work it out, then check the model.", 12.5, "%", "100*0.2/1.6",
+      ["Uncertainty ÷ value.", "$0.2/1.6$.", "0.125.", "About 12.5%, as the model shows."],
+      "$0.2/1.6 = 12.5\\%$.", tol=0.05)),
+    MODEL(N(2, "o2", "Keep the error at 0.2 s. How many swings must you time together to bring the uncertainty down to 1.25%? Work it out, then set it.", 10, "", "12.5/1.25",
+      ["Timing more swings divides the uncertainty by the number of swings.", "From 12.5% to 1.25% is ten times smaller.", "$12.5/1.25$.", "10 swings."],
+      "$12.5\\%/10 = 1.25\\%$, so time 10 swings together.")),
     D(3, C(2, "o3", "The true mass is 50.0 g. Which set of readings is precise but not accurate?",
       [("53.1, 53.0, 53.1 g", "Yes: close together, but all about 3 g too big."), ("50.1, 49.9, 50.0 g", "Close together and close to 50.0 g: precise and accurate."), ("46.2, 53.9, 50.1 g", "Spread out, so not precise, though the mean is close."), ("41.0, 47.5, 58.2 g", "Neither precise nor accurate.")],
       ["Precise means close to each other.", "Which sets are close together?", "The ones near 53 g and near 50 g.", "Which of those misses the true value? The one near 53 g."],
@@ -239,12 +239,12 @@ W34 = pack2(34, sim="pendulum", covers=["meth.errors"], prereq=["meth.instrument
        ("“Use better, newer and more expensive equipment for all of it”", "Which equipment, and to reduce which error?"), ("“Leave out the readings that don't agree with the theory”", "That is dishonest. Leave out a reading only if you have a reason.")],
       ["What must a good improvement name?", "A change to the method.", "And what else?", "The error that it would reduce."],
       "Timing 20 swings: a definite change, linked to the error it reduces.")],
-  prediction=PRED("length",
-    "Gravity stays fixed, and your timing of one swing is always wrong by about 0.1 s. You will lengthen the pendulum from 0.70 m to 1.25 m.",
-    "A longer pendulum takes longer to swing, but your 0.1 s error stays the same. It is a smaller part of a longer time, so the percentage uncertainty falls, from about 6.0% to 4.5%. Timing ten swings together would cut it ten times more.",
-    look="A pendulum swings to and fro. Suppose you time one swing by hand and are wrong by 0.1 s. The reading under the model shows that error as a percentage of the period. To see your own error, open the stopwatch under the model and time the same swing a few times.",
-    output="pctErr", frm=0.7, to=1.25,
-    caption="The same 0.1 s error is a smaller share of a longer swing."),
+  prediction=PRED("swings",
+    "A pendulum's true period is 1.6 s, and your thumb can be up to 0.1 s early or late. You will time ten swings together instead of one, and divide by ten.",
+    "Your thumb is no better than before: it can still be 0.1 s out. But that error is now shared between ten swings, only 0.01 s in each, so the percentage uncertainty falls from about 6.3% to 0.63%. The dots, which were scattered, crowd round the true value. Repeating and taking a mean helps too: it averages out errors that go both ways.",
+    look="Someone times a pendulum by hand, again and again. Each dot is one result for the period; the shaded band shows how far out a result could be, and the blue triangle marks the mean. To see your own error, open the stopwatch under the model.",
+    frm=1, to=10,
+    caption="The same 0.1 s error, shared between ten swings, is ten times smaller."),
   inv=INV("Does counting backwards aloud slow your reactions, and are you sure?",
           "What you are doing: sitting quietly, or counting backwards from 100 in threes", "Distance the ruler falls before you catch it (cm)",
           ["The same hand, the same person dropping", "Your fingers the same distance apart, level with the zero mark", "The order mixed up: some quiet tries, then some counting, then swap"],

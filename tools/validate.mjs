@@ -1,5 +1,6 @@
 // Content validator: schema + meaning checks for week packs, the prerequisite graph, placement bank and lab data.
 // Usage: node tools/validate.mjs   (exit code 1 on any error)
+import { ICONS } from '../src/app/engine/icons.js';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,14 +57,18 @@ if (graph) {
 }
 
 // ---------- figures ----------
-const ITEM_KINDS = ['line', 'curve', 'points', 'area', 'arrow', 'dot', 'text', 'box', 'circle', 'arc', 'rise'];
+const ITEM_KINDS = ['line', 'curve', 'points', 'area', 'arrow', 'dot', 'text', 'box', 'circle', 'arc', 'rise', 'icon', 'gear', 'coil', 'swatch', 'ellipse'];
+// Text in and around figures is drawn as it stands, so TeX between dollar signs would show up raw.
+const rawTex = (where, ...texts) => { for (const t of texts) if (/\$/.test(String(t ?? ''))) err(where, `TeX does not work in a figure or its sliders: "${String(t).slice(0, 60)}"`); };
 function checkFigure(where, f, params = {}) {
   if (!f) return;
+  rawTex(where, f.caption, f.alt, ...(f.items || []).flatMap(it => [it.text, it.label, it.run, it.riseLabel]));
   if (f.type === 'plot' && !(f.x && f.y && f.x.max > f.x.min && f.y.max > f.y.min)) err(where, 'a plot needs x and y axes with max above min');
   if (f.type === 'diagram' && !(Array.isArray(f.view) && f.view[2] > f.view[0] && f.view[3] > f.view[1])) err(where, 'a diagram needs a view [xmin, ymin, xmax, ymax]');
   for (const it of f.items || []) {
     if (!ITEM_KINDS.some(k => k in it)) err(where, 'figure item of unknown kind: ' + JSON.stringify(it).slice(0, 60));
     (function walk(x) { if (typeof x === 'string' && x.startsWith('=')) { if (tryEvaluate(x.slice(1), params) === null) err(where, `figure expression "${x}" does not evaluate`); } else if (Array.isArray(x)) x.forEach(walk); })(Object.values(it));
+    if (it.icon && !ICONS[it.icon]) err(where, `there is no drawing called "${it.icon}" (src/app/engine/icons.js)`);
     if (it.curve && tryEvaluate(it.curve, { ...params, x: (f.x ? (f.x.min + f.x.max) / 2 : 1) }) === null) err(where, `curve "${it.curve}" does not evaluate`);
   }
 }
@@ -131,6 +136,9 @@ function checkProblem(where, p, outcomes, pk) {
   else if (outcomes && p.hints && p.hints.length < 4 && ['numeric', 'estimate', 'explain'].includes(p.type)) warn(where, 'fewer than 4 hint rungs');
   if (/\$[^$]*$/.test(p.prompt.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g, ''))) err(where, 'unbalanced $ in prompt');
 }
+
+// The open weeks have no pack; each shows the weeks before it on one page.
+for (const y of years) for (const sl of y.slots || []) if (sl.track === 'open') { if (!sl.figure) err(`${y.id} week ${sl.week}`, 'an open week needs its picture (OPEN in tools/packs/pictures.py)'); checkFigure(`${y.id} week ${sl.week}`, sl.figure); }
 
 // ---------- packs ----------
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -213,7 +221,13 @@ if (has('content/weeks')) {
         // A unit set connects the whole unit, so its problems may test outcomes of earlier weeks ("unit").
         checkProblem(`${where} ${p.id}`, p, unitIds.has(p.id) ? [...outs, 'unit'] : outs, pk);
       }
-      checkFigure(where + ' hook', pk.hook.figure);
+      checkFigure(where + ' hook', pk.hook.figure); checkFigure(where + ' hook', pk.hook.scene); checkFigure(where + ' idea', pk.picture);
+      checkFigure(where + ' investigation', pk.investigation.figure); checkFigure(where + ' puzzle', pk.puzzle.figure);
+      if (yr === 'g9') {
+        // Every class day has something to look at (review of 23 December 2026). Day 3 always has its animation.
+        const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
+        for (const [day, ok] of [["Day 1's opening question", pk.hook.scene], ['Day 1', (pk.chapter || []).some(c => c.figure || c.explore) || pk.picture], ['Day 2', wx], ['Day 4', pk.investigation.figure], ['Day 5', pk.puzzle.figure || pk.exit.some(drawn)]]) if (!ok) err(where, `${day} has no picture (tools/packs/pictures.py)`);
+      }
       for (const [i, w] of pk.workedExamples.entries()) { checkFigure(`${where} worked ${i + 1}`, w.figure); for (const st of w.steps) if (typeof st !== 'string') checkFigure(`${where} worked ${i + 1}`, st.figure); }
       if (pk.version === 2) checkV2(where, pk);
       // The deeper standard's extras (stage 4b): on the main path of an ordered year, every deeper week has a Day 4
@@ -258,7 +272,7 @@ function checkV2(where, pk) {
   const wc = ch.reduce((n, c) => n + wordsIn(c.text) + wordsIn(c.after), 0), figs = ch.filter(c => c.figure).length + ch.filter(c => c.explore).length;
   if (wc < 400 || wc > 700) err(where, `the chapter has ${wc} words (400–700)`);
   if (figs < 3 || figs > 5) err(where, `the chapter has ${figs} figures (3–5)`);
-  for (const [i, c] of ch.entries()) { checkFigure(`${where} chapter ${i + 1}`, c.figure); if (c.explore) checkFigure(`${where} chapter ${i + 1}`, c.explore.figure, Object.fromEntries(c.explore.params.map(q => [q.id, q.value]))); }
+  for (const [i, c] of ch.entries()) { checkFigure(`${where} chapter ${i + 1}`, c.figure); if (c.explore) { checkFigure(`${where} chapter ${i + 1}`, c.explore.figure, Object.fromEntries(c.explore.params.map(q => [q.id, q.value]))); rawTex(`${where} chapter ${i + 1}`, c.explore.title, c.explore.text, ...(c.explore.readout || []).map(r => r.label), ...c.explore.params.map(q => q.label)); } }
   const we = pk.workedExamples;
   if (we.filter(w => !w.yourTurn).length < 3) err(where, 'needs three worked examples, plus one that ends with "your turn"');
   if (we.filter(w => w.yourTurn).length !== 1) err(where, 'exactly one worked example should end with "your turn"');

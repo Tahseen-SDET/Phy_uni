@@ -1,13 +1,7 @@
 // Phase 5's animations. Each is two panels, 440 × 296 units: the scene, and a graph or bars that explain it. They sit
 // side by side on a wide screen and stack on a phone (frame.js). The numbers agree with src/app/engine/predict.js.
 import { twoPanels, axes, ticks, curve, fmt } from './frame.js';
-
-const G = 9.8, RAD = Math.PI / 180;
-const BLUE = '#3f6deb', ORANGE = '#d9773b', TEAL = '#0b7d7f', PURPLE = '#7a5fc0', GROUND = '#8a9bb8';
-const C1 = '#e7f0ff', C2 = '#fff0e6', C3 = '#f1ecfb', C4 = '#e0faf2';
-// Turn the drawing by an angle about a point, for a block on a slope or an arrow label.
-const at = (g, x, y, angle, f) => { g.save(); g.translate(x, y); g.rotate(angle); f(); g.restore(); };
-const dot = (g, x, y, c) => { circ(g, x, y, 7, '#fff'); circ(g, x, y, 5, c); };
+import { G, RAD, BLUE, ORANGE, TEAL, PURPLE, GROUND, C1, C2, C3, C4, at, dot } from './kit.js';
 
 // ---------- a block on a slope, with friction (plan A3) ----------
 // The same grip (coefficient of friction) is used at rest and sliding.
@@ -74,9 +68,10 @@ export const string = twoPanels('string', {
     const f = v => p.mass * v * v / p.radius, ys = ticks(f(6));
     const [X, Y] = axes(g, [46, 40, 370, 210], [0, 1, 2, 3, 4, 5, 6], ys, 'speed (m/s)', 'pull of the string (N)');
     curve(g, f, X, Y, 0, 6, orange, 4);
-    if (p.speed <= 3) { const v2 = p.speed * 2; path(g, [[X(v2), Y(0)], [X(v2), Y(f(v2))]], '#c9b9a8', 2, [4, 5]); circ(g, X(v2), Y(f(v2)), 5, '#fff', orange); text(g, 'twice the speed:', X(v2) - 16, Y(f(v2)) - 2, 12, muted, '800', 'right'); text(g, 'four times the pull', X(v2) - 22, Y(f(v2)) + 14, 12, muted, '800', 'right'); }
+    if (p.speed <= 3) { const v2 = p.speed * 2; path(g, [[X(v2), Y(0)], [X(v2), Y(f(v2))]], '#c9b9a8', 2, [4, 5]); circ(g, X(v2), Y(f(v2)), 5, '#fff', orange); const lo = v2 < 3, tx = lo ? X(0) + 8 : X(v2) - 12, al = lo ? 'left' : 'right', dy = lo ? 26 : 0; text(g, 'twice the speed:', tx, Y(f(v2)) - 20 - dy, 12, muted, '800', al); text(g, 'four times the pull', tx - (lo ? 0 : 6), Y(f(v2)) - 4 - dy, 12, muted, '800', al); }
     path(g, [[X(p.speed), Y(0)], [X(p.speed), Y(f(p.speed))], [X(0), Y(f(p.speed))]], '#f2b58a', 2, [4, 5]); dot(g, X(p.speed), Y(f(p.speed)), ORANGE);
-    text(g, `${fmt(f(p.speed))} N`, Math.min(X(p.speed) + 12, 380), Math.max(56, Y(f(p.speed)) + 16), 14, '#b5562a', '900', 'left');
+    const low = Y(f(p.speed)) + 24 > Y(0);
+    text(g, `${fmt(f(p.speed))} N`, low ? Math.max(X(p.speed) - 4, X(0) + 46) : Math.min(X(p.speed) + 12, 380), low ? Y(f(p.speed)) - 14 : Math.max(56, Y(f(p.speed)) + 16), 14, '#b5562a', '900', low ? 'right' : 'left');
   },
   msg: p => p.string === 0 ? ['With the string cut, nothing pulls the ball inwards, so it moves off in a straight line along the tangent.', true] : 'The string pulls the ball towards the centre; that pull turns its velocity round without changing its speed.'
 });

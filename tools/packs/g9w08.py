@@ -6,23 +6,7 @@ Advanced tier only. The review's fixes: an exit question on why circular motion 
 the first problem. This week ends Unit 3, so it carries the unit's mixed set."""
 import math
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if dx is not None: d["dx"] = dx
-    if dy is not None: d["dy"] = dy
-    if dash: d["dash"] = True
-    if side: d["side"] = side
-    return d
-
-def text(t, at, c=None, anchor=None, size=None):
-    d = dict(text=t, at=at)
-    if c: d["c"] = c
-    if anchor: d["anchor"] = anchor
-    if size: d["size"] = size
-    return d
+from draw import P, ar, arrow, circ, dot, ic, ln, text, tx
 
 STEADY = "An object moving at a steady speed has no acceleration."
 OUTWARD = "Something going round a circle is thrown outwards, straight away from the centre."
@@ -41,19 +25,17 @@ W8 = pack2(8, sim="string", covers=["dyn.circular"], prereq=["kin.speed", "kin.v
   chapter=[
     SEC("Motion in a circle",
         "A stone whirled on a thread, the tip of a fan blade, a satellite round Earth, an athlete on a curved track: all move in circles. When the speed stays the same all the way round, we call it **uniform circular motion**. The speed is steady, but the direction is not: at each point, the object moves along the **tangent**, the line that just touches the circle there. Going round, that direction turns all the time. So two points on the circle can have the same speed but quite different velocities: on opposite sides, the object moves in exactly opposite directions.",
-        figure=DIAG([-3.4, -3.4, 3.4, 3.4], [
-            dict(circle=[0, 0, 2], c=4), dict(dot=[0, 0], c=4),
-            arrow([2, 0], [2, 1.6], "velocity", c=1, at="end", dx=8), arrow([0, 2], [-1.6, 2], None, c=1), arrow([-2, 0], [-2, -1.6], None, c=1), arrow([0, -2], [1.6, -2], None, c=1)],
-            "A circle with four arrows on it, each touching the circle and pointing anticlockwise: up on the right, left at the top, down on the left, right at the bottom.",
-            caption="Same speed all round, but the direction of the velocity keeps turning.", w=240, h=240)),
+        figure=P(214, [circ(150, 104, 66, 4, False), dot(150, 104, 4), ln([[150, 104], [216, 104]], 4, 1.6), ar(216, 104, 216, 164, 1, label="velocity", at="end", dx=6, dy=4), ar(150, 170, 90, 170, 1), ar(84, 104, 84, 44, 1), ar(150, 38, 210, 38, 1),
+            *[ic('ball', x, y, 22, 2, mid=True) for x, y in ((216, 104), (150, 170), (84, 104), (150, 38))]],
+            "A ball going round a circle, shown at four places. Its velocity arrow touches the circle each time and points anticlockwise: up on the right, left at the top, down on the left, right at the bottom.",
+            "Same speed all round, but the direction of the velocity keeps turning.", W=300)),
     SEC("Speed round a circle",
         "In one complete turn, the object travels the distance round the circle, its **circumference**, $2\\pi r$. If one turn takes a time $T$, called the **period**, the speed is distance divided by time: $v = 2\\pi r/T$. A bigger circle in the same time means a faster speed; the same circle in a shorter time does too. Try it below.",
         explore=EXPLORE([("r", "Radius", 0.5, 2.5, 0.5, 1.5, "m"), ("T", "Time for one turn", 2, 6, 1, 3, "s")],
-            DIAG([-3.4, -3.2, 4.2, 4.2], [
+            DIAG([-3.3, -3.2, 4.0, 4.0], [
                 dict(circle=[0, 0, "=r"], c=4), dict(dot=[0, 0], c=4), dict(line=[[0, 0], ["=r", 0]], c=4, dash=True),
-                text("r", ["=r/2", 0.35], c=4), dict(dot=["=r", 0], c=1),
-                arrow(["=r", 0], ["=r", "=0.4*2*pi*r/T"], "v", c=1, at="end", dx=10)],
-                "A circle whose radius follows the radius slider, with a dot on its right-hand edge and an upward velocity arrow whose length follows the speed.", w=240, h=240),
+                text("r", ["=r/2", 0.3], c=4), arrow(["=r", 0], ["=r", "=0.4*2*pi*r/T"], "v", c=1, at="end", dx=10), dict(icon='ball', at=["=r", 0], w=0.8, c=2, mid=True)],
+                "A ball on a circle whose radius follows the radius slider, with an upward velocity arrow whose length follows the speed.", w=250, h=240),
             readout=[("Distance round", "2*pi*r", "m"), ("Speed", "2*pi*r/T", "m/s")],
             title="Speed from radius and period", text="Double the radius: the speed doubles. Halve the time for one turn: it doubles too.")),
     SEC("Turning means accelerating",
@@ -69,12 +51,10 @@ W8 = pack2(8, sim="string", covers=["dyn.circular"], prereq=["kin.speed", "kin.v
             caption="An eight-sided track turns eight times a lap; a circle turns all the time.", w=240, h=220)),
     SEC("The pull towards the centre",
         "If nothing acts on a moving object, it carries on in a straight line. To bend its path into a circle, something must keep pulling it towards the centre: the thread for a whirled stone, Earth's gravity for the Moon, the road's grip on the tyres for a car on a bend. Take the pull away and the object flies off along the tangent, in a straight line. That is why sparks from a grinding wheel fly off along the edge of the wheel.",
-        figure=DIAG([-4.6, -2.8, 3.0, 3.2], [
-            dict(circle=[0, 0, 2], c=4), dict(line=[[0, 0], [0, 2]], c=4), dict(dot=[0, 2], c=1),
-            arrow([0, 2], [0, 0.8], "pull", c=2, at="end", dx=10),
-            arrow([0, 2], [-4.2, 2], "path after the thread breaks", c=1, at="end", dy=-12, dash=True)],
-            "A circle with a thread from the centre to a stone at the top. A short arrow from the stone points down to the centre, labelled pull; a long dashed arrow from the stone points left along the top edge.",
-            caption="While the thread pulls, the stone goes round. Cut it, and the stone goes straight on along the tangent.", w=300, h=240)),
+        figure=P(196, [circ(236, 94, 78, 4, False), ln([[236, 94], [236, 172]], 4, 2), dot(236, 94, 4), ar(236, 160, 236, 116, 2, label="pull", at="end", dx=8, dy=-8), ar(224, 172, 24, 172, 1, dash=True), ic('ball', 236, 172, 24, 2, mid=True),
+            tx("thread cut here:", 20, 150, 1, "start"), tx("it flies off this way", 20, 134, 1, "start")],
+            "A circle with a thread from the centre to a stone at the top. An arrow from the stone points down to the centre, labelled pull; a long dashed arrow from the stone points left along the top edge.",
+            "While the thread pulls, the stone goes round. Cut it, and the stone goes straight on along the tangent.", W=330)),
     SEC("No outward force",
         "In a car turning sharply left, you feel thrown to the right, against the door. Nothing pushes you outwards. Your body tends to carry on in a straight line, while the car turns beneath you, so the door moves into you. The door then pushes you towards the centre of the turn, and you go round with the car. Water flung from a spinning wet umbrella behaves the same way: each drop leaves along the tangent, in the direction it was moving when it broke free, not straight out from the handle.")],
   points=["Uniform circular motion: a steady speed round a circle.",
@@ -96,10 +76,8 @@ W8 = pack2(8, sim="string", covers=["dyn.circular"], prereq=["kin.speed", "kin.v
        "About 19 m/s", slip="Using 5 s as the period: 5 is the number of turns each second, not the time for one turn."),
     WX("Which way will it fly?", "A girl whirls a stone anticlockwise on a thread, in a flat circle seen from above. The thread breaks when the stone is at the top of the circle. Which way does the stone move?",
        [STEP("plan", "Find which way the stone was moving at that moment."),
-        STEP("draw", "Going anticlockwise, at the top of the circle the stone is moving to the left.", DIAG([-4.4, -2.6, 3.0, 3.0], [
-            dict(circle=[0, 0, 2], c=4), dict(arc=[[0, 0], 300, 350, 2.5], c=3), text("anticlockwise", [0, -0.3], c=3), dict(dot=[0, 2], c=1),
-            arrow([0, 2], [-3.8, 2], "moves off this way", c=1, at="end", dy=-12, dash=True)],
-            "A circle seen from above with an arc marked anticlockwise. A stone at the top has a dashed arrow pointing left along the top edge.", w=280, h=210)),
+        STEP("draw", "Going anticlockwise, at the top of the circle the stone is moving to the left.", P(196, [circ(236, 90, 72, 4, False), dict(arc=[[236, 90], 300, 350, 88], c=3, w=3, head=True), tx("anticlockwise", 236, 86, 3), ar(224, 162, 30, 162, 1, label="moves off this way", at="mid", side="right", dash=True), ic('ball', 236, 162, 24, 2, mid=True)],
+            "A circle seen from above with a curved arrow marked anticlockwise. A stone at the top has a dashed arrow pointing left along the top edge.", W=340)),
         STEP("choose", "Once the thread breaks, nothing pulls the stone towards the centre."),
         STEP("solve", "It carries on in a straight line to the left, along the tangent at the top of the circle."),
         STEP("check", "It does not fly upwards, straight out from the centre: nothing pushes it that way.")],

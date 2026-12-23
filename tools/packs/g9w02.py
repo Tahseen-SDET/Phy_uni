@@ -1,14 +1,7 @@
 """Grade 9, week 2: Equations of uniform acceleration (version 2, the deeper week standard).
 The equations come from the velocity–time graph (NCERT's graphical method); week 3 goes deeper into graphs."""
 from lib import *
-
-def arrow(a, b, label=None, c=1, at=None, side=None, dash=False):
-    d = dict(arrow=[a, b], c=c)
-    if label: d["label"] = label
-    if at: d["at"] = at
-    if side: d["side"] = side
-    if dash: d["dash"] = True
-    return d
+from draw import P, ar, arrow, dim, gl, ic, ln, tx
 
 VT = lambda tmax, vmax, items, alt, caption=None, w=320, h=220, step=None: PLOT((0, tmax, "time t (s)"), (0, vmax, "velocity v (m/s)") + ((step,) if step else ()), items, alt, caption=caption, w=w, h=h)
 
@@ -20,11 +13,9 @@ W2 = pack2(2, sim="graphs", covers=["kin.suvat"], prereq=["kin.accel", "math.alg
             "I can say when the equations stop being valid."],
   hook="A car brakes from 20 m/s and stops in 40 m. If it had been going twice as fast, 40 m/s, how far would it need to stop with the same brakes? Write your guess and your reason before reading on.",
   reveal="It needs 160 m: four times as far, not twice. At double the speed the car takes twice as long to stop, and it is also moving twice as fast on average while it stops. By the end of the week you will be able to show this from $v^2 = u^2 + 2as$.",
-  hook_figure=DIAG([-2, 0, 164, 5], [
-      dict(line=[[0, 3.1], [40, 3.1]], c=1, w=8), dict(text="20 m/s: stops in 40 m", at=[0, 4.1], anchor="start", c=1),
-      dict(line=[[0, 0.9], [160, 0.9]], c=2, w=8), dict(text="40 m/s: stops in 160 m", at=[0, 1.9], anchor="start", c=2)],
+  hook_figure=P(104, [ln([[0, 62], [72, 62]], 1, 8), ic('car', 96, 59, 44, 1), tx("20 m/s: stops in 40 m", 0, 86, 1, 'start'), ln([[0, 8], [288, 8]], 2, 8), ic('car', 312, 5, 44, 2), tx("40 m/s: stops in 160 m", 0, 24, 2, 'start')],
       "Two bars showing stopping distances: 40 m for a car braking from 20 m/s, and 160 m, four times longer, for the same car braking from 40 m/s.",
-      caption="Same brakes, double the speed: four times the stopping distance.", w=340, h=110, stretch=True),
+      "Same brakes, double the speed: four times the stopping distance."),
   core="When acceleration is constant, five quantities describe a journey along a straight line: displacement $s$, initial velocity $u$, final velocity $v$, acceleration $a$ and time $t$. The velocity–time graph is a straight line whose gradient is $a$ and whose area is $s$; the equations of motion come from those two facts. Each equation leaves out one quantity, which tells you when to use it.",
   chapter=[
     SEC("Five quantities",
@@ -99,10 +90,8 @@ W2 = pack2(2, sim="graphs", covers=["kin.suvat"], prereq=["kin.accel", "math.alg
        "About 11.0 m", slip="Taking $a = +9.8$ m/s² while also taking up as positive. Gravity points down, so with up positive, $a$ is negative."),
     WX("A train pulls into a station", "A train at 20 m/s brakes steadily and stops in 200 m. What is its acceleration?",
        [STEP("plan", "Direction of motion positive: $u = 20$ m/s, $v = 0$, $s = 200$ m. You want $a$."),
-        STEP("draw", "The train slows from 20 m/s to rest over 200 m of track.", DIAG([-12, -0.9, 212, 3.4], [
-            dict(line=[[0, 1], [200, 1]], c=4, w=2), dict(dot=[0, 1], c=1), arrow([0, 2.2], [60, 2.2], "20 m/s", c=1, at="mid"),
-            dict(dot=[200, 1], c=2, label="stops", at=[200, 1.9]), dict(text="200 m of track", at=[100, -0.2])],
-            "A straight track 200 m long with the train's 20 m/s velocity arrow at the start and a mark where it stops.", w=320, h=110, stretch=True)),
+        STEP("draw", "The train slows from 20 m/s to rest over 200 m of track.", P(84, [gl(), ic('train', 52, 9, 92, 1), ar(104, 22, 154, 22, 1, label="20 m/s", at="mid"), ln([[312, 8], [312, 44]], 2, 4), tx("stops here", 306, 52, 2), dim(98, -10, 312, -10, "200 m of track", 0, -15)],
+            "A train at the start of a straight track 200 m long, moving at 20 m/s, and a mark where it stops.")),
         STEP("choose", "No time is involved: $v^2 = u^2 + 2as$."),
         STEP("solve", "$0 = 20^2 + 2a \\times 200$, so $400a = -400$ and $a = -1$ m/s²."),
         STEP("check", "The minus sign means the acceleration points backwards: the train is slowing down. Check: stopping takes $20 / 1 = 20$ s at an average of 10 m/s, which is 200 m.")],

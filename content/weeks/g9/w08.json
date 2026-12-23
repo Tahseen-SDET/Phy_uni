@@ -40,7 +40,94 @@
   ],
   "hook": {
     "question": "You whirl a ball on a string in a flat circle above your head, then let go. Which way does the ball fly: straight outwards along the line of the string, or off along the edge of the circle? Sketch your prediction.",
-    "reveal": "It flies off in a straight line along the edge of the circle: the direction it was moving at the moment you let go. Nothing throws it outwards. The string was pulling it towards the centre all along, and once that pull stops, it simply carries on straight."
+    "reveal": "It flies off in a straight line along the edge of the circle: the direction it was moving at the moment you let go. Nothing throws it outwards. The string was pulling it towards the centre all along, and once that pull stops, it simply carries on straight.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "reacher",
+          "at": [
+            170,
+            9
+          ],
+          "w": 60,
+          "c": 1
+        },
+        {
+          "ellipse": [
+            178,
+            140,
+            122,
+            20
+          ],
+          "c": 4,
+          "w": 1.6,
+          "dash": true
+        },
+        {
+          "line": [
+            [
+              192,
+              140
+            ],
+            [
+              66,
+              134
+            ]
+          ],
+          "c": 1,
+          "w": 2
+        },
+        {
+          "icon": "ball",
+          "at": [
+            58,
+            121
+          ],
+          "w": 24,
+          "c": 2
+        },
+        {
+          "text": "let go here:",
+          "at": [
+            60,
+            100
+          ],
+          "c": 2
+        },
+        {
+          "text": "which way?",
+          "at": [
+            60,
+            84
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A person whirls a ball on a string in a flat circle above the head.",
+      "w": 360,
+      "h": 190
+    }
   },
   "coreIdea": "When an object goes round a circle at a steady speed, its direction keeps changing, so its velocity keeps changing: it is **accelerating**. This is **uniform circular motion**. Its speed is the distance round the circle divided by the time for one turn, $v = 2\\pi r/T$. At every moment it moves along the **tangent** to the circle, and something must pull it towards the centre to keep bending its path.",
   "explanation": [
@@ -84,87 +171,148 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -3.4,
-          -3.4,
-          3.4,
-          3.4
+          0,
+          0,
+          300,
+          214
         ],
         "items": [
           {
             "circle": [
-              0,
-              0,
-              2
+              150,
+              104,
+              66
             ],
-            "c": 4
+            "c": 4,
+            "fill": false
           },
           {
             "dot": [
-              0,
-              0
+              150,
+              104
             ],
-            "c": 4
+            "c": 4,
+            "r": 4.5
+          },
+          {
+            "line": [
+              [
+                150,
+                104
+              ],
+              [
+                216,
+                104
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
           },
           {
             "arrow": [
               [
-                2,
-                0
+                216,
+                104
               ],
               [
-                2,
-                1.6
+                216,
+                164
               ]
             ],
             "c": 1,
+            "w": 3,
             "label": "velocity",
             "at": "end",
-            "dx": 8
+            "dx": 6,
+            "dy": 4
           },
           {
             "arrow": [
               [
-                0,
-                2
+                150,
+                170
               ],
               [
-                -1.6,
-                2
+                90,
+                170
               ]
             ],
-            "c": 1
+            "c": 1,
+            "w": 3
           },
           {
             "arrow": [
               [
-                -2,
-                0
+                84,
+                104
               ],
               [
-                -2,
-                -1.6
+                84,
+                44
               ]
             ],
-            "c": 1
+            "c": 1,
+            "w": 3
           },
           {
             "arrow": [
               [
-                0,
-                -2
+                150,
+                38
               ],
               [
-                1.6,
-                -2
+                210,
+                38
               ]
             ],
-            "c": 1
+            "c": 1,
+            "w": 3
+          },
+          {
+            "icon": "ball",
+            "at": [
+              216,
+              104
+            ],
+            "w": 22,
+            "c": 2,
+            "mid": true
+          },
+          {
+            "icon": "ball",
+            "at": [
+              150,
+              170
+            ],
+            "w": 22,
+            "c": 2,
+            "mid": true
+          },
+          {
+            "icon": "ball",
+            "at": [
+              84,
+              104
+            ],
+            "w": 22,
+            "c": 2,
+            "mid": true
+          },
+          {
+            "icon": "ball",
+            "at": [
+              150,
+              38
+            ],
+            "w": 22,
+            "c": 2,
+            "mid": true
           }
         ],
-        "alt": "A circle with four arrows on it, each touching the circle and pointing anticlockwise: up on the right, left at the top, down on the left, right at the bottom.",
+        "alt": "A ball going round a circle, shown at four places. Its velocity arrow touches the circle each time and points anticlockwise: up on the right, left at the top, down on the left, right at the bottom.",
         "caption": "Same speed all round, but the direction of the velocity keeps turning.",
-        "w": 240,
-        "h": 240
+        "w": 320,
+        "h": 234
       }
     },
     {
@@ -194,10 +342,10 @@
         "figure": {
           "type": "diagram",
           "view": [
-            -3.4,
+            -3.3,
             -3.2,
-            4.2,
-            4.2
+            4.0,
+            4.0
           ],
           "items": [
             {
@@ -233,16 +381,9 @@
               "text": "r",
               "at": [
                 "=r/2",
-                0.35
+                0.3
               ],
               "c": 4
-            },
-            {
-              "dot": [
-                "=r",
-                0
-              ],
-              "c": 1
             },
             {
               "arrow": [
@@ -259,10 +400,20 @@
               "label": "v",
               "at": "end",
               "dx": 10
+            },
+            {
+              "icon": "ball",
+              "at": [
+                "=r",
+                0
+              ],
+              "w": 0.8,
+              "c": 2,
+              "mid": true
             }
           ],
-          "alt": "A circle whose radius follows the radius slider, with a dot on its right-hand edge and an upward velocity arrow whose length follows the speed.",
-          "w": 240,
+          "alt": "A ball on a circle whose radius follows the radius slider, with an upward velocity arrow whose length follows the speed.",
+          "w": 250,
           "h": 240
         },
         "readout": [
@@ -408,78 +559,109 @@
       "figure": {
         "type": "diagram",
         "view": [
-          -4.6,
-          -2.8,
-          3.0,
-          3.2
+          0,
+          0,
+          330,
+          196
         ],
         "items": [
           {
             "circle": [
-              0,
-              0,
-              2
+              236,
+              94,
+              78
             ],
-            "c": 4
+            "c": 4,
+            "fill": false
           },
           {
             "line": [
               [
-                0,
-                0
+                236,
+                94
               ],
               [
-                0,
-                2
+                236,
+                172
               ]
             ],
-            "c": 4
+            "c": 4,
+            "w": 2
           },
           {
             "dot": [
-              0,
-              2
+              236,
+              94
             ],
-            "c": 1
+            "c": 4,
+            "r": 4.5
           },
           {
             "arrow": [
               [
-                0,
-                2
+                236,
+                160
               ],
               [
-                0,
-                0.8
+                236,
+                116
               ]
             ],
             "c": 2,
+            "w": 3,
             "label": "pull",
             "at": "end",
-            "dx": 10
+            "dx": 8,
+            "dy": -8
           },
           {
             "arrow": [
               [
-                0,
-                2
+                224,
+                172
               ],
               [
-                -4.2,
-                2
+                24,
+                172
               ]
             ],
             "c": 1,
-            "label": "path after the thread breaks",
-            "at": "end",
-            "dy": -12,
+            "w": 3,
             "dash": true
+          },
+          {
+            "icon": "ball",
+            "at": [
+              236,
+              172
+            ],
+            "w": 24,
+            "c": 2,
+            "mid": true
+          },
+          {
+            "text": "thread cut here:",
+            "at": [
+              20,
+              150
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "it flies off this way",
+            "at": [
+              20,
+              134
+            ],
+            "c": 1,
+            "anchor": "start"
           }
         ],
-        "alt": "A circle with a thread from the centre to a stone at the top. A short arrow from the stone points down to the centre, labelled pull; a long dashed arrow from the stone points left along the top edge.",
+        "alt": "A circle with a thread from the centre to a stone at the top. An arrow from the stone points down to the centre, labelled pull; a long dashed arrow from the stone points left along the top edge.",
         "caption": "While the thread pulls, the stone goes round. Cut it, and the stone goes straight on along the tangent.",
-        "w": 300,
-        "h": 240
+        "w": 350,
+        "h": 216
       }
     },
     {
@@ -526,68 +708,75 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -4.4,
-              -2.6,
-              3.0,
-              3.0
+              0,
+              0,
+              340,
+              196
             ],
             "items": [
               {
                 "circle": [
-                  0,
-                  0,
-                  2
+                  236,
+                  90,
+                  72
                 ],
-                "c": 4
+                "c": 4,
+                "fill": false
               },
               {
                 "arc": [
                   [
-                    0,
-                    0
+                    236,
+                    90
                   ],
                   300,
                   350,
-                  2.5
+                  88
                 ],
-                "c": 3
+                "c": 3,
+                "w": 3,
+                "head": true
               },
               {
                 "text": "anticlockwise",
                 "at": [
-                  0,
-                  -0.3
+                  236,
+                  86
                 ],
                 "c": 3
               },
               {
-                "dot": [
-                  0,
-                  2
-                ],
-                "c": 1
-              },
-              {
                 "arrow": [
                   [
-                    0,
-                    2
+                    224,
+                    162
                   ],
                   [
-                    -3.8,
-                    2
+                    30,
+                    162
                   ]
                 ],
                 "c": 1,
+                "w": 3,
                 "label": "moves off this way",
-                "at": "end",
-                "dy": -12,
+                "at": "mid",
+                "side": "right",
                 "dash": true
+              },
+              {
+                "icon": "ball",
+                "at": [
+                  236,
+                  162
+                ],
+                "w": 24,
+                "c": 2,
+                "mid": true
               }
             ],
-            "alt": "A circle seen from above with an arc marked anticlockwise. A stone at the top has a dashed arrow pointing left along the top edge.",
-            "w": 280,
-            "h": 210
+            "alt": "A circle seen from above with a curved arrow marked anticlockwise. A stone at the top has a dashed arrow pointing left along the top edge.",
+            "w": 360,
+            "h": 216
           }
         },
         {
@@ -1526,7 +1715,72 @@
         "Which way is Earth from the satellite?",
         "To its left: that is the way it is pulled."
       ],
-      "solution": "It moves up the page (along the tangent) and is pulled left, towards Earth."
+      "solution": "It moves up the page (along the tangent) and is pulled left, towards Earth.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "icon": "earth",
+            "at": [
+              150,
+              75
+            ],
+            "w": 56,
+            "c": 1,
+            "mid": true
+          },
+          {
+            "circle": [
+              150,
+              75,
+              62
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "icon": "satellite",
+            "at": [
+              212,
+              75
+            ],
+            "w": 50,
+            "c": 1,
+            "mid": true
+          },
+          {
+            "arc": [
+              [
+                150,
+                75
+              ],
+              120,
+              165,
+              62
+            ],
+            "c": 1,
+            "head": true,
+            "w": 3
+          },
+          {
+            "text": "anticlockwise",
+            "at": [
+              46,
+              128
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A satellite directly to the right of Earth, going round it anticlockwise.",
+        "w": 360,
+        "h": 170
+      }
     },
     {
       "id": "g9-w08-e4",
@@ -1632,7 +1886,128 @@
         0.2,
         1.255
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        120
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              10,
+              8
+            ],
+            [
+              330,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "circle": [
+            70,
+            62,
+            38
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              70,
+              62
+            ],
+            [
+              108,
+              62
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "radius",
+          "at": [
+            80,
+            72
+          ],
+          "c": 2
+        },
+        {
+          "circle": [
+            70,
+            62,
+            42
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              70,
+              20
+            ],
+            [
+              150,
+              20
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "string wrapped once round",
+          "at": [
+            206,
+            34
+          ],
+          "c": 3
+        },
+        {
+          "icon": "ruler",
+          "at": [
+            230,
+            60
+          ],
+          "w": 180,
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              146,
+              88
+            ],
+            [
+              300,
+              88
+            ]
+          ],
+          "c": 3,
+          "w": 2.5
+        },
+        {
+          "text": "then straightened and measured",
+          "at": [
+            226,
+            102
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A string is wrapped once round a round object, then straightened along a ruler to measure the distance round it.",
+      "w": 360,
+      "h": 140
+    }
   },
   "vocabulary": [
     [

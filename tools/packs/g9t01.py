@@ -5,21 +5,17 @@ biology and chemistry as well as physics so that other subjects can share it. Th
 geometric model that makes predictions a learner can check at home. Most problems are about ideas and judgement, so the
 pack sets its own mix (focus)."""
 from lib import *
-from draw import arrow, text, set_topics
+from draw import P, arrow, gl, ic, set_topics, text, tx
 
 ONCE = "One careful try is enough to settle a question."
 CAUSE = "If two things change together, one must cause the other."
 REAL = "A good scientific model is an exact copy of the real thing."
 
 def _pots():
-    items = [dict(line=[[-0.5, 0], [10.5, 0]], c=4, w=3)]
-    for x, h, lab in ((1.6, 3.2, "with music"), (7.6, 3.0, "no music")):
-        items += [dict(line=[[x - 0.7, 1.0], [x - 0.5, 0.05], [x + 0.5, 0.05], [x + 0.7, 1.0], [x - 0.7, 1.0]], c=2, w=2.5),
-                  dict(line=[[x, 1.0], [x, h]], c=3, w=2.5), dict(line=[[x, 1.8], [x + 0.6, 2.2]], c=3, w=2.5), dict(line=[[x, 2.3], [x - 0.6, 2.7]], c=3, w=2.5), text(lab, [x, -0.65], c=1)]
-    items += [text("same seeds, soil,", [4.6, 2.3], c=4), text("water and light", [4.6, 1.6], c=4)]
-    return DIAG([-0.8, -0.9, 10.8, 3.6], items,
-                "Two identical pots with one plant each. One plant is kept with music and the other without. Both have the same seeds, soil, water and light.",
-                caption="Only the music is different, so only the music can explain a difference in height.", w=320, h=130)
+    return P(122, [gl(), ic('speaker', 44, 9, 30), tx('♪ ♫', 74, 74, 4, s=17), ic('plant', 108, 9, 56), ic('plant', 270, 9, 56), tx('with music', 92, -12, 1), tx('no music', 270, -12, 1),
+        tx('same seeds, soil,', 188, 84, 4), tx('water and light', 188, 67, 4)],
+        "Two identical pots with one plant each. One plant stands beside a loudspeaker playing music; the other has none. Both have the same seeds, soil, water and light.",
+        "Only the music is different, so only the music can explain a difference in height.")
 
 def _loop():
     box = lambda x, y, t, c: dict(box=[x, y, 3.4, 1.0], c=c, fill=True, label=t)
@@ -50,10 +46,11 @@ T1 = pack2("T1", sim="shadow", covers=["meth.inquiry", "meth.fair-test", "meth.s
     SEC("Models",
         "A **model** is a simplified version of something real: a globe, a map, a diagram of a cell, or an equation. It keeps what matters and leaves out the rest. Here is a model of a shadow. It treats a lamp as a single point and light as straight lines. Use it to predict: what happens to the shadow when the object moves away from the lamp?",
         explore=EXPLORE([("d", "Lamp to object", 20, 80, 10, 40, "cm"), ("h", "Object height", 10, 20, 5, 20, "cm")],
-            DIAG([-8, -56, 118, 56], [
-                dict(circle=[0, 0, 4], c=2, fill=True), dict(line=[["=d", "=-h/2"], ["=d", "=h/2"]], c=1, w=6), dict(line=[[100, -54], [100, 54]], c=4, w=3),
-                dict(line=[[0, 0], [100, "=50*h/d"]], c=2, w=1.5), dict(line=[[0, 0], [100, "=-50*h/d"]], c=2, w=1.5), dict(line=[[104, "=-50*h/d"], [104, "=50*h/d"]], c=1, w=6)],
-                "A point lamp on the left, an upright object, and a wall 1 metre from the lamp. Straight rays from the lamp pass the top and bottom of the object and mark the edges of its shadow on the wall.", w=340, h=210),
+            DIAG([-14, -66, 128, 60], [
+                dict(line=[[0, 0], [100, "=50*h/d"]], c=2, w=1.5), dict(line=[[0, 0], [100, "=-50*h/d"]], c=2, w=1.5), dict(icon='bulb', at=[0, -4], w=16, c=2, mid=True),
+                dict(line=[["=d", "=-h/2"], ["=d", "=h/2"]], c=1, w=6), dict(line=[[100, -58], [100, 56]], c=4, w=3), dict(line=[[104, "=-50*h/d"], [104, "=50*h/d"]], c=1, w=6),
+                dict(text="lamp", at=[-2, 14], c=2, size=11), dict(text="object", at=["=d", "=-h/2-10"], c=1, size=11), dict(text="shadow", at=[108, -2], c=1, size=11, anchor="start"), dict(text="wall", at=[96, -64], c=4, size=11, anchor="end")],
+                "A lamp on the left, an upright object, and a wall 1 metre from the lamp. Straight rays from the lamp pass the top and bottom of the object and mark the edges of its shadow on the wall.", w=340, h=230),
             readout=[("Shadow height", "100*h/d", "cm")],
             title="A model of a shadow", text="The wall is 100 cm from the lamp. Double the distance to the object, and see what happens to its shadow.")),
     SEC("Where a model stops working",
@@ -247,7 +244,7 @@ T1 = pack2("T1", sim="shadow", covers=["meth.inquiry", "meth.fair-test", "meth.s
   prediction=PRED("distance",
     "The object is 8 cm tall. You will move it away from the lamp, from 19 cm to 38 cm. The lamp and the screen stay where they are.",
     "The rays that just pass the object's edges spread out from the lamp in straight lines. Further from the lamp the object blocks a narrower part of the beam, so its shadow is smaller. At twice the distance the model predicts half the height: about 14 cm instead of 28 cm. Test it at home with a torch and your hand.",
-    look="A lamp shines on an object, which casts a shadow on a screen. The model treats the lamp as a point and draws the light as straight rays. The pill shows how tall the shadow is.",
+    look="A lamp shines on an object, which casts a shadow on a screen. The model treats the lamp as a point and draws the light as straight rays. The graph beside it shows how the shadow's height depends on the distance.",
     frm=19, to=38,
     caption="Twice as far from the lamp, the object blocks half as wide a beam: the shadow is half as tall."),
   inv=INV("How does the height a ball falls from affect how high it bounces?",

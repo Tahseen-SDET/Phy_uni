@@ -5,7 +5,7 @@
   "title": "Data and graphs: tables, best-fit lines, gradients",
   "unit": "Forces, the laws of motion and frames",
   "code": "T3",
-  "sim": "shadow",
+  "sim": "readings",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -40,7 +40,152 @@
   ],
   "hook": {
     "question": "Here are a pendulum's lengths and periods: 0.20 m, 0.90 s; 0.40 m, 1.27 s; 0.80 m, 1.79 s. What rule connects them? Can you see it in the numbers? How could you make it easier to see?",
-    "reveal": "It's hard to see in a list. Plot the points and you get a curve, which is a little better. Now square each period: 0.81, 1.61 and 3.20. Four times the length gives four times the *square* of the period, so a graph of $T^2$ against length is a straight line through the origin. The rule was there all along; the right graph makes it jump out."
+    "reveal": "It's hard to see in a list. Plot the points and you get a curve, which is a little better. Now square each period: 0.81, 1.61 and 3.20. Four times the length gives four times the *square* of the period, so a graph of $T^2$ against length is a straight line through the origin. The rule was there all along; the right graph makes it jump out.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              20,
+              160
+            ],
+            [
+              320,
+              160
+            ]
+          ],
+          "c": 4,
+          "w": 6
+        },
+        {
+          "line": [
+            [
+              60,
+              160
+            ],
+            [
+              60,
+              134
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "circle": [
+            60,
+            126,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              160,
+              160
+            ],
+            [
+              160,
+              108
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "circle": [
+            160,
+            100,
+            8
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              260,
+              160
+            ],
+            [
+              260,
+              56
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "circle": [
+            260,
+            48,
+            8
+          ],
+          "c": 3,
+          "fill": true
+        },
+        {
+          "text": "0.20 m",
+          "at": [
+            60,
+            96
+          ],
+          "c": 2
+        },
+        {
+          "text": "0.90 s",
+          "at": [
+            60,
+            80
+          ],
+          "c": 2
+        },
+        {
+          "text": "0.40 m",
+          "at": [
+            160,
+            68
+          ],
+          "c": 1
+        },
+        {
+          "text": "1.27 s",
+          "at": [
+            160,
+            52
+          ],
+          "c": 1
+        },
+        {
+          "text": "0.80 m",
+          "at": [
+            260,
+            18
+          ],
+          "c": 3
+        },
+        {
+          "text": "1.79 s",
+          "at": [
+            260,
+            2
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "Three pendulums of lengths 0.20 m, 0.40 m and 0.80 m, with periods 0.90 s, 1.27 s and 1.79 s.",
+      "w": 360,
+      "h": 190
+    }
   },
   "coreIdea": "A good **table** puts a quantity and a unit in every heading and keeps the decimal places the same down each column. A **graph** shows the pattern: put the variable you changed across, the one you measured up, and draw a **best-fit line** that follows the trend. Its **gradient** tells you how fast one quantity changes with the other. If a graph is curved, plotting a different quantity, such as a square, can turn it into a straight line that is easy to test.",
   "explanation": [
@@ -1287,7 +1432,7 @@
       "difficulty": 1,
       "topic": "prac.graph-analysis",
       "outcome": "o4",
-      "prompt": "Set the lamp-to-object distance to 27 cm. Read the shadow for an object 4 cm tall, then 8 cm. How tall is the shadow of the 8 cm object?",
+      "prompt": "Set the distance to 27 cm and the reading error to 0. Wait for the line, and read its gradient. How tall is the shadow of an 8 cm object?",
       "answer": {
         "value": 20,
         "unit": "cm",
@@ -1295,12 +1440,12 @@
       },
       "check": "8*67.5/27",
       "hints": [
-        "Set the distance first, then the height.",
-        "4 cm gives a 10 cm shadow.",
-        "Twice the height gives twice the shadow.",
-        "20 cm: the shadow is proportional to the object's height."
+        "The gradient is 2.5.",
+        "Every shadow is 2.5 times as tall as its object.",
+        "$2.5 \\times 8$.",
+        "20 cm. Check it against the point at 8 cm."
       ],
-      "solution": "10 cm, then 20 cm: double the height, double the shadow.",
+      "solution": "The gradient is 2.5, so the shadow is $2.5 \\times 8 = 20$ cm tall.",
       "day": 3,
       "usesModel": true
     },
@@ -1310,20 +1455,20 @@
       "difficulty": 2,
       "topic": "prac.graph-analysis",
       "outcome": "o3",
-      "prompt": "Set the distance to 30 cm. Read the shadow's height for objects 4 cm and 12 cm tall. What would be the gradient of a graph of shadow height against object height?",
+      "prompt": "Set the distance to 30 cm and keep the reading error at 0. The triangle's run is 6 cm. What is its rise? Check it with the gradient.",
       "answer": {
-        "value": 2.25,
-        "unit": "",
+        "value": 13.5,
+        "unit": "cm",
         "tolerance": 0.02
       },
-      "check": "(12*67.5/30-4*67.5/30)/(12-4)",
+      "check": "6*67.5/30",
       "hints": [
-        "Read the shadows: 9.0 cm and 27.0 cm.",
-        "Rise $= 27.0 - 9.0 = 18$ cm.",
-        "Run $= 12 - 4 = 8$ cm.",
-        "$18/8 = 2.25$, with no unit: cm ÷ cm."
+        "Read the gradient: 2.25.",
+        "Gradient = rise ÷ run.",
+        "Rise $= 2.25 \\times 6$.",
+        "13.5 cm, as the triangle shows."
       ],
-      "solution": "$18/8 = 2.25$: every shadow is 2.25 times as tall as its object.",
+      "solution": "Rise = gradient × run $= 2.25 \\times 6 = 13.5$ cm. Now raise the reading error: the points scatter, but the gradient hardly changes.",
       "day": 3,
       "usesModel": true
     },
@@ -1950,10 +2095,9 @@
   ],
   "prediction": {
     "control": "distance",
-    "setup": "Imagine measuring the shadows of objects of many heights and plotting shadow height (up) against object height (across). You will move the objects from 19 cm to 38 cm from the lamp and draw the graph again.",
-    "explain": "At 19 cm from the lamp every shadow is about 3.6 times as tall as its object; at 38 cm it is only about 1.8 times as tall. That number is the gradient of the graph. Both graphs are straight lines through the origin, but the second is only half as steep.",
-    "look": "A lamp casts an object's shadow on a screen. At one distance, a taller object casts a taller shadow in proportion, so a graph of shadow height against object height is a straight line. The reading under the model shows its gradient.",
-    "output": "grad",
+    "setup": "You measure the shadows of six objects, 2 cm to 12 cm tall, and plot shadow height (up) against object height (across). Then you move the objects from 19 cm to 38 cm from the lamp and do it all again.",
+    "explain": "At 19 cm from the lamp every shadow is about 3.6 times as tall as its object; at 38 cm it is only about 1.8 times as tall. That number is the gradient of the best-fit line. Both graphs are straight lines through the origin, but the second is only half as steep. The points don't sit exactly on either line, because every reading has a small error.",
+    "look": "Six objects take turns in front of a lamp. Each one's shadow is measured and plotted as a point, with a short bar showing how far out the reading could be. Then the best-fit line is drawn, with a triangle to find its gradient.",
     "caption": "Further from the lamp, each shadow is a smaller multiple of its object: a less steep line.",
     "from": 19,
     "to": 38
@@ -2016,7 +2160,149 @@
         2.01,
         4.04
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              22,
+              8
+            ],
+            [
+              66,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              40,
+              8
+            ],
+            [
+              40,
+              164
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              40,
+              158
+            ],
+            [
+              144,
+              158
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              140,
+              158
+            ],
+            [
+              166,
+              54
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "circle": [
+            166,
+            46,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "arrow": [
+            [
+              118.0,
+              102.0
+            ],
+            [
+              118,
+              158
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              118.0,
+              102.0
+            ],
+            [
+              118,
+              46
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "length",
+          "at": [
+            108.0,
+            98.0
+          ],
+          "c": 3,
+          "anchor": "end"
+        },
+        {
+          "text": "small heavy bob",
+          "at": [
+            196,
+            36
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            268,
+            96
+          ],
+          "w": 42,
+          "c": 1
+        },
+        {
+          "text": "20 swings",
+          "at": [
+            268,
+            82
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A pendulum hangs from a stand. Its length is measured to the centre of the bob, and a stopwatch times 20 swings.",
+      "w": 360,
+      "h": 190
+    }
   },
   "vocabulary": [
     [

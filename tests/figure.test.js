@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { figureSvg, figureHtml, frame, niceStep, sig3, fill } from '../src/app/engine/figure.js';
+import { figureSvg, figureHtml, frame, niceStep, sig3, fill, paramText } from '../src/app/engine/figure.js';
 import { checkVector } from '../src/app/engine/checkers.js';
 import { dayProblems, dayChallenges, flat, dayStages } from '../src/app/engine/dayplan.js';
 
@@ -33,6 +33,14 @@ describe('figures', () => {
     expect(figureSvg(spec, { r: 2.9 })).not.toMatch(/pu-stroke/);
     expect(figureSvg(spec, { r: 3 })).toMatch(/pu-stroke/);
     expect(figureSvg(spec, { r: 23 })).toMatch(/>3</);
+  });
+  it('draws real objects: icons, gears, coils, ellipses and colour swatches', () => {
+    const svg = figureSvg({ type: 'diagram', view: [0, 0, 100, 60], items: [
+      { icon: 'car', at: [20, 20], w: 20 }, { gear: [50, 20, 8, 12] }, { coil: [[70, 50], [70, 20]] }, { ellipse: [85, 20, 6, 3] }, { swatch: [2, 2, 6, 6], color: 'red"/>' }], alt: 'a car, a gear, a spring and a coin' });
+    expect(svg).not.toMatch(/undefined|NaN/); expect(svg).toContain('<ellipse'); expect(svg).toContain('fill:#888888'); expect((svg.match(/<path/g) || []).length).toBeGreaterThan(3);
+  });
+  it('gives a slider names for its positions', () => {
+    expect(paramText({ names: ['the platform', 'the train'], min: 0 }, 1)).toBe('the train');
   });
   it('picks round tick steps and three significant figures', () => {
     expect(niceStep(10)).toBe(2); expect(niceStep(50)).toBe(10); expect(niceStep(7)).toBe(2);

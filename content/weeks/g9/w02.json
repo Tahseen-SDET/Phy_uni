@@ -5,7 +5,7 @@
   "title": "Units, conversions and significant figures",
   "unit": "How physics works",
   "code": "A1",
-  "sim": "pendulum",
+  "sim": "units",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -41,7 +41,90 @@
   ],
   "hook": {
     "question": "In 1999 the Mars Climate Orbiter, a spacecraft that had flown for nine months, burned up in the atmosphere of Mars. Nothing on board broke. What went wrong?",
-    "reveal": "One team's software gave the thrusters' push in pound-force seconds, an fps unit; the other team's expected newton seconds, an SI unit. Every number was about 4.45 times too small, the orbit dipped far too low, and the spacecraft was lost. This week: units, converting between them, and how many digits an answer deserves."
+    "reveal": "One team's software gave the thrusters' push in pound-force seconds, an fps unit; the other team's expected newton seconds, an SI unit. Every number was about 4.45 times too small, the orbit dipped far too low, and the spacecraft was lost. This week: units, converting between them, and how many digits an answer deserves.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "circle": [
+            280,
+            52,
+            50
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "Mars",
+          "at": [
+            280,
+            48
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              20,
+              40
+            ],
+            [
+              120,
+              104
+            ],
+            [
+              214,
+              130
+            ],
+            [
+              330,
+              138
+            ]
+          ],
+          "c": 1,
+          "w": 2,
+          "dash": true,
+          "smooth": true
+        },
+        {
+          "icon": "spacecraft",
+          "at": [
+            100,
+            92
+          ],
+          "w": 70,
+          "c": 1,
+          "rot": 24,
+          "mid": true
+        },
+        {
+          "text": "nine months from Earth",
+          "at": [
+            92,
+            22
+          ],
+          "c": 1
+        },
+        {
+          "text": "?",
+          "at": [
+            196,
+            138
+          ],
+          "c": 4,
+          "size": 18
+        }
+      ],
+      "alt": "A spacecraft follows a long curved path towards the planet Mars.",
+      "w": 360,
+      "h": 170
+    }
   },
   "coreIdea": "Every measurement is a number **and a unit**. Scientists use **SI units** (metre, kilogram, second and others) with prefixes such as kilo (10³) and milli (10⁻³), and write very large or small numbers in **standard form**. To **convert**, multiply by a factor equal to one, such as 1 km/1000 m; for areas square the factor and for volumes cube it. An answer can't be more precise than its data, so give it to the same number of **significant figures** as the least precise measurement, rounding only at the end. An **order of magnitude** is the nearest power of ten: a quick check on any answer.",
   "explanation": [
@@ -392,9 +475,9 @@
         "items": [
           {
             "box": [
+              -0.25,
               0,
-              0,
-              6.5,
+              6.75,
               0.9
             ],
             "c": 4,
@@ -1649,41 +1732,47 @@
           "figure": {
             "type": "diagram",
             "view": [
-              -0.7,
-              -0.75,
-              4.2,
-              3.35
+              0,
+              0,
+              300,
+              130
             ],
             "items": [
               {
-                "box": [
-                  0,
-                  0,
-                  2.1,
-                  2.97
+                "icon": "paper",
+                "at": [
+                  160,
+                  14
                 ],
-                "c": 1,
-                "fill": true,
-                "label": "A4"
+                "w": 86,
+                "c": 1
               },
               {
                 "text": "21.0 cm",
                 "at": [
-                  1.05,
-                  -0.38
+                  160,
+                  -4
                 ]
               },
               {
                 "text": "29.7 cm",
                 "at": [
-                  2.3,
-                  1.485
+                  212,
+                  66
                 ],
                 "anchor": "start"
+              },
+              {
+                "text": "A4",
+                "at": [
+                  96,
+                  66
+                ],
+                "c": 1
               }
             ],
-            "alt": "A rectangle labelled A4, 21.0 cm wide and 29.7 cm tall.",
-            "w": 200,
+            "alt": "A sheet of A4 paper, 21.0 cm wide and 29.7 cm tall.",
+            "w": 320,
             "h": 150
           }
         },
@@ -2077,20 +2166,20 @@
       "difficulty": 1,
       "topic": "meth.sigfigs",
       "outcome": "o3",
-      "prompt": "In the model, set the length to 0.50 m. The pill shows the period to three significant figures. What is the period to two significant figures?",
+      "prompt": "In the model, set the speed to 54 km/h and the distance to 200 m. How long does the car take, to two significant figures?",
       "answer": {
-        "value": 1.4,
+        "value": 13,
         "unit": "s",
-        "tolerance": 0.02
+        "tolerance": 0.03
       },
-      "check": "1.4",
+      "check": "13",
       "hints": [
-        "Read the pill: T ≈ 1.42 s.",
-        "Two significant figures keep the 1 and the 4.",
-        "The next digit is 2, so round down.",
-        "1.4 s."
+        "Read the speed in m/s: 15 m/s.",
+        "Time = distance ÷ speed = $200/15$.",
+        "The model shows 13.3 s.",
+        "To two significant figures: 13 s."
       ],
-      "solution": "1.42 s to two significant figures is 1.4 s.",
+      "solution": "$54/3.6 = 15$ m/s, and $200/15 = 13.3$ s, which is 13 s to two significant figures.",
       "day": 3,
       "usesModel": true
     },
@@ -2100,20 +2189,20 @@
       "difficulty": 2,
       "topic": "meth.units",
       "outcome": "o2",
-      "prompt": "Now set the length to 1.00 m. What period does the model show, in milliseconds?",
+      "prompt": "Now set the speed to 108 km/h and the distance to 50 m. How long does the car take, in milliseconds? Give three significant figures.",
       "answer": {
-        "value": 2007,
+        "value": 1670,
         "unit": "ms",
         "tolerance": 0.01
       },
-      "check": "2.007*1000",
+      "check": "50/(108/3.6)*1000",
       "hints": [
-        "Read the pill: T ≈ 2.01 s.",
+        "108 km/h is 30 m/s.",
+        "$50/30 = 1.67$ s, as the model shows.",
         "1 s = 1000 ms.",
-        "Multiply by 1000.",
-        "About 2010 ms."
+        "About 1670 ms."
       ],
-      "solution": "2.01 s × 1000 = 2010 ms.",
+      "solution": "$50/30 = 1.67$ s, and $1.67 \\times 1000 = 1670$ ms.",
       "day": 3,
       "usesModel": true
     },
@@ -2440,7 +2529,96 @@
         "Distance = speed × time.",
         "$15 \\times 10 = 150$ m."
       ],
-      "solution": "15 m/s × 10 s = 150 m."
+      "solution": "15 m/s × 10 s = 150 m.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          110
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "bus",
+            "at": [
+              60,
+              9
+            ],
+            "w": 96,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                114,
+                30
+              ],
+              [
+                170,
+                30
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "label": "54 km/h",
+            "at": "mid"
+          },
+          {
+            "arrow": [
+              [
+                190.0,
+                88.0
+              ],
+              [
+                60,
+                88
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                190.0,
+                88.0
+              ],
+              [
+                320,
+                88
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "how far in 10 s?",
+            "at": [
+              190.0,
+              96.0
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A bus moving to the right at 54 km/h, with an arrow for the distance it goes in 10 s.",
+        "w": 360,
+        "h": 130
+      }
     },
     {
       "id": "g9-a1-e3",
@@ -2548,14 +2726,14 @@
     }
   ],
   "prediction": {
-    "control": "length",
-    "setup": "Gravity stays at 9.8 m/s². You will change the length of the pendulum from 0.50 m to 1.00 m, and count the complete swings in one minute.",
-    "explain": "A longer pendulum swings more slowly: its period grows from 1.42 s to 2.01 s, about 1.4 times longer, not twice. A minute is 60 s, so the number of swings in it falls from 60 ÷ 1.42 ≈ 42 to 60 ÷ 2.01 ≈ 30. Changing minutes to seconds first is what makes the sum work.",
-    "look": "A pendulum swings from its pivot. The pill at the top shows its period, the time for one complete swing, to three significant figures.",
-    "output": "perMin",
-    "caption": "A longer pendulum takes longer over each swing, so fewer swings fit into a minute.",
-    "from": 0.5,
-    "to": 1.0
+    "control": "kmh",
+    "setup": "The road is 100 m long. You will change the car's speed from 36 km/h to 72 km/h. The speedometer reads km/h, but the road is in metres and the timer in seconds.",
+    "explain": "Change the units first: 36 km/h is 36 000 m in 3600 s, or 10 m/s, and 72 km/h is 20 m/s. Then time = distance ÷ speed: 100 ÷ 10 = 10 s at first, and 100 ÷ 20 = 5.0 s afterwards. Twice the speed takes half the time. Dividing 100 by 36 or 72 would mix metres with kilometres and seconds with hours.",
+    "look": "A car drives along a road marked in metres. Its speedometer reads km/h, and a timer counts seconds. The other panel shows the same speed on two scales, km/h above and m/s below, and works out the conversion.",
+    "output": "time",
+    "caption": "Change km/h into m/s before you divide: twice the speed, half the time.",
+    "from": 36,
+    "to": 72
   },
   "investigation": {
     "question": "How thick is one sheet of paper?",
@@ -2605,7 +2783,110 @@
         250,
         25.5
       ]
-    ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        400,
+        120
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              10,
+              8
+            ],
+            [
+              330,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "sheets",
+          "at": [
+            130,
+            26
+          ],
+          "w": 150,
+          "c": 1
+        },
+        {
+          "icon": "book",
+          "at": [
+            130,
+            10
+          ],
+          "w": 170,
+          "c": 2
+        },
+        {
+          "icon": "book",
+          "at": [
+            130,
+            81
+          ],
+          "w": 170,
+          "c": 2
+        },
+        {
+          "icon": "ruler",
+          "at": [
+            242,
+            60.0
+          ],
+          "w": 100,
+          "c": 1,
+          "rot": 90,
+          "mid": true
+        },
+        {
+          "arrow": [
+            [
+              268.0,
+              55.0
+            ],
+            [
+              268,
+              30
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              268.0,
+              55.0
+            ],
+            [
+              268,
+              80
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "height of the stack",
+          "at": [
+            278.0,
+            51.0
+          ],
+          "c": 3,
+          "anchor": "start"
+        }
+      ],
+      "alt": "A stack of paper squeezed between two books on a table, with a ruler standing beside it to read the height of the stack.",
+      "w": 420,
+      "h": 140
+    }
   },
   "vocabulary": [
     [

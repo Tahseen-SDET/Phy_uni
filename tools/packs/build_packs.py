@@ -89,6 +89,7 @@ def finish(p):
     for k in ['prediction', 'investigation', 'vocabulary', 'judge', 'puzzle']:
         out[k] = p[k]
     if p.get('focus'): out['focus'] = p['focus']
+    add_pictures(out)
     if p.get('unitSet'):
         u = dict(p['unitSet'])
         u['problems'] = [one(pr, f"{pid}-u{i + 1}") for i, pr in enumerate(u['problems'])]
@@ -106,6 +107,26 @@ def finish(p):
             out['additional'].append(sec)
     return out
 
+def add_pictures(out):
+    """The pictures kept in pictures.py: openings, equipment, exit questions, puzzles, worked examples."""
+    if HERE not in sys.path: sys.path.insert(0, HERE)
+    from pictures import PICS
+    k = PICS.get(out['id'])
+    if not k: return
+    if k.get('scene'): out['hook'] = dict(out['hook'], scene=k['scene'])
+    if k.get('setup'): out['investigation'] = dict(out['investigation'], figure=k['setup'])
+    if k.get('puzzle'): out['puzzle'] = dict(out['puzzle'], figure=k['puzzle'])
+    if k.get('idea'): out['picture'] = k['idea']
+    for i, f in (k.get('worked') or {}).items(): out['workedExamples'][i] = dict(out['workedExamples'][i], figure=f)
+    for e, f in (k.get('exit') or {}).items():
+        q = next(x for x in out['exit'] if x['id'] == f"{out['id']}-{e}"); q['figure'] = f
+
+def add_open_weeks(slots):
+    """The open weeks have no pack, so their revision pictures (pictures.py, OPEN) go with the year's outline."""
+    if HERE not in sys.path: sys.path.insert(0, HERE)
+    from pictures import OPEN
+    return [dict(s, figure=OPEN[s['week']]) if s['track'] == 'open' else s for s in slots]
+
 def main():
     files = sorted(glob.glob(os.path.join(HERE, '*_u*.py')))
     n = 0
@@ -114,6 +135,7 @@ def main():
     for y in years:
         if y['id'] in ORDERS:
             y['units'], y['slots'], y['extras'] = year_outline(ORDERS[y['id']])
+            y['slots'] = add_open_weeks(y['slots'])
     YEARS.update({y['id']: y for y in years})
     with open(YEARS_FILE, 'w', encoding='utf-8', newline='\n') as fh: json.dump(years, fh, ensure_ascii=False, separators=(',', ':'))
     for year in ORDERS:

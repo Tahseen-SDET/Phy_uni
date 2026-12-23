@@ -40,7 +40,86 @@
   ],
   "hook": {
     "question": "A 2 kW heater and a 10 W LED bulb each run for an hour. How many hours could the LED run on the energy the heater used?",
-    "reveal": "200 hours. Energy = power × time: the heater uses 2 kWh, while the LED uses only 0.01 kWh each hour."
+    "reveal": "200 hours. Energy = power × time: the heater uses 2 kWh, while the LED uses only 0.01 kWh each hour.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        110
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "heater",
+          "at": [
+            70,
+            9
+          ],
+          "w": 110,
+          "c": 2
+        },
+        {
+          "text": "2 kW heater",
+          "at": [
+            70,
+            98
+          ],
+          "c": 2
+        },
+        {
+          "icon": "bulb",
+          "at": [
+            280,
+            9
+          ],
+          "w": 46,
+          "c": 1
+        },
+        {
+          "text": "10 W LED bulb",
+          "at": [
+            280,
+            90
+          ],
+          "c": 1
+        },
+        {
+          "icon": "clock",
+          "at": [
+            184,
+            40
+          ],
+          "w": 38,
+          "c": 1
+        },
+        {
+          "text": "1 hour each",
+          "at": [
+            184,
+            20
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A 2 kW heater and a 10 W LED bulb, each on for one hour.",
+      "w": 360,
+      "h": 130
+    }
   },
   "coreIdea": "Electrical **power** is the rate at which energy is transferred: $P = VI$. Using $V = IR$, this can also be written $P = I^2R$ or $P = V^2/R$. The energy transferred in a time $t$ is $E = Pt = VIt$.\n\nElectricity companies measure energy in **kilowatt-hours**: 1 kWh is the energy a 1 kW appliance uses in 1 hour, equal to 3.6 million joules. Cost = energy in kWh × price per kWh. A **fuse** contains a thin wire that melts if the current gets too high, breaking the circuit before wires overheat and cause a fire. Power stations send electricity across the country at very high voltages: for the same power, a higher voltage means a lower current, and heating losses in the cables ($I^2R$) fall dramatically.",
   "explanation": [
@@ -89,7 +168,62 @@
         "$P = VI = 230 \\times 10$.",
         "= 2300 W = 2.3 kW."
       ],
-      "answer": "2.3 kW"
+      "answer": "2.3 kW",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          100
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                20,
+                8
+              ],
+              [
+                320,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "icon": "kettle",
+            "at": [
+              90,
+              11
+            ],
+            "w": 84,
+            "c": 1
+          },
+          {
+            "text": "230 V, 10 A",
+            "at": [
+              200,
+              56
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "power = ?",
+            "at": [
+              200,
+              36
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A kettle that runs on 230 V and draws 10 A.",
+        "w": 360,
+        "h": 120
+      }
     },
     {
       "title": "A lamp left on",
@@ -108,7 +242,77 @@
         "Cost: $180 \\times 8 = ₹1440$."
       ],
       "answer": "₹1440",
-      "commonSlip": "Forgetting to convert watts to kilowatts."
+      "commonSlip": "Forgetting to convert watts to kilowatts.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          110
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "heater",
+            "at": [
+              90,
+              9
+            ],
+            "w": 110,
+            "c": 2
+          },
+          {
+            "text": "2 kW",
+            "at": [
+              90,
+              98
+            ],
+            "c": 2
+          },
+          {
+            "icon": "clock",
+            "at": [
+              200,
+              24
+            ],
+            "w": 44,
+            "c": 1
+          },
+          {
+            "text": "3 hours a day, 30 days",
+            "at": [
+              236,
+              82
+            ],
+            "c": 4
+          },
+          {
+            "text": "₹8 per kWh",
+            "at": [
+              286,
+              40
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A 2 kW heater used for 3 hours a day for 30 days at 8 rupees a unit.",
+        "w": 360,
+        "h": 130
+      }
     }
   ],
   "problems": [
@@ -367,7 +571,77 @@
         "₹84.",
         "₹84."
       ],
-      "solution": "₹84."
+      "solution": "₹84.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          110
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                20,
+                8
+              ],
+              [
+                320,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "icon": "microwave",
+            "at": [
+              90,
+              11
+            ],
+            "w": 130,
+            "c": 1
+          },
+          {
+            "text": "3 kW oven",
+            "at": [
+              90,
+              98
+            ],
+            "c": 2
+          },
+          {
+            "icon": "clock",
+            "at": [
+              200,
+              14
+            ],
+            "w": 44,
+            "c": 1
+          },
+          {
+            "text": "4 hours",
+            "at": [
+              200,
+              74
+            ],
+            "c": 4
+          },
+          {
+            "text": "₹7 per kWh",
+            "at": [
+              280,
+              40
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A 3 kW oven that runs for 4 hours at 7 rupees a unit.",
+        "w": 360,
+        "h": 130
+      }
     },
     {
       "id": "g9-w32-e4",
@@ -438,7 +712,116 @@
         "unit": "kWh"
       }
     ],
-    "analysis": "Fit a straight line. The gradient is the energy per litre: compare it with $mc\\Delta T$ for 1 kg of water warmed by 80 °C (about 0.093 kWh). The intercept shows the energy that heats the kettle itself, and the efficiency is the theoretical energy ÷ the measured energy."
+    "analysis": "Fit a straight line. The gradient is the energy per litre: compare it with $mc\\Delta T$ for 1 kg of water warmed by 80 °C (about 0.093 kWh). The intercept shows the energy that heats the kettle itself, and the efficiency is the theoretical energy ÷ the measured energy.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        130
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              10,
+              8
+            ],
+            [
+              330,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "kettle",
+          "at": [
+            80,
+            11
+          ],
+          "w": 90,
+          "c": 1
+        },
+        {
+          "box": [
+            160,
+            40,
+            50,
+            60
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            168,
+            74,
+            34,
+            16
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "0.05 kWh",
+          "at": [
+            186,
+            112
+          ],
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              118,
+              16
+            ],
+            [
+              146,
+              18
+            ],
+            [
+              160,
+              52
+            ]
+          ],
+          "c": 4,
+          "w": 3,
+          "smooth": true
+        },
+        {
+          "text": "energy meter",
+          "at": [
+            206,
+            22
+          ],
+          "c": 1
+        },
+        {
+          "icon": "beaker",
+          "at": [
+            290,
+            11
+          ],
+          "w": 60,
+          "c": 1
+        },
+        {
+          "text": "0.5 to 1.5 L",
+          "at": [
+            290,
+            78
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A kettle plugged into an energy meter, with a jug to measure 0.5 to 1.5 litres of water.",
+      "w": 370,
+      "h": 150
+    }
   },
   "vocabulary": [
     [
@@ -476,5 +859,83 @@
   "puzzle": {
     "question": "A home's monthly electricity bill shows 250 units (kWh). How many 100 W bulbs could you run nonstop for a 30-day month on that energy? At ₹8 per unit, what does the month cost?",
     "approach": "Each bulb uses $0.1 \\text{ kW} \\times 720 \\text{ h} = 72$ kWh per month, so 250 kWh would run about 3.5 bulbs nonstop. The bill is $250 \\times 8 = ₹2000$. Most of a typical home's use comes from heating and cooling (geysers, air conditioners) rather than lighting, especially now that LED bulbs use about a tenth of the power."
+  },
+  "picture": {
+    "type": "diagram",
+    "view": [
+      0,
+      0,
+      340,
+      120
+    ],
+    "items": [
+      {
+        "box": [
+          70,
+          70,
+          230,
+          26
+        ],
+        "c": 2,
+        "fill": true
+      },
+      {
+        "box": [
+          70,
+          24,
+          6,
+          26
+        ],
+        "c": 1,
+        "fill": true
+      },
+      {
+        "text": "heater",
+        "at": [
+          60,
+          78
+        ],
+        "c": 2,
+        "anchor": "end"
+      },
+      {
+        "text": "LED",
+        "at": [
+          60,
+          32
+        ],
+        "c": 1,
+        "anchor": "end"
+      },
+      {
+        "text": "2 kW × 1 h = 2 kWh",
+        "at": [
+          184,
+          78
+        ],
+        "c": 2
+      },
+      {
+        "text": "0.01 kWh (really thinner than this)",
+        "at": [
+          88,
+          32
+        ],
+        "c": 1,
+        "anchor": "start"
+      },
+      {
+        "text": "energy used in one hour",
+        "at": [
+          180,
+          108
+        ],
+        "c": 4
+      }
+    ],
+    "alt": "Bars for the energy used in one hour: 2 kWh for the heater and only 0.01 kWh for the LED bulb.",
+    "caption": "Energy = power × time.",
+    "w": 360,
+    "h": 140
   }
 }

@@ -5,7 +5,7 @@
   "title": "Heat exchange",
   "unit": "Thermal physics",
   "extra": true,
-  "sim": "heat",
+  "sim": "mixing",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -39,7 +39,101 @@
   ],
   "hook": {
     "question": "You mix 1 kg of water at 80 °C with 1 kg of water at 20 °C. What will the final temperature be? Guess before reading on.",
-    "reveal": "50 °C, exactly halfway, because the masses and materials are equal. The hot water loses exactly as much energy as the cold water gains."
+    "reveal": "50 °C, exactly halfway, because the masses and materials are equal. The hot water loses exactly as much energy as the cold water gains.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        110
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "bucket",
+          "at": [
+            60,
+            9
+          ],
+          "w": 60,
+          "c": 2
+        },
+        {
+          "text": "1 kg, 80 °C",
+          "at": [
+            60,
+            92
+          ],
+          "c": 2
+        },
+        {
+          "text": "+",
+          "at": [
+            122,
+            38
+          ],
+          "c": 4,
+          "size": 22
+        },
+        {
+          "icon": "bucket",
+          "at": [
+            184,
+            9
+          ],
+          "w": 60,
+          "c": 1
+        },
+        {
+          "text": "1 kg, 20 °C",
+          "at": [
+            184,
+            92
+          ],
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              226,
+              42
+            ],
+            [
+              262,
+              42
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "text": "? °C",
+          "at": [
+            300,
+            38
+          ],
+          "c": 3,
+          "size": 18
+        }
+      ],
+      "alt": "A bucket of 1 kg of water at 80 °C mixed with a bucket of 1 kg of water at 20 °C.",
+      "w": 360,
+      "h": 130
+    }
   },
   "coreIdea": "When a hot object and a cold one are in contact, energy flows from hot to cold until they reach the same temperature: **thermal equilibrium**. If no energy escapes to the surroundings, the energy lost by the hot object equals the energy gained by the cold one:\n\n$$m_1 c_1 (T_1 - T_f) = m_2 c_2 (T_f - T_2)$$\n\nSolve this for the final temperature $T_f$. If one of the objects is ice, add the latent heat needed to melt it. Insulation, such as foam, trapped air or a vacuum, slows the heat flow so that hot things stay hot and cold things stay cold.",
   "explanation": [
@@ -95,7 +189,80 @@
         "$106\\,500 = 4425T$, so $T \\approx 24$ °C."
       ],
       "answer": "About 24 °C",
-      "commonSlip": "Forgetting that the water's huge heat capacity keeps the final temperature close to 20 °C."
+      "commonSlip": "Forgetting that the water's huge heat capacity keeps the final temperature close to 20 °C.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                20,
+                8
+              ],
+              [
+                320,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "icon": "beaker",
+            "at": [
+              120,
+              11
+            ],
+            "w": 90,
+            "c": 1
+          },
+          {
+            "box": [
+              100,
+              24,
+              40,
+              24
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "iron 100 °C",
+            "at": [
+              120,
+              120
+            ],
+            "c": 2
+          },
+          {
+            "text": "0.5 kg",
+            "at": [
+              58,
+              34
+            ],
+            "c": 2,
+            "anchor": "end"
+          },
+          {
+            "text": "water 1.0 kg, 20 °C",
+            "at": [
+              180,
+              50
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A 0.5 kg iron block at 100 °C dropped into 1.0 kg of water at 20 °C.",
+        "w": 360,
+        "h": 150
+      }
     },
     {
       "title": "Ice in water",
@@ -334,7 +501,101 @@
         "40 °C.",
         "40 °C."
       ],
-      "solution": "40 °C."
+      "solution": "40 °C.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          110
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "bucket",
+            "at": [
+              60,
+              9
+            ],
+            "w": 72,
+            "c": 2
+          },
+          {
+            "text": "3 kg, 50 °C",
+            "at": [
+              60,
+              100
+            ],
+            "c": 2
+          },
+          {
+            "text": "+",
+            "at": [
+              126,
+              38
+            ],
+            "c": 4,
+            "size": 22
+          },
+          {
+            "icon": "bucket",
+            "at": [
+              184,
+              9
+            ],
+            "w": 46,
+            "c": 1
+          },
+          {
+            "text": "1 kg, 10 °C",
+            "at": [
+              184,
+              80
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                226,
+                42
+              ],
+              [
+                262,
+                42
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "text": "? °C",
+            "at": [
+              300,
+              38
+            ],
+            "c": 3,
+            "size": 18
+          }
+        ],
+        "alt": "Three kilograms of water at 50 °C mixed with one kilogram at 10 °C.",
+        "w": 360,
+        "h": 130
+      }
     },
     {
       "id": "g9-w28-e2",
@@ -424,13 +685,13 @@
     }
   ],
   "prediction": {
-    "control": "cool",
-    "setup": "The warm side and the insulation stay fixed. You will change the temperature of the cool side.",
-    "explain": "Heat flow depends on the temperature difference. As the cool side gets closer to the warm side's temperature, heat flows more slowly; at equal temperatures (thermal equilibrium) the net flow stops.",
-    "look": "Heat flows from the warmer object to the cooler one until both reach the same temperature. The pill shows the temperature difference that drives the flow.",
-    "caption": "Heat flows until both objects reach the same temperature: thermal equilibrium.",
-    "from": 10,
-    "to": 30
+    "control": "m1",
+    "setup": "You mix 1 kg of water at 80 °C with 1 kg at 20 °C. Then you do it again with 3 kg of the hot water and the same 1 kg of cold.",
+    "explain": "With equal masses the final temperature is halfway: 50 °C. With three times as much hot water it is 65 °C, nearer to the hot water's temperature. The energy lost by the hot water equals the energy gained by the cold: 3 kg cooling by 15 °C gives out as much as 1 kg warming by 45 °C takes in.",
+    "look": "Hot water and cold water are poured together. The graph shows the hot water cooling and the cold water warming until both reach the same temperature, and the lines below it compare the energy lost with the energy gained.",
+    "caption": "Energy lost by the hot water = energy gained by the cold, until both are equally warm.",
+    "from": 1,
+    "to": 3
   },
   "investigation": {
     "question": "How does the final temperature of a mixture depend on how much hot water you add?",
@@ -458,7 +719,109 @@
         "unit": "°C"
       }
     ],
-    "analysis": "This isn't a straight line or a power law. For each row, work out the predicted $T_f = \\dfrac{m_hT_h + m_cT_c}{m_h + m_c}$ and compare it with your measurement. Are your measured values a little lower? That's energy lost to the cup and the air."
+    "analysis": "This isn't a straight line or a power law. For each row, work out the predicted $T_f = \\dfrac{m_hT_h + m_cT_c}{m_h + m_c}$ and compare it with your measurement. Are your measured values a little lower? That's energy lost to the cup and the air.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        120
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              10,
+              8
+            ],
+            [
+              330,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "kettle",
+          "at": [
+            50,
+            11
+          ],
+          "w": 66,
+          "c": 2
+        },
+        {
+          "text": "hot, about 50 °C",
+          "at": [
+            60,
+            88
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              94,
+              44
+            ],
+            [
+              126,
+              44
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "icon": "cup",
+          "at": [
+            164,
+            11
+          ],
+          "w": 60,
+          "c": 1
+        },
+        {
+          "icon": "thermometer",
+          "at": [
+            162,
+            22
+          ],
+          "w": 14,
+          "c": 1
+        },
+        {
+          "text": "200 g cold",
+          "at": [
+            172,
+            112
+          ],
+          "c": 1
+        },
+        {
+          "icon": "scale",
+          "at": [
+            260,
+            11
+          ],
+          "w": 70,
+          "c": 1
+        },
+        {
+          "text": "weigh the hot water",
+          "at": [
+            268,
+            54
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "Hot water is weighed and poured into an insulated cup holding 200 g of cold water with a thermometer in it.",
+      "w": 370,
+      "h": 140
+    }
   },
   "vocabulary": [
     [
@@ -496,5 +859,86 @@
   "puzzle": {
     "question": "A swimming pool at 26 °C feels cold when you get in, but air at 26 °C feels pleasantly warm. Why?",
     "approach": "Your skin is at about 33 °C, so you lose heat to both. Water conducts heat about 25 times better than air and has a far higher heat capacity, so it carries heat away from your body much faster. What you feel as 'cold' is the rate of heat loss, not the temperature itself."
+  },
+  "picture": {
+    "type": "diagram",
+    "view": [
+      0,
+      0,
+      340,
+      130
+    ],
+    "items": [
+      {
+        "box": [
+          30,
+          14,
+          70,
+          90
+        ],
+        "c": 2,
+        "fill": true
+      },
+      {
+        "box": [
+          240,
+          14,
+          70,
+          90
+        ],
+        "c": 1,
+        "fill": true
+      },
+      {
+        "arrow": [
+          [
+            110,
+            60
+          ],
+          [
+            228,
+            60
+          ]
+        ],
+        "c": 2,
+        "w": 5
+      },
+      {
+        "text": "energy flows",
+        "at": [
+          170,
+          78
+        ],
+        "c": 2
+      },
+      {
+        "text": "hot",
+        "at": [
+          65,
+          116
+        ],
+        "c": 2
+      },
+      {
+        "text": "cold",
+        "at": [
+          275,
+          116
+        ],
+        "c": 1
+      },
+      {
+        "text": "until both are at the same temperature",
+        "at": [
+          170,
+          -4
+        ],
+        "c": 4
+      }
+    ],
+    "alt": "Energy flows from the hot water to the cold water until both reach the same temperature.",
+    "caption": "Energy lost by the hot = energy gained by the cold.",
+    "w": 360,
+    "h": 150
   }
 }

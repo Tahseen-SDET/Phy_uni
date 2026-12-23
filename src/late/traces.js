@@ -2,11 +2,12 @@
 // way as its drawing. f returns [value, run]; a new run (the animation starting again) breaks the line, and a null value
 // means there is nothing to plot at that moment.
 import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './scenes5.js';
+import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
 const loop = (t, T) => [t % T, Math.floor(t / T)];
 const PI = Math.PI;
 export const TRACES = {
-  motion: { name: 'Speed of the cart', unit: 'm/s', f: (p, t) => { const a = Math.max(0, p.push - p.friction) / p.mass; return [a && t > Math.sqrt(66 / a) ? null : a * t, 0]; } },
+  motion: { name: 'Speed of the cart', unit: 'm/s', f: (p, t) => { const [u, n] = loop(t, 5.5); return [Math.max(0, p.push - p.friction) / p.mass * Math.min(4, u), n]; } },
   graphs: { name: 'Velocity of the cart', unit: 'm/s', f: (p, t) => { const [u, n] = loop(t, 5.8); return [p.u - p.obs + p.a * Math.min(4, u), n]; } },
   pendulum: { name: 'Distance of the bob from the middle', unit: 'm', f: (p, t) => [p.length * Math.sin(0.56 * Math.cos(t * Math.sqrt(p.gravity / p.length))), 0] },
   energy: { name: 'Height of the ball', unit: 'm', f: (p, t) => [p.height * Math.pow(1 - p.friction / 100, 3.2 * t / PI) * Math.cos(1.6 * t) ** 2, 0] },
@@ -22,6 +23,15 @@ export const TRACES = {
   lift: { name: 'Reading on the scales', unit: 'N', f: (p, t) => [p.mass * (9.8 + liftAcc(p, liftTime(t))), Math.floor(t / 9)] },
   pushbox: { name: 'Kinetic energy of the box', unit: 'J', f: (p, t) => { const b = boxOf(p), q = b.moves ? boxAt(p, t) : 0; return [b.ke * q, 0]; }, jumps: true },
   motor: { name: 'Height of the load', unit: 'm', f: (p, t) => [p.height * motorAt(p, t), 0], jumps: true },
+  units: { name: 'Distance the car has gone', unit: 'm', f: (p, t) => { const k = unitsPlay(p), T = p.dist / (p.kmh / 3.6), [u, n] = loop(t * k, T + 1.2 * k); return [Math.min(p.dist, p.kmh / 3.6 * u), n]; } },
+  readings: { name: 'Readings taken', unit: '', f: (p, t) => { const [u, n] = loop(t, 14); return [Math.min(6, Math.floor(u / 1.5) + 1), n]; }, jumps: true },
+  coaster: { name: 'Height of the car', unit: 'm', f: (p, t) => [rideAt(p, t || 0.001).y, Math.floor(t * 0.9 / (coasterRide(p).T + 1.6))] },
+  gears: { name: 'Turns made by the driven gear', unit: '', f: (p, t) => [t / 120 * p.rpm * p.driver / p.driven, 0] },
+  timing: { name: 'Swing of the pendulum', unit: 'relative', f: (p, t) => [Math.cos(2 * PI * t / 1.6), 0] },
+  heating: { name: 'Temperature', unit: '°C', f: (p, t) => { const [u, n] = loop(t * 15, 150); return [20 + p.power / (p.mass * p.c) * Math.min(120, u), n]; } },
+  melting: { name: 'Temperature', unit: '°C', f: (p, t) => [heatCurve(p, meltAt(p, t || 0.001)), Math.floor(t / 16 / 1.12)] },
+  expansion: { name: 'Extra length of the rail', unit: 'mm', f: (p, t) => { const [u, n] = loop(t, 7), q = Math.max(0, Math.min(1, u / 3.2)); return [p.alpha * p.length * p.rise / 1000 * q * q * (3 - 2 * q), n]; } },
+  mixing: { name: 'Temperature of the hot water', unit: '°C', f: (p, t) => { const [u, n] = loop(t, 9), T = mixT(p); return [T + (p.t1 - T) * Math.exp(-Math.max(0, u - 1.4) / 1.4), n]; } },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
