@@ -1,5 +1,6 @@
 // Credits, transcript and electives.
 import { esc, toast } from '../core/dom.js';
+import { unitsOf, isOpenWeek } from '../core/yearplan.js';
 import { content, pack, packProblems } from '../core/content.js';
 import * as store from '../core/store.js';
 import { exitResult } from '../engine/mastery.js';
@@ -29,8 +30,9 @@ function grade(pct) { if (pct === null) return '—'; if (pct >= 0.85) return 'A
 
 function unitRows(year) {
   const y = YEAR_BY_ID[year], at = store.get().attempts, exams = Object.values(store.get().exams).filter(x => x.year === year);
+  const outline = unitsOf(year);
   return y.units.map((u, i) => {
-    const weeks = [i * 4 + 1, i * 4 + 2, i * 4 + 3, i * 4 + 4];
+    const weeks = outline[i].weeks.map(x => x.week), taught = weeks.filter(w => !isOpenWeek(year, w)).length;
     const packs = weeks.map(w => pack(year, w)).filter(Boolean);
     const exits = packs.map(p => exitResult(at, p.id, p.exit.map(e => e.id)));
     const daysDone = weeks.reduce((s, w) => s + [1, 2, 3, 4, 5].filter(d => state.done[`${year}:${w}:${d}`]).length, 0);
@@ -43,7 +45,7 @@ function unitRows(year) {
     const parts = [[0.5, examPct], [0.3, ps.mark], [0.2, exitPct]].filter(([, v]) => v !== null);
     const score = parts.length ? parts.reduce((s, [w, v]) => s + w * v, 0) / parts.reduce((s, [w]) => s + w, 0) : null;
     const assessed = packs.length > 0 && (exits.some(x => x.answered) || en > 0 || ps.submitted > 0);
-    return { title: u.title, elective: u.elective, weeks, packs: packs.length, exitsPassed: exits.filter(x => x.passed).length, daysDone, examPct, exitPct, ps, score: assessed ? score : null, credits: CREDIT_YEARS.includes(year) ? UNIT_CREDITS[i] : null, earned: CREDIT_YEARS.includes(year) && assessed && score !== null && score >= 0.4 && exits.every(x => x.passed) ? UNIT_CREDITS[i] : 0 };
+    return { title: u.title, elective: u.elective, weeks, taught, packs: packs.length, exitsPassed: exits.filter(x => x.passed).length, daysDone, examPct, exitPct, ps, score: assessed ? score : null, credits: CREDIT_YEARS.includes(year) ? UNIT_CREDITS[i] : null, earned: CREDIT_YEARS.includes(year) && assessed && score !== null && score >= 0.4 && exits.every(x => x.passed) ? UNIT_CREDITS[i] : 0 };
   });
 }
 
@@ -59,9 +61,9 @@ export function renderTranscript(v) {
   const blocks = yearsWithActivity.map(y => {
     const rows = unitRows(y.id), credits = CREDIT_YEARS.includes(y.id), psYear = hasProblemSets(y.id);
     const earned = rows.reduce((s, r) => s + r.earned, 0);
-    return `<div class="card pad section pu-transcript-year"><div class="between"><h2>${esc(y.name)}</h2>${credits ? `<span class="pill ${earned >= 60 ? 'good' : ''}">${earned} / 60 credits</span>` : '<span class="pill">School year · no credits</span>'}</div><table class="pu-table pu-static"><thead><tr><th>Unit (course)</th><th>Week packs</th><th>Days done</th><th>Exit checks passed</th><th>Exams</th>${psYear ? '<th>Problem sets</th>' : ''}<th>Grade</th>${credits ? '<th>Credits</th>' : ''}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.title)}${r.elective ? ' <span class="pill">elective</span>' : ''}</td><td>${r.packs}/4</td><td>${r.daysDone}/20</td><td>${r.packs ? `${r.exitsPassed}/${r.packs}` : '—'}</td><td>${r.examPct === null ? '—' : Math.round(r.examPct * 100) + '%'}</td>${psYear ? `<td>${r.ps.mark === null ? '—' : Math.round(r.ps.mark * 100) + '%'}${r.ps.submitted ? ` <span class="small muted">(${r.ps.submitted} submitted${r.ps.late ? `, ${r.ps.late} late` : ''})</span>` : ''}</td>` : ''}<td><strong>${grade(r.score)}</strong></td>${credits ? `<td>${r.earned}/${r.credits}</td>` : ''}</tr>`).join('')}</tbody></table>${rows.every(r => !r.packs) ? '<p class="small muted">This year has no week packs yet, so its units cannot be assessed. Days completed still show your progress.</p>' : ''}</div>${electivesHtml(y.id)}`;
+    return `<div class="card pad section pu-transcript-year"><div class="between"><h2>${esc(y.name)}</h2>${credits ? `<span class="pill ${earned >= 60 ? 'good' : ''}">${earned} / 60 credits</span>` : '<span class="pill">School year · no credits</span>'}</div><table class="pu-table pu-static"><thead><tr><th>Unit (course)</th><th>Week packs</th><th>Days done</th><th>Exit checks passed</th><th>Exams</th>${psYear ? '<th>Problem sets</th>' : ''}<th>Grade</th>${credits ? '<th>Credits</th>' : ''}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.title)}${r.elective ? ' <span class="pill">elective</span>' : ''}</td><td>${r.packs}/${r.taught}</td><td>${r.daysDone}/${r.weeks.length * 5}</td><td>${r.packs ? `${r.exitsPassed}/${r.packs}` : '—'}</td><td>${r.examPct === null ? '—' : Math.round(r.examPct * 100) + '%'}</td>${psYear ? `<td>${r.ps.mark === null ? '—' : Math.round(r.ps.mark * 100) + '%'}${r.ps.submitted ? ` <span class="small muted">(${r.ps.submitted} submitted${r.ps.late ? `, ${r.ps.late} late` : ''})</span>` : ''}</td>` : ''}<td><strong>${grade(r.score)}</strong></td>${credits ? `<td>${r.earned}/${r.credits}</td>` : ''}</tr>`).join('')}</tbody></table>${rows.every(r => !r.packs) ? '<p class="small muted">This year has no week packs yet, so its units cannot be assessed. Days completed still show your progress.</p>' : ''}</div>${electivesHtml(y.id)}`;
   }).join('');
-  v.innerHTML = `<div class="eyebrow">TRANSCRIPT · ${esc(currentProfile().name)}</div><div class="between"><h1>Transcript and credits</h1><button class="btn" data-tr-print>🖨 Print or save as PDF</button></div><p class="muted">Each 4-week unit is a course. From BSc Year 1, a year is worth 60 credits. A unit's grade combines exam results (50%), weekly problem sets from BSc up (30%) and exit checks (20%), rescaled over whichever parts exist; credits need every exit check in the unit passed and a grade of D or better.</p><div class="alert"><strong>Structured, not accredited.</strong> This transcript records self-study in Pocket Uni. It is not issued by a school or university and is not an academic qualification.</div>${blocks}<p class="small muted">Generated ${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}.</p>`;
+  v.innerHTML = `<div class="eyebrow">TRANSCRIPT · ${esc(currentProfile().name)}</div><div class="between"><h1>Transcript and credits</h1><button class="btn" data-tr-print>🖨 Print or save as PDF</button></div><p class="muted">Each unit is a course. From BSc Year 1, a year is worth 60 credits. A unit's grade combines exam results (50%), weekly problem sets from BSc up (30%) and exit checks (20%), rescaled over whichever parts exist; credits need every exit check in the unit passed and a grade of D or better.</p><div class="alert"><strong>Structured, not accredited.</strong> This transcript records self-study in Pocket Uni. It is not issued by a school or university and is not an academic qualification.</div>${blocks}<p class="small muted">Generated ${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}.</p>`;
 }
 
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tr-print]'); if (b) window.print(); });

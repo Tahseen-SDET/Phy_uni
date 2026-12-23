@@ -46,13 +46,13 @@ function addQuickCheck(v){if(v.querySelector('#quickCheck'))return;if(window.PU&
  const at=v.querySelector('#dayLecture');at?at.insertAdjacentElement('afterend',sec):v.appendChild(sec)}
 function addQuizReport(v){if(v.querySelector('#quizReport'))return;const es=Object.entries(XS.quiz).filter(([k])=>k.startsWith(state.year+':')),s=es.reduce((a,e)=>a+e[1].score,0),t=es.reduce((a,e)=>a+e[1].total,0);
  const sec=document.createElement('section');sec.id='quizReport';sec.className='card pad section';
- sec.innerHTML='<div class="eyebrow">QUICK CHECKS</div><h2>Key-term quick-check results</h2><p>'+(t?es.length+' week(s) attempted · '+s+'/'+t+' correct ('+Math.round(s/t*100)+'%)':'No quick checks completed yet. They appear in Today\'s Class and the Textbook.')+'</p>';v.appendChild(sec)}
+ sec.innerHTML='<div class="eyebrow">QUICK CHECKS</div><h2>Key-term quick-check results</h2><p>'+(t?es.length+' week(s) attempted · '+s+'/'+t+' correct ('+Math.round(s/t*100)+'%)':'No quick checks completed yet. They appear in classes and the textbook of years without full lessons.')+'</p>';v.appendChild(sec)}
 function addJumpNav(v){if(v.querySelector('.jumpnav'))return;const hs=[...v.querySelectorAll('h2')].filter(h=>h.textContent.trim().length>3&&!h.closest('.sim-shell,.jumpnav')).slice(0,8);if(hs.length<3)return;
  const nav=document.createElement('nav');nav.className='jumpnav';nav.setAttribute('aria-label','On this page');
  hs.forEach((h,i)=>{h.id=h.id||'sec-'+i;const b=document.createElement('button');b.type='button';b.textContent=h.textContent.trim().slice(0,30);b.onclick=()=>h.scrollIntoView({behavior:'smooth',block:'start'});nav.appendChild(b)});
  const a=v.querySelector('.days')||v.firstElementChild;a&&a.insertAdjacentElement('afterend',nav)}
 function enhanceView(){const v=document.getElementById('view-'+state.view);if(!v)return;
- document.querySelectorAll('[data-nav]').forEach(b=>b.dataset.nav===state.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ document.querySelectorAll('#nav [data-nav]').forEach(b=>PU.sectionOf(b.dataset.nav)===PU.sectionOf(state.view)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  if(state.view==='class'||state.view==='book'){if(v.querySelector('.weekly-animation'))v.querySelectorAll('.sim-explanation').forEach(e=>e.style.display='none');addQuickCheck(v);addJumpNav(v)}
  if(state.view==='grades')addQuizReport(v);if(state.view==='settings')addProfilesCard(v);ensureProfileChip();applyDayMode()}
 

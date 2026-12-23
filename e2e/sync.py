@@ -109,6 +109,15 @@ with sync_playwright() as pw:
     sync(pa)
     check(len(DRIVE) == n_files, 'syncing again with no changes does not create new files')
 
+    # ---- Phase 6: minutes from both devices add up; a unit test and a badge reach the other one ----
+    LOG = "PU.store.update(d => { const t = new Date(), k = [t.getFullYear(), String(t.getMonth() + 1).padStart(2, '0'), String(t.getDate()).padStart(2, '0')].join('-'); d.study.log[k] = { '%s': { physics: %d } }; })"
+    pa.evaluate(LOG % ('devA', 1200)); pb.evaluate(LOG % ('devB', 600))
+    pb.evaluate("PU.store.update(d => { d.study.badges.week = 5; d.course.g9 = { tests: { 'g9-a1': { pct: 0.9, passedAt: 5 } } }; })")
+    pa.wait_for_timeout(400); pb.wait_for_timeout(400); sync(pa); sync(pb); sync(pa)
+    mins = "Object.values(PU.store.get().study.log).flatMap(d => Object.values(d)).reduce((n, x) => n + x.physics, 0)"
+    check(pa.evaluate(mins) == 1800 and pb.evaluate(mins) == 1800, 'study minutes from two devices add up on both')
+    check(pa.evaluate("PU.store.get().study.badges.week") == 5 and pa.evaluate("PU.store.get().course.g9.tests['g9-a1'].passedAt") == 5, 'a badge and a unit test reach the other device')
+
     # ---- device C: a different child in the same slot is not merged ----
     C, pc, ec = device(b, 'C')
     pc.evaluate("PROFILES.list[0].name = 'Zara'; saveProfiles(); state.done['g5:1:1'] = true; persist();")
@@ -130,6 +139,7 @@ with sync_playwright() as pw:
     pb.evaluate("document.querySelector('.pu-sync details').open = true"); pb.click('[data-sync-parent]'); pb.wait_for_timeout(1500)
     pv = pb.text_content('#puParentView')
     check(pb.locator('.pu-parent-learner').count() == 2 and 'Sam' in pv and '2 class days completed' in pv, 'the parent view lists every learner with their progress')
+    check('This week:' in pv and '30 min studied' in pv and 'Ask this week' in pv, 'with the week\'s study time and one thing to ask')
     pb.click('[data-sync-add]'); pb.wait_for_timeout(2600)
     check(pb.evaluate("PROFILES.active") == 'psam' and pb.evaluate("state.done['g10:3:1']") is True, '"Add to this device" brings Sam\'s progress to B')
 

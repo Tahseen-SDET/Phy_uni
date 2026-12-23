@@ -9,7 +9,13 @@ AXE = pathlib.Path(__file__).resolve().parent.parent / 'node_modules/axe-core/ax
 # Every axe rule for WCAG 2.0/2.1 levels A and AA; these screens pass all of them today.
 TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 VIEWS = [
-    ('home', "state.view='home'; draw()"), ('year', "state.view='year'; draw()"),
+    ('today', "state.view='home'; draw()"), ('course map', "state.view='year'; draw()"),
+    # Phase 6: a day's review open on the Today page, a unit page, an open week, the capstone's five steps, badges and the parent summary.
+    ('today with review', "(()=>{ const D=864e5, p=PU.pack('g9',3); PU.store.update(d=>{ for (const x of p.problems.filter(q=>q.type!=='multi'&&!q.usesModel).slice(0,4)) d.attempts.push({id:'s'+x.id,pid:x.id,topic:x.topic,at:Date.now()-2*D,resolvedAt:1,mode:'practice',score:0,sureWrong:true}); d.study.log={'2026-12-23':{a:{physics:3000}}}; d.study.badges={class:Date.now()}; d.daily=null; d.placement={year:'g9',gaps:['fl.pressure'],at:Date.now(),age:14}; }); navigate('home'); const b=document.querySelector('[data-pu-daily]'); if(b) b.click(); })()"),
+    ('unit page', "PU.unit=4; navigate('unit')"), ('open week, weak topics', "jump(16,2,'class')"), ('open week, look back', "jump(36,5,'class')"),
+    ('capstone plan', "navigate('capstone')"), ('capstone data', "document.querySelector('[data-cap-step=data]').click()"), ('capstone report', "document.querySelector('[data-cap-step=report]').click()"),
+    ('capstone marks', "document.querySelector('[data-cap-step=mark]').click()"), ('capstone viva', "document.querySelector('[data-cap-step=viva]').click()"),
+    ('badges', "navigate('badges')"), ('parents', "navigate('parents')"), ('exams', "navigate('exams')"), ('transcript', "navigate('transcript')"),
     ('day 1', "jump(17,1,'class')"), ('day 2', "jump(17,2,'class')"), ('day 3', "jump(17,3,'class')"),
     ('day 4', "jump(17,4,'class')"), ('day 5', "jump(17,5,'class')"),
     ('chapter', "jump(17,1,'book')"), ('audio', "state.bookTab='listen'; draw()"), ('animation', "state.bookTab='animate'; draw()"),

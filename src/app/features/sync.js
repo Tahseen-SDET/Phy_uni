@@ -4,6 +4,10 @@
 // No server: the browser talks to Google directly with a short-lived token.
 import { esc, rich, toast, pct } from '../core/dom.js';
 import * as store from '../core/store.js';
+import { weekSummary } from '../engine/parent.js';
+import { hoursText } from '../engine/study.js';
+import { graphName } from './atlasMap.js';
+import { talkFor } from './parents.js';
 import { G9_ORDER } from '../core/migrate.js';
 import * as family from '../core/family.js';
 import { content } from '../core/content.js';
@@ -160,7 +164,7 @@ const SYNC_ERR = {
   auth: 'Google sign-in has expired. Tap "Sync now" to sign in again.',
   scope: 'Google Drive access was not allowed, so sync cannot work.',
   origin: 'Sync works in the installed web app (tahseen-sdet.github.io/Phy_uni), not in a downloaded file.',
-  setup: 'Sync is not set up yet. A parent needs to add the Google client ID in Family & Settings.',
+  setup: 'Sync is not set up yet. A parent needs to add the Google client ID in Settings.',
   closed: 'Google sign-in was closed before finishing.',
   drive: 'Google Drive had a problem. Try again in a minute.'
 };
@@ -187,12 +191,16 @@ function summarise(doc) {
   const days = Object.values(L.done || {}).filter(Boolean).length;
   const year = (typeof SCHOOL_YEARS !== 'undefined' ? SCHOOL_YEARS : []).find(y => y.id === L.year) || {};
   const atts = (V.attempts || []).filter(a => a.mode !== 'exam');
-  const recent = atts.filter(a => a.at > Date.now() - 7 * 86400000);
-  const right = recent.filter(a => a.correct || (a.score || 0) >= 0.6).length;
   const last = Math.max(0, ...atts.map(a => a.resolvedAt || a.at || 0), doc.updatedAt || 0);
   const exams = Object.entries(V.exams || {}).map(([k, r]) => ({ k, score: r && (r.score ?? (r.total ? r.correct / r.total : null)), at: r && r.at }));
   const sessions = ((V.tutor && V.tutor.sessions) || []).slice(-5).reverse();
-  return { year: year.name || L.year || '—', week: L.week, day: L.day, days, recent: recent.length, accuracy: recent.length ? right / recent.length : null, last, exams, sessions, tutorTotal: ((V.tutor && V.tutor.sessions) || []).length };
+  return { year: year.name || L.year || '—', week: L.week, day: L.day, days, last, exams, sessions, tutorTotal: ((V.tutor && V.tutor.sessions) || []).length };
+}
+// The week so far, from the synced copy: the same figures as the learner's own "For parents" page.
+function weekBlock(doc) {
+  const s = weekSummary(doc.v4 || {}), L = doc.legacy || {}, talk = talkFor({ year: L.year, week: s.finished.length && s.finished[s.finished.length - 1].startsWith(L.year + ':') ? Number(s.finished[s.finished.length - 1].split(':')[1]) : L.week });
+  const names = l => l.map(graphName).join(', ');
+  return `<p class="small"><strong>This week:</strong> ${hoursText(s.minutes.total)} studied, ${s.finished.length} class${s.finished.length === 1 ? '' : 'es'} finished, ${s.right} of ${s.answered} problems solved.${s.mastered.length ? ` Mastered: ${esc(names(s.mastered))}.` : ''}${s.struggled.length ? ` Found hard: ${esc(names(s.struggled.map(x => x.topic)))}.` : ''}</p>${talk ? `<p class="small"><strong>Ask this week:</strong> “${esc(talk.ask)}” <span class="muted">Listen for: ${esc(talk.listen)}</span></p>` : ''}`;
 }
 let parentList = null;
 export async function loadParentView() {
@@ -208,7 +216,7 @@ function parentViewHtml() {
     const local = PROFILES.list.some(p => p.id === doc.profile.id);
     return `<div class="note-box section pu-parent-learner"><div class="between"><strong>${esc(doc.profile.name)}</strong><span class="small muted">Last active ${sum.last ? esc(new Date(sum.last).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) : '—'}</span></div>
       <p class="small">${esc(sum.year)} · week ${esc(sum.week ?? '—')}, day ${esc(sum.day ?? '—')} · ${sum.days} class days completed</p>
-      <p class="small">Last 7 days: ${sum.recent} problems attempted${sum.accuracy !== null ? `, ${pct(sum.accuracy)} right or nearly right` : ''}.</p>
+      ${weekBlock(doc)}
       ${sum.exams.length ? `<p class="small">Exams: ${sum.exams.map(x => `${esc(x.k)} ${x.score != null ? pct(x.score) : ''}`).join(' · ')}</p>` : ''}
       <details class="pu-convo"><summary>Tutor conversations (${sum.tutorTotal})</summary>${sum.sessions.length ? sum.sessions.map(s => `<div class="section small"><strong>${esc(new Date(s.startedAt).toLocaleDateString())}</strong> · ${rich(s.prompt)}${(s.messages || []).map(m => `<div class="pu-msg ${m.role === 'user' ? 'me' : 'ai'}"><span class="muted">${m.role === 'user' ? 'Learner' : m.role === 'assistant' ? 'Tutor' : 'Note'}:</span> ${m.role === 'user' ? esc(m.text) : rich(m.text)}</div>`).join('')}</div>`).join('') : '<p class="small muted">None yet.</p>'}</details>
       ${local ? '' : `<button class="btn sm outline" data-sync-add="${i}">Add ${esc(doc.profile.name)} to this device</button>`}</div>`;
@@ -222,7 +230,7 @@ function addLearnerHere(i) {
   switchProfile(id);
 }
 
-// ---------- the Sync card in Family & Settings ----------
+// ---------- the Sync card in Settings ----------
 function syncCardHtml() {
   const s = syncSettings(), unlocked = family.isUnlocked();
   const last = s.lastSyncAt ? new Date(s.lastSyncAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'never';

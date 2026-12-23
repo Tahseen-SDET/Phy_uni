@@ -23,9 +23,12 @@ function installScrollAndHelp(){
  if('ResizeObserver' in window){const ro=new ResizeObserver(requestUpdate);ro.observe(document.querySelector('.main'));ro.observe(document.body)}
  // Explanations are deliberately tied to actions rather than decorative UI.
  const sectionHelp={
- home:'Open your learning dashboard and continue studying.',year:'Explore the 36-week academic calendar and select a class day.',
+ home:'Your next class, this week\'s study time, today\'s review and your latest badge.',year:'Your year as units and weeks. Open a unit to see its weeks, its goals and its milestone.',
+ unit:'What a unit is about, what to know first, its weeks, and a test to pass over it.',badges:'Badges mark things that matter, such as a clear explanation or a first investigation.',
+ parents:'One week at a glance for a parent, with one question to ask.',capstone:'Your own investigation: plan it, measure, report, mark it and defend it.',
+ exams:'Review, each unit\'s mixed problem set, and the term exams.',labs:'Your own measurements, phone sensors and famous experiments.',
  class:'Open the five daily lessons for your selected chapter.',book:'Read detailed chapters, examples, diagrams and narrated explanations.',
- lab:'Experiment with 42 adjustable physics models. Predict first, then change one variable.',
+ lab:'Experiment with adjustable physics models. Predict first, then change one variable.',
  atlas:'Find related topics across physics and locate their place in the curriculum.',
  grades:'Review self-assessed progress, completion and revision needs.',catalog:'Switch between Nursery, school, university and research learning years.',
  resources:'Explore external videos and learning references; these may require internet access.',

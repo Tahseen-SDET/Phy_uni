@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     check('Grade 9' in res, f'placement suggests Grade 9 for a learner secure to Grade 8 ({n} questions)')
     pg.click('[data-pl-start]'); pg.wait_for_timeout(200)
     check(pg.evaluate('state.year') == 'g9', 'starting the suggested year sets Grade 9')
-    check('Suggested start' in pg.inner_text('#view-home'), 'dashboard shows the placement result')
+    check('Suggested start' in pg.inner_text('#view-home'), 'the Today page shows the placement result')
     shot(pg, '03-home')
 
     # 2. A week: struggle on a problem to trigger the bridge offer
@@ -62,11 +62,13 @@ with sync_playwright() as pw:
         check(pg.locator(sel + ' .pu-bridge-body [data-pu-prob]').count() >= 1, 'bridge opens with problems from the earlier week')
     shot(pg, '04-bridge')
 
-    # 3. Spaced review: make an item due and see the warm-up
+    # 3. Spaced review: make an item due and find it on the Today page
     pg.evaluate("jump(4,2,'class')"); pg.wait_for_timeout(100)
     pg.evaluate("PU.store.update(d=>{d.reviewQueue={'g9-w01-p2':{box:0,due:Date.now()-1000,last:Date.now()-86400000}}})")
     pg.evaluate("draw()"); pg.wait_for_timeout(100)
-    check(pg.locator('.pu-warmup [data-pu-prob]').count() == 1, 'a due review question appears as a warm-up in class')
+    check(pg.locator('.pu-reviewline').count() == 1, 'a class says that a review question is due')
+    pg.click('.pu-reviewline [data-pu-daily-go]'); pg.wait_for_timeout(200)
+    check(pg.evaluate("state.view") == 'home' and pg.locator('#puDaily [data-pu-prob$=":g9-w01-p2"]').count() == 1, 'and it opens on the Today page')
 
     # 4. Exams: sit term 1 and submit
     pg.evaluate("navigate('exams')"); pg.wait_for_timeout(150)
@@ -166,7 +168,7 @@ with sync_playwright() as pw:
     if m.locator('[data-pl-close]').count(): m.click('[data-pl-close]')
     m.evaluate("setYear('g9'); jump(9,2,'class')"); m.wait_for_timeout(200)
     if shots: m.screenshot(path=f'{shots}/14-phone-class.png', full_page=False)
-    for v in ['home', 'exams', 'labs', 'studio', 'transcript', 'grades', 'atlas', 'settings', 'book']:
+    for v in ['home', 'year', 'unit', 'badges', 'parents', 'capstone', 'exams', 'labs', 'studio', 'transcript', 'grades', 'atlas', 'settings', 'book']:
         m.evaluate(f"navigate('{v}')"); m.wait_for_timeout(80)
     m.evaluate("document.documentElement.dataset.theme='dark'; jump(4,1,'class')"); m.wait_for_timeout(150)
     if shots: m.screenshot(path=f'{shots}/15-phone-dark.png', full_page=False)

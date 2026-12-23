@@ -1,17 +1,16 @@
 // Build Pocket Uni into one self-contained HTML file (dist/Pocket_Uni.html)
 // and a hostable folder with offline support (dist/site/).
-// Usage: node tools/build.mjs [--no-app]   (--no-app builds the legacy v3.6 app only, for parity checks)
+// Usage: node tools/build.mjs
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
-import { build } from 'esbuild';
+import { build, transform } from 'esbuild';
 import zlib from 'node:zlib';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const r = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const exists = p => fs.existsSync(path.join(ROOT, p));
-const noApp = process.argv.includes('--no-app');
 const pkg = JSON.parse(r('package.json'));
 
 // ---------- 1. Legacy data tables (content/legacy/*.json) as script constants ----------
@@ -32,7 +31,8 @@ const templatesJson = JSON.stringify(Object.fromEntries(legacyTables.filter(([n]
 // ---------- 2. Legacy code parts, in order ----------
 const legacyParts = fs.readdirSync(path.join(ROOT, 'src/legacy'))
   .filter(f => /^\d\d-.*\.js$/.test(f) && f !== '99-boot.js').sort();
-const legacyJs = legacyParts.map(f => `/* ---- ${f} ---- */\n` + r('src/legacy/' + f)).join('\n');
+// Minified as one plain script: esbuild keeps the names of top-level functions and constants, which the v4 code calls.
+const legacyJs = (await transform(legacyParts.map(f => r('src/legacy/' + f)).join('\n'), { minify: true, target: 'es2019', charset: 'utf8', legalComments: 'none' })).code.trim();
 const bootJs = r('src/legacy/99-boot.js');
 
 // ---------- 3. v4 content (week packs, graph, placement, labs, history) ----------
@@ -44,6 +44,7 @@ function readJsonDir(dir) {
   }
   return out;
 }
+const slim = o => { if (!o) return null; const { note, ...rest } = o; return rest; };   // notes are for whoever edits the file
 function collectContent() {
   const weeks = {};
   if (exists('content/weeks')) {
@@ -62,6 +63,9 @@ function collectContent() {
     historic: readJsonDir('content/historic'),
     research: one('content/research.json'),
     electives: one('content/electives.json'),
+    boards: slim(one('content/boards.json')),
+    capstone: slim(one('content/capstone.json')),
+    outlines: Object.fromEntries(Object.entries(readJsonDir('content/years')).filter(([f]) => f.endsWith('-units')).map(([, o]) => [o.year, { units: o.units, open: o.open }])),
     formulaTex: one('content/formula_tex.json'),
     config: one('content/config.json')
   };
@@ -91,7 +95,6 @@ function katexCss(mode) {
 // Hosted site: KaTeX is left out of the bundle (src/app/core/katex-lazy.js stands in) and served as its own file.
 const lazyKatex = { name: 'lazy-katex', setup(b) { b.onResolve({ filter: /^katex$/ }, () => ({ path: path.join(ROOT, 'src/app/core/katex-lazy.js') })); } };
 async function appBundle(site) {
-  if (noApp || !exists('src/app/main.js')) return '';
   const res = await build({
     entryPoints: [path.join(ROOT, 'src/app/main.js')], bundle: true, format: 'iife', write: false,
     target: ['es2019'], minify: true, legalComments: 'none', charset: 'utf8', plugins: site ? [lazyKatex] : []
@@ -104,15 +107,15 @@ async function lateBundle() {
   const res = await build({ entryPoints: [path.join(ROOT, 'src/late/index.js')], bundle: true, format: 'iife', write: false, target: ['es2019'], minify: true, legalComments: 'none', charset: 'utf8' });
   return res.outputFiles[0].text;
 }
-const late = noApp ? '' : await lateBundle();
+const late = await lateBundle();
 
 const head = r('src/legacy/head.html')
   .replace(/<title>[^<]*<\/title>/, `<title>Pocket Uni · Physics Universe Academy v${pkg.version}</title>`);
 const body = r('src/legacy/body.html');
-const baseCss = r('src/legacy/legacy.css') + (noApp ? '' : '\n' + (exists('src/app/styles.css') ? r('src/app/styles.css') : ''));
-const css = baseCss + (noApp ? '' : '\n' + katexCss('inline'));
+const baseCss = r('src/legacy/legacy.css') + '\n' + r('src/app/styles.css');
+const css = baseCss + '\n' + katexCss('inline');
 const app = await appBundle(false);
-const content = noApp ? null : collectContent();
+const content = collectContent();
 
 // opts (hosted site): its own CSS, legacy data, app bundle, and the KaTeX file to load alongside the page.
 function page(c, opts = {}) {
@@ -177,9 +180,9 @@ async function siteContent() {
 }
 
 fs.mkdirSync(path.join(ROOT, 'dist/site'), { recursive: true });
-const outName = noApp ? 'dist/legacy-parity.html' : 'dist/Pocket_Uni.html';
+const outName = 'dist/Pocket_Uni.html';
 fs.writeFileSync(path.join(ROOT, outName), html);
-if (!noApp) {
+{
   const site = await siteContent();
   for (const d of ['content', 'assets']) {
     fs.rmSync(path.join(ROOT, 'dist/site', d), { recursive: true, force: true });

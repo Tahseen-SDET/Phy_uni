@@ -31,21 +31,21 @@ function methodsHtml() {
 // a supervisor or mentor can mark a recording as reviewed.
 const MAX_REC_MS = 3 * 60000;
 let rec = null; // { q, recorder, chunks, startedAt, timer, stream }
-const recordings = q => { const m = mine(); m.recordings = m.recordings || {}; return (m.recordings[q] = m.recordings[q] || []); };
+export const recordings = q => { const m = mine(); m.recordings = m.recordings || {}; return (m.recordings[q] = m.recordings[q] || []); };
 const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function pickMime() { for (const t of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t; return ''; }
-function recorderHtml(i) {
+export function recorderHtml(i) {
   const list = recordings(i), rubric = R().vivaRubric || [];
   const live = rec && rec.q === i;
-  const controls = !canRecord() ? '<p class="small muted">This browser cannot record audio. Answer aloud to a mentor instead, then write your key points.</p>'
+  const controls = !canRecord() ? '<p class="small muted">This browser cannot record audio. Answer aloud to someone instead.</p>'
     : live ? `<button class="btn sm" data-rs-recstop="${i}">■ Stop recording <span data-rs-clock>0:00</span></button> <span class="small muted">Up to ${MAX_REC_MS / 60000} minutes.</span>`
     : `<button class="btn sm outline" data-rs-rec="${i}" ${rec ? 'disabled' : ''}>🎙 Record my answer</button>`;
   return `<div class="pu-viva-rec">${controls}${list.map((r, j) => `<div class="note-box section pu-viva-take"><div class="between"><strong>Take ${j + 1}</strong><span class="small muted">${esc(new Date(r.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))} · ${mmss(r.dur)}</span></div>
     <audio controls preload="none" data-rs-audio="${esc(r.key)}"></audio>
     <p class="small"><strong>Mark your own answer:</strong></p>${rubric.map(c => `<label class="pu-tick"><input type="checkbox" data-rs-vmark="${i}:${j}:${esc(c.id)}" ${(r.marks || {})[c.id] ? 'checked' : ''}> ${esc(c.label)}</label>`).join('')}
     <p class="small">Self-assessment: <strong>${Object.values(r.marks || {}).filter(Boolean).length} of ${rubric.length}</strong></p>
-    <label class="pu-tick"><input type="checkbox" data-rs-vreviewed="${i}:${j}" ${r.reviewed ? 'checked' : ''}> <span>Listened to and discussed with a supervisor or mentor</span></label>
+    <label class="pu-tick"><input type="checkbox" data-rs-vreviewed="${i}:${j}" ${r.reviewed ? 'checked' : ''}> <span>Listened to and discussed with ${state.view === 'capstone' ? 'a parent, teacher or friend' : 'a supervisor or mentor'}</span></label>
     <button class="btn sm outline" data-rs-vdel="${i}:${j}">Delete this take</button></div>`).join('')}</div>`;
 }
 function vivaHtml() {
@@ -119,9 +119,10 @@ function studioText() {
   return lines.join('\n');
 }
 
-const keep = () => { const y = window.scrollY; draw(); window.scrollTo(0, y); if (tab === 'viva') hydrateAudio(); };
+const keep = () => { const y = window.scrollY; draw(); window.scrollTo(0, y); if (tab === 'viva' || state.view === 'capstone') hydrateAudio(); };
+const HERE = ['studio', 'capstone'];   // the capstone's viva uses the same recorder
 document.addEventListener('click', async e => {
-  const b = e.target.closest && e.target.closest('button,label'); if (!b || state.view !== 'studio') return;
+  const b = e.target.closest && e.target.closest('button,label'); if (!b || !HERE.includes(state.view)) return;
   if (b.dataset.rsTab) { tab = b.dataset.rsTab; draw(); if (tab === 'viva') hydrateAudio(); return; }
   if (b.dataset.rsRec !== undefined) { startRecording(Number(b.dataset.rsRec)); return; }
   if (b.dataset.rsRecstop !== undefined) { stopRecording(); return; }
@@ -141,7 +142,7 @@ document.addEventListener('input', e => {
   if (t.hasAttribute('data-rs-supname')) { thesis().supervisorName = t.value; store.save(); }
 });
 document.addEventListener('change', async e => {
-  const t = e.target; if (!t || !t.dataset || state.view !== 'studio') return;
+  const t = e.target; if (!t || !t.dataset || !HERE.includes(state.view)) return;
   if (t.dataset.rsCheck) { mine().checks[t.dataset.rsCheck] = t.checked; store.save(); }
   if (t.dataset.rsSup) { thesis().supervisor[t.dataset.rsSup] = t.checked; store.save(); }
   if (t.dataset.rsVmark) { const [q, j, id] = t.dataset.rsVmark.split(':'); const r = recordings(Number(q))[Number(j)]; if (r) { r.marks = r.marks || {}; r.marks[id] = t.checked; store.save(); keep(); } }

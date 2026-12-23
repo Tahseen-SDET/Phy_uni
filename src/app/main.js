@@ -2,7 +2,7 @@
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
 import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templatesReady, ensureTemplates, visibleIndexed, unwrittenSlot } from './core/content.js';
 import * as store from './core/store.js';
-import { tex } from './core/dom.js';
+import { tex, toast } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
 import { enhanceLab, applyLock, readoutFor, captionFor, presetFor, showsControl, packModel } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
@@ -10,13 +10,23 @@ import { renderLabs } from './features/labsView.js';
 import { renderExams } from './features/exams.js';
 import { renderStudio, enhanceResearchClass, hydrateAudio } from './features/research.js';
 import { renderTranscript, applyElectives } from './features/credits.js';
-import { enhancePreview, enhanceHome, enhanceCatalog } from './features/preview.js';
+import { enhancePreview, enhanceCatalog } from './features/preview.js';
 import { enhanceGrades } from './features/reportCard.js';
-import { enhanceYear } from './features/yearView.js';
+import { renderToday } from './features/today.js';
+import { renderCourseMap, renderUnit } from './features/courseMap.js';
+import { renderBadges, checkBadges } from './features/badges.js';
+import { renderParents } from './features/parents.js';
+import { renderCapstone, hasCapstone } from './features/capstone.js';
+import { isResearchYear } from './features/research.js';
+import { startClock, noteMark } from './features/studyClock.js';
+import { SECTIONS, sectionOf, crumb } from './core/sections.js';
+import { problemTags, tagsHtml } from './core/boards.js';
 import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
 import { migrateLegacySave, validateBackup, reorderLegacy, G9_ORDER } from './core/migrate.js';
-import { instance as problemInstance } from './engine/problems.js';
+import { instance as problemInstance, setTagger } from './engine/problems.js';
+import { esc } from './core/dom.js';
+import { currentStreak } from './features/badges.js';
 import { figureHtml } from './engine/figure.js';
 import * as tutor from './features/tutor.js';
 import * as family from './core/family.js';
@@ -40,7 +50,10 @@ if (preReorder) {
 const PU = window.PU = {
   version: content().version, content, pack, currentPack, store,
   labsTab: 'notebook',
-  views: { labs: renderLabs, exams: renderExams, studio: renderStudio, transcript: renderTranscript },
+  views: { home: renderToday, year: renderCourseMap, unit: renderUnit, badges: renderBadges, parents: renderParents, capstone: renderCapstone, labs: renderLabs, exams: renderExams, studio: renderStudio, transcript: renderTranscript },
+  // The menu (U6): the section a page belongs to, and the page's name for the top bar.
+  sectionOf: view => sectionOf(view).id,
+  crumb: () => crumb(state.view, PU.labsTab),
   renderClass: () => renderPackClass(),
   renderBook: () => renderPackBook(),
   migrateLegacySave, validateBackup,
@@ -80,7 +93,7 @@ function renderFormulas(root) {
 }
 
 // Accessibility (P5): where a view jumps from h1 to h3 (or h2 to h4), add a hidden heading for the missing level.
-const SECTION_NAMES = { home: 'Your year at a glance', year: 'Plan your year', class: "Today's class", book: 'Textbook', lab: 'Model', atlas: 'Topics', resources: 'Resources', exams: 'Practice and exams', labs: 'Your lab work', studio: 'Study studio', grades: 'Progress', settings: 'Settings', transcript: 'Transcript', catalog: 'Years' };
+const SECTION_NAMES = { home: 'Today', year: 'Units', unit: 'The unit', badges: 'Badges', parents: 'The week', capstone: 'Capstone', class: "Today's class", book: 'Textbook', lab: 'Model', atlas: 'Topics', resources: 'Resources', exams: 'Practice and exams', labs: 'Your lab work', studio: 'Study studio', grades: 'Progress', settings: 'Settings', transcript: 'Transcript', catalog: 'Years' };
 function fixHeadingOrder(root, view) {
   if (!root) return;
   for (let guard = 0; guard < 30; guard++) {
@@ -102,12 +115,38 @@ function setStickyTop() {
 }
 window.addEventListener('resize', () => { if (state.view === 'class') setStickyTop(); });
 
+// The pages that share a section are tabs along its top (U6).
+function subnav() {
+  const el = document.getElementById('subnav'); if (!el) return;
+  const s = sectionOf(state.view), when = { capstone: hasCapstone(state.year), studio: isResearchYear(state.year) || state.view === 'studio' };
+  const tabs = (s.tabs || []).filter(t => !t[2] || !t[2].when || when[t[2].when]);
+  el.hidden = !tabs.length;
+  el.setAttribute('aria-label', s.name + ' pages');
+  const html = tabs.map(([v, name, o]) => { const on = state.view === v && (!o || !o.tab || PU.labsTab === o.tab); return `<button type="button" data-nav="${v}"${o && o.tab ? ` data-labs-go="${o.tab}"` : ''} class="${on ? 'on' : ''}"${on ? ' aria-current="page"' : ''}>${esc(name)}</button>`; }).join('');
+  if (el.innerHTML !== html) el.innerHTML = html;
+  const cur = el.querySelector('.on'); if (cur && el.scrollWidth > el.clientWidth) el.scrollLeft = cur.offsetLeft - (el.clientWidth - cur.offsetWidth) / 2;
+}
+// The lab's tabs are one page; the tab is chosen before the page opens.
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-labs-go]'); if (b) PU.labsTab = b.dataset.labsGo; }, true);
+
+// Finishing a class: note the time (streak, badges, parent summary) and say what it did.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-mark]'); if (!b || !store.isReady()) return;
+  const k = b.dataset.mark || key();
+  noteMark(k);
+  if (state.done[k] && !checkBadges().length) { const s = currentStreak(); if (s.days > 1) setTimeout(() => toast(`🔥 ${s.days} study days in a row`), 900); }
+});
+document.addEventListener('pu:resolved', () => setTimeout(() => checkBadges(), 50));
+// Board tags on every question. Where working out the topic is part of the question (unit sets, review, exams), they wait until it is solved.
+setTagger(inst => {
+  const hide = inst.mode === 'exam' || (!inst.solved && (inst.mode === 'review' || /-u\d+[a-z]?$/.test(inst.problem.id)));
+  return hide ? '' : tagsHtml(problemTags(inst.problem, inst.ctx.packId), 'sm');
+});
+
 function after(view) {
   const v = document.getElementById('view-' + view);
   if (!v) return;
   try {
-    if (view === 'home') enhanceHome(v);
-    if (view === 'year') enhanceYear(v);
     if (view === 'class' || view === 'book') {
       enhancePreview(v, view); enhanceResearchClass(v, view);
       if (currentPack()) {
@@ -176,9 +215,10 @@ PU.ensureLate = () => {
 PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); } catch (e) { console.error(e); } };
 
 const legacyDraw = window.draw;
-const WHOLE_YEAR = ['exams', 'grades', 'labs'];
+const WHOLE_YEAR = ['exams', 'grades', 'labs', 'parents', 'transcript'];
 window.draw = function () {
   if (WHOLE_YEAR.includes(state.view) && !yearReady(state.year)) ensureYear(state.year).then(ok => { if (ok && WHOLE_YEAR.includes(state.view)) draw(); });
+  subnav();
   if (!templatesReady() && needsTemplates(state.view)) { waitForTemplates(); return; }
   if (PU.views[state.view]) {
     progressHeader();
@@ -212,6 +252,7 @@ Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week),
   if (preReorder) { const from = Number(preReorder.g9Order) || 1; await store.keepSafetyCopy(from > 1 ? 'pre-reorder-' + from : 'pre-reorder', { fromVersion: 3, data: preReorder }); persist(); }
   applyElectives();
   sync.installSyncHooks();
+  startClock();
   // Problems due for spaced review may come from other years: load those years too (hosted site only).
   ensureYears(Object.keys(store.get().reviewQueue || {}).map(pid => pid.split('-')[0])).then(r => { if (r.length && state.view === 'class') draw(); });
   if (document.readyState !== 'loading') draw();
@@ -230,5 +271,5 @@ Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week),
   setTimeout(() => later(() => PU.ensureLate(), { timeout: 3000 }), 900);
   if (!templatesReady()) setTimeout(() => later(() => ensureTemplates(), { timeout: 4000 }), 1200);
   // Then the rest of the year: exams, the report card and review use every week, and offline use needs them.
-  if (!yearReady(state.year)) setTimeout(() => later(() => ensureYear(state.year).then(() => { if (['exams', 'grades', 'labs'].includes(state.view)) draw(); }), { timeout: 3000 }), 600);
+  if (!yearReady(state.year)) setTimeout(() => later(() => ensureYear(state.year).then(() => { if (WHOLE_YEAR.includes(state.view)) draw(); }), { timeout: 3000 }), 600);
 });

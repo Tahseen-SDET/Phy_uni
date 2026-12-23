@@ -132,7 +132,7 @@ export async function callClaude({ key, model, system, messages, maxTokens = 450
 }
 const ERROR_TEXT = {
   network: 'The tutor needs an internet connection. Try again when you are online, or use the hints for now.',
-  key: 'The tutor\'s key was not accepted. Ask a parent to check it in Family & Settings.',
+  key: 'The tutor\'s key was not accepted. Ask a parent to check it in Settings.',
   billing: 'The tutor account has run out of credit. Ask a parent to check it.',
   busy: 'The tutor is busy right now. Wait a minute and try again.',
   other: 'Something went wrong with the tutor. Try again in a moment.'
@@ -232,7 +232,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey && e.target.matches && e.target.matches('[data-tutor-input]')) { e.preventDefault(); send(e.target.value); }
 });
 
-// ---------- parent card in Family & Settings ----------
+// ---------- parent card in Settings ----------
 const fmtTime = t => new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 function parentCardHtml() {
   const f = family.get(), t = tutorSettings();
@@ -287,7 +287,7 @@ document.addEventListener('click', async e => {
   if (t.hasAttribute('data-fam-test')) {
     const c = tutorSettings(); t.disabled = true; t.textContent = 'Testing…';
     try { await callClaude({ key: c.key, model: c.model, system: 'Reply with the single word: ready', messages: [{ role: 'user', content: 'Are you ready?' }], maxTokens: 10 }); toast('The key works. The tutor is ready.'); }
-    catch (err) { toast(ERROR_TEXT[err.kind] ? ERROR_TEXT[err.kind].replace('Ask a parent to check it in Family & Settings.', 'Check the key.') : err.message); }
+    catch (err) { toast(ERROR_TEXT[err.kind] ? ERROR_TEXT[err.kind].replace('Ask a parent to check it in Settings.', 'Check the key.') : err.message); }
     rerender(); return;
   }
   if (t.hasAttribute('data-fam-clearchats')) { if (confirm('Delete all tutor conversations for this learner?')) { store.update(d => { d.tutor = { sessions: [], daily: (d.tutor && d.tutor.daily) || {} }; }); rerender(); } return; }

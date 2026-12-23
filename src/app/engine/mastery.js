@@ -42,9 +42,11 @@ export function exitResult(attempts, packId, exitIds) {
 }
 
 // Review queue: { [pid]: { box, due, last } }
-export function scheduleReview(queue, pid, { correct, firstTime = false }, now = Date.now()) {
+export function scheduleReview(queue, pid, { correct, firstTime = false, review = false }, now = Date.now()) {
   const q = { ...queue };
   const cur = q[pid];
+  // A question that was "sure but wrong" joins the queue when it comes up in a daily review, right or wrong.
+  if (!cur && review) { q[pid] = { box: 0, due: now + REVIEW_INTERVALS[0] * DAY, last: now }; return q; }
   if (!cur) {
     if (!firstTime || !correct) return q; // only mastered-ish items enter review
     q[pid] = { box: 0, due: now + REVIEW_INTERVALS[0] * DAY, last: now };
@@ -58,6 +60,26 @@ export function scheduleReview(queue, pid, { correct, firstTime = false }, now =
 
 export function dueReviews(queue, now = Date.now(), limit = 3) {
   return Object.entries(queue).filter(([, v]) => v.due <= now).sort((a, b) => a[1].due - b[1].due).slice(0, limit).map(([pid]) => pid);
+}
+
+// The day's review (J4): 3 to 5 questions. First the ones the learner was sure about and got wrong, until they are
+// right on a later day; then what the review queue says is due; then, if that makes fewer than three, other
+// questions still wrong. Nothing answered today comes back today.
+export function pickDaily({ queue = {}, attempts = [], known = () => true, dayStart, now = Date.now(), min = 3, max = 5 }) {
+  const by = {};
+  for (const a of attempts) if (a && a.pid) (by[a.pid] = by[a.pid] || []).push(a);
+  const old = Object.entries(by).filter(([, l]) => l.every(a => a.at < dayStart)).map(([pid, l]) => [pid, l.slice().sort((x, y) => x.at - y.at)]);
+  const sure = [], weak = [];
+  for (const [pid, list] of old) {
+    const miss = list.filter(a => a.sureWrong).pop();
+    if (miss && !list.some(a => a.at > miss.at && a.score >= 0.6)) sure.push([miss.at, pid]);
+    else { const last = list[list.length - 1]; if (typeof last.score === 'number' && last.score < 0.6) weak.push([last.at, pid]); }
+  }
+  const newest = l => l.sort((a, b) => b[0] - a[0]).map(x => x[1]).filter(known), today = new Set(Object.keys(by).filter(pid => by[pid].some(a => a.at >= dayStart)));
+  const s = newest(sure), due = dueReviews(queue, now, 999).filter(pid => known(pid) && !today.has(pid) && !s.includes(pid));
+  const out = [...s, ...due].slice(0, max);
+  for (const pid of newest(weak)) if (out.length < min && !out.includes(pid)) out.push(pid);
+  return { pids: out, sure: out.filter(p => s.includes(p)), waiting: s.length + due.length };
 }
 
 // Seeded shuffle for repeatable exams.

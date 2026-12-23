@@ -38,6 +38,9 @@ function effective(p, ctx) {
 }
 // Other features (the AI tutor) add buttons to a problem card's actions: each hook returns HTML for an instance.
 export const ACTION_HOOKS = [];
+// The boards a question belongs to (core/boards.js sets this), as HTML for the card's heading.
+let TAGS = () => '';
+export function setTagger(fn) { TAGS = fn; }
 const hookHtml = inst => inst.mode === 'exam' ? '' : ACTION_HOOKS.map(f => { try { return f(inst) || ''; } catch (e) { return ''; } }).join('');
 const HINT_WAIT = 60000;
 // Button text with maths: drawn for the eye, and said in words for screen readers, which can't always
@@ -182,7 +185,7 @@ export function renderProblem(problem, opts = {}) {
   }
   INST.set(iid, inst);
   const exam = mode === 'exam';
-  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${flagPills(problem)}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}</div>`;
+  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${flagPills(problem)}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}${TAGS(inst)}</div>`;
   const stem = `<div class="pu-prompt">${rich(problem.prompt)}</div>${problem.figure ? figureHtml(problem.figure) : ''}${problem.table ? tableHtml(problem.table) : ''}${dataNote(inst)}`;
   return `<div class="pu-prob ${inst.solved ? 'is-solved' : ''}" data-pu-prob="${esc(iid)}" data-type="${esc(problem.type)}" data-number="${esc(opts.number || '')}">${head}${stem}${inputHtml(inst)}${exam ? '' : actionsHtml(inst)}<div class="pu-feedback" aria-live="polite"></div>${exam ? '' : `<ol class="pu-hints">${(problem.hints || []).slice(0, inst.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol><div class="pu-solution" ${inst.solved || inst.solutionViewed ? '' : 'hidden'}>${solutionHtml(effective(problem, inst.ctx))}</div><div class="pu-bridge"></div>`}</div>`;
 }
@@ -318,7 +321,7 @@ function resolve(inst, { correct, solutionViewed, selfScore }) {
   const ev = inst.eventId && findEvent(inst.eventId);
   if (ev) { ev.score = score; ev.resolvedAt = Date.now(); ev.hints = inst.hints; ev.solutionViewed = !!solutionViewed; store.save(); }
   else inst.eventId = logEvent(inst, { correct, score, attemptNo: inst.attempts, hints: inst.hints, solutionViewed: !!solutionViewed }).id;
-  if (inst.mode === 'review') store.update(d => { d.reviewQueue = scheduleReview(d.reviewQueue, inst.problem.id, { correct: score >= 0.6 }); });
+  if (inst.mode === 'review') store.update(d => { d.reviewQueue = scheduleReview(d.reviewQueue, inst.problem.id, { correct: score >= 0.6, review: true }); });
   else if (['practice', 'exit', 'bridge'].includes(inst.mode) && score === 1) store.update(d => { d.reviewQueue = scheduleReview(d.reviewQueue, inst.problem.id, { correct: true, firstTime: true }); });
   document.dispatchEvent(new CustomEvent('pu:resolved', { detail: { iid: inst.iid, problem: inst.problem, score, mode: inst.mode } }));
 }

@@ -1,10 +1,10 @@
 # Writing and reviewing week packs
 
-Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 24 of its weeks have packs, 6 are still being written and show a short "being written" page, and 6 are open weeks. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
+Every week of the syllabus can have a **week pack**: its own lesson, problems, investigation and exit check. Grade 9 follows the 36-week CBSE main path of the Syllabus plan: 30 of its weeks have packs, and 6 are open weeks with a five-day plan of their own. The 16 older Grade 9 weeks that left the main path have packs too, on the year's Extra weeks shelf. Every other year shows a labelled "Syllabus preview" until packs are written.
 
 ## Status of the Grade 9 packs
 
-All 46 Grade 9 packs (30 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Every main-path week except the six open ones is written, and all thirty meet the deeper standard: C1–C16, A1–A8 and T1–T6. T1–T3, A1, A6–A8, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley, Sunshine and winds, Stretching a spring, and Moments and balance animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation; A1, T3, C10, A8, T4 and the four heat weeks among the Extra weeks got an animation each in December 2026. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Family & Settings can hide drafts.
+All 46 Grade 9 packs (30 on the main path, 16 Extra weeks) are **drafts**, written with AI help. Every main-path week except the six open ones is written, and all thirty meet the deeper standard: C1–C16, A1–A8 and T1–T6. T1–T3, A1, A6–A8, C12, C13 and C16 are the weeks written for new slots, with the lever, pulley, Sunshine and winds, Stretching a spring, and Moments and balance animations made for them; C15 has a new echo and sonar animation, A2 a new Adding vectors animation, and A5 a new Falling through air animation; A1, T3, C10, A8, T4 and the four heat weeks among the Extra weeks got an animation each in December 2026. Nobody has checked them yet. Learners see them by default with a "Draft · awaiting teacher review" badge; Settings can hide drafts.
 
 The validator already checks structure, recomputes every numeric answer, and checks units and links. It cannot judge whether the physics is explained well or suits the age group, so a physics teacher must review each pack.
 
@@ -48,6 +48,18 @@ You can also edit the JSON files directly; if you do, stop using `build_packs.py
 - A week that left the main path is an Extra week, numbered 100 + its first week number, and marked `"extra": true`.
 - A pack written for a new slot (stages 4c–4e: T1, A1, T2, T3, A6, C12, C13, A7, A8, C16) takes the slot's code as its id, such as `g9-c12`: its unit file passes the code instead of a week number (`pack2("C12", ...)`), and its problems are `g9-c12-p1` and so on. The validator checks the code names a slot that reuses no older pack.
 - Saved progress keyed by week number moves with the order (`reorderLegacy` and `reorderV4` in `src/app/core/migrate.js`). Each change of order is a step in the file's `steps` list, with a map from old week to new; a save is stamped with the order it was written in (`g9Order`) and moved through every later step. The order is now 3: stage 4b brought in the new 36 weeks, and stage 4c moved A3 to after C6, so that frames and pseudo force build on Newton's second law. A further change only needs one more step.
+
+### Units, open weeks, parent prompts and board tags (Phase 6)
+
+| What | Where | Notes |
+| --- | --- | --- |
+| A unit's opening page | `units` in `content/years/g9-units.json`, in the order of `g9-order.json` | `question`, `intro`, three or four goals (`can`), the topics to know first (`needs`, ids from `graph.json` that an earlier week teaches) and where it leads (`leads`) |
+| An open week's five days | `open` in the same file | Each day has a `title` and a `kind`: `catchup` (unfinished classes), `weak` (the learner's three weakest topics), `sets` (`units`), `extras` (`weeks`), `exam` (`term`; 5 is the final), `capstone` (`step`: plan, data, report, mark or viva) or `look` (`ask`). `purpose` heads the page and `talk` is the week's prompt for parents |
+| A week's prompt for parents | `tools/packs/parents.py`, by pack id | Something to ask at dinner, and what a good answer sounds like. Write it for a parent with no physics, without equations |
+| Board tags | `content/boards.json`, by topic | The CBSE chapter, ICSE unit and IGCSE topic number of every topic. A question takes its topic's tags; a week takes those of the topics it covers, with its CBSE chapter from `g9-order.json`; a question in an Additional section takes that section's own (`from` in the pack). `packs` holds the few exceptions |
+| The capstone | `content/capstone.json` | Ideas, the plan's and report's parts, the rubric (four levels each, 0 to 3) and the viva questions |
+
+A unit's mixed set doubles as its test: a learner who gets 80% passes over the unit. The test leaves out written explanations, so a set needs at least five questions that can be marked automatically. The validator checks all of the above, and that every topic a question uses has its tags.
 
 ## Writing a new year
 

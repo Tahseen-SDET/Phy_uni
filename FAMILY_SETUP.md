@@ -1,11 +1,11 @@
 # Family setup: AI tutor and Google Drive sync
 
-Both features are optional, need no server, and are switched on in **Family & Settings** behind a **parent PIN**.
+Both features are optional, need no server, and are switched on in **Settings** behind a **parent PIN**.
 Neither the tutor key nor the PIN ever goes into backups or synced files.
 
 ## 1. Parent PIN
 
-Open **Family & Settings → AI tutor and parent controls**, choose a 4–8 digit PIN, and enter it twice.
+Open **Settings → AI tutor and parent controls**, choose a 4–8 digit PIN, and enter it twice.
 The controls lock again after 10 minutes, or when you press **Lock**.
 If you forget the PIN, **Forgot the PIN?** removes the PIN *and* the tutor key from that device (conversations are kept), so nothing protected is exposed.
 
@@ -43,7 +43,7 @@ Sync works in the installed web app at **https://tahseen-sdet.github.io/Phy_uni/
 4. **Clients → Create client** → type **Web application**:
    - **Authorized JavaScript origins**: `https://tahseen-sdet.github.io`
    - Create it and copy the **Client ID** (it ends in `.apps.googleusercontent.com`). No client secret is needed.
-5. Either paste the client ID into **Family & Settings → Sync with Google Drive → Parent setup → Save client ID** on each device, or put it in `content/config.json` (`"googleClientId"`) and push, so every device has it automatically. A client ID is not a secret.
+5. Either paste the client ID into **Settings → Sync with Google Drive → Parent setup → Save client ID** on each device, or put it in `content/config.json` (`"googleClientId"`) and push, so every device has it automatically. A client ID is not a secret.
 
 Changes in Google's console can take from a few minutes to a few hours to take effect.
 

@@ -90,6 +90,7 @@ def finish(p):
         out[k] = p[k]
     if p.get('focus'): out['focus'] = p['focus']
     add_pictures(out)
+    add_talk(out)
     if p.get('unitSet'):
         u = dict(p['unitSet'])
         u['problems'] = [one(pr, f"{pid}-u{i + 1}") for i, pr in enumerate(u['problems'])]
@@ -120,6 +121,12 @@ def add_pictures(out):
     for i, f in (k.get('worked') or {}).items(): out['workedExamples'][i] = dict(out['workedExamples'][i], figure=f)
     for e, f in (k.get('exit') or {}).items():
         q = next(x for x in out['exit'] if x['id'] == f"{out['id']}-{e}"); q['figure'] = f
+
+def add_talk(out):
+    """The week's conversation prompt for parents (parents.py)."""
+    if HERE not in sys.path: sys.path.insert(0, HERE)
+    from parents import TALK
+    if out['id'] in TALK: out['talk'] = dict(ask=TALK[out['id']][0], listen=TALK[out['id']][1])
 
 def add_open_weeks(slots):
     """The open weeks have no pack, so their revision pictures (pictures.py, OPEN) go with the year's outline."""

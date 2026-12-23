@@ -658,6 +658,12 @@
       "type": "string",
       "description": "Version 2: the kind of problem this week centres on (for example \"graphs and data\"); the validator then does not warn about that week's problem mix."
     },
+    "talk": {
+      "type": "object",
+      "required": ["ask", "listen"],
+      "additionalProperties": false,
+      "properties": { "ask": { "type": "string", "minLength": 20, "maxLength": 160 }, "listen": { "type": "string", "minLength": 20, "maxLength": 240 } }
+    },
     "picture": {
       "$ref": "#/definitions/figure"
     }

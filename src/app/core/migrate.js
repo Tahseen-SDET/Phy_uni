@@ -42,6 +42,12 @@ export function reorderV4(d) {
   if (!isObj(d) || orderOf(d) >= G9_ORDER) return d;
   const from = orderOf(d);
   if (Array.isArray(d.predictions)) d.predictions = d.predictions.map(x => isObj(x) && typeof x.key === 'string' ? { ...x, key: moveKey(x.key, from) } : x);
+  if (isObj(d.study) && isObj(d.study.finished)) d.study.finished = reorderKeys(d.study.finished, from);
+  if (isObj(d.course) && isObj(d.course.g9)) {
+    const c = d.course.g9;
+    if (c.start) c.start = newG9Week(c.start, from);
+    if (isObj(c.skipped)) c.skipped = Object.fromEntries(Object.entries(c.skipped).map(([w, at]) => [newG9Week(Number(w), from), at]));
+  }
   if (isObj(d.problemSets)) d.problemSets = Object.fromEntries(Object.entries(d.problemSets).map(([k, r]) => [k, isObj(r) && r.year === 'g9' && Number.isFinite(r.week) ? { ...r, week: newG9Week(r.week, from) } : r]));
   d.g9Order = G9_ORDER;
   return d;
@@ -66,7 +72,10 @@ export function emptyV4() {
   return {
     schemaVersion: V4_VERSION, attempts: [], predictions: [], reviewQueue: {}, hooks: {}, misconceptionVotes: {},
     exams: {}, placement: null, notebook: { datasets: {} }, research: {}, electives: {}, thesis: {},
-    puzzles: {}, judges: {}, worked: {}, recalls: {}, tutor: { sessions: [], daily: {} }, problemSets: {}, settings: { showDrafts: true, parentOverride: false }, lastBackup: null, createdAt: Date.now(),
+    puzzles: {}, judges: {}, worked: {}, recalls: {}, tutor: { sessions: [], daily: {} }, problemSets: {},
+    // Phase 6: minutes, finished classes and badges (engine/study.js); each year's starting week, unit tests and
+    // skipped weeks (features/course.js); the capstone; and the day's review questions.
+    study: { log: {}, finished: {}, badges: {} }, course: {}, capstone: {}, daily: null, settings: { showDrafts: true, parentOverride: false }, lastBackup: null, createdAt: Date.now(),
     g9Order: G9_ORDER
   };
 }
@@ -80,6 +89,8 @@ export function migrateV4(obj) {
   o.notebook = { ...base.notebook, ...(obj.notebook || {}) };
   if (!Array.isArray(o.attempts)) o.attempts = [];
   if (!Array.isArray(o.predictions)) o.predictions = [];
+  o.study = { ...base.study, ...(isObj(obj.study) ? obj.study : {}) };
+  for (const k of ['course', 'capstone']) if (!isObj(o[k])) o[k] = {};
   o.schemaVersion = V4_VERSION;
   return o;
 }

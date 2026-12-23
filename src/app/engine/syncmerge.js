@@ -2,6 +2,7 @@
 // Rule of thumb: anything that only grows (completed days, attempts, predictions, tutor chats) is combined;
 // anything that is edited (notes, settings, current position) takes the value from the more recently changed copy.
 // A sync document: { format: 'pocket-uni-sync', version: 1, profile: {id, name}, updatedAt, legacy: {...}, v4: {...} }
+import { mergeStudy } from './study.js';
 import { reorderLegacy, reorderV4, G9_ORDER } from '../core/migrate.js';
 
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -54,6 +55,27 @@ export function mergeTutor(a, b) {
   return { sessions, daily };
 }
 
+// Where a learner is in each year: unit tests and skipped weeks from both copies; the starting week chosen last.
+export function mergeCourse(older, newer) {
+  const out = {};
+  for (const y of new Set([...Object.keys(older || {}), ...Object.keys(newer || {})])) {
+    const a = (older || {})[y] || {}, b = (newer || {})[y] || {}, late = (b.startAt || 0) >= (a.startAt || 0) ? b : a;
+    out[y] = { ...clone(a), ...clone(b), skipped: mergeMap(a.skipped, b.skipped), tests: mergeMap(a.tests, b.tests), seen: mergeMap(a.seen, b.seen) };
+    for (const [k, t] of Object.entries(a.tests || {})) { const u = out[y].tests[k]; if (t.passedAt && !(u.passedAt && u.passedAt <= t.passedAt)) out[y].tests[k] = clone(t); }
+    if (late.start) { out[y].start = late.start; out[y].startAt = late.startAt; out[y].known = clone(late.known || []); }
+  }
+  return out;
+}
+// A capstone is edited as a whole, so the copy changed last wins; finishing it on either device counts.
+export function mergeCapstone(older, newer) {
+  const out = {};
+  for (const y of new Set([...Object.keys(older || {}), ...Object.keys(newer || {})])) {
+    const a = (older || {})[y], b = (newer || {})[y], pick = !a ? b : !b ? a : (b.at || 0) >= (a.at || 0) ? b : a;
+    out[y] = { ...clone(pick), ...((a || {}).doneAt || (b || {}).doneAt ? { doneAt: Math.min((a || {}).doneAt || Infinity, (b || {}).doneAt || Infinity) } : {}) };
+  }
+  return out;
+}
+
 const V4_EVENTS = {
   attempts: [e => e.id],
   predictions: [e => e.key ? e.key + '@' + e.at : e.at]
@@ -68,6 +90,9 @@ export function mergeV4(local, remote, localIsNewer) {
     else if (k === 'tutor') out[k] = mergeTutor(o, n);
     else if (k === 'notebook') out[k] = { ...mergeMap(o, n), datasets: mergeMap(o && o.datasets, n && n.datasets) };
     else if (k === 'reviewQueue' || k === 'exams' || k === 'thesis' || k === 'research' || k === 'puzzles' || k === 'judges' || k === 'worked' || k === 'recalls' || k === 'hooks' || k === 'misconceptionVotes' || k === 'electives' || k === 'problemSets') out[k] = mergeMap(o, n);
+    else if (k === 'study') out[k] = mergeStudy(o, n);
+    else if (k === 'course') out[k] = mergeCourse(o, n);
+    else if (k === 'capstone') out[k] = mergeCapstone(o, n);
     else if (k === 'settings') out[k] = mergeMap(o, n);
     else if (k === 'lastBackup' || k === 'updatedAt') out[k] = Math.max(o || 0, n || 0) || null;
     else if (k === 'createdAt') out[k] = Math.min(o || Infinity, n || Infinity) === Infinity ? Date.now() : Math.min(o || Infinity, n || Infinity);

@@ -309,6 +309,55 @@ function checkV2(where, pk) {
   }
 }
 
+// ---------- unit openings, open weeks, board tags and the capstone (Phase 6) ----------
+const packsOf = yr => fs.readdirSync(path.join(ROOT, 'content/weeks', yr)).filter(f => f.endsWith('.json')).map(f => J(`content/weeks/${yr}/${f}`));
+for (const order of Object.values(orders)) {
+  const file = `content/years/${order.year}-units.json`, where = `years/${order.year}-units`;
+  if (!has(file)) { err(where, 'a year with its own order needs its unit openings'); continue; }
+  const o = J(file), packs = packsOf(order.year);
+  if (o.units.length !== order.units.length) err(where, `has ${o.units.length} units; the order has ${order.units.length}`);
+  o.units.forEach((u, i) => {
+    for (const k of ['question', 'intro', 'can', 'needs', 'leads']) if (!u[k]) err(`${where} unit ${i + 1}`, 'missing ' + k);
+    if (u.can.length < 3 || u.can.length > 4) warn(`${where} unit ${i + 1}`, 'aim for 3 or 4 goals');
+    for (const t of u.needs) {
+      if (!nodeIds.has(t)) err(`${where} unit ${i + 1}`, 'unknown topic ' + t);
+      const w = Math.min(...packs.filter(p => p.week <= 36 && p.covers.includes(t)).map(p => p.week));
+      if (!(w < order.units[i].from)) err(`${where} unit ${i + 1}`, `needs ${t}, which no earlier week teaches`);
+    }
+  });
+  const openWeeks = order.slots.filter(s => s.track === 'open').map(s => String(s.week));
+  for (const w of openWeeks) if (!o.open[w]) err(where, `open week ${w} has no plan`);
+  for (const [w, p] of Object.entries(o.open)) {
+    const at = `${where} week ${w}`;
+    if (!openWeeks.includes(w)) err(at, 'is not an open week');
+    if (p.days.length !== 5) err(at, 'needs five days');
+    if (!p.purpose || !p.talk || !p.talk.ask || !p.talk.listen) err(at, 'needs a purpose and a prompt for parents (talk)');
+    for (const d of p.days) {
+      if (!['catchup', 'weak', 'sets', 'extras', 'exam', 'capstone', 'look'].includes(d.kind)) err(at, 'unknown day kind ' + d.kind);
+      if (d.kind === 'extras') for (const x of d.weeks || []) if (!order.extras.some(e => e.week === x)) err(at, `week ${x} is not an Extra week`);
+      if (d.kind === 'sets') for (const n of d.units || []) if (!unitSetWeek(order, (order.units[n - 1] || {}).from)) err(at, `unit ${n} has no mixed set`);
+      if (d.kind === 'exam' && ![1, 2, 3, 4, 5].includes(d.term)) err(at, 'an exam day names its term (5 for the final)');
+      if (d.kind === 'look' && !d.ask) err(at, 'a look-back day needs its question');
+      if (d.kind === 'capstone' && !['plan', 'data', 'report', 'mark', 'viva'].includes(d.step)) err(at, 'unknown capstone step ' + d.step);
+    }
+  }
+  // Every topic a question or a week uses has its board tags, and every week a prompt for parents.
+  const tags = has('content/boards.json') ? J('content/boards.json').topics : {};
+  for (const p of packs) {
+    if (!p.talk) err(`weeks/${order.year} ${p.id}`, 'needs a conversation prompt for parents (tools/packs/parents.py)');
+    const list = [...p.problems, ...p.exit, ...((p.unitSet || {}).problems || []), ...(p.additional || []).flatMap(a => a.problems || [])].flatMap(q => q.type === 'multi' ? q.parts.map(r => r.topic || q.topic) : [q.topic]);
+    for (const t of new Set([...p.covers, ...list])) if (!tags[t]) err('boards', `${t} (used by ${p.id}) has no entry in content/boards.json`);
+    for (const a of p.additional || []) if (!/^(ICSE|IGCSE|CBSE)/.test(a.from || '')) err(`weeks/${order.year} ${p.id}`, 'an Additional section needs the boards it comes from');
+  }
+  for (const t of Object.keys(tags)) if (!nodeIds.has(t)) err('boards', 'unknown topic ' + t);
+}
+if (has('content/capstone.json')) {
+  const c = J('content/capstone.json');
+  for (const y of c.years) if (!years.some(x => x.id === y)) err('capstone', 'unknown year ' + y);
+  for (const r of c.rubric) if (r.levels.length !== 4) err('capstone', `rubric line ${r.id} needs four levels`);
+  for (const x of c.ideas) if (!x.q || !x.kit || x.change.length !== 2 || x.measure.length !== 2) err('capstone', 'an idea needs a question, a kit, what to change and what to measure, with units');
+}
+
 // ---------- placement ----------
 if (has('content/placement.json')) {
   const pl = J('content/placement.json');

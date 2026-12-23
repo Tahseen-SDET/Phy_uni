@@ -15,7 +15,7 @@ if SITE:
     URL = f'http://127.0.0.1:{srv.server_port}/'
 else:
     URL = pathlib.Path(path).resolve().as_uri()
-VIEWS = ['home','year','class','book','lab','atlas','grades','catalog','resources','settings','exams','labs','studio','transcript']
+VIEWS = ['home','year','class','book','lab','atlas','grades','catalog','resources','settings','exams','labs','studio','transcript','unit','badges','parents','capstone']
 with sync_playwright() as pw:
     # The service worker is blocked on the site: once it controls the page (within about half a second, as it
     # claims the page on its first install), its fetches skip pg.route, and the late templates file would not be late.

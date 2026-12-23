@@ -75,7 +75,7 @@ export function fitFor(d) {
   return linearFit(xs, ys);
 }
 
-function fitText(d, f) {
+export function fitText(d, f) {
   if (!f) return '<p class="small muted">A fit appears once there are at least two complete rows.</p>';
   const yn = esc(d.columns[1].name), xn = esc(d.columns[0].name);
   const yu = d.columns[1].unit, xu = d.columns[0].unit;
@@ -87,7 +87,7 @@ function fitText(d, f) {
 
 function editorHtml(d) {
   const f = fitFor(d);
-  return `<div class="card pad"><div class="between"><input class="pu-title-input" data-nb-title value="${esc(d.title)}" aria-label="Dataset title"><div class="row"><button class="btn sm outline" data-nb-csv>⬇ CSV</button><a class="btn sm outline" href="${pythonLabUrl()}" target="_blank" rel="noopener" title="Fit and plot in Python">🐍 Python lab</a><button class="btn sm outline" data-nb-delete>Delete</button></div></div>${d.note ? `<div class="callout">${rich(d.note)}</div>` : ''}
+  return `<div class="card pad"><div class="between"><input class="pu-title-input" data-nb-title value="${esc(d.title)}" aria-label="Dataset title"><div class="row">${(d.source || {}).kind === 'capstone' ? '<button class="btn sm" data-pu-capstone="data">← Back to my capstone</button>' : ''}<button class="btn sm outline" data-nb-csv>⬇ CSV</button><a class="btn sm outline" href="${pythonLabUrl()}" target="_blank" rel="noopener" title="Fit and plot in Python">🐍 Python lab</a><button class="btn sm outline" data-nb-delete>Delete</button></div></div>${d.note ? `<div class="callout">${rich(d.note)}</div>` : ''}
   <div class="pu-nb-grid"><div><table class="pu-table"><thead><tr>${d.columns.map((c, i) => `<th><input data-nb-col="${i}:name" value="${esc(c.name)}" aria-label="Column ${i + 1} name"><input data-nb-col="${i}:unit" value="${esc(c.unit)}" placeholder="unit" aria-label="Column ${i + 1} unit" class="pu-unit"></th>`).join('')}<th></th></tr></thead><tbody>${d.rows.map((r, ri) => `<tr>${d.columns.map((_, ci) => `<td><input inputmode="decimal" data-nb-cell="${ri}:${ci}" value="${esc(r[ci] ?? '')}" aria-label="Row ${ri + 1}, ${esc(d.columns[ci].name)}"></td>`).join('')}<td><button class="pf-btn" data-nb-delrow="${ri}" aria-label="Delete row ${ri + 1}">✕</button></td></tr>`).join('')}</tbody></table>
   <div class="row"><button class="btn sm secondary" data-nb-addrow>+ Row</button>${d.columns.length < 3 ? '<button class="btn sm outline" data-nb-addunc>+ Uncertainty column (±)</button>' : ''}</div></div>
   <div><div class="row pu-fitpick">${[['linear', 'Straight line'], ['proportional', 'Through origin'], ['power', 'Power law']].map(([k, l]) => `<button class="btn sm ${d.fit === k ? '' : 'outline'}" data-nb-fit="${k}">${l}</button>`).join('')}</div><div id="nbPlot">${plotSvg(d, f)}</div><div id="nbFit">${fitText(d, f)}</div></div></div></div>`;

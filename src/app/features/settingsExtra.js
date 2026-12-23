@@ -2,6 +2,7 @@
 import { esc, toast, download } from '../core/dom.js';
 import * as store from '../core/store.js';
 import { G9_ORDER } from '../core/migrate.js';
+import { hoursText } from '../engine/study.js';
 
 const BACKUP_EVERY = 14 * 86400000;
 export function backupDue() {
@@ -18,6 +19,8 @@ export function backupHooks() {
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-export]')) { store.update(d => { d.lastBackup = Date.now(); }); setTimeout(() => document.querySelectorAll('.pu-backup').forEach(x => x.remove()), 300); } });
 }
 
+const goal = () => Number(store.get().settings.weekGoal) || currentYear().minutes * 5;
+const goals = () => [...new Set([60, 120, 180, 240, 300, 420, 600, goal()])].sort((a, b) => a - b);
 export function enhanceSettings(v) {
   if (v.querySelector('.pu-settings')) return;
   const d = store.get(), s = d.settings;
@@ -27,10 +30,11 @@ export function enhanceSettings(v) {
   sec.innerHTML = `<div class="eyebrow">POCKET UNI v${esc(window.PU.version)}</div><h2>Course settings</h2>
   <label class="pu-tick"><input type="checkbox" data-pu-set="showDrafts" ${s.showDrafts !== false ? 'checked' : ''}> <span><strong>Show draft week packs</strong><br><span class="small muted">Drafts were written with AI help and are awaiting a physics teacher's review. Turn this off to show only reviewed packs.</span></span></label>
   <label class="pu-tick"><input type="checkbox" data-pu-set="parentOverride" ${s.parentOverride ? 'checked' : ''}> <span><strong>Parent override for completing weeks</strong><br><span class="small muted">Normally a week is complete only after its exit check reaches 80%. Turn this on for young children (Nursery to Grade 2), where a parent judges progress instead.</span></span></label>
+  <label class="pu-field" style="max-width:320px"><strong>Weekly goal</strong><span class="small muted">Study time to aim for each week. It shows on the Today page.</span><select data-pu-goal>${goals().map(m => `<option value="${m}" ${m === goal() ? 'selected' : ''}>${hoursText(m)}</option>`).join('')}</select></label>
   <div class="row section"><button class="btn sm outline" data-pu-placement>Retake the placement check</button><button class="btn sm outline" data-export>⬇ Export a backup</button></div>
   <p class="small muted">Learner data: ${store.usingIndexedDb() ? 'stored in this browser\'s IndexedDB' : 'stored in this browser\'s local storage'} · protected from automatic clearing: <span id="puPersisted">${persisted}</span> · last backup: ${d.lastBackup ? new Date(d.lastBackup).toLocaleDateString() : 'never'}.</p>
   <div id="puSafety"></div>
-  <div class="alert"><strong>Reset problem-set data</strong><p class="small" style="margin:6px 0">Deletes this learner's answers, mastery, review queue, exams, predictions, notebook and research studio. Day completion and notes are kept.</p><button class="btn sm outline" data-pu-reset>Reset problem-set data</button></div>`;
+  <div class="alert"><strong>Reset problem-set data</strong><p class="small" style="margin:6px 0">Deletes this learner's answers, mastery, review queue, exams, predictions, study time, badges, capstone, notebook and research studio. Day completion and notes are kept.</p><button class="btn sm outline" data-pu-reset>Reset problem-set data</button></div>`;
   const first = v.querySelector('.card');
   if (first) first.insertAdjacentElement('beforebegin', sec); else v.appendChild(sec);
   if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const el = document.getElementById('puPersisted'); if (el) el.textContent = p ? 'yes' : 'not yet (export backups regularly)'; });
@@ -67,7 +71,9 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('change', e => {
-  const t = e.target; if (!t || !t.dataset || !t.dataset.puSet) return;
+  const t = e.target; if (!t || !t.dataset) return;
+  if (t.hasAttribute('data-pu-goal')) { store.update(d => { d.settings.weekGoal = Number(t.value); }); toast('Weekly goal saved.'); return; }
+  if (!t.dataset.puSet) return;
   store.update(d => { d.settings[t.dataset.puSet] = t.checked; });
   toast('Setting saved.');
 });
