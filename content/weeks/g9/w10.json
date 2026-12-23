@@ -5,7 +5,7 @@
   "title": "Newton's second and third laws",
   "unit": "Forces, the laws of motion and frames",
   "code": "C6",
-  "sim": "motion",
+  "sim": "lift",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -1054,20 +1054,20 @@
       "difficulty": 1,
       "topic": "dyn.newton2",
       "outcome": "o1",
-      "prompt": "In the model, set the push to 9 N, the friction to 3 N and the mass to 3 kg. What acceleration does the model show? Check it with $F_{\\text{net}} = ma$.",
+      "prompt": "In the model, set the passenger's mass to 60 kg and the starting acceleration to 2 m/s². What resultant force acts on the passenger while the lift speeds up? Check it: it is the reading on the scales minus the weight.",
       "answer": {
-        "value": 2,
-        "unit": "m/s^2",
+        "value": 120,
+        "unit": "N",
         "tolerance": 0.02
       },
-      "check": "(9-3)/3",
+      "check": "60*2",
       "hints": [
-        "Read the net force and the acceleration in the model.",
-        "The net force is $9 - 3 = 6$ N.",
-        "$a = F_{\\text{net}}/m = 6/3$.",
-        "2 m/s², matching the model."
+        "Use $F_{\\text{net}} = ma$ for the passenger.",
+        "$m = 60$ kg and $a = 2$ m/s².",
+        "$60 \\times 2$.",
+        "120 N upwards. The model agrees: the scales read 708 N and the weight is 588 N."
       ],
-      "solution": "Net force 6 N on 3 kg: $a = 6/3 = 2$ m/s².",
+      "solution": "$F_{\\text{net}} = ma = 60 \\times 2 = 120$ N, which is $708 - 588$ in the model.",
       "day": 3,
       "usesModel": true
     },
@@ -1076,21 +1076,21 @@
       "type": "numeric",
       "difficulty": 2,
       "topic": "dyn.newton2",
-      "outcome": "o1",
-      "prompt": "Keep the push at 9 N and the friction at 3 N. What mass should you set to make the acceleration 3 m/s²? Work it out, then check it in the model.",
+      "outcome": "o3",
+      "prompt": "Keep the mass at 60 kg. What starting acceleration makes the scales read 468 N as the lift starts? Take up as positive. Work it out, then check it in the model.",
       "answer": {
-        "value": 2,
-        "unit": "kg",
+        "value": -2,
+        "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "(9-3)/3",
+      "check": "(468-60*9.8)/60",
       "hints": [
-        "The resultant force stays at 6 N.",
-        "Rearrange $F = ma$ for $m$.",
-        "$m = F_{\\text{net}}/a = 6/3$.",
-        "2 kg: the model then shows a = 3.00 m/s²."
+        "The passenger's weight is $60 \\times 9.8 = 588$ N.",
+        "Resultant force $= 468 - 588 = -120$ N: it points down.",
+        "$a = F_{\\text{net}}/m = -120/60$.",
+        "$-2$ m/s²: the lift starts off downwards."
       ],
-      "solution": "$m = 6/3 = 2$ kg.",
+      "solution": "$a = (468 - 588)/60 = -2$ m/s²: 2 m/s² downwards.",
       "day": 3,
       "usesModel": true
     },
@@ -1603,13 +1603,13 @@
     }
   ],
   "prediction": {
-    "control": "push",
-    "setup": "The friction stays at 3 N and the mass at 3 kg. You will increase the push from 5 N to 9 N.",
-    "explain": "The resultant force grows from $5 - 3 = 2$ N to $9 - 3 = 6$ N: three times as big. By $F_{\\text{net}} = ma$, the acceleration triples too, from about 0.67 m/s² to 2 m/s².",
-    "look": "The pills at the top show the net force on the cart and its acceleration. Watch both as the push grows.",
-    "caption": "Triple the resultant force on the same mass, and the acceleration triples.",
-    "from": 5,
-    "to": 9
+    "control": "a",
+    "setup": "A 50 kg passenger stands on bathroom scales in a lift. At first the lift starts upwards, with an acceleration of 2 m/s². You will make it start downwards instead: $-2$ m/s².",
+    "explain": "Two forces act on the passenger: her weight, 490 N down, and the push of the scales up. Their resultant must be $ma$. Starting upwards, the push has to beat the weight by $50 \\times 2 = 100$ N, so the scales read 590 N. Starting downwards, the weight has to win by 100 N, so they read only 390 N. Her weight never changed.",
+    "look": "The lift makes a trip: it speeds up, moves steadily, slows down and stops. The two arrows are the forces on the passenger. The graph shows what the scales read, with her weight as a dashed line.",
+    "caption": "The scales read more than the weight when the acceleration is upwards, and less when it is downwards.",
+    "from": 2,
+    "to": -2
   },
   "investigation": {
     "question": "When two spring balances pull on each other, how do their readings compare?",

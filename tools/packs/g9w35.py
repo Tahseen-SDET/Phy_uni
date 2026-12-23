@@ -242,7 +242,7 @@ W35 = pack2(35, sim="motion", covers=["prac.investigation"], prereq=["meth.inqui
   prediction=PRED("mass",
     "The push stays at 7 N and the friction at 3 N: they are your control variables. You will change only the mass, from 2 kg to 5 kg.",
     "The resultant force depends only on the push and the friction, which you kept the same, so it stays at 4 N. That is what control variables are for. Only the quantity you are testing changes: the acceleration falls from 2.0 to 0.8 m/s² as the mass grows. If you had changed the push as well, you couldn't tell which one did it.",
-    look="The cart is your experiment. The push and the friction are the control variables. The pills show the net force and the acceleration that result.",
+    look="The cart is your experiment. The push and the friction are the control variables. The pills show the net force and the acceleration that result. When you record readings, the app warns you if you have changed two things at once, because then the test isn't fair.",
     output="net", frm=2, to=5,
     caption="Only the mass changes; the push and friction are controlled, so the net force stays the same."),
   inv=INV("How does the temperature of water affect how fast sugar dissolves in it?",

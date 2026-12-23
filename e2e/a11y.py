@@ -21,6 +21,9 @@ VIEWS = [
     ('v2 picture options', "jump(5,1,'class')"), ('v2 unit set', "jump(5,5,'class')"),
     ('first week', "jump(1,1,'class')"), ('vernier and screw gauge', "jump(6,1,'class')"), ('reading a gauge', "jump(6,4,'class')"), ('open week', "jump(16,1,'class')"), ('extra week', "jump(114,2,'class')"), ('toolkit textbook', "jump(6,1,'book')"),
     ('v2 your turn', "(()=>{jump(4,2,'class'); const p=PU.pack('g9',4); PU.store.update(x=>{x.worked[p.id]=x.worked[p.id]||{}; p.workedExamples.forEach((w,i)=>{ x.worked[p.id][i]=w.yourTurn ? w.yourTurn.after : w.steps.length; });}); draw();})()"),
+    # The experiment tools (Phase 5): a live graph with a recorded reading and the fair-test warning, and the stopwatch.
+    ('experiment tools', "(()=>{jump(8,3,'class'); const set=(k,v)=>{const i=document.querySelector(`#view-class [data-param=\"${k}\"]`); i.value=v; i.dispatchEvent(new Event('input',{bubbles:true}));}, tap=t=>document.querySelector(`[data-tool=\"${t}\"]`).click(); PU.store.update(d=>d.notebook.datasets={}); set('speed',1); tap('record'); set('speed',2); tap('record'); set('speed',3); set('mass',1); tap('record');})()"),
+    ('stopwatch', "(()=>{jump(26,3,'class'); const tap=t=>document.querySelector(`[data-tool=\"${t}\"]`).click(); if(!document.querySelector('.pu-watch')) tap('watch'); for(const n of [1,2,3]){tap('tap'); state.time+=1.6+n/20; tap('tap');}})()"),
     ('v2 chapter', "jump(3,1,'book')"), ('v2 examples', "state.bookTab='examples'; draw()"),
 ]
 # Folded steps and closed panels are opened, so everything a learner can reach is checked.

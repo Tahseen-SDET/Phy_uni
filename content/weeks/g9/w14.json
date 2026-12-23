@@ -5,7 +5,7 @@
   "title": "Gravitation, mass and weight",
   "unit": "Gravitation",
   "code": "A4",
-  "sim": "orbit",
+  "sim": "gravity",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -1117,20 +1117,20 @@
       "difficulty": 1,
       "topic": "grav.law",
       "outcome": "o2",
-      "prompt": "In the model, set the orbit radius to 0.70 ×. How many times stronger than at radius 1 does it show the pull? Check it with the inverse-square law.",
+      "prompt": "In the model, move the satellite to 3 Earth radii from the planet's centre. How many times weaker is the pull than at 1 Earth radius? Check it with the readings.",
       "answer": {
-        "value": 2.04,
+        "value": 9,
         "unit": "",
         "tolerance": 0.02
       },
-      "check": "1/0.7^2",
+      "check": "3^2",
       "hints": [
-        "Read the pill at the top: speed, then pull.",
-        "Inverse square: the pull is $1/0.70^2$ times as strong.",
-        "$0.70^2 = 0.49$.",
-        "$1/0.49 \\approx 2.04$ times."
+        "Read the pull at 1 Earth radius and at 3.",
+        "It falls from 9800 N to about 1090 N.",
+        "Inverse square: three times as far divides the pull by $3^2$.",
+        "9 times weaker."
       ],
-      "solution": "$1/0.70^2 \\approx 2.04$ times stronger.",
+      "solution": "Three times the distance divides the pull by $3^2 = 9$.",
       "day": 3,
       "usesModel": true
     },
@@ -1138,22 +1138,22 @@
       "id": "g9-w13-p14",
       "type": "numeric",
       "difficulty": 2,
-      "topic": "grav.law",
-      "outcome": "o2",
-      "prompt": "Now slide the radius from 0.70 × to 1.40 ×. By what number is the pull divided?",
+      "topic": "grav.field",
+      "outcome": "o3",
+      "prompt": "Set the distance to 2 Earth radii and the satellite's mass to 500 kg, and read the pull on it. What is the gravitational field strength there?",
       "answer": {
-        "value": 4,
-        "unit": "",
+        "value": 2.45,
+        "unit": "N/kg",
         "tolerance": 0.02
       },
-      "check": "(1.4/0.7)^2",
+      "check": "9.8/2^2",
       "hints": [
-        "Read the pull at each radius: about 2.04 × and 0.51 ×.",
-        "How many times bigger is 1.40 than 0.70?",
-        "Twice, so divide by $2^2$.",
-        "By 4."
+        "The model shows a pull of about 1225 N (1230 N to three figures).",
+        "Field strength is the pull on each kilogram: $g = F/m$.",
+        "$1225/500$.",
+        "2.45 N/kg: a quarter of the 9.8 N/kg at the surface."
       ],
-      "solution": "The radius doubles, so the pull is divided by $2^2 = 4$: from 2.04 × to 0.51 ×.",
+      "solution": "$g = F/m = 1225/500 = 2.45$ N/kg, a quarter of its value at the surface.",
       "day": 3,
       "usesModel": true
     },
@@ -1606,14 +1606,19 @@
     }
   ],
   "prediction": {
-    "control": "radius",
-    "setup": "A planet orbits a star. You will move it from an orbit of radius 0.70 × to one of radius 1.40 ×, twice as far out.",
-    "explain": "Gravity follows an inverse-square law, $F = Gm_1m_2/r^2$. Twice the distance divides the pull by $2^2 = 4$, so it drops from about 2.04 × to 0.51 ×. That is why the orange arrow shrinks so much.",
-    "look": "The orange arrow shows the star's gravitational pull on the planet: the longer the arrow, the stronger the pull. The pills compare the pull and the speed with an orbit of radius 1.",
-    "output": "force",
+    "control": "r",
+    "setup": "A 1000 kg satellite is on the ground, 1 Earth radius from the Earth's centre. You will move it to 2 Earth radii from the centre: twice as far.",
+    "explain": "Gravity follows an inverse-square law, $F = Gm_1m_2/r^2$. Twice the distance divides the pull by $2^2 = 4$, so it drops from 9800 N to 2450 N. The satellite pulls back on the Earth just as hard at every distance: the two arrows always match.",
+    "look": "A planet and a satellite, with the distance measured between their centres. The orange arrow is the planet's pull on the satellite; the blue one is the satellite's pull on the planet. The graph shows how the pull changes with distance.",
     "caption": "Gravity weakens with the square of the distance: twice as far, a quarter of the pull.",
-    "from": 0.7,
-    "to": 1.4
+    "from": 1,
+    "to": 2,
+    "more": [
+      {
+        "sim": "orbit",
+        "text": "See gravity hold a planet in its orbit, close to its star and farther out."
+      }
+    ]
   },
   "investigation": {
     "question": "Does the brightness of a small lamp follow an inverse-square law, as gravity does?",

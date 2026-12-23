@@ -9,6 +9,13 @@ def arrow(a, b, label=None, c=1, at=None, side=None, dash=False):
     if dash: d["dash"] = True
     return d
 
+def text(t, at, c=None, anchor=None, size=None):
+    d = dict(text=t, at=at)
+    if c: d["c"] = c
+    if anchor: d["anchor"] = anchor
+    if size: d["size"] = size
+    return d
+
 def car(x, y, label, c=4, w=3.2, h=1.2):
     return dict(box=[x, y, w, h], c=c, fill=True, label=label)
 
@@ -55,11 +62,15 @@ W4 = pack2(4, sim="graphs", covers=["kin.relative"], prereq=["kin.vectors", "kin
             title="Switch the frame", text="Move the time slider, then switch the frame and move it again.")),
     SEC("Velocities at right angles",
         "A boat heading straight across a river is also carried downstream by the current. Its velocity relative to the bank is its velocity relative to the water plus the water's velocity relative to the bank, added tip to tail. If it heads across at 2.4 m/s in a 1.0 m/s current, its speed over the ground is $\\sqrt{2.4^2 + 1.0^2} = 2.6$ m/s. The current doesn't change how long the crossing takes, because it pushes along the river, not across it; it only decides where the boat lands.",
-        figure=DIAG([-0.6, -0.6, 3.4, 3.4], [
-            dict(line=[[-0.6, 0], [3.4, 0]], c=4, w=1.4), dict(line=[[-0.6, 3.1], [3.4, 3.1]], c=4, w=1.4),
-            arrow([0, 0], [0, 2.4], "2.4 m/s heading", c=1, at="mid"), arrow([0, 2.4], [1.0, 2.4], "1.0 m/s current", c=2, at="mid"), arrow([0, 0], [1.0, 2.4], "2.6 m/s", c=3, at="mid", side="right")],
-            "A river between two banks. The boat's 2.4 m/s heading arrow points straight across; the 1.0 m/s current arrow starts at its tip and points downstream; the 2.6 m/s resultant runs from the start to the end.",
-            caption="Heading + current = velocity over the ground.", w=240, h=200)),
+        explore=EXPLORE([("h", "Boat's speed across the water", 1, 4, 0.2, 2.4, "m/s"), ("c", "Speed of the current", 0, 2, 0.2, 1.0, "m/s")],
+            DIAG([-16, -14, 132, 74], [
+                dict(line=[[-16, 0], [132, 0]], c=4, w=3), dict(line=[[-16, 60], [132, 60]], c=4, w=3),
+                dict(line=[[0, 0], [0, 60]], c=1, w=1.6, dash=True), dict(line=[[0, 0], ["=60*c/h", 60]], c=3, w=3),
+                dict(dot=[0, 0], c=1, label="start", at=[0, -10]), dict(dot=["=60*c/h", 60], c=3),
+                arrow([86, 12], [112, 12], "current", c=2, at="mid"), text("far bank, 60 m away", [-14, 68], anchor="start", size=11)],
+                "A river 60 m wide seen from above. A dashed line points straight across from the start; a solid line shows the boat's path, slanting downstream to where it lands.", w=330, h=200),
+            readout=[("Time to cross:", "60/h", "s"), ("Lands downstream by:", "60*c/h", "m"), ("Speed over the ground:", "sqrt(h^2+c^2)", "m/s")],
+            title="Cross the river", text="Change the current first: which readings change, and which one doesn't?")),
     SEC("Choosing a frame",
         "Any frame moving at a steady velocity gives correct answers, so pick the one that makes the problem easiest. To find when a car catches a lorry, sit in the lorry's frame: the lorry is at rest and the car creeps up at the difference of their speeds. Drop a ball in a smoothly moving train and, in the train's frame, it simply falls straight down, just as it would on the platform."),
     SEC("Accelerating frames and pseudo force",

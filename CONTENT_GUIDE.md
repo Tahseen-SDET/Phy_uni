@@ -70,8 +70,21 @@ Day 3 is one prediction card followed by the week's animation. Write it with `PR
 | `set` | Optional: starting values for the animation's other sliders, when its own don't suit the week, for example `set=dict(a=0)` for a cart at a steady velocity. Reset values goes back to these |
 | `show` | Optional: the sliders this week needs, for example `show=["u"]`. The others are hidden. Default: all of them |
 | `caption` | One plain-text line (no TeX, at most 110 characters) drawn under the week's animation. The animation's own warnings, such as "no image forms", still show when they apply |
+| `more` | Optional: links under the animation to others in the Animation Lab, as `more=[("orbit", "Swap the string for gravity: a planet going round a star.")]`. Use it for an animation that suits the week but isn't its prediction |
 
 Give each week its own question: the validator warns when two weeks of a year use the same animation, control and quantity. The reading under the animation shows the predicted quantity live, so the learner can watch it change.
+
+### Adding an animation
+
+New animations live in `src/late/`, which loads after start-up. For an animation called `name`:
+
+1. **Tables** in `content/legacy/` (one line each, no spaces): `SIM_CONTROLS` (each slider: id, label, lowest, highest, starting value, step, unit; for a switch add `"switch"` and the words for on and off), `SIM_NAMES`, `SIM_STEPS`, `SCIENCE_GUIDE`, `DEEP_LIBRARY` and `EXTRA_EXAMPLES`. Give a week the animation in `WEEK_SIM` and `WEEK_COLOR`.
+2. **Physics** in `src/app/engine/predict.js`: the main result in `MODELS`, any others in `OUTPUTS`. Add their values to `tests/dayplan.test.js`.
+3. **Drawing** in `src/late/scenes5.js`, usually with `twoPanels(name, {chips, a, b, msg})`: two panels, side by side on a computer and stacked on a phone. Register it in `src/late/index.js`, and add its name to `LATE_SIMS` and its emoji to `simEmoji` in `src/legacy/04-app.js`.
+4. **Words** in `src/late/describe.js`: one or two sentences saying what the animation shows for the sliders' settings, with the numbers. Screen readers read it.
+5. **Time** in `src/late/traces.js`: one quantity to plot against time, worked out as the drawing does it. If the picture doesn't move, add its name to `STILL` instead.
+
+`python3 e2e/tools.py dist/Pocket_Uni.html` then checks its words, readings and trace with every slider at both ends, on a computer and a phone.
 
 ## How a pack day is laid out
 

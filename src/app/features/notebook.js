@@ -144,3 +144,10 @@ export function addReading(labId, labTitle, columns, row) {
   store.update(d => { const t = d.notebook.datasets[id]; const empty = t.rows.findIndex(r => r.every(v => v === '' || v === undefined)); if (empty >= 0) t.rows[empty] = row.map(String); else t.rows.push(row.map(String)); });
   return id;
 }
+
+// Used by the tools under an animation: one reading into the table for this experiment, or a new table for a new one.
+export function modelReading({ id, title, columns, row, source, note }) {
+  if (!id || !ds()[id]) id = createDataset({ id: `sim-${source.sim}-${Date.now().toString(36)}`, title, columns, rows: [], source, note });
+  store.update(d => { const t = d.notebook.datasets[id]; t.rows.push(row.map(String)); t.rows.sort((a, b) => Number(a[0]) - Number(b[0])); });
+  return id;
+}

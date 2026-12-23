@@ -345,6 +345,24 @@
           },
           "description": "The sliders this week shows. Default: all of the animation's sliders."
         },
+        "more": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["sim", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "sim": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Other animations worth trying in the Animation Lab, linked under the model."
+        },
         "from": {
           "type": "number",
           "description": "Starting value of the control."

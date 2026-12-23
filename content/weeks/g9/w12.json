@@ -5,7 +5,7 @@
   "title": "Friction",
   "unit": "Forces, the laws of motion and frames",
   "code": "C7",
-  "sim": "motion",
+  "sim": "slope",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -1197,20 +1197,20 @@
       "difficulty": 1,
       "topic": "dyn.friction",
       "outcome": "o1",
-      "prompt": "In the model, set the push to 4 N and the friction to 7 N. How big is the friction actually acting on the cart? Use the net force the model shows.",
+      "prompt": "In the model, set the slope to 20°, the mass to 3 kg and the grip to 0.5. The block stays still, although its weight pulls it down the slope with 10.1 N. How big is the friction on it?",
       "answer": {
-        "value": 4,
+        "value": 10.1,
         "unit": "N",
         "tolerance": 0.02
       },
-      "check": "4",
+      "check": "10.1",
       "hints": [
-        "Read the net force in the model.",
-        "It shows 0.0 N, and the cart does not speed up.",
-        "So friction balances the push.",
-        "Friction is 4 N: it only matches the push, not its 7 N limit."
+        "Is the block moving? Is it speeding up?",
+        "It is at rest, so the forces along the slope balance.",
+        "Friction acts up the slope and must match the pull down it.",
+        "10.1 N: less than the most it could give, which is about 13.8 N."
       ],
-      "solution": "Net force 0: friction matches the 4 N push. The 7 N is only its limit.",
+      "solution": "The block is at rest, so friction matches the pull: 10.1 N up the slope.",
       "day": 3,
       "usesModel": true
     },
@@ -1220,20 +1220,20 @@
       "difficulty": 1,
       "topic": "dyn.friction",
       "outcome": "o3",
-      "prompt": "Now set the push to 9 N, the friction to 7 N and the mass to 2 kg. What acceleration does the model show? Check it with $F_{\\text{net}} = ma$.",
+      "prompt": "Now set the slope to 30° and the grip to 0.2, still with a 3 kg block. The pull down the slope is 14.7 N and the friction 5.1 N. Work out the acceleration, then check it in the model.",
       "answer": {
-        "value": 1,
+        "value": 3.2,
         "unit": "m/s^2",
         "tolerance": 0.02
       },
-      "check": "(9-7)/2",
+      "check": "(14.7-5.1)/3",
       "hints": [
-        "The push is above the friction limit, so the cart slides.",
-        "Net force $= 9 - 7 = 2$ N.",
-        "$a = 2/2$.",
-        "1 m/s²."
+        "The pull is bigger than the friction, so the block slides.",
+        "Resultant force $= 14.7 - 5.1 = 9.6$ N down the slope.",
+        "$a = F_{\\text{net}}/m = 9.6/3$.",
+        "3.2 m/s² down the slope, as the model shows."
       ],
-      "solution": "Net force 2 N on 2 kg: $a = 1$ m/s².",
+      "solution": "Resultant $14.7 - 5.1 = 9.6$ N on 3 kg: $a = 3.2$ m/s².",
       "day": 3,
       "usesModel": true
     },
@@ -1763,13 +1763,16 @@
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "The push stays at 7 N and the mass at 3 kg. You will raise the friction limit from 2 N to 8 N.",
-    "explain": "At first the push beats friction and the cart speeds up. As the limit rises past 7 N, friction only grows to match the push, 7 N and no more, so the resultant falls to zero. The acceleration drops to nothing, and the cart never slides backwards.",
-    "look": "The orange arrow is friction from the track and the pills show the net force and acceleration. Watch what friction does once its limit passes the push.",
-    "caption": "Friction can match the push, but never beat it: the cart stops speeding up.",
-    "from": 2,
-    "to": 8
+    "control": "angle",
+    "setup": "A 2 kg block rests on a slope with a good grip, 0.5. You will tilt the slope from 10° to 20°. The block stays still at both angles.",
+    "explain": "The steeper the slope, the harder the block's weight pulls it down the slope: 3.4 N at 10° and 6.7 N at 20°. The block stays still, so friction must match that pull each time. **Static friction is only as big as it needs to be.** It keeps growing until it reaches its limit; tilt this slope past 27° and the block slips.",
+    "look": "A block on a slope. Its weight pulls it down the slope (blue) and friction holds it back (orange). The graph shows both as the slope gets steeper; the red line marks where the block slips.",
+    "caption": "Friction grows to match the pull down the slope, until it can give no more.",
+    "from": 10,
+    "to": 20,
+    "set": {
+      "grip": 0.5
+    }
   },
   "investigation": {
     "question": "How does the friction on a sliding block depend on how hard it presses on the table?",

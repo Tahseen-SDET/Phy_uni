@@ -242,7 +242,7 @@ W34 = pack2(34, sim="pendulum", covers=["meth.errors"], prereq=["meth.instrument
   prediction=PRED("length",
     "Gravity stays fixed, and your timing of one swing is always wrong by about 0.1 s. You will lengthen the pendulum from 0.70 m to 1.25 m.",
     "A longer pendulum takes longer to swing, but your 0.1 s error stays the same. It is a smaller part of a longer time, so the percentage uncertainty falls, from about 6.0% to 4.5%. Timing ten swings together would cut it ten times more.",
-    look="A pendulum swings to and fro. Suppose you time one swing by hand and are wrong by 0.1 s. The reading under the model shows that error as a percentage of the period.",
+    look="A pendulum swings to and fro. Suppose you time one swing by hand and are wrong by 0.1 s. The reading under the model shows that error as a percentage of the period. To see your own error, open the stopwatch under the model and time the same swing a few times.",
     output="pctErr", frm=0.7, to=1.25,
     caption="The same 0.1 s error is a smaller share of a longer swing."),
   inv=INV("Does counting backwards aloud slow your reactions, and are you sure?",

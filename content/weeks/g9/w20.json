@@ -5,7 +5,7 @@
   "title": "Power",
   "unit": "Work and energy",
   "code": "C11",
-  "sim": "energy",
+  "sim": "motor",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -868,20 +868,20 @@
       "difficulty": 1,
       "topic": "en.efficiency",
       "outcome": "o4",
-      "prompt": "In the model, set the energy loss to 20%. What percentage of the gravitational energy becomes kinetic energy by the bottom? That is the efficiency of the energy transfer.",
+      "prompt": "In the model, set the motor to 250 W and its efficiency to 60%. How much useful power does it give the load? Check it: it is the gradient of the lower line on the graph.",
       "answer": {
-        "value": 80,
-        "unit": "%",
+        "value": 150,
+        "unit": "W",
         "tolerance": 0.02
       },
-      "check": "100-20",
+      "check": "0.6*250",
       "hints": [
-        "The loss is the share that goes to heat.",
-        "The rest becomes kinetic energy.",
-        "$100\\% - 20\\%$.",
-        "80%."
+        "Efficiency is the useful share of the power supplied.",
+        "60% as a decimal is 0.60.",
+        "$0.60 \\times 250$.",
+        "150 W; the other 100 W warms the motor."
       ],
-      "solution": "80% becomes kinetic energy: the transfer is 80% efficient.",
+      "solution": "Useful power $= 0.60 \\times 250 = 150$ W.",
       "day": 3,
       "usesModel": true
     },
@@ -891,20 +891,20 @@
       "difficulty": 2,
       "topic": "en.efficiency",
       "outcome": "o4",
-      "prompt": "Keep the loss at 20% and set the height to 4 m. For a 2.0 kg ball, how much useful kinetic energy does it have at the bottom?",
+      "prompt": "A 300 W motor that is 70% efficient lifts 30 kg through 5 m. How long does it take? Work it out, then set the model to check.",
       "answer": {
-        "value": 62.7,
-        "unit": "J",
+        "value": 7,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "0.8*2*9.8*4",
+      "check": "30*9.8*5/(0.7*300)",
       "hints": [
-        "Energy in: $mgh = 2.0 \\times 9.8 \\times 4 = 78.4$ J.",
-        "80% of it is useful.",
-        "$0.80 \\times 78.4$.",
-        "About 63 J."
+        "Energy the load needs: $mgh = 30 \\times 9.8 \\times 5 = 1470$ J.",
+        "Useful power: $0.70 \\times 300 = 210$ W.",
+        "Time = energy ÷ useful power $= 1470/210$.",
+        "7.0 s."
       ],
-      "solution": "$0.80 \\times 78.4 \\approx 63$ J; the other 16 J went to heat.",
+      "solution": "$1470$ J at a useful $210$ W takes $1470/210 = 7.0$ s.",
       "day": 3,
       "usesModel": true
     },
@@ -1381,14 +1381,13 @@
     }
   ],
   "prediction": {
-    "control": "friction",
-    "setup": "The start height stays fixed. You will increase the energy loss from 10% to 40%.",
-    "explain": "Efficiency is the useful share of the energy: here, the share of the gravitational energy that becomes kinetic energy. With more friction, more goes to heat, so the efficiency falls, from 90% to 60%.",
-    "look": "A ball rolls down a curved track and up the other side. The three bars show its kinetic energy, its potential energy and the energy lost as heat.",
-    "output": "eff",
-    "caption": "More friction means more energy to heat and a less efficient transfer.",
-    "from": 10,
-    "to": 40
+    "control": "power",
+    "setup": "A motor lifts a 20 kg load through 8 m. It is 80% efficient. You will swap it for one with twice the power, from 100 W to 200 W.",
+    "explain": "The load needs the same energy whichever motor lifts it: $mgh = 20 \\times 9.8 \\times 8 = 1568$ J. Power is energy per second, so twice the power supplies it in half the time: 9.8 s instead of 19.6 s. A more powerful motor doesn't give the load more energy; it gives it the same energy faster.",
+    "look": "A motor winds up a rope to lift a load. The graph shows the energy supplied to the motor and the useful energy given to the load. The gradient of each line is a power.",
+    "caption": "Twice the power lifts the same load in half the time: the energy it needs hasn't changed.",
+    "from": 100,
+    "to": 200
   },
   "investigation": {
     "question": "How fast can you lift your own weight up a staircase?",

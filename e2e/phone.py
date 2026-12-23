@@ -84,6 +84,9 @@ with sync_playwright() as pw:
         if fp.locator('[data-pl-close]').count(): fp.click('[data-pl-close]')
         fp.evaluate("setYear('g9'); jump(5,2,'class')"); fp.wait_for_timeout(500)
         check(fp.locator('[data-pu-prob]').count() > 0, f'{tag} after a single first visit, Grade 9 lessons work offline')
+        # The later animations and the experiment tools are a separate file; it has to be in the offline copy too.
+        fp.evaluate("jump(8,3,'class')"); fp.wait_for_timeout(1500)
+        check(fp.locator('[data-tool="record"]').count() == 1 and fp.evaluate("!!window.PU_SCENES"), f'{tag} after a single first visit, the later animations and tools work offline')
         fresh.close()
 
         # Motion graphs: on a phone the two graphs are stacked, so their numbers stay big enough to read.

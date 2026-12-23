@@ -1,4 +1,4 @@
-// Locked-in predictions for the 33 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 42 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -13,6 +13,11 @@ const vEnd = p => p.u + p.a * LIVE;
 const sEnd = p => p.u * LIVE + p.a * LIVE * LIVE / 2;
 const turns = p => p.u * vEnd(p) < 0;   // the velocity changes sign, so the cart turns round (at u² ÷ 2a from the start)
 const accel = p => Math.max(0, (p.push - Math.min(p.friction, p.push)) / p.mass);
+
+const g = 9.8;
+const down = p => p.mass * g * sin(rad(p.angle)), grip = p => p.grip * p.mass * g * cos(rad(p.angle));
+// The top of an orbit that starts 200 km up, moving sideways at v km/s; no limit once it escapes.
+const cannonTop = v => { const GM = 398600, R = 6371, r = R + 200, e = v * v / 2 - GM / r; return e >= 0 ? Infinity : Math.max(r, -GM / e - r) - R; };
 
 export const MODELS = {
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
@@ -38,6 +43,18 @@ export const MODELS = {
   // Springs and moments (stage 4d): Hooke's law, x = F ÷ k, and the clockwise moment of the right-hand weight.
   spring: { control: 'k', output: 'Extension of the spring', unit: 'cm', f: p => 100 * p.load / p.k },
   moments: { control: 'd2', output: 'Clockwise moment on the beam', unit: 'N m', f: p => p.w2 * p.d2 },
+  // Phase 5: a slope with friction (the same grip at rest and sliding), a ball on a string, a lift with scales, a 20 kg box
+  // pushed along a floor, a motor lifting a load, gravity at a distance in Earth radii, Newton's cannon fired from 200 km up,
+  // a sign on two cables, and a ripple tank whose shallow end slows the ripples to 0.6 of their speed.
+  slope: { control: 'angle', output: 'Friction on the block', unit: 'N', f: p => Math.min(down(p), grip(p)) },
+  string: { control: 'speed', output: 'Pull of the string', unit: 'N', f: p => p.string ? p.mass * p.speed * p.speed / p.radius : 0 },
+  lift: { control: 'a', output: 'Reading on the scales as the lift starts', unit: 'N', f: p => p.mass * (g + p.a) },
+  pushbox: { control: 'friction', output: 'Kinetic energy the box gains', unit: 'J', f: p => Math.max(0, p.push - p.friction) * p.distance },
+  motor: { control: 'power', output: 'Time to lift the load', unit: 's', f: p => p.mass * g * p.height / (p.power * p.eff / 100) },
+  gravity: { control: 'r', output: 'Pull of the planet on the satellite', unit: 'N', f: p => p.mass * g * p.planet / (p.r * p.r) },
+  cannon: { control: 'speed', output: 'Greatest height the ball reaches above the ground', unit: 'km', f: p => cannonTop(p.speed) },
+  sign: { control: 'left', output: 'Pull of the left cable', unit: 'N', f: p => p.weight * cos(rad(p.right)) / sin(rad(p.left + p.right)) },
+  ripple: { control: 'freq', output: 'Wavelength of the ripples', unit: 'cm', f: p => p.speed / p.freq },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -96,6 +113,35 @@ export const OUTPUTS = {
   echo: {
     trip: O('distance the sound travels, there and back', 'm', p => 2 * p.distance)
   },
+  slope: {
+    accel: O('acceleration of the block down the slope', 'm/s²', p => Math.max(0, down(p) - grip(p)) / p.mass),
+    slip: O('angle at which the block starts to slip', '°', p => Math.atan(p.grip) * 180 / PI),
+    pull: O("pull of the block's weight down the slope", 'N', down)
+  },
+  string: {
+    period: O('time for one turn', 's', p => 2 * PI * p.radius / p.speed),
+    accel: O("ball's acceleration towards the centre", 'm/s²', p => p.string ? p.speed * p.speed / p.radius : 0)
+  },
+  lift: {
+    slow: O('reading on the scales as the lift comes to a stop', 'N', p => p.mass * (g - p.a)),
+    steady: O('reading on the scales while the lift moves steadily', 'N', p => p.mass * g)
+  },
+  pushbox: {
+    work: O('work done by the push', 'J', p => p.push > p.friction ? p.push * p.distance : 0),
+    heat: O('energy taken by friction', 'J', p => p.push > p.friction ? p.friction * p.distance : 0),
+    speed: O("box's speed at the end of the push", 'm/s', p => sqrt(2 * Math.max(0, p.push - p.friction) * p.distance / 20))
+  },
+  motor: {
+    energy: O('energy given to the load', 'J', p => p.mass * g * p.height),
+    useful: O('useful power of the motor', 'W', p => p.power * p.eff / 100)
+  },
+  gravity: {
+    field: O("planet's pull on each kilogram there", 'N/kg', p => g * p.planet / (p.r * p.r)),
+    back: O('pull of the satellite on the planet', 'N', p => p.mass * g * p.planet / (p.r * p.r))
+  },
+  cannon: { left: O('speed left over once the ball has escaped (0 if it comes back)', 'km/s', p => sqrt(Math.max(0, p.speed * p.speed - 2 * 398600 / 6571))) },
+  sign: { right: O('pull of the right cable', 'N', p => p.weight * cos(rad(p.left)) / sin(rad(p.left + p.right))) },
+  ripple: { shallow: O('wavelength in shallow water', 'cm', p => 0.6 * p.speed / p.freq) },
   spring: { energy: O('energy stored in the spring', 'J', p => p.load * p.load / (2 * p.k)) },
   moments: { net: O('size of the resultant moment on the beam', 'N m', p => Math.abs(p.w1 * p.d1 - p.w2 * p.d2)) },
   fall: { drag: O('air resistance at terminal velocity', 'N', p => p.mass * 9.8) },

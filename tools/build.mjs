@@ -99,6 +99,13 @@ async function appBundle(site) {
   return res.outputFiles[0].text;
 }
 
+// The later animations and the experiment tools: their own file on the hosted site, so they don't count towards start-up.
+async function lateBundle() {
+  const res = await build({ entryPoints: [path.join(ROOT, 'src/late/index.js')], bundle: true, format: 'iife', write: false, target: ['es2019'], minify: true, legalComments: 'none', charset: 'utf8' });
+  return res.outputFiles[0].text;
+}
+const late = noApp ? '' : await lateBundle();
+
 const head = r('src/legacy/head.html')
   .replace(/<title>[^<]*<\/title>/, `<title>Pocket Uni · Physics Universe Academy v${pkg.version}</title>`);
 const body = r('src/legacy/body.html');
@@ -111,10 +118,11 @@ const content = noApp ? null : collectContent();
 function page(c, opts = {}) {
   return [
   head.trimEnd(),
-  '<style>', opts.css || css, '</style>' + (opts.katex ? `<meta name="pu-katex" content="${opts.katex}">` : '') + '</head><body>' + (opts.early || '') + body.trimEnd(),
+  '<style>', opts.css || css, '</style>' + (opts.katex ? `<meta name="pu-katex" content="${opts.katex}">` : '') + (opts.late ? `<meta name="pu-late" content="${opts.late}">` : '') + '</head><body>' + (opts.early || '') + body.trimEnd(),
   c ? `<script type="application/json" id="pu-content">${safeJson(c)}</script>` : '',
   '<script>', opts.dataJs || dataJs, legacyJs, '</script>',
   (opts.app || app) ? `<script>${opts.app || app}</script>` : '',
+  late && !opts.late ? `<script>${late}</script>` : '',
   '<script>', bootJs, '</script>',
   '</body></html>'
   ].filter(Boolean).join('\n');
@@ -157,12 +165,14 @@ async function siteContent() {
   const katexJs = fs.readFileSync(path.join(ROOT, 'node_modules/katex/dist/katex.min.js'), 'utf8');
   const katexFile = `assets/katex.${hash(katexJs)}.js`;
   siteAssets[katexFile] = katexJs;
+  const lateFile = `assets/late.${hash(late)}.js`;
+  siteAssets[lateFile] = late;
   // Start downloading the learner's own year as soon as the page begins to arrive, not after the app has started.
   const early = `<script>(function(){try{var F=${JSON.stringify(weekFiles)},P=JSON.parse(localStorage.getItem('pu-profiles-v1')||'null'),a=(P&&P.active)||'main',`
     + `s=JSON.parse(localStorage.getItem(a==='main'?'pu-academy-v2':'pu-academy-v2:'+a)||'{}'),f=s&&F[s.year];`
     + `if(f&&typeof f!=='string'){var w=+s.week||1,q=null;for(var i=0;i<f.length;i++)if(w>=f[i].from&&w<=f[i].to)q=f[i];f=q&&q.file}`
     + `if(f){window.__puEarly={year:s.year,file:f,res:fetch(f,{priority:'low'})};window.__puEarly.res.catch(function(){})}}catch(e){}})()</script>`;
-  const opts = { css: baseCss + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, early };
+  const opts = { css: baseCss + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, late: lateFile, early };
   return { html: page({ ...content, weeks: {}, weekIndex, weekFiles, templatesFile }, opts), files };
 }
 
@@ -189,6 +199,7 @@ if (!noApp) {
   if (pageGz > BUDGET.pageGz) over.push(`the compressed page ${(pageGz / 1024).toFixed(0)} KB is over the ${BUDGET.pageGz / 1024} KB budget`);
   // Each term's week file: 150 KB compressed (plan, stage 4b), so the first download stays small as weeks deepen.
   for (const [name, gz] of partSizes) if (gz > 150 * 1024) over.push(`${name} is ${(gz / 1024).toFixed(0)} KB compressed, over the 150 KB a term's file may have`);
+  console.log(`Later animations and tools (loaded after start-up): ${(Buffer.byteLength(late) / 1024).toFixed(0)} KB (${(zlib.gzipSync(late, { level: 6 }).length / 1024).toFixed(0)} KB compressed)`);
   if (partSizes.length) console.log('Term files (compressed): ' + partSizes.map(([n, gz]) => `${n.replace(/^content\/weeks-|\.[0-9a-f]+\.json$/g, '')} ${(gz / 1024).toFixed(0)} KB`).join(', '));
   if (over.length) { console.error('Speed budget: ' + over.join('; ')); process.exitCode = 1; }
   for (const f of fs.readdirSync(path.join(ROOT, 'public'))) {

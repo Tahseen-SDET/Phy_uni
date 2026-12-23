@@ -1,0 +1,133 @@
+# The experiment tools under every animation (plan A4) and the descriptions for screen readers (plan A7).
+# Every animation is opened in the Animation Lab, its sliders are taken to both ends, and its description, readings
+# and traces are checked; then recording, the fair-test warning, the live graph, the stopwatch and the links are used
+# the way a learner would, on Day 3 of a week.
+# Usage: python3 e2e/tools.py dist/Pocket_Uni.html
+import sys, pathlib
+from playwright.sync_api import sync_playwright
+
+APP = pathlib.Path(sys.argv[1]).resolve().as_uri()
+fails = []
+def check(ok, what):
+    print(('PASS' if ok else 'FAIL'), what)
+    if not ok: fails.append(what)
+
+SWEEP = """sim=>{const out=[],rows=SIM_CONTROLS[sim],base=Object.fromEntries(rows.map(r=>[r[0],r[4]])),said=new Set();
+  const settings=[base,...rows.flatMap(r=>[r[2],r[3]].map(v=>({...base,[r[0]]:v}))),Object.fromEntries(rows.map(r=>[r[0],r[2]])),Object.fromEntries(rows.map(r=>[r[0],r[3]]))];
+  for(const p of settings){
+    const s=PU.simSay[sim](p);said.add(s);if(!s||s.length<30||/NaN|undefined|Infinity|null|\\[object/.test(s))out.push(['words',s]);
+    const T=PU.simTraces[sim];if(T)for(const t of [0,.3,1.7,5.2,11,40]){const [v]=T.f(p,t);if(v!==null&&!Number.isFinite(v))out.push(['trace',JSON.stringify(p),t,v])}
+    for(const o of [PU.predict.outputFor(sim,null),...Object.keys(PU.predict.OUTPUTS[sim]||{}).map(i=>PU.predict.outputFor(sim,i))])if(Number.isNaN(o.f(p)))out.push(['result',o.name,JSON.stringify(p)]);
+  }
+  if(said.size<3)out.push(['the words hardly change',said.size]);return out}"""
+# The picture at three moments: does it move?
+MOVES = """sim=>{state.playing=false;const c=document.querySelector('#simCanvas'),shot=t=>{state.time=t;drawScene(c,sim,t);return c.toDataURL()};const a=shot(1),b=shot(1.37),d=shot(2.9);return a!==b||a!==d}"""
+SET = """([k,v])=>{const i=document.querySelector(`.view.active .sim-shell [data-param="${k}"], #view-${state.view} .sim-shell [data-param="${k}"]`);if(i.type==='checkbox')i.checked=!!v;else i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}"""
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); errs = []
+    def page(w, h):
+        pg = b.new_page(viewport=dict(width=w, height=h))
+        pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+        pg.goto(APP); pg.wait_for_timeout(900)
+        if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
+        return pg
+    pg = page(1180, 1000)
+    def put(k, v): pg.evaluate(SET, [k, v]); pg.wait_for_timeout(80)
+
+    # ---- every animation ----
+    pg.evaluate("setYear('g9');navigate('lab')"); pg.wait_for_timeout(300)
+    sims = pg.evaluate('SIM_IDS'); bad = {}; still = []; silent = []; norow = []
+    for sim in sims:
+        pg.evaluate("s=>{state.selectedLab=s;state.params={};state.time=0;state.playing=true;draw()}", sim); pg.wait_for_timeout(60)
+        r = pg.evaluate(SWEEP, sim)
+        if r: bad[sim] = r[:3]
+        if sim == 'slope': put('angle', 35)   # on its starting settings the block doesn't slide
+        if pg.locator('[data-tool="slow"]').count() != (1 if pg.evaluate(MOVES, sim) else 0): still.append(sim)
+        pg.evaluate("state.params={};state.time=0;state.playing=true;draw()")
+        try: pg.wait_for_function("document.querySelector('#simState').textContent.length > 30", timeout=8000)
+        except Exception: silent.append(sim)
+        pg.click('[data-tool="record"]'); pg.wait_for_timeout(30)
+        if pg.locator('.pu-modeltable tbody tr').count() != 1: norow.append(sim)
+    check(len(sims) >= 42, f'{len(sims)} animations in the lab')
+    check(not bad, f'every description, reading and trace holds at the ends of every slider {bad}')
+    check(not still, f'slow motion and single steps are offered exactly where the picture moves {still}')
+    check(not silent, f'every animation is described in words on the page {silent}')
+    check(not norow, f'a reading can be recorded from every animation {norow}')
+    check(pg.get_attribute('#simCanvas', 'aria-describedby') == 'simState', 'the picture points to its description')
+
+    # ---- a fair test, on Day 3 of the ball on a string (week 8) ----
+    pg.evaluate("PU.store.update(d=>{d.notebook.datasets={}});state.params={};jump(8,3,'class')"); pg.wait_for_timeout(300)
+    pg.click('[data-pu-pchoice="up"]'); pg.click('[data-pu-plock]'); pg.wait_for_timeout(100)
+    for v in (1, 2, 3, 4): put('speed', v); pg.click('[data-tool="record"]'); pg.wait_for_timeout(40)
+    rows = pg.evaluate("Object.values(PU.store.get().notebook.datasets).map(d=>d.rows)")
+    check(rows == [[['1', '0.5'], ['2', '2'], ['3', '4.5'], ['4', '8']]], f'four readings of the pull go into one table, {rows}')
+    check(pg.locator('.ui-toast').count() <= 2, 'recording again does not pile up messages')
+    pg.click('[data-tool="record"]'); pg.wait_for_timeout(40)
+    check(pg.locator('.pu-modeltable tbody tr').count() == 4, 'the same setting is not recorded twice')
+    put('speed', 5); put('mass', 0.8); pg.click('[data-tool="record"]'); pg.wait_for_timeout(60)
+    t = pg.inner_text('.pu-fairtest')
+    check('Not a fair test' in t and 'mass of the ball' in t, 'changing two sliders between readings brings the fair-test warning')
+    pg.click('[data-tool="putback"]'); pg.wait_for_timeout(100)
+    check(pg.evaluate("[param('string','mass'),param('string','speed')]") == [0.5, 5] and not pg.locator('.pu-fairtest').count(), '"Put it back" puts back only the slider that should have stayed the same')
+    pg.click('[data-tool="record"]'); pg.wait_for_timeout(40)
+    check(pg.locator('.pu-modeltable tbody tr').count() == 5, 'and the reading then joins the table')
+    put('mass', 1); pg.click('[data-tool="record"]'); pg.wait_for_timeout(60)
+    check('You changed a different slider' in pg.inner_text('.pu-fairtest'), 'changing only another slider offers a graph against that one')
+    pg.click('[data-tool="switchx"]'); pg.wait_for_timeout(60)
+    check(pg.evaluate("[...document.querySelectorAll('[data-tool-pick]')].map(s=>s.value)") == ['', 'mass'] and pg.locator('.pu-modeltable tbody tr').count() == 1, 'and starts a second table against it')
+    check(pg.evaluate("Object.keys(PU.store.get().notebook.datasets).length") == 2, 'the first table is kept')
+    pg.click('[data-tool="notebook"]'); pg.wait_for_timeout(300)
+    check(pg.evaluate("[state.view,PU.labsTab]") == ['labs', 'notebook'] and 'Ball on a string' in pg.inner_text('#view-labs'), 'the table opens in the data notebook')
+
+    # ---- time: slow motion, steps, the graph against time ----
+    pg.evaluate("jump(8,3,'class')"); pg.wait_for_timeout(300)
+    pg.click('[data-tool="slow"]'); pg.locator('#simCanvas').scroll_into_view_if_needed(); pg.wait_for_timeout(400); t0, w0 = pg.evaluate("[state.time,performance.now()]"); pg.wait_for_timeout(1200); t1, w1 = pg.evaluate("[state.time,performance.now()]")
+    check(0.35 < (t1 - t0) / ((w1 - w0) / 1000) < 0.65, f'half speed runs at half speed, {(t1 - t0) / ((w1 - w0) / 1000):.2f}')
+    pg.click('[data-tool="step"]'); pg.wait_for_timeout(50); a = pg.evaluate('state.time'); pg.click('[data-tool="step"]'); pg.wait_for_timeout(150)
+    check(abs(pg.evaluate('state.time') - a - 0.1) < 1e-6 and not pg.evaluate('state.playing'), 'a step pauses the animation and moves it on by 0.1 s')
+    try: pg.wait_for_function("document.querySelector('#simState').textContent.includes('Paused at')", timeout=8000)
+    except Exception: pass
+    check('Paused at' in pg.evaluate("document.querySelector('#simState').textContent"), 'the paused moment is described in words')
+    if not pg.locator('#simGraph').count(): pg.click('[data-tool="graph"]')
+    pg.click('[data-mode="time"]'); pg.click('[data-animation="toggle"]'); pg.wait_for_timeout(1500)
+    drawn = pg.evaluate("""(()=>{const c=document.querySelector('#simGraph'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-122)<12&&Math.abs(d[i+1]-95)<12&&Math.abs(d[i+2]-192)<12)n++;return n})()""")
+    check(drawn > 60, f'the graph against time draws itself as the animation plays ({drawn} points)')
+
+    # ---- the stopwatch ----
+    pg.evaluate("jump(26,3,'class')"); pg.wait_for_timeout(300)
+    if pg.locator('[data-pu-pchoice]').count(): pg.click('[data-pu-pchoice="down"]'); pg.click('[data-pu-plock]')
+    pg.locator('[data-tool="watch"]').scroll_into_view_if_needed(); pg.wait_for_timeout(1000)   # let the page stop gliding, as a person would
+    pg.click('[data-tool="watch"]'); pg.wait_for_timeout(100)
+    for d in (500, 700, 600): pg.click('[data-tool="tap"]'); pg.wait_for_timeout(d); pg.click('[data-tool="tap"]')
+    t = pg.inner_text('.pu-watch')
+    check('Mean of 3 readings' in t and '±' in t and pg.locator('.pu-watchplot .dot').count() == 3, 'three hand timings give a mean, half the range and a plot')
+    order = pg.evaluate("(()=>{const c=document.querySelector('#simCanvas').getBoundingClientRect(),b=document.querySelector('[data-tool=\"tap\"]').getBoundingClientRect();return [c.bottom<=b.top,b.bottom<=innerHeight,c.top>=0]})()")
+    check(all(order), f'the stopwatch sits under the picture, and both are on the screen {order}')
+    pg.click('#simCanvas'); check('Stop after' in pg.inner_text('.pu-watch'), 'a tap on the picture starts it'); pg.wait_for_timeout(600); pg.click('#simCanvas')
+    check('Mean of 4 readings' in pg.inner_text('.pu-watch'), 'and another tap stops it')
+    put('length', 1.4); pg.wait_for_timeout(200); pg.click('[data-tool="watch"]'); pg.click('[data-tool="watch"]')
+    check('Mean of' not in pg.inner_text('.pu-watch'), 'readings of a different pendulum are not mixed in')
+
+    # ---- more to try ----
+    pg.evaluate("jump(15,3,'class')"); pg.wait_for_timeout(300)
+    pg.click('.pu-more [data-pu-lab="cannon"]'); pg.wait_for_timeout(300)
+    check(pg.evaluate('[state.view,state.labSim]') == ['lab', 'cannon'], '"More to try" opens the animation in the lab')
+    dead = pg.evaluate("Object.values(PU.content().weeks).filter(p=>p.year==='g9').flatMap(p=>((PU.pack('g9',p.week).prediction||{}).more||[]).map(m=>m.sim||m[0])).filter(s=>!SIM_CONTROLS[s])")
+    check(not dead, f'every link leads to an animation {dead}')
+
+    # ---- on a phone: nothing sticks out, and the drawings are the tall ones ----
+    ph = page(360, 780); wide = []
+    ph.evaluate("setYear('g9');navigate('lab')"); ph.wait_for_timeout(300)
+    for sim in sims:
+        ph.evaluate("s=>{state.selectedLab=s;state.params={};draw()}", sim); ph.wait_for_timeout(40)
+        ph.click('[data-tool="graph"]'); ph.wait_for_timeout(40)
+        if ph.evaluate("document.documentElement.scrollWidth>innerWidth+1||[...document.querySelectorAll('.pu-tools *')].some(e=>e.getClientRects().length&&!e.closest('.sr-only')&&e.getBoundingClientRect().right>innerWidth)"): wide.append(sim)
+        ph.click('[data-tool="graph"]')
+    ph.evaluate("s=>{state.selectedLab=s;state.params={};draw()}", 'pendulum'); ph.wait_for_timeout(100); ph.locator('[data-tool="watch"]').scroll_into_view_if_needed(); ph.wait_for_timeout(1000); ph.click('[data-tool="watch"]'); ph.wait_for_timeout(200)
+    seen = ph.evaluate("(()=>{const c=document.querySelector('#simCanvas').getBoundingClientRect(),b=document.querySelector('[data-tool=\"tap\"]').getBoundingClientRect();return [Math.round(c.top),Math.round(b.bottom),innerHeight]})()")
+    check(seen[0] >= 0 and seen[1] <= seen[2], f'on a phone the pendulum and its stopwatch are on the screen together {seen}')
+    check(not wide, f'on a phone the tools stay inside the page for every animation {wide}')
+    check(not errs, f'no errors on the page {errs[:3]}')
+    b.close()
+print(f'{len(fails)} failed' if fails else 'all passed'); sys.exit(1 if fails else 0)

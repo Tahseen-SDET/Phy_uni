@@ -30,7 +30,8 @@ The build writes two things to `dist/`:
 | 1A | All 36 Grade 9 week packs (586 checked problems), drafted and awaiting teacher review | `content/weeks/g9/`, sources in `tools/packs/` |
 | C9 | Grade 9 in the CBSE order of the Syllabus plan: 36 main-path weeks in 9 units, each with its slot code and CBSE chapter; all 30 taught weeks are written (six are open weeks); 16 older weeks on an Extra weeks shelf; saved progress, backups and synced copies move to the new week numbers once, with a safety copy kept | `content/years/g9-order.json`, `core/yearplan.js`, `core/migrate.js`, `features/yearView.js` |
 | 1B | Problem engine: 7 problem types (deeper weeks add arrows, free-body diagrams and multi-part problems), unit-aware checking, 4-rung hint ladder, confidence, model answers after an attempt, attempt log | `src/app/engine/` |
-| 1B | Locked-in predictions for all 33 animations (levers, pulleys, echoes and sunshine added in stage 4c, adding vectors, falling through air, springs, and moments in stage 4d, live motion graphs in Phase 5) | `src/app/engine/predict.js`, `features/predictLab.js` |
+| 1B | Locked-in predictions for all 42 animations (levers, pulleys, echoes and sunshine added in stage 4c, adding vectors, falling through air, springs, and moments in stage 4d; live motion graphs, a slope with friction, a ball on a string, a lift, pushing a box, a motor, gravity, Newton's cannon, a hanging sign and a ripple tank in Phase 5) | `src/app/engine/predict.js`, `features/predictLab.js`, `src/late/` |
+| Phase 5 | Experiment tools under every animation: ½ and ¼ speed, single 0.1 s steps, more readings, a live graph against a slider or against time, "Record this reading" into the data notebook with a warning when two things were changed at once, a hand-operated stopwatch for swings and turns, and a sentence describing the animation's state for screen readers | `src/late/tools.js`, `stopwatch.js`, `traces.js`, `describe.js` |
 | 2 | Prerequisite map (98 topics, 141 links), mastery tracking, exit checks that gate week completion, adaptive placement test, gap-repair bridges, spaced review, term exams and year final | `content/graph.json`, `content/placement.json`, `features/` |
 | 3 | Data notebook with linear, proportional and power-law fits; 7 phone-sensor labs; 8 historic experiments; weekly judge-the-explanation and open puzzle; research studio for BSc 3 to PhD | `features/notebook.js`, `sensors.js`, `labsView.js`, `research.js`, `content/labs.json`, `content/historic/` |
 | 4 | Credits and printable transcript, electives (BSc 3 and MSc 2), thesis milestones with file attachments | `features/credits.js`, `content/electives.json` |
@@ -53,6 +54,7 @@ src/app/        v4 modules (ES modules, bundled by esbuild)
   core/         content access, learner store, migrations, DOM + KaTeX helpers
   engine/       pure logic: checkers, units, expressions, mastery, placement, fits, predictions, problem cards
   features/     views and page enhancements
+src/late/       the later animations and the experiment tools (a separate bundle, loaded after start-up)
 content/        all course content as JSON (validated)
 schema/         JSON Schema for week packs
 tools/          build, validate, extract, and pack-authoring scripts
@@ -70,6 +72,7 @@ The legacy app still draws every page. `src/app/main.js` loads first-class v4 co
 The hosted site keeps start-up small. The single file still carries everything inline.
 
 - **Template tables.** The 16 legacy tables that only template weeks, the lab and the atlas use are in `content/templates.<hash>.json`. They load in the background about a second after start; a page that needs them sooner shows "Opening this page…" and opens when they arrive. The list is `TEMPLATE_TABLES` in `tools/build.mjs`. Before adding a table to it, check that every page that does not need templates still works without it (`e2e/allviews.py dist/site`).
+- **Later animations and tools.** `src/late/` is its own file, `assets/late.<hash>.js`, about 30 KB compressed. It loads about a second after start, or at once when an animation needs it (`PU.ensureLate()` in `src/app/main.js`), and the offline copy keeps it. New animations go there, so they don't count towards the start-up budget.
 - **Maths.** KaTeX (`assets/katex.<hash>.js`) and its fonts (`assets/KaTeX_*.woff2`) are separate cached files. Until KaTeX arrives, about a third of a second after start, maths shows as its source text (`src/app/core/katex-lazy.js`). The main maths fonts are fetched a little later, so maths looks right offline after one visit.
 - **Week packs.** A small script at the top of the page asks for the learner's own year at low priority before the app code runs.
 - **Offline and slow networks.** The service worker serves the saved page if the network takes longer than 4 seconds.
@@ -82,16 +85,17 @@ Budgets: `npm run build` fails if the hosted page's start-up JavaScript is over 
 | Command | Checks |
 | --- | --- |
 | `npm run validate` | Schema, recomputes every numeric answer from its `check` expression, units, graph loops, ids, syllabus titles |
-| `npm test` | 79 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations (each change to Grade 9's order included), figures, the arrow and free-body diagram checkers, day plans |
+| `npm test` | 84 unit tests: checkers, units, mastery, review intervals, placement walk, fits, migrations (each change to Grade 9's order included), figures, the arrow and free-body diagram checkers, day plans |
 | `python3 e2e/smoke.py dist/Pocket_Uni.html` | 33 end-to-end checks across every v4 feature, desktop and phone |
 | `python3 e2e/migration.py dist/Pocket_Uni.html` | Upgrade safety: a save made by the real v3.6 app is kept as a safety copy before conversion and restores through Import; a backup exported by the real v3.6 app imports with nothing lost; Grade 9 progress moves with its weeks to the new order, with its own safety copy |
-| `python3 e2e/phone.py dist/site` | Phone check of the hosted build, emulating an Android phone and an iPhone: fits the screen, installs to the home screen, starts offline, and records with the motion sensor (including the motion-permission prompt) |
+| `python3 e2e/phone.py dist/site` | Phone check of the hosted build, emulating an Android phone and an iPhone: fits the screen, installs to the home screen, starts offline with its later animations and tools, and records with the motion sensor (including the motion-permission prompt) |
 | `python3 e2e/allproblems.py dist/Pocket_Uni.html` | Answers every Grade 9 problem through the UI (534 on the class pages) (drawn arrows, multi-part questions, "your turn" problems and the unit set included) and confirms each is accepted |
 | `python3 e2e/day.py dist/Pocket_Uni.html` | A class day is built from its week pack in four steps: hook, learn, practise, reflect; the finish box, Day 3 predictions for every week with a pack, the page of each week still being written or open, the textbook tabs |
+| `python3 e2e/tools.py dist/Pocket_Uni.html` | The experiment tools and descriptions: all 42 animations with their sliders at both ends, then recording, the fair-test warning, slow motion, steps, the live graph, the stopwatch and the "More to try" links, and the tools on a 360-pixel phone |
 | `python3 e2e/flow.py dist/Pocket_Uni.html` | A whole week (week 2) walked through, Day 1 to Day 5, then every view |
 | `python3 e2e/figures.py dist/Pocket_Uni.html` | Every figure in the deeper weeks: labels inside the drawing, not on each other and not on a line; sliders of explorable figures checked at both ends |
 | `python3 e2e/allviews.py dist/Pocket_Uni.html` | Every view in all 22 years renders without errors. With `dist/site`, also checks that a page needing the template tables waits for them and then opens |
-| `python3 e2e/a11y.py dist/Pocket_Uni.html` | Accessibility (axe, WCAG 2.1 A and AA): 27 screens (a week being written, an open week and an Extra week among them), including all five Grade 9 class days, the deeper weeks' chapter, drawn-arrow, picture-option, "your turn" and unit-set screens, and the book tabs, in light and dark themes, with every folded section opened |
+| `python3 e2e/a11y.py dist/Pocket_Uni.html` | Accessibility (axe, WCAG 2.1 A and AA): 31 screens (a week being written, an open week and an Extra week among them), including all five Grade 9 class days, the deeper weeks' chapter, drawn-arrow, picture-option, "your turn" and unit-set screens, and the book tabs, in light and dark themes, with every folded section opened |
 | `python3 e2e/perf.py dist/site --budget` | Speed budgets on a mid-range phone (see Speed above) |
 | `python3 e2e/tutor.py dist/Pocket_Uni.html` | AI tutor against a stand-in API: PIN and key, what the tutor is told, answer-leak guard, limits, errors, offline, parent view |
 | `python3 e2e/sync.py dist/site` | Drive sync between two devices against a stand-in Google Drive: merging, the different-learner guard, parent view, expired sign-in |

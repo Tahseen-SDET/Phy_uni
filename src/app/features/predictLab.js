@@ -13,7 +13,7 @@ const keyFor = where => where === 'lab' ? 'lab:' + state.labSim : `${state.year}
 const simFor = where => where === 'lab' ? state.labSim : currentWeek().sim;
 const ucFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
 // Results to 3 significant figures, as the precision policy asks of answers.
-const nice = v => Number.isFinite(v) ? String(Number(Number(v).toPrecision(3))) : String(v);
+const nice = v => Number.isFinite(v) ? String(Number(Number(v).toPrecision(3))) : v > 0 ? 'no limit' : String(v);
 const DIR = { up: 'increase', down: 'decrease', same: 'stay the same' };
 const DID = { up: 'increased', down: 'decreased', same: 'stayed the same' };
 const unitText = u => u && u !== 'relative' ? ' ' + esc(u) : u === 'relative' ? ' (relative units)' : '';
@@ -74,7 +74,7 @@ export function predictionCard(where, pk) {
   }
   const r = st.result;
   const right = r.dir === st.choice;
-  return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">PREDICTION VS RESULT</div>${head}<p>${right ? '✅' : '❌'} You predicted the ${outName} would <strong>${esc(DIR[st.choice])}</strong>. When the ${label.toLowerCase()} went from ${fmt(r.a)}${esc(unit)} to ${fmt(r.b)}${esc(unit)}, the ${outName} in the model went from <strong>${nice(r.from)}</strong> to <strong>${nice(r.to)}</strong>${unitText(out.unit)}: it <strong>${esc(DID[r.dir])}</strong>.</p>${guided && !st.free ? `<div class="callout green"><strong>What the physics says</strong>${para(P.explain)}</div>` : ''}<label for="puSurprise"><strong>${right ? 'Explain why it happened, in one or two sentences.' : 'What surprised you? What would you now say instead?'}</strong></label><textarea class="pu-text" id="puSurprise" data-pu-psurprise>${esc(st.note || '')}</textarea><p class="small muted" data-pu-psaved>${st.note ? 'Saved to your prediction log.' : 'What you write here is saved to your prediction log as you type.'}</p><div class="row"><button type="button" class="btn sm outline" data-pu-pagain>Predict another change</button></div></div>`;
+  return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">PREDICTION VS RESULT</div>${head}<p>${right ? '✅' : '❌'} You predicted the ${outName} would <strong>${esc(DIR[st.choice])}</strong>. When the ${label.toLowerCase()} went from ${fmt(r.a)}${esc(unit)} to ${fmt(r.b)}${esc(unit)}, the ${outName} in the model went from <strong>${nice(r.from)}</strong> to <strong>${nice(r.to)}</strong>${Number.isFinite(r.to) ? unitText(out.unit) : ''}: it <strong>${esc(DID[r.dir])}</strong>.</p>${guided && !st.free ? `<div class="callout green"><strong>What the physics says</strong>${para(P.explain)}</div>` : ''}<label for="puSurprise"><strong>${right ? 'Explain why it happened, in one or two sentences.' : 'What surprised you? What would you now say instead?'}</strong></label><textarea class="pu-text" id="puSurprise" data-pu-psurprise>${esc(st.note || '')}</textarea><p class="small muted" data-pu-psaved>${st.note ? 'Saved to your prediction log.' : 'What you write here is saved to your prediction log as you type.'}</p><div class="row"><button type="button" class="btn sm outline" data-pu-pagain>Predict another change</button></div></div>`;
 }
 
 // Lock or unlock the animation controls according to the prediction state.
@@ -150,7 +150,7 @@ document.addEventListener('input', e => {
 });
 
 // A pack week's own model (Day 3, or the textbook's animation tab), or null anywhere else.
-function packModel(sim) {
+export function packModel(sim) {
   if (!((state.view === 'class' && state.day === 3) || (state.view === 'book' && state.bookTab === 'animate'))) return null;
   const pk = window.PU && window.PU.currentPack && window.PU.currentPack();
   return pk && pk.prediction && currentWeek().sim === sim ? pk.prediction : null;
@@ -175,6 +175,7 @@ export function readoutFor(sim) {
   const o = outputFor(sim, (st && st.output) || pk.prediction.output);
   if (!o) return '';
   const v = o.f(params(sim));
+  if (!Number.isFinite(v)) return `${ucFirst(o.name)}: ${nice(v)}`;
   return `${ucFirst(o.name)}: ${nice(v)}${o.unit === 'relative' ? ' (relative)' : o.unit ? ' ' + o.unit : ''}`;
 }
 

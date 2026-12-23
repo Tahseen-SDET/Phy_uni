@@ -5,7 +5,7 @@
   "title": "Uniform circular motion",
   "unit": "Measurement, vectors and circular motion",
   "code": "C4",
-  "sim": "orbit",
+  "sim": "string",
   "review": {
     "status": "draft",
     "reviewer": null,
@@ -1046,7 +1046,7 @@
       "difficulty": 1,
       "topic": "dyn.circular",
       "outcome": "o3",
-      "prompt": "In the model, compare the teal arrow (the planet's motion) with the orange arrow (the star's pull). How do their directions compare?",
+      "prompt": "In the model, compare the teal arrow (the ball's velocity) with the orange arrow (the pull of the string). How do their directions compare?",
       "options": [
         {
           "text": "At right angles: along the tangent, and to the centre",
@@ -1054,8 +1054,8 @@
           "feedback": "Yes: the motion follows the tangent, and the pull points to the centre."
         },
         {
-          "text": "The same way: both point along the planet's path",
-          "feedback": "The pull points to the star, not along the path."
+          "text": "The same way: both point along the ball's path",
+          "feedback": "The pull points along the string, to the centre, not along the path."
         },
         {
           "text": "Opposite ways: one points in and one points out",
@@ -1063,7 +1063,7 @@
           "misconception": "Something going round a circle is thrown outwards, straight away from the centre."
         },
         {
-          "text": "They point all sorts of ways as the planet goes round",
+          "text": "They point all sorts of ways as the ball goes round",
           "feedback": "Watch for longer: the angle between them stays the same."
         }
       ],
@@ -1071,7 +1071,7 @@
         "Watch the teal arrow: which way does it point compared with the circle?",
         "Along the edge of the circle: the tangent.",
         "Which way does the orange arrow point?",
-        "To the star at the centre: at right angles to the motion."
+        "Along the string, to the centre: at right angles to the motion."
       ],
       "solution": "The motion is along the tangent and the pull towards the centre: always at right angles.",
       "day": 3,
@@ -1083,20 +1083,20 @@
       "difficulty": 2,
       "topic": "dyn.circular",
       "outcome": "o2",
-      "prompt": "Set the orbit radius to 1.4×. The pill shows the planet's speed as a multiple of its speed at radius 1. Using $v = 2\\pi r/T$, work out how many times as long one orbit takes as at radius 1, then check it with the other pill.",
+      "prompt": "In the model, set the speed to 3 m/s and the length of the string to 1.5 m. Work out how long one turn takes, then check it with the reading under the model or the stopwatch.",
       "answer": {
-        "value": 1.66,
-        "unit": "",
+        "value": 3.14,
+        "unit": "s",
         "tolerance": 0.02
       },
-      "check": "1.4/sqrt(1/1.4)",
+      "check": "2*pi*1.5/3",
       "hints": [
         "Rearrange $v = 2\\pi r/T$ for $T$: $T = 2\\pi r/v$.",
-        "Compared with radius 1, $T$ goes up in proportion to $r/v$.",
-        "The radius is 1.4 times as big and the speed is 0.85 times as big.",
-        "$1.4/0.85 \\approx 1.66$ times as long, as the pill shows."
+        "The string is the radius: $r = 1.5$ m, and $v = 3$ m/s.",
+        "$T = 2\\pi \\times 1.5 \\div 3$.",
+        "$T = \\pi \\approx 3.14$ s for one turn."
       ],
-      "solution": "$T \\propto r/v = 1.4/0.85 \\approx 1.66$: one orbit takes about 1.66 times as long.",
+      "solution": "$T = 2\\pi r/v = 2\\pi \\times 1.5 \\div 3 \\approx 3.14$ s.",
       "day": 3,
       "usesModel": true
     },
@@ -1565,14 +1565,19 @@
     }
   ],
   "prediction": {
-    "control": "radius",
-    "setup": "The pull towards the centre comes from the star's gravity, which is weaker further out. You will make the orbit bigger, from 0.8× to 1.25×.",
-    "explain": "Further out, gravity is weaker, so it can only bend the path of a slower planet into a circle: the speed falls. The path is longer too, and $T = 2\\pi r/v$, so one orbit takes much longer.",
-    "look": "A planet circles a star. The orange arrow is the star's pull, always towards the centre; the teal arrow shows the planet's motion, along the tangent. Watch how fast the planet travels.",
-    "output": "speed",
-    "caption": "The star's pull points to the centre; the planet moves along the tangent, at right angles to it.",
-    "from": 0.8,
-    "to": 1.25
+    "control": "speed",
+    "setup": "The ball weighs 0.5 kg and the string is 1 m long. You will make the ball go twice as fast round the same circle, from 2 m/s to 4 m/s.",
+    "explain": "The string has to keep turning the ball's velocity towards the centre. At twice the speed there is twice as much velocity to turn, and the ball gets round in half the time, so there is only half as long to turn it. Twice as much in half the time needs **four times** the pull: from 2 N to 8 N.",
+    "look": "A ball goes round on a string, seen from above. The teal arrow is its velocity, always along the tangent; the orange arrow is the pull of the string, always towards the centre. Try the String switch once the sliders unlock: which way does the ball go when the string is cut?",
+    "caption": "Twice the speed round the same circle needs four times the pull towards the centre.",
+    "from": 2,
+    "to": 4,
+    "more": [
+      {
+        "sim": "orbit",
+        "text": "Swap the string for gravity: a planet going round a star."
+      }
+    ]
   },
   "investigation": {
     "question": "How does the distance round a circle depend on its radius?",

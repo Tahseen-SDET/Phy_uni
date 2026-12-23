@@ -188,6 +188,7 @@ if (has('content/weeks')) {
           for (const k of pr.show) if (!simControls[sim].some(r => r[0] === k)) err(where, `prediction shows "${k}", which is not a slider of the ${sim} animation`);
           if (!pr.show.includes(pr.control)) err(where, `prediction hides its own slider "${pr.control}"`);
         }
+        for (const m of pr.more || []) if (!simControls[m.sim] || m.sim === sim) err(where, `prediction links to "${m.sim}", which is not another animation`);
         if (!pr.look) warn(where, 'prediction has no "look" text describing the animation');
         if (!pr.caption) warn(where, 'prediction has no "caption" line for the animation');
         else if (/[$\\]/.test(pr.caption)) err(where, 'the animation caption cannot show TeX: write it as plain text');

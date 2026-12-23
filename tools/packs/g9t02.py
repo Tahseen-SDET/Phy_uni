@@ -205,7 +205,7 @@ T2 = pack2("T2", sim="pendulum", covers=["meth.instruments"], prereq=["meth.unit
   prediction=PRED("length",
     "Gravity stays at 9.8 m/s². You will make the pendulum twice as long, from 0.70 m to 1.40 m, and time ten complete swings.",
     "A longer pendulum swings more slowly, so ten swings take longer: 23.7 s instead of 16.8 s. But twice the length doesn't take twice the time: it is only about 1.4 times as long. Timing ten swings instead of one makes a difference like this easy to measure, because your reaction time is shared between ten swings.",
-    look="A pendulum swings to and fro. The pill shows its period: the time for one complete swing, there and back.",
+    look="A pendulum swings to and fro. The pill shows its period: the time for one complete swing, there and back. You can time it yourself with the stopwatch under the model: try one swing, then ten.",
     output="ten", frm=0.7, to=1.4,
     caption="A longer pendulum takes longer to swing, but twice the length isn't twice the time."),
   inv=INV("How thick is one sheet of paper?",

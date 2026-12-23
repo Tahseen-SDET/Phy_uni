@@ -111,4 +111,48 @@ describe('prediction quantities', () => {
       expect(Math.abs(f(null, u, a) - x) + Math.abs(f('dist', u, a) - d) + Math.abs(f('far', u, a) - far), `u=${u} a=${a}`).toBeLessThan(0.01);
     }
   });
+  it('the Phase 5 animations: friction, circular motion, lifts, work, power, gravity, orbits, cables and ripples', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p), rad = d => d * Math.PI / 180;
+    // Slope: friction matches the pull until the block slips, at tan θ = grip whatever the mass; then g(sin θ − grip cos θ).
+    expect(f('slope', null, { angle: 10, mass: 2, grip: 0.5 })).toBeCloseTo(2 * 9.8 * Math.sin(rad(10)), 6);
+    expect(f('slope', 'accel', { angle: 26, mass: 2, grip: 0.5 })).toBe(0);
+    expect(f('slope', 'accel', { angle: 30, mass: 1, grip: 0.2 })).toBeCloseTo(f('slope', 'accel', { angle: 30, mass: 5, grip: 0.2 }), 9);
+    expect(f('slope', 'slip', { angle: 0, mass: 2, grip: 1 })).toBeCloseTo(45, 9);
+    // Ball on a string: twice the speed, four times the pull; v = 2πr ÷ T.
+    expect(f('string', null, { speed: 4, radius: 1, mass: 0.5, string: 1 }) / f('string', null, { speed: 2, radius: 1, mass: 0.5, string: 1 })).toBeCloseTo(4, 9);
+    expect(2 * Math.PI * 1.2 / f('string', 'period', { speed: 3, radius: 1.2, mass: 0.5, string: 1 })).toBeCloseTo(3, 9);
+    expect(f('string', null, { speed: 4, radius: 1, mass: 0.5, string: 0 })).toBe(0);
+    // Lift: more than the weight speeding up, exactly the weight at a steady speed, less slowing down.
+    expect(f('lift', null, { a: 2, mass: 50 })).toBeCloseTo(590, 9); expect(f('lift', 'steady', { a: 2, mass: 50 })).toBeCloseTo(490, 9); expect(f('lift', 'slow', { a: 2, mass: 50 })).toBeCloseTo(390, 9);
+    // Pushing a box: the work done is shared between friction and kinetic energy, and ½mv² gives the same speed.
+    for (const p of [{ push: 40, friction: 10, distance: 5 }, { push: 60, friction: 35, distance: 8 }]) {
+      expect(f('pushbox', 'work', p)).toBeCloseTo(f('pushbox', 'heat', p) + f('pushbox', null, p), 9);
+      expect(0.5 * 20 * f('pushbox', 'speed', p) ** 2).toBeCloseTo(f('pushbox', null, p), 9);
+    }
+    // Motor: useful power × time = mgh; twice the power, half the time.
+    const m = { power: 200, eff: 80, mass: 20, height: 8 };
+    expect(f('motor', 'useful', m) * f('motor', null, m)).toBeCloseTo(20 * 9.8 * 8, 6);
+    expect(f('motor', null, { ...m, power: 400 })).toBeCloseTo(f('motor', null, m) / 2, 9);
+    // Gravity: a quarter of the pull at twice the distance, and equal pulls on each other.
+    expect(f('gravity', null, { r: 2, planet: 1, mass: 1000 })).toBeCloseTo(2450, 9); expect(f('gravity', 'back', { r: 3, planet: 2, mass: 500 })).toBe(f('gravity', null, { r: 3, planet: 2, mass: 500 }));
+    // Sign: the two cables' pulls balance the weight and each other.
+    for (const p of [{ left: 30, right: 30, weight: 100 }, { left: 20, right: 60, weight: 150 }]) {
+      const L = f('sign', null, p), R = f('sign', 'right', p);
+      expect(L * Math.sin(rad(p.left)) + R * Math.sin(rad(p.right))).toBeCloseTo(p.weight, 6); expect(L * Math.cos(rad(p.left))).toBeCloseTo(R * Math.cos(rad(p.right)), 6);
+    }
+    expect(f('ripple', null, { speed: 20, freq: 4 })).toBe(5); expect(f('ripple', 'shallow', { speed: 20, freq: 4 })).toBeCloseTo(3, 9);
+  });
+  it('Newton\'s cannon agrees with following the ball step by step', () => {
+    const top = v => {
+      let x = 0, y = 6571, vx = v, vy = 0, r = 6571, far = 6571; const dt = 0.5, GM = 398600;
+      for (let i = 0; i < 400000; i++) {
+        const k = -GM / r ** 3; vx += k * x * dt / 2; vy += k * y * dt / 2; x += vx * dt; y += vy * dt; r = Math.hypot(x, y); const q = -GM / r ** 3; vx += q * x * dt / 2; vy += q * y * dt / 2;
+        if (r < 6371) break; far = Math.max(far, r); if (x < 0 && y > 0) break;   // hit the ground, or came all the way round
+      }
+      return far - 6371;
+    };
+    const f = v => outputFor('cannon', null).f({ speed: v });
+    for (const v of [4, 7, 8, 9, 10]) expect(Math.abs(f(v) - top(v)) / top(v), `v=${v}`).toBeLessThan(0.01);
+    expect(f(11)).toBeGreaterThan(400000); expect(f(11.1)).toBe(Infinity);   // the escape speed from 200 km up is 11.01 km/s
+  });
 });

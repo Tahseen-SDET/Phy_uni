@@ -3,7 +3,7 @@
 function installScrollAndHelp(){
  const topButton=document.createElement('button');topButton.type='button';topButton.id='backToTop';topButton.className='back-to-top at-top';
  topButton.setAttribute('aria-label','Back to top of the current page');topButton.setAttribute('data-tip','Return to the start of this page. The percentage shows how far you have scrolled.');
- topButton.innerHTML='<span class="back-to-top-icon" aria-hidden="true">↑</span><span>Back to top</span><span class="back-to-top-percent" aria-hidden="true">0%</span>';
+ topButton.innerHTML='<span class="back-to-top-icon" aria-hidden="true">↑</span><span>Back to top</span><span class="back-to-top-percent" aria-hidden="true" data-pct="0%"></span>';
  const help=document.createElement('div');help.id='contextHelpTooltip';help.className='context-help-tip';help.setAttribute('role','tooltip');
  document.body.append(topButton,help);
  const utilities=document.querySelector('.utility-actions');
@@ -13,7 +13,7 @@ function installScrollAndHelp(){
  function updateScrollIndicator(){updateQueued=false;const root=document.scrollingElement||document.documentElement;
   const max=Math.max(0,root.scrollHeight-window.innerHeight),pos=Math.max(0,Math.min(root.scrollTop,max));
   const pct=Math.round(max?pos/max*100:0);
-  percentage.textContent=pct+'%';topButton.classList.toggle('at-top',pos<12);const br=topButton.getBoundingClientRect();let over=false;document.querySelectorAll('canvas').forEach(c=>{if(over)return;const q=c.getBoundingClientRect();if(q.width&&q.height&&br.left<q.right&&br.right>q.left&&br.top<q.bottom&&br.bottom>q.top)over=true});topButton.classList.toggle('over-canvas',over);
+  percentage.dataset.pct=pct+'%';topButton.classList.toggle('at-top',pos<12);const br=topButton.getBoundingClientRect();let over=false;document.querySelectorAll('canvas').forEach(c=>{if(over)return;const q=c.getBoundingClientRect();if(q.width&&q.height&&br.left<q.right&&br.right>q.left&&br.top<q.bottom&&br.bottom>q.top)over=true});topButton.classList.toggle('over-canvas',over);
  }
  function requestUpdate(){if(!updateQueued){updateQueued=true;requestAnimationFrame(updateScrollIndicator)}}
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,7 +25,7 @@ function installScrollAndHelp(){
  const sectionHelp={
  home:'Open your learning dashboard and continue studying.',year:'Explore the 36-week academic calendar and select a class day.',
  class:'Open the five daily lessons for your selected chapter.',book:'Read detailed chapters, examples, diagrams and narrated explanations.',
- lab:'Experiment with 24 adjustable physics models. Predict first, then change one variable.',
+ lab:'Experiment with 42 adjustable physics models. Predict first, then change one variable.',
  atlas:'Find related topics across physics and locate their place in the curriculum.',
  grades:'Review self-assessed progress, completion and revision needs.',catalog:'Switch between Nursery, school, university and research learning years.',
  resources:'Explore external videos and learning references; these may require internet access.',

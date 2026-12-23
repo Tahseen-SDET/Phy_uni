@@ -4,7 +4,7 @@ import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templat
 import * as store from './core/store.js';
 import { tex } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
-import { enhanceLab, applyLock, readoutFor, captionFor, presetFor, showsControl } from './features/predictLab.js';
+import { enhanceLab, applyLock, readoutFor, captionFor, presetFor, showsControl, packModel } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
 import { renderLabs } from './features/labsView.js';
 import { renderExams } from './features/exams.js';
@@ -22,6 +22,8 @@ import * as tutor from './features/tutor.js';
 import * as family from './core/family.js';
 import * as sync from './features/sync.js';
 import * as problemSets from './features/problemSets.js';
+import { MODELS, OUTPUTS, outputFor, params } from './engine/predict.js';
+import { modelReading, openDataset } from './features/notebook.js';
 
 loadContent();
 
@@ -51,6 +53,9 @@ const PU = window.PU = {
   simCaption: captionFor,
   simPreset: presetFor,
   simShows: showsControl,
+  simPrediction: packModel,
+  predict: { MODELS, OUTPUTS, outputFor, params },   // used by src/late, which must not carry its own copy
+  modelReading, openDataset,
   ensureTemplates, templatesReady,
   // This week has a pack (loaded or still downloading), so the template quick check is not built.
   weekHasPack: () => !!visibleIndexed(state.year, state.week) || unwrittenSlot(state.year, state.week)
@@ -116,6 +121,7 @@ function after(view) {
     }
     if (view === 'class' && currentPack() && state.day === 3) setTimeout(() => applyLock('class'), 0);
     if (view === 'lab') setTimeout(enhanceLab, 0);
+    if (v.querySelector('#simCanvas')) { PU.ensureLate(); if (PU.mountTools) PU.mountTools(); }
     if (view === 'atlas') enhanceAtlas();
     if (view === 'grades') enhanceGrades(v);
     if (view === 'studio') hydrateAudio();
@@ -146,7 +152,28 @@ function waitForTemplates() {
     v.innerHTML = '<div class="card pad section" role="alert"><p><strong>This page could not be downloaded.</strong></p><p class="small muted">Check the internet connection, then try again.</p><button class="btn" data-pu-retry-templates>Try again</button></div>';
   });
 }
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-pu-retry-templates]')) draw(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest) return;
+  if (e.target.closest('[data-pu-retry-templates]')) draw();
+  // "More to try" under a week's model opens another animation in the Animation Lab.
+  const lab = e.target.closest('[data-pu-lab]');
+  if (lab) { state.selectedLab = lab.dataset.puLab; state.params = {}; state.time = 0; state.step = 0; state.playing = true; navigate('lab'); }
+});
+
+// The later animations and the experiment tools (src/late) are their own file on the hosted site, fetched just after
+// start-up, or at once when an animation needs them. In the single file they are already on the page.
+let lateTag = null;
+PU.ensureLate = () => {
+  if (window.PU_SCENES || lateTag) return;
+  const src = (document.querySelector('meta[name="pu-late"]') || {}).content;
+  if (!src) return;
+  lateTag = document.createElement('script');
+  lateTag.src = src; lateTag.async = true;
+  lateTag.addEventListener('error', () => { lateTag.remove(); lateTag = null; });
+  document.head.appendChild(lateTag);
+};
+// Called once src/late has run: a page drawn before it arrived gets its picture and tools.
+PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); } catch (e) { console.error(e); } };
 
 const legacyDraw = window.draw;
 const WHOLE_YEAR = ['exams', 'grades', 'labs'];
@@ -200,6 +227,7 @@ Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week),
     const fonts = ['16px KaTeX_Main', 'bold 16px KaTeX_Main', 'italic 16px KaTeX_Main', 'italic 16px KaTeX_Math', '16px KaTeX_Size1', '16px KaTeX_Size2', '16px KaTeX_AMS'];
     setTimeout(() => later(() => fonts.forEach(f => document.fonts && document.fonts.load(f).catch(() => {})), { timeout: 6000 }), 2500);
   }
+  setTimeout(() => later(() => PU.ensureLate(), { timeout: 3000 }), 900);
   if (!templatesReady()) setTimeout(() => later(() => ensureTemplates(), { timeout: 4000 }), 1200);
   // Then the rest of the year: exams, the report card and review use every week, and offline use needs them.
   if (!yearReady(state.year)) setTimeout(() => later(() => ensureYear(state.year).then(() => { if (['exams', 'grades', 'labs'].includes(state.view)) draw(); }), { timeout: 3000 }), 600);
