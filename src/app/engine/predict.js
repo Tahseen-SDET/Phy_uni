@@ -39,7 +39,7 @@ export const MODELS = {
   // Adding vectors (stage 4d): the resultant of A and B as the angle between them opens.
   vectors: { control: 'angle', output: 'Size of the resultant', unit: 'N', f: resultant },
   // Falling through air (stage 4d): the speed at which ½ρAv² (ρ = 1.2 kg/m³) balances the weight.
-  fall: { control: 'area', output: 'Terminal velocity', unit: 'm/s', f: p => sqrt(2 * p.mass * 9.8 / (1.2 * p.area)) },
+  fall: { control: 'area', output: 'Terminal velocity', unit: 'm/s', f: p => p.place === 0 ? Infinity : sqrt(2 * p.mass * 9.8 / (1.2 * p.area)) },   // on the Moon there is no air and no limit
   // Springs and moments (stage 4d): Hooke's law, x = F ÷ k, and the clockwise moment of the right-hand weight.
   spring: { control: 'k', output: 'Extension of the spring', unit: 'cm', f: p => 100 * p.load / p.k },
   moments: { control: 'd2', output: 'Clockwise moment on the beam', unit: 'N m', f: p => p.w2 * p.d2 },
@@ -144,7 +144,10 @@ export const OUTPUTS = {
   ripple: { shallow: O('wavelength in shallow water', 'cm', p => 0.6 * p.speed / p.freq) },
   spring: { energy: O('energy stored in the spring', 'J', p => p.load * p.load / (2 * p.k)) },
   moments: { net: O('size of the resultant moment on the beam', 'N m', p => Math.abs(p.w1 * p.d1 - p.w2 * p.d2)) },
-  fall: { drag: O('air resistance at terminal velocity', 'N', p => p.mass * 9.8) },
+  fall: {
+    drag: O('air resistance at terminal velocity', 'N', p => p.place === 0 ? 0 : p.mass * 9.8),
+    accel: O('acceleration at the start of the fall', 'm/s²', p => p.place === 0 ? 1.6 : 9.8)
+  },
   vectors: {
     dir: O('angle between the resultant and A', '°', p => Math.atan2(p.b * sin(rad(p.angle)), p.a + p.b * cos(rad(p.angle))) * 180 / PI)
   },
@@ -195,7 +198,8 @@ export function measure(sim, overrides = {}, outputId = null) {
 // The direction the result actually moves when the control goes from a to b (others as they are now).
 export function actualDirection(sim, control, a, b, outputId = null) {
   const o = outputFor(sim, outputId); if (!o) return null;
-  const base = params(sim);
+  // A prediction is about one slider: a switch flipped since then (the string cut, say) is put back for the comparison.
+  const base = params(sim); for (const r of SIM_CONTROLS[sim] || []) if (r[7] === 'switch' && r[0] !== control) base[r[0]] = r[4];
   const ya = o.f({ ...base, [control]: a }), yb = o.f({ ...base, [control]: b });
   const tol = Math.max(1e-9, Math.abs(ya) * 0.01);
   return { from: ya, to: yb, dir: Math.abs(yb - ya) <= tol ? 'same' : yb > ya ? 'up' : 'down' };

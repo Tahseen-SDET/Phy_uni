@@ -140,6 +140,9 @@ describe('prediction quantities', () => {
       const L = f('sign', null, p), R = f('sign', 'right', p);
       expect(L * Math.sin(rad(p.left)) + R * Math.sin(rad(p.right))).toBeCloseTo(p.weight, 6); expect(L * Math.cos(rad(p.left))).toBeCloseTo(R * Math.cos(rad(p.right)), 6);
     }
+    // Falling: a terminal velocity on Earth; on the Moon no air, so no limit, and 1.6 m/s² whatever the mass.
+    expect(f('fall', null, { mass: 80, area: 0.8, place: 1 })).toBeCloseTo(40.4, 1); expect(f('fall', null, { mass: 80, area: 0.8, place: 0 })).toBe(Infinity);
+    expect([f('fall', 'accel', { mass: 40, area: 6, place: 0 }), f('fall', 'accel', { mass: 120, area: 0.4, place: 0 })]).toEqual([1.6, 1.6]);
     expect(f('ripple', null, { speed: 20, freq: 4 })).toBe(5); expect(f('ripple', 'shallow', { speed: 20, freq: 4 })).toBeCloseTo(3, 9);
   });
   it('Newton\'s cannon agrees with following the ball step by step', () => {

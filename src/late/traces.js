@@ -15,7 +15,7 @@ export const TRACES = {
   sound: { name: 'Air pressure beside the loudspeaker', unit: 'relative', f: (p, t) => [-p.amp * Math.cos(0.6 * PI * p.freq * t), 0] },
   orbit: { name: 'Position of the planet from side to side', unit: 'relative', f: (p, t) => [p.radius * Math.cos(0.7 * p.speed * t * Math.pow(p.radius, -1.5)), 0] },
   induction: { name: 'Induced voltage', unit: 'relative', f: (p, t) => [p.speed * p.field * Math.cos(0.9 * p.speed * t), 0] },
-  fall: { name: 'Speed of the skydiver', unit: 'm/s', f: (p, t) => { const [u, n] = loop(t * 2, 24), v = Math.sqrt(2 * p.mass * 9.8 / (1.2 * p.area)); return [v * Math.tanh(9.8 * Math.min(20, u) / v), n]; } },
+  fall: { name: 'Speed of the skydiver', unit: 'm/s', f: (p, t) => { const [u, n] = loop(t * 2, 24); if (p.place === 0) return [1.6 * Math.min(20, u), n]; const v = Math.sqrt(2 * p.mass * 9.8 / (1.2 * p.area)); return [v * Math.tanh(9.8 * Math.min(20, u) / v), n]; } },
   spring: { name: 'Extension of the spring', unit: 'cm', f: (p, t) => { const [u, n] = loop(t, 6.5), q = Math.max(0, Math.min(1, (u - 0.2) / 1.8)); return [100 * p.load / p.k * q * q * (3 - 2 * q), n]; } },
   slope: { name: 'Speed of the block', unit: 'm/s', f: (p, t) => { const a = slopeOf(p).acc; if (!a) return [0, 0]; const T = slideTime(a), [u, n] = loop(t, T + 1.4); return [u > T ? null : a * u, n]; } },
   string: { name: 'Position of the ball from side to side', unit: 'm', f: (p, t) => [p.string ? p.radius * Math.cos(p.speed / p.radius * t) : null, 0] },

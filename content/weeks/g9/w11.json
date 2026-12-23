@@ -197,98 +197,7 @@
     },
     {
       "heading": "Closing speeds and overtaking",
-      "text": "When two objects move towards each other, the gap shrinks at the **sum** of their speeds: two trains at 25 m/s and 15 m/s approach at 40 m/s, which is why head-on crashes are so violent. When one overtakes another going the same way, the gap closes at the **difference**. In both cases, the time is the gap divided by the relative speed.",
-      "figure": {
-        "type": "diagram",
-        "view": [
-          -1,
-          -1.0,
-          26,
-          3.8
-        ],
-        "items": [
-          {
-            "line": [
-              [
-                -1,
-                0.6
-              ],
-              [
-                26,
-                0.6
-              ]
-            ],
-            "c": 4,
-            "w": 1.4
-          },
-          {
-            "box": [
-              0,
-              0.62,
-              5,
-              1.05
-            ],
-            "c": 1,
-            "fill": true,
-            "label": "train 1"
-          },
-          {
-            "arrow": [
-              [
-                0.5,
-                2.5
-              ],
-              [
-                6,
-                2.5
-              ]
-            ],
-            "c": 1,
-            "label": "25 m/s",
-            "at": "mid"
-          },
-          {
-            "box": [
-              20,
-              0.62,
-              5,
-              1.05
-            ],
-            "c": 2,
-            "fill": true,
-            "label": "train 2"
-          },
-          {
-            "arrow": [
-              [
-                24.5,
-                2.5
-              ],
-              [
-                19,
-                2.5
-              ]
-            ],
-            "c": 2,
-            "label": "15 m/s",
-            "at": "mid",
-            "side": "right"
-          },
-          {
-            "text": "the gap closes at 25 + 15 = 40 m/s",
-            "at": [
-              12.5,
-              -0.55
-            ],
-            "c": 3
-          }
-        ],
-        "alt": "Two trains on one line heading towards each other: train 1 at 25 m/s from the left and train 2 at 15 m/s from the right; the gap closes at 40 m/s.",
-        "stretch": true,
-        "caption": "Opposite directions: the speeds add.",
-        "w": 340,
-        "h": 110
-      }
+      "text": "When two objects move towards each other, the gap shrinks at the **sum** of their speeds: two trains at 25 m/s and 15 m/s approach at 40 m/s, which is why head-on crashes are so violent. When one overtakes another going the same way, the gap closes at the **difference**. In both cases, the time is the gap divided by the relative speed."
     },
     {
       "heading": "Two views of one scene",
@@ -566,7 +475,237 @@
     },
     {
       "heading": "Choosing a frame",
-      "text": "Any frame moving at a steady velocity gives correct answers, so pick the one that makes the problem easiest. To find when a car catches a lorry, sit in the lorry's frame: the lorry is at rest and the car creeps up at the difference of their speeds. Drop a ball in a smoothly moving train and, in the train's frame, it simply falls straight down, just as it would on the platform."
+      "text": "Any frame moving at a steady velocity gives correct answers, so pick the one that makes the problem easiest. To find when a car catches a lorry, sit in the lorry's frame: the lorry is at rest and the car creeps up at the difference of their speeds. Drop a ball in a smoothly moving train and, in the train's frame, it simply falls straight down, just as it would on the platform. Rain shows the same thing. It falls straight down past a parked car, but from a moving car it comes at you from the front, and the faster you drive, the more its streaks lean.",
+      "explore": {
+        "params": [
+          {
+            "id": "v",
+            "label": "Speed of the car",
+            "min": 0,
+            "max": 20,
+            "step": 2,
+            "value": 10,
+            "unit": "m/s"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -14,
+            -2.8,
+            14,
+            10.4
+          ],
+          "items": [
+            {
+              "box": [
+                -13,
+                0,
+                26,
+                9.6
+              ],
+              "c": 4
+            },
+            {
+              "line": [
+                [
+                  "=-9.6+v*0.12",
+                  8.6
+                ],
+                [
+                  "=-9.6-v*0.12",
+                  6.6
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=-3.6+v*0.12",
+                  8.6
+                ],
+                [
+                  "=-3.6-v*0.12",
+                  6.6
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=2.4+v*0.12",
+                  8.6
+                ],
+                [
+                  "=2.4-v*0.12",
+                  6.6
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=8.4+v*0.12",
+                  8.6
+                ],
+                [
+                  "=8.4-v*0.12",
+                  6.6
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=-6.6+v*0.12",
+                  5.8
+                ],
+                [
+                  "=-6.6-v*0.12",
+                  3.8
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=-0.6+v*0.12",
+                  5.8
+                ],
+                [
+                  "=-0.6-v*0.12",
+                  3.8
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=5.4+v*0.12",
+                  5.8
+                ],
+                [
+                  "=5.4-v*0.12",
+                  3.8
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=-9.6+v*0.12",
+                  3
+                ],
+                [
+                  "=-9.6-v*0.12",
+                  1
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=-3.6+v*0.12",
+                  3
+                ],
+                [
+                  "=-3.6-v*0.12",
+                  1
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=2.4+v*0.12",
+                  3
+                ],
+                [
+                  "=2.4-v*0.12",
+                  1
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "line": [
+                [
+                  "=8.4+v*0.12",
+                  3
+                ],
+                [
+                  "=8.4-v*0.12",
+                  1
+                ]
+              ],
+              "c": 1,
+              "w": 2
+            },
+            {
+              "text": "the car moves this way",
+              "at": [
+                1.6,
+                -1.7
+              ],
+              "anchor": "end"
+            },
+            {
+              "arrow": [
+                [
+                  2.6,
+                  -1.6
+                ],
+                [
+                  9,
+                  -1.6
+                ]
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "Rain streaks seen through the side window of a car moving to the right. Parked, the streaks are upright; the faster the car, the more they lean, their tops towards the front.",
+          "w": 330,
+          "h": 170
+        },
+        "readout": [
+          {
+            "label": "Rain's speed across the window:",
+            "expr": "v",
+            "unit": "m/s backwards"
+          },
+          {
+            "label": "Rain's speed downwards:",
+            "expr": "8",
+            "unit": "m/s"
+          },
+          {
+            "label": "Speed of the rain seen from the car:",
+            "expr": "sqrt(8^2+v^2)",
+            "unit": "m/s"
+          }
+        ],
+        "title": "Rain on the side window",
+        "text": "The rain falls straight down at 8 m/s. Park the car first, then drive faster."
+      }
     },
     {
       "heading": "Accelerating frames and pseudo force",

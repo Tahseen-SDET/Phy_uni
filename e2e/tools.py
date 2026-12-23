@@ -80,6 +80,14 @@ with sync_playwright() as pw:
     pg.click('[data-tool="notebook"]'); pg.wait_for_timeout(300)
     check(pg.evaluate("[state.view,PU.labsTab]") == ['labs', 'notebook'] and 'Ball on a string' in pg.inner_text('#view-labs'), 'the table opens in the data notebook')
 
+    # ---- a switch flipped before the check doesn't spoil the comparison ----
+    pg.evaluate("PU.store.update(d=>{d.predictions=[]});state.params={};jump(8,3,'class')"); pg.wait_for_timeout(300)
+    if pg.locator('[data-pu-pagain]').count(): pg.click('[data-pu-pagain]')
+    if pg.locator('[data-pu-pchoice]').count(): pg.click('[data-pu-pchoice="up"]'); pg.click('[data-pu-plock]')
+    put('speed', 4); put('string', 0); pg.click('[data-pu-pcheck]'); pg.wait_for_timeout(200); t = pg.inner_text('.pu-predict')
+    check('went from 2 to 8 N' in t and 'it increased' in t, 'with the string cut, the check still compares the two speeds with the string whole')
+    put('string', 1)
+
     # ---- time: slow motion, steps, the graph against time ----
     pg.evaluate("jump(8,3,'class')"); pg.wait_for_timeout(300)
     pg.click('[data-tool="slow"]'); pg.locator('#simCanvas').scroll_into_view_if_needed(); pg.wait_for_timeout(400); t0, w0 = pg.evaluate("[state.time,performance.now()]"); pg.wait_for_timeout(1200); t1, w1 = pg.evaluate("[state.time,performance.now()]")

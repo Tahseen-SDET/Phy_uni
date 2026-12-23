@@ -233,7 +233,7 @@ W36 = pack2(36, sim="fall", covers=["meth.report"], prereq=["prac.investigation"
     "A skydiver faces the air with the same area, 0.8 m², each time. You will make the mass three times as big, from 40 kg to 120 kg. It is like stacking three cake cases instead of one.",
     "More weight needs more air resistance to balance it, and air resistance grows with speed, so the terminal velocity goes up, from 28.6 to 49.5 m/s. But it isn't three times as big, only about 1.7 times. Its *square* is three times as big. That is why a graph of $v^2$ against mass, or against the number of cases, is a straight line.",
     look="A skydiver falls through air. The orange arrow is her weight and the teal arrow is the air resistance. The dashed line on the graph marks the terminal velocity, where the two are equal.",
-    frm=40, to=120,
+    frm=40, to=120, show=["mass", "area"],
     caption="Three times the mass gives three times v², so only about 1.7 times the speed."),
   inv=INV("Your term investigation. The worked project: how does the number of stacked cake cases affect how fast they fall?",
           "Number of paper cake cases stacked together: 1 to 5", "Steady falling speed (m/s): 1.00 m ÷ the time for the last metre",

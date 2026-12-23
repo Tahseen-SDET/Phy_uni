@@ -275,7 +275,7 @@ W15 = pack2(15, sim="fall", covers=["grav.orbits", "kin.freefall", "dyn.terminal
       "Equal to its weight.")],
   prediction=PRED("area",
     "A skydiver has a mass of 80 kg. You will change the area facing the air from 0.8 m², when she falls flat, to 3.2 m², when she opens a small slowing parachute.",
-    "Her weight, 784 N, doesn't change, so at terminal velocity the air resistance must be 784 N both times. With four times the area the air can push that hard at a lower speed. Air resistance goes with the square of the speed, so the terminal velocity halves, from 40.4 to 20.2 m/s.",
+    "Her weight, 784 N, doesn't change, so at terminal velocity the air resistance must be 784 N both times. With four times the area the air can push that hard at a lower speed. Air resistance goes with the square of the speed, so the terminal velocity halves, from 40.4 to 20.2 m/s. Now switch Place to the Moon: there is no air to balance her weight, so her speed never levels off, whatever her mass or area.",
     look="On the left, the orange arrow is the skydiver's weight and the teal arrow is the air resistance on her. The purple curve on the right is her speed; the dashed grey line shows a fall with no air.",
     frm=0.8, to=3.2,
     caption="A bigger area lets air resistance balance the weight at a lower speed.",
