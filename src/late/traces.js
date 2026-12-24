@@ -5,6 +5,7 @@ import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './
 import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
 import { netAt, crash, crashAt, kickback, throwAt } from './scenes8.js';
+import { liquidP, sinkAt, pumpAt, airAt, column, climbAt, dipped, lowerAt } from './scenes9.js';
 
 const loop = (t, T) => [t % T, Math.floor(t / T)];
 const PI = Math.PI;
@@ -37,6 +38,10 @@ export const TRACES = {
   impulse: { name: 'Speed of the ball', unit: 'm/s', f: (p, t) => { const s = netAt(p, t); return [s.v, s.run]; } },
   collide: { name: 'Velocity of trolley 2', unit: 'm/s', f: (p, t) => { const c = crash(p), s = crashAt(p, t); return [s.after ? c.v2 : p.u2, s.run]; }, jumps: true },
   recoil: { name: 'Speed of the skater', unit: 'm/s', f: (p, t) => { const s = throwAt(t); return [s.thrown ? kickback(p) : 0, s.run]; }, jumps: true },
+  pressure: { name: 'Pressure at the gauge', unit: 'kPa', f: (p, t) => { const s = sinkAt(t || 0.001); return [liquidP(p) * s.q, s.run]; } },
+  press: { name: 'Distance the small piston has moved', unit: 'cm', f: (p, t) => { const s = pumpAt(t || 0.001); return [20 * s.q, s.run]; } },
+  barometer: { name: 'Height of the mercury column', unit: 'cm', f: (p, t) => { const s = climbAt(t || 0.001); return [column(airAt(p.sea, p.height * s.q)), s.run]; } },
+  dip: { name: 'Reading of the balance', unit: 'N', f: (p, t) => { const s = lowerAt(t || 0.001); return [dipped({ ...p, depth: p.depth * s.q }).read, s.run]; } },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.

@@ -15,7 +15,7 @@ const BASE = {
   '°': [Math.PI / 180, D()], deg: [Math.PI / 180, D()], rad: [1, D()], '%': [0.01, D()],
   '°C': [1, D(0, 0, 0, 0, 1), 273.15], degC: [1, D(0, 0, 0, 0, 1), 273.15]
 };
-const PREFIX = { p: 1e-12, n: 1e-9, µ: 1e-6, u: 1e-6, μ: 1e-6, m: 1e-3, c: 1e-2, k: 1e3, M: 1e6, G: 1e9 };
+const PREFIX = { p: 1e-12, n: 1e-9, µ: 1e-6, u: 1e-6, μ: 1e-6, m: 1e-3, c: 1e-2, h: 1e2, k: 1e3, M: 1e6, G: 1e9 };
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 
 function lookup(sym) {
@@ -53,6 +53,19 @@ export function parseUnit(str) {
   return { factor, dims, offset: 0 };
 }
 
+// How a unit is shown: m/s^2 as m/s², cm^3 as cm³.
+const UP = Object.fromEntries(Object.entries(SUP).map(([a, b]) => [b, a]));
+export const showUnit = u => String(u || '').replace(/\^(-?\d+)/g, (m, d) => [...d].map(c => UP[c]).join(''));
+// A column of a table is shown with the same number of decimals all the way down (0.1 beside 0.15 becomes 0.10), unless
+// its values differ too much in size for that. Words and whole numbers stay as they are.
+export function evenDecimals(rows) {
+  const places = v => (/^-?\d+\.(\d+)$/.exec(String(v)) || ['', ''])[1].length;
+  const cols = (rows[0] || []).map((_, j) => {
+    const col = rows.map(r => r[j]).filter(v => typeof v === 'number' && v !== 0).map(Math.abs), n = Math.max(0, ...rows.map(r => typeof r[j] === 'number' ? places(r[j]) : 0));
+    return n && n <= 4 && Math.max(...col) <= 10 * Math.min(...col) ? n : 0;
+  });
+  return rows.map(r => r.map((v, j) => typeof v === 'number' && cols[j] ? v.toFixed(cols[j]) : v));
+}
 export const sameDims = (a, b) => a.dims.every((d, i) => Math.abs(d - b.dims[i]) < 1e-9);
 
 // Split learner input like "36 m", "3.6e1m", "12.5 m/s²", "-4", "2,500 J" into {value, unit}.

@@ -1,0 +1,4540 @@
+{
+  "id": "g9-x1",
+  "year": "g9",
+  "week": 201,
+  "title": "Density",
+  "unit": "Fluids",
+  "code": "X1",
+  "sim": "buoyancy",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "fl.density"
+  ],
+  "prerequisites": [
+    "math.ratio",
+    "meth.units"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can use $\\rho = m/V$ to find density, mass or volume, and convert between g/cm³ and kg/m³."
+    },
+    {
+      "id": "o2",
+      "text": "I can measure the density of a block, a stone and a liquid."
+    },
+    {
+      "id": "o3",
+      "text": "I can find a density from a graph of mass against volume."
+    },
+    {
+      "id": "o4",
+      "text": "I can use densities to say what floats on what."
+    }
+  ],
+  "hook": {
+    "question": "A king gives a goldsmith 1000 g of pure gold and gets back a crown that weighs exactly 1000 g. He suspects that some of the gold was swapped for cheaper silver. How could he find out without damaging the crown?",
+    "reveal": "Weigh it, then find its volume by lowering it into water. 1000 g of pure gold fills only 52 cm³. Silver takes up almost twice as much room for the same mass, so a crown with silver in it pushes the water up further. The story is told of Archimedes, over 2200 years ago. By the end of the week you could do it yourself.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              170,
+              8
+            ],
+            [
+              170,
+              146
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              84,
+              146
+            ],
+            [
+              256,
+              146
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              84,
+              146
+            ],
+            [
+              50,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 1.6
+        },
+        {
+          "line": [
+            [
+              84,
+              146
+            ],
+            [
+              118,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 1.6
+        },
+        {
+          "line": [
+            [
+              256,
+              146
+            ],
+            [
+              222,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 1.6
+        },
+        {
+          "line": [
+            [
+              256,
+              146
+            ],
+            [
+              290,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 1.6
+        },
+        {
+          "line": [
+            [
+              44,
+              74
+            ],
+            [
+              124,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              216,
+              74
+            ],
+            [
+              296,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "area": [
+            [
+              60.599999999999994,
+              77.0
+            ],
+            [
+              55.2,
+              107.6
+            ],
+            [
+              68.7,
+              93.2
+            ],
+            [
+              84.0,
+              113.0
+            ],
+            [
+              99.3,
+              93.2
+            ],
+            [
+              112.8,
+              107.6
+            ],
+            [
+              107.4,
+              77.0
+            ],
+            [
+              60.599999999999994,
+              77.0
+            ]
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              60.599999999999994,
+              77.0
+            ],
+            [
+              55.2,
+              107.6
+            ],
+            [
+              68.7,
+              93.2
+            ],
+            [
+              84.0,
+              113.0
+            ],
+            [
+              99.3,
+              93.2
+            ],
+            [
+              112.8,
+              107.6
+            ],
+            [
+              107.4,
+              77.0
+            ],
+            [
+              60.599999999999994,
+              77.0
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "circle": [
+            55.2,
+            110.30000000000001,
+            2.7
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            84.0,
+            115.7,
+            2.7
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            112.8,
+            110.30000000000001,
+            2.7
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              61.5,
+              83.3
+            ],
+            [
+              106.5,
+              83.3
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "box": [
+            226,
+            77,
+            28,
+            14
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            256,
+            77,
+            28,
+            14
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            241,
+            91,
+            28,
+            14
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "the crown",
+          "at": [
+            84,
+            50
+          ],
+          "c": 2
+        },
+        {
+          "text": "1000 g of pure gold",
+          "at": [
+            256,
+            50
+          ],
+          "c": 2
+        },
+        {
+          "text": "?",
+          "at": [
+            84,
+            124
+          ],
+          "c": 2,
+          "size": 18
+        }
+      ],
+      "alt": "A crown on one side of a balance and three small gold bars on the other. The balance is level: both have a mass of 1000 grams.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "coreIdea": "**Density** is the mass of each unit of volume: $\\rho = m/V$. It belongs to the material, not to the object: a gold ring and a gold bar have the same density. Water has a density of 1.0 g/cm³, which is 1000 kg/m³. On a graph of mass against volume, the density is the gradient. An object floats in a liquid that is denser than the object, and sinks in one that is less dense.",
+  "explanation": [
+    "Density $\\rho = m/V$: the mass of each unit of volume. It belongs to the material.",
+    "1 g/cm³ = 1000 kg/m³. Water is 1.0 g/cm³.",
+    "Volume: length × width × height for a block, the rise in water level for a stone.",
+    "For a liquid, take away the mass of the empty container.",
+    "On a graph of mass against volume, the gradient is the density.",
+    "Less dense than the liquid: it floats. Denser: it sinks."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\rho = \\dfrac{m}{V}",
+      "meaning": "Density: mass ÷ volume, in g/cm³ or kg/m³."
+    },
+    {
+      "tex": "m = \\rho V",
+      "meaning": "Mass from density and volume."
+    },
+    {
+      "tex": "V = \\dfrac{m}{\\rho}",
+      "meaning": "Volume from mass and density."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Heavy objects are always dense.",
+      "whyWrong": "Density compares mass with volume. A tree trunk is much heavier than a nail, but wood is less dense than iron, so the trunk floats and the nail sinks."
+    },
+    {
+      "id": "m2",
+      "claim": "Cutting an object in half halves its density.",
+      "whyWrong": "Half of the object has half of the mass **and** half of the volume. The ratio stays the same, because it belongs to the material."
+    },
+    {
+      "id": "m3",
+      "claim": "A thick, slow liquid must be denser than a runny one.",
+      "whyWrong": "Thickness (viscosity) is about how easily a liquid flows. Oil flows more slowly than water, yet it is less dense and floats on it."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "The same size, a different mass",
+      "text": "Hold a cube of wood in one hand and an equal cube of iron in the other. The iron is about ten times as heavy. The mass of each unit of volume is called the **density** of the material: $\\rho = m/V$. (The symbol is the Greek letter rho.) Each cube below is 1 cm³, so its mass in grams is its density in g/cm³. Density belongs to the **material**, not to the object. Cut a gold bar in half, and each half has half of the mass and half of the volume, so its density is the same. A whole tree weighs far more than a nail, yet wood is less dense than iron.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          96
+        ],
+        "items": [
+          {
+            "box": [
+              14,
+              32,
+              44,
+              44
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                14,
+                76
+              ],
+              [
+                23,
+                85
+              ],
+              [
+                67,
+                85
+              ],
+              [
+                58,
+                76
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                67,
+                85
+              ],
+              [
+                67,
+                41
+              ],
+              [
+                58,
+                32
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "0.24 g",
+            "at": [
+              36.0,
+              50.0
+            ],
+            "c": 3
+          },
+          {
+            "text": "cork",
+            "at": [
+              40.0,
+              15
+            ],
+            "c": 3
+          },
+          {
+            "box": [
+              96,
+              32,
+              44,
+              44
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                96,
+                76
+              ],
+              [
+                105,
+                85
+              ],
+              [
+                149,
+                85
+              ],
+              [
+                140,
+                76
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                149,
+                85
+              ],
+              [
+                149,
+                41
+              ],
+              [
+                140,
+                32
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "text": "1.0 g",
+            "at": [
+              118.0,
+              50.0
+            ],
+            "c": 1
+          },
+          {
+            "text": "water",
+            "at": [
+              122.0,
+              15
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              178,
+              32,
+              44,
+              44
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                178,
+                76
+              ],
+              [
+                187,
+                85
+              ],
+              [
+                231,
+                85
+              ],
+              [
+                222,
+                76
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                231,
+                85
+              ],
+              [
+                231,
+                41
+              ],
+              [
+                222,
+                32
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "7.9 g",
+            "at": [
+              200.0,
+              50.0
+            ],
+            "c": 4
+          },
+          {
+            "text": "iron",
+            "at": [
+              204.0,
+              15
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              260,
+              32,
+              44,
+              44
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                260,
+                76
+              ],
+              [
+                269,
+                85
+              ],
+              [
+                313,
+                85
+              ],
+              [
+                304,
+                76
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                313,
+                85
+              ],
+              [
+                313,
+                41
+              ],
+              [
+                304,
+                32
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "19.3 g",
+            "at": [
+              282.0,
+              50.0
+            ],
+            "c": 2
+          },
+          {
+            "text": "gold",
+            "at": [
+              286.0,
+              15
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Four cubes of the same size, one cubic centimetre each: cork 0.24 grams, water 1.0 gram, iron 7.9 grams and gold 19.3 grams.",
+        "caption": "One cubic centimetre of each.",
+        "w": 360,
+        "h": 116
+      }
+    },
+    {
+      "heading": "Two units for one density",
+      "text": "In a laboratory, grams and cm³ are handy. The SI unit is the kilogram per cubic metre. A cubic metre is a big box: $100 \\times 100 \\times 100 = 1\\,000\\,000$ cm³. Filled with water, it holds a million grams, which is 1000 kg. So **1 g/cm³ = 1000 kg/m³**. Iron is 7.9 g/cm³ or 7900 kg/m³, and the air around you is only about 1.2 kg/m³."
+    },
+    {
+      "heading": "How to measure it",
+      "text": "Weigh the object, then find its volume. For a **regular block**, multiply length × width × height. For a **stone**, lower it on a thread into water in a measuring cylinder: the level rises by the volume of the stone. For a **liquid**, weigh an empty cylinder, pour in the liquid, read its volume and weigh again. The difference between the two masses belongs to the liquid. Water curves up at the glass, so read the bottom of the curve, with your eye level with it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          370,
+          178
+        ],
+        "items": [
+          {
+            "box": [
+              70,
+              8,
+              44,
+              52.0
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                70,
+                152
+              ],
+              [
+                70,
+                8
+              ],
+              [
+                114,
+                8
+              ],
+              [
+                114,
+                152
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                68,
+                4
+              ],
+              [
+                116,
+                4
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                70,
+                8.0
+              ],
+              [
+                81,
+                8.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "0",
+            "at": [
+              64,
+              3.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                70,
+                34.0
+              ],
+              [
+                81,
+                34.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "20",
+            "at": [
+              64,
+              29.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                70,
+                60.0
+              ],
+              [
+                81,
+                60.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "40",
+            "at": [
+              64,
+              55.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                70,
+                86.0
+              ],
+              [
+                81,
+                86.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "60",
+            "at": [
+              64,
+              81.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                70,
+                112.0
+              ],
+              [
+                81,
+                112.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "80",
+            "at": [
+              64,
+              107.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                70,
+                138.0
+              ],
+              [
+                81,
+                138.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "100",
+            "at": [
+              64,
+              133.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "cm³",
+            "at": [
+              64,
+              150
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "box": [
+              256,
+              8,
+              44,
+              84.5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                256,
+                152
+              ],
+              [
+                256,
+                8
+              ],
+              [
+                300,
+                8
+              ],
+              [
+                300,
+                152
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                254,
+                4
+              ],
+              [
+                302,
+                4
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                256,
+                8.0
+              ],
+              [
+                267,
+                8.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "0",
+            "at": [
+              250,
+              3.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                256,
+                34.0
+              ],
+              [
+                267,
+                34.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "20",
+            "at": [
+              250,
+              29.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                256,
+                60.0
+              ],
+              [
+                267,
+                60.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "40",
+            "at": [
+              250,
+              55.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                256,
+                86.0
+              ],
+              [
+                267,
+                86.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "60",
+            "at": [
+              250,
+              81.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                256,
+                112.0
+              ],
+              [
+                267,
+                112.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "80",
+            "at": [
+              250,
+              107.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                256,
+                138.0
+              ],
+              [
+                267,
+                138.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "100",
+            "at": [
+              250,
+              133.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "cm³",
+            "at": [
+              250,
+              150
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "circle": [
+              278,
+              34,
+              17
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                278,
+                51
+              ],
+              [
+                278,
+                172
+              ]
+            ],
+            "c": 2,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                114,
+                60
+              ],
+              [
+                226,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                144,
+                60
+              ],
+              [
+                144,
+                91
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "up 25 cm³",
+            "at": [
+              152,
+              70
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                134,
+                92.5
+              ],
+              [
+                226,
+                92.5
+              ]
+            ],
+            "c": 1,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "text": "the stone",
+            "at": [
+              308,
+              28
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Two measuring cylinders. The first holds 40 cubic centimetres of water. In the second a stone hangs under the water and the level has risen to 65.",
+        "caption": "The rise, 25 cm³, is the volume of the stone.",
+        "w": 390,
+        "h": 198
+      }
+    },
+    {
+      "heading": "Density is a gradient",
+      "text": "Weigh several lumps of the same material and plot mass against volume. The points lie on a straight line through the origin, because twice the volume has twice the mass. The gradient, mass ÷ volume, is the density. A denser material gives a steeper line. Move the slider and compare with water.",
+      "explore": {
+        "params": [
+          {
+            "id": "d",
+            "label": "Density of the material",
+            "min": 0.5,
+            "max": 8,
+            "step": 0.1,
+            "value": 2.7,
+            "unit": "g/cm³"
+          },
+          {
+            "id": "v",
+            "label": "Volume of the lump",
+            "min": 5,
+            "max": 50,
+            "step": 5,
+            "value": 20,
+            "unit": "cm³"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "label": "volume (cm³)",
+            "step": 10
+          },
+          "y": {
+            "min": 0,
+            "max": 200,
+            "label": "mass (g)",
+            "step": 50
+          },
+          "items": [
+            {
+              "curve": "x",
+              "c": 4,
+              "dash": true
+            },
+            {
+              "text": "water",
+              "at": [
+                48,
+                60
+              ],
+              "c": 4,
+              "anchor": "end"
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=min(50,200/d)",
+                  "=min(200,50*d)"
+                ]
+              ],
+              "c": 1,
+              "w": 3
+            },
+            {
+              "dot": [
+                "=min(v,200/d)",
+                "=min(200,d*v)"
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "A graph of mass against volume: a straight line through the origin whose steepness is the density, beside a dashed line for water.",
+          "w": 340,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Mass of the lump",
+            "expr": "d*v",
+            "unit": "g"
+          },
+          {
+            "label": "Gradient",
+            "expr": "d",
+            "unit": "g/cm³"
+          }
+        ],
+        "title": "Steeper means denser",
+        "text": "Which setting puts your line exactly on the dashed one? What would a lump on that line do in water?"
+      }
+    },
+    {
+      "heading": "What floats on what",
+      "text": "Compare densities. If the object is **less dense** than the liquid, it floats; if it is **denser**, it sinks. Ice (0.92 g/cm³) floats in water; a brick (1.9) sinks. Liquids that don't mix sort themselves the same way, with the least dense on top. Cooking oil is thicker than water, but it is less dense, so it floats. Thickness has nothing to do with density. For a hollow object, such as a boat, use the density of the whole thing, air and all. X4, Floating and sinking, explains **why** the rule works.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "box": [
+              120,
+              0,
+              90,
+              46
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                120,
+                140
+              ],
+              [
+                120,
+                0
+              ],
+              [
+                210,
+                0
+              ],
+              [
+                210,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              120,
+              46,
+              90,
+              42
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              120,
+              88,
+              90,
+              36
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "honey 1.4",
+            "at": [
+              220,
+              18
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "water 1.0",
+            "at": [
+              220,
+              62
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "oil 0.92",
+            "at": [
+              220,
+              102
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "circle": [
+              140,
+              9,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "steel ball 7.9",
+            "at": [
+              110,
+              6
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "box": [
+              156,
+              38,
+              16,
+              16
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "plastic brick 1.05",
+            "at": [
+              110,
+              42
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "circle": [
+              192,
+              124,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "cork 0.24",
+            "at": [
+              110,
+              120
+            ],
+            "c": 2,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                114,
+                124
+              ],
+              [
+                180,
+                124
+              ]
+            ],
+            "c": 2,
+            "w": 1.2,
+            "dash": true
+          }
+        ],
+        "alt": "A tall glass with three layers: honey at the bottom, water in the middle and oil on top. A steel ball rests at the bottom, a plastic brick rests on the honey, and a cork floats on the oil.",
+        "caption": "Everything stops at the first layer that is denser than it is (g/cm³).",
+        "w": 360,
+        "h": 170
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Which metal is it?",
+      "situation": "A metal block measures 6.0 cm × 4.0 cm × 2.5 cm and has a mass of 162 g. Find its density in g/cm³ and in kg/m³. The metal is steel (7.9 g/cm³), brass (8.5) or aluminium (2.7). Which?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the volume, divide the mass by it, then compare with the list."
+        },
+        {
+          "kind": "draw",
+          "text": "Sketch the block with its three lengths.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              104
+            ],
+            "items": [
+              {
+                "box": [
+                  110,
+                  14,
+                  120,
+                  50
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    110,
+                    64
+                  ],
+                  [
+                    142,
+                    84
+                  ],
+                  [
+                    262,
+                    84
+                  ],
+                  [
+                    230,
+                    64
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              },
+              {
+                "line": [
+                  [
+                    262,
+                    84
+                  ],
+                  [
+                    262,
+                    34
+                  ],
+                  [
+                    230,
+                    14
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              },
+              {
+                "text": "6.0 cm",
+                "at": [
+                  170,
+                  0
+                ],
+                "c": 4
+              },
+              {
+                "text": "2.5 cm",
+                "at": [
+                  102,
+                  36
+                ],
+                "c": 4,
+                "anchor": "end"
+              },
+              {
+                "text": "4.0 cm",
+                "at": [
+                  256,
+                  12
+                ],
+                "c": 4,
+                "anchor": "start"
+              },
+              {
+                "text": "162 g",
+                "at": [
+                  170,
+                  34
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A rectangular block labelled 6.0, 4.0 and 2.5 centimetres, with a mass of 162 grams.",
+            "w": 360,
+            "h": 124
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "$V = 6.0 \\times 4.0 \\times 2.5 = 60$ cm³. $\\rho = 162/60 = 2.7$ g/cm³ $= 2700$ kg/m³."
+        },
+        {
+          "kind": "check",
+          "text": "The block is 2.7 times as heavy as the same volume of water: light for a metal, and exactly right for aluminium."
+        }
+      ],
+      "answer": "2.7 g/cm³ (2700 kg/m³): aluminium",
+      "commonSlip": "Adding the three lengths instead of multiplying them."
+    },
+    {
+      "title": "Will the oil float?",
+      "situation": "An empty measuring cylinder has a mass of 95 g. With 80 cm³ of mustard oil in it, the mass is 168 g. Find the density of the oil. Will it float on water?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Take away the cylinder's mass to get the oil alone, then divide by the oil's volume."
+        },
+        {
+          "kind": "choose",
+          "text": "Mass of the oil $= 168 - 95 = 73$ g."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\rho = 73/80 = 0.91$ g/cm³. This is less than water's 1.0 g/cm³, so the oil floats on water."
+        },
+        {
+          "kind": "check",
+          "text": "Without taking away the 95 g you would get 2.1 g/cm³, denser than most stones. No oil is like that."
+        }
+      ],
+      "answer": "0.91 g/cm³: it floats on water",
+      "commonSlip": "Forgetting the mass of the empty container."
+    },
+    {
+      "title": "A lorry load of sand",
+      "situation": "Dry sand has a density of 1600 kg/m³. A lorry may carry at most 9.0 tonnes. What volume of sand can it take? The lorry's box measures 4.0 m × 2.0 m × 1.0 m: may it be filled to the top?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Turn the greatest mass into a volume, then compare it with the volume of the box."
+        },
+        {
+          "kind": "choose",
+          "text": "9.0 tonnes = 9000 kg, and $V = m/\\rho$."
+        },
+        {
+          "kind": "solve",
+          "text": "$V = 9000/1600 = 5.6$ m³. The box holds $4.0 \\times 2.0 \\times 1.0 = 8.0$ m³."
+        },
+        {
+          "kind": "check",
+          "text": "A full box would hold $1600 \\times 8.0 = 12\\,800$ kg, nearly 13 tonnes: too much. Fill it about two thirds of the way."
+        }
+      ],
+      "answer": "5.6 m³; it must not be filled to the top",
+      "commonSlip": "Using $\\rho \\times m$ for the volume."
+    },
+    {
+      "title": "The king's crown",
+      "situation": "The goldsmith's crown has a mass of 1000 g. When it is lowered into a full jar, 58 cm³ of water spills out. Pure gold has a density of 19.3 g/cm³ and silver 10.5 g/cm³. Is the crown pure gold?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The water that spills out shows the crown's volume. Find its density and compare it with gold's."
+        },
+        {
+          "kind": "choose",
+          "text": "$m = 1000$ g and $V = 58$ cm³."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\rho = 1000/58 = 17.2$ g/cm³."
+        },
+        {
+          "kind": "solve",
+          "text": "This is less than 19.3 g/cm³ and more than 10.5 g/cm³, so the crown is a mixture: gold with some silver in it."
+        },
+        {
+          "kind": "check",
+          "text": "Pure gold would have pushed out only $1000/19.3 = 52$ cm³. The extra 6 cm³ gives the goldsmith away."
+        }
+      ],
+      "answer": "No: 17.2 g/cm³ is too little for pure gold",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x1-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "fl.density",
+          "outcome": "o2",
+          "prompt": "Now find the density of the crown.",
+          "answer": {
+            "value": 17.2,
+            "unit": "g/cm^3",
+            "tolerance": 0.02
+          },
+          "check": "1000/58",
+          "hints": [
+            "Density = mass ÷ volume.",
+            "The spilled water has the same volume as the crown: 58 cm³.",
+            "$1000/58$.",
+            "17.2 g/cm³."
+          ],
+          "solution": "$\\rho = 1000/58 = 17.2$ g/cm³."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x1-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "A piece of copper has a mass of 448 g and a volume of 50 cm³. What is its density, in g/cm³?",
+      "answer": {
+        "value": 8.96,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "448/50",
+      "hints": [
+        "$\\rho = m/V$.",
+        "$448/50$.",
+        "8.96.",
+        "8.96 g/cm³, about 9.0."
+      ],
+      "solution": "$\\rho = 448/50 = 8.96$ g/cm³.",
+      "day": 1
+    },
+    {
+      "id": "g9-x1-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "Kerosene has a density of 0.80 g/cm³. What is that in kg/m³?",
+      "answer": {
+        "value": 800,
+        "unit": "kg/m^3",
+        "tolerance": 0.02
+      },
+      "check": "0.8*1000",
+      "hints": [
+        "1 g/cm³ = 1000 kg/m³.",
+        "Multiply by 1000.",
+        "$0.80 \\times 1000$.",
+        "800 kg/m³."
+      ],
+      "solution": "$0.80 \\times 1000 = 800$ kg/m³.",
+      "day": 1
+    },
+    {
+      "id": "g9-x1-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "Concrete has a density of 2400 kg/m³. What is the mass of a 0.50 m³ block?",
+      "answer": {
+        "value": 1200,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "2400*0.5",
+      "hints": [
+        "$m = \\rho V$.",
+        "$2400 \\times 0.50$.",
+        "1200.",
+        "1200 kg: over a tonne."
+      ],
+      "solution": "$m = 2400 \\times 0.50 = 1200$ kg.",
+      "day": 1
+    },
+    {
+      "id": "g9-x1-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "A gold bar is cut into two equal pieces. How does the density of one piece compare with that of the whole bar?",
+      "options": [
+        {
+          "text": "It is the same as before",
+          "correct": true,
+          "feedback": "Yes: half the mass and half the volume, so the same ratio."
+        },
+        {
+          "text": "It is half as big",
+          "feedback": "The mass halves, but so does the volume.",
+          "misconception": "Cutting an object in half halves its density."
+        },
+        {
+          "text": "It is twice as big",
+          "feedback": "The volume halves, but so does the mass.",
+          "misconception": "Cutting an object in half halves its density."
+        },
+        {
+          "text": "It depends on the shape",
+          "feedback": "Density depends on the material, not on the shape."
+        }
+      ],
+      "hints": [
+        "What happens to the mass of the piece?",
+        "It halves. What happens to its volume?",
+        "It halves as well.",
+        "So mass ÷ volume doesn't change."
+      ],
+      "solution": "The same: density belongs to the gold, not to the bar.",
+      "day": 1
+    },
+    {
+      "id": "g9-x1-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "A banyan tree trunk has a mass of 3000 kg and an iron nail has a mass of 5 g. Which statement is right?",
+      "options": [
+        {
+          "text": "The nail is denser, because each cm³ of it has more mass",
+          "correct": true,
+          "feedback": "Yes: iron is about 7.9 g/cm³ and wood about 0.6 g/cm³."
+        },
+        {
+          "text": "The trunk is denser, because it is so much heavier than a nail",
+          "feedback": "It is heavier because it is so much bigger. Compare equal volumes.",
+          "misconception": "Heavy objects are always dense."
+        },
+        {
+          "text": "They can't be compared, because their sizes are so different",
+          "feedback": "Density is made for this: it compares the mass of equal volumes."
+        },
+        {
+          "text": "Their densities are equal, since both of them are solids",
+          "feedback": "Solids have very different densities, from cork to gold."
+        }
+      ],
+      "hints": [
+        "What does density compare?",
+        "The mass of the same volume, such as 1 cm³.",
+        "Which weighs more: 1 cm³ of wood or 1 cm³ of iron?",
+        "Iron, so the nail is denser."
+      ],
+      "solution": "The nail: iron has far more mass in each cubic centimetre than wood.",
+      "day": 1
+    },
+    {
+      "id": "g9-x1-p6",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "You only just float in a swimming pool. Use this to estimate the volume of your own body, in litres.",
+      "answer": {
+        "value": 50,
+        "unit": "L",
+        "factor": 2
+      },
+      "hints": [
+        "If you only just float, your density is close to that of water.",
+        "Water: 1.0 kg for each litre.",
+        "So your volume in litres is about your mass in kilograms.",
+        "For a 50 kg learner, about 50 litres."
+      ],
+      "solution": "Your density is about 1.0 kg per litre, so a 50 kg learner has a volume of about 50 litres.",
+      "day": 1
+    },
+    {
+      "id": "g9-x1-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "An iron ball has a mass of 790 g and a volume of 150 cm³. Iron has a density of 7.9 g/cm³. The ball is hollow: what is the volume of the space inside?",
+      "answer": {
+        "value": 50,
+        "unit": "cm^3",
+        "tolerance": 0.02
+      },
+      "check": "150-790/7.9",
+      "hints": [
+        "How much room does 790 g of iron take up?",
+        "$V = m/\\rho = 790/7.9 = 100$ cm³.",
+        "The ball takes up 150 cm³.",
+        "$150 - 100 = 50$ cm³ is empty."
+      ],
+      "solution": "The iron fills $790/7.9 = 100$ cm³, so the hollow space is $150 - 100 = 50$ cm³.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x1-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "A wooden block measures 10 cm × 5.0 cm × 4.0 cm and has a mass of 130 g. What is its density, in g/cm³?",
+      "answer": {
+        "value": 0.65,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "130/(10*5*4)",
+      "hints": [
+        "Volume = length × width × height.",
+        "$10 \\times 5.0 \\times 4.0 = 200$ cm³.",
+        "$130/200$.",
+        "0.65 g/cm³."
+      ],
+      "solution": "$V = 200$ cm³, so $\\rho = 130/200 = 0.65$ g/cm³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x1-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "A pebble raises the water in a measuring cylinder from 60 cm³ to 78 cm³. Its mass is 48.6 g. What is its density, in g/cm³?",
+      "answer": {
+        "value": 2.7,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "48.6/(78-60)",
+      "hints": [
+        "The rise in the level is the pebble's volume.",
+        "$78 - 60 = 18$ cm³.",
+        "$48.6/18$.",
+        "2.7 g/cm³."
+      ],
+      "solution": "$V = 18$ cm³, so $\\rho = 48.6/18 = 2.7$ g/cm³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x1-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "A jug has a mass of 310 g when empty. With 250 cm³ of milk in it, the mass is 568 g. What is the density of the milk, in g/cm³?",
+      "answer": {
+        "value": 1.032,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "(568-310)/250",
+      "hints": [
+        "Find the mass of the milk alone.",
+        "$568 - 310 = 258$ g.",
+        "$258/250$.",
+        "1.03 g/cm³: a little denser than water."
+      ],
+      "solution": "$\\rho = 258/250 = 1.03$ g/cm³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x1-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "A brick measures 20 cm × 10 cm × 8.0 cm and has a mass of 3.2 kg. What is its density, in kg/m³?",
+      "answer": {
+        "value": 2000,
+        "unit": "kg/m^3",
+        "tolerance": 0.02
+      },
+      "check": "3.2/(0.2*0.1*0.08)",
+      "hints": [
+        "Put the lengths in metres first.",
+        "$0.20 \\times 0.10 \\times 0.080 = 0.0016$ m³.",
+        "$3.2/0.0016$.",
+        "2000 kg/m³."
+      ],
+      "solution": "$V = 0.0016$ m³, so $\\rho = 3.2/0.0016 = 2000$ kg/m³ (2.0 g/cm³).",
+      "day": 2
+    },
+    {
+      "id": "g9-x1-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "Rohan measures the density of salt water. Which line is wrong?",
+      "lines": [
+        "Mass of the empty beaker: 120 g.",
+        "Mass of the beaker with 200 cm³ of salt water: 342 g.",
+        "Density $= 342/200 = 1.71$ g/cm³.",
+        "So the salt water is denser than fresh water."
+      ],
+      "wrong": 2,
+      "feedback": "The 342 g includes the beaker. The salt water alone is $342 - 120 = 222$ g, so the density is $222/200 = 1.11$ g/cm³. The last line is still true, but not for this reason.",
+      "hints": [
+        "What does the balance weigh in line 2?",
+        "The beaker and the salt water together.",
+        "The mass of the salt water alone is 222 g.",
+        "Line 3: the density is $222/200 = 1.11$ g/cm³."
+      ],
+      "solution": "Line 3 uses the mass of the beaker as well. The right value is 1.11 g/cm³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x1-p13",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "Put the steps for measuring the density of a small stone in order.",
+      "items": [
+        "Dry the stone and weigh it on a balance",
+        "Half fill a measuring cylinder and read the level",
+        "Lower the stone on a thread until it is all under water",
+        "Read the new level and take away the first one",
+        "Divide the mass by the rise in the level"
+      ],
+      "hints": [
+        "Weigh the stone before it gets wet.",
+        "You need a level before and a level after.",
+        "The stone must be completely under water, with no bubbles on it.",
+        "Weigh, read, lower, read again, divide."
+      ],
+      "solution": "Weigh it dry, read the level, lower the stone, read again and subtract, then divide.",
+      "day": 2
+    },
+    {
+      "id": "g9-x1-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "A cork floats, so it is tied to a steel nut to pull it under. The water stands at 50 cm³. With the nut alone it rises to 56 cm³; with the nut and the cork together, to 81 cm³. The cork has a mass of 6.0 g. What is its density, in g/cm³?",
+      "answer": {
+        "value": 0.24,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "6/(81-56)",
+      "hints": [
+        "What made the level rise from 56 to 81?",
+        "The cork: 25 cm³.",
+        "$6.0/25$.",
+        "0.24 g/cm³."
+      ],
+      "solution": "The cork's volume is $81 - 56 = 25$ cm³, so $\\rho = 6.0/25 = 0.24$ g/cm³.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x1-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "In the model, set the object to 0.6 g/cm³ and the liquid to 0.8 g/cm³. What percentage of the block is below the surface?",
+      "answer": {
+        "value": 75,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*0.6/0.8",
+      "hints": [
+        "Read the first label above the picture.",
+        "The model works it out as object density ÷ liquid density.",
+        "$0.6/0.8 = 0.75$.",
+        "75%."
+      ],
+      "solution": "$0.6/0.8 = 0.75$, so 75% of the block is below the surface.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x1-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "Set the liquid to 1.0 g/cm³ (water). Now raise the density of the object step by step. What is the first value, in g/cm³, at which it goes to the bottom?",
+      "answer": {
+        "value": 1.1,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "1.1",
+      "hints": [
+        "Watch the label: when does “Floats” change to “Sinks”?",
+        "At 0.9 it floats, almost all under.",
+        "At 1.0 it has exactly the density of water, and only just floats, completely under.",
+        "At 1.1 g/cm³ it is denser than water, and it sinks."
+      ],
+      "solution": "At 1.0 g/cm³ it is just covered; at 1.1 g/cm³ it is denser than the water and sinks.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x1-p17",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "These liquids don't mix. They are poured gently into a tall glass. Put them in order, from the bottom to the top.",
+      "items": [
+        "Mercury, 13.6 g/cm³",
+        "Sugar syrup, 1.3 g/cm³",
+        "Water, 1.0 g/cm³",
+        "Cooking oil, 0.92 g/cm³"
+      ],
+      "hints": [
+        "The densest liquid goes to the bottom.",
+        "Compare the numbers.",
+        "13.6, then 1.3, then 1.0, then 0.92.",
+        "Mercury, syrup, water, oil."
+      ],
+      "solution": "The densest is at the bottom: mercury, syrup, water, oil.",
+      "day": 3
+    },
+    {
+      "id": "g9-x1-p18",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "Cooking oil pours more slowly than water. Why does it still float on water?",
+      "options": [
+        {
+          "text": "Each cm³ of oil has less mass than each cm³ of water",
+          "correct": true,
+          "feedback": "Yes: 0.92 g against 1.0 g. How fast it pours doesn't matter."
+        },
+        {
+          "text": "It is thicker than water, and thick liquids stay on top",
+          "feedback": "Honey is thicker still, and it sinks in water.",
+          "misconception": "A thick, slow liquid must be denser than a runny one."
+        },
+        {
+          "text": "There is always less oil than water, so it weighs less",
+          "feedback": "One drop of water still sinks through a bucket of oil. The amount doesn't matter.",
+          "misconception": "Heavy objects are always dense."
+        },
+        {
+          "text": "Oil and water don't mix, so either of them can be on top",
+          "feedback": "They don't mix, but shake them up and the oil always ends on top."
+        }
+      ],
+      "hints": [
+        "What decides which liquid ends on top?",
+        "Density, not how easily the liquid flows.",
+        "Compare 1 cm³ of each.",
+        "0.92 g of oil against 1.0 g of water."
+      ],
+      "solution": "Oil is less dense than water, so it floats. Its thickness has nothing to do with it.",
+      "day": 3
+    },
+    {
+      "id": "g9-x1-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "Look at the table. Which solid floats in water but sinks in kerosene?",
+      "options": [
+        {
+          "text": "Ice",
+          "correct": true,
+          "feedback": "Yes: 0.92 is less than 1.0 but more than 0.80."
+        },
+        {
+          "text": "Pine wood",
+          "feedback": "0.50 is less than both, so it floats in both."
+        },
+        {
+          "text": "Ebony",
+          "feedback": "1.2 is more than both, so it sinks in both."
+        },
+        {
+          "text": "None of them",
+          "feedback": "Look for a density between 0.80 and 1.0: there is one."
+        }
+      ],
+      "hints": [
+        "To float in water, its density must be below 1.0.",
+        "To sink in kerosene, it must be above 0.80.",
+        "Look for a density between 0.80 and 1.0.",
+        "Ice: 0.92."
+      ],
+      "solution": "Ice (0.92 g/cm³) lies between kerosene (0.80) and water (1.0).",
+      "day": 3,
+      "table": {
+        "columns": [
+          [
+            "Material",
+            ""
+          ],
+          [
+            "Density",
+            "g/cm³"
+          ]
+        ],
+        "rows": [
+          [
+            "Kerosene",
+            0.8
+          ],
+          [
+            "Water",
+            1.0
+          ],
+          [
+            "Pine wood",
+            0.5
+          ],
+          [
+            "Ice",
+            0.92
+          ],
+          [
+            "Ebony",
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g9-x1-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "A fresh egg sinks in a glass of tap water. Stir in a lot of salt, and the egg rises and floats. Explain why, using densities.",
+      "model": "An egg is a little denser than tap water, so it sinks. The dissolved salt adds mass to the water but hardly changes its volume, so the density of the water goes up. Once the salt water is denser than the egg, the egg floats. The egg itself hasn't changed.",
+      "rubric": [
+        "Says the egg is denser than tap water at first.",
+        "Says that salt adds mass with little extra volume, so the water's density rises.",
+        "Says the egg floats once the salt water is denser than the egg.",
+        "Says that the egg's own density hasn't changed."
+      ],
+      "hints": [
+        "Which changes, the egg or the water?",
+        "What does dissolved salt do to the mass of each cm³ of water?",
+        "It makes the water denser.",
+        "When the water is denser than the egg, the egg floats."
+      ],
+      "solution": "Salt makes the water denser. When it is denser than the egg, the egg floats.",
+      "day": 3
+    },
+    {
+      "id": "g9-x1-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "An iceberg has a volume of 5000 m³. Ice has a density of 920 kg/m³ and sea water 1030 kg/m³. In the model, the share below the surface is object density ÷ liquid density. What volume of the iceberg is above the sea?",
+      "answer": {
+        "value": 534,
+        "unit": "m^3",
+        "tolerance": 0.02
+      },
+      "check": "5000*(1-920/1030)",
+      "hints": [
+        "Share below $= 920/1030 = 0.893$.",
+        "So the share above is $1 - 0.893 = 0.107$.",
+        "$5000 \\times 0.107$.",
+        "About 530 m³: only a tenth of it shows."
+      ],
+      "solution": "$5000 \\times (1 - 920/1030) = 534$ m³, about a tenth.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x1-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the mass (up) against the volume (across), and find the gradient of the best straight line through the origin, in g/cm³. Glass is about 2.5 g/cm³. Are your marbles made of glass?",
+      "answer": {
+        "value": 2.482,
+        "unit": "g/cm^3",
+        "tolerance": 0.05,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the mass on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = mass ÷ volume.",
+        "The gradient is {value} g/cm³."
+      ],
+      "solution": "From the data, the gradient is {value} g/cm³. This is the density. Glass is about 2.5 g/cm³, so a value from 2.3 to 2.7 fits glass.",
+      "day": 4
+    },
+    {
+      "id": "g9-x1-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "What is the volume of the water in this measuring cylinder?",
+      "answer": {
+        "value": 43,
+        "unit": "cm^3",
+        "tolerance": 0.02,
+        "exact": true
+      },
+      "check": "43",
+      "hints": [
+        "How much is one small mark worth?",
+        "There are ten small steps from 40 to 50, so each is 1 cm³.",
+        "Read the bottom of the curve, not the edges.",
+        "Three small marks above 40: 43 cm³."
+      ],
+      "solution": "Each small mark is 1 cm³. The bottom of the curve is at 43 cm³.",
+      "day": 4,
+      "toolkit": true,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          180
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                120,
+                14
+              ],
+              [
+                146,
+                14
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                120,
+                28
+              ],
+              [
+                132,
+                28
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                42
+              ],
+              [
+                132,
+                42
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                56
+              ],
+              [
+                132,
+                56
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                70
+              ],
+              [
+                132,
+                70
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                84
+              ],
+              [
+                138,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                120,
+                98
+              ],
+              [
+                132,
+                98
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                112
+              ],
+              [
+                132,
+                112
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                126
+              ],
+              [
+                132,
+                126
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                140
+              ],
+              [
+                132,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "line": [
+              [
+                120,
+                154
+              ],
+              [
+                146,
+                154
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                120,
+                168
+              ],
+              [
+                132,
+                168
+              ]
+            ],
+            "c": 4,
+            "w": 1.4
+          },
+          {
+            "text": "40",
+            "at": [
+              112,
+              9
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "50",
+            "at": [
+              112,
+              149
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "cm³",
+            "at": [
+              112,
+              170
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "area": [
+              [
+                120,
+                0
+              ],
+              [
+                120,
+                66
+              ],
+              [
+                132,
+                60
+              ],
+              [
+                150,
+                57
+              ],
+              [
+                170,
+                56
+              ],
+              [
+                190,
+                57
+              ],
+              [
+                208,
+                60
+              ],
+              [
+                220,
+                66
+              ],
+              [
+                220,
+                0
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                120,
+                66
+              ],
+              [
+                132,
+                60
+              ],
+              [
+                150,
+                57
+              ],
+              [
+                170,
+                56
+              ],
+              [
+                190,
+                57
+              ],
+              [
+                208,
+                60
+              ],
+              [
+                220,
+                66
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "smooth": true
+          },
+          {
+            "line": [
+              [
+                120,
+                0
+              ],
+              [
+                120,
+                178
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                220,
+                0
+              ],
+              [
+                220,
+                178
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          }
+        ],
+        "alt": "Part of a measuring cylinder. The marks 40 and 50 cubic centimetres have ten steps between them. The surface of the water curves up at the glass; the bottom of the curve is three small marks above 40.",
+        "w": 360,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-x1-p24",
+      "type": "multi",
+      "prompt": "The graph shows the mass of lumps of two materials, A and B, against their volume. The dashed line is water.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "label": "volume (cm³)",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "label": "mass (g)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                40,
+                100
+              ]
+            ],
+            "c": 2,
+            "w": 3,
+            "label": "A",
+            "at": [
+              32,
+              88
+            ],
+            "dx": -6
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                50,
+                50
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "text": "water",
+            "at": [
+              46,
+              52
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                50,
+                30
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "B",
+            "at": [
+              44,
+              18
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A graph of mass against volume with three lines through the origin. Line A reaches 100 grams at 40 cubic centimetres. The dashed line for water reaches 50 grams at 50. Line B reaches 30 grams at 50.",
+        "w": 340,
+        "h": 200
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-x1-p24a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "fl.density",
+          "outcome": "o3",
+          "prompt": "What is the density of A, in g/cm³?",
+          "answer": {
+            "value": 2.5,
+            "unit": "g/cm^3",
+            "tolerance": 0.02
+          },
+          "check": "100/40",
+          "hints": [
+            "The density is the gradient of the line.",
+            "Use a big triangle: from the origin to the end of the line.",
+            "At 40 cm³ the mass is 100 g.",
+            "$100/40 = 2.5$ g/cm³."
+          ],
+          "solution": "Gradient $= 100/40 = 2.5$ g/cm³."
+        },
+        {
+          "id": "g9-x1-p24b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "fl.density",
+          "outcome": "o4",
+          "prompt": "What do lumps of A and B do in water?",
+          "options": [
+            {
+              "text": "A sinks, and B floats",
+              "correct": true,
+              "feedback": "Yes: A's line is steeper than water's and B's is less steep."
+            },
+            {
+              "text": "A floats, and B sinks",
+              "feedback": "A steeper line means a denser material, so A sinks."
+            },
+            {
+              "text": "Both of them sink",
+              "feedback": "B's line lies below water's, so B is less dense than water."
+            },
+            {
+              "text": "It depends on the lump",
+              "feedback": "Every lump of a material has the same density, big or small.",
+              "misconception": "Heavy objects are always dense."
+            }
+          ],
+          "hints": [
+            "Compare each gradient with water's.",
+            "Steeper than water means denser than water.",
+            "A is steeper; B is less steep.",
+            "A sinks and B floats."
+          ],
+          "solution": "A is denser than water and sinks; B is less dense and floats."
+        }
+      ]
+    },
+    {
+      "id": "g9-x1-p25",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "fl.density",
+      "outcome": "o3",
+      "prompt": "Meera forgot to take away the mass of the cup when she weighed her marbles. How does her graph of mass against volume differ from the right one?",
+      "options": [
+        {
+          "text": "It is higher by the cup's mass, with the same gradient",
+          "correct": true,
+          "feedback": "Yes: every mass is too big by the same amount, so the line moves up but keeps its slope."
+        },
+        {
+          "text": "It still starts at the origin, but it has a steeper gradient",
+          "feedback": "The same extra mass is added to every point, so the line doesn't tilt."
+        },
+        {
+          "text": "It curves upwards, because the error grows with each marble",
+          "feedback": "The cup's mass is the same every time, so the error doesn't grow."
+        },
+        {
+          "text": "It doesn't change, because the cup isn't made of glass",
+          "feedback": "The balance weighs whatever is on it, cup and all."
+        }
+      ],
+      "hints": [
+        "What happens to each mass in the table?",
+        "Each one is too big by the same number of grams.",
+        "So every point moves up by the same distance.",
+        "The line shifts up and keeps its gradient: the density still comes out right."
+      ],
+      "solution": "The line shifts up by the mass of the cup. The gradient, and so the density, is still right.",
+      "day": 4
+    },
+    {
+      "id": "g9-x1-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "Some air bubbles stick to the marbles under the water. Explain what this does to the volume that you read, and to the density that you work out.",
+      "model": "The bubbles push water aside too, so the level rises further than it should and the volume you read is too big. The mass is hardly changed, because air weighs almost nothing. Density is mass ÷ volume, so dividing by a volume that is too big gives a density that is too small. Tap the cylinder or stir gently to free the bubbles.",
+      "rubric": [
+        "Says the bubbles take up room, so the level rises too far.",
+        "Says the volume read is too big.",
+        "Says the mass hardly changes.",
+        "Concludes that the density comes out too small."
+      ],
+      "hints": [
+        "Do the bubbles take up room in the water?",
+        "Yes, so the level is too high.",
+        "What does a volume that is too big do to mass ÷ volume?",
+        "The density comes out too small."
+      ],
+      "solution": "Bubbles make the volume too big, so the density comes out too small.",
+      "day": 4
+    },
+    {
+      "id": "g9-x1-p27",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "Glass has a density of 2.5 g/cm³. What is the volume of a 15 g glass marble?",
+      "answer": {
+        "value": 6,
+        "unit": "cm^3",
+        "tolerance": 0.02
+      },
+      "check": "15/2.5",
+      "hints": [
+        "$V = m/\\rho$.",
+        "$15/2.5$.",
+        "6.0.",
+        "6.0 cm³."
+      ],
+      "solution": "$V = 15/2.5 = 6.0$ cm³.",
+      "day": 4
+    },
+    {
+      "id": "g9-x1-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "Brass is made by melting 65 cm³ of copper (9.0 g/cm³) with 35 cm³ of zinc (7.1 g/cm³). Suppose the volumes simply add. What is the density of the brass, in g/cm³?",
+      "answer": {
+        "value": 8.335,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "(65*9+35*7.1)/100",
+      "hints": [
+        "Find the mass of each metal first.",
+        "Copper: 585 g. Zinc: 248.5 g.",
+        "Total: 833.5 g in 100 cm³.",
+        "8.3 g/cm³."
+      ],
+      "solution": "Mass $= 585 + 248.5 = 833.5$ g in 100 cm³, so $\\rho = 8.3$ g/cm³.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x1-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.density",
+      "outcome": "o1",
+      "prompt": "Petrol has a density of 0.75 kg per litre. What is the mass of 40 litres of petrol?",
+      "answer": {
+        "value": 30,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "0.75*40",
+      "hints": [
+        "$m = \\rho V$.",
+        "Each litre has a mass of 0.75 kg.",
+        "$0.75 \\times 40$.",
+        "30 kg."
+      ],
+      "solution": "$m = 0.75 \\times 40 = 30$ kg."
+    },
+    {
+      "id": "g9-x1-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o2",
+      "prompt": "A key has a mass of 25.5 g. In a measuring cylinder it raises the water from 40 cm³ to 43 cm³. What is the density of the metal, in g/cm³?",
+      "answer": {
+        "value": 8.5,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "25.5/(43-40)",
+      "hints": [
+        "The rise is the volume of the key.",
+        "$43 - 40 = 3$ cm³.",
+        "$25.5/3$.",
+        "8.5 g/cm³: it could be brass."
+      ],
+      "solution": "$\\rho = 25.5/3 = 8.5$ g/cm³.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          158
+        ],
+        "items": [
+          {
+            "box": [
+              80,
+              8,
+              40,
+              28.0
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                80,
+                134
+              ],
+              [
+                80,
+                8
+              ],
+              [
+                120,
+                8
+              ],
+              [
+                120,
+                134
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                78,
+                4
+              ],
+              [
+                122,
+                4
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                80,
+                8.0
+              ],
+              [
+                91,
+                8.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "38",
+            "at": [
+              74,
+              3.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                80,
+                22.0
+              ],
+              [
+                86,
+                22.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                80,
+                36.0
+              ],
+              [
+                91,
+                36.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "40",
+            "at": [
+              74,
+              31.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                80,
+                50.0
+              ],
+              [
+                86,
+                50.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                80,
+                64.0
+              ],
+              [
+                91,
+                64.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "42",
+            "at": [
+              74,
+              59.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                80,
+                78.0
+              ],
+              [
+                86,
+                78.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                80,
+                92.0
+              ],
+              [
+                91,
+                92.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "44",
+            "at": [
+              74,
+              87.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                80,
+                106.0
+              ],
+              [
+                86,
+                106.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                80,
+                120.0
+              ],
+              [
+                91,
+                120.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "46",
+            "at": [
+              74,
+              115.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "cm³",
+            "at": [
+              74,
+              132
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "box": [
+              230,
+              8,
+              40,
+              70.0
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                230,
+                134
+              ],
+              [
+                230,
+                8
+              ],
+              [
+                270,
+                8
+              ],
+              [
+                270,
+                134
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                228,
+                4
+              ],
+              [
+                272,
+                4
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                230,
+                8.0
+              ],
+              [
+                241,
+                8.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "38",
+            "at": [
+              224,
+              3.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                230,
+                22.0
+              ],
+              [
+                236,
+                22.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                230,
+                36.0
+              ],
+              [
+                241,
+                36.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "40",
+            "at": [
+              224,
+              31.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                230,
+                50.0
+              ],
+              [
+                236,
+                50.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                230,
+                64.0
+              ],
+              [
+                241,
+                64.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "42",
+            "at": [
+              224,
+              59.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                230,
+                78.0
+              ],
+              [
+                236,
+                78.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                230,
+                92.0
+              ],
+              [
+                241,
+                92.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "44",
+            "at": [
+              224,
+              87.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                230,
+                106.0
+              ],
+              [
+                236,
+                106.0
+              ]
+            ],
+            "c": 4,
+            "w": 1
+          },
+          {
+            "line": [
+              [
+                230,
+                120.0
+              ],
+              [
+                241,
+                120.0
+              ]
+            ],
+            "c": 4,
+            "w": 1.8
+          },
+          {
+            "text": "46",
+            "at": [
+              224,
+              115.0
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "cm³",
+            "at": [
+              224,
+              132
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "circle": [
+              250,
+              40,
+              9
+            ],
+            "c": 2,
+            "fill": false,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                250,
+                31
+              ],
+              [
+                250,
+                12
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                250,
+                14
+              ],
+              [
+                258,
+                14
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                250,
+                20
+              ],
+              [
+                257,
+                20
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                250,
+                49
+              ],
+              [
+                250,
+                150
+              ]
+            ],
+            "c": 2,
+            "w": 1.2,
+            "dash": true
+          },
+          {
+            "text": "the key",
+            "at": [
+              288,
+              40
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "25.5 g",
+            "at": [
+              288,
+              24
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Two measuring cylinders. The water stands at 40 cubic centimetres in the first, and at 43 in the second, where a key hangs under water.",
+        "w": 360,
+        "h": 178
+      }
+    },
+    {
+      "id": "g9-x1-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o3",
+      "prompt": "The graph shows the mass of different volumes of a liquid. What is its density, in g/cm³?",
+      "answer": {
+        "value": 0.8,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "80/100",
+      "hints": [
+        "The density is the gradient.",
+        "Choose two points far apart on the line.",
+        "At 100 cm³ the mass is 80 g.",
+        "$80/100 = 0.80$ g/cm³."
+      ],
+      "solution": "Gradient $= 80/100 = 0.80$ g/cm³.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 100,
+          "label": "volume (cm³)",
+          "step": 20
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "label": "mass (g)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                80
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "points": [
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                32
+              ],
+              [
+                60,
+                48
+              ],
+              [
+                80,
+                64
+              ],
+              [
+                100,
+                80
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A straight-line graph of mass against volume through the origin, reaching 80 grams at 100 cubic centimetres.",
+        "w": 320,
+        "h": 190
+      }
+    },
+    {
+      "id": "g9-x1-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.density",
+      "outcome": "o4",
+      "prompt": "A plastic ball of density 0.95 g/cm³ is dropped into a glass that holds oil (0.92 g/cm³) on top of water (1.0 g/cm³). Where does it come to rest?",
+      "options": [
+        {
+          "text": "Between the oil and the water",
+          "correct": true,
+          "feedback": "Yes: it sinks through the oil and floats on the water."
+        },
+        {
+          "text": "On top of the oil",
+          "feedback": "It is denser than the oil, so it sinks through it."
+        },
+        {
+          "text": "At the bottom of the water",
+          "feedback": "It is less dense than the water, so it doesn't sink through it."
+        },
+        {
+          "text": "In the middle of the oil",
+          "feedback": "It is denser than the oil, so it keeps sinking until it meets the water."
+        }
+      ],
+      "hints": [
+        "Compare the ball with the oil.",
+        "It is denser, so it sinks through the oil.",
+        "Compare the ball with the water.",
+        "It is less dense, so it stops where the water begins."
+      ],
+      "solution": "It sinks through the oil and floats on the water."
+    }
+  ],
+  "prediction": {
+    "control": "fluid",
+    "setup": "A wooden block of density 0.6 g/cm³ floats in strong salt water, 1.2 g/cm³. You will swap the liquid for kerosene, 0.8 g/cm³.",
+    "explain": "The block's own density doesn't change, but the liquid is now less dense. The share of the block below the surface is its density divided by the liquid's: $0.6/1.2 = 50\\%$ in the salt water and $0.6/0.8 = 75\\%$ in the kerosene. The closer the two densities are, the deeper it floats. If the liquid were less dense than 0.6, the block would sink.",
+    "look": "A block floats in a tank. The graph shows how much of an object is below the surface for each density of the object; the dot is this block. In the picture, the arrow down is the block's weight and the arrow up is the push of the liquid, which X4 explains.",
+    "question": "What happens to the share of the block that is below the surface?",
+    "caption": "The closer the liquid's density is to the block's, the deeper the block floats.",
+    "from": 1.2,
+    "to": 0.8,
+    "set": {
+      "rho": 0.6
+    }
+  },
+  "investigation": {
+    "question": "Are these marbles really made of glass? How does their mass depend on their volume?",
+    "independent": "Volume of the marbles, read from the rise of the water: 5, 10, 15, 20, 25 and 30 marbles",
+    "dependent": "Mass of the marbles, on a kitchen balance",
+    "controlled": [
+      "Marbles of the same kind",
+      "The same measuring cylinder, on a level table",
+      "The marbles dry when they are weighed"
+    ],
+    "method": [
+      "Weigh an empty cup, or press the balance's zero button with the cup on it. Weigh 5 dry marbles in the cup.",
+      "Pour about 40 cm³ of water into a 100 cm³ measuring cylinder. Read the bottom of the curve, with your eye level with it.",
+      "Tilt the cylinder and let the marbles slide in one at a time, so that no water splashes out and the glass doesn't crack.",
+      "Tap out any bubbles and read the new level. The rise is the volume.",
+      "Repeat with 10, 15, 20, 25 and 30 marbles. No marbles? Use the same number of identical coins, or pebbles from one place."
+    ],
+    "safety": "Mop up spills and pick up dropped marbles at once: both make people slip. Keep marbles away from small children.",
+    "columns": [
+      {
+        "name": "Volume",
+        "unit": "cm^3"
+      },
+      {
+        "name": "Mass",
+        "unit": "g"
+      }
+    ],
+    "analysis": "Plot mass against volume and draw the best straight line through the origin. Its gradient is the density. Compare it with glass, 2.5 g/cm³. Then try to beat your result: why is one line through six points better than one marble measured once?",
+    "sample": [
+      [
+        11,
+        27
+      ],
+      [
+        21,
+        54
+      ],
+      [
+        33,
+        81
+      ],
+      [
+        43,
+        107
+      ],
+      [
+        54,
+        134
+      ],
+      [
+        65,
+        161
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        360,
+        180
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              350,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "box": [
+            70,
+            22,
+            40,
+            44.0
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              70,
+              146
+            ],
+            [
+              70,
+              22
+            ],
+            [
+              110,
+              22
+            ],
+            [
+              110,
+              146
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              68,
+              18
+            ],
+            [
+              112,
+              18
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              70,
+              22.0
+            ],
+            [
+              81,
+              22.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "0",
+          "at": [
+            64,
+            17.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              70,
+              33.0
+            ],
+            [
+              76,
+              33.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              70,
+              44.0
+            ],
+            [
+              81,
+              44.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "20",
+          "at": [
+            64,
+            39.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              70,
+              55.0
+            ],
+            [
+              76,
+              55.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              70,
+              66.0
+            ],
+            [
+              81,
+              66.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "40",
+          "at": [
+            64,
+            61.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              70,
+              77.0
+            ],
+            [
+              76,
+              77.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              70,
+              88.0
+            ],
+            [
+              81,
+              88.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "60",
+          "at": [
+            64,
+            83.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              70,
+              99.0
+            ],
+            [
+              76,
+              99.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              70,
+              110.0
+            ],
+            [
+              81,
+              110.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "80",
+          "at": [
+            64,
+            105.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              70,
+              121.0
+            ],
+            [
+              76,
+              121.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              70,
+              132.0
+            ],
+            [
+              81,
+              132.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "100",
+          "at": [
+            64,
+            127.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "box": [
+            196,
+            22,
+            40,
+            67.1
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              196,
+              146
+            ],
+            [
+              196,
+              22
+            ],
+            [
+              236,
+              22
+            ],
+            [
+              236,
+              146
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              194,
+              18
+            ],
+            [
+              238,
+              18
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              196,
+              22.0
+            ],
+            [
+              207,
+              22.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "0",
+          "at": [
+            190,
+            17.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              196,
+              33.0
+            ],
+            [
+              202,
+              33.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              196,
+              44.0
+            ],
+            [
+              207,
+              44.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "20",
+          "at": [
+            190,
+            39.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              196,
+              55.0
+            ],
+            [
+              202,
+              55.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              196,
+              66.0
+            ],
+            [
+              207,
+              66.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "40",
+          "at": [
+            190,
+            61.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              196,
+              77.0
+            ],
+            [
+              202,
+              77.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              196,
+              88.0
+            ],
+            [
+              207,
+              88.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "60",
+          "at": [
+            190,
+            83.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              196,
+              99.0
+            ],
+            [
+              202,
+              99.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              196,
+              110.0
+            ],
+            [
+              207,
+              110.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "80",
+          "at": [
+            190,
+            105.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              196,
+              121.0
+            ],
+            [
+              202,
+              121.0
+            ]
+          ],
+          "c": 4,
+          "w": 1
+        },
+        {
+          "line": [
+            [
+              196,
+              132.0
+            ],
+            [
+              207,
+              132.0
+            ]
+          ],
+          "c": 4,
+          "w": 1.8
+        },
+        {
+          "text": "100",
+          "at": [
+            190,
+            127.0
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "text": "cm³",
+          "at": [
+            44,
+            84
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "circle": [
+            204,
+            30,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            216,
+            30,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            228,
+            30,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            204,
+            41,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            216,
+            41,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            228,
+            41,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            204,
+            52,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            216,
+            52,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            228,
+            52,
+            5.5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "before",
+          "at": [
+            90,
+            166
+          ],
+          "c": 1
+        },
+        {
+          "text": "with 10 marbles",
+          "at": [
+            216,
+            166
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              262,
+              70
+            ],
+            [
+              262,
+              92
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "rise = volume",
+          "at": [
+            256,
+            112
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "icon": "scale",
+          "at": [
+            316,
+            11
+          ],
+          "w": 62,
+          "c": 1
+        },
+        {
+          "icon": "cup",
+          "at": [
+            316,
+            34
+          ],
+          "w": 34,
+          "c": 2
+        },
+        {
+          "text": "mass",
+          "at": [
+            318,
+            66
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "Two measuring cylinders, before and after ten marbles go in: the water rises from 40 to about 61 cubic centimetres. Beside them a cup stands on a kitchen balance.",
+      "w": 380,
+      "h": 200
+    }
+  },
+  "vocabulary": [
+    [
+      "Density",
+      "Mass ÷ volume: the mass of each cm³ or m³ of a material."
+    ],
+    [
+      "Volume",
+      "The space something takes up, in cm³, litres or m³. 1 litre = 1000 cm³."
+    ],
+    [
+      "Displacement",
+      "Water pushed aside by an object; its volume equals the volume under water."
+    ],
+    [
+      "Meniscus",
+      "The curved surface of a liquid in a tube; read the bottom of the curve for water."
+    ],
+    [
+      "Alloy",
+      "A metal made by melting two or more metals together, such as brass."
+    ],
+    [
+      "Average density",
+      "The total mass of an object, air inside included, divided by its total volume."
+    ]
+  ],
+  "judge": {
+    "situation": "A lorry tyre inner tube and a steel bolt fall into a lake. The tube weighs much more than the bolt.",
+    "a": "Imran: “The tube is heavier, so it must be denser, and it will sink faster than the bolt.”",
+    "b": "Lakshmi: “What counts is the mass of each cubic centimetre. The tube is mostly air, so its average density is far less than water's. It floats, and the bolt sinks.”",
+    "better": "b",
+    "why": "Lakshmi is right. The tube is heavier because it is so much bigger. Its mass divided by its whole volume, air included, is far below 1.0 g/cm³. The bolt is light, but steel is 7.9 g/cm³.",
+    "misconception": "Heavy objects are always dense."
+  },
+  "puzzle": {
+    "question": "In films, thieves run off with a suitcase full of gold bars. Estimate the mass of a suitcase packed with gold. Could they lift it? How much would the same suitcase hold in paper money?",
+    "approach": "A suitcase is about 50 cm × 35 cm × 15 cm, or 26 000 cm³. Gold is 19.3 g/cm³, so it would hold about 500 kg of gold: more than half a small car. Nobody runs with that, and the handle would tear off. Paper is about 0.8 g/cm³, so the same suitcase full of notes is about 20 kg, which you could just carry. A single gold brick the size of a clay one would be about 30 kg.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        136
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            70,
+            9,
+            130,
+            72
+          ],
+          "c": 3,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              118,
+              81
+            ],
+            [
+              118,
+              94
+            ],
+            [
+              152,
+              94
+            ],
+            [
+              152,
+              81
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              96,
+              9
+            ],
+            [
+              96,
+              81
+            ]
+          ],
+          "c": 3,
+          "w": 1.6
+        },
+        {
+          "line": [
+            [
+              174,
+              9
+            ],
+            [
+              174,
+              81
+            ]
+          ],
+          "c": 3,
+          "w": 1.6
+        },
+        {
+          "arrow": [
+            [
+              135.0,
+              108.0
+            ],
+            [
+              70,
+              108
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              135.0,
+              108.0
+            ],
+            [
+              200,
+              108
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "50 cm",
+          "at": [
+            135.0,
+            116.0
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              212.0,
+              45.0
+            ],
+            [
+              212,
+              9
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              212.0,
+              45.0
+            ],
+            [
+              212,
+              81
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "35 cm",
+          "at": [
+            222.0,
+            41.0
+          ],
+          "c": 3,
+          "anchor": "start"
+        },
+        {
+          "text": "15 cm deep",
+          "at": [
+            135,
+            38
+          ],
+          "c": 3
+        },
+        {
+          "icon": "runner",
+          "at": [
+            304,
+            9
+          ],
+          "w": 46,
+          "c": 4
+        },
+        {
+          "text": "?",
+          "at": [
+            304,
+            104
+          ],
+          "c": 4,
+          "size": 18
+        }
+      ],
+      "alt": "A suitcase 50 centimetres wide, 35 centimetres tall and 15 centimetres deep, and a running thief.",
+      "w": 360,
+      "h": 156
+    }
+  },
+  "talk": {
+    "ask": "Why does cooking oil float on water, although it is thicker?",
+    "listen": "Each spoonful of oil has less mass than the same spoonful of water: it is less dense. How thick it is doesn't matter."
+  },
+  "toolkit": {
+    "skill": "Reading instruments",
+    "text": "Stand the cylinder on a level table and work out what one small mark is worth. Bring your eye level with the surface and read the bottom of the curve. For a balance, check that it shows zero with the empty cup on it before you start."
+  }
+}

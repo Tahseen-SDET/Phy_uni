@@ -1,4 +1,4 @@
-// Locked-in predictions for the 54 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 58 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -18,6 +18,9 @@ const g = 9.8;
 // The two trolleys' velocities after they collide; unchanged if they never meet.
 const after = p => { if (p.u1 <= p.u2) return [p.u1, p.u2]; const M = p.m1 + p.m2, P = p.m1 * p.u1 + p.m2 * p.u2, d = p.bounce / 100 * (p.u1 - p.u2); return [(P - p.m2 * d) / M, (P + p.m1 * d) / M]; };
 const down = p => p.mass * g * sin(rad(p.angle)), grip = p => p.grip * p.mass * g * cos(rad(p.angle));
+// The air pressure (hPa) at a height in km, and the upthrust (N) on the 500 cm³ block; a block that floats stops where it floats.
+const air = p => p.sea * Math.pow(1 - 0.0225577 * p.height, 5.25588);
+const lift = p => 0.49 * p.fluid * Math.min(10, p.depth, p.rho < p.fluid ? 10 * p.rho / p.fluid : 10);
 // The top of an orbit that starts 200 km up, moving sideways at v km/s; no limit once it escapes.
 const cannonTop = v => { const GM = 398600, R = 6371, r = R + 200, e = v * v / 2 - GM / r; return e >= 0 ? Infinity : Math.max(r, -GM / e - r) - R; };
 
@@ -73,6 +76,12 @@ export const MODELS = {
   impulse: { control: 'time', output: 'Force of the net on the ball', unit: 'N', f: p => p.mass * p.speed / (p.time / 1000) },
   collide: { control: 'm2', output: 'Velocity of trolley 2 after the collision', unit: 'm/s', f: p => after(p)[1] },
   recoil: { control: 'ball', output: 'Recoil speed of the skater', unit: 'm/s', f: p => p.ball * p.speed / p.skater },
+  // Fluids (X2 to X4): the pressure from a liquid (kPa), a hydraulic press (areas in cm²), a mercury barometer in the standard
+  // atmosphere, and a 500 cm³ block, 10 cm tall, lowered into a liquid on a balance.
+  pressure: { control: 'depth', output: 'Pressure from the liquid', unit: 'kPa', f: p => p.liquid * g * p.depth / 1000 },
+  press: { control: 'large', output: 'Force on the load', unit: 'N', f: p => p.push * p.large / p.small },
+  barometer: { control: 'height', output: 'Height of the mercury column', unit: 'cm', f: p => air(p) / 13.328 },
+  dip: { control: 'depth', output: 'Reading of the balance', unit: 'N', f: p => Math.max(0, 4.9 * p.rho - lift(p)) },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -206,6 +215,10 @@ export const OUTPUTS = {
     lost: O('share of the kinetic energy that goes to heat and sound', '%', p => { const [a, b] = after(p), k = (x, y) => p.m1 * x * x + p.m2 * y * y; return k(p.u1, p.u2) ? 100 * (1 - k(a, b) / k(p.u1, p.u2)) : 0; })
   },
   recoil: { total: O('total momentum after the throw', 'kg m/s', () => 0), ball: O('momentum of the ball', 'kg m/s', p => p.ball * p.speed) },
+  pressure: { window: O('force of the liquid on a window of 0.50 m² at that depth', 'kN', p => p.liquid * g * p.depth / 2000) },
+  press: { pres: O('pressure in the liquid', 'N/cm²', p => p.push / p.small), rise: O('distance the load rises', 'cm', p => 20 * p.small / p.large) },
+  barometer: { air: O('air pressure', 'hPa', air) },
+  dip: { up: O('upthrust on the block', 'N', lift), aside: O('volume of water pushed aside', 'cm³', p => lift(p) / (0.0098 * p.fluid)) },
   circuit: { power: O('power transferred in the resistor', 'W', p => p.closed ? p.voltage * p.voltage / p.resistance : 0) }
 };
 const lcFirst = s => s.charAt(0).toLowerCase() + s.slice(1);

@@ -10,7 +10,11 @@ from g9c16 import C16   # C16 Energy from the Sun: the spectrum, uneven heating 
 from g9t01 import T1   # T1 How scientists find out (stage 4e)
 from g9t02 import T2   # T2 Measuring instruments (stage 4e)
 from g9t03 import T3   # T3 Data and graphs (stage 4e)
+from g9x01 import X1   # X1 Density (Phase 7, an Additional unit)
+from g9x02 import X2   # X2 Pressure in solids and liquids (Phase 7, an Additional unit)
+from g9x03 import X3   # X3 Atmospheric pressure (Phase 7, an Additional unit)
+from g9x04 import X4   # X4 Floating and sinking (Phase 7, an Additional unit)
 from g9x05 import X5   # X5 Momentum and impulse (Phase 7, an Additional unit)
 from g9x06 import X6   # X6 Conservation of momentum (Phase 7, an Additional unit)
 
-PACKS = [T1, T2, T3, A1, A6, A7, A8, C12, C13, C16, X5, X6]
+PACKS = [T1, T2, T3, A1, A6, A7, A8, C12, C13, C16, X1, X2, X3, X4, X5, X6]

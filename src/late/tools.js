@@ -15,7 +15,7 @@ const toast = m => toastUi(m);
 const up = s => s.charAt(0).toUpperCase() + s.slice(1);
 const q = s => document.querySelector(s);
 const P = () => window.PU.predict;
-const three = v => Number(Number(v).toPrecision(3));
+const three = v => Number(Number(v).toPrecision(Math.abs(v) >= 1000 && Math.abs(v) < 10000 ? 4 : 3));   // 1013 hPa, not 1010
 const unitOf = u => (u === 'relative' ? '(relative)' : u || '');
 
 let T = null;   // the state of the tools under the animation on the page

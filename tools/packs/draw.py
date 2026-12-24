@@ -57,3 +57,20 @@ def ruler_up(x, y, h): return ic('ruler', x, y + h / 2, h, rot=90, mid=True)
 def tick(x, y, t, c=4, h=7): return [ln([[x, y - h], [x, y + h]], c, 2), tx(t, x, y - h - 13, c)]
 def sw(x, y, w, h, color): return dict(swatch=[x, y, w, h], color=color)
 def wheel(x, y, r=14, c=4): return [circ(x, y, r, c), dot(x, y, c, 3)]
+
+# ---------- fluids (X1 to X4) ----------
+def cyl(x, y, w, h, lo, hi, step, level, c=1, unit='cm³', num=True, minor=0):
+    """A measuring cylinder standing at (x, y): a scale from lo to hi, liquid up to `level`. minor: small marks between."""
+    Y = lambda v: y + 8 + (v - lo) / (hi - lo) * h
+    out = [box(x, y + 8, w, Y(level) - y - 8, c), ln([[x, y + h + 22], [x, y + 8], [x + w, y + 8], [x + w, y + h + 22]], 4, 2.5), ln([[x - 2, y + 4], [x + w + 2, y + 4]], 4, 5)]
+    n = round((hi - lo) / step)
+    for i in range(n + 1):
+        v = lo + i * step; out.append(ln([[x, Y(v)], [x + 11, Y(v)]], 4, 1.8))
+        if num: out.append(tx(f'{v:g}', x - 6, Y(v) - 5, 4, 'end'))
+        for k in range(1, minor):
+            if i < n: out.append(ln([[x, Y(v + step * k / minor)], [x + 6, Y(v + step * k / minor)]], 4, 1))
+    if num and unit: out.append(tx(unit, x - 6, y + h + 20, 4, 'end'))
+    return out
+def tank(x, y, w, h, level, c=1):
+    """An open tank with liquid up to `level` above its floor."""
+    return [box(x, y, w, level, c), ln([[x, y + h], [x, y], [x + w, y], [x + w, y + h]], 4, 3)]

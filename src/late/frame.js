@@ -33,7 +33,8 @@ export function caption(msg, keep) {
 export const values = sim => Object.fromEntries((SIM_CONTROLS[sim] || []).map(r => [r[0], Number(param(sim, r[0]))]));
 
 // A number for a label, with a real minus sign: fmt(-2.5) is "−2.5"; d fixes the decimal places.
-export const fmt = (n, d) => (d === undefined ? String(Number(Number(n).toPrecision(3))) : Number(n).toFixed(d)).replace(/^-(0(\.0*)?)$/, '$1').replace('-', '−');
+// Three figures, or all four of a number in the thousands (1013 hPa, not 1010).
+export const fmt = (n, d) => (d === undefined ? String(Number(Number(n).toPrecision(Math.abs(n) >= 1000 && Math.abs(n) < 10000 ? 4 : 3))) : Number(n).toFixed(d)).replace(/^-(0(\.0*)?)$/, '$1').replace('-', '−');
 
 // Two panels, each drawn in its own 440 × 296 box: side by side on a wide screen, stacked on a phone.
 //   a, b   (g, p, t) => draw a panel          p: slider values, t: seconds since the start

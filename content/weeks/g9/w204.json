@@ -1,0 +1,2802 @@
+{
+  "id": "g9-x4",
+  "year": "g9",
+  "week": 204,
+  "title": "Floating and sinking",
+  "unit": "Fluids",
+  "code": "X4",
+  "sim": "dip",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "fl.buoyancy"
+  ],
+  "prerequisites": [
+    "fl.density",
+    "fl.hydrostatic",
+    "dyn.balanced"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain where upthrust comes from, and find it with Archimedes' principle."
+    },
+    {
+      "id": "o2",
+      "text": "I can use an object's apparent weight to find its volume and its relative density."
+    },
+    {
+      "id": "o3",
+      "text": "I can use the law of floatation: a floating object pushes aside its own weight of liquid."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how ships, submarines, balloons and hydrometers work."
+    }
+  ],
+  "hook": {
+    "question": "You find a big stone at the bottom of a river. Under the water you can lift it quite easily. As it comes out into the air, it suddenly feels far too heavy. Has the stone changed? What was the river doing?",
+    "reveal": "The stone hasn't changed. The water pushes up on it with a force called **upthrust**. A stone of 10 litres pushes 10 litres of water aside, and that much water weighs 98 N. So the river carried 98 N of the stone's weight for you, and stopped helping when the stone left the water.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        160
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            0,
+            340,
+            60
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              0,
+              60
+            ],
+            [
+              340,
+              60
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "icon": "puller",
+          "at": [
+            104,
+            6
+          ],
+          "w": 62,
+          "c": 2,
+          "flip": true
+        },
+        {
+          "ellipse": [
+            172,
+            34,
+            26,
+            18
+          ],
+          "c": 4,
+          "w": 2.5,
+          "fill": true
+        },
+        {
+          "text": "easy",
+          "at": [
+            172,
+            72
+          ],
+          "c": 3
+        },
+        {
+          "ellipse": [
+            270,
+            104,
+            26,
+            18
+          ],
+          "c": 4,
+          "w": 2.5,
+          "fill": true
+        },
+        {
+          "arrow": [
+            [
+              270,
+              86
+            ],
+            [
+              270,
+              64
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "heavy!",
+          "at": [
+            270,
+            132
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              200,
+              44
+            ],
+            [
+              242,
+              86
+            ]
+          ],
+          "c": 4,
+          "w": 2,
+          "dash": true
+        }
+      ],
+      "alt": "A person stands in a river and lifts a big stone. Under the water it is easy to lift; above the water it is heavy.",
+      "w": 360,
+      "h": 180
+    }
+  },
+  "coreIdea": "A liquid or a gas pushes up on anything in it, because the pressure is larger underneath than on top. This push is the **upthrust**. **Archimedes' principle:** the upthrust equals the weight of the fluid that the object pushes aside, $U = V\\rho g$. An object hanging under water seems lighter by the upthrust. If the upthrust on the whole object is larger than its weight, it rises until it floats, and then it pushes aside **exactly its own weight** of fluid. **Relative density** is density compared with water; it has no unit.",
+  "explanation": [
+    "Upthrust comes from the larger pressure underneath: $U = V\\rho g$, with $V$ the volume under the surface and $\\rho$ the fluid's density.",
+    "Archimedes: upthrust = weight of the fluid pushed aside. It doesn't depend on the depth or on the object's material.",
+    "Apparent weight = weight − upthrust.",
+    "Relative density = weight in air ÷ loss of weight in water. It has no unit.",
+    "Floating: upthrust = weight, so the object pushes aside its own weight of fluid.",
+    "Share of a solid block under the surface = $\\rho_{\\text{block}}/\\rho_{\\text{liquid}}$."
+  ],
+  "keyEquations": [
+    {
+      "tex": "U = V\\rho g",
+      "meaning": "Upthrust: the weight of the fluid pushed aside."
+    },
+    {
+      "tex": "\\text{RD} = \\dfrac{\\text{weight in air}}{\\text{loss of weight in water}}",
+      "meaning": "Relative density of a solid that sinks."
+    },
+    {
+      "tex": "\\dfrac{V_{\\text{under}}}{V} = \\dfrac{\\rho_{\\text{block}}}{\\rho_{\\text{liquid}}}",
+      "meaning": "How deep a solid block floats."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Heavy things sink and light things float.",
+      "whyWrong": "What counts is weight compared with the weight of water that can be pushed aside. A 100 000-tonne ship floats; a 1 g grain of sand sinks."
+    },
+    {
+      "id": "m2",
+      "claim": "The deeper an object goes, the bigger the upthrust on it.",
+      "whyWrong": "The pressure grows on the top and on the bottom by the same amount, so the difference stays the same. Once the object is all under, the upthrust doesn't change."
+    },
+    {
+      "id": "m3",
+      "claim": "There is no upthrust on something that sinks.",
+      "whyWrong": "A sinking stone gets an upthrust as well. It sinks because its weight is larger. That is why it feels lighter under water."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Why water pushes up",
+      "text": "Pressure grows with depth. So the water presses harder on the bottom of a block than on its top, and the pushes on its sides cancel. What is left is a push upwards: the **upthrust**. For a block of height $h$ and base $A$, the pressures differ by $h\\rho g$, so the upthrust is $h\\rho g \\times A = V\\rho g$. But $V\\rho$ is the mass of the **water** that would fill the block's place. Notice what isn't there: the depth, and the material of the block. A brick and a sponge of the same size, both under water, get the same upthrust, 2 m down or 20.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "box": [
+              70,
+              0,
+              200,
+              132
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                70,
+                150
+              ],
+              [
+                70,
+                0
+              ],
+              [
+                270,
+                0
+              ],
+              [
+                270,
+                150
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              136,
+              36,
+              68,
+              56
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                170,
+                118
+              ],
+              [
+                170,
+                94
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                170,
+                4
+              ],
+              [
+                170,
+                34
+              ]
+            ],
+            "c": 1,
+            "w": 5
+          },
+          {
+            "arrow": [
+              [
+                108,
+                64
+              ],
+              [
+                134,
+                64
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                232,
+                64
+              ],
+              [
+                206,
+                64
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "small push",
+            "at": [
+              178,
+              108
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "large push",
+            "at": [
+              180,
+              12
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "block",
+            "at": [
+              170,
+              60
+            ],
+            "c": 2
+          },
+          {
+            "text": "the sides",
+            "at": [
+              34,
+              68
+            ],
+            "c": 4
+          },
+          {
+            "text": "cancel",
+            "at": [
+              34,
+              52
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A block under water. A small arrow pushes down on its top, a larger arrow pushes up on its bottom, and the arrows on its two sides are equal.",
+        "caption": "The pushes don't cancel up and down: the bottom is deeper.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "heading": "Archimedes' principle",
+      "text": "Hang a stone from a spring balance and lower it into a can that is full to its spout. The balance reads less, and water runs out. Weigh the water that ran out: it weighs exactly as much as the balance has lost. **The upthrust on an object equals the weight of the fluid it pushes aside.** What the balance reads under water, weight minus upthrust, is the **apparent weight**. The stone's real weight hasn't changed; the water is carrying part of it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          370,
+          200
+        ],
+        "items": [
+          {
+            "icon": "springbalance",
+            "at": [
+              56,
+              134
+            ],
+            "w": 16,
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                56,
+                134
+              ],
+              [
+                56,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "7.8 N",
+            "at": [
+              70,
+              166
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "ellipse": [
+              56,
+              97.0,
+              15.0,
+              13.0
+            ],
+            "c": 4,
+            "w": 2.5,
+            "fill": true
+          },
+          {
+            "icon": "springbalance",
+            "at": [
+              196,
+              134
+            ],
+            "w": 16,
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                196,
+                134
+              ],
+              [
+                196,
+                52
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "5.8 N",
+            "at": [
+              210,
+              166
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "ellipse": [
+              196,
+              39.0,
+              15.0,
+              13.0
+            ],
+            "c": 4,
+            "w": 2.5,
+            "fill": true
+          },
+          {
+            "box": [
+              160,
+              0,
+              72,
+              72
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                160,
+                84
+              ],
+              [
+                160,
+                0
+              ],
+              [
+                232,
+                0
+              ],
+              [
+                232,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                232,
+                72
+              ],
+              [
+                262,
+                66
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                262,
+                64
+              ],
+              [
+                270,
+                50
+              ],
+              [
+                272,
+                26
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "smooth": true
+          },
+          {
+            "box": [
+              256,
+              0,
+              46,
+              24
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                256,
+                48
+              ],
+              [
+                256,
+                0
+              ],
+              [
+                302,
+                0
+              ],
+              [
+                302,
+                48
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "text": "2.0 N",
+            "at": [
+              312,
+              28
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "of water",
+            "at": [
+              312,
+              12
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "On the left a stone in air on a balance that reads 7.8 newtons. On the right the same stone under water, the balance reading 5.8 newtons, and the water that ran out weighs 2.0 newtons.",
+        "caption": "The balance loses 2.0 N, and 2.0 N of water runs out.",
+        "w": 390,
+        "h": 220
+      }
+    },
+    {
+      "heading": "Will it float?",
+      "text": "Push a ball under water and let go. If the upthrust is larger than the weight, it shoots up and comes partly out. Now it pushes aside less water, so the upthrust shrinks, until upthrust = weight. Then it floats. So **a floating object pushes aside exactly its own weight of liquid** (the law of floatation). For a solid block that means the share under the surface is $\\rho_{\\text{block}}/\\rho_{\\text{liquid}}$. If even the whole block can't push aside its own weight, it sinks.",
+      "explore": {
+        "params": [
+          {
+            "id": "b",
+            "label": "Density of the block",
+            "min": 0.1,
+            "max": 1.5,
+            "step": 0.05,
+            "value": 0.6,
+            "unit": "g/cm³"
+          },
+          {
+            "id": "l",
+            "label": "Density of the liquid",
+            "min": 0.8,
+            "max": 1.3,
+            "step": 0.05,
+            "value": 1.0,
+            "unit": "g/cm³"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            160
+          ],
+          "items": [
+            {
+              "box": [
+                40,
+                0,
+                250,
+                100
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "line": [
+                [
+                  40,
+                  150
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  290,
+                  0
+                ],
+                [
+                  290,
+                  150
+                ]
+              ],
+              "c": 4,
+              "w": 3
+            },
+            {
+              "box": [
+                120,
+                "=100-70*b/l",
+                90,
+                70
+              ],
+              "c": 2,
+              "fill": true,
+              "show": "=l-b+0.001"
+            },
+            {
+              "box": [
+                120,
+                3,
+                90,
+                70
+              ],
+              "c": 2,
+              "fill": true,
+              "show": "=b-l-0.001"
+            },
+            {
+              "line": [
+                [
+                  40,
+                  100
+                ],
+                [
+                  290,
+                  100
+                ]
+              ],
+              "c": 1,
+              "w": 2,
+              "dash": true
+            },
+            {
+              "text": "floats",
+              "at": [
+                250,
+                118
+              ],
+              "c": 1,
+              "show": "=l-b+0.001"
+            },
+            {
+              "text": "sinks",
+              "at": [
+                250,
+                118
+              ],
+              "c": 2,
+              "show": "=b-l-0.001"
+            },
+            {
+              "text": "surface",
+              "at": [
+                46,
+                108
+              ],
+              "c": 1,
+              "anchor": "start"
+            }
+          ],
+          "alt": "A block in a tank. It floats deeper as its density grows and sinks once it is denser than the liquid.",
+          "w": 360,
+          "h": 180,
+          "caption": "A block in a liquid"
+        },
+        "readout": [
+          {
+            "label": "Share under the surface",
+            "expr": "min(100,100*b/l)",
+            "unit": "%"
+          },
+          {
+            "label": "Upthrust on each litre of block",
+            "expr": "9.8*min(b,l)",
+            "unit": "N"
+          },
+          {
+            "label": "Weight of each litre of block",
+            "expr": "9.8*b",
+            "unit": "N"
+          }
+        ],
+        "title": "Float or sink",
+        "text": "Find a setting where the block floats with exactly half of it showing. When are upthrust and weight no longer equal?"
+      }
+    },
+    {
+      "heading": "Relative density",
+      "text": "**Relative density** (RD) compares a density with that of water: $\\text{RD} = \\rho/\\rho_{\\text{water}}$. Aluminium is 2700 kg/m³, so its RD is 2.7. It is a ratio, so it has no unit. A balance and a bucket are enough to find it, because the loss of weight under water is the weight of an equal volume of water: $\\text{RD} = \\dfrac{\\text{weight in air}}{\\text{loss of weight in water}}$. A **hydrometer** is a weighted glass tube that floats upright. In a denser liquid it floats higher, and its scale gives the RD. Milk inspectors use one, called a lactometer: watered milk lets it sink deeper."
+    },
+    {
+      "heading": "Ships, submarines and balloons",
+      "text": "Steel is eight times as dense as water, but a ship is mostly **air**. It is its average density that counts. Loaded, it sinks deeper, until it pushes aside the extra weight; a line on its side shows the limit. A submarine lets sea water into tanks to become heavier than the upthrust, and blows it out with compressed air to rise. Gases push up too. Hot air is less dense than cold air, so a big enough bag of it can lift a basket and its passengers.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          156
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              340,
+              84
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                0,
+                84
+              ],
+              [
+                340,
+                84
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "icon": "ship",
+            "at": [
+              84,
+              62
+            ],
+            "w": 120,
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                66,
+                24
+              ],
+              [
+                66,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                102,
+                60
+              ],
+              [
+                102,
+                24
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "upthrust = weight",
+            "at": [
+              84,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "icon": "submarine",
+            "at": [
+              254,
+              22
+            ],
+            "w": 100,
+            "c": 2
+          },
+          {
+            "text": "tanks fill: it sinks",
+            "at": [
+              254,
+              10
+            ],
+            "c": 2
+          },
+          {
+            "icon": "balloon",
+            "at": [
+              254,
+              92
+            ],
+            "w": 34,
+            "c": 2
+          },
+          {
+            "text": "hot air",
+            "at": [
+              276,
+              124
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A ship floats on the sea, a submarine is under water and a balloon is in the air above.",
+        "w": 360,
+        "h": 176
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "The stone in the river",
+      "situation": "A stone has a volume of 0.012 m³ and weighs 300 N. What upthrust does it get when it is completely under water? What force do you need to lift it slowly under water?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the weight of the water it pushes aside, then subtract that from the stone's weight."
+        },
+        {
+          "kind": "draw",
+          "text": "Three forces act on the stone: its weight down, and the upthrust and your pull up.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              150
+            ],
+            "items": [
+              {
+                "box": [
+                  80,
+                  0,
+                  180,
+                  132
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    80,
+                    150
+                  ],
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    260,
+                    0
+                  ],
+                  [
+                    260,
+                    150
+                  ]
+                ],
+                "c": 4,
+                "w": 3
+              },
+              {
+                "ellipse": [
+                  170,
+                  66,
+                  34,
+                  24
+                ],
+                "c": 4,
+                "w": 2.5,
+                "fill": true
+              },
+              {
+                "arrow": [
+                  [
+                    170,
+                    66
+                  ],
+                  [
+                    170,
+                    8
+                  ]
+                ],
+                "c": 2,
+                "w": 4
+              },
+              {
+                "text": "300 N",
+                "at": [
+                  180,
+                  14
+                ],
+                "c": 2,
+                "anchor": "start"
+              },
+              {
+                "arrow": [
+                  [
+                    158,
+                    90
+                  ],
+                  [
+                    158,
+                    112
+                  ]
+                ],
+                "c": 1,
+                "w": 4
+              },
+              {
+                "text": "upthrust",
+                "at": [
+                  150,
+                  100
+                ],
+                "c": 1,
+                "anchor": "end"
+              },
+              {
+                "arrow": [
+                  [
+                    182,
+                    90
+                  ],
+                  [
+                    182,
+                    126
+                  ]
+                ],
+                "c": 3,
+                "w": 4
+              },
+              {
+                "text": "your pull",
+                "at": [
+                  190,
+                  108
+                ],
+                "c": 3,
+                "anchor": "start"
+              }
+            ],
+            "alt": "A stone under water with its weight of 300 newtons pointing down, and the upthrust and your pull pointing up.",
+            "w": 360,
+            "h": 170
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "$U = V\\rho g = 0.012 \\times 1000 \\times 9.8 = 118$ N. Pull $= 300 - 118 = 182$ N."
+        },
+        {
+          "kind": "check",
+          "text": "12 litres of water has a mass of 12 kg, which weighs 118 N. The stone feels more than a third lighter."
+        }
+      ],
+      "answer": "Upthrust 118 N; a pull of 182 N",
+      "commonSlip": "Using the density of the stone for the upthrust. It is the water's density that counts."
+    },
+    {
+      "title": "Is it gold?",
+      "situation": "A bangle weighs 0.386 N in air and 0.366 N when it hangs under water. Find its relative density. Gold has an RD of 19.3 and brass 8.5. Is it gold?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The loss of weight is the weight of an equal volume of water. Divide the weight in air by it."
+        },
+        {
+          "kind": "choose",
+          "text": "Loss $= 0.386 - 0.366 = 0.020$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\text{RD} = 0.386/0.020 = 19$, so its density is about 19 000 kg/m³."
+        },
+        {
+          "kind": "check",
+          "text": "A brass bangle of this weight would have a bigger volume and would lose $0.386/8.5 = 0.045$ N, more than twice as much. The loss is small, so the balance must be a very good one."
+        }
+      ],
+      "answer": "RD about 19: it is gold",
+      "commonSlip": "Dividing by the weight in water instead of by the loss."
+    },
+    {
+      "title": "Four friends on a raft",
+      "situation": "A raft of solid pine (500 kg/m³) is 2.0 m long, 1.5 m wide and 0.20 m thick. How deep does it float when it is empty? What load brings its top level with the water?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Floating means that the water pushed aside has the same mass as the raft. Then see how much more it can push aside."
+        },
+        {
+          "kind": "choose",
+          "text": "$V = 2.0 \\times 1.5 \\times 0.20 = 0.60$ m³. Mass of the raft $= 500 \\times 0.60 = 300$ kg."
+        },
+        {
+          "kind": "solve",
+          "text": "Empty: 300 kg of water has a volume of 0.30 m³. The depth is $0.30/(2.0 \\times 1.5) = 0.10$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "Completely under it pushes aside $0.60 \\times 1000 = 600$ kg of water, so it can carry $600 - 300 = 300$ kg more."
+        },
+        {
+          "kind": "check",
+          "text": "The raft is half as dense as water, so half of it is under: 0.10 of 0.20 m. Four friends of 60 kg are 240 kg: they stay dry, just."
+        }
+      ],
+      "answer": "0.10 m deep; 300 kg",
+      "commonSlip": "Forgetting that the raft itself has to be carried too."
+    },
+    {
+      "title": "Up, up and away",
+      "situation": "A balloon holds 2200 m³ of hot air of density 0.95 kg/m³. The bag, basket and people have a mass of 450 kg. The cold air outside has a density of 1.20 kg/m³. Does the balloon rise?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Air is a fluid, so Archimedes' principle works in it. Compare the upthrust with the total weight."
+        },
+        {
+          "kind": "choose",
+          "text": "Upthrust = weight of the **cold** air pushed aside $= 2200 \\times 1.20 \\times 9.8 = 25\\,900$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "Mass of the hot air $= 2200 \\times 0.95 = 2090$ kg. Total weight $= (2090 + 450) \\times 9.8 = 24\\,900$ N."
+        },
+        {
+          "kind": "check",
+          "text": "The upthrust is about 1000 N larger, so it rises. On a hot day the outside air is less dense, and the same balloon can carry less."
+        }
+      ],
+      "answer": "Yes: the upthrust is about 1000 N larger than the weight",
+      "commonSlip": "Leaving out the weight of the hot air itself.",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x4-y1",
+          "type": "numeric",
+          "difficulty": 3,
+          "topic": "fl.buoyancy",
+          "outcome": "o4",
+          "prompt": "Now find the total weight of the balloon: the hot air inside, and the 450 kg.",
+          "answer": {
+            "value": 24892,
+            "unit": "N",
+            "tolerance": 0.02
+          },
+          "check": "(2200*0.95+450)*9.8",
+          "hints": [
+            "Find the mass of the hot air first.",
+            "$2200 \\times 0.95 = 2090$ kg.",
+            "Add 450 kg: 2540 kg.",
+            "$2540 \\times 9.8 = 24\\,900$ N."
+          ],
+          "solution": "$(2090 + 450) \\times 9.8 = 24\\,900$ N."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x4-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "A parcel weighs 12.0 N in air and 9.5 N when it hangs under water. What is the upthrust on it?",
+      "answer": {
+        "value": 2.5,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "12-9.5",
+      "hints": [
+        "Apparent weight = weight − upthrust.",
+        "So upthrust = weight − apparent weight.",
+        "$12.0 - 9.5$.",
+        "2.5 N."
+      ],
+      "solution": "$U = 12.0 - 9.5 = 2.5$ N.",
+      "day": 1
+    },
+    {
+      "id": "g9-x4-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "A log pushes aside 0.040 m³ of water. What is the upthrust on it? ($\\rho = 1000$ kg/m³)",
+      "answer": {
+        "value": 392,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.04*1000*9.8",
+      "hints": [
+        "Upthrust = weight of the water pushed aside.",
+        "$V\\rho g = 0.040 \\times 1000 \\times 9.8$.",
+        "392.",
+        "392 N."
+      ],
+      "solution": "$U = 0.040 \\times 1000 \\times 9.8 = 392$ N.",
+      "day": 1
+    },
+    {
+      "id": "g9-x4-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "A steel ball lies at the bottom of a swimming pool. What is true about the upthrust on it?",
+      "options": [
+        {
+          "text": "There is an upthrust, but it is less than the ball's weight",
+          "correct": true,
+          "feedback": "Yes: it pushes water aside like anything else, but its weight is larger."
+        },
+        {
+          "text": "There is no upthrust, and that is why the ball has sunk",
+          "feedback": "Everything under water gets an upthrust.",
+          "misconception": "There is no upthrust on something that sinks."
+        },
+        {
+          "text": "The upthrust is equal to the ball's weight, as it is at rest",
+          "feedback": "The floor of the pool holds up the rest of the weight."
+        },
+        {
+          "text": "There is an upthrust, but it acts downwards at the bottom",
+          "feedback": "Upthrust always acts upwards: the pressure is larger underneath."
+        }
+      ],
+      "hints": [
+        "Does the ball push water aside?",
+        "Yes, its own volume of water.",
+        "So there is an upthrust. Is it larger or smaller than the weight?",
+        "Smaller, because steel is denser than water. The floor carries the rest."
+      ],
+      "solution": "It gets an upthrust, smaller than its weight. The floor holds up the rest.",
+      "day": 1
+    },
+    {
+      "id": "g9-x4-p4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "Two balls of the same size, one of iron and one of glass, hang on threads, both completely under water. Compare the upthrusts.",
+      "options": [
+        {
+          "text": "They are equal, because both balls push aside the same water",
+          "correct": true,
+          "feedback": "Yes: only the volume under the surface and the liquid count."
+        },
+        {
+          "text": "The iron ball gets more, because iron is heavier than glass",
+          "feedback": "The ball's own weight isn't in $V\\rho g$. The $\\rho$ is the liquid's.",
+          "misconception": "Heavy things sink and light things float."
+        },
+        {
+          "text": "The glass ball gets more, because it is lighter and nearly floats",
+          "feedback": "Neither ball's weight matters for the upthrust.",
+          "misconception": "Heavy things sink and light things float."
+        },
+        {
+          "text": "It depends on which of the two balls hangs deeper in the water",
+          "feedback": "Once they are all under, the depth makes no difference.",
+          "misconception": "The deeper an object goes, the bigger the upthrust on it."
+        }
+      ],
+      "hints": [
+        "What does the upthrust depend on?",
+        "The volume under the surface and the density of the liquid.",
+        "Do the two balls differ in either?",
+        "No, so the upthrusts are equal."
+      ],
+      "solution": "Same volume, same liquid: the same upthrust.",
+      "day": 1
+    },
+    {
+      "id": "g9-x4-p5",
+      "type": "fbd",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "A stone hangs at rest on a thread, completely under water. Draw the forces that act on the stone.",
+      "object": "stone",
+      "forces": [
+        {
+          "id": "weight",
+          "label": "Weight",
+          "dir": "down",
+          "size": 5
+        },
+        {
+          "id": "upthrust",
+          "label": "Upthrust of the water",
+          "dir": "up",
+          "size": 2
+        },
+        {
+          "id": "tension",
+          "label": "Pull of the thread",
+          "dir": "up",
+          "size": 3
+        }
+      ],
+      "distractors": [
+        {
+          "id": "thirdlaw",
+          "label": "Push of the stone on the water",
+          "why": "This force acts on the water, not on the stone."
+        },
+        {
+          "id": "sink",
+          "label": "Sinking force",
+          "why": "There is no such force. The stone's weight pulls it down.",
+          "misconception": "There is no upthrust on something that sinks."
+        }
+      ],
+      "hints": [
+        "Which force pulls the stone down?",
+        "Its weight. What pushes it up?",
+        "The upthrust, and the thread pulls it up as well.",
+        "Weight down; upthrust and the thread's pull up. Together the two are as large as the weight."
+      ],
+      "solution": "Weight down; upthrust and the pull of the thread up. The two upward forces add up to the weight.",
+      "sizes": [
+        [
+          "weight",
+          ">",
+          "upthrust"
+        ],
+        [
+          "weight",
+          ">",
+          "tension"
+        ]
+      ],
+      "day": 1
+    },
+    {
+      "id": "g9-x4-p6",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "Air is a fluid too. Estimate the upthrust that the air gives your own body. (Air: 1.2 kg/m³)",
+      "answer": {
+        "value": 0.6,
+        "unit": "N",
+        "factor": 2
+      },
+      "hints": [
+        "You need the volume of your body.",
+        "Your density is close to water's, so 50 kg is about 0.050 m³.",
+        "$0.050 \\times 1.2 \\times 9.8$.",
+        "About 0.6 N: your bathroom scales show about 60 g too little."
+      ],
+      "solution": "About $0.050 \\times 1.2 \\times 9.8 = 0.6$ N.",
+      "day": 1
+    },
+    {
+      "id": "g9-x4-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "A cube with sides of 0.20 m hangs in water with its top 0.50 m below the surface. Find the push of the water on its bottom minus the push on its top.",
+      "answer": {
+        "value": 78.4,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "(0.7-0.5)*1000*9.8*0.04",
+      "hints": [
+        "The top is at 0.50 m and the bottom at 0.70 m.",
+        "The pressures differ by $0.20 \\times 1000 \\times 9.8 = 1960$ Pa.",
+        "The area of a face is 0.040 m².",
+        "$1960 \\times 0.040 = 78.4$ N, the weight of 0.0080 m³ of water."
+      ],
+      "solution": "$(0.70 - 0.50) \\times 1000 \\times 9.8 \\times 0.040 = 78.4$ N, which is $V\\rho g$. The 0.50 m cancels out.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x4-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "The relative density of olive oil is 0.92. What is its density in kg/m³?",
+      "answer": {
+        "value": 920,
+        "unit": "kg/m^3",
+        "tolerance": 0.02
+      },
+      "check": "0.92*1000",
+      "hints": [
+        "RD compares the density with water's.",
+        "Water: 1000 kg/m³.",
+        "$0.92 \\times 1000$.",
+        "920 kg/m³."
+      ],
+      "solution": "$0.92 \\times 1000 = 920$ kg/m³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x4-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "A piece of metal weighs 5.40 N in air and 3.40 N in water. What is its relative density?",
+      "answer": {
+        "value": 2.7,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "5.4/(5.4-3.4)",
+      "hints": [
+        "Loss of weight in water: $5.40 - 3.40 = 2.00$ N.",
+        "RD = weight in air ÷ loss of weight.",
+        "$5.40/2.00$.",
+        "2.7: it could be aluminium."
+      ],
+      "solution": "$\\text{RD} = 5.40/2.00 = 2.7$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x4-p10",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "A stone seems 1.96 N lighter in water than in air. What is its volume, in cm³?",
+      "answer": {
+        "value": 200,
+        "unit": "cm^3",
+        "tolerance": 0.02
+      },
+      "check": "1.96/(1000*9.8)*1000000",
+      "hints": [
+        "The upthrust is 1.96 N.",
+        "$V = U/(\\rho g) = 1.96/(1000 \\times 9.8)$.",
+        "$2.0 \\times 10^{-4}$ m³.",
+        "200 cm³."
+      ],
+      "solution": "$V = 1.96/9800 = 2.0 \\times 10^{-4}$ m³ $= 200$ cm³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x4-p11",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "An iron pan weighs 15.6 N. Under water it loses 2.0 N of its weight. What is the relative density of iron, from these readings?",
+      "answer": {
+        "value": 7.8,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "15.6/2",
+      "hints": [
+        "RD = weight in air ÷ loss of weight in water.",
+        "$15.6/2.0$.",
+        "7.8.",
+        "7.8, with no unit."
+      ],
+      "solution": "$\\text{RD} = 15.6/2.0 = 7.8$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x4-p12",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "A stone hangs from a balance under fresh water. Then it is moved to very salty water. How does the reading change?",
+      "options": [
+        {
+          "text": "It gets smaller, because denser water gives more upthrust",
+          "correct": true,
+          "feedback": "Yes: the same volume of salt water weighs more."
+        },
+        {
+          "text": "It gets larger, because the stone soaks up some of the salt",
+          "feedback": "The stone hardly changes. The liquid does."
+        },
+        {
+          "text": "It stays the same, because the stone's volume is the same",
+          "feedback": "The volume is the same, but the liquid pushed aside weighs more."
+        },
+        {
+          "text": "It drops to zero, because everything floats in salty water",
+          "feedback": "Stone is far denser than even the saltiest water."
+        }
+      ],
+      "hints": [
+        "What is the upthrust equal to?",
+        "The weight of the liquid pushed aside.",
+        "Does 1 litre of salt water weigh more than 1 litre of fresh water?",
+        "Yes, so the upthrust is larger and the balance reads less."
+      ],
+      "solution": "The upthrust is larger in the denser liquid, so the reading is smaller.",
+      "day": 2
+    },
+    {
+      "id": "g9-x4-p13",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "Anil finds the relative density of a brass weight: 4.25 N in air and 3.75 N in water. Which line is wrong?",
+      "lines": [
+        "Loss of weight in water: $4.25 - 3.75 = 0.50$ N",
+        "The water pushed aside weighs 0.50 N.",
+        "$\\text{RD} = 3.75/0.50 = 7.5$",
+        "RD has no unit."
+      ],
+      "wrong": 2,
+      "feedback": "RD compares the weight in **air** with the loss: $4.25/0.50 = 8.5$, which is right for brass.",
+      "hints": [
+        "Check the loss of weight: it is right.",
+        "Which weight goes on top?",
+        "The weight in air: the object's true weight.",
+        "Line 3: it should be $4.25/0.50 = 8.5$."
+      ],
+      "solution": "Line 3 uses the weight in water. It should be $4.25/0.50 = 8.5$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x4-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "A glass stopper weighs 2.50 N in air, 1.50 N in water and 1.70 N in kerosene. What is the relative density of the kerosene?",
+      "answer": {
+        "value": 0.8,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(2.5-1.7)/(2.5-1.5)",
+      "hints": [
+        "The stopper pushes aside the same volume of each liquid.",
+        "Upthrust in water: 1.00 N. In kerosene: 0.80 N.",
+        "The ratio of the upthrusts is the ratio of the densities.",
+        "$0.80/1.00 = 0.80$."
+      ],
+      "solution": "$\\text{RD} = 0.80/1.00 = 0.80$.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x4-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "In the model, keep the block at 2.7 g/cm³ in water (1.0 g/cm³) and lower its bottom to 14 cm. What does the balance read?",
+      "answer": {
+        "value": 8.33,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "4.9*2.7-4.9",
+      "hints": [
+        "Read the last label above the picture.",
+        "Weight 13.2 N, upthrust 4.9 N.",
+        "$13.23 - 4.90$.",
+        "8.33 N."
+      ],
+      "solution": "$13.23 - 4.90 = 8.33$ N.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x4-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "Keep the block all under water, with its bottom at 14 cm. Change only its density until the balance reads 4.9 N. What is the density, in g/cm³?",
+      "answer": {
+        "value": 2,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "(4.9+4.9)/4.9",
+      "hints": [
+        "The upthrust stays at 4.9 N, whatever the block is made of.",
+        "So the weight must be $4.9 + 4.9 = 9.8$ N.",
+        "The upthrust, 4.9 N, is the weight of the same volume of water.",
+        "$9.8/4.9 = 2.0$ times as dense as water: 2.0 g/cm³."
+      ],
+      "solution": "Weight $= 9.8$ N, twice the weight of the same volume of water, so 2.0 g/cm³.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x4-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "The graph shows the upthrust on a block as it is lowered into water. What happens at 8 cm?",
+      "options": [
+        {
+          "text": "The top of the block goes under, so it can't push aside any more",
+          "correct": true,
+          "feedback": "Yes: from here on the volume under water stays the same."
+        },
+        {
+          "text": "The block reaches the bottom, so the water can't push it up",
+          "feedback": "It is still hanging. The upthrust is still there; it just stops growing."
+        },
+        {
+          "text": "The water pressure stops growing, so the upthrust stops as well",
+          "feedback": "The pressure goes on growing, equally on the top and the bottom.",
+          "misconception": "The deeper an object goes, the bigger the upthrust on it."
+        },
+        {
+          "text": "The block starts to float, so the thread doesn't hold it any more",
+          "feedback": "If it floated, it would stop going down."
+        }
+      ],
+      "hints": [
+        "What makes the upthrust grow?",
+        "More of the block goes under water.",
+        "When does that stop?",
+        "When the whole block is under."
+      ],
+      "solution": "At 8 cm the whole block is under water, so the water pushed aside stops growing.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "label": "depth of the bottom of the block (cm)",
+          "step": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 5,
+          "label": "upthrust (N)",
+          "step": 1
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                8,
+                4
+              ],
+              [
+                20,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                4
+              ]
+            ],
+            "c": 4,
+            "w": 1.6,
+            "dash": true
+          }
+        ],
+        "alt": "A graph of upthrust against depth. It rises in a straight line to 4 newtons at 8 centimetres, then stays level.",
+        "w": 340,
+        "h": 190
+      },
+      "day": 3
+    },
+    {
+      "id": "g9-x4-p18",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o3",
+      "prompt": "A floating canoe with its paddler has a mass of 95 kg. What mass of water does it push aside?",
+      "answer": {
+        "value": 95,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "95",
+      "hints": [
+        "A floating object pushes aside its own weight of water.",
+        "The same weight means the same mass.",
+        "So the mass of the water is the mass of the canoe.",
+        "95 kg, which is 95 litres."
+      ],
+      "solution": "Floating: the water pushed aside has the same mass, 95 kg.",
+      "day": 3
+    },
+    {
+      "id": "g9-x4-p19",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o3",
+      "prompt": "A ship sails from a river into the sea, where the water is denser. What happens?",
+      "options": [
+        {
+          "text": "It floats a little higher, and the upthrust stays the same",
+          "correct": true,
+          "feedback": "Yes: the upthrust still equals its weight, but less of the denser water is needed."
+        },
+        {
+          "text": "It floats a little higher, because the upthrust is larger",
+          "feedback": "If the upthrust were larger than the weight, it would go on rising."
+        },
+        {
+          "text": "It floats a little deeper, because the sea has more water",
+          "feedback": "The amount of water doesn't matter, only its density."
+        },
+        {
+          "text": "It floats just as deep, because its weight hasn't changed",
+          "feedback": "The weight is the same, but each litre of sea water weighs more."
+        }
+      ],
+      "hints": [
+        "What does the upthrust on a floating ship equal?",
+        "Its weight, which doesn't change.",
+        "Each litre of sea water weighs more. How many litres must be pushed aside?",
+        "Fewer, so the ship floats higher."
+      ],
+      "solution": "The upthrust still equals the weight. Fewer litres of denser water are enough, so it floats higher.",
+      "day": 3
+    },
+    {
+      "id": "g9-x4-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o4",
+      "prompt": "A steel nail sinks, but a ship made of thousands of tonnes of steel floats. Explain why, using the law of floatation.",
+      "model": "To float, an object must push aside its own weight of water. A nail is solid steel. Even when it is completely under, it pushes aside only its own small volume of water, which weighs about an eighth of the nail, so it sinks. A ship is a hollow shell filled with air. Its volume is so large that it pushes aside its whole weight of water while part of it is still above the surface. Then the upthrust equals the weight and it floats. Its average density, steel and air together, is less than water's.",
+      "rubric": [
+        "Says that a floating object pushes aside its own weight of water.",
+        "Says the nail can't do this, even when it is completely under.",
+        "Says the ship is hollow, so it pushes aside a very large volume.",
+        "Says that the upthrust equals the ship's weight (or that its average density is below water's)."
+      ],
+      "hints": [
+        "How much water must an object push aside to float?",
+        "Its own weight of water.",
+        "Can a solid piece of steel do that?",
+        "No, but a hollow shape has a much larger volume for the same weight."
+      ],
+      "solution": "The hollow ship can push aside its own weight of water. The solid nail can't.",
+      "day": 3
+    },
+    {
+      "id": "g9-x4-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o3",
+      "prompt": "A raft is made from four sealed plastic cans. Each can has a volume of 20 litres and a mass of 1.0 kg. What is the greatest load that the raft can carry without the cans going under?",
+      "answer": {
+        "value": 76,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "4*(20-1)",
+      "hints": [
+        "Completely under, each can pushes aside 20 litres of water: 20 kg.",
+        "Each can uses 1.0 kg of that to carry itself.",
+        "19 kg is left for each can.",
+        "$4 \\times 19 = 76$ kg."
+      ],
+      "solution": "$4 \\times (20 - 1.0) = 76$ kg.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x4-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the total mass (up) against the depth to which the jar sinks (across), and find the gradient of the best straight line through the origin, in g/cm.",
+      "answer": {
+        "value": 28.31,
+        "unit": "g/cm",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the total mass on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = mass ÷ depth.",
+        "The gradient is {value} g/cm."
+      ],
+      "solution": "From the data, the gradient is {value} g/cm: each extra centimetre pushes aside this many grams of water. Divide it by the area of the jar's base, in cm², and you get the density of the water.",
+      "day": 4
+    },
+    {
+      "id": "g9-x4-p23",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o3",
+      "prompt": "A class finds a gradient of 28.3 g/cm for a jar whose base has an area of 28.3 cm². In very salty water the same jar gives 31.1 g/cm. What is the density of the salty water, in g/cm³?",
+      "answer": {
+        "value": 1.099,
+        "unit": "g/cm^3",
+        "tolerance": 0.02
+      },
+      "check": "31.1/28.3",
+      "hints": [
+        "Each centimetre of depth pushes aside 28.3 cm³ of liquid.",
+        "In the salty water this has a mass of 31.1 g.",
+        "$31.1/28.3$.",
+        "1.10 g/cm³."
+      ],
+      "solution": "$31.1/28.3 = 1.10$ g/cm³.",
+      "day": 4
+    },
+    {
+      "id": "g9-x4-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "A spring balance shows 0.20 N when nothing hangs from it. You use it to weigh a stone in air and then in water. What does this zero error do to the upthrust that you work out?",
+      "options": [
+        {
+          "text": "Nothing: both readings are 0.20 N too large, so it cancels",
+          "correct": true,
+          "feedback": "Yes: the upthrust is a difference, so an error in both readings disappears."
+        },
+        {
+          "text": "It makes the upthrust 0.20 N too large, like the readings",
+          "feedback": "Take one reading from the other: the extra 0.20 N goes away."
+        },
+        {
+          "text": "It makes the upthrust 0.40 N too large, twice the error",
+          "feedback": "You subtract the readings. You don't add them."
+        },
+        {
+          "text": "It makes the upthrust 0.20 N too small, as water is lighter",
+          "feedback": "The error is the same in both readings, in air and in water."
+        }
+      ],
+      "hints": [
+        "How do you find the upthrust?",
+        "Reading in air − reading in water.",
+        "Each reading is 0.20 N too large. What happens when you subtract?",
+        "The errors cancel. (The weight itself is still wrong, and so is the RD.)"
+      ],
+      "solution": "The same error is in both readings, so it cancels in the difference.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x4-p25",
+      "type": "multi",
+      "prompt": "A milk inspector floats a lactometer in three samples. It has a straight stem with a scale.",
+      "table": {
+        "columns": [
+          [
+            "Sample",
+            ""
+          ],
+          [
+            "Density",
+            "g/cm³"
+          ]
+        ],
+        "rows": [
+          [
+            "Pure milk",
+            1.03
+          ],
+          [
+            "Milk mixed with water",
+            1.015
+          ],
+          [
+            "Milk with sugar added",
+            1.045
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "g9-x4-p25a",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "fl.buoyancy",
+          "outcome": "o4",
+          "prompt": "In which sample does the lactometer sink deepest?",
+          "options": [
+            {
+              "text": "In the milk mixed with water",
+              "correct": true,
+              "feedback": "Yes: it is the least dense, so more of it must be pushed aside."
+            },
+            {
+              "text": "In the pure milk",
+              "feedback": "Pure milk is denser than the mixture, so the lactometer floats higher."
+            },
+            {
+              "text": "In the milk with sugar added",
+              "feedback": "Sugar makes it denser, so the lactometer floats highest."
+            },
+            {
+              "text": "Equally deep in all three",
+              "feedback": "It must push aside its own weight each time, and the densities differ."
+            }
+          ],
+          "hints": [
+            "What does a floating lactometer push aside?",
+            "Its own weight of milk.",
+            "In which sample is that the largest volume?",
+            "In the least dense one: the milk with water."
+          ],
+          "solution": "The least dense sample: milk mixed with water."
+        },
+        {
+          "id": "g9-x4-p25b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "fl.buoyancy",
+          "outcome": "o4",
+          "prompt": "The lactometer has a mass of 20.6 g. What volume of it is under the surface in pure milk (1.03 g/cm³), in cm³?",
+          "answer": {
+            "value": 20,
+            "unit": "cm^3",
+            "tolerance": 0.02
+          },
+          "check": "20.6/1.03",
+          "hints": [
+            "It pushes aside 20.6 g of milk.",
+            "$V = m/\\rho$.",
+            "$20.6/1.03$.",
+            "20 cm³."
+          ],
+          "solution": "$V = 20.6/1.03 = 20$ cm³."
+        }
+      ]
+    },
+    {
+      "id": "g9-x4-p26",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o4",
+      "prompt": "Explain how a submarine dives, stays at one depth and comes up again.",
+      "model": "A submarine has tanks that can be opened to the sea. To dive, it lets sea water in. Its weight grows but its volume doesn't, so its weight becomes larger than the upthrust and it sinks. To stay at one depth, the crew adjust the water in the tanks until the weight equals the upthrust. To come up, compressed air pushes the water out of the tanks. The weight falls below the upthrust and the submarine rises.",
+      "rubric": [
+        "Says that water is let into the tanks to dive, so the weight grows.",
+        "Says that the upthrust hardly changes, because the volume doesn't.",
+        "Says that weight = upthrust when it stays at one depth.",
+        "Says that compressed air blows the water out, so it becomes lighter and rises."
+      ],
+      "hints": [
+        "Which can a submarine change: its volume or its weight?",
+        "Its weight, with sea water in tanks.",
+        "Compare weight and upthrust when it dives.",
+        "Weight larger: it sinks. Equal: it stays. Smaller: it rises."
+      ],
+      "solution": "It changes its weight with sea water in its tanks: larger than the upthrust to dive, equal to stay, smaller to rise.",
+      "day": 4
+    },
+    {
+      "id": "g9-x4-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "fl.buoyancy",
+      "outcome": "o4",
+      "prompt": "A helium balloon has a volume of 3.0 m³. Air has a density of 1.20 kg/m³ and helium 0.17 kg/m³. The empty balloon has a mass of 0.60 kg. What extra mass can it just lift?",
+      "answer": {
+        "value": 2.49,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "3*1.2-3*0.17-0.6",
+      "hints": [
+        "It pushes aside $3.0 \\times 1.20 = 3.60$ kg of air.",
+        "The helium has a mass of $3.0 \\times 0.17 = 0.51$ kg.",
+        "Take away the helium and the balloon.",
+        "$3.60 - 0.51 - 0.60 = 2.49$ kg."
+      ],
+      "solution": "$3.60 - 0.51 - 0.60 = 2.49$ kg.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x4-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "A diver's camera has a volume of 0.0020 m³. What is the upthrust on it under water? ($\\rho = 1000$ kg/m³)",
+      "answer": {
+        "value": 19.6,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.002*1000*9.8",
+      "hints": [
+        "$U = V\\rho g$.",
+        "$0.0020 \\times 1000 \\times 9.8$.",
+        "19.6.",
+        "19.6 N."
+      ],
+      "solution": "$U = 0.0020 \\times 1000 \\times 9.8 = 19.6$ N."
+    },
+    {
+      "id": "g9-x4-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o2",
+      "prompt": "A crystal weighs 7.8 N in air and 4.8 N in water. What is its relative density?",
+      "answer": {
+        "value": 2.6,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "7.8/3",
+      "hints": [
+        "Loss of weight: 3.0 N.",
+        "RD = weight in air ÷ loss of weight.",
+        "$7.8/3.0$.",
+        "2.6."
+      ],
+      "solution": "$\\text{RD} = 7.8/3.0 = 2.6$."
+    },
+    {
+      "id": "g9-x4-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o3",
+      "prompt": "A wooden cube with sides of 20 cm floats in water with 15 cm of its height under the surface. What is the density of the wood, in kg/m³?",
+      "answer": {
+        "value": 750,
+        "unit": "kg/m^3",
+        "tolerance": 0.02
+      },
+      "check": "1000*15/20",
+      "hints": [
+        "The share under the surface is density of the wood ÷ density of the water.",
+        "$15/20 = 0.75$.",
+        "$0.75 \\times 1000$.",
+        "750 kg/m³."
+      ],
+      "solution": "$\\rho = \\tfrac{15}{20} \\times 1000 = 750$ kg/m³.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          124
+        ],
+        "items": [
+          {
+            "box": [
+              44,
+              0,
+              262,
+              82
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                44,
+                112
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                306,
+                0
+              ],
+              [
+                306,
+                112
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              134,
+              22,
+              80,
+              80
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                238.0,
+                52.0
+              ],
+              [
+                238,
+                22
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                238.0,
+                52.0
+              ],
+              [
+                238,
+                82
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "text": "15 cm",
+            "at": [
+              248.0,
+              48.0
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                118.0,
+                62.0
+              ],
+              [
+                118,
+                22
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                118.0,
+                62.0
+              ],
+              [
+                118,
+                102
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "20 cm",
+            "at": [
+              108.0,
+              58.0
+            ],
+            "c": 2,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                214,
+                22
+              ],
+              [
+                242,
+                22
+              ]
+            ],
+            "c": 4,
+            "w": 1.4,
+            "dash": true
+          }
+        ],
+        "alt": "A wooden cube 20 centimetres tall floats in a tank with 15 centimetres of it under the surface.",
+        "w": 360,
+        "h": 144
+      }
+    },
+    {
+      "id": "g9-x4-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "fl.buoyancy",
+      "outcome": "o1",
+      "prompt": "A stone is falling through deep water. It is already completely under. What happens to the upthrust on it as it goes deeper?",
+      "options": [
+        {
+          "text": "It stays the same all the way down",
+          "correct": true,
+          "feedback": "Yes: it pushes aside the same volume of water at every depth."
+        },
+        {
+          "text": "It grows, because the pressure grows",
+          "feedback": "The pressure grows equally above and below the stone.",
+          "misconception": "The deeper an object goes, the bigger the upthrust on it."
+        },
+        {
+          "text": "It shrinks, because the stone speeds up",
+          "feedback": "The upthrust depends on the volume and the liquid, not on the speed."
+        },
+        {
+          "text": "There is none, because the stone sinks",
+          "feedback": "Everything under water gets an upthrust.",
+          "misconception": "There is no upthrust on something that sinks."
+        }
+      ],
+      "hints": [
+        "What does the upthrust depend on?",
+        "The volume under water and the water's density.",
+        "Does either change as it sinks?",
+        "No, so the upthrust stays the same."
+      ],
+      "solution": "It stays the same: the volume of water pushed aside doesn't change."
+    },
+    {
+      "id": "g9-x4-e5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "fl.buoyancy",
+      "outcome": "o4",
+      "prompt": "How does a submarine come up from the deep?",
+      "options": [
+        {
+          "text": "It blows water out of its tanks, so it weighs less than the upthrust",
+          "correct": true,
+          "feedback": "Yes: the upthrust hardly changes; its weight does."
+        },
+        {
+          "text": "It blows air out of its tanks, so that it takes up more room in the sea",
+          "feedback": "Its outside size stays the same."
+        },
+        {
+          "text": "It lets water into its tanks, so that the upthrust on it is larger",
+          "feedback": "That would make it heavier, and it would dive."
+        },
+        {
+          "text": "It waits, because the pressure at depth pushes it back up by itself",
+          "feedback": "The upthrust doesn't grow with depth.",
+          "misconception": "The deeper an object goes, the bigger the upthrust on it."
+        }
+      ],
+      "hints": [
+        "What can a submarine change?",
+        "Its weight.",
+        "Must the weight be larger or smaller than the upthrust to rise?",
+        "Smaller, so water is pushed out of the tanks."
+      ],
+      "solution": "It pushes water out of its tanks, so its weight falls below the upthrust."
+    }
+  ],
+  "prediction": {
+    "control": "depth",
+    "setup": "A stone block hangs from a balance under water. It is just covered: its bottom is 10 cm deep. You will lower it until its bottom is 20 cm deep.",
+    "explain": "The reading stays at 8.33 N. The pressure on the bottom of the block grows as it goes deeper, but the pressure on its top grows by exactly the same amount, so the difference, the upthrust, stays 4.9 N. The block still pushes aside the same 500 cm³ of water. The upthrust grows only while more of the block is going under.",
+    "look": "A block hangs from a balance and is lowered into a tank that is full to its spout. The water it pushes aside runs into the jar. The arrow down is the block's weight and the arrow up is the upthrust. The graph shows the reading of the balance and the upthrust at each depth.",
+    "question": "What happens to the reading of the balance?",
+    "caption": "Once the block is all under, it pushes aside the same water at every depth.",
+    "from": 10,
+    "to": 20,
+    "set": {
+      "rho": 2.7,
+      "fluid": 1
+    },
+    "more": [
+      {
+        "sim": "buoyancy",
+        "text": "Let go of the block: how deep does it float, and when does it sink?"
+      },
+      {
+        "sim": "pressure",
+        "text": "The pressure on the top and the bottom both grow with depth. It is their difference that counts."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How does the depth to which a jar sinks depend on its total mass?",
+    "independent": "Total mass of the jar and the sand in it: 100, 150, 200, 250, 300 and 350 g",
+    "dependent": "Depth of the jar's bottom below the surface, read on a paper scale stuck to its side",
+    "controlled": [
+      "The same straight-sided jar",
+      "The same water",
+      "The jar upright, and not touching the sides"
+    ],
+    "method": [
+      "Choose a light, tall jar or plastic bottle with straight sides and a flat bottom. Stick a paper scale in centimetres on its side, with zero at the bottom, and cover it with clear tape.",
+      "Measure the jar's width and work out the area of its base, $A = \\pi r^2$.",
+      "Put in some sand and weigh the jar and the sand together. Stop at 100 g.",
+      "Float it upright in a bucket of water and read the depth on the scale. Bob it gently and read again.",
+      "Add sand and repeat for 150, 200, 250, 300 and 350 g. Then try very salty water."
+    ],
+    "safety": "Wipe up spills at once. Use a plastic jar rather than a glass one.",
+    "columns": [
+      {
+        "name": "Depth",
+        "unit": "cm"
+      },
+      {
+        "name": "Total mass",
+        "unit": "g"
+      }
+    ],
+    "analysis": "Plot the total mass against the depth. A floating jar pushes aside its own mass of water: $m = \\rho A d$. So the points should lie on a straight line through the origin, with a gradient of $\\rho A$. Divide your gradient by $A$. Do you get 1.0 g/cm³? Which reading is the hardest to take well?",
+    "sample": [
+      [
+        3.6,
+        100
+      ],
+      [
+        5.2,
+        150
+      ],
+      [
+        7.1,
+        200
+      ],
+      [
+        8.9,
+        250
+      ],
+      [
+        10.5,
+        300
+      ],
+      [
+        12.4,
+        350
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        176
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "box": [
+            60,
+            12,
+            170,
+            104
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              60,
+              142
+            ],
+            [
+              60,
+              12
+            ],
+            [
+              230,
+              12
+            ],
+            [
+              230,
+              142
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            120,
+            46,
+            56,
+            96
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "box": [
+            120,
+            46,
+            56,
+            34
+          ],
+          "c": 3,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              120,
+              56
+            ],
+            [
+              128,
+              56
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              120,
+              66
+            ],
+            [
+              134,
+              66
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              120,
+              76
+            ],
+            [
+              128,
+              76
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              120,
+              86
+            ],
+            [
+              134,
+              86
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              120,
+              96
+            ],
+            [
+              128,
+              96
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              120,
+              106
+            ],
+            [
+              134,
+              106
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              120,
+              116
+            ],
+            [
+              128,
+              116
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              120,
+              126
+            ],
+            [
+              134,
+              126
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "arrow": [
+            [
+              194.0,
+              81.0
+            ],
+            [
+              194,
+              46
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              194.0,
+              81.0
+            ],
+            [
+              194,
+              116
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "read this",
+          "at": [
+            240.0,
+            77.0
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "line": [
+            [
+              176,
+              46
+            ],
+            [
+              198,
+              46
+            ]
+          ],
+          "c": 2,
+          "w": 1.4,
+          "dash": true
+        },
+        {
+          "text": "sand",
+          "at": [
+            148,
+            58
+          ],
+          "c": 3
+        },
+        {
+          "text": "a jar with a scale",
+          "at": [
+            148,
+            152
+          ],
+          "c": 4
+        },
+        {
+          "text": "water",
+          "at": [
+            90,
+            24
+          ],
+          "c": 1
+        },
+        {
+          "icon": "scale",
+          "at": [
+            294,
+            11
+          ],
+          "w": 66,
+          "c": 1
+        },
+        {
+          "text": "then weigh it",
+          "at": [
+            294,
+            46
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A jar with some sand in it floats upright in a bucket. A scale on its side shows how deep its bottom is. A kitchen balance stands beside the bucket.",
+      "w": 360,
+      "h": 196
+    }
+  },
+  "vocabulary": [
+    [
+      "Upthrust",
+      "The upward push of a liquid or a gas on an object in it."
+    ],
+    [
+      "Apparent weight",
+      "What a balance reads when the object is in a fluid: weight − upthrust."
+    ],
+    [
+      "Fluid",
+      "Anything that flows: a liquid or a gas."
+    ],
+    [
+      "Relative density",
+      "Density ÷ the density of water; it has no unit."
+    ],
+    [
+      "Law of floatation",
+      "A floating object pushes aside its own weight of fluid."
+    ],
+    [
+      "Hydrometer",
+      "A floating instrument that measures the density of a liquid."
+    ]
+  ],
+  "judge": {
+    "situation": "A phone falls off a boat into a deep lake. Two friends wonder what happens on the way down.",
+    "a": "Vikram: “The deeper it goes, the more the water pushes up on it. At some depth the upthrust will be big enough and the phone will stop sinking.”",
+    "b": "Leela: “The pressure grows, but on the top and the bottom equally. The upthrust stays the same, so the phone sinks all the way to the bottom.”",
+    "better": "b",
+    "why": "Leela is right. The upthrust is the weight of the water pushed aside, and the phone pushes aside the same volume at every depth. Water is hardly squashed at all, so it doesn't get much denser either. If the phone sinks at the surface, it sinks all the way.",
+    "misconception": "The deeper an object goes, the bigger the upthrust on it."
+  },
+  "puzzle": {
+    "question": "You sit in a small boat in a swimming pool, with a heavy stone at your feet. You drop the stone over the side, and it sinks. Does the water level at the edge of the pool go up, go down or stay the same? Think first, then try it with a bowl, a cup and some coins.",
+    "approach": "It goes **down**. While the stone is in the boat, the boat pushes aside extra water that **weighs as much as the stone**. On the bottom, the stone pushes aside only its own **volume** of water. Stone is about 2.5 times as dense as water, so that is much less. For a 25 kg stone: 25 litres in the boat, only 10 litres on the bottom. The pool loses 15 litres of displacement, so the level falls a little. With a block of wood instead of a stone, it would stay the same.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        136
+      ],
+      "items": [
+        {
+          "box": [
+            10,
+            0,
+            150,
+            74
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              10,
+              110
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              160,
+              0
+            ],
+            [
+              160,
+              110
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "rowboat",
+          "at": [
+            80,
+            62
+          ],
+          "w": 92,
+          "c": 2
+        },
+        {
+          "ellipse": [
+            80,
+            88,
+            11,
+            8
+          ],
+          "c": 4,
+          "w": 2.5,
+          "fill": true
+        },
+        {
+          "box": [
+            190,
+            0,
+            150,
+            74
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              190,
+              110
+            ],
+            [
+              190,
+              0
+            ],
+            [
+              340,
+              0
+            ],
+            [
+              340,
+              110
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "rowboat",
+          "at": [
+            280,
+            66
+          ],
+          "w": 92,
+          "c": 2
+        },
+        {
+          "ellipse": [
+            212,
+            12,
+            11,
+            8
+          ],
+          "c": 4,
+          "w": 2.5,
+          "fill": true
+        },
+        {
+          "text": "before",
+          "at": [
+            85,
+            118
+          ],
+          "c": 4
+        },
+        {
+          "text": "after",
+          "at": [
+            265,
+            118
+          ],
+          "c": 4
+        },
+        {
+          "text": "level?",
+          "at": [
+            212,
+            80
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "Before: a boat with a heavy stone in it floats in a small pool. After: the stone lies on the bottom and the boat floats without it.",
+      "w": 360,
+      "h": 156
+    }
+  },
+  "talk": {
+    "ask": "Why does a bucket of water feel light until you lift it out of the well?",
+    "listen": "Under the water, the water around it holds it up with a force as large as the weight of the water it pushes aside."
+  },
+  "toolkit": {
+    "skill": "Errors and uncertainty",
+    "text": "Upthrust is a small difference between two larger readings. A zero error in the balance is in both readings, so it cancels when you subtract. A random error doesn't cancel: 0.1 N in each reading can be a large part of a difference of only 0.5 N. So use a large object, and repeat each reading."
+  }
+}

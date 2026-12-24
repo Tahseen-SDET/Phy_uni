@@ -57,13 +57,14 @@ with sync_playwright() as pw:
         r = pg.evaluate(SWEEP, sim)
         if r: bad[sim] = r[:3]
         if sim == 'slope': put('angle', 35)   # on its starting settings the block doesn't slide
+        if sim == 'barometer': put('height', 3)   # at sea level there is nothing to climb
         if pg.locator('[data-tool="slow"]').count() != (1 if pg.evaluate(MOVES, sim) else 0): still.append(sim)
         pg.evaluate("state.params={};state.time=0;state.playing=true;draw()")
         try: pg.wait_for_function("document.querySelector('#simState').textContent.length > 30", timeout=8000)
         except Exception: silent.append(sim)
         pg.click('[data-tool="record"]'); pg.wait_for_timeout(30)
         if pg.locator('.pu-modeltable tbody tr').count() != 1: norow.append(sim)
-    check(len(sims) >= 54, f'{len(sims)} animations in the lab')
+    check(len(sims) >= 58, f'{len(sims)} animations in the lab')
     check(not bad, f'every description, reading and trace holds at the ends of every slider {bad}')
     check(not still, f'slow motion and single steps are offered exactly where the picture moves {still}')
     check(not silent, f'every animation is described in words on the page {silent}')

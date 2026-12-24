@@ -18,7 +18,7 @@
 @media(max-width:700px){.pu-judge{grid-template-columns:1fr}}
 
 /* problem cards */
-.pu-problems{display:grid;gap:14px;margin-top:12px}
+.pu-problems{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}
 .pu-prob{border:1px solid var(--stroke);border-radius:16px;padding:14px 16px;background:var(--card)}
 .pu-prob.is-solved{border-color:#bfe9d6}
 .pu-prob-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
@@ -180,9 +180,18 @@ body:has(#puTutor) .back-to-top{display:none!important}
 @media (max-width: 480px) {
   .pu-confseg .pu-sure-long { display: none; }
   .pu-confseg .pu-sure-short { display: inline; }
-  .pu-confseg .pu-sure { padding: 0 8px 0 12px; }
-  .pu-confseg .pu-seg { padding: 7px 10px; }
+  .pu-confseg .pu-sure { padding: 0 6px 0 10px; }
+  .pu-confseg .pu-seg { padding: 7px 8px; }
+  /* Inside a narrow card the control and the hint button wrap instead of pushing the card wider than the page's column. */
+  .pu-confseg { max-width: 100%; }
+  .pu-confseg .pu-sure, .pu-confseg .pu-seg { white-space: normal; }
+  .pu-hint-btn { white-space: normal; max-width: 100%; }
   .profile-chip { max-width: 132px !important; }
+}
+@media (max-width: 370px) {
+  .pu-confseg .pu-sure { padding: 0 4px 0 9px; }
+  .pu-confseg .pu-seg { padding: 7px 5px; font-size: 12px; }
+  .btn.pu-hint-btn { display: inline-block; padding-left: 10px; padding-right: 10px; }
 }
 
 /* Phase 1 contrast fixes found by the accessibility scan. */

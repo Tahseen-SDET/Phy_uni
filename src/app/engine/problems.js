@@ -9,6 +9,7 @@ import { SHAPES, SHAPE_NAME } from './shapes.js';
 import { figureHtml, figureSvg, frame, sig3 } from './figure.js';
 import { linearFit, proportionalFit } from './fit.js';
 import { speakable } from './speech.js';
+import { showUnit, evenDecimals } from './units.js';
 
 const INST = new Map();
 // Answers worked out from the learner's own investigation data (Day 4): the week page supplies the rows.
@@ -51,8 +52,8 @@ const TYPE_LABEL = { fbd: 'Free-body diagram', numeric: 'Calculate', estimate: '
 // A data table in a problem: { columns: [[name, unit], ...], rows: [[...], ...] }.
 export function tableHtml(t) {
   if (!t) return '';
-  const head = t.columns.map(c => `<th scope="col">${rich(Array.isArray(c) ? c[0] : c)}${Array.isArray(c) && c[1] ? ` <span class="small muted">(${esc(c[1])})</span>` : ''}</th>`).join('');
-  return `<div class="pu-tablewrap"><table class="pu-ptable">${t.caption ? `<caption class="small muted">${esc(t.caption)}</caption>` : ''}<thead><tr>${head}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${rich(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const head = t.columns.map(c => `<th scope="col">${rich(Array.isArray(c) ? c[0] : c)}${Array.isArray(c) && c[1] ? ` <span class="small muted">(${esc(showUnit(c[1]))})</span>` : ''}</th>`).join('');
+  return `<div class="pu-tablewrap"><table class="pu-ptable">${t.caption ? `<caption class="small muted">${esc(t.caption)}</caption>` : ''}<thead><tr>${head}</tr></thead><tbody>${evenDecimals(t.rows).map(r => `<tr>${r.map(v => `<td>${rich(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function dataNote(inst) {
   const p = inst.problem;
@@ -202,7 +203,7 @@ function inputHtml(inst) {
   const p = inst.problem, iid = esc(inst.iid);
   switch (p.type) {
     case 'numeric': case 'estimate':
-      return `<div class="pu-input-row"><input class="pu-num" data-pu-input="${iid}" inputmode="decimal" autocomplete="off" placeholder="${p.type === 'estimate' ? 'Rough value and unit, e.g. 2000 kg' : p.answer && p.answer.unit === '' ? 'A number, e.g. 0.95' : 'Number and unit, e.g. 36 m'}" aria-label="Your answer" value="${esc(inst.text)}">${p.answer && p.answer.unit ? `<span class="small muted">Give your answer in ${esc(p.answer.unit)} or another unit for the same quantity${p.type !== 'numeric' ? '' : p.answer.exact ? ', with every digit that the scale shows' : ', rounded to 2 or 3 significant figures'}.</span>` : ''}</div>`;
+      return `<div class="pu-input-row"><input class="pu-num" data-pu-input="${iid}" inputmode="decimal" autocomplete="off" placeholder="${p.type === 'estimate' ? 'Rough value and unit, e.g. 2000 kg' : p.answer && p.answer.unit === '' ? 'A number, e.g. 0.95' : 'Number and unit, e.g. 36 m'}" aria-label="Your answer" value="${esc(inst.text)}">${p.answer && p.answer.unit ? `<span class="small muted">Give your answer in ${esc(showUnit(p.answer.unit))} or another unit for the same quantity${p.type !== 'numeric' ? '' : p.answer.exact ? ', with every digit that the scale shows' : ', rounded to 2 or 3 significant figures'}.</span>` : ''}</div>`;
     case 'choice': {
       // Options appear in a fixed shuffled order per problem, so the right answer is not always first.
       const figs = p.options.some(o => o.figure), idx = p.options.map((_, i) => i);
@@ -266,7 +267,7 @@ function hintBtn(inst) {
 
 // Plain-text answer facts for teacher-only use (the AI tutor's private notes).
 export function answerFacts(p) {
-  if (p.type === 'numeric' || p.type === 'estimate') return `${fmt(expectedValue(p))} ${(p.answer && p.answer.unit) || ''}`.trim();
+  if (p.type === 'numeric' || p.type === 'estimate') return `${fmt(expectedValue(p))} ${showUnit(p.answer && p.answer.unit)}`.trim();
   if (p.type === 'choice') return 'Correct option: ' + ((p.options.find(o => o.correct) || {}).text || '');
   if (p.type === 'order') return 'Correct order: ' + p.items.join(' → ');
   if (p.type === 'spot') return `Faulty line: ${p.wrong + 1} (${p.lines[p.wrong]})`;
@@ -285,7 +286,7 @@ function sfShow(v, k) {
   return String(r);
 }
 function numericAnswerHtml(p) {
-  const v = expectedValue(p), unit = esc((p.answer && p.answer.unit) || '');
+  const v = expectedValue(p), unit = esc(showUnit(p.answer && p.answer.unit));
   const digits = Number.isFinite(v) ? String(Number(Math.abs(v).toPrecision(12))).replace(/e.*$/, '').replace('.', '').replace(/^0+/, '').replace(/0+$/, '').length : 0;
   const more = Number.isFinite(v) && Number(v.toPrecision(6)) !== v ? '…' : '';
   const note = digits > 3 ? ` <span class="small muted">(${esc(sfShow(v, 6))}${more} rounded to 3 significant figures; answers to 2 or 3 significant figures are marked right)</span>` : '';
@@ -295,7 +296,7 @@ function numericAnswerHtml(p) {
 function solutionHtml(p) {
   let ans = '';
   if (p.type === 'numeric') ans = numericAnswerHtml(p);
-  if (p.type === 'estimate') ans = `<p><strong>Answer:</strong> ${esc(fmt(expectedValue(p)))} ${esc((p.answer && p.answer.unit) || '')}</p>`;
+  if (p.type === 'estimate') ans = `<p><strong>Answer:</strong> ${esc(fmt(expectedValue(p)))} ${esc(showUnit(p.answer && p.answer.unit))}</p>`;
   if (p.type === 'choice') ans = `<p><strong>Answer:</strong> ${rich((p.options.find(o => o.correct) || {}).text)}</p>`;
   if (p.type === 'order') ans = `<p><strong>Correct order:</strong></p><ol>${p.items.map(i => `<li>${rich(i)}</li>`).join('')}</ol>`;
   if (p.type === 'spot') ans = `<p><strong>Faulty line:</strong> ${p.wrong + 1}. ${rich(p.feedback || '')}</p>`;

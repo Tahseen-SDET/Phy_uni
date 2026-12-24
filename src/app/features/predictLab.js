@@ -13,7 +13,7 @@ const keyFor = where => where === 'lab' ? 'lab:' + state.labSim : `${state.year}
 const simFor = where => where === 'lab' ? state.labSim : currentWeek().sim;
 const ucFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
 // Results to 3 significant figures, as the precision policy asks of answers.
-const nice = v => Number.isFinite(v) ? String(Number(Number(v).toPrecision(3))) : v > 0 ? 'no limit' : String(v);
+const nice = v => Number.isFinite(v) ? String(Number(Number(v).toPrecision(Math.abs(v) >= 1000 && Math.abs(v) < 10000 ? 4 : 3))) : v > 0 ? 'no limit' : String(v);
 const DIR = { up: 'increase', down: 'decrease', same: 'stay the same' };
 const DID = { up: 'increased', down: 'decreased', same: 'stayed the same' };
 const unitText = u => u && u !== 'relative' ? ' ' + esc(u) : u === 'relative' ? ' (relative units)' : '';

@@ -34,6 +34,8 @@ export function texToWords(src) {
 const UNITS = [
   ['m/s²', 'metres per second squared'], ['m/s^2', 'metres per second squared'], ['km/h', 'kilometres per hour'], ['m/s', 'metres per second'],
   ['g/cm³', 'grams per cubic centimetre'], ['kg/m³', 'kilograms per cubic metre'], ['J/kg', 'joules per kilogram'], ['N/kg', 'newtons per kilogram'],
+  ['N/cm²', 'newtons per square centimetre'], ['N/m²', 'newtons per square metre'], ['Pa/m', 'pascals per metre'], ['g/cm', 'grams per centimetre'],
+  ['kPa', 'kilopascals'], ['hPa', 'hectopascals'], ['MPa', 'megapascals'], ['Pa', 'pascals'], ['cm³', 'cubic centimetres'], ['cm²', 'square centimetres'], ['mm²', 'square millimetres'],
   ['°C', 'degrees Celsius'], ['°', 'degrees'], ['Ω', 'ohms'], ['kWh', 'kilowatt hours'], ['kJ', 'kilojoules'], ['MJ', 'megajoules'], ['kW', 'kilowatts'],
   ['kg', 'kilograms'], ['km', 'kilometres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['Hz', 'hertz'], ['ms', 'milliseconds'],
   ['m²', 'square metres'], ['m³', 'cubic metres'], ['nC', 'nanocoulombs'], ['N', 'newtons'], ['J', 'joules'], ['W', 'watts'], ['V', 'volts'],
@@ -43,13 +45,14 @@ const escRe = t => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const UNIT_RE = new RegExp('(\\d)\\s?(' + UNITS.map(u => escRe(u[0])).join('|') + ')(?![A-Za-z0-9²³])', 'g');
 const UNIT_WORD = Object.fromEntries(UNITS);
 // "1 newton", "1 metre per second", "1 degree Celsius": only the unit's first word loses its plural.
-const singular = w => w === 'hertz' ? w : w === 'kilowatt hours' ? 'kilowatt hour' : w.replace(/^(\w+?)s\b/, '$1');
+const singular = w => w === 'hertz' ? w : w === 'kilowatt hours' ? 'kilowatt hour' : w.replace(/^((?:cubic|square) )?(\w+?)s\b/, '$1$2');
 
 // Plain sentence for speaking: TeX in $…$ read as words, **bold** and *italic* marks dropped, units spelled out.
 export function speakable(text) {
   let s = String(text || '');
   s = s.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (m, a, b) => ' ' + texToWords(a !== undefined ? a : b) + ' ');
   s = s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/(^|[^*])\*([^*\n]+?)\*/g, '$1$2');
+  s = s.replace(/(^|[^\d.,])(\d{1,3}(?: \d{3})+)(?![\d.,]*\d)/g, (m, a, n) => a + n.replace(/ /g, ''));   // 101 000 is one number
   s = s.replace(UNIT_RE, (m, d, u, off, all) => {
     const word = UNIT_WORD[u];
     const one = d === '1' && !/[\d.,]$/.test(all.slice(0, off));

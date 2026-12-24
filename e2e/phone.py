@@ -87,6 +87,8 @@ with sync_playwright() as pw:
         # The later animations and the experiment tools are a separate file; it has to be in the offline copy too.
         fp.evaluate("jump(8,3,'class')"); fp.wait_for_timeout(1500)
         check(fp.locator('[data-tool="record"]').count() == 1 and fp.evaluate("!!window.PU_SCENES"), f'{tag} after a single first visit, the later animations and tools work offline')
+        # So are the older weeks' tables and storyboard drawings.
+        ok = fp.evaluate("PU.ensureTemplates()"); check(ok and fp.evaluate("typeof weeklyTopicSketch === 'function'"), f'{tag} after a single first visit, the older weeks\' tables and drawings work offline')
         fresh.close()
 
         # Motion graphs: on a phone the two graphs are stacked, so their numbers stay big enough to read.

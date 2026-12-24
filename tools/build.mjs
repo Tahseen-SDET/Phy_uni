@@ -32,7 +32,10 @@ const templatesJson = JSON.stringify(Object.fromEntries(legacyTables.filter(([n]
 const legacyParts = fs.readdirSync(path.join(ROOT, 'src/legacy'))
   .filter(f => /^\d\d-.*\.js$/.test(f) && f !== '99-boot.js').sort();
 // Minified as one plain script: esbuild keeps the names of top-level functions and constants, which the v4 code calls.
-const legacyJs = (await transform(legacyParts.map(f => r('src/legacy/' + f)).join('\n'), { minify: true, target: 'es2019', charset: 'utf8', legalComments: 'none' })).code.trim();
+const minified = async code => (await transform(code, { minify: true, target: 'es2019', charset: 'utf8', legalComments: 'none' })).code.trim();
+const legacyJs = await minified(legacyParts.map(f => r('src/legacy/' + f)).join('\n'));
+// The storyboard's drawings: only template pages use them, so the hosted site fetches them with the template tables.
+const sketchesJs = await minified(r('src/legacy/sketches.js'));
 const bootJs = r('src/legacy/99-boot.js');
 
 // ---------- 3. v4 content (week packs, graph, placement, labs, history) ----------
@@ -124,7 +127,7 @@ function page(c, opts = {}) {
   head.trimEnd(),
   '<style>', opts.css || css, '</style>' + (opts.katex ? `<meta name="pu-katex" content="${opts.katex}">` : '') + (opts.late ? `<meta name="pu-late" content="${opts.late}">` : '') + '</head><body>' + (opts.early || '') + body.trimEnd(),
   c ? `<script type="application/json" id="pu-content">${safeJson(c)}</script>` : '',
-  '<script>', opts.dataJs || dataJs, legacyJs, '</script>',
+  '<script>', opts.dataJs || dataJs, legacyJs, opts.sketches ? '' : sketchesJs, '</script>',
   (opts.app || app) ? `<script>${opts.app || app}</script>` : '',
   late && !opts.late ? `<script>${late}</script>` : '',
   '<script>', bootJs, '</script>',
@@ -172,12 +175,14 @@ async function siteContent() {
   const lateFile = `assets/late.${hash(late)}.js`;
   siteAssets[lateFile] = late;
   // Start downloading the learner's own year as soon as the page begins to arrive, not after the app has started.
+  const sketchesFile = `assets/sketches.${hash(sketchesJs)}.js`;
+  siteAssets[sketchesFile] = sketchesJs;
   const early = `<script>(function(){try{var F=${JSON.stringify(weekFiles)},P=JSON.parse(localStorage.getItem('pu-profiles-v1')||'null'),a=(P&&P.active)||'main',`
     + `s=JSON.parse(localStorage.getItem(a==='main'?'pu-academy-v2':'pu-academy-v2:'+a)||'{}'),f=s&&F[s.year];`
     + `if(f&&typeof f!=='string'){var w=+s.week||1,q=null;for(var i=0;i<f.length;i++)if(w>=f[i].from&&w<=f[i].to)q=f[i];f=q&&q.file}`
     + `if(f){window.__puEarly={year:s.year,file:f,res:fetch(f,{priority:'low'})};window.__puEarly.res.catch(function(){})}}catch(e){}})()</script>`;
-  const opts = { css: baseCss + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, late: lateFile, early };
-  return { html: page({ ...content, weeks: {}, weekIndex, weekFiles, templatesFile }, opts), files };
+  const opts = { css: baseCss + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, late: lateFile, sketches: sketchesFile, early };
+  return { html: page({ ...content, weeks: {}, weekIndex, weekFiles, templatesFile, sketchesFile }, opts), files };
 }
 
 fs.mkdirSync(path.join(ROOT, 'dist/site'), { recursive: true });

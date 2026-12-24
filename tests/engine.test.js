@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { evaluate, tryEvaluate } from '../src/app/engine/expr.js';
-import { parseUnit, convert, splitQuantity } from '../src/app/engine/units.js';
+import { parseUnit, convert, splitQuantity, showUnit, evenDecimals } from '../src/app/engine/units.js';
 import { checkNumeric, checkEstimate, checkChoice, checkOrder, checkSpot, checkSketch, scoreExplain, sigFigs, roundsTo } from '../src/app/engine/checkers.js';
 import { attemptScore, topicMastery, exitResult, scheduleReview, dueReviews, seededShuffle, DAY } from '../src/app/engine/mastery.js';
 import { createPlacement, nextItem, answerItem, placementResult, LEVELS } from '../src/app/engine/placement.js';
@@ -27,10 +27,16 @@ describe('expression evaluator', () => {
 });
 
 describe('units', () => {
+  it('shows powers raised, and a column of a table with even decimals', () => {
+    expect([showUnit('g/cm^3'), showUnit('m/s^2'), showUnit('kg m/s'), showUnit('')]).toEqual(['g/cm³', 'm/s²', 'kg m/s', '']);
+    expect(evenDecimals([['A', 0.05, 470], ['B', 0.1, 940]])).toEqual([['A', '0.05', 470], ['B', '0.10', 940]]);
+    expect(evenDecimals([[25, 0], [6.25, 0.6], [1.56, 1.25]])).toEqual([[25, '0.00'], [6.25, '0.60'], [1.56, '1.25']]);   // 25 to 1.56 is left alone
+  });
   it('parses compound and superscript units', () => {
     expect(parseUnit('m/s²').dims).toEqual([1, 0, -2, 0, 0, 0]);
     expect(parseUnit('kg m/s').dims).toEqual([1, 1, -1, 0, 0, 0]);
     expect(parseUnit('g/cm^3').factor).toBeCloseTo(1000);
+    expect(parseUnit('hPa').factor).toBe(100); expect(convert(1013, 'hPa', 'kPa')).toBeCloseTo(101.3, 9); expect(parseUnit('h').dims).toEqual([0, 0, 1, 0, 0, 0]);   // hecto-, not hours
   });
   it('converts between compatible units', () => {
     expect(convert(0.036, 'km', 'm')).toBeCloseTo(36);

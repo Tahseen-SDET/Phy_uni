@@ -51,6 +51,11 @@ function eyebrowFor(p, brief) {
   if (!u) return isExtraWeek(state.year, state.week) ? `EXTRA WEEK · ${esc(p ? p.unit : '')}` : isAdditional(state.year, state.week) ? `ADDITIONAL UNIT · ${esc(s.code)} · ${esc(p ? p.unit : '')}` : `OFF YOUR PATH · ${esc([s && s.code, s && trackName(s.track)].filter(Boolean).join(' · '))}`;
   return `${termName(state.week)} · UNIT ${u.number}${s ? ' · ' + esc(brief ? [s.code, trackName(s.track)].filter(Boolean).join(' · ') : slotLine(s)) : ''}`;
 }
+// An Extra week whose lessons were rewritten as Additional units says where the newer ones are.
+function newerHtml(p) {
+  const list = isExtraWeek(p.year, p.week) ? additionalOf(p.year).filter(a => (a.reworks || []).includes(p.week) && visibleIndexed(p.year, a.week)) : [];
+  return list.length ? `<p class="small">These are the older lessons. The newer, fuller ones: ${list.map(a => `<button type="button" class="pu-linkbtn" data-jump="${a.week}:1">${esc(a.code)} · ${esc(a.title)}</button>`).join(', ')}</p>` : '';
+}
 function header(p) {
   const y = currentYear(), day = state.day, dates = dateSequence(), n = posOf(p.year, p.week), off = !n, dateOf = d => n ? prettyDate(dates[(n - 1) * 5 + d - 1]) : '', slot = slotOf(p.year, p.week);
   const first = !stepClass(p.year, p.week, day, -1), last = !stepClass(p.year, p.week, day, 1);
@@ -61,6 +66,7 @@ function header(p) {
   <div class="pu-status">${draftBadge(p)}<span class="pill ${ex.passed ? 'good' : ''}">Exit check: ${ex.answered ? `${ex.correct}/${ex.total}${ex.passed ? ' · passed' : ''}` : 'not taken'}</span>${mastery}</div>
   <div class="pu-tagrow">${tagsHtml(weekTags(p.year, p.week))}${!off && hasUnitPages(p.year) ? `<button type="button" class="pu-linkbtn small" data-pu-unit="${unitOfWeek(p.year, p.week).number}">About this unit</button>` : ''}</div>
   ${slot && slot.standIn ? `<p class="small muted">These are older lessons, standing in for ${esc(slot.code)} (${esc((additionalOf(p.year).find(a => a.code === slot.code) || {}).title || '')}) until its own are written.</p>` : ''}
+  ${newerHtml(p)}
   <div class="days" style="margin:14px 0 16px">${dayBtns}</div>`;
 }
 

@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         p2.evaluate("setYear('g9'); PU.store.update(d => { d.settings.board = 'igcse' }); jump(PU.path.at('g9', 12), 1)"); p2.wait_for_function("document.querySelector('#view-class').innerText.includes('Which of these has the most momentum')", timeout=20000)
         p2.evaluate("PU.store.flush()"); p2.wait_for_timeout(300); p2.reload(); p2.wait_for_timeout(1500)
         if 'WEEK 1 · T1' not in p2.inner_text('.pu-next') or p2.evaluate("PU.path.pos('g9', state.week)") != 12: errs.append('the board and the week are not kept after a reload of the site')
-        p2.evaluate("jump(PU.path.at('g9', 17), 1)"); p2.wait_for_function("document.querySelector('#view-class').innerText.includes('Density and pressure')", timeout=20000)
+        p2.evaluate("jump(PU.path.at('g9', 17), 1)"); p2.wait_for_function("state.week === 201 && document.querySelector('#view-class').innerText.includes(PU.pack('g9', 201)?.hook.question.slice(0, 30))", timeout=20000)
         ctx2.close(); print('another board on the hosted site: its weeks load from their own files')
     print(f'{len(years)} years × 3 weeks × {len(VIEWS)} views rendered; empty views: {empty[:5]}; page errors: {errs[:3]}')
     b.close(); sys.exit(1 if errs or empty else 0)

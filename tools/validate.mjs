@@ -364,6 +364,7 @@ for (const d of Object.values(paths)) {
     const at = `${where} ${a.code}`;
     if (a.code !== 'X' + (i + 1) || a.week !== 201 + i) err(at, 'codes run X1, X2, … and weeks 201, 202, …');
     for (const k of ['title', 'theme', 'covers', 'source', 'after']) if (!a[k]) err(at, 'missing ' + k);
+    for (const w of a.reworks || []) if (!order.extras.some(e => e.week === w)) err(at, `reworks week ${w}, which is not an Extra week`);
     if (!byCode[a.after]) err(at, `attaches after "${a.after}", which is not a week`);
     if (!/^(ICSE|IGCSE)/.test(a.source)) err(at, 'its source starts with the board that teaches it');
   });

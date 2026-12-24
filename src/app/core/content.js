@@ -59,16 +59,22 @@ if (typeof navigator !== 'undefined' && navigator.serviceWorker) navigator.servi
 });
 export function ensureYears(years) { return Promise.all([...new Set(years.filter(Boolean))].map(y => ensureYear(y))); }
 
-// ---------- template tables (hosted site only; plan P1) ----------
-// Tables that only the template pages read come as one file, fetched after start-up and kept offline by the
-// service worker. Until it arrives they are empty globals; pages that read them wait (see main.js).
+// ---------- template tables and drawings (hosted site only; plan P1) ----------
+// Tables that only the template pages read come as one file, and the storyboard's drawings as another, fetched after
+// start-up and kept offline by the service worker. Until both arrive, pages that need them wait (see main.js).
 let templatesLoaded = false, templatesLoading = null;
 export const templatesReady = () => !C.templatesFile || templatesLoaded;
 export function ensureTemplates() {
   if (templatesReady()) return Promise.resolve(true);
   if (templatesLoading) return templatesLoading;
-  templatesLoading = fetch(C.templatesFile)
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  const drawings = !C.sketchesFile || typeof weeklyTopicSketch === 'function' ? null : new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = C.sketchesFile; s.async = true; s.addEventListener('load', ok);
+    s.addEventListener('error', () => { s.remove(); no(new Error('the drawings did not load')); });
+    document.head.appendChild(s);
+  });
+  templatesLoading = Promise.all([fetch(C.templatesFile), drawings])
+    .then(([r]) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(t => { for (const [k, v] of Object.entries(t)) window[k] = v; templatesLoaded = true; return true; })
     .catch(e => { console.warn('Could not load the template tables', e); return false; })
     .finally(() => { templatesLoading = null; });

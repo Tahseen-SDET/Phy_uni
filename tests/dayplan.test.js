@@ -67,6 +67,7 @@ describe('speech text', () => {
   it('spells out units after numbers and drops emphasis marks', () => {
     expect(speakable('It moves at 3 m/s and **then** 9.8 m/s² for 4 s.')).toBe('It moves at 3 metres per second and then 9.8 metres per second squared for 4 seconds.');
     expect(speakable('A 6 Ω resistor at 20 °C.')).toBe('A 6 ohms resistor at 20 degrees Celsius.');
+    expect(speakable('101 000 Pa is 1010 hPa: 10 N/cm² on 1 cm².')).toBe('101000 pascals is 1010 hectopascals: 10 newtons per square centimetre on 1 square centimetre.');
     expect(speakable('the velocity–time graph')).toBe('the velocity–time graph');
     expect(speakable('from 1 N to 7 N, 1.5 m, 1 m/s and 1 kWh')).toBe('from 1 newton to 7 newtons, 1.5 metres, 1 metre per second and 1 kilowatt hour');
   });
@@ -175,6 +176,20 @@ describe('prediction quantities', () => {
     expect(f('collide', null, { m1: 1, u1: 3, m2: 1, u2: 0, bounce: 0 })).toBe(1.5); expect(f('collide', null, { m1: 1, u1: 3, m2: 3, u2: 0, bounce: 0 })).toBe(0.75);
     expect([f('collide', 'v1', { m1: 1, u1: 1, m2: 1, u2: 2, bounce: 50 }), f('collide', null, { m1: 1, u1: 1, m2: 1, u2: 2, bounce: 50 })]).toEqual([1, 2]);   // they never meet
     const r = { ball: 4, speed: 5, skater: 50 }; expect(f('recoil', null, r)).toBeCloseTo(0.4, 9); expect(f('recoil', 'ball', r)).toBeCloseTo(50 * f('recoil', null, r), 9);
+  });
+  it('fluids: pressure in a liquid, a press, a barometer and a block on a balance (X2 to X4)', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    expect(f('pressure', null, { depth: 4, liquid: 1000, width: 3 })).toBeCloseTo(39.2, 9);
+    for (const width of [1, 6]) expect(f('pressure', null, { depth: 5, liquid: 1200, width })).toBeCloseTo(58.8, 9);   // the width makes no difference
+    expect(f('pressure', 'window', { depth: 4, liquid: 1000, width: 3 })).toBeCloseTo(19.6, 9);
+    const q = { push: 50, small: 5, large: 100 }; expect(f('press', null, q)).toBe(1000); expect(f('press', null, q) * f('press', 'rise', q)).toBeCloseTo(50 * 20, 9);   // more force, less distance
+    const at = (height, sea = 1013) => ({ height, sea, tube: 8 });
+    expect(f('barometer', null, at(0))).toBeCloseTo(76, 1); expect(f('barometer', 'air', at(5.5)) / 1013).toBeCloseTo(0.5, 2); expect(f('barometer', 'air', at(8.85))).toBeCloseTo(314, -1);
+    expect(f('barometer', null, { ...at(3), tube: 20 })).toBe(f('barometer', null, at(3)));
+    // The upthrust is the weight of the liquid pushed aside; it stops growing once the block is under, and a block that floats weighs nothing on the balance.
+    const d = (depth, rho = 2.7, fluid = 1) => ({ depth, rho, fluid });
+    expect(f('dip', null, d(0))).toBeCloseTo(13.23, 9); expect(f('dip', 'up', d(5))).toBeCloseTo(2.45, 9); expect(f('dip', null, d(10))).toBeCloseTo(8.33, 9); expect(f('dip', null, d(20))).toBe(f('dip', null, d(10)));
+    expect(f('dip', 'aside', d(10, 2.7, 1.3))).toBeCloseTo(500, 9); expect(f('dip', null, d(20, 0.6))).toBeCloseTo(0, 9); expect(f('dip', 'up', d(20, 0.6))).toBeCloseTo(4.9 * 0.6, 9);
   });
   it('dark mode turns surfaces dark and ink light, and leaves strong colours and white words alone', () => {
     const light = c => Number(/,([\d.]+)%,[\d.]+\)$/.exec(c)[1]);

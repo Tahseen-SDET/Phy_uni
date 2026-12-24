@@ -348,7 +348,7 @@ export const buoyancy = twoPanels('buoyancy', {
   a(g, p, t) {
     const fl = p.rho <= p.fluid, f = fl ? Math.max(0.02, p.rho / p.fluid) : 1, top = 112, base = 282, S = 78, x = 130, y = fl ? top - S * (1 - f) + Math.sin(t * 1.6) * 1.5 : base - S;
     rect(g, 26, 34, 388, 256, '#cfdbe8', 10); rect(g, 34, 34, 372, 248, '#ffffff'); rect(g, 34, top, 372, 170, '#bbe0f6'); for (let i = 0; i < 12; i++) circ(g, 48 + i * 31, top + 14 + Math.sin(i + t) * 4, 2.5, '#e4f5ff');
-    rect(g, x, y, 100, S, '#efaa7e', 8); if (fl) rect(g, x, top, 100, y + S - top, '#d98f63', 4); line(g, 34, top, 406, top, '#52b2ec', 3); say(g, '1 litre', x - 10, y + S / 2, '#9c5b34', 'right', 12.5);
+    rect(g, x, y, 100, S, '#efaa7e', 8); if (fl) rect(g, x, top, 100, y + S - top, '#d98f63', 4); line(g, 34, top, 406, top, '#52b2ec', 3); say(g, '1 litre', x + 1, y - 9, '#9c5b34', 'left', 12.5);
     const k = 3.4, W = G * p.rho, U = G * Math.min(p.rho, p.fluid), cy = y + S / 2; arrow(g, x + 38, cy, x + 38, Math.min(292, cy + W * k), '#c2410c', 6); arrow(g, x + 62, cy, x + 62, cy - U * k, TEAL, 6);
     say(g, `upthrust ${U.toFixed(1)} N`, 256, 58, TEAL, 'left', 15, '900'); say(g, `weight ${W.toFixed(1)} N`, 256, 82, '#c2410c', 'left', 15, '900');
   },
