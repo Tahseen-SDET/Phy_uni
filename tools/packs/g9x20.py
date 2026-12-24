@@ -1,4 +1,4 @@
-"""Grade 9, X20: Current and voltage (an Additional unit, IGCSE 4.2.2 and 4.2.3, ICSE 9 Electricity). New; it rewrites the first
+"""Grade 9, X20: Current and voltage (written for IGCSE 4.2.2 and 4.2.3, ICSE 9 Electricity). New; it rewrites the first
 part of the old circuits week. The Day 3 animation is a circuit kit (1.5 V cells; resistor, filament lamp or diode; an ammeter
 in three places). On Day 4 learners build a battery from coins, foil and salt water."""
 from lib import *

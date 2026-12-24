@@ -1,4 +1,4 @@
-"""Grade 9, X14: Where our electricity comes from (an Additional unit, IGCSE 1.7.3 and ICSE 9's wise use of energy). New.
+"""Grade 9, X14: Where our electricity comes from (written for IGCSE 1.7.3 and ICSE 9's wise use of energy). New.
 Facts: world electricity in 2025 from Ember's Global Electricity Review 2026; India's figures from the Ministry of Power
 (2026); fusion from the National Ignition Facility's shot of 7 April 2025. The Day 3 animation follows a day on a grid."""
 from lib import *

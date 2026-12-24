@@ -2798,5 +2798,69 @@
   "toolkit": {
     "skill": "Errors and uncertainty",
     "text": "Upthrust is a small difference between two larger readings. A zero error in the balance is in both readings, so it cancels when you subtract. A random error doesn't cancel: 0.1 N in each reading can be a large part of a difference of only 0.5 N. So use a large object, and repeat each reading."
-  }
+  },
+  "additional": [
+    {
+      "title": "The relative density of a liquid",
+      "from": "ICSE 9 Fluids",
+      "body": "Hang one sinker, such as a glass stopper, from a spring balance. Weigh it in air, then under water, then under the liquid you want to test. The sinker pushes aside the same volume $V$ each time, so the loss of weight is $V\\rho g$ with the density of that liquid. Divide the two losses, and $V$ and $g$ cancel:\n\n$$\\text{RD of the liquid} = \\dfrac{\\text{loss of weight in the liquid}}{\\text{loss of weight in water}}$$\n\nDry the sinker between the two liquids, and choose one that sinks in both. A hydrometer gives the same answer in one reading: it floats deeper in a lighter liquid.",
+      "problems": [
+        {
+          "id": "g9-x4-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "fl.buoyancy",
+          "outcome": "o2",
+          "prompt": "A sinker weighs 0.90 N in air, 0.50 N in water and 0.42 N in a salt solution. What is the relative density of the solution?",
+          "answer": {
+            "value": 1.2,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "(0.90-0.42)/(0.90-0.50)",
+          "hints": [
+            "Find the loss of weight in each liquid.",
+            "In water $0.90 - 0.50 = 0.40$ N. In the solution $0.90 - 0.42 = 0.48$ N.",
+            "Divide the loss in the solution by the loss in water.",
+            "$0.48/0.40 = 1.2$."
+          ],
+          "solution": "$\\text{RD} = 0.48/0.40 = 1.2$: the solution is 1.2 times as dense as water."
+        },
+        {
+          "id": "g9-x4-a2",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "fl.buoyancy",
+          "outcome": "o3",
+          "prompt": "The same wooden block floats first in water and then in oil of relative density 0.8. What changes?",
+          "options": [
+            {
+              "text": "It floats deeper in the oil",
+              "correct": true,
+              "feedback": "Yes. It has to push aside its own weight of liquid, and that takes a larger volume of the lighter oil."
+            },
+            {
+              "text": "It floats higher in the oil",
+              "feedback": "The oil is lighter, so the block needs to push aside more of it, not less."
+            },
+            {
+              "text": "The upthrust on it is smaller in the oil",
+              "feedback": "The block floats in both, so the upthrust equals its weight in both."
+            },
+            {
+              "text": "Nothing, because it floats in both",
+              "feedback": "The upthrust is the same, but the volume under the surface is not."
+            }
+          ],
+          "hints": [
+            "What is the upthrust on a floating block equal to?",
+            "Its weight, in both liquids.",
+            "Which liquid needs a larger volume for the same weight?",
+            "The oil, so the block sits deeper."
+          ],
+          "solution": "The upthrust equals the weight both times. The oil is less dense, so more of the block has to be under the surface."
+        }
+      ]
+    }
+  ]
 }

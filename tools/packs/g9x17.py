@@ -1,4 +1,4 @@
-"""Grade 9, X17: Reflection and plane mirrors (an Additional unit, ICSE 9 Light and IGCSE 3.2.1). New; it rewrites the
+"""Grade 9, X17: Reflection and plane mirrors (written for ICSE 9 Light and IGCSE 3.2.1). New; it rewrites the
 reflection part of the old optics week. The Day 3 animation shows how much of yourself a mirror shows (half your height, at
 any distance). Ray-diagram problems: the learner turns two reflected rays and finds the image."""
 from lib import *

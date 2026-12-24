@@ -40,13 +40,13 @@ with sync_playwright() as pw:
                 if len(pg.inner_text(f'#view-{v}').strip()) < 40: empty.append((y, w, v))
     for bt in ['read','listen','animate','examples','study','present']:
         pg.evaluate(f"setYear('g9'); state.week=7; state.bookTab='{bt}'; navigate('book')")
-    if SITE:   # another board's path takes its weeks from several files, and an Additional unit has its own
+    if SITE:   # another board's path takes its weeks from several files, and an optional lesson has its own
         ctx2 = b.new_context(viewport={'width': 1280, 'height': 900}); p2 = ctx2.new_page(); p2.on('pageerror', lambda e: errs.append(str(e))); p2.goto(URL); p2.wait_for_timeout(800); p2.click('[data-pl-close]')
         p2.evaluate("setYear('g9'); PU.store.update(d => { d.settings.board = 'igcse' }); jump(PU.path.at('g9', 12), 1)"); p2.wait_for_function("document.querySelector('#view-class').innerText.includes('Which of these has the most momentum')", timeout=20000)
         p2.evaluate("PU.store.flush()"); p2.wait_for_timeout(300); p2.reload(); p2.wait_for_timeout(1500)
         if 'WEEK 1 · T1' not in p2.inner_text('.pu-next') or p2.evaluate("PU.path.pos('g9', state.week)") != 12: errs.append('the board and the week are not kept after a reload of the site')
         p2.evaluate("jump(PU.path.at('g9', 17), 1)"); p2.wait_for_function("state.week === 201 && document.querySelector('#view-class').innerText.includes(PU.pack('g9', 201)?.hook.question.slice(0, 30))", timeout=20000)
-        p2.evaluate("jump(PU.path.at('g9', 33), 1)"); p2.wait_for_function("state.week === 212 && document.querySelector('#view-class').innerText.includes(PU.pack('g9', 212)?.hook.question.slice(0, 30))", timeout=20000)   # from the second file of Additional units
+        p2.evaluate("jump(PU.path.at('g9', 33), 1)"); p2.wait_for_function("state.week === 212 && document.querySelector('#view-class').innerText.includes(PU.pack('g9', 212)?.hook.question.slice(0, 30))", timeout=20000)   # from the second file of lessons off the main path
         p2.evaluate("PU.store.update(d => { d.settings.board = 'icse' }); jump(PU.path.at('g9', 29), 1)"); p2.wait_for_function("state.week === 220 && document.querySelector('#view-class').innerText.includes(PU.pack('g9', 220)?.hook.question.slice(0, 30))", timeout=20000)   # and from the third
         ctx2.close(); print('another board on the hosted site: its weeks load from their own files')
     print(f'{len(years)} years × 3 weeks × {len(VIEWS)} views rendered; empty views: {empty[:5]}; page errors: {errs[:3]}')

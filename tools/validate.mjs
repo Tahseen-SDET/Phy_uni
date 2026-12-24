@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { orderProblems } from '../src/app/engine/boardpath.js';
+import { readPlace } from '../src/app/engine/syllabus.js';
 import Ajv from 'ajv';
 import { tryEvaluate } from '../src/app/engine/expr.js';
 import { parseUnit } from '../src/app/engine/units.js';
@@ -27,11 +28,11 @@ const toolkitSeen = [];
 const toolkitSkills = has('content/toolkit.json') ? J('content/toolkit.json').skills.map(s => s.name) : [];
 const orders = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-order.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
 const paths = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-paths.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
-// Where a week sits in a year's outline: units of any length, plus the year's Extra weeks (numbered above 100).
+// Where a week sits in a year's outline: units of any length, plus the lessons for higher classes (numbered above 100, and marked "extra").
 function weekAt(y, w) {
   const x = (y.extras || []).find(e => e.week === w);
   if (x) return { title: x.title, unit: x.unit, extra: true };
-  // An Additional unit (content/years/<year>-paths.json): X1 is week 201.
+  // A lesson written for ICSE and IGCSE (content/years/<year>-paths.json): X1 is week 201.
   const a = ((paths[y.id] || {}).additional || []).find(e => e.week === w);
   if (a) return { title: a.title, unit: a.theme, extra: false, slot: { ...a, track: 'additional' } };
   let n = w;
@@ -184,10 +185,10 @@ if (has('content/weeks')) {
       if (pk.title !== at.title) err(where, `title "${pk.title}" differs from the syllabus "${at.title}"`);
       if (pk.unit !== at.unit) err(where, `unit "${pk.unit}" differs from the syllabus "${at.unit}"`);
       if (at.slot && pk.code !== at.slot.code) err(where, `code "${pk.code}" should be "${at.slot.code}"`);
-      if (at.extra !== !!pk.extra) err(where, at.extra ? 'an Extra week needs "extra": true' : 'only Extra weeks are marked "extra"');
+      if (at.extra !== !!pk.extra) err(where, at.extra ? 'a lesson for higher classes needs "extra": true' : 'only lessons for higher classes are marked "extra"');
       if (order && at.slot && at.slot.track === 'open') err(where, 'an open week has no pack');
       // Each unit ends in a mixed set, in its last week that is neither Toolkit nor open (CONTENT_GUIDE.md).
-      if (order && pk.version === 2 && !at.extra && at.slot.track === 'additional') { if (pk.unitSet) err(where, 'an Additional unit has no mixed set: it ends no unit of the main path'); }
+      if (order && pk.version === 2 && !at.extra && at.slot.track === 'additional') { if (pk.unitSet) err(where, 'a lesson off the main path has no mixed set: it ends no unit'); }
       else if (order && pk.version === 2 && !at.extra) {
         const setWeek = unitSetWeek(order, pk.week);
         if (setWeek === pk.week && !pk.unitSet) err(where, 'this week ends its unit, so it needs the unit\'s mixed set (unitSet)');
@@ -349,7 +350,7 @@ for (const order of Object.values(orders)) {
     if (!p.purpose || !p.talk || !p.talk.ask || !p.talk.listen) err(at, 'needs a purpose and a prompt for parents (talk)');
     for (const d of p.days) {
       if (!['catchup', 'weak', 'sets', 'extras', 'exam', 'capstone', 'look'].includes(d.kind)) err(at, 'unknown day kind ' + d.kind);
-      if (d.kind === 'extras') for (const x of d.weeks || []) if (!order.extras.some(e => e.week === x) && !(x > 200 && packs.some(p => p.week === x))) err(at, `week ${x} is not an Extra week, or an Additional unit that is written`);
+      if (d.kind === 'extras') for (const x of d.weeks || []) if (!(x > 200 && packs.some(p => p.week === x))) err(at, `week ${x} is not a written optional lesson`);
       if (d.kind === 'sets') for (const n of d.units || []) if (!unitSetWeek(order, (order.units[n - 1] || {}).from)) err(at, `unit ${n} has no mixed set`);
       if (d.kind === 'exam' && ![1, 2, 3, 4, 5].includes(d.term)) err(at, 'an exam day names its term (5 for the final)');
       if (d.kind === 'look' && !d.ask) err(at, 'a look-back day needs its question');
@@ -366,14 +367,13 @@ for (const order of Object.values(orders)) {
   }
   for (const t of Object.keys(tags)) if (!nodeIds.has(t)) err('boards', 'unknown topic ' + t);
 }
-// ---------- board paths and the shelf of Additional units (Phase 7) ----------
+// ---------- board paths and the lessons written for ICSE and IGCSE (Phase 7) ----------
 for (const d of Object.values(paths)) {
   const where = `years/${d.year}-paths`, order = orders[d.year], packs = packsOf(d.year), slots = [...order.slots.filter(s => s.code), ...d.additional], byCode = Object.fromEntries(slots.map(s => [s.code, s]));
   d.additional.forEach((a, i) => {
     const at = `${where} ${a.code}`;
     if (a.code !== 'X' + (i + 1) || a.week !== 201 + i) err(at, 'codes run X1, X2, … and weeks 201, 202, …');
     for (const k of ['title', 'theme', 'covers', 'source', 'after']) if (!a[k]) err(at, 'missing ' + k);
-    for (const w of a.reworks || []) if (!order.extras.some(e => e.week === w)) err(at, `reworks week ${w}, which is not an Extra week`);
     if (!byCode[a.after]) err(at, `attaches after "${a.after}", which is not a week`);
     if (!/^(ICSE|IGCSE)/.test(a.source)) err(at, 'its source starts with the board that teaches it');
   });
@@ -397,9 +397,37 @@ for (const d of Object.values(paths)) {
       for (const t of full.needs || []) if (!nodeIds.has(t)) err(`${at} unit ${i + 1}`, 'unknown topic ' + t); else if (!taught.has(t)) err(`${at} unit ${i + 1}`, `needs ${t}, which no earlier week teaches`);
       for (const c of u.weeks) for (const t of (packOf(c) || {}).covers || []) taught.add(t);
     });
-    for (const [c, w] of Object.entries({ ...(b.standIn || {}), ...(b.partly || {}) })) if (!codes.includes(c) || !order.extras.some(e => e.week === w)) err(at, `${c} → ${w}: a stand-in is an Extra week for a unit on the path`);
-    if (new Set(Object.values(b.standIn || {})).size !== Object.keys(b.standIn || {}).length) err(at, 'one Extra week stands in for two units');
   }
+  // Deleted lessons keep their number, so that old links and finished work find the newer ones.
+  for (const r of order.retired || []) {
+    const at = `years/${d.year}-order retired ${r.week}`;
+    if (order.extras.some(e => e.week === r.week) || packs.some(p => p.week === r.week)) err(at, 'is still there');
+    if (order.map[String(r.old)] !== r.week) err(at, `the map no longer takes week ${r.old} to it, so saved work on it would be lost`);
+    if (!r.title || !r.unit || !Array.isArray(r.to) || !r.to.length) err(at, 'needs its title, its unit and the newer lessons (to)');
+    for (const c of r.to || []) if (!packOf(c)) err(at, `leads to ${c}, which has no lesson`);
+    if (r.counts && !r.to.includes(r.counts)) err(at, 'counts for a lesson that did not replace it');
+  }
+  // ---------- the syllabus map: which class teaches each lesson, on each board ----------
+  const S = J('content/syllabus.json'), keys = [...slots.map(s => s.code), ...order.extras.map(e => String(e.week))];
+  for (const k of keys) if (!S.lessons[k]) err('syllabus', `${k} has no entry`);
+  for (const [k, l] of Object.entries(S.lessons)) {
+    if (!keys.includes(k)) err('syllabus', `${k} is not a lesson`);
+    if (!S.themes[l.theme]) err('syllabus', `${k} has no theme`);
+    for (const id of Object.keys(d.boards)) {
+      if (!Array.isArray(l[id])) { err('syllabus', `${k} says nothing about ${id}; an empty list means not covered`); continue; }
+      const ps = l[id].map(t => readPlace(t, id)); let last = -1;
+      ps.forEach((p, i) => {
+        if (!p) { err('syllabus', `${k} ${id}: can't read "${l[id][i]}"`); return; }
+        if ((id === 'igcse') === /^\d/.test(p.at)) err('syllabus', `${k} ${id}: "${p.at}" is not one of its classes`);
+        const n = id === 'igcse' ? ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'Y1', 'Y2', 'AS', 'AL'].indexOf(p.at) : Number(p.at);
+        if (n <= last) err('syllabus', `${k} ${id}: classes go up`); last = n;
+      });
+      // A lesson on a board's Grade 9 path is one that the board teaches in that year.
+      const b = d.boards[id], own = id === 'igcse' ? 'Y1' : '9';
+      if (b.units && b.units.some(u => u.weeks.includes(k)) && !ps.some(p => p && p.at === own && !p.basics)) err('syllabus', `${k} is on the ${b.name} path, but the map does not place it in that year`);
+    }
+  }
+  for (let c = 1; c <= 12; c++) for (const id of Object.keys(d.boards)) if (!((S.classes[c] || {})[id])) err('syllabus', `class ${c} says nothing about ${id}`);
 }
 if (has('content/capstone.json')) {
   const c = J('content/capstone.json');

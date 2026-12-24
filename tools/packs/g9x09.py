@@ -1,4 +1,4 @@
-"""Grade 9, X9: Thermal expansion and water's odd behaviour (an Additional unit, ICSE 9 Heat and Energy, IGCSE 2.2.1). It
+"""Grade 9, X9: Thermal expansion and water's odd behaviour (written for ICSE 9 Heat and Energy, IGCSE 2.2.1). It
 rewrites old week 27: less ΔL = αLΔT, given here in words (mm for each metre and degree), and much more on water from
 0 to 10 °C, with Hope's experiment. Steel 0.012 mm per metre per °C. Volume of 1 kg of water: 1000.03 cm³ at 4 °C, and
 7 millionths more for (T − 4)², as in the Day 3 animation."""

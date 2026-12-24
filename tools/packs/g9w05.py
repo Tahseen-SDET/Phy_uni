@@ -291,7 +291,24 @@ W5 = pack2(5, sim="motion", covers=["dyn.balanced", "dyn.newton1"], prereq=["dyn
         "Magnetic force acts across the gap; the others need contact."),
       N(1, "o1", "A force of 0.2 N acts on a toy. How big is that force in dynes?", 20000, "dyne", "0.2*1e5",
         ["$1 \\text{ N} = 10^5$ dyne.", "Multiply the force in newtons by $10^5$.", "$0.2 \\times 100\\,000$.", "$20\\,000$ dyne."],
-        "$0.2 \\times 10^5 = 2 \\times 10^4$ dyne.")])])
+        "$0.2 \\times 10^5 = 2 \\times 10^4$ dyne.")]),
+   ADD("Inertia of rest and inertia of motion", "ICSE 9 Laws of Motion",
+    "Inertia shows itself in two ways, and ICSE gives them names.\n\n**Inertia of rest** (static inertia) is the tendency of an object at rest to stay at rest. Shake a branch and the ripe mangoes drop off, because the branch moves and the mangoes don't at first. Beat a carpet and the dust stays behind as the carpet jumps forward.\n\n**Inertia of motion** (dynamic inertia) is the tendency of a moving object to keep moving, at the same speed and in the same direction. When a bus brakes, your feet stop with the floor and your body goes on. A runner can't stop dead at the finishing line.\n\nBoth are the first law, and both grow with the mass.",
+    problems=[
+      C(1, "o3", "A card lies on a glass, with a coin on the card. You flick the card away, and the coin drops into the glass. What does this show?",
+        [("Inertia of rest: the coin stays where it was while the card shoots away", "Yes. Friction acts for such a short time that the coin hardly moves sideways."),
+         ("Inertia of motion: the coin keeps going the way the card went", "Then the coin would fly off with the card. It drops straight down."),
+         ("Gravity gets stronger once the card has gone", "The coin's weight is the same all the time. Before, the card held it up."),
+         ("The card pushes the coin downwards as it leaves", "The card slides out sideways. It gives no push downwards.")],
+        ["Was the coin at rest or moving before the flick?", "At rest.", "What does an object at rest tend to do?", "Stay at rest: inertia of rest."],
+        "The coin was at rest and tends to stay at rest, so it doesn't follow the card. That is inertia of rest."),
+      C(1, "o3", "Which of these is an example of inertia of motion?",
+        [("A cyclist stops pedalling on a flat road, and the bicycle rolls on", "Yes: it was moving, and it tends to keep moving until friction and air resistance stop it."),
+         ("Dust stays behind when you beat a carpet", "The dust was at rest and stays at rest: inertia of rest."),
+         ("You are pressed back into the seat when a car sets off", "Your body was at rest and tends to stay at rest: inertia of rest."),
+         ("A heavy cupboard is hard to set moving", "It is at rest and resists being moved: inertia of rest.")],
+        ["Look for an object that is moving already.", "In which case does it keep moving?", "Dust, passenger and cupboard all begin at rest.", "The bicycle."],
+        "The bicycle was moving and tends to go on moving. The other three were at rest.")])])
 
 
 # Mastery: the first law and inertia (o2, o3) count towards "Newton's first law and inertia".

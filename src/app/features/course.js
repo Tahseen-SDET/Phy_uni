@@ -4,7 +4,7 @@
 //   tests: { <id of the pack that holds the unit's set, or board:unit>: { at, pct, passedAt, weeks } } }
 import * as store from '../core/store.js';
 import { content, indexed, pack, packById, flatParts, yearReady } from '../core/content.js';
-import { unitsOf, slotOf, isOpenWeek, isWaiting, pathOf, boardOf, boardList, posOf, weekAtPos, extrasOf, isExtraWeek, goFurther } from '../core/yearplan.js';
+import { unitsOf, slotOf, isOpenWeek, isWaiting, pathOf, boardOf, boardList, posOf, weekAtPos, isExtraWeek, goFurther, optionalOf, retiredOf, weekOfCode } from '../core/yearplan.js';
 import { nextClass, unitProgress } from '../engine/path.js';
 import { dayStages } from '../engine/dayplan.js';
 import { exitResult, seededShuffle } from '../engine/mastery.js';
@@ -41,7 +41,7 @@ export function openPlan(year, week) {
     return { ...o[week], days: o[week].days.map(d => d.kind !== 'sets' ? d : { ...d, units: week === 36 ? all : sets[i++] || all }) };
   }
   const last = before.slice(-3), term = n % 9 === 0 && n < 36 ? n / 9 : 0, next = Math.ceil(n / 9), names = last.length ? ` revise Unit${last.length > 1 ? 's' : ''} ${last.length > 1 ? `${last[0]} to ${last[last.length - 1]}` : last[0]}` : ' revise';
-  const more = [...pathOf(year).weeks.filter(w => posOf(year, w) < n).flatMap(w => goFurther(year, w).map(a => a.week)), ...extrasOf(year).filter(e => !posOf(year, e.week)).map(e => e.week)];
+  const more = [...pathOf(year).weeks.filter(w => posOf(year, w) < n).flatMap(w => goFurther(year, w).map(a => a.week)), ...optionalOf(year).map(x => x.week)];
   return {
     purpose: `Catch up, then${names}${term ? `, and sit the Term ${term} exam` : next < 4 ? ` before the Term ${next} exam, which comes after week ${next * 9}` : ''}.`,
     days: [{ title: 'Catch up', kind: 'catchup' }, { title: 'Fix your weakest topics', kind: 'weak' }, { title: 'Mixed practice', kind: 'sets', units: last }, { title: 'Go beyond your path', kind: 'extras', weeks: [...new Set(more)].slice(0, 5) },
@@ -116,9 +116,9 @@ export function skipped(year) {
   const s = new Set(Object.entries(own(year).skipped || {}).filter(([, at]) => at).map(([w]) => Number(w)));
   testedWeeks(year).forEach(w => s.add(w)); knownWeeks(year).forEach(w => s.add(w));
   for (const u of unitsOf(year)) if (isTested(year, u)) u.weeks.forEach(x => s.add(x.week));
-  // An Additional unit whose older lessons (the Extra week that stood in for it) are finished counts as covered.
-  const done = isDone(year), stand = (boardList(year).find(b => b.id === boardOf(year)) || {}).standIn || {};
-  for (const [c, w] of Object.entries(stand)) if ([1, 2, 3, 4, 5].every(d => done(w, d))) s.add(200 + Number(c.slice(1)));
+  // Finished work on an old lesson that has been deleted still counts, for the newer lesson that replaced it.
+  const done = isDone(year);
+  for (const r of retiredOf(year)) if (r.counts && [1, 2, 3, 4, 5].every(d => done(r.week, d))) s.add(weekOfCode(year, r.counts));
   return s;
 }
 const waiting = year => new Set(pathOf(year).weeks.filter(w => isWaiting(year, w)));

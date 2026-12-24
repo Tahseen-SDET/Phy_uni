@@ -1,10 +1,10 @@
 // The open weeks: five planned days each, built from the learner's own records: classes to catch up on, weak topics,
-// unit sets, Extra weeks to explore, a term exam or a step of the capstone (content/years/g9-units.json).
+// unit sets, optional lessons to explore, a term exam or a step of the capstone (content/years/g9-units.json).
 import { esc, toast } from '../core/dom.js';
 import { allPacks, visibleIndexed, graphNode, yearReady, ensureYear, flatParts } from '../core/content.js';
 import * as store from '../core/store.js';
-import { slotOf, extrasOf, additionalOf, pathOf, posOf, onPath, weekRef, isWaiting, boardInfo, boardOf } from '../core/yearplan.js';
-import { tagLine, weekTags } from '../core/boards.js';
+import { slotOf, optionalOf, pathOf, posOf, weekRef, isWaiting, boardInfo, boardOf } from '../core/yearplan.js';
+import { chipsHtml } from './optional.js';
 import { allMastery } from '../engine/mastery.js';
 import { problemList } from '../engine/problems.js';
 import { figureHtml } from './figures.js';
@@ -35,10 +35,9 @@ function sets(day) {
   return `<p>Each unit has a set of mixed problems. Mixing topics is harder than doing one at a time, and it works better.</p><ul class="pu-plain">${us.map(u => { const t = unitTest(state.year, u); return `<li><span><strong>Unit ${u.number}: ${esc(u.title)}</strong>${t ? `<br><span class="small muted">Best test: ${Math.round(t.pct * 100)}%</span>` : ''}</span><button class="btn sm outline" data-pu-set="${u.number}">Open the set</button></li>`; }).join('')}</ul>`;
 }
 function extras(day) {
-  const y = state.year, all = [...additionalOf(y).map(a => ({ week: a.week, title: `${a.code} · ${a.title}`, unit: a.theme })), ...extrasOf(y)];
-  const list = (day.weeks || []).map(w => all.find(e => e.week === w)).filter(e => e && visibleIndexed(y, e.week) && !onPath(y, e.week));
-  if (!list.length) return '<p>Every week that is written is on your path already. Use the day to catch up, or read ahead.</p>';
-  return `<p>${list.length === 1 ? `This week is not on the ${esc(boardInfo(y).name)} path. Do` : `These weeks are not on the ${esc(boardInfo(y).name)} path. Choose one, and do`} as many of its days as you like.</p><ul class="pu-plain">${list.map(e => `<li><span><strong>${esc(e.title)}</strong><br><span class="small muted">${esc(tagLine(weekTags(state.year, e.week)) || e.unit)}</span></span><button class="btn sm outline" data-jump="${e.week}:1">Open</button></li>`).join('')}</ul>`;
+  const y = state.year, all = optionalOf(y), list = (day.weeks || []).map(w => all.find(e => e.week === w)).filter(Boolean), name = esc(boardInfo(y).name);
+  if (!list.length) return '<p>Every lesson that is written is on your path already. Use the day to catch up, or read ahead.</p>';
+  return `<p>${list.length === 1 ? `This lesson is not on the ${name} path. Do` : `These lessons are not on the ${name} path. Choose one, and do`} as many of its days as you like.</p><ul class="pu-plain">${list.map(e => `<li><span><strong>${esc(e.code)} · ${esc(e.title)}</strong>${chipsHtml(y, e.week)}</span><button class="btn sm outline" data-jump="${e.week}:1">Open</button></li>`).join('')}</ul><p class="small muted">All the optional lessons are at the foot of the <button type="button" class="pu-linkbtn" data-nav="year">course map</button>.</p>`;
 }
 function exam(day) {
   const name = day.term === 5 ? 'the year-end final' : `the Term ${day.term} exam`;

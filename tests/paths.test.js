@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { applySaved, moveWeek, moveUnit, takeOut, putIn, orderProblems, codesOf, spareOpen, isOpenCode, PATH_WEEKS } from '../src/app/engine/boardpath.js';
 import { nextClass, unitProgress } from '../src/app/engine/path.js';
 import { mergeCourse } from '../src/app/engine/syncmerge.js';
+import { readPlace, mainPlace, labelText, labelsOf, placesOf } from '../src/app/engine/syllabus.js';
 
 const P = JSON.parse(fs.readFileSync('content/years/g9-paths.json', 'utf8')), O = JSON.parse(fs.readFileSync('content/years/g9-order.json', 'utf8'));
 const known = new Set([...O.slots.map(s => s.code).filter(Boolean), ...P.additional.map(a => a.code)]);
@@ -12,11 +13,11 @@ const base = P.boards.igcse.units, codes = u => codesOf(u);
 describe('board paths', () => {
   it('match the Syllabus plan', () => {
     const has = (b, list) => list.split(' ').flatMap(x => { const m = /^([A-Z])(\d+)-(\d+)$/.exec(x); return m ? Array.from({ length: m[3] - m[2] + 1 }, (_, i) => m[1] + (Number(m[2]) + i)) : [x]; }).sort().join() === codes(P.boards[b].units).filter(c => !isOpenCode(c)).sort().join();
-    expect(has('icse', 'T1-6 A1 C1-3 C5-7 C14 A4 X1-4 X8 X9 X12 X15 X17-22')).toBe(true);
+    expect(has('icse', 'T1-6 A1 C1-3 C5-7 C14 A4 X1 X2 X4 X5 X8 X9 X12 X15 X17-22')).toBe(true);
     expect(has('igcse', 'T1-6 A1 A2 C1-11 A4-7 X1 X2 X5-14')).toBe(true);
     for (const b of ['icse', 'igcse']) expect(codes(P.boards[b].units)).toHaveLength(PATH_WEEKS);
   });
-  it('has all 24 Additional units written, each hanging on a week of the main path', () => {
+  it('has all 24 lessons for ICSE and IGCSE written, each hanging on a week of the main path', () => {
     const main = new Set(O.slots.map(s => s.code).filter(Boolean)), by = Object.fromEntries(P.additional.map(a => [a.code, a]));
     expect(P.additional.map(a => a.code)).toEqual(Array.from({ length: 24 }, (_, i) => `X${i + 1}`));
     for (const a of P.additional) {
@@ -73,5 +74,45 @@ describe('the next class on a path', () => {
     const a = { g9: { orders: { igcse: { at: 5, units: [1] }, icse: { at: 9, units: [2] } } } }, b = { g9: { orders: { igcse: { at: 7, units: [3] } }, start: 9, startAt: 3, knownWeeks: [1, 2] } };
     for (const m of [mergeCourse(a, b), mergeCourse(b, a)]) { expect(m.g9.orders.igcse.units).toEqual([3]); expect(m.g9.orders.icse.units).toEqual([2]); expect(m.g9.knownWeeks).toEqual([1, 2]); }
     expect(mergeCourse({ g9: { start: 2, startAt: 1 } }, {}).g9.orders).toBeUndefined();
+  });
+});
+
+describe('the labels on a lesson', () => {
+  const S = JSON.parse(fs.readFileSync('content/syllabus.json', 'utf8')), L = S.lessons, label = (code, b) => labelText(mainPlace(L[code][b], b));
+  it('reads a place', () => {
+    expect(readPlace('10 Electricity', 'cbse')).toMatchObject({ short: 'Class 10', less: '', where: 'Electricity' });
+    expect(readPlace('11 Kinematics', 'icse').long).toBe('ISC Class 11');
+    expect(readPlace('S8~ pressure in gases', 'igcse')).toMatchObject({ short: 'Stage 8', less: 'basics', long: 'Lower Secondary, Stage 8' });
+    expect(readPlace('Y2/ 3.3 spectrum', 'igcse')).toMatchObject({ short: 'Year 2', less: 'part' });
+    for (const bad of ['', 'Class 10', '10', 'S10 x', 'Y3 x']) expect(readPlace(bad)).toBe(null);
+  });
+  it('shows the first class that teaches a lesson, and the basics only when no class does', () => {
+    expect(labelText(mainPlace(['7~ a', '8~ b', '10 c', '12 d']))).toBe('Class 10');
+    expect(labelText(mainPlace(['8~ b', '9/ part', '11 c']))).toBe('Class 9, part');
+    expect(labelText(mainPlace(['6~ a', '8~ b']))).toBe('Class 8, basics');
+    expect(labelText(mainPlace([]))).toBe('Not covered');
+  });
+  it('puts the learner\'s own board first', () => {
+    expect(labelsOf(L.X18, 'igcse').map(l => [l.board, l.own, l.text])).toEqual([['igcse', true, 'Not covered'], ['cbse', false, 'Class 10'], ['icse', false, 'Class 9']]);
+    expect(labelsOf(L.X3, 'icse').map(l => l.text)).toEqual(['Class 8, basics', 'Class 8, basics', 'Stage 8, basics']);
+    expect(labelsOf(null, 'cbse')).toEqual([]);
+  });
+  it('lists every class behind a label', () => {
+    expect(placesOf(L.X20, 'cbse').map(p => p.title)).toEqual(['Class 7 (basics)', 'Class 10', 'Class 12']);
+    expect(placesOf(L.C12, 'igcse')).toEqual([]);
+    expect(placesOf(L.X4, 'igcse').some(p => p.year)).toBe(true);
+  });
+  it('says what the syllabuses say, for the lessons that move between classes', () => {
+    const want = { X1: 'Class 8, basics|Class 9|Year 1', X5: 'Class 11|Class 9, part|Year 1', X10: 'Class 11|Class 10|Year 1', X17: 'Class 8|Class 9|Year 2', X19: 'Class 12|Class 9, part|Year 2', X22: 'Class 10|Class 9|Year 2', X24: 'Class 6, basics|Not covered|Year 2', C12: 'Class 9|Class 10|Not covered', 128: 'Class 11|Class 10|A Level, part', 129: 'Class 10|Class 10|Year 2' };
+    for (const [c, t] of Object.entries(want)) expect(['cbse', 'icse', 'igcse'].map(b => label(c, b)).join('|'), c).toBe(t);
+  });
+});
+
+describe('lessons that newer ones replaced', () => {
+  it('are gone, and lead to the newer ones', () => {
+    expect(O.retired.map(r => r.week)).toEqual([114, 117, 118, 125, 126, 127, 130, 131]);
+    for (const r of O.retired) { expect(fs.existsSync(`content/weeks/g9/w${r.week}.json`)).toBe(false); for (const c of r.to) expect(known.has(c), c).toBe(true); }
+    expect(O.extras.map(e => e.week)).toEqual([116, 119, 120, 121, 124, 128, 129, 132]);
+    for (const e of O.extras) expect(fs.existsSync(`content/weeks/g9/w${e.week}.json`), String(e.week)).toBe(true);
   });
 });

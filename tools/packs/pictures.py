@@ -6,7 +6,7 @@ For every Grade 9 pack, by id:
   exit     {'e2': figure}: a picture of an exit question's situation (Day 5).
   puzzle   a picture for the week's open puzzle (Day 5).
   worked   {0: figure}: worked example 1, 2, … (Day 2), where it has no drawing of its own.
-  idea     the main picture of a version 1 pack (the Extra weeks), under "The idea".
+  idea     the main picture of a version 1 pack (the lessons for higher classes), under "The idea".
 Coordinates are pixels, y up, in a drawing 340 wide unless W says otherwise: P(height, items, alt, caption).
 """
 import math
@@ -256,7 +256,7 @@ pic('g9-w36',
       'A scale of speed from 2.9 to 3.3 m/s. The measured value, 3.05 m/s, is drawn with its uncertainty; the predicted value, 3.20 m/s, is a dot to the right of that range.')},
   exit={'e2': PLOT((0, 6, 'number of cases', 1), (0, 14, 'v² (m²/s²)', 2), [dict(line=[[0, 0], [6, 12]], c=1), dict(points=[[1, 2.1], [2, 3.9], [3, 6.1], [4, 7.9], [5, 10.1]], c=2)], 'A straight-line graph of v² against the number of cases, through the origin, rising 2.0 m²/s² for each case.')})
 
-# ---------- the Additional units ----------
+# ---------- the lessons written for ICSE and IGCSE (X1 to X24) ----------
 def crown(x, y, k=1, c=2):
     """A crown whose base stands at (x, y)."""
     q = [(-26, 0), (-32, 34), (-17, 18), (0, 40), (17, 18), (32, 34), (26, 0), (-26, 0)]
@@ -316,18 +316,8 @@ pic('g9-x6',
   puzzle=P(128, [box(0, 0, 380, 12, 1), ic('person', 196, 12, 40, 1), ic('box', 292, 56, 22, 2), ar(306, 66, 360, 66, 2, label='7.0 m/s', at='mid'), tx('4.0 kg', 292, 98, 2), ar(170, 66, 128, 66, 1, label='?', at='mid', side='right'), tx('56 kg', 196, 118, 1), ic('tree', 28, 12, 52), tx('shore', 28, 96, 3), dim(60, 26, 170, 26, '20 m', 0, 14)],
     'A person on the ice has thrown a 4 kilogram bag away from the shore at 7 metres per second and slides towards the shore, 20 metres away.', W=380))
 
-# ---------- the Extra weeks: a picture on every day but Day 3, which has its animation ----------
+# ---------- the lessons for higher classes: a picture on every day but Day 3, which has its animation ----------
 def cylinder_drop(x, y): return ic('cylinder', x, y, 32)
-
-pic('g9-w14',
-  scene=P(140, [dict(line=[[0, 22], [90, 14], [190, 20], [340, 14]], c=4, w=3, smooth=True), ic('reacher', 170, 18, 46, 1), ic('hammer', 216, 110, 44, rot=60, mid=True), ic('feather', 126, 110, 44, rot=80, mid=True), ic('earth', 306, 112, 34, mid=True), tx('on the Moon', 46, 126, 4)],
-    'An astronaut on the Moon holds a hammer and a feather, ready to drop them.'),
-  idea=P(150, [gl(0, 160), gl(180, 340), ic('person', 60, 9, 46), ic('person', 240, 9, 46), ar(100, 116, 100, 30, 2, label='490 N', at='mid'), ar(280, 78, 280, 64, 2), tx('80 N', 308, 68, 2), tx('Earth', 60, 124, 1), tx('Moon', 240, 124, 1), tx('50 kg', 136, 16 + 8, 4), tx('50 kg', 316, 24, 4)],
-    'The same 50 kg person on Earth and on the Moon. The weight arrow is 490 N long on Earth and only 80 N on the Moon; the mass is the same.', 'The same mass, a different weight.'),
-  worked={1: P(150, [box(10, 20, 90, 120, 4), water(100, 6, 230, 16), ic('person', 78, 141 - 1, 0.1), dot(112, 136, 2, 6), ar(112, 128, 112, 28, 2, 2.5), tx('3.0 s', 134, 80, 2, 'start'), dim(230, 22, 230, 138, 'how high?', 10, -4, 3, 'start')], 'A stone dropped from a cliff hits the sea 3.0 s later.')},
-  setup=P(170, [gl(), ruler_up(60, 9, 150), circ(196, 146, 7, 2, False, w=3), ln([[196, 139], [196, 120]], 2, 3.5), ln([[196, 126], [204, 126]], 2, 3), tx('keys', 228, 142, 2), ar(196, 112, 196, 30, 2, 2.5), box(166, 9, 60, 8, 1), tx('tray', 246, 16, 1), dim(96, 18, 96, 120, 'drop height', 8, 26, 3, 'start'), ic('phone', 300, 9, 30), tx('two-click', 300, 94, 4), tx('timer', 300, 78, 4)],
-    'Keys are dropped onto a tray from a measured height beside an upright ruler; a phone times the fall.'),
-  exit={'e3': P(130, [ic('skydiver', 150, 62, 84, 2, mid=True), ar(150, 88, 150, 122, 1, 3, label='air resistance', at='mid', side='right'), ar(150, 38, 150, 4, 2, 3, label='weight', at='mid'), tx('steady speed', 60, 60, 4)], 'A skydiver falling at a steady terminal velocity, with her weight down and air resistance up.')})
 
 pic('g9-w16',
   scene=P(190, [ic('earth', 170, 50, 100, mid=True), ic('reacher', 170, 98, 26, 2), ar(184, 158, 184, 186, 2), tx('back down again…', 90, 162, 1), tx('…or never?', 256, 162, 2)],
@@ -338,28 +328,6 @@ pic('g9-w16',
   setup=P(112, [*[z for x, r, n, c in ((18, 5, 'Moon', 4), (70, 7, 'Mercury', 4), (124, 9, 'Mars', 2), (172, 15, 'Venus', 2), (224, 16, 'Earth', 1), (298, 38, 'Jupiter', 3)) for z in (circ(x, 66, r, c), tx(n, x, 6, c))]],
     'The Moon, Mercury, Mars, Venus, Earth and Jupiter in order of size (not to scale).', 'Not to scale: Jupiter is really 11 times as wide as Earth.'),
   exit={'e3': P(150, [ic('earth', 60, 62, 110, mid=True), ic('satellite', 160, 98, 40, 1), ic('satellite', 260, 84, 100, 2), tx('2 kg probe', 160, 126, 1), tx('2000 kg probe', 262, 126, 2)], 'A 2 kg probe and a 2000 kg probe on their way out from Earth.')})
-
-pic('g9-w17',
-  scene=P(110, [bench(10, 330, 8), ic('apple', 90, 11, 46), ic('knife', 90, 64, 110), tx('sharp', 90, 100, 1), ic('apple', 250, 11, 46), box(196, 62, 110, 14, 2), tx('blunt', 250, 100, 2)],
-    'A sharp knife and a blunt one, each about to cut an apple.'),
-  idea=P(130, [box(20, 8, 120, 26, 4), box(200, 8, 120, 26, 4), ic('pin', 80, 27, 30), box(230, 35, 60, 26, 1), ar(80, 114, 80, 72, 2, label='20 N', at='mid'), ar(260, 114, 260, 68, 2, label='20 N', at='mid'),  tx('small area, big pressure', 82, -8, 1), tx('big area, small pressure', 262, -8, 1)],
-    'The same 20 N push on a pin, whose point has a tiny area, and on a block with a large area.', 'The same push: the smaller the area, the bigger the pressure.'),
-  worked={1: P(130, [bench(20, 320, 8), ic('cylinder', 90, 11, 34), ic('cylinder', 230, 11, 34), box(217, 76, 25, 14, 1), dot(230, 32, 2, 8), dict(line=[[108, 74], [212, 74]], c=3, w=1.4, dash=True), dict(line=[[248, 89], [270, 89]], c=3, w=1.4, dash=True), tx('+40 cm³', 292, 84, 3), tx('before', 90, 124, 4), tx('stone in', 230, 124, 2)], 'A stone lowered into a measuring cylinder raises the water by 40 cubic centimetres.'),
-    2: P(120, [gl(), ic('elephant', 90, 9, 130), ic('heel', 262, 9, 84), tx('50 000 N on four feet', 90, 110, 1), tx('600 N on 1 cm²', 262, 80, 2)], 'An elephant standing on four feet, and one stiletto heel.')},
-  setup=P(120, [bench(10, 330, 8), circ(40, 20, 9, 2), circ(68, 24, 13, 2), circ(106, 29, 18, 2), tx('modelling clay', 74, 62, 2), ic('cylinder', 180, 11, 34), tx('volume', 180, 116, 1), ic('scale', 272, 11, 84), circ(272, 60, 12, 2), tx('mass', 272, 84, 3)],
-    'Pieces of modelling clay of different sizes, a measuring cylinder for their volumes and a kitchen balance for their masses.'),
-  exit={'e4': P(120, [box(60, 8, 220, 24, 4), ic('pin', 170, 24, 44, 2), ar(170, 114, 170, 80, 1, label='20 N', at='mid'), tx('point: 0.5 mm²', 250, 48, 2)], 'A drawing pin pushed into a board with 20 N; its point has an area of 0.5 square millimetres.')})
-
-pic('g9-w18',
-  scene=P(130, [water(0, 8, 340, 70), ic('ship', 110, 52, 140, 2), ic('nail', 280, 9, 12), tx('thousands of tonnes', 110, 124, 2), tx('a few grams', 280, 92, 4)],
-    'A huge steel ship floats on the sea while a small steel nail lies on the bottom.'),
-  idea=P(150, [water(20, 8, 300, 84), box(120, 50, 100, 62, 2), ar(150, 80, 150, 18, 2, 3.5), tx('weight', 160, 26, 2, 'start'), ar(190, 80, 190, 142, 1, 3.5, label='upthrust', at='end'), tx('water', 70, 64, 1), tx('pushed aside', 70, 48, 1), dict(line=[[120, 92], [220, 92]], c=1, w=1.6, dash=True)],
-    'A floating block with equal arrows: its weight down and the upthrust up. The upthrust is the weight of the water pushed aside.', 'It sinks until the upthrust equals its weight.'),
-  worked={0: P(140, [water(20, 8, 300, 116), ic('skydiver', 120, 40, 76, 3, mid=True), dim(230, 40, 230, 124, '10 m', 10, -4, 3, 'start')], 'A diver 10 m below the surface of a lake.'),
-    1: P(130, [box(50, 20, 34, 56, 1), box(230, 20, 86, 56, 1), box(50, 14, 266, 14, 1), ln([[52, 76], [82, 76]], 4, 6), ln([[232, 76], [314, 76]], 4, 6), ar(67, 122, 67, 82, 2, label='200 N', at='start'), ic('car', 273, 80, 74, 2), tx('2 cm²', 24, 46, 1), tx('100 cm²', 196, 46, 1)], 'A hydraulic jack: 200 N on a 2 square centimetre piston lifts a car on a 100 square centimetre piston.')},
-  setup=P(180, [ln([[60, 172], [200, 172]], 4, 5), ic('springbalance', 134, 78, 22), box(116, 34, 32, 46, 2), tx('sealed can', 182, 64, 2, 'start'), *[ln([[116, y], [124, y]], 4, 1.5) for y in (42, 50, 58, 66, 74)], ln([[78, 60], [90, 6], [176, 6], [188, 60]], 4, 3), dict(area=[[81, 46], [90, 8], [176, 8], [185, 46]], c=1), tx('water', 208, 24, 1, 'start'), tx('read the newton-meter', 160, 130, 3, 'start')],
-    'A sealed can hangs from a newton-meter and is lowered into a bucket of water, one mark at a time.'),
-  exit={'e2': P(130, [box(50, 20, 40, 56, 1), box(220, 20, 96, 56, 1), box(50, 14, 266, 14, 1), ln([[52, 76], [88, 76]], 4, 6), ln([[222, 76], [314, 76]], 4, 6), ar(70, 122, 70, 82, 2, label='100 N', at='start'), ar(268, 82, 268, 124, 3, label='? N', at='mid'), tx('10 cm²', 22, 46, 1), tx('400 cm²', 184, 46, 1)], 'A hydraulic press with a 10 square centimetre input piston pushed with 100 N and a 400 square centimetre output piston.')})
 
 pic('g9-w19',
   scene=P(120, [gl(), ln([[10, 40], [120, 40]], 3, 14), ic('hand', 104, 54, 50, rot=0, mid=True), dict(line=[[130, 42], [200, 60], [270, 50], [330, 12]], c=1, w=4, smooth=True), dict(line=[[130, 38], [190, 50], [250, 40], [300, 10]], c=1, w=2, smooth=True), tx('garden hose', 52, 74, 3), tx('thumb over the end', 150, 98, 2)],
@@ -404,36 +372,6 @@ pic('g9-w24',
     'A hand shakes the top of a string pendulum from side to side in time with a metronome app, above a ruler.'),
   exit={'e4': P(130, [bench(30, 310, 8), ic('girl', 80, 11, 44, 2), dict(line=[[108, 92], [120, 98], [132, 86], [144, 98], [156, 86], [168, 98], [180, 90]], c=1, w=2), tx('one steady note', 144, 114, 1), ln([[230, 11], [262, 11]], 1, 3), ln([[246, 11], [246, 44]], 1, 3), dict(line=[[224, 90], [230, 54], [246, 44], [262, 54], [268, 90]], c=1, w=3), tx('wine glass', 282, 104, 1)], 'A singer holds a steady note beside a wine glass.')})
 
-pic('g9-w25',
-  scene=P(110, [gl(), box(20, 14, 170, 46, 1), ln([[14, 60], [196, 60]], 4, 5), ln([[36, 14], [30, 8]], 4, 4), ln([[174, 14], [180, 8]], 4, 4), tx('bath: 40 °C', 104, 82, 1), ic('cup', 280, 11, 40, 2), dict(line=[[270, 50], [274, 58], [270, 66]], c=2, w=2), dict(line=[[282, 50], [286, 58], [282, 66]], c=2, w=2), tx('cup: 100 °C', 280, 82, 2)],
-    'A bath full of warm water at 40 °C and a small cup of boiling water at 100 °C.'),
-  idea=P(150, [bench(10, 330, 30), ic('beaker', 90, 33, 60), box(220, 33, 56, 56, 2), ic('thermometer', 98, 44, 14), ic('thermometer', 256, 60, 14), tx('1 kg water', 90, 14, 1), tx('1 kg copper', 248, 14, 2), tx('+1 °C', 134, 90, 1), tx('+11 °C', 302, 104, 2), tx('the same energy, 4200 J, given to each', 170, 146, 4)],
-    'Equal masses of water and copper given the same 4200 J: the water warms by 1 °C and the copper by about 11 °C.', 'Water has a much bigger specific heat capacity.'),
-  worked={0: P(100, [bench(20, 320, 8), ic('kettle', 90, 11, 84), tx('1.5 kg of water', 190, 62, 1, 'start'), tx('20 °C → 100 °C', 190, 42, 2, 'start')], 'A kettle heats 1.5 kg of water from 20 °C to 100 °C.')},
-  setup=P(110, [bench(10, 330, 8), ic('microwave', 90, 11, 130), ic('cup', 200, 11, 40), tx('200 g', 200, 52, 1), ic('thermometer', 250, 11, 14), ic('stopwatch', 302, 12, 40), tx('10 s to 50 s', 300, 84, 4)],
-    'A microwave oven, a cup of 200 g of cold water, a thermometer and a timer.'),
-  exit={'e4': P(120, [ic('sun', 170, 96, 46, mid=True), bench(10, 330, 8), ic('dishwater', 80, 11, 100), ic('dish', 260, 11, 100), ar(140, 84, 104, 50, 2, 2.5), ar(200, 84, 236, 50, 2, 2.5), tx('water', 24, 56, 1), tx('dry sand', 306, 56, 2)], 'Equal masses of water and dry sand in dishes under the same sunshine.')})
-
-pic('g9-w26',
-  scene=P(110, [bench(10, 330, 8), ic('glasswater', 90, 11, 60), ic('icecube', 80, 40, 20), ic('icecube', 100, 34, 20), ic('glasswater', 250, 11, 60), tx('ice at 0 °C added', 90, 98, 1), tx('water at 0 °C added', 250, 98, 2)],
-    'Two drinks: one cooled with ice at 0 °C, the other with water at 0 °C.'),
-  idea=PLOT((0, 30, 'energy supplied', 5), (-20, 120, 'temperature (°C)', 20), [dict(line=[[0, -20], [2, 0]], c=1, w=3), dict(line=[[2, 0], [9, 0]], c=2, w=3), dict(line=[[9, 0], [16, 100]], c=1, w=3), dict(line=[[16, 100], [27, 100]], c=2, w=3), dict(line=[[27, 100], [29, 118]], c=1, w=3), dict(text='melting', at=[5.6, 8], c=2), dict(text='boiling', at=[21.5, 107], c=2), dict(text='water warms', at=[17, 46], c=1)], 'A heating curve for ice: the temperature rises, stays flat at 0 °C while the ice melts, rises to 100 °C, and stays flat while the water boils.', 'Flat parts: the energy changes the state, not the temperature. (Not to scale.)'),
-  worked={2: P(90, [ic('icecube', 50, 14, 44), ar(84, 34, 120, 34, 2, 2.5), ic('beaker', 170, 10, 50), ar(208, 34, 244, 34, 2, 2.5), ic('beaker', 292, 10, 50), ic('thermometer', 292, 14, 12), tx('ice, 0 °C', 50, -8, 1), tx('water, 0 °C', 170, -8, 1), tx('water, 20 °C', 292, -8, 2), tx('melt', 102, 46, 2), tx('warm', 226, 46, 2)], 'Ice at 0 °C melts into water at 0 °C, which then warms to 20 °C.')},
-  setup=P(110, [bench(10, 330, 8), *[z for i, (n, m) in enumerate(((1, '20 g'), (2, '60 g'), (3, '100 g'))) for z in [ic('glass', 50 + 70 * i, 11, 44), *[ic('icecube', 42 + 70 * i + 14 * (j % 2), 13 + 15 * (j // 2), 15) for j in range(n)], tx(m, 50 + 70 * i, 76, 1)]], ic('scale', 256, 11, 60), ic('stopwatch', 314, 12, 34)],
-    'Identical cups holding 20 g, 60 g and 100 g of ice, with a balance and a stopwatch.'),
-  exit={'e1': P(80, [bench(20, 320, 8), ic('icecube', 90, 11, 56), tx('2 kg of ice at 0 °C', 90, 78, 1), ar(136, 36, 206, 36, 2), tx('334 000 J for each kg', 234, 54, 2), box(220, 11, 90, 8, 1), tx('water, 0 °C', 265, 30, 1)], 'Two kilograms of ice at 0 °C melting into water at 0 °C.')})
-
-pic('g9-w27',
-  scene=P(90, [gl(0, 340, 14), *[box(6 + 34 * i, 14, 20, 8, 4) for i in range(10)], ln([[0, 30], [160, 30]], 1, 9), ln([[172, 30], [340, 30]], 1, 9), ar(166, 74, 166, 40, 2, 2.5, label='a small gap', at='start')],
-    'Two lengths of railway track end to end with a small gap between them.'),
-  idea=P(120, [*[dot(30 + 22 * i, 30 + 22 * j, 1, 7) for i in range(5) for j in range(3)], *[dot(200 + 27 * i, 24 + 27 * j, 2, 7) for i in range(5) for j in range(3)], tx('cold: close together', 74, 104, 1), tx('hot: further apart', 254, 104, 2)],
-    'Particles in a cold solid close together, and in the same solid when hot, vibrating more and a little further apart.', 'The particles don\'t grow; the spaces between them do.'),
-  worked={0: P(80, [ln([[20, 30], [280, 30]], 1, 10), ln([[280, 30], [292, 30]], 2, 10), dim(20, 56, 280, 56, '25 m, warmed by 30 °C', 0, 7), tx('how much longer?', 268, 10, 2)], 'A 25 m steel rail that grows a little when it warms by 30 °C.'),
-    2: P(120, [ln([[20, 84], [150, 84]], 2, 8), ln([[20, 76], [150, 76]], 1, 8), tx('brass', 84, 98, 2), tx('steel', 84, 54, 1), tx('cold', 84, 20, 4), ar(164, 80, 196, 80, 4, 2.5), tx('heat', 180, 92, 4), box(210, 40, 114, 60, 4, False), tx('which way', 267, 74, 4), tx('will it bend?', 267, 58, 4)], 'A strip of brass bonded to steel is straight when cold; which way does it bend when heated?')},
-  setup=P(170, [gl(), ln([[70, 64], [84, 10], [236, 10], [250, 64]], 4, 3), dict(area=[[74, 50], [84, 12], [236, 12], [246, 50]], c=1), box(136, 16, 48, 72, 2), ln([[160, 88], [160, 160]], 4, 6), ln([[160, 88], [160, 124]], 2, 4), tx('coloured water', 60, 100, 2, None), dim(186, 90, 186, 124, 'height in the straw', 10, -4, 3, 'start'), ic('thermometer', 214, 18, 14), tx('warm water bath', 300, 24, 1)],
-    'A small bottle of coloured water with a straw through its cap stands in a bowl of warm water with a thermometer.', W=360),
-  exit={'e3': P(80, [box(10, 20, 96, 26, 4), box(116, 20, 96, 26, 4), box(222, 20, 96, 26, 4), gl(0, 330, 16), ar(111, 72, 111, 50, 2, 2.5), ar(217, 72, 217, 50, 2, 2.5), tx('gaps', 164, 66, 2)], 'Concrete paving slabs with a small gap between each one and the next.')})
-
 pic('g9-w28',
   scene=P(110, [gl(), ic('bucket', 60, 9, 60, 2), tx('1 kg, 80 °C', 60, 92, 2), tx('+', 122, 38, 4, None, 22), ic('bucket', 184, 9, 60, 1), tx('1 kg, 20 °C', 184, 92, 1), ar(226, 42, 262, 42, 4, 2.5), tx('? °C', 300, 38, 3, None, 18)],
     'A bucket of 1 kg of water at 80 °C mixed with a bucket of 1 kg of water at 20 °C.'),
@@ -455,16 +393,6 @@ pic('g9-w29',
     'A torch behind a cut-out shape, a converging lens at distance u from it, and a white card at distance v beyond the lens.'),
   exit={'e1': P(120, [ln([[60, 14], [280, 14]], 4, 6), dict(line=[[170, 14], [170, 112]], c=4, w=1.4, dash=True), ar(130, 100, 168, 18, 2, 2.5), dict(arc=[[170, 14], 90, 115, 46], c=1), tx('25°', 156, 82, 1), tx('normal', 200, 104, 4), tx('?', 200, 60, 2, None, 16)], 'A ray meets a mirror at an angle of incidence of 25°.')})
 
-pic('g9-w30',
-  scene=P(140, [ln([[250, 8], [250, 134]], 4, 7), ic('balloon', 220, 30, 50, 2, mid=False), ic('girl', 110, 9, 54, 1), tx('rubbed on hair', 96, 128, 1), tx('sticks to', 262, 80, 2, 'start'), tx('the wall', 262, 64, 2, 'start')],
-    'A balloon that was rubbed on hair sticks to a wall.'),
-  idea=P(120, [circ(50, 76, 18, 2, label='+'), circ(110, 76, 18, 2, label='+'), ar(30, 76, 6, 76, 2), ar(130, 76, 154, 76, 2), tx('like charges repel', 80, 36, 2), circ(220, 76, 18, 2, label='+'), circ(300, 76, 18, 1, label='−'), ar(240, 76, 256, 76, 3), ar(280, 76, 264, 76, 3), tx('unlike charges attract', 256, 36, 3)],
-    'Two positive charges push each other apart; a positive and a negative charge pull together.'),
-  worked={1: P(90, [circ(80, 56, 16, 2, label='2 µC'), circ(260, 56, 16, 2, label='2 µC'), ar(62, 56, 26, 56, 2), ar(278, 56, 314, 56, 2), dim(80, 20, 260, 20, '0.3 m', 0, -16)], 'Two charges of 2 microcoulombs each, 0.3 m apart, pushing each other away.')},
-  setup=P(160, [ln([[30, 152], [250, 152]], 4, 5), ln([[110, 152], [84, 88]], 4, 1.6), ic('balloon', 78, 58 - 36, 40, 1), dict(line=[[110, 152], [110, 40]], c=4, w=1.4, dash=True), ic('balloon', 190, 26, 40, 2), ic('ruler', 170, 0, 200), tx('hangs freely', 40, 116, 1), tx('hold it at measured', 270, 100, 2), tx('separations', 270, 84, 2)],
-    'A charged balloon hanging from a thread is pushed aside by a second charged balloon held at measured distances above a ruler.'),
-  exit={'e1': P(90, [circ(90, 56, 14, 2, label=''), tx('1 µC', 90, 78, 2), circ(250, 56, 18, 2, label=''), tx('4 µC', 250, 82, 2), tx('+', 90, 51, 2, None, 16), tx('+', 250, 51, 2, None, 16), dim(90, 22, 250, 22, '0.2 m', 0, -16)], 'Charges of 1 and 4 microcoulombs, 0.2 m apart.')})
-
 def circuit(x, y, w, h, cx, rx, r='', meter=None):
     """A series circuit in the standard symbols: a cell at cx in the top wire (long plate +, on the right, so the current
     runs clockwise), a resistor at rx in the bottom wire and, if asked, an ammeter at that height in the left one."""
@@ -472,16 +400,6 @@ def circuit(x, y, w, h, cx, rx, r='', meter=None):
     wires = [ln(left + [[x, meter + 13]], 4, 2), ln([[x, meter - 13], [x, y], [rx - 24, y]], 4, 2), circ(x, meter, 13, 1), tx('A', x, meter - 5, 1)] if meter else [ln(left + [[x, y], [rx - 24, y]], 4, 2)]
     return wires + [ln([[rx + 24, y], [x + w, y], [x + w, y + h], [cx + 4, y + h]], 4, 2), ln([[cx - 4, y + h - 8], [cx - 4, y + h + 8]], 1, 6), ln([[cx + 4, y + h - 15], [cx + 4, y + h + 15]], 1, 2.5),
                     tx('+', cx + 13, y + h + 6, 1), box(rx - 24, y - 9, 48, 18, 2), *([tx(r, rx, y - 28, 2)] if r else [])]
-pic('g9-w31',
-  scene=P(170, [ic('battery', 60, 108, 60), ln([[92, 120], [281, 120]], 2, 2), ic('bulb', 290, 112, 26), tx('thin wire', 180, 132, 2), ln([[290, 112], [290, 96], [18, 96], [18, 120], [28, 120]], 4, 1.6),
-    ic('battery', 60, 26, 60), ln([[92, 38], [281, 38]], 2, 8), ic('bulb', 290, 30, 26), tx('thick wire', 180, 54, 2), ln([[290, 30], [290, 14], [18, 14], [18, 38], [28, 38]], 4, 1.6)],
-    'A thin wire and a thick wire of the same metal and length, each joining a battery to a bulb. A second wire completes each circuit.'),
-  idea=P(146, [*circuit(60, 30, 220, 80, 170, 170, '', 70), ar(100, 110, 134, 110, 3, 2.5), tx('cell: pushes the charges', 170, 134, 1), tx('resistor: resists the flow', 170, 4, 2), tx('ammeter', 18, 66, 1), tx('current', 118, 92, 3)],
-    'A circuit: a cell pushes charge round a loop through a resistor, and an ammeter measures the current.', 'More push, more current; more resistance, less current.', W=330),
-  worked={1: P(146, [*circuit(80, 30, 180, 76, 170, 170, '4 Ω'), tx('12 V', 170, 130, 1), ar(104, 106, 138, 106, 3, 2.5), tx('I = ?', 118, 88, 3)], 'A 12 V battery connected to a 4 ohm resistor.')},
-  setup=P(150, [ic('battery', 90, 100, 60), ic('battery', 152, 100, 60), tx('1 to 4 cells', 120, 136, 1), ln([[60, 112], [40, 112], [40, 40], [104, 40]], 4, 2), ln([[184, 112], [290, 112], [290, 40], [250, 40]], 4, 2), box(104, 30, 60, 20, 2, label='100 Ω'), ln([[164, 40], [226, 40]], 4, 2), circ(238, 40, 13, 1), tx('A', 238, 35, 1), circ(134, 76, 13, 3), tx('V', 134, 71, 3), ln([[94, 40], [94, 76], [121, 76]], 3, 1.6), ln([[174, 40], [174, 76], [147, 76]], 3, 1.6), tx('current', 238, 8, 1), tx('voltage', 212, 72, 3)],
-    'A battery pack joined to a 100 ohm resistor, with one meter in line for the current and another across the resistor for the voltage.'),
-  exit={'e1': P(146, [*circuit(80, 30, 180, 76, 170, 170, '6 Ω'), tx('12 V', 170, 130, 1), ar(104, 106, 138, 106, 3, 2.5), tx('I = ?', 118, 88, 3)], 'A 12 V battery connected to a 6 ohm resistor.')})
 
 pic('g9-w32',
   scene=P(110, [gl(), ic('heater', 70, 9, 110, 2), tx('2 kW heater', 70, 98, 2), ic('bulb', 280, 9, 46), tx('10 W LED bulb', 280, 90, 1), ic('clock', 184, 40, 38), tx('1 hour each', 184, 20, 4)],

@@ -118,7 +118,7 @@ with sync_playwright() as pw:
     pg.evaluate("PU.store.update(d=>{d.predictions=d.predictions.filter(x=>x.key!=='g9:5:class'&&x.key!=='g9:4:class')})")
 
     # ---- every week's Day 3 prediction runs and gives the intended answer ----
-    expected = {NEW[o]: v for o, v in {5: 'down', 6: 'down', 7: 'up', 8: 'up', 9: 'same', 10: 'down', 11: 'up', 12: 'down', 18: 'same', 22: 'down', 23: 'up', 33: 'down', 35: 'same', 1: 'same', 2: 'up', 3: 'down', 4: 'down', 13: 'down', 15: 'down', 24: 'down', 34: 'down', 36: 'up', 32: 'up', 25: 'up', 26: 'same', 27: 'up', 28: 'up'}.items()}
+    expected = {NEW[o]: v for o, v in {5: 'down', 6: 'down', 7: 'up', 8: 'up', 9: 'same', 10: 'down', 11: 'up', 12: 'down', 18: 'same', 22: 'down', 23: 'up', 33: 'down', 35: 'same', 1: 'same', 2: 'up', 3: 'down', 4: 'down', 13: 'down', 15: 'down', 24: 'down', 34: 'down', 36: 'up', 32: 'up', 25: 'up', 26: 'same', 27: 'up', 28: 'up'}.items() if NEW[o] in PACKED}
     expected.update({CODE['A1']: 'down', CODE['C12']: 'down', CODE['C13']: 'down', CODE['C16']: 'up',
                      CODE['A6']: 'down', CODE['A7']: 'down', CODE['A8']: 'down',
                      CODE['T1']: 'down', CODE['T2']: 'up', CODE['T3']: 'down', CODE['X1']: 'up', CODE['X2']: 'same', CODE['X3']: 'down', CODE['X4']: 'same', CODE['X5']: 'down', CODE['X6']: 'down',

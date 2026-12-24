@@ -1,4 +1,4 @@
-"""Grade 9, X16: The electromagnetic spectrum at work (an Additional unit, IGCSE 3.3). New; C16 introduces the spectrum.
+"""Grade 9, X16: The electromagnetic spectrum at work (written for IGCSE 3.3). New; C16 introduces the spectrum.
 The Day 3 animation moves through the regions and sends each to the Earth at the speed of light. On Day 4 melted chocolate
 shows half a wavelength of a microwave oven (2.45 GHz), which gives the speed of light."""
 from lib import *

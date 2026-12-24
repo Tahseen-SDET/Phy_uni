@@ -62,11 +62,14 @@ const yearIndex = id => SCHOOL_YEARS.findIndex(y=>y.id===id);
 const isYoung = id => yearIndex(id)<7;
 const isSchool = id => yearIndex(id)<14;
 const isResearch = id => id.startsWith('phd');
-// Units may have any number of weeks (Grade 9's new order); weeks above 100 are a year's Extra weeks, off the main path.
+// Units may have any number of weeks (Grade 9's new order); weeks above 100 are off the main path.
 const unitAt = (y,w) => {let n=w;for(let i=0;i<y.units.length;i++){const L=y.units[i].weeks.length;if(n<=L)return [i,n-1];n-=L}const i=y.units.length-1;return [i,y.units[i].weeks.length-1]};
-// Off the main path: Extra weeks (101 up), Additional units (201 up) and a path's own open weeks (301 up).
+// Off the main path: lessons for higher classes (101 up), the lessons written for ICSE and IGCSE (201 up) and a path's own open weeks (301 up).
+// Old lessons that newer ones replaced are gone; a link to one, or a place saved on one, leads to the newer lesson.
+const retiredWeek = (y,w) => (y.retired||[]).find(e=>e.week===w)||null;
+const newerWeek = (y,w) => {const r=retiredWeek(y,w),c=r&&r.to[0],s=c&&((y.slots||[]).find(x=>x.code===c)||(y.more||[]).find(x=>x.code===c));return s?s.week:w};
 const extraWeek = (y,w) => (y.extras||[]).find(e=>e.week===w)||(y.more||[]).find(e=>e.week===w)||(w>300&&w<337&&y.more?{week:w,title:'Open week',unit:'Open weeks'}:null);
-const getWeek = (y,w) => {const x=extraWeek(y,w);if(x)return {number:w,unit:w>300?x.unit:(w>200?'Additional units · ':'Extra weeks · ')+x.unit,weekTitle:x.title,unitNumber:0,yearId:y.id,extra:true,sim:WEEK_SIM[y.id+':'+w]||smartSim(x.unit,x.title,'motion')};const [i,j]=unitAt(y,w),u=y.units[i];return {number:w,unit: u.title,weekTitle:u.weeks[j],unitNumber:i+1,yearId:y.id,sim:WEEK_SIM[y.id+':'+w]||smartSim(u.title,u.weeks[j],u.sim)}};
+const getWeek = (y,w) => {const x=extraWeek(y,w),old=x?null:retiredWeek(y,w);if(old)return {...getWeek(y,newerWeek(y,w)),number:w,unit:'Older lessons · '+old.unit,weekTitle:old.title};if(x)return {number:w,unit:w>300?x.unit:(w>200?'Optional lessons · ':'For higher classes · ')+x.unit,weekTitle:x.title,unitNumber:0,yearId:y.id,extra:true,sim:WEEK_SIM[y.id+':'+w]||smartSim(x.unit,x.title,'motion')};const [i,j]=unitAt(y,w),u=y.units[i];return {number:w,unit: u.title,weekTitle:u.weeks[j],unitNumber:i+1,yearId:y.id,sim:WEEK_SIM[y.id+':'+w]||smartSim(u.title,u.weeks[j],u.sim)}};
 
 
 
@@ -77,6 +80,7 @@ const today=new Date();
 function dateISO(d){const z=new Date(d);return `${z.getFullYear()}-${String(z.getMonth()+1).padStart(2,'0')}-${String(z.getDate()).padStart(2,'0')}`}
 function monday(d){let x=new Date(d.getFullYear(),d.getMonth(),d.getDate()),weekday=(x.getDay()+6)%7;x.setDate(x.getDate()-weekday);return x}
 const state={atlasSearch:'',year:YEAR_BY_ID[storage.year]?storage.year:'g5',week:(storage.week>100&&storage.week<337)?storage.week:Math.min(36,Math.max(1,storage.week||1)),day:Math.min(5,Math.max(1,storage.day||1)),view:'home',bookTab:'read',terms:0,selectedLab:'motion',time:0,params:{},playing:true,step:0,tab:'animate',labSim:'motion',start:storage.start||dateISO(monday(today)),done:storage.done||{},notes:storage.notes||{},ratings:storage.ratings||{},attendance:storage.attendance||{},coachStage:0,audioRate:1,search:''};
+if(retiredWeek(yearFor(state.year),state.week)){state.week=newerWeek(yearFor(state.year),state.week);state.day=1}
 let raf=0,lastFrame=0,voiceActive=false,voiceParts=[],voiceIndex=0,currentUtterance=null;
 function persist(){try{localStorage.setItem(dataKey(),JSON.stringify({schemaVersion:3,g9Order:(window.PU&&PU.g9Order)||3,year:state.year,week:state.week,day:state.day,start:state.start,done:state.done,notes:state.notes,ratings:state.ratings,attendance:state.attendance,skip:XS.skip,quiz:XS.quiz,lab:XS.lab,path:window.PU&&PU.savedPath?PU.savedPath():STORED.path}))}catch(e){$('#pageMessage')?.replaceChildren(document.createTextNode('Browser storage is full; export your progress from Settings.'))}}
 function currentYear(){return yearFor(state.year)}
@@ -94,14 +98,14 @@ function prettyDate(d){if(!d||isNaN(d))return '';return `${d.getDate()} ${MONTHS
 function todaySlot(){const dates=dateSequence(),t=dateISO(new Date());let n=dates.findIndex(d=>dateISO(d)>=t);return n===-1?180:n+1}
 function currentDate(){return dateSequence()[(pathPos()-1)*5+state.day-1]}
 function setYear(id){if(!YEAR_BY_ID[id])return;stopVoice();state.year=id;state.week=1;state.day=1;state.bookTab='read';state.step=0;state.params={};persist();draw()}
-function jump(w,d=1,view='class'){stopVoice();state.week=extraWeek(currentYear(),Number(w))?Number(w):Math.max(1,Math.min(36,Number(w)));state.day=Math.max(1,Math.min(5,Number(d)));state.view=view;state.bookTab='read';state.coachStage=0;state.params={};state.time=0;state.playing=true;persist();draw();window.scrollTo({top:0,behavior:'instant'})}
+function jump(w,d=1,view='class'){stopVoice();w=newerWeek(currentYear(),Number(w));state.week=extraWeek(currentYear(),Number(w))?Number(w):Math.max(1,Math.min(36,Number(w)));state.day=Math.max(1,Math.min(5,Number(d)));state.view=view;state.bookTab='read';state.coachStage=0;state.params={};state.time=0;state.playing=true;persist();draw();window.scrollTo({top:0,behavior:'instant'})}
 function navigate(view){stopVoice();state.view=view;draw();window.scrollTo({top:0,behavior:'instant'})}
 function escLines(s){return esc(s).replace(/\n/g,'<br>')}
 function scoreWords(text,words){let t=text.toLowerCase();return words.reduce((a,w)=>a+(t.includes(w)?1:0),0)}
 function sourceBand(id){const j=yearIndex(id);return j<2?'nursery':j<4?'primary':j<7?'elementary':j<10?'middle':j<12?'secondary':j<14?'senior':j<17?'university':'research'}
 function companion(y,w){let g=sourceBand(y.id),c=getWeek(y,w),words=(c.weekTitle+' '+c.unit).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);let ranked=LESSONS.map(l=>{let n=0;if(l.level===g)n+=4;if(l.sim===c.sim)n+=7;n+=scoreWords(l.title+' '+l.domain+' '+l.mechanism,words);return {l,n}});ranked.sort((a,b)=>b.n-a.n);return ranked[0].l}
 function termOf(w){return Math.floor((w-1)/9)+1}
-function termName(w){const n=pathPos(w);return n?`TERM ${termOf(n)} · WEEK ${n} / 36`:w>200?'ADDITIONAL UNIT':w>100?'EXTRA WEEK':'OFF YOUR PATH'}
+function termName(w){const n=pathPos(w);return n?`TERM ${termOf(n)} · WEEK ${n} / 36`:w>100&&w<200?'FOR HIGHER CLASSES':'OPTIONAL LESSON'}
 function sessionTitle(w=state.week,d=state.day){const c=getWeek(currentYear(),w);return `${c.weekTitle} — ${isResearch(state.year)?RESEARCH_DAYS[d-1]:DAY_LABELS[d-1]}`}
 function introQuestion(c,lesson,day){if(day===1)return `Before we study “${c.weekTitle}”, what do you think we might observe or measure? How might your explanation be tested?`;
  if(day===2)return `Can you identify the quantities, assumptions and units needed to work through “${c.weekTitle}”? Predict what a change in one value would do.`;

@@ -1,4 +1,4 @@
-"""Grade 9, X18: Spherical mirrors (an Additional unit, ICSE 9 Light). New. New Cartesian signs: distances in front of the
+"""Grade 9, X18: Spherical mirrors (written for ICSE 9 Light). New. New Cartesian signs: distances in front of the
 mirror are negative, so a concave mirror has f < 0; the mirror formula is 1/f = 1/v + 1/u and m = -v/u. The Day 3
 animation is the optics bench. Ray-diagram problems: turn two reflected rays and find the image."""
 from lib import *
@@ -47,7 +47,7 @@ X18 = pack2("X18", sim="bench", covers=["opt.mirrors"], prereq=["opt.reflection"
           "Known rays: parallel → through F; through F → parallel; through C → straight back; to P → same angle.",
           "Concave, object beyond F: real and upside down. Nearer than F: virtual, upright, larger.",
           "Convex: always virtual, upright, smaller, but with a wide view.",
-          "Signs: in front of the mirror is negative. $u$ is always negative."],
+          "Signs (the New Cartesian rule): measure from the mirror, and count distances in front of it as negative. $u$ is always negative."],
   eqs=[("f = \\dfrac{R}{2}", "The focal length is half the radius of curvature."), ("\\dfrac{1}{v} + \\dfrac{1}{u} = \\dfrac{1}{f}", "The mirror formula, with distances in front of the mirror negative."), ("m = -\\dfrac{v}{u}", "Magnification: image height ÷ object height. Negative means upside down.")],
   mis=[(ATF, "Only light that comes in parallel, from something very far away, meets at the focus. For a near object the image lies farther out, or behind the mirror."),
        (BIG, "It does so only when the object is nearer than C. A hollow mirror shows a far-off tree tiny and upside down."),

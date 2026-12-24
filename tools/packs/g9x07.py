@@ -1,4 +1,4 @@
-"""Grade 9, X7: Particles, temperature and gases (an Additional unit, IGCSE 2.1; new in Phase 7). It attaches after C16 and opens
+"""Grade 9, X7: Particles, temperature and gases (written for IGCSE 2.1; new in Phase 7). It attaches after C16 and opens
 the heat units. Quantities: pV = constant at a steady temperature; pressure and kelvin temperature in proportion at a fixed
 volume only in the model and in challenges. K = °C + 273. The Day 3 animation is a gas in a cylinder with a piston."""
 from lib import *

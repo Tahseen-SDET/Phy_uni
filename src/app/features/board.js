@@ -22,13 +22,13 @@ export const boardPickHtml = year => !hasPaths(year) ? '' : `<label class="pu-fi
 // ---------- what a board's path holds ----------
 function facts(year, b) {
   const y = SCHOOL_YEARS.find(x => x.id === year), codes = b.id === 'cbse' ? null : codesOf(b.units);
-  if (!codes) return { taught: y.slots.filter(s => s.track !== 'open').length, open: y.slots.filter(s => s.track === 'open').length, waiting: 0, older: 0 };
-  const open = codes.filter(isOpenCode).length, rest = codes.filter(c => !isOpenCode(c)), out = rest.filter(c => !indexed(year, weekOfCode(year, c))), older = out.filter(c => (b.standIn || {})[c] && indexed(year, b.standIn[c]));
-  return { taught: rest.length, open, waiting: out.length - older.length, older: older.length };
+  if (!codes) return { taught: y.slots.filter(s => s.track !== 'open').length, open: y.slots.filter(s => s.track === 'open').length, waiting: 0 };
+  const open = codes.filter(isOpenCode).length, rest = codes.filter(c => !isOpenCode(c));
+  return { taught: rest.length, open, waiting: rest.filter(c => !indexed(year, weekOfCode(year, c))).length };
 }
 function card(year, b) {
   const on = boardOf(year) === b.id, f = facts(year, b);
-  return `<label class="card pad pu-boardcard ${on ? 'on' : ''}"><input type="radio" name="puBoard" value="${b.id}" ${on ? 'checked' : ''}><span><strong>${esc(b.title)}</strong><span class="small">${esc(b.about)}</span><span class="small">${f.taught} taught weeks and ${f.open} open.${f.waiting ? ` <b>${f.waiting} of the taught weeks are still being written</b>${f.older ? `, and ${f.older} use older lessons for now` : ''}.` : ' All written.'}</span><span class="small muted">${esc(b.later)}</span></span></label>`;
+  return `<label class="card pad pu-boardcard ${on ? 'on' : ''}"><input type="radio" name="puBoard" value="${b.id}" ${on ? 'checked' : ''}><span><strong>${esc(b.title)}</strong><span class="small">${esc(b.about)}</span><span class="small">${f.taught} taught weeks and ${f.open} open.${f.waiting ? ` <b>${f.waiting} of the taught weeks are still being written</b>.` : ' All written.'}</span><span class="small muted">${esc(b.later)}</span></span></label>`;
 }
 
 // ---------- the order ----------
@@ -52,11 +52,11 @@ function editor(year) {
   const btn = (act, arg, label, text, dis) => `<button type="button" class="btn sm outline" data-pb="${act}" data-arg="${esc(arg)}" aria-label="${esc(label)}" ${dis ? 'disabled' : ''}>${text}</button>`;
   const row = (u, x, i) => {
     const n = posOf(year, x.week), open = isOpenWeek(year, x.week), name = open ? 'Open week' : `${x.code}, ${titleOf(year, x.code)}`, bad = warn[x.code];
-    return `<li class="pu-orow ${bad ? 'warn' : ''}" data-code="${x.code}"><span class="pu-unum" aria-hidden="true">${n}</span><span class="pu-uname"><strong>${open ? 'Open week' : `${esc(x.code)} · ${esc(titleOf(year, x.code))}`}</strong>${isWaiting(year, x.week) ? '<small>Being written</small>' : x.slot && x.slot.standIn ? '<small>Older lessons for now</small>' : ''}${bad ? `<small class="pu-orderwarn">⚠ Uses ideas from ${esc(list(bad))}, which ${bad.length > 1 ? 'come' : 'comes'} later.</small>` : ''}</span><span class="row pu-obtns">${btn('up', x.code, `Move ${name} earlier`, '↑', n === 1)}${btn('down', x.code, `Move ${name} later`, '↓', n === 36)}${open ? '' : btn('out', x.code, `Take out ${name}`, 'Take out')}</span></li>`;
+    return `<li class="pu-orow ${bad ? 'warn' : ''}" data-code="${x.code}"><span class="pu-unum" aria-hidden="true">${n}</span><span class="pu-uname"><strong>${open ? 'Open week' : `${esc(x.code)} · ${esc(titleOf(year, x.code))}`}</strong>${isWaiting(year, x.week) ? '<small>Being written</small>' : ''}${bad ? `<small class="pu-orderwarn">⚠ Uses ideas from ${esc(list(bad))}, which ${bad.length > 1 ? 'come' : 'comes'} later.</small>` : ''}</span><span class="row pu-obtns">${btn('up', x.code, `Move ${name} earlier`, '↑', n === 1)}${btn('down', x.code, `Move ${name} later`, '↓', n === 36)}${open ? '' : btn('out', x.code, `Take out ${name}`, 'Take out')}</span></li>`;
   };
   return `<section class="card pad section pu-order"><div class="between"><h2>Change the order</h2><div class="row">${saved ? '<button type="button" class="btn sm outline" data-pb="reset">Back to the usual order</button>' : ''}<button type="button" class="btn sm" data-pb="done">Done</button></div></div><p class="small muted">Move weeks to match your school's plan. A week that moves past the edge of a unit joins the next one. Dates, exams and the next class follow at once, and finished classes stay finished.</p>
   ${p.units.map((u, i) => `<div class="pu-ounit"><div class="between"><h3>Unit ${u.number}: ${esc(u.title)}</h3><span class="row pu-obtns">${btn('unit-up', u.key, `Move unit ${u.number}, ${u.title}, earlier`, 'Unit ↑', i === 0)}${btn('unit-down', u.key, `Move unit ${u.number}, ${u.title}, later`, 'Unit ↓', i === p.units.length - 1)}</span></div><ol class="pu-olist">${u.weeks.map((x, k) => row(u, x, k)).join('')}</ol></div>`).join('')}
-  <h3>Not on this path</h3><p class="small muted">${room ? 'Adding a week uses up an open week.' : 'There is no open week left. Take a week out to make room.'}</p><ul class="pu-plain pu-off">${off.map(c => `<li><span><strong>${esc(c)} · ${esc(titleOf(year, c))}</strong>${indexed(year, weekOfCode(year, c)) ? '' : '<br><span class="small muted">Being written</span>'}</span>${btn('in', c, `Add ${c}, ${titleOf(year, c)}, to the path`, 'Add', !room)}</li>`).join('')}</ul></section>`;
+  <h3>Optional lessons</h3><p class="small muted">Not on this path. ${room ? 'Adding one uses up an open week.' : 'There is no open week left. Take a week out to make room.'}</p><ul class="pu-plain pu-off">${off.map(c => `<li><span><strong>${esc(c)} · ${esc(titleOf(year, c))}</strong>${indexed(year, weekOfCode(year, c)) ? '' : '<br><span class="small muted">Being written</span>'}</span>${btn('in', c, `Add ${c}, ${titleOf(year, c)}, to the path`, 'Add', !room)}</li>`).join('')}</ul></section>`;
 }
 
 export function renderBoard(v) {

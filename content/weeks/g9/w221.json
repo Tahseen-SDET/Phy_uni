@@ -3459,5 +3459,69 @@
   "toolkit": {
     "skill": "Planning an investigation",
     "text": "Begin with a question that can be answered by measuring. Then name three things: what you **change** (one thing only), what you **measure**, and what you **keep the same**, so that the comparison is fair. Choose at least five values over a wide range, and plan to repeat. Think of the table and the graph before you take the first reading."
-  }
+  },
+  "additional": [
+    {
+      "title": "Ohm's law",
+      "from": "ICSE 9 Electricity and Magnetism; IGCSE 4.2.4",
+      "body": "In 1827 Georg Ohm published what he had found with wires and thermocouples: **the current in a metal conductor is proportional to the voltage across it, as long as its temperature and everything else about it stay the same.** In symbols $V \\propto I$, or\n\n$$V = IR$$\n\nwith a resistance $R$ that is the same for every voltage. The graph of $I$ against $V$ is then a straight line through the origin. A conductor that behaves like this is called **ohmic**. A lamp gets hot, and a diode lets current through one way only, so neither is ohmic.\n\nTake care: $R = V/I$ gives the resistance of anything at one voltage. Ohm's law says more: that this $R$ doesn't change when the voltage does.",
+      "problems": [
+        {
+          "id": "g9-x21-a1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "el.resistance",
+          "outcome": "o1",
+          "prompt": "A resistor obeys Ohm's law. It carries 0.30 A at 6.0 V. What current does it carry at 15 V?",
+          "answer": {
+            "value": 0.75,
+            "unit": "A",
+            "tolerance": 0.02
+          },
+          "check": "15/(6.0/0.30)",
+          "hints": [
+            "Find the resistance first.",
+            "$R = 6.0/0.30 = 20$ Ω.",
+            "Ohm's law: $R$ is the same at 15 V.",
+            "$I = 15/20 = 0.75$ A."
+          ],
+          "solution": "$R = 20$ Ω at both voltages, so $I = 15/20 = 0.75$ A."
+        },
+        {
+          "id": "g9-x21-a2",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "el.resistance",
+          "outcome": "o1",
+          "prompt": "Four conductors are tested at 2 V and at 4 V. Which one obeys Ohm's law?",
+          "options": [
+            {
+              "text": "0.10 A at 2 V and 0.20 A at 4 V",
+              "correct": true,
+              "feedback": "Yes: twice the voltage gives twice the current, so $R$ is 20 Ω both times."
+            },
+            {
+              "text": "0.10 A at 2 V and 0.15 A at 4 V",
+              "feedback": "$R$ goes from 20 Ω to 27 Ω. A lamp does this as it heats up."
+            },
+            {
+              "text": "0.10 A at 2 V and 0.40 A at 4 V",
+              "feedback": "$R$ falls from 20 Ω to 10 Ω, so the current is not proportional to the voltage."
+            },
+            {
+              "text": "0.10 A at 2 V and 0.10 A at 4 V",
+              "feedback": "The current doesn't grow at all, so it is not proportional to the voltage."
+            }
+          ],
+          "hints": [
+            "Ohm's law: the current is proportional to the voltage.",
+            "The voltage doubles. What must the current do?",
+            "It must double too.",
+            "0.10 A to 0.20 A."
+          ],
+          "solution": "Only 0.10 A to 0.20 A doubles with the voltage, with $R = 20$ Ω both times."
+        }
+      ]
+    }
+  ]
 }

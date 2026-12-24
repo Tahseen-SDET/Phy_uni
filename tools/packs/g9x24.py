@@ -1,4 +1,4 @@
-"""Grade 9, X24: Stars and the Universe (an Additional unit, IGCSE 6.2). New. The Day 3 animation follows a star from its cloud
+"""Grade 9, X24: Stars and the Universe (written for IGCSE 6.2). New. The Day 3 animation follows a star from its cloud
 to its end; the lifetime goes as mass to the power -2.5. On Day 4 dots on a balloon show Hubble's law. The Hubble constant:
 73.5 (nearby, 2026) and 67.4 km/s per Mpc (microwave background); the pack works with 70, or 2.2 x 10^-18 per second."""
 from lib import *

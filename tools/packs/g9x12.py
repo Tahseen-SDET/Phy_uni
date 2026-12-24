@@ -1,4 +1,4 @@
-"""Grade 9, X12: Radiation, Earth's energy balance and global warming (an Additional unit, IGCSE 2.3.3, ICSE 9 Heat and Energy).
+"""Grade 9, X12: Radiation, Earth's energy balance and global warming (written for IGCSE 2.3.3, ICSE 9 Heat and Energy).
 New; week 28 only touched on it. No Stefan-Boltzmann law: hotter and larger surfaces give out more, in words. Averages for the
 whole globe: 340 W/m² of sunlight arrives, 30% is reflected, so 238 W/m² is taken in and given out. CO2: about 280 ppm before
 1750 and 427 ppm in 2025 (WMO Greenhouse Gas Bulletin No. 22, October 2026); the table's values are NOAA's annual means for

@@ -337,13 +337,9 @@ body:has(#puTutor) .back-to-top{display:none!important}
 .control-switch input[type=checkbox]:checked::before { left: 23px; }
 .control-switch input[type=checkbox]:disabled { cursor: not-allowed; }
 
-/* Grade 9's order: slot codes, weeks still being written, and the Extra weeks shelf */
+/* Grade 9's order: slot codes and weeks still being written */
 .pu-slot-tag { display: block; font-weight: 700; color: var(--accent, #4f46e5); margin-top: 2px; }
 .chapters .pu-code { font-weight: 800; color: var(--accent, #4f46e5); }
-.pu-extra-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
-.pu-extra-list button { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--stroke, #d9e1ec); background: var(--card, #fff); color: inherit; cursor: pointer; }
-.pu-extra-list button small { display: block; color: var(--muted, #5b6b80); margin-top: 3px; }
-.pu-extra-list button.active { border-color: var(--accent, #4f46e5); }
 .pu-slot-page h3 { margin-top: 18px; }
 
 /* The deeper standard's extras: Additional sections, the Toolkit skill, the Advanced tier */
@@ -569,12 +565,36 @@ button.pu-mark:hover { border-color: var(--accent); }
 .pu-form-grid.pu-capnames input { min-width: 0; }
 .pu-tagrow { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 6px 0 4px; }
 
-/* ---------- the board switch and Additional units (Phase 7) ---------- */
+/* ---------- the board switch, optional lessons and their labels (Phase 7) ---------- */
 .pu-pathline { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 6px 0 14px; }
-.pu-tile.additional, .pu-further .pu-tile { border-style: dashed; }
 .pu-further { border-top: 1px solid var(--stroke); margin-top: 14px; padding-top: 12px; }
 .pu-further h3 { margin: 0 0 2px; font-size: 16px; }
 .pu-further + .pu-marks { margin-top: 14px; }
+.pu-optional > .muted { max-width: 72ch; }
+.pu-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; align-items: start; }
+.pu-further .pu-opts { margin-top: 10px; }
+.pu-opt { border: 1px solid var(--stroke); border-radius: 14px; background: var(--card); padding: 4px; min-width: 0; }
+.pu-opt:hover { border-color: var(--accent); }
+.pu-opt.done { background: color-mix(in srgb, #0b7a5e 7%, var(--card)); border-color: color-mix(in srgb, #0b7a5e 35%, var(--stroke)); }
+.pu-optgo { display: grid; gap: 5px; width: 100%; text-align: left; border: 0; border-radius: 11px; background: transparent; color: var(--ink); padding: 8px 9px 6px; cursor: pointer; }
+.pu-optgo strong { font-size: 14.5px; line-height: 1.3; }
+.pu-optgo small { color: var(--muted); font-size: 12px; }
+.pu-opt:hover .pu-optgo strong { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: 3px; }
+.pu-opt .pu-where { padding: 0 9px 9px; }
+.pu-where { min-width: 0; }
+.pu-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.pu-chip { font: inherit; font-size: 11.5px; font-weight: 550; line-height: 1.3; min-height: 26px; padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink-soft) 38%, transparent); background: transparent; color: var(--ink-soft); cursor: pointer; }
+.pu-chip b { font-weight: 750; }
+.pu-chip:hover, .pu-chip[aria-expanded="true"] { border-color: var(--accent); }
+.pu-chip.own { background: color-mix(in srgb, var(--accent) 15%, var(--card)); border-color: color-mix(in srgb, var(--accent) 45%, var(--card)); color: var(--ink); }
+.pu-chip.none { border-style: dashed; }
+.pu-chip[aria-expanded="true"] { box-shadow: 0 0 0 1px var(--accent); }
+.pu-chipmore:empty { display: none; }
+.pu-chipmore { margin-top: 7px; font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+.pu-chipmore ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.pu-chipmore p { margin: 4px 0 0; }
+.pu-offer .pu-where, .pu-plain .pu-where { margin: 6px 0 10px; }
+@media (pointer: coarse) { .pu-chip { min-height: 32px; padding: 5px 11px; } }
 .pu-offer { margin-top: 12px; }
 .pu-offer p { margin: 4px 0 10px; }
 .pu-boards-pick { border: 0; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 14px; min-width: 0; }

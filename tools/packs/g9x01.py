@@ -1,4 +1,4 @@
-"""Grade 9, X1: Density (an Additional unit, IGCSE 1.4 and ICSE 9 Fluids; written in Phase 7 to the deeper standard, on the
+"""Grade 9, X1: Density (written for IGCSE 1.4 and ICSE 9 Fluids; written in Phase 7 to the deeper standard, on the
 density half of old week 17). It attaches after A4 and may use units, significant figures, and reading instruments, but not
 pressure (X2), upthrust as a formula (X4) or energy. What floats is judged from densities only; the reason comes in X4. The
 Day 3 animation is the floating block, with the liquid changed instead of the block."""

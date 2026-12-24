@@ -10,12 +10,12 @@ YEARS = {y['id']: y for y in json.load(open(YEARS_FILE, encoding='utf-8'))}
 NOTE = "AI-drafted; needs a physics teacher's review before publishing."
 
 # A year with its own order file (content/years/<year>-order.json) has a main path of variable-length units
-# and a shelf of Extra weeks. Its unit files keep the week numbers the packs were first written with; the
+# and lessons for higher classes ('extras'). Its unit files keep the week numbers the packs were first written with; the
 # order's map moves each one to its slot. A pack's id never changes, so learners' answers stay with it.
 ORDERS = {}
 for f in glob.glob(os.path.join(ROOT, 'content/years/*-order.json')):
     o = json.load(open(f, encoding='utf-8')); ORDERS[o['year']] = o
-# The Additional units (content/years/<year>-paths.json): X1 is week 201, X2 week 202 and so on.
+# The lessons written for ICSE and IGCSE (content/years/<year>-paths.json): X1 is week 201, X2 week 202 and so on.
 PATHS = {}
 for f in glob.glob(os.path.join(ROOT, 'content/years/*-paths.json')):
     o = json.load(open(f, encoding='utf-8')); PATHS[o['year']] = o
@@ -35,7 +35,7 @@ def place(p):
     if not o:
         u = y['units'][(p['week'] - 1) // 4]
         return p['week'], u['weeks'][(p['week'] - 1) % 4], u['title'], None
-    # An Additional unit is off the main path.
+    # Off the main path.
     if isinstance(p['week'], str) and p['week'].startswith('X'):
         a = next(a for a in additional(p['year']) if a['code'] == p['week'])
         return a['week'], a['title'], a['theme'], a
@@ -152,6 +152,7 @@ def main():
         if y['id'] in ORDERS:
             y['units'], y['slots'], y['extras'] = year_outline(ORDERS[y['id']])
             y['slots'] = add_open_weeks(y['slots'])
+            y['retired'] = [{k: e[k] for k in ('week', 'title', 'unit', 'to', 'counts') if k in e} for e in ORDERS[y['id']].get('retired', [])]
             y['more'] = [dict(week=a['week'], code=a['code'], title=a['title'], unit=a['theme']) for a in additional(y['id'])]
     YEARS.update({y['id']: y for y in years})
     with open(YEARS_FILE, 'w', encoding='utf-8', newline='\n') as fh: json.dump(years, fh, ensure_ascii=False, separators=(',', ':'))

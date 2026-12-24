@@ -48,12 +48,12 @@ with sync_playwright() as pw:
     shot(pg, '03-home')
 
     # 2. A week: struggle on a problem to trigger the bridge offer
-    pg.evaluate("jump(114,1,'class')"); pg.wait_for_timeout(200)
-    pg.fill('#puHookText', 'I think they land at the same time'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(100)
+    pg.evaluate("jump(116,1,'class')"); pg.wait_for_timeout(200)
+    pg.fill('#puHookText', 'I think it depends on how fast you throw it'); pg.click('[data-pu-hook]'); pg.wait_for_timeout(100)
     iid = pg.evaluate("[...document.querySelectorAll('#view-class [data-pu-prob]')].map(e=>e.dataset.puProb).find(i=>PU.problems.instance(i).problem.type==='numeric')")
     sel = f'[data-pu-prob="{iid}"]'
     for _ in range(2):
-        pg.fill(sel + ' .pu-num', '999 N'); pg.click(sel + ' [data-pu-check="sure"]'); pg.wait_for_timeout(60)
+        pg.fill(sel + ' .pu-num', '999 kg'); pg.click(sel + ' [data-pu-check="sure"]'); pg.wait_for_timeout(60)
     check(pg.locator(sel + ' [data-pu-stuck]').count() == 1, "after two wrong tries, 'I'm stuck' appears")
     bridge = pg.locator(sel + ' .pu-bridge').inner_text()
     check('bridge' in bridge.lower(), 'a gap-repair bridge is offered for a weak prerequisite')
@@ -94,7 +94,7 @@ with sync_playwright() as pw:
     pg.evaluate("navigate('atlas')"); pg.wait_for_timeout(150)
     pg.click('[data-pu-node="kin.freefall"]'); pg.wait_for_timeout(150)
     t = pg.inner_text('#puTopicMap')
-    check('Needs first' in t and 'Unlocks' in t and 'Extra week' in t, 'topic map focus shows needs, unlocks and the teaching week')
+    check('Needs first' in t and 'Unlocks' in t and 'Week 15' in t, 'topic map focus shows needs, unlocks and the teaching week')
     shot(pg, '08-topic-map')
 
     # 6. Labs: notebook CSV import, sensor lab, historic experiment

@@ -1,4 +1,4 @@
-"""Grade 9, X21: Resistance (an Additional unit, IGCSE 4.2.4 and ICSE 9 Electricity). New; it rewrites the resistance part of
+"""Grade 9, X21: Resistance (written for IGCSE 4.2.4 and ICSE 9 Electricity). New; it rewrites the resistance part of
 the old circuits week. The Day 3 animation measures wires of three metals (R grows with the length and falls with the area).
 On Day 4 the resistance of a pencil line is measured against its length."""
 from lib import *
@@ -245,6 +245,19 @@ X21 = pack2("X21", sim="wire", covers=["el.resistance"], prereq=["el.current", "
           "b", "Nikhil is right. The heater draws about 9 A through whatever leads to it. The bell wire has perhaps a tenth of the area of a proper cable, so ten times the resistance, and ten times as much heat is set free in it. It can melt its plastic and start a fire, even inside a wall or under a carpet. The label on a cable says which current it may carry. And mains cables are a job for an adult who knows how, not for two boys and a shed.", THICK),
   puzzle=("On the bulbs it says 230 V, 60 W and 230 V, 100 W. Side by side in the lamp shop the 100 W bulb is brighter. Now somebody joins them in **series** to 230 V. Which is brighter now?",
           "The 60 W bulb! In the shop they are in parallel. Each gets 230 V, and the one that lets more current through gives more light. So the 100 W bulb has the **smaller** resistance: about 530 Ω, against 880 Ω. In series both carry the same current. Now the volts are shared in proportion to the resistance, and the 60 W bulb with its larger resistance gets the larger part. So more energy is set free in it. The number on a bulb holds only for the voltage that is printed beside it."),
-  toolkit=("Planning an investigation", "Begin with a question that can be answered by measuring. Then name three things: what you **change** (one thing only), what you **measure**, and what you **keep the same**, so that the comparison is fair. Choose at least five values over a wide range, and plan to repeat. Think of the table and the graph before you take the first reading."))
+  toolkit=("Planning an investigation", "Begin with a question that can be answered by measuring. Then name three things: what you **change** (one thing only), what you **measure**, and what you **keep the same**, so that the comparison is fair. Choose at least five values over a wide range, and plan to repeat. Think of the table and the graph before you take the first reading."),
+  additional=[ADD("Ohm's law", "ICSE 9 Electricity and Magnetism; IGCSE 4.2.4",
+    "In 1827 Georg Ohm published what he had found with wires and thermocouples: **the current in a metal conductor is proportional to the voltage across it, as long as its temperature and everything else about it stay the same.** In symbols $V \\propto I$, or\n\n$$V = IR$$\n\nwith a resistance $R$ that is the same for every voltage. The graph of $I$ against $V$ is then a straight line through the origin. A conductor that behaves like this is called **ohmic**. A lamp gets hot, and a diode lets current through one way only, so neither is ohmic.\n\nTake care: $R = V/I$ gives the resistance of anything at one voltage. Ohm's law says more: that this $R$ doesn't change when the voltage does.",
+    problems=[
+      N(1, "o1", "A resistor obeys Ohm's law. It carries 0.30 A at 6.0 V. What current does it carry at 15 V?", 0.75, "A", "15/(6.0/0.30)",
+        ["Find the resistance first.", "$R = 6.0/0.30 = 20$ Ω.", "Ohm's law: $R$ is the same at 15 V.", "$I = 15/20 = 0.75$ A."],
+        "$R = 20$ Ω at both voltages, so $I = 15/20 = 0.75$ A."),
+      C(2, "o1", "Four conductors are tested at 2 V and at 4 V. Which one obeys Ohm's law?",
+        [("0.10 A at 2 V and 0.20 A at 4 V", "Yes: twice the voltage gives twice the current, so $R$ is 20 Ω both times."),
+         ("0.10 A at 2 V and 0.15 A at 4 V", "$R$ goes from 20 Ω to 27 Ω. A lamp does this as it heats up."),
+         ("0.10 A at 2 V and 0.40 A at 4 V", "$R$ falls from 20 Ω to 10 Ω, so the current is not proportional to the voltage."),
+         ("0.10 A at 2 V and 0.10 A at 4 V", "The current doesn't grow at all, so it is not proportional to the voltage.")],
+        ["Ohm's law: the current is proportional to the voltage.", "The voltage doubles. What must the current do?", "It must double too.", "0.10 A to 0.20 A."],
+        "Only 0.10 A to 0.20 A doubles with the voltage, with $R = 20$ Ω both times.")])])
 
 set_topics(X21, {})

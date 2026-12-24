@@ -1,4 +1,4 @@
-"""Grade 9, X5: Momentum and impulse (an Additional unit, IGCSE 1.6; written in Phase 7 to the deeper standard). It
+"""Grade 9, X5: Momentum and impulse (written for IGCSE 1.6; written in Phase 7 to the deeper standard). It
 attaches after C6, so it may use F = ma, weight and the third law, and v² = u² + 2as from C2, but not kinetic energy
 (C9). On the CBSE path it is an optional next step; on the IGCSE path it is a week of Unit 4. The Day 3 animation is the
 new net that stops a ball. Steady (average) forces throughout; a changing force appears only as the area of a triangle."""

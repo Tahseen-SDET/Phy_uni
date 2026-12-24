@@ -1,4 +1,4 @@
-"""Grade 9, X22: Magnets and electromagnets (an Additional unit, IGCSE 4.1 and ICSE 9 Magnetism). New. The Day 3 animation is
+"""Grade 9, X22: Magnets and electromagnets (written for IGCSE 4.1 and ICSE 9 Magnetism). New. The Day 3 animation is
 an electromagnet that lifts paper clips (turns, current, core). On Day 4 learners wind one on a nail."""
 from lib import *
 from draw import P, ar, box, circ, dim, dot, gl, ic, ln, tx, set_topics

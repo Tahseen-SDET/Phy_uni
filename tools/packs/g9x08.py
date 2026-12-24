@@ -1,4 +1,4 @@
-"""Grade 9, X8: Heat, temperature and specific heat capacity (an Additional unit, ICSE 9 Heat and Energy, IGCSE 2.2.2). It
+"""Grade 9, X8: Heat, temperature and specific heat capacity (written for ICSE 9 Heat and Energy, IGCSE 2.2.2). It
 rewrites old week 25. Two concepts: heat as energy with its units and scales (ICSE 9), and c = ΔE/(mΔθ) (IGCSE 2.2.2, ICSE 10).
 4200 J/(kg °C) for water; 1 cal = 4.186 J. No latent heat (X10) and no mixing sums (the older lesson on heat exchange has them)."""
 from lib import *

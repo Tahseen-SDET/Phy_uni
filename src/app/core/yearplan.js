@@ -1,11 +1,12 @@
-// A year's outline: its units (of any length), each main-path week's slot (code, track, CBSE source), its Extra
-// weeks and, where the year has board paths (content/years/g9-paths.json), the learner's own path and the shelf of
-// Additional units. Grade 9 has them all; other years have none and keep 9 units of 4 weeks.
-// A week keeps one number for good: 1–36 the CBSE main path, 101–199 Extra weeks, 201–299 Additional units (X1 is
-// 201), 301 and up open weeks that only a path has. "Week 12" on a page is the week's place on the learner's path.
-import { content, indexed } from './content.js';
+// A year's outline: its units (of any length), each main-path week's slot (code, track, CBSE source) and, where the year
+// has board paths (content/years/g9-paths.json), the learner's own path and the lessons off it: the optional ones, and
+// those for higher classes. Grade 9 has them all; other years have none and keep 9 units of 4 weeks.
+// A week keeps one number for good: 1–36 the CBSE main path, 101–199 lessons for higher classes (and deleted ones), 201–299
+// the lessons written for ICSE and IGCSE (X1 is 201), 301 and up open weeks that only a path has. "Week 12" on a page is
+// the week's place on the learner's path.
+import { content, indexed, visibleIndexed } from './content.js';
 import * as store from './store.js';
-import { applySaved, codesOf, isOpenCode, PATH_WEEKS } from '../engine/boardpath.js';
+import { applySaved, isOpenCode, PATH_WEEKS } from '../engine/boardpath.js';
 
 const yearOf = id => (typeof SCHOOL_YEARS !== 'undefined' ? SCHOOL_YEARS : []).find(y => y.id === id) || null;
 
@@ -30,7 +31,7 @@ export const savedOrder = (year, board) => {
 // ---------- weeks ----------
 const openWeekNo = c => Number(c.slice(1));
 export const additionalOf = year => (pathData(year) || {}).additional || [];
-const EMPTY = { units: [], weeks: [], pos: new Map(), standIn: {} };
+const EMPTY = { units: [], weeks: [], pos: new Map() };
 // Every week of a year that has a code, by its code.
 export const weekOfCode = (year, code) => {
   if (isOpenCode(code)) return openWeekNo(code);
@@ -44,9 +45,9 @@ function mainUnits(y) {
   let w = 0;
   return y.units.map((u, i) => ({ key: i + 1, title: u.title, number: i + 1, weeks: u.weeks.map(t => { w++; return { week: w, title: t, slot: ((y.slots || []).find(s => s.week === w)) || null }; }) }));
 }
-const finishPath = (board, units, standIn = {}) => {
+const finishPath = (board, units) => {
   const weeks = units.flatMap(u => u.weeks.map(x => x.week));
-  return { board, units, weeks, pos: new Map(weeks.map((w, i) => [w, i + 1])), standIn };
+  return { board, units, weeks, pos: new Map(weeks.map((w, i) => [w, i + 1])) };
 };
 const memo = {};
 // The place of a week on any board's path (another learner's, in the parent view), or 0.
@@ -64,18 +65,17 @@ export function pathOf(year) {
 }
 function buildPath(y, d, board, saved) {
   if (!d || board === 'cbse') return finishPath(board, mainUnits(y));
-  const year = y.id, b = d.boards[board], titles = unitTitles(year, board), standIn = {};
+  const year = y.id, b = d.boards[board], titles = unitTitles(year, board);
   const units = applySaved(b.units, saved && saved.units, knownCodes(year)).map((u, i) => ({
     key: u.key, title: titles[u.key], number: i + 1,
     weeks: u.weeks.map(c => {
       if (isOpenCode(c)) return { week: openWeekNo(c), title: 'Open week', slot: { week: openWeekNo(c), track: 'open' }, code: c };
-      const own = weekOfCode(year, c), a = additionalOf(year).find(x => x.code === c), old = a && !indexed(year, own) && (b.standIn || {})[c];
-      const week = old && indexed(year, old) ? old : own; if (week !== own) standIn[week] = c;
-      const s = a ? { week, code: c, track: 'additional', source: a.source, covers: a.covers, ...(week !== own ? { standIn: true } : {}) } : (y.slots || []).find(x => x.code === c);
-      return { week, title: week !== own ? (indexed(year, week) || {}).title || a.title : a ? a.title : mainTitle(y, own), slot: s, code: c };
+      const week = weekOfCode(year, c), a = additionalOf(year).find(x => x.code === c);
+      const s = a ? { week, code: c, track: 'additional', source: a.source, covers: a.covers } : (y.slots || []).find(x => x.code === c);
+      return { week, title: a ? a.title : mainTitle(y, week), slot: s, code: c };
     })
   }));
-  return finishPath(board, units, standIn);
+  return finishPath(board, units);
 }
 function mainTitle(y, w) { let n = w; for (const u of y.units) { if (n <= u.weeks.length) return u.weeks[n - 1]; n -= u.weeks.length; } return ''; }
 
@@ -92,13 +92,26 @@ export function slotOf(year, week) {
   const a = additionalOf(year).find(x => x.week === week); if (a) return { week, code: a.code, track: 'additional', source: a.source, covers: a.covers };
   return week > 300 && hasPaths(year) ? { week, track: 'open' } : null;
 }
+// Lessons for higher classes, and the old lessons that newer ones replaced (deleted; `to` names the newer ones).
 export const extrasOf = year => (yearOf(year) || {}).extras || [];
 export const isExtraWeek = (year, week) => week > 100 && week < 200 && extrasOf(year).some(e => e.week === week);
+export const retiredOf = year => (yearOf(year) || {}).retired || [];
+export const retired = (year, week) => retiredOf(year).find(e => e.week === Number(week)) || null;
+// A lesson's name in content/syllabus.json: its code, or its week number if it is for a higher class.
+export const syllabusKey = (year, week) => { const s = slotOf(year, week); return s && s.code ? s.code : String(week); };
+const themeOf = key => { const m = content().syllabus || {}, l = (m.lessons || {})[key]; return l ? { theme: m.themes[l.theme], order: l.theme } : { theme: 'More', order: 99 }; };
+// Every written lesson that is not on the learner's path, by subject. Within a subject they keep the order they build on each other.
+export function optionalOf(year) {
+  if (!hasPaths(year)) return [];
+  const y = yearOf(year), all = [...(y.slots || []).filter(s => s.code).map(s => ({ week: s.week, code: s.code, title: mainTitle(y, s.week) })), ...additionalOf(year).map(a => ({ week: a.week, code: a.code, title: a.title }))];
+  return all.filter(x => !onPath(year, x.week) && visibleIndexed(year, x.week)).map(x => ({ ...x, ...themeOf(x.code) })).sort((a, b) => a.order - b.order || a.week - b.week);
+}
+export const higherOf = year => extrasOf(year).filter(e => visibleIndexed(year, e.week)).map(e => ({ week: e.week, title: e.title, theme: e.unit }));
 export const isAdditional = (year, week) => week > 200 && week < 300 && additionalOf(year).some(e => e.week === week);
 export const isOpenWeek = (year, week) => { const s = slotOf(year, week); return !!s && s.track === 'open'; };
 // A week of the path with no lessons yet: its place is kept, and the next class passes over it.
 export const isWaiting = (year, week) => !isOpenWeek(year, week) && !!slotOf(year, week) && !indexed(year, week);
-// Written Additional units that follow on from a week and are not on the learner's path: X5 after C6, then X6 after X5. A week can
+// Written lessons that follow on from a week and are not on the learner's path: X5 after C6, then X6 after X5. A week can
 // have two: after C16 come the heat units (X7 to X12) and the spectrum (X16).
 export function goFurther(year, week) {
   const list = additionalOf(year), out = [], s = slotOf(year, week);
@@ -107,7 +120,7 @@ export function goFurther(year, week) {
   return out;
 }
 
-const TRACK = { core: 'Core', advanced: 'Advanced', toolkit: 'Toolkit', open: 'Open week', additional: 'Additional' };
+const TRACK = { core: 'Core', advanced: 'Advanced', toolkit: 'Toolkit', open: 'Open week' };
 export const trackName = t => TRACK[t] || '';
 // The CBSE part of a week's source: the NCERT chapter, the CBSE Science Advanced chapter, the CBSE
 // experiment or curricular goal, such as "NCERT Ch 4 · CBSE Exp 13" (Toolkit weeks may have none).
@@ -125,16 +138,16 @@ export function slotLine(slot) {
 }
 
 // ---------- naming a week ----------
-const offPath = (year, week) => { const s = slotOf(year, week); return isExtraWeek(year, week) ? 'Extra week' : s && s.track === 'additional' ? `Additional unit ${s.code}` : s && s.code ? `${s.code}, off your path` : `Week ${week}`; };
-// "Week 3 · C1"; or, for a week off the learner's path, "Extra week", "Additional unit X5" or "C4, off your path".
+const offPath = (year, week) => { const s = slotOf(year, week), r = retired(year, week); return isExtraWeek(year, week) ? 'For higher classes' : r ? `Older lesson, ${r.title}` : s && s.code ? `Optional lesson ${s.code}` : `Week ${week}`; };
+// "Week 3 · C1"; or, for a lesson off the learner's path, "Optional lesson X5" or "For higher classes".
 export function weekLabel(p) {
   const n = posOf(p.year, p.week), s = n ? slotOf(p.year, p.week) : null;
   return n ? `Week ${n}${s && s.code ? ' · ' + s.code : ''}` : p.year && yearOf(p.year) ? offPath(p.year, p.week) : `Week ${p.week}`;
 }
-// The same inside a sentence: "week 3", "an Extra week", "Additional unit X5", "C4, which is off your path".
+// The same inside a sentence: "week 3", "optional lesson X5", "a lesson for higher classes".
 export function weekRef(year, week) {
   const n = posOf(year, week); if (n) return `week ${n}`;
-  const t = offPath(year, week); return t === 'Extra week' ? 'an Extra week' : t.replace(', off your path', ', which is off your path');
+  return isExtraWeek(year, week) ? 'a lesson for higher classes' : offPath(year, week).replace(/^O/, 'o');
 }
 
 // One class on (1) or back (-1) along the path, passing over weeks that are still being written. Off the path, only

@@ -1,4 +1,4 @@
-"""Grade 9, X3: Atmospheric pressure (an Additional unit, ICSE 9 Fluids; new in Phase 7). It attaches after X2 and leans on
+"""Grade 9, X3: Atmospheric pressure (written for ICSE 9 Fluids; new in Phase 7). It attaches after X2 and leans on
 p = F/A and p = hρg. No gas laws (X7) and no boiling points (X10). 101 000 Pa is used for sea level, and 12 Pa for each
 metre near the ground. The Day 3 animation carries a mercury barometer up a mountain."""
 from lib import *

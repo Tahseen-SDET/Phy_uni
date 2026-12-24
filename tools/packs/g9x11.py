@@ -1,4 +1,4 @@
-"""Grade 9, X11: Conduction and convection (an Additional unit, IGCSE 2.3.1-2.3.2). New, with the insulation part of old week 28.
+"""Grade 9, X11: Conduction and convection (written for IGCSE 2.3.1-2.3.2). New, with the insulation part of old week 28.
 No formula for the rate of conduction: comparisons, power × time, and time ∝ distance² from the experiment. Conductivities in
 W/(m °C), called "how well it conducts". The Day 3 animation is a rod with pins held on by wax."""
 from lib import *

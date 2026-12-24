@@ -1,4 +1,4 @@
-"""Grade 9, X23: The Earth, the Moon and the planets (an Additional unit, IGCSE 6.1). New. The Day 3 animation shows the
+"""Grade 9, X23: The Earth, the Moon and the planets (written for IGCSE 6.1). New. The Day 3 animation shows the
 Earth on its tilted axis: hours of daylight for every month and latitude. On Day 4 learners keep a Moon diary."""
 from lib import *
 from draw import P, ar, box, circ, dim, dot, gl, ic, ln, tx, set_topics

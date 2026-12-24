@@ -1,4 +1,4 @@
-"""Grade 9, X4: Floating and sinking (an Additional unit, ICSE 9 Fluids; written in Phase 7 to the deeper standard, on part of
+"""Grade 9, X4: Floating and sinking (written for ICSE 9 Fluids; written in Phase 7 to the deeper standard, on part of
 old week 18). It attaches after X3 and may use density, p = hρg, weight and balanced forces, but not work or energy. "The
 balance" is a spring balance. The Day 3 animation lowers a 500 cm³ block into water; the floating block of X1 is offered too."""
 from lib import *
@@ -260,7 +260,20 @@ X4 = pack2("X4", sim="dip", covers=["fl.buoyancy"], prereq=["fl.density", "fl.hy
           "b", "Leela is right. The upthrust is the weight of the water pushed aside, and the phone pushes aside the same volume at every depth. Water is hardly squashed at all, so it doesn't get much denser either. If the phone sinks at the surface, it sinks all the way.", DEEP),
   puzzle=("You sit in a small boat in a swimming pool, with a heavy stone at your feet. You drop the stone over the side, and it sinks. Does the water level at the edge of the pool go up, go down or stay the same? Think first, then try it with a bowl, a cup and some coins.",
           "It goes **down**. While the stone is in the boat, the boat pushes aside extra water that **weighs as much as the stone**. On the bottom, the stone pushes aside only its own **volume** of water. Stone is about 2.5 times as dense as water, so that is much less. For a 25 kg stone: 25 litres in the boat, only 10 litres on the bottom. The pool loses 15 litres of displacement, so the level falls a little. With a block of wood instead of a stone, it would stay the same."),
-  toolkit=("Errors and uncertainty", "Upthrust is a small difference between two larger readings. A zero error in the balance is in both readings, so it cancels when you subtract. A random error doesn't cancel: 0.1 N in each reading can be a large part of a difference of only 0.5 N. So use a large object, and repeat each reading."))
+  toolkit=("Errors and uncertainty", "Upthrust is a small difference between two larger readings. A zero error in the balance is in both readings, so it cancels when you subtract. A random error doesn't cancel: 0.1 N in each reading can be a large part of a difference of only 0.5 N. So use a large object, and repeat each reading."),
+  additional=[ADD("The relative density of a liquid", "ICSE 9 Fluids",
+    "Hang one sinker, such as a glass stopper, from a spring balance. Weigh it in air, then under water, then under the liquid you want to test. The sinker pushes aside the same volume $V$ each time, so the loss of weight is $V\\rho g$ with the density of that liquid. Divide the two losses, and $V$ and $g$ cancel:\n\n$$\\text{RD of the liquid} = \\dfrac{\\text{loss of weight in the liquid}}{\\text{loss of weight in water}}$$\n\nDry the sinker between the two liquids, and choose one that sinks in both. A hydrometer gives the same answer in one reading: it floats deeper in a lighter liquid.",
+    problems=[
+      N(1, "o2", "A sinker weighs 0.90 N in air, 0.50 N in water and 0.42 N in a salt solution. What is the relative density of the solution?", 1.2, "", "(0.90-0.42)/(0.90-0.50)",
+        ["Find the loss of weight in each liquid.", "In water $0.90 - 0.50 = 0.40$ N. In the solution $0.90 - 0.42 = 0.48$ N.", "Divide the loss in the solution by the loss in water.", "$0.48/0.40 = 1.2$."],
+        "$\\text{RD} = 0.48/0.40 = 1.2$: the solution is 1.2 times as dense as water."),
+      C(1, "o3", "The same wooden block floats first in water and then in oil of relative density 0.8. What changes?",
+        [("It floats deeper in the oil", "Yes. It has to push aside its own weight of liquid, and that takes a larger volume of the lighter oil."),
+         ("It floats higher in the oil", "The oil is lighter, so the block needs to push aside more of it, not less."),
+         ("The upthrust on it is smaller in the oil", "The block floats in both, so the upthrust equals its weight in both."),
+         ("Nothing, because it floats in both", "The upthrust is the same, but the volume under the surface is not.")],
+        ["What is the upthrust on a floating block equal to?", "Its weight, in both liquids.", "Which liquid needs a larger volume for the same weight?", "The oil, so the block sits deeper."],
+        "The upthrust equals the weight both times. The oil is less dense, so more of the block has to be under the surface.")])])
 
 # Mastery: everything here counts towards buoyancy (the default).
 set_topics(X4, {})

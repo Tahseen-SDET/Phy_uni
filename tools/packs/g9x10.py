@@ -1,4 +1,4 @@
-"""Grade 9, X10: Melting, boiling and evaporation (an Additional unit, IGCSE 2.2.3). It rewrites old week 26 without Q = mL:
+"""Grade 9, X10: Melting, boiling and evaporation (written for IGCSE 2.2.3). It rewrites old week 26 without Q = mL:
 the only sums are energy per gram × grams, power × time, and rates. Facts used: melting ice 334 J for each gram, boiling water
 away 2260 J, evaporating sweat about 2400 J, warming water 4.2 J for each gram and degree. Two concepts: change of state, and
 evaporation. The Day 3 animation is a wet cloth on a line."""

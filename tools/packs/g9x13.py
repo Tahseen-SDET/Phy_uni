@@ -1,4 +1,4 @@
-"""Grade 9, X13: Energy stores, transfers and efficiency (an Additional unit, IGCSE 1.7.1 and 1.7.3). New; it builds on C10's first
+"""Grade 9, X13: Energy stores, transfers and efficiency (written for IGCSE 1.7.1 and 1.7.3). New; it builds on C10's first
 Sankey diagram. Efficiency is useful energy (or power) out ÷ total in, as a percentage. The Day 3 animation follows the energy
 of a fuel through a power station and the lines (8% lost) to a lamp."""
 from lib import *

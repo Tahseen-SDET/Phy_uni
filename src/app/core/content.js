@@ -19,7 +19,7 @@ export const content = () => C;
 
 // ---------- loading a year's packs ----------
 // A year's packs come as one file, or, for a year with its own order (Grade 9), one file per term plus one
-// each for its Extra weeks and Additional units: C.weekFiles[year] is then a list of { file, from, to } (week ranges).
+// each for the lessons off its main path: C.weekFiles[year] is then a list of { file, from, to } (week ranges).
 const partsOf = year => { const f = C.weekFiles[year]; return !f ? [] : typeof f === 'string' ? [{ file: f, from: 1, to: 999 }] : f; };
 const partFor = (year, week) => partsOf(year).find(p => week >= p.from && week <= p.to) || null;
 // Ready for one week (its part has arrived), or with no week given, for the whole year.
@@ -106,7 +106,7 @@ export function pack(year, week) {
 export const packById = id => Object.values(C.weeks).find(p => p.id === id) || null;
 export const hasAnyPack = year => (C.weekIndex || []).some(p => p.year === year);
 export function coverage(year) {
-  const weeks = pathOf(year).weeks, packs = weeks.map(w => indexed(year, w)).filter(Boolean), open = weeks.filter(w => isOpenWeek(year, w)).length;   // the learner's path, not Extra weeks
+  const weeks = pathOf(year).weeks, packs = weeks.map(w => indexed(year, w)).filter(Boolean), open = weeks.filter(w => isOpenWeek(year, w)).length;   // the learner's path only
   return { total: weeks.length, written: packs.length, open, waiting: weeks.filter(w => isWaiting(year, w)).length, published: packs.filter(p => p.status === 'published').length };
 }
 // In the order of the learner's path; weeks off it come after.

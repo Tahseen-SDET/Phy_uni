@@ -1,4 +1,4 @@
-"""Grade 9, X15: Waves, transverse and longitudinal (an Additional unit, IGCSE 3.1 and ICSE 9 Sound). New.
+"""Grade 9, X15: Waves, transverse and longitudinal (written for IGCSE 3.1 and ICSE 9 Sound). New.
 C14 teaches sound waves; this unit teaches waves of every kind, and what they do in a ripple tank. The Day 3 animation is a
 slinky shaken in both ways. On Day 4 waves in a tray show v² = gd (shallow water), so the gradient is g."""
 from lib import *

@@ -4,12 +4,12 @@ import { mergeDocs } from '../src/app/engine/syncmerge.js';
 import order from '../content/years/g9-order.json';
 
 describe("Grade 9's new week order", () => {
-  it('maps every old week to a distinct slot or Extra week', () => {
+  it('maps every old week to a distinct slot, a lesson for higher classes or a deleted lesson', () => {
     const news = Object.values(order.map);
     expect(Object.keys(order.map)).toHaveLength(36);
     expect(new Set(news).size).toBe(36);
     for (const s of order.slots.filter(s => s.reuses)) expect(order.map[String(s.reuses)]).toBe(s.week);
-    for (const e of order.extras) expect(order.map[String(e.old)]).toBe(e.week);
+    for (const e of [...order.extras, ...order.retired]) expect(order.map[String(e.old)]).toBe(e.week);
     expect([newG9Week(1), newG9Week(4), newG9Week(33), newG9Week(16)]).toEqual([3, 11, 7, 116]);
     // From order 2 (the CBSE order), only the step that moved A3 after C6 applies.
     expect([newG9Week(8, 2), newG9Week(9, 2), newG9Week(10, 2), newG9Week(11, 2), newG9Week(3, 2), newG9Week(116, 2)]).toEqual([11, 8, 9, 10, 3, 116]);

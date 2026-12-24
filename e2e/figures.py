@@ -1,4 +1,4 @@
-# Figure check for every Grade 9 week (main path, Extra weeks, Additional units and open weeks): in every figure a learner can reach on a
+# Figure check for every Grade 9 week (main path, optional lessons, lessons for higher classes and open weeks): in every figure a learner can reach on a
 # class day (hook, chapter, worked examples, problems, set-up, exit questions, unit set), labels and drawings must stay
 # inside the picture, labels must not sit on top of each other, and must not sit on a drawn line. Explorable figures are checked with
 # each slider at both ends, then with all sliders at their minimum and at their maximum.

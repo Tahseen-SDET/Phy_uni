@@ -67,6 +67,7 @@ function collectContent() {
     research: one('content/research.json'),
     electives: one('content/electives.json'),
     boards: slim(one('content/boards.json')),
+    syllabus: (s => s && { themes: s.themes, lessons: s.lessons })(one('content/syllabus.json')),
     capstone: slim(one('content/capstone.json')),
     paths: Object.fromEntries(Object.entries(readJsonDir('content/years')).filter(([f]) => f.endsWith('-paths')).map(([, o]) => [o.year, { additional: o.additional, boards: o.boards }])),
     outlines: Object.fromEntries(Object.entries(readJsonDir('content/years')).filter(([f]) => f.endsWith('-units')).map(([, o]) => [o.year, { units: o.units, open: o.open }])),
@@ -156,7 +157,7 @@ async function siteContent() {
       files[name] = json; weekFiles[year] = name;
       continue;
     }
-    // A year with its own order loads a term at a time (plan, stage 4b), plus files for its Extra weeks and its Additional units (eight to a file).
+    // A year with its own order loads a term at a time (plan, stage 4b), plus files for the lessons off the main path (eight to a file).
     weekFiles[year] = [];
     const parts = [...order.terms.map((r, i) => ['t' + (i + 1), r[0], r[1]]), ['extra', 101, 199], ['more1', 201, 208], ['more2', 209, 216], ['more3', 217, 299]].filter(([, from, to]) => packs.some(p => p.week >= from && p.week <= to));
     for (const [label, from, to] of parts) {

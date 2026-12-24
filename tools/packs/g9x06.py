@@ -1,4 +1,4 @@
-"""Grade 9, X6: Conservation of momentum (an Additional unit, IGCSE 1.6; written in Phase 7 to the deeper standard). It
+"""Grade 9, X6: Conservation of momentum (written for IGCSE 1.6; written in Phase 7 to the deeper standard). It
 attaches after X5. Collisions and recoil along one line, with signs for direction. It comes before kinetic energy (C9)
 on every path, so the energy side of a collision is only mentioned, and the model hides its energy lines and its bounce
 slider on Day 3. The Day 3 animation is the new pair of colliding trolleys; the recoil one is offered as "more to try"."""

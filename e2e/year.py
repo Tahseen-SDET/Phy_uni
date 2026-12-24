@@ -143,7 +143,7 @@ with sync_playwright() as pw:
     check(ev("state.done['g9:16:1']") is True and 'Day done' in view(), 'its days can be marked done')
     for d, w in [(2, 'weak'), (3, 'sets'), (4, 'extras'), (5, 'look')]:
         ev(f"jump(16, {d})"); wait(120)
-        check(pg.locator({'weak': '.pu-weak, [data-nav="exams"]', 'sets': '[data-pu-set]', 'extras': '[data-jump="114:1"]', 'look': '#puLook'}[w]).count() > 0, f'day {d} of the open week has its task ({w})')
+        check(pg.locator({'weak': '.pu-weak, [data-nav="exams"]', 'sets': '[data-pu-set]', 'extras': '#view-class [data-jump="205:1"]', 'look': '#puLook'}[w]).count() > 0, f'day {d} of the open week has its task ({w})')
     pg.fill('#puLook', 'I could teach circular motion.'); pg.click('#view-class [data-mark]'); wait(120)
     check(ev("state.notes['g9:16:5']") == 'I could teach circular motion.', 'marking the look-back day done saves what was written')
     ev("for (const w of [14, 15]) for (let d = 1; d <= 5; d++) state.done['g9:' + w + ':' + d] = true; persist(); jump(16, 2)"); wait(100)
