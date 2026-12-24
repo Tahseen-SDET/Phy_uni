@@ -1,0 +1,3454 @@
+{
+  "id": "g9-x16",
+  "year": "g9",
+  "week": 216,
+  "title": "The electromagnetic spectrum at work",
+  "unit": "Waves",
+  "code": "X16",
+  "sim": "spectrum",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "wave.uses"
+  ],
+  "prerequisites": [
+    "wave.em"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can put the regions of the electromagnetic spectrum in order, and say what they share and how they differ."
+    },
+    {
+      "id": "o2",
+      "text": "I can give uses for each region, and say why that region fits the job."
+    },
+    {
+      "id": "o3",
+      "text": "I can say what harm the regions can do, and how people protect themselves."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how signals travel by satellite, phone and optical fibre, and why digital signals arrive clean."
+    }
+  ],
+  "hook": {
+    "question": "In November 2026 the space probe Voyager 1 was so far away that a radio signal needs a whole day to reach it. Suppose you flash a gamma ray at it instead, with thousands of millions of times more energy in each packet. When will it arrive?",
+    "reveal": "At the same moment as the radio signal: after a day. All electromagnetic waves travel through empty space at $3.0 \\times 10^8$ m/s, whatever their energy. They differ only in their wavelength and frequency. But that one difference decides everything else: whether they pass through a wall, warm your soup, burn your skin or kill a cell.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "icon": "earth",
+          "at": [
+            36,
+            30
+          ],
+          "w": 56,
+          "c": 1
+        },
+        {
+          "text": "Earth",
+          "at": [
+            36,
+            12
+          ],
+          "c": 1
+        },
+        {
+          "icon": "satellite",
+          "at": [
+            300,
+            40
+          ],
+          "w": 50,
+          "c": 1
+        },
+        {
+          "text": "Voyager 1",
+          "at": [
+            300,
+            100
+          ],
+          "c": 4
+        },
+        {
+          "arrow": [
+            [
+              76,
+              74
+            ],
+            [
+              250,
+              74
+            ]
+          ],
+          "c": 1,
+          "w": 3.5
+        },
+        {
+          "arrow": [
+            [
+              76,
+              44
+            ],
+            [
+              250,
+              44
+            ]
+          ],
+          "c": 3,
+          "w": 3.5
+        },
+        {
+          "text": "radio: 1 day",
+          "at": [
+            160,
+            82
+          ],
+          "c": 1
+        },
+        {
+          "text": "gamma: ?",
+          "at": [
+            160,
+            24
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A radio wave and a gamma ray leave the Earth together for the probe Voyager 1. The radio wave needs one day.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "coreIdea": "Radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays are one family. In a vacuum all of them travel at $c = 3.0 \\times 10^8$ m/s, and $c = f\\lambda$. From radio to gamma the frequency rises and the wavelength shrinks. The wavelength decides what a wave is good for. Up to visible light, the waves can at most warm you. From ultraviolet on, each packet has enough energy to damage cells. News travels on radio waves, microwaves, light and infrared, today nearly always as **digital** signals.",
+  "explanation": [
+    "Order, from long waves to short: radio, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays.",
+    "All travel at $3.0 \\times 10^8$ m/s in a vacuum, and nearly as fast in air.",
+    "Microwaves can heat you inside, infrared burns the skin, ultraviolet damages skin and eyes, X-rays and gamma rays damage cells anywhere.",
+    "Protection: less time, more distance, a screen (sun cream, dark glasses, lead).",
+    "Digital signals have two values, so they can be restored exactly. Fibres carry them as light or infrared."
+  ],
+  "keyEquations": [
+    {
+      "tex": "c = f\\lambda",
+      "meaning": "In a vacuum $c = 3.0 \\times 10^8$ m/s for every electromagnetic wave."
+    },
+    {
+      "tex": "t = \\dfrac{d}{c}",
+      "meaning": "The time a signal needs for the distance d."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "X-rays and gamma rays carry more energy, so they travel faster than radio waves.",
+      "whyWrong": "In a vacuum all electromagnetic waves have the same speed. More energy goes with a higher frequency, not with a higher speed."
+    },
+    {
+      "id": "m2",
+      "claim": "All radiation is dangerous, so a phone can harm you like an X-ray machine.",
+      "whyWrong": "Radio waves and microwaves can only warm. They haven't enough energy in one packet to change a cell, as X-rays do. Light is radiation too."
+    },
+    {
+      "id": "m3",
+      "claim": "The rays that make your skin feel hot are the ones that give you sunburn.",
+      "whyWrong": "Infrared makes you feel hot. Sunburn comes from ultraviolet, which you can't feel, so you can burn on a cool, cloudy day in the hills."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "One family, one speed",
+      "text": "Electromagnetic waves are transverse, and they need no material to travel in. In a vacuum all of them go at $3.0 \\times 10^8$ m/s, and in air at nearly the same speed. So by $c = f\\lambda$ a high frequency means a short wave. The longest radio waves are longer than a city, gamma rays are shorter than an atom is wide. The light that you can see is only a narrow slice in between. The names of the regions are only labels: nothing jumps at the borders.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "box": [
+              10,
+              44,
+              46,
+              34
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "radio",
+            "at": [
+              33.0,
+              28
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              56,
+              44,
+              46,
+              34
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "micro",
+            "at": [
+              79.0,
+              84
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              102,
+              44,
+              46,
+              34
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "infrared",
+            "at": [
+              125.0,
+              28
+            ],
+            "c": 2
+          },
+          {
+            "swatch": [
+              148.0,
+              44,
+              8.166666666666668,
+              34
+            ],
+            "color": "#d4483b"
+          },
+          {
+            "swatch": [
+              155.66666666666666,
+              44,
+              8.166666666666668,
+              34
+            ],
+            "color": "#e58a2e"
+          },
+          {
+            "swatch": [
+              163.33333333333334,
+              44,
+              8.166666666666668,
+              34
+            ],
+            "color": "#e8cf3a"
+          },
+          {
+            "swatch": [
+              171.0,
+              44,
+              8.166666666666668,
+              34
+            ],
+            "color": "#55a84f"
+          },
+          {
+            "swatch": [
+              178.66666666666666,
+              44,
+              8.166666666666668,
+              34
+            ],
+            "color": "#3f74c9"
+          },
+          {
+            "swatch": [
+              186.33333333333334,
+              44,
+              8.166666666666668,
+              34
+            ],
+            "color": "#7a4bb5"
+          },
+          {
+            "box": [
+              148,
+              44,
+              46,
+              34
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "text": "visible",
+            "at": [
+              171.0,
+              84
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              194,
+              44,
+              46,
+              34
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "UV",
+            "at": [
+              217.0,
+              28
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              240,
+              44,
+              46,
+              34
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "X-rays",
+            "at": [
+              263.0,
+              84
+            ],
+            "c": 3
+          },
+          {
+            "box": [
+              286,
+              44,
+              46,
+              34
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "gamma",
+            "at": [
+              309.0,
+              28
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                20,
+                14
+              ],
+              [
+                320,
+                14
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "frequency rises, wavelength shrinks",
+            "at": [
+              170,
+              110
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "The electromagnetic spectrum as a row of boxes: radio, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays. The frequency rises from left to right.",
+        "w": 360,
+        "h": 150
+      }
+    },
+    {
+      "heading": "The gentle half",
+      "text": "**Radio waves** carry radio, television and Bluetooth, and a coin-sized radio tag tells a shop or a toll gate who you are. **Microwaves** carry phone calls, Wi-Fi and satellite signals. Water absorbs some of them well, and so an oven can cook with them. **Infrared** is given off by everything warm. It grills bread, switches your television, carries data in glass fibres, and lets a camera see people in the dark. **Visible light** is for seeing, for photographs, and for leaves. These waves can only warm you. Too much microwave radiation heats the body from inside, and infrared burns the skin."
+    },
+    {
+      "heading": "The dangerous half",
+      "text": "**Ultraviolet** kills germs in water filters and makes secret marks on banknotes glow. But it damages the skin and the eyes and can lead to skin cancer. **X-rays** pass through flesh and are stopped by bone and metal, so they show a broken arm or what is in a suitcase. **Gamma rays** pass through nearly everything. They sterilise syringes in sealed packets, keep food fresh and kill cancer cells. Both can damage or change living cells, and a changed cell may later become a cancer. So people keep the time short, the distance long and a lead screen between. For a broken arm the small risk is worth it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          350,
+          130
+        ],
+        "items": [
+          {
+            "arrow": [
+              [
+                10,
+                100
+              ],
+              [
+                97,
+                100
+              ]
+            ],
+            "c": 4,
+            "w": 3.5
+          },
+          {
+            "text": "visible light",
+            "at": [
+              14,
+              108
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                10,
+                66
+              ],
+              [
+                210,
+                66
+              ]
+            ],
+            "c": 3,
+            "w": 3.5
+          },
+          {
+            "text": "X-rays",
+            "at": [
+              14,
+              74
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                10,
+                32
+              ],
+              [
+                322,
+                32
+              ]
+            ],
+            "c": 3,
+            "w": 3.5
+          },
+          {
+            "text": "gamma rays",
+            "at": [
+              14,
+              40
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              98,
+              16,
+              30,
+              104
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              214,
+              16,
+              24,
+              104
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              300,
+              16,
+              12,
+              104
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "hand",
+            "at": [
+              113,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "bone",
+            "at": [
+              226,
+              0
+            ],
+            "c": 4
+          },
+          {
+            "text": "thin lead",
+            "at": [
+              306,
+              0
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Visible light is stopped by a hand. X-rays pass through the hand and are stopped by bone. Gamma rays pass through hand, bone and thin lead.",
+        "w": 370,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Waves that carry news",
+      "text": "A television satellite hangs 36 000 km above the equator. It goes round once a day, just as the Earth turns, so it stays above the same place: it is **geostationary**, and your dish needn't move. Satellites for phones and the internet fly much lower, a few hundred kilometres up, where the signal is back at once. Both use microwaves, which pass through the air and through clouds. Phones and Wi-Fi use microwaves as well. They go through thin walls and need only a short aerial. Bluetooth is a very weak radio signal for a few metres. And between the continents, the news runs as flashes of infrared or light through **optical fibres** of glass, which can carry far more data than any radio."
+    },
+    {
+      "heading": "Why digital wins",
+      "text": "An **analogue** signal can have any value, like the voice itself. A **digital** signal has only two: on and off, 1 and 0. Every signal gets weaker on its way and picks up **noise**. With an analogue signal nobody can tell the noise from the message, and an amplifier makes both louder. With a digital one, it is enough to ask: more than half, or less? Then a clean new signal is sent on. This is **regeneration**. So digital signals reach much farther without mistakes, and more of them fit into each second.",
+      "explore": {
+        "params": [
+          {
+            "id": "n",
+            "label": "Noise on the way",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.3
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            400,
+            190
+          ],
+          "items": [
+            {
+              "curve": "144+30*min(1,max(0,60*(sin(2.1*x)+0.7*sin(0.83*x+40)+0.05)))",
+              "c": 1,
+              "w": 2.5,
+              "from": 12,
+              "to": 330
+            },
+            {
+              "curve": "80+30*(min(1,max(0,60*(sin(2.1*x)+0.7*sin(0.83*x+40)+0.05)))+n*(0.55*sin(17.3*x)+0.45*sin(41.7*x+20)+0.35*sin(29.1*x+70)))",
+              "c": 2,
+              "w": 2,
+              "from": 12,
+              "to": 330
+            },
+            {
+              "curve": "14+30*min(1,max(0,60*(min(1,max(0,60*(sin(2.1*x)+0.7*sin(0.83*x+40)+0.05)))+n*(0.55*sin(17.3*x)+0.45*sin(41.7*x+20)+0.35*sin(29.1*x+70))-0.5)))",
+              "c": 3,
+              "w": 2.5,
+              "from": 12,
+              "to": 330
+            },
+            {
+              "text": "sent",
+              "at": [
+                338,
+                154
+              ],
+              "c": 1,
+              "anchor": "start"
+            },
+            {
+              "text": "received",
+              "at": [
+                338,
+                90
+              ],
+              "c": 2,
+              "anchor": "start"
+            },
+            {
+              "text": "restored",
+              "at": [
+                338,
+                24
+              ],
+              "c": 3,
+              "anchor": "start"
+            }
+          ],
+          "alt": "Three lines: the digital signal as it was sent, the same signal with noise, and the signal after it has been restored.",
+          "w": 420,
+          "h": 210
+        },
+        "title": "Clean it up",
+        "text": "Raise the noise. How bad may it get before the restored signal has its first mistake?"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "How long is a phone's wave?",
+      "situation": "A phone uses microwaves of 2.6 GHz. How long is the wave? A good aerial is a quarter of a wave long. Does it fit in the phone?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use $\\lambda = c/f$, then divide by 4."
+        },
+        {
+          "kind": "choose",
+          "text": "2.6 GHz $= 2.6 \\times 10^9$ Hz."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\lambda = \\dfrac{3.0 \\times 10^8}{2.6 \\times 10^9} = 0.115$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "A quarter: 2.9 cm."
+        },
+        {
+          "kind": "check",
+          "text": "It fits easily. For FM radio of 100 MHz it would be 75 cm, and that is why old radios have long aerials."
+        }
+      ],
+      "answer": "11.5 cm; the aerial is about 3 cm long and fits",
+      "commonSlip": "Taking giga as a million. It is a thousand million, $10^9$."
+    },
+    {
+      "title": "The pause on a satellite call",
+      "situation": "A television reporter speaks by a satellite 36 000 km up. How long does the signal take up and down? Why does the reporter seem slow to answer?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The path is twice 36 000 km. Then $t = d/c$."
+        },
+        {
+          "kind": "draw",
+          "text": "Up, down, and the same for the answer.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              140
+            ],
+            "items": [
+              {
+                "area": [
+                  [
+                    40,
+                    0
+                  ],
+                  [
+                    40.0,
+                    0
+                  ],
+                  [
+                    50.833333333333336,
+                    0
+                  ],
+                  [
+                    61.66666666666667,
+                    3.749396133997351
+                  ],
+                  [
+                    72.5,
+                    11.306807513740097
+                  ],
+                  [
+                    83.33333333333334,
+                    17.76212754932311
+                  ],
+                  [
+                    94.16666666666666,
+                    23.24615020133109
+                  ],
+                  [
+                    105.0,
+                    27.854103315945196
+                  ],
+                  [
+                    115.83333333333333,
+                    31.656553100143014
+                  ],
+                  [
+                    126.66666666666667,
+                    34.70610241838213
+                  ],
+                  [
+                    137.5,
+                    37.04166176355213
+                  ],
+                  [
+                    148.33333333333331,
+                    38.691229654831005
+                  ],
+                  [
+                    159.16666666666669,
+                    39.67370116099042
+                  ],
+                  [
+                    170.0,
+                    40.0
+                  ],
+                  [
+                    180.83333333333334,
+                    39.67370116099042
+                  ],
+                  [
+                    191.66666666666666,
+                    38.691229654831005
+                  ],
+                  [
+                    202.5,
+                    37.04166176355213
+                  ],
+                  [
+                    213.33333333333334,
+                    34.70610241838213
+                  ],
+                  [
+                    224.16666666666666,
+                    31.656553100143014
+                  ],
+                  [
+                    235.0,
+                    27.854103315945196
+                  ],
+                  [
+                    245.83333333333334,
+                    23.24615020133109
+                  ],
+                  [
+                    256.66666666666663,
+                    17.76212754932311
+                  ],
+                  [
+                    267.5,
+                    11.306807513740097
+                  ],
+                  [
+                    278.33333333333337,
+                    3.7493961339973225
+                  ],
+                  [
+                    289.16666666666663,
+                    0
+                  ],
+                  [
+                    300.0,
+                    0
+                  ],
+                  [
+                    300,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "line": [
+                  [
+                    61.66666666666667,
+                    3.749396133997351
+                  ],
+                  [
+                    72.5,
+                    11.306807513740097
+                  ],
+                  [
+                    83.33333333333334,
+                    17.76212754932311
+                  ],
+                  [
+                    94.16666666666666,
+                    23.24615020133109
+                  ],
+                  [
+                    105.0,
+                    27.854103315945196
+                  ],
+                  [
+                    115.83333333333333,
+                    31.656553100143014
+                  ],
+                  [
+                    126.66666666666667,
+                    34.70610241838213
+                  ],
+                  [
+                    137.5,
+                    37.04166176355213
+                  ],
+                  [
+                    148.33333333333331,
+                    38.691229654831005
+                  ],
+                  [
+                    159.16666666666669,
+                    39.67370116099042
+                  ],
+                  [
+                    170.0,
+                    40.0
+                  ],
+                  [
+                    180.83333333333334,
+                    39.67370116099042
+                  ],
+                  [
+                    191.66666666666666,
+                    38.691229654831005
+                  ],
+                  [
+                    202.5,
+                    37.04166176355213
+                  ],
+                  [
+                    213.33333333333334,
+                    34.70610241838213
+                  ],
+                  [
+                    224.16666666666666,
+                    31.656553100143014
+                  ],
+                  [
+                    235.0,
+                    27.854103315945196
+                  ],
+                  [
+                    245.83333333333334,
+                    23.24615020133109
+                  ],
+                  [
+                    256.66666666666663,
+                    17.76212754932311
+                  ],
+                  [
+                    267.5,
+                    11.306807513740097
+                  ],
+                  [
+                    278.33333333333337,
+                    3.7493961339973225
+                  ]
+                ],
+                "c": 1,
+                "w": 3
+              },
+              {
+                "icon": "satellite",
+                "at": [
+                  170,
+                  100
+                ],
+                "w": 46,
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    120,
+                    40
+                  ],
+                  [
+                    156,
+                    96
+                  ]
+                ],
+                "c": 2,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    184,
+                    96
+                  ],
+                  [
+                    220,
+                    40
+                  ]
+                ],
+                "c": 3,
+                "w": 3
+              },
+              {
+                "text": "question",
+                "at": [
+                  100,
+                  74
+                ],
+                "c": 2
+              },
+              {
+                "text": "to the studio",
+                "at": [
+                  244,
+                  74
+                ],
+                "c": 3
+              },
+              {
+                "text": "36 000 km",
+                "at": [
+                  266,
+                  116
+                ],
+                "c": 4
+              }
+            ],
+            "alt": "A signal goes from the Earth up to a satellite and down again.",
+            "w": 360,
+            "h": 160
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "$d = 2 \\times 3.6 \\times 10^7 = 7.2 \\times 10^7$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$t = 7.2 \\times 10^7/3.0 \\times 10^8 = 0.24$ s."
+        },
+        {
+          "kind": "check",
+          "text": "The question takes 0.24 s and the answer another 0.24 s. So the studio waits half a second, which one notices."
+        }
+      ],
+      "answer": "0.24 s each way, so about half a second for an answer",
+      "commonSlip": "Leaving 36 000 km in kilometres and dividing by metres per second."
+    },
+    {
+      "title": "Finding an aeroplane by radar",
+      "situation": "A radar sends out a short pulse of microwaves. Its echo from an aeroplane is back after 0.36 ms. How far away is the aeroplane?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "In 0.36 ms the pulse went there and back. So the distance is half the path."
+        },
+        {
+          "kind": "solve",
+          "text": "Path: $3.0 \\times 10^8 \\times 0.36 \\times 10^{-3} = 1.08 \\times 10^5$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "Distance: $1.08 \\times 10^5/2 = 5.4 \\times 10^4$ m, or 54 km."
+        },
+        {
+          "kind": "check",
+          "text": "It works like an echo of sound, only nearly a million times faster."
+        }
+      ],
+      "answer": "54 km",
+      "commonSlip": "Forgetting to halve the path."
+    },
+    {
+      "title": "How many chest X-rays?",
+      "situation": "Everyone gets a small dose of radiation from rocks, food and space: about 2.4 units a year. One chest X-ray gives 0.10 units, and a scan of the body in three dimensions 7.0 units. How many days of natural radiation is one chest X-ray? How many chest X-rays is one scan?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Compare each dose with the natural dose of one day."
+        },
+        {
+          "kind": "solve",
+          "text": "Natural dose in a day: $2.4/365 = 0.0066$ units."
+        },
+        {
+          "kind": "solve",
+          "text": "Chest X-ray: $0.10/0.0066 = 15$ days."
+        },
+        {
+          "kind": "solve",
+          "text": "The scan: $7.0/0.10 = 70$ chest X-rays."
+        },
+        {
+          "kind": "check",
+          "text": "So one X-ray is a small thing, and a scan is done only when there is a good reason."
+        }
+      ],
+      "answer": "15 days; 70 chest X-rays",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x16-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "wave.uses",
+          "outcome": "o3",
+          "prompt": "How many days of natural radiation does one chest X-ray give?",
+          "answer": {
+            "value": 15.2,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "0.1/(2.4/365)",
+          "hints": [
+            "The natural dose of a day is 0.0066 units.",
+            "The X-ray gives 0.10 units.",
+            "$0.10/0.0066$.",
+            "15 days."
+          ],
+          "solution": "$0.10/0.0066 = 15$ days."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x16-p1",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "Put these in order, from the longest wavelength to the shortest.",
+      "items": [
+        "Radio waves",
+        "Microwaves",
+        "Infrared",
+        "Visible light",
+        "Ultraviolet",
+        "X-rays",
+        "Gamma rays"
+      ],
+      "hints": [
+        "Which have the longest waves of all?",
+        "Radio waves.",
+        "What lies just beyond red, and just beyond violet?",
+        "Infrared has longer waves than red light, ultraviolet shorter ones than violet."
+      ],
+      "solution": "Radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays.",
+      "day": 1
+    },
+    {
+      "id": "g9-x16-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o2",
+      "prompt": "You press a button on the remote control of a television. Which waves carry the signal?",
+      "options": [
+        {
+          "text": "Infrared",
+          "correct": true,
+          "feedback": "Yes. A small lamp at the front flashes, and your eye can't see it. A phone's camera often can."
+        },
+        {
+          "text": "X-rays",
+          "feedback": "They would pass through the furniture, and through you."
+        },
+        {
+          "text": "Gamma rays",
+          "feedback": "Nobody would want these in a living room.",
+          "misconception": "All radiation is dangerous, so a phone can harm you like an X-ray machine."
+        },
+        {
+          "text": "Ultraviolet",
+          "feedback": "It is used to find forged notes and to kill germs."
+        }
+      ],
+      "hints": [
+        "The waves must be harmless.",
+        "They don't pass through a hand held in front.",
+        "They lie just beyond red light.",
+        "Infrared."
+      ],
+      "solution": "Infrared.",
+      "day": 1
+    },
+    {
+      "id": "g9-x16-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "The Moon is $3.84 \\times 10^8$ m away. How long does its light take to reach us, in s?",
+      "answer": {
+        "value": 1.28,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "3.84*10^8/(3*10^8)",
+      "hints": [
+        "$t = d/c$.",
+        "$3.84 \\times 10^8/3.0 \\times 10^8$.",
+        "1.28.",
+        "1.3 s."
+      ],
+      "solution": "$3.84/3.0 = 1.28$ s.",
+      "day": 1
+    },
+    {
+      "id": "g9-x16-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "A microwave oven works at 2.45 GHz. How long are its waves, in cm?",
+      "answer": {
+        "value": 12.2,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "3*10^8/(2.45*10^9)*100",
+      "hints": [
+        "$\\lambda = c/f$, with $f = 2.45 \\times 10^9$ Hz.",
+        "$3.0 \\times 10^8/2.45 \\times 10^9 = 0.122$ m.",
+        "Change it into centimetres.",
+        "12.2 cm."
+      ],
+      "solution": "$\\lambda = 0.122$ m $= 12.2$ cm.",
+      "day": 1
+    },
+    {
+      "id": "g9-x16-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o3",
+      "prompt": "In a hospital you lie under an X-ray machine for a moment. The nurse goes behind a lead screen every time. Why is it safe enough for you, but not for the nurse to stay?",
+      "model": "X-rays can damage cells, and the risk grows with the total dose. You get one short flash, a dose like that of a few days of natural radiation, and the doctor gets a picture that can help to heal you. So the good is much greater than the small risk. The nurse would get such a dose with every patient, dozens of times a day for years, with no use for herself. So she goes away from the machine and stands behind lead, which absorbs X-rays.",
+      "rubric": [
+        "Says that X-rays can damage cells.",
+        "Patient: one short exposure, with a good reason.",
+        "Nurse: many exposures, so the doses add up.",
+        "Lead absorbs X-rays, and distance helps too."
+      ],
+      "hints": [
+        "What does the risk depend on?",
+        "On the total dose.",
+        "How many X-rays a year do you get, and how many would the nurse get?",
+        "You perhaps one, the nurse thousands. So she needs the screen."
+      ],
+      "solution": "One dose with a use for you; thousands without one for the nurse.",
+      "day": 1
+    },
+    {
+      "id": "g9-x16-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o3",
+      "prompt": "On a cool, cloudy day in the hills Anaya gets badly sunburnt. Why?",
+      "options": [
+        {
+          "text": "Ultraviolet comes through thin cloud, and she can't feel it",
+          "correct": true,
+          "feedback": "Yes. High up there is also less air above to absorb it."
+        },
+        {
+          "text": "Infrared burns the skin, and there is more of it in the hills",
+          "feedback": "She would have felt hot. Infrared warms at once.",
+          "misconception": "The rays that make your skin feel hot are the ones that give you sunburn."
+        },
+        {
+          "text": "Visible light is brighter in the hills and burns her skin",
+          "feedback": "Visible light doesn't cause sunburn."
+        },
+        {
+          "text": "The cold air dries her skin until it turns red and hurts",
+          "feedback": "Dry skin isn't sunburn."
+        }
+      ],
+      "hints": [
+        "Which waves cause sunburn?",
+        "Ultraviolet.",
+        "Can you feel or see them?",
+        "No. So a cool day can fool you."
+      ],
+      "solution": "Ultraviolet burns, infrared warms.",
+      "day": 1
+    },
+    {
+      "id": "g9-x16-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "An X-ray has a wavelength of $1.0 \\times 10^{-10}$ m, an FM radio wave one of 3.0 m. How many times as high is the X-ray's frequency? Give the answer in thousand millions ($10^9$).",
+      "answer": {
+        "value": 30,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "3/(10^-10)/10^9",
+      "hints": [
+        "The speed is the same, so the frequencies are in the opposite ratio to the wavelengths.",
+        "$3.0/1.0 \\times 10^{-10}$.",
+        "$3.0 \\times 10^{10}$.",
+        "30 thousand million times."
+      ],
+      "solution": "$3.0/10^{-10} = 3.0 \\times 10^{10}$, which is 30 thousand million.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x16-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o4",
+      "prompt": "An FM station sends at 100 MHz. How long are its waves, in m?",
+      "answer": {
+        "value": 3.0,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "3*10^8/(100*10^6)",
+      "hints": [
+        "$\\lambda = c/f$.",
+        "$f = 1.00 \\times 10^8$ Hz.",
+        "$3.0 \\times 10^8/1.00 \\times 10^8$.",
+        "3.0 m."
+      ],
+      "solution": "$3.0 \\times 10^8/1.00 \\times 10^8 = 3.0$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-x16-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o4",
+      "prompt": "In November 2026 a radio signal needed one day to reach the probe Voyager 1. How far away was it, in thousand million kilometres?",
+      "answer": {
+        "value": 25.9,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "3*10^8*86400/10^12",
+      "hints": [
+        "One day is 86 400 s.",
+        "$d = ct = 3.0 \\times 10^8 \\times 86\\,400 = 2.59 \\times 10^{13}$ m.",
+        "That is $2.59 \\times 10^{10}$ km.",
+        "26 thousand million km."
+      ],
+      "solution": "$3.0 \\times 10^8 \\times 86\\,400 = 2.59 \\times 10^{13}$ m, or 26 thousand million km.",
+      "day": 2
+    },
+    {
+      "id": "g9-x16-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o2",
+      "prompt": "Why do mobile phones use microwaves and not infrared?",
+      "options": [
+        {
+          "text": "They pass through walls, and a short aerial is enough",
+          "correct": true,
+          "feedback": "Yes. Infrared would be stopped by the first wall or pocket."
+        },
+        {
+          "text": "They travel faster than infrared, so there is no delay",
+          "feedback": "Both travel at the speed of light.",
+          "misconception": "X-rays and gamma rays carry more energy, so they travel faster than radio waves."
+        },
+        {
+          "text": "They are much hotter, and so the signal is a lot stronger",
+          "feedback": "A signal isn't strong because it is hot."
+        },
+        {
+          "text": "They carry sound, and infrared can carry only pictures",
+          "feedback": "Either can carry any kind of data."
+        }
+      ],
+      "hints": [
+        "Where is your phone when it rings?",
+        "In a pocket, in a room.",
+        "Which waves get in there?",
+        "Microwaves do. Infrared doesn't."
+      ],
+      "solution": "They get through walls and fit a short aerial.",
+      "day": 2
+    },
+    {
+      "id": "g9-x16-p11",
+      "type": "spot",
+      "difficulty": 3,
+      "topic": "wave.uses",
+      "outcome": "o4",
+      "prompt": "Dev works out how long a signal needs from a satellite 36 000 km up to the ground. Which line is wrong?",
+      "lines": [
+        "Distance: $36\\,000$ km $= 3.6 \\times 10^4$ km",
+        "$c = 3.0 \\times 10^8$ m/s",
+        "$t = 3.6 \\times 10^4/3.0 \\times 10^8 = 0.00012$ s",
+        "So nobody notices a delay."
+      ],
+      "wrong": 2,
+      "feedback": "The distance is in kilometres and the speed in metres per second. $3.6 \\times 10^7$ m gives 0.12 s.",
+      "hints": [
+        "Compare the units in line 3.",
+        "One number is in km, the other in m/s.",
+        "$36\\,000$ km $= 3.6 \\times 10^7$ m.",
+        "$t = 0.12$ s, a thousand times longer."
+      ],
+      "solution": "$t = 3.6 \\times 10^7/3.0 \\times 10^8 = 0.12$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x16-p12",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "A sheet of paper is about 0.1 mm thick. Green light has a wavelength of about 550 nm ($5.5 \\times 10^{-7}$ m). About how many waves of green light fit into the thickness of the sheet?",
+      "answer": {
+        "value": 180,
+        "unit": "",
+        "factor": 1.5
+      },
+      "hints": [
+        "0.1 mm is $1 \\times 10^{-4}$ m.",
+        "Divide by the wavelength.",
+        "$1 \\times 10^{-4}/5.5 \\times 10^{-7}$.",
+        "About 180."
+      ],
+      "solution": "$10^{-4}/5.5 \\times 10^{-7} \\approx 180$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x16-p13",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "wave.uses",
+      "outcome": "o4",
+      "prompt": "An old analogue telephone line across a country sounded faint and full of hiss. A digital call over the same distance is as clear as from next door. Explain why.",
+      "model": "On its way every signal gets weaker and picks up noise. The analogue signal can have any value. An amplifier on the way can't know which part is the voice and which is noise, so it makes both louder, and after many amplifiers the hiss is strong. A digital signal has only two values, on and off. Even when it has become weak and noisy, one can still tell which of the two was meant. So a clean copy is made at each station, and the noise is left behind. The last copy is the same as the first.",
+      "rubric": [
+        "Says that signals weaken and pick up noise.",
+        "Analogue: the noise is amplified with the message.",
+        "Digital: only two values, so they can still be told apart.",
+        "Names regeneration: a clean new signal is sent on."
+      ],
+      "hints": [
+        "What happens to every signal on a long way?",
+        "It fades, and noise is added.",
+        "How many values does a digital signal have?",
+        "Two. So it can be read and sent again without the noise."
+      ],
+      "solution": "Two values can be restored exactly; an analogue signal can't be separated from its noise.",
+      "day": 2
+    },
+    {
+      "id": "g9-x16-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.uses",
+      "outcome": "o4",
+      "prompt": "A call goes 8000 km under the sea through a glass fibre, in which light travels at $2.0 \\times 10^8$ m/s. Another goes up to a geostationary satellite and down again, 72 000 km at $3.0 \\times 10^8$ m/s. How much sooner does the first arrive, in ms?",
+      "answer": {
+        "value": 200,
+        "unit": "ms",
+        "tolerance": 0.02
+      },
+      "check": "1000*(7.2*10^7/(3*10^8)-8*10^6/(2*10^8))",
+      "hints": [
+        "Fibre: $8.0 \\times 10^6/2.0 \\times 10^8 = 0.040$ s.",
+        "Satellite: $7.2 \\times 10^7/3.0 \\times 10^8 = 0.240$ s.",
+        "Subtract.",
+        "0.200 s, or 200 ms. That is why calls use cables."
+      ],
+      "solution": "$240 - 40 = 200$ ms.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x16-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o4",
+      "prompt": "Jupiter is 750 million km away. In the model, set that distance. How many seconds does a radio signal need to get there?",
+      "answer": {
+        "value": 2500,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "7.5*10^11/(3*10^8)",
+      "hints": [
+        "Read the time, or use $t = d/c$.",
+        "750 million km $= 7.5 \\times 10^{11}$ m.",
+        "$7.5 \\times 10^{11}/3.0 \\times 10^8$.",
+        "2500 s, about 42 minutes."
+      ],
+      "solution": "2500 s. Nobody can steer a probe there by hand.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x16-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "Set the frequency so that the wavelength is 3.0 cm. The frequency is then 10 to which power, in Hz?",
+      "answer": {
+        "value": 10,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "10",
+      "hints": [
+        "Move the slider and watch the wavelength.",
+        "$f = c/\\lambda = 3.0 \\times 10^8/0.030$.",
+        "$1.0 \\times 10^{10}$ Hz.",
+        "10. These are microwaves, as satellites use them."
+      ],
+      "solution": "$f = 10^{10}$ Hz, so the power is 10.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x16-p17",
+      "type": "multi",
+      "prompt": "The table shows some signals that are in the air around you now.",
+      "table": {
+        "columns": [
+          [
+            "Signal",
+            ""
+          ],
+          [
+            "Frequency",
+            "Hz"
+          ]
+        ],
+        "rows": [
+          [
+            "AM radio station",
+            "1.0 × 10⁶"
+          ],
+          [
+            "Wi-Fi",
+            "2.4 × 10⁹"
+          ],
+          [
+            "Satellite television",
+            "1.2 × 10¹⁰"
+          ],
+          [
+            "Remote control",
+            "3.2 × 10¹⁴"
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x16-p17a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "wave.uses",
+          "outcome": "o4",
+          "prompt": "How long are the waves of the Wi-Fi signal, in cm?",
+          "answer": {
+            "value": 12.5,
+            "unit": "cm",
+            "tolerance": 0.02
+          },
+          "check": "3*10^8/(2.4*10^9)*100",
+          "hints": [
+            "$\\lambda = c/f$.",
+            "$3.0 \\times 10^8/2.4 \\times 10^9 = 0.125$ m.",
+            "In centimetres.",
+            "12.5 cm."
+          ],
+          "solution": "$0.125$ m $= 12.5$ cm."
+        },
+        {
+          "id": "g9-x16-p17b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "wave.uses",
+          "outcome": "o2",
+          "prompt": "Which of them would spread best round a hill, into the valley behind?",
+          "options": [
+            {
+              "text": "The AM radio station",
+              "correct": true,
+              "feedback": "Yes. Its waves are 300 m long, about as long as the hill, so they are diffracted."
+            },
+            {
+              "text": "The satellite television",
+              "feedback": "Waves of 2.5 cm go straight. The dish must see the satellite."
+            },
+            {
+              "text": "The Wi-Fi of the house",
+              "feedback": "Waves of 12.5 cm hardly bend round a hill."
+            },
+            {
+              "text": "The remote control",
+              "feedback": "Infrared goes straight on, and is stopped by a hand."
+            }
+          ],
+          "hints": [
+            "When do waves spread round an obstacle?",
+            "When they are about as long as it is large.",
+            "How long are waves of 1.0 MHz?",
+            "$3.0 \\times 10^8/1.0 \\times 10^6 = 300$ m."
+          ],
+          "solution": "The longest waves diffract most: AM radio."
+        }
+      ]
+    },
+    {
+      "id": "g9-x16-p18",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "Which graph shows the time a signal needs against the distance it travels in space?",
+      "axes": "time (up) against distance (across)",
+      "shapes": [
+        "rising-line",
+        "flat",
+        "rising-curve-up",
+        "falling-curve"
+      ],
+      "answer": "rising-line",
+      "feedback": "Correct. The speed never changes, so twice as far takes twice as long.",
+      "shapeFeedback": {
+        "flat": "That would mean that far and near places get the signal at the same time.",
+        "rising-curve-up": "Then the signal would get slower and slower. It doesn't.",
+        "falling-curve": "A longer way can't take less time."
+      },
+      "hints": [
+        "$t = d/c$, and c is constant.",
+        "Twice the distance?",
+        "Twice the time.",
+        "A straight line through the origin."
+      ],
+      "solution": "t = d/c: a straight line.",
+      "day": 3
+    },
+    {
+      "id": "g9-x16-p19",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o2",
+      "prompt": "Syringes are packed first, and then sterilised with gamma rays. Why does this work, why is it better than boiling them, and why don't the syringes become dangerous?",
+      "model": "Gamma rays pass right through the packet and the plastic and kill the germs inside. The packet stays closed, so no new germs can get in. Boiling would need open syringes, which would have to be packed afterwards, and hot water would soften the plastic. The syringes only absorb some of the energy. They don't give off gamma rays afterwards, just as you don't shine after someone has pointed a torch at you.",
+      "rubric": [
+        "Gamma rays go through the packet and kill germs.",
+        "The packet stays closed, so nothing gets in afterwards.",
+        "No heat, so the plastic isn't damaged.",
+        "Says that the syringe doesn't give off rays afterwards."
+      ],
+      "hints": [
+        "What can gamma rays do that hot water can't?",
+        "Get through a closed packet.",
+        "Does something glow after a lamp has shone on it?",
+        "No. The rays are gone when the source is switched off or taken away."
+      ],
+      "solution": "They get through the closed packet, kill the germs, and leave nothing behind.",
+      "day": 3
+    },
+    {
+      "id": "g9-x16-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o3",
+      "prompt": "Each centimetre of lead lets half of a certain gamma radiation through. What part gets through 4 cm, in %?",
+      "answer": {
+        "value": 6.25,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*0.5^4",
+      "hints": [
+        "After 1 cm: 50%.",
+        "After 2 cm: half of that, 25%.",
+        "After 3 cm: 12.5%.",
+        "After 4 cm: 6.25%."
+      ],
+      "solution": "$0.5^4 = 0.0625$, or 6.25%.",
+      "day": 3
+    },
+    {
+      "id": "g9-x16-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.uses",
+      "outcome": "o3",
+      "prompt": "Going away from a small gamma source helps as well. At twice the distance the radiation is spread over 4 times the area. A worker gets 90 units an hour at 1.0 m. What does she get in 20 minutes at 3.0 m, in units?",
+      "answer": {
+        "value": 3.33,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "90/9/3",
+      "hints": [
+        "Three times the distance: $3^2 = 9$ times the area.",
+        "$90/9 = 10$ units an hour.",
+        "20 minutes is a third of an hour.",
+        "3.3 units."
+      ],
+      "solution": "$90/9 \\times 1/3 = 3.3$ units.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x16-p22",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "Use your own table: what is the average distance between two neighbouring melted spots, in cm?",
+      "answer": {
+        "value": 6.14,
+        "unit": "cm",
+        "tolerance": 0.03,
+        "fromData": {
+          "fn": "mean",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Add the distances.",
+        "Divide by how many there are.",
+        "Look for a reading that doesn't fit, and measure it again.",
+        "The average is {value} cm: half a wavelength."
+      ],
+      "solution": "From the data, the average is {value} cm. That is half a wavelength.",
+      "day": 4
+    },
+    {
+      "id": "g9-x16-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "The spots are half a wavelength apart, on average 6.1 cm. How long is the whole wave, in cm?",
+      "answer": {
+        "value": 12.2,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "2*6.1",
+      "hints": [
+        "Half a wave is 6.1 cm.",
+        "Double it.",
+        "$2 \\times 6.1$.",
+        "12.2 cm."
+      ],
+      "solution": "$2 \\times 6.1 = 12.2$ cm.",
+      "day": 4
+    },
+    {
+      "id": "g9-x16-p24",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o3",
+      "prompt": "The chocolate must lie still in the oven. An adult takes out the turning plate. What else makes the experiment safe?",
+      "options": [
+        {
+          "text": "Stop after 20 seconds, and touch nothing until it has cooled",
+          "correct": true,
+          "feedback": "Yes. Melted chocolate is hotter than it looks, and the plate too."
+        },
+        {
+          "text": "Leave the door open a little, so that you can watch the spots",
+          "feedback": "Never. The metal of the door keeps the microwaves in, and ovens won't start with it open."
+        },
+        {
+          "text": "Wrap the chocolate in foil, so that the oven doesn't get dirty",
+          "feedback": "Metal foil can throw sparks in a microwave oven."
+        },
+        {
+          "text": "Run the oven empty for a minute, so that it is warm at first",
+          "feedback": "An empty oven has nothing to absorb the waves and can be damaged."
+        }
+      ],
+      "hints": [
+        "What could go wrong? Heat, sparks, or waves getting out.",
+        "The door has to be shut, and no metal may be inside.",
+        "What is hot at the end?",
+        "The chocolate and the plate. So: short, and then wait."
+      ],
+      "solution": "Short time, door shut, no metal, let it cool.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x16-p25",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "The label on the oven says 2450 MHz, and the wave is 12.2 cm long. What speed do you get, in units of $10^8$ m/s?",
+      "answer": {
+        "value": 2.99,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "2450*10^6*0.122/10^8",
+      "hints": [
+        "$c = f\\lambda$.",
+        "$f = 2.45 \\times 10^9$ Hz, $\\lambda = 0.122$ m.",
+        "$2.45 \\times 10^9 \\times 0.122$.",
+        "$2.99 \\times 10^8$ m/s."
+      ],
+      "solution": "$2.45 \\times 10^9 \\times 0.122 = 2.99 \\times 10^8$ m/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-x16-p26",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "Another group gets $2.85 \\times 10^8$ m/s. By how many per cent is that below $3.00 \\times 10^8$ m/s?",
+      "answer": {
+        "value": 5,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*(3-2.85)/3",
+      "hints": [
+        "Difference: $0.15 \\times 10^8$.",
+        "Compare it with the accepted value.",
+        "$0.15/3.00$.",
+        "5%: good for a bar of chocolate."
+      ],
+      "solution": "$0.15/3.00 = 5\\%$.",
+      "day": 4
+    },
+    {
+      "id": "g9-x16-p27",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o2",
+      "prompt": "Put these jobs in order of the waves they use, from the longest waves to the shortest.",
+      "items": [
+        "Sending an FM radio programme",
+        "Heating soup in a microwave oven",
+        "Switching channels with a remote control",
+        "Reading a book by a lamp",
+        "Checking a banknote for hidden marks",
+        "Looking at a broken bone"
+      ],
+      "hints": [
+        "Name the wave for each job.",
+        "Radio, microwaves, infrared, ...",
+        "Hidden marks glow in ultraviolet.",
+        "Radio, microwaves, infrared, visible light, ultraviolet, X-rays."
+      ],
+      "solution": "Radio, microwaves, infrared, visible, ultraviolet, X-rays.",
+      "day": 4
+    },
+    {
+      "id": "g9-x16-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.uses",
+      "outcome": "o3",
+      "prompt": "Some people worry about phone masts. A mast sends out 20 W in all directions. At 50 m this is spread over a sphere of area $4\\pi r^2$. How many thousand times weaker is it there than sunlight, which gives 1000 W on each square metre?",
+      "answer": {
+        "value": 1571,
+        "unit": "",
+        "tolerance": 0.03
+      },
+      "check": "1000/(20/(4*pi*50^2))/1000",
+      "hints": [
+        "Area: $4\\pi \\times 50^2 = 31\\,400$ m².",
+        "$20/31\\,400 = 6.4 \\times 10^{-4}$ W on each square metre.",
+        "$1000/6.4 \\times 10^{-4} = 1.57 \\times 10^6$.",
+        "About 1600 thousand times, or 1.6 million."
+      ],
+      "solution": "$1000/(20/31\\,400) = 1.6 \\times 10^6$, so about 1600 thousand times weaker.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x16-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "wave.uses",
+      "outcome": "o1",
+      "prompt": "What is the same for radio waves and gamma rays in empty space?",
+      "options": [
+        {
+          "text": "Their speed",
+          "correct": true,
+          "feedback": "Yes: $3.0 \\times 10^8$ m/s for the whole family."
+        },
+        {
+          "text": "Their frequency",
+          "feedback": "Gamma rays have by far the higher frequency."
+        },
+        {
+          "text": "Their wavelength",
+          "feedback": "Radio waves are by far the longer ones."
+        },
+        {
+          "text": "The harm they do",
+          "feedback": "Gamma rays damage cells, radio waves don't.",
+          "misconception": "All radiation is dangerous, so a phone can harm you like an X-ray machine."
+        }
+      ],
+      "hints": [
+        "They belong to one family.",
+        "Which quantity is a constant of nature?",
+        "c.",
+        "The speed."
+      ],
+      "solution": "The speed of light."
+    },
+    {
+      "id": "g9-x16-e2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o2",
+      "prompt": "A rescue team looks for a missing child in a dark forest. Which camera helps most?",
+      "options": [
+        {
+          "text": "One for infrared",
+          "correct": true,
+          "feedback": "Yes. A warm body gives off more infrared than the cool trees."
+        },
+        {
+          "text": "One for X-rays",
+          "feedback": "A body doesn't give off X-rays."
+        },
+        {
+          "text": "One for ultraviolet",
+          "feedback": "Neither trees nor people give off ultraviolet."
+        },
+        {
+          "text": "One for radio waves",
+          "feedback": "It couldn't make a sharp picture: the waves are too long."
+        }
+      ],
+      "hints": [
+        "What does a warm body give off?",
+        "Infrared.",
+        "Do trees at night?",
+        "Less, as they are cooler."
+      ],
+      "solution": "Infrared: a thermal camera."
+    },
+    {
+      "id": "g9-x16-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o3",
+      "prompt": "Which waves can heat the inside of the body, but can't change its cells as X-rays do?",
+      "options": [
+        {
+          "text": "Microwaves",
+          "correct": true,
+          "feedback": "Yes. So ovens have a metal door that keeps them in."
+        },
+        {
+          "text": "Gamma rays",
+          "feedback": "They damage cells directly."
+        },
+        {
+          "text": "Ultraviolet",
+          "feedback": "It damages the cells of the skin and doesn't reach the inside."
+        },
+        {
+          "text": "Visible light",
+          "feedback": "It is stopped by the skin."
+        }
+      ],
+      "hints": [
+        "Which waves are absorbed by the water in food?",
+        "Those in an oven.",
+        "Do they have enough energy to change a cell?",
+        "No, they only warm it."
+      ],
+      "solution": "Microwaves warm from inside."
+    },
+    {
+      "id": "g9-x16-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.uses",
+      "outcome": "o4",
+      "prompt": "An internet satellite flies 550 km above you. How many milliseconds does a signal need to go up and down?",
+      "answer": {
+        "value": 3.67,
+        "unit": "ms",
+        "tolerance": 0.02
+      },
+      "check": "2*550000/(3*10^8)*1000",
+      "hints": [
+        "Path: $2 \\times 550$ km $= 1.10 \\times 10^6$ m.",
+        "$t = d/c$.",
+        "$1.10 \\times 10^6/3.0 \\times 10^8 = 3.67 \\times 10^{-3}$ s.",
+        "3.7 ms, against 240 ms by a geostationary satellite."
+      ],
+      "solution": "$1.10 \\times 10^6/3.0 \\times 10^8 = 3.7$ ms.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "area": [
+              [
+                70,
+                0
+              ],
+              [
+                70.0,
+                2.8203230275508986
+              ],
+              [
+                78.33333333333333,
+                3.972061557396046
+              ],
+              [
+                86.66666666666667,
+                5.021982066434816
+              ],
+              [
+                95.0,
+                5.970545353752755
+              ],
+              [
+                103.33333333333334,
+                6.81816534556242
+              ],
+              [
+                111.66666666666666,
+                7.565210014248237
+              ],
+              [
+                120.0,
+                8.212002188447059
+              ],
+              [
+                128.33333333333334,
+                8.758820258384162
+              ],
+              [
+                136.66666666666669,
+                9.205898780101052
+              ],
+              [
+                145.0,
+                9.553428981661114
+              ],
+              [
+                153.33333333333331,
+                9.801559173900614
+              ],
+              [
+                161.66666666666669,
+                9.950395067790168
+              ],
+              [
+                170.0,
+                10.0
+              ],
+              [
+                178.33333333333331,
+                9.950395067790168
+              ],
+              [
+                186.66666666666669,
+                9.801559173900614
+              ],
+              [
+                195.0,
+                9.553428981661114
+              ],
+              [
+                203.33333333333334,
+                9.205898780101052
+              ],
+              [
+                211.66666666666666,
+                8.758820258384162
+              ],
+              [
+                220.0,
+                8.212002188447059
+              ],
+              [
+                228.33333333333334,
+                7.565210014248237
+              ],
+              [
+                236.66666666666666,
+                6.81816534556242
+              ],
+              [
+                245.0,
+                5.970545353752755
+              ],
+              [
+                253.33333333333334,
+                5.021982066434816
+              ],
+              [
+                261.66666666666663,
+                3.972061557396046
+              ],
+              [
+                270.0,
+                2.8203230275508986
+              ],
+              [
+                270,
+                0
+              ]
+            ],
+            "c": 3
+          },
+          {
+            "line": [
+              [
+                70.0,
+                2.8203230275508986
+              ],
+              [
+                78.33333333333333,
+                3.972061557396046
+              ],
+              [
+                86.66666666666667,
+                5.021982066434816
+              ],
+              [
+                95.0,
+                5.970545353752755
+              ],
+              [
+                103.33333333333334,
+                6.81816534556242
+              ],
+              [
+                111.66666666666666,
+                7.565210014248237
+              ],
+              [
+                120.0,
+                8.212002188447059
+              ],
+              [
+                128.33333333333334,
+                8.758820258384162
+              ],
+              [
+                136.66666666666669,
+                9.205898780101052
+              ],
+              [
+                145.0,
+                9.553428981661114
+              ],
+              [
+                153.33333333333331,
+                9.801559173900614
+              ],
+              [
+                161.66666666666669,
+                9.950395067790168
+              ],
+              [
+                170.0,
+                10.0
+              ],
+              [
+                178.33333333333331,
+                9.950395067790168
+              ],
+              [
+                186.66666666666669,
+                9.801559173900614
+              ],
+              [
+                195.0,
+                9.553428981661114
+              ],
+              [
+                203.33333333333334,
+                9.205898780101052
+              ],
+              [
+                211.66666666666666,
+                8.758820258384162
+              ],
+              [
+                220.0,
+                8.212002188447059
+              ],
+              [
+                228.33333333333334,
+                7.565210014248237
+              ],
+              [
+                236.66666666666666,
+                6.81816534556242
+              ],
+              [
+                245.0,
+                5.970545353752755
+              ],
+              [
+                253.33333333333334,
+                5.021982066434816
+              ],
+              [
+                261.66666666666663,
+                3.972061557396046
+              ],
+              [
+                270.0,
+                2.8203230275508986
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "icon": "satellite",
+            "at": [
+              170,
+              92
+            ],
+            "w": 40,
+            "c": 1
+          },
+          {
+            "icon": "person",
+            "at": [
+              120,
+              4
+            ],
+            "w": 20,
+            "c": 1
+          },
+          {
+            "icon": "house",
+            "at": [
+              214,
+              2
+            ],
+            "w": 30,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                126,
+                34
+              ],
+              [
+                158,
+                88
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                182,
+                88
+              ],
+              [
+                210,
+                40
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                262.0,
+                57.0
+              ],
+              [
+                262,
+                10
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                262.0,
+                57.0
+              ],
+              [
+                262,
+                104
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "550 km",
+            "at": [
+              298.0,
+              51.0
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A satellite 550 kilometres above the ground. A signal goes up from a person and down to a house.",
+        "w": 360,
+        "h": 150
+      }
+    }
+  ],
+  "prediction": {
+    "control": "lf",
+    "setup": "The Sun is 150 million km away. A radio burst from it, with a frequency of 10⁸ Hz, takes 500 seconds to reach us. In the same storm the Sun sends out gamma rays of 10¹⁹ Hz. Their frequency is a hundred thousand million times as high.",
+    "explain": "The time stays 500 seconds. All electromagnetic waves travel through empty space at the same speed. Frequency and wavelength change together, and their product is always 3.0 × 10⁸ m/s. So astronomers see the flash of light, the gamma rays and the radio burst of a storm at the same moment.",
+    "look": "The pointer moves along the spectrum. Below, the wave is drawn, and a flash runs from the Sun to the Earth. The panel says what the region is used for, and what harm it can do.",
+    "caption": "One speed for the whole family. Only frequency and wavelength differ.",
+    "from": 8,
+    "to": 19,
+    "more": [
+      {
+        "sim": "slinky",
+        "text": "Waves on a spring: the same rule, v = fλ."
+      },
+      {
+        "sim": "sun",
+        "text": "How much of the Sun's power reaches the ground?"
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How fast is light? Find out with a bar of chocolate and a microwave oven.",
+    "independent": "Which pair of neighbouring melted spots you measure",
+    "dependent": "Distance between their middles",
+    "controlled": [
+      "The same flat bar of chocolate, which must not turn",
+      "The same oven at full power",
+      "A ruler read to the nearest millimetre"
+    ],
+    "method": [
+      "Do this with an adult. Take out the turning plate and lay a flat plate upside down in its place, so that nothing turns.",
+      "Put a large flat bar of chocolate on a plate, smooth side up. Take off all of the foil.",
+      "Run the oven for 20 seconds. Stop when the first two or three spots begin to melt.",
+      "Let it cool for a minute. Then measure from the middle of each spot to the middle of the next.",
+      "The spots are half a wavelength apart. Double the average.",
+      "Look for the frequency on the label at the back, usually 2450 MHz, and work out $c = f\\lambda$."
+    ],
+    "safety": "An adult works the oven. No foil or other metal inside, never run it empty, and keep the door shut while it runs. Melted chocolate burns: let it cool.",
+    "columns": [
+      {
+        "name": "Pair",
+        "unit": ""
+      },
+      {
+        "name": "Distance between spots",
+        "unit": "cm"
+      }
+    ],
+    "analysis": "Double the average distance to get the wavelength, change it into metres and multiply by the frequency in hertz. How close do you get to $3.0 \\times 10^8$ m/s? Which has the larger uncertainty, the ruler or the middle of a melted spot?",
+    "sample": [
+      [
+        1,
+        6.0
+      ],
+      [
+        2,
+        6.3
+      ],
+      [
+        3,
+        5.9
+      ],
+      [
+        4,
+        6.4
+      ],
+      [
+        5,
+        6.1
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        170
+      ],
+      "items": [
+        {
+          "box": [
+            20,
+            14,
+            240,
+            140
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "box": [
+            206,
+            26,
+            44,
+            116
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "ellipse": [
+            112,
+            30,
+            84,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            40,
+            38,
+            144,
+            18
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "dot": [
+            62,
+            50
+          ],
+          "c": 3,
+          "r": 7
+        },
+        {
+          "dot": [
+            112,
+            50
+          ],
+          "c": 3,
+          "r": 7
+        },
+        {
+          "dot": [
+            162,
+            50
+          ],
+          "c": 3,
+          "r": 7
+        },
+        {
+          "arrow": [
+            [
+              87.0,
+              78.0
+            ],
+            [
+              62,
+              78
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              87.0,
+              78.0
+            ],
+            [
+              112,
+              78
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "",
+          "at": [
+            87.0,
+            78.0
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              137.0,
+              78.0
+            ],
+            [
+              112,
+              78
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              137.0,
+              78.0
+            ],
+            [
+              162,
+              78
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "6 cm",
+          "at": [
+            111.0,
+            86.0
+          ],
+          "c": 3
+        },
+        {
+          "text": "melted spots",
+          "at": [
+            112,
+            118
+          ],
+          "c": 3
+        },
+        {
+          "text": "2450",
+          "at": [
+            228,
+            92
+          ],
+          "c": 4
+        },
+        {
+          "text": "MHz",
+          "at": [
+            228,
+            76
+          ],
+          "c": 4
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            300,
+            100
+          ],
+          "w": 34,
+          "c": 1
+        },
+        {
+          "text": "20 s",
+          "at": [
+            300,
+            84
+          ],
+          "c": 1
+        },
+        {
+          "text": "no turning",
+          "at": [
+            302,
+            50
+          ],
+          "c": 2
+        },
+        {
+          "text": "plate",
+          "at": [
+            302,
+            34
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A bar of chocolate lies still in a microwave oven. After 20 seconds it has melted spots about 6 centimetres apart. The label says 2450 megahertz.",
+      "w": 370,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Electromagnetic spectrum",
+      "The whole family of waves from radio to gamma rays."
+    ],
+    [
+      "Geostationary satellite",
+      "A satellite that stays above the same place, because it goes round once a day."
+    ],
+    [
+      "Optical fibre",
+      "A thin thread of glass that carries light or infrared, and data with it."
+    ],
+    [
+      "Digital signal",
+      "A signal with only two values, on and off."
+    ],
+    [
+      "Analogue signal",
+      "A signal that can have any value."
+    ],
+    [
+      "Regeneration",
+      "Making a clean new copy of a weak, noisy digital signal."
+    ]
+  ],
+  "judge": {
+    "situation": "A new phone mast is to be built near a school. At the meeting two parents speak.",
+    "a": "Mr Rao: “It sends out radiation. Radiation causes cancer, as everybody knows from X-rays. Keep it away.”",
+    "b": "Dr Iyer: “Both are called radiation, but they are not alike. The mast's microwaves can only warm, and here far too little for you to feel it.”",
+    "better": "b",
+    "why": "Dr Iyer has the physics right. X-rays and gamma rays can change cells, and even one packet of them has enough energy to do it. A packet of microwaves has about a million times too little. What microwaves can do is warm the body, and near a school the mast's power is a million times weaker than sunlight. There are safety limits, and it is right to ask whether the mast keeps to them.",
+    "misconception": "All radiation is dangerous, so a phone can harm you like an X-ray machine."
+  },
+  "puzzle": {
+    "question": "Look at the door of a microwave oven. Behind the glass there is a metal sheet full of small holes, about 1.5 mm wide. You can see your food turning, so light comes out through the holes. Why don't the microwaves come out too?",
+    "approach": "Because of their wavelength. The waves in the oven are 12 cm long, about 80 times as wide as a hole. For such long waves the sheet is as good as solid metal, and they are reflected back to the food. Visible light has waves of about 0.0005 mm, and for these a hole of 1.5 mm is a huge gate. So the same sheet is a mirror for one wave and a window for the other. It is the same reason why the wire net of a radio dish works like a smooth mirror.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        140
+      ],
+      "items": [
+        {
+          "box": [
+            16,
+            20,
+            120,
+            108
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            34,
+            36,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            34,
+            50,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            34,
+            64,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            34,
+            78,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            34,
+            92,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            34,
+            106,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            48,
+            36,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            48,
+            50,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            48,
+            64,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            48,
+            78,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            48,
+            92,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            48,
+            106,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            62,
+            36,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            62,
+            50,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            62,
+            64,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            62,
+            78,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            62,
+            92,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            62,
+            106,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            76,
+            36,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            76,
+            50,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            76,
+            64,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            76,
+            78,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            76,
+            92,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            76,
+            106,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            90,
+            36,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            90,
+            50,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            90,
+            64,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            90,
+            78,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            90,
+            92,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            90,
+            106,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            104,
+            36,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            104,
+            50,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            104,
+            64,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            104,
+            78,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            104,
+            92,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            104,
+            106,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            118,
+            36,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            118,
+            50,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            118,
+            64,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            118,
+            78,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            118,
+            92,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            118,
+            106,
+            3.4
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "holes: 1.5 mm",
+          "at": [
+            76,
+            2
+          ],
+          "c": 4
+        },
+        {
+          "line": [
+            [
+              170.0,
+              96.0
+            ],
+            [
+              171.5,
+              97.25577340228047
+            ],
+            [
+              173.0,
+              98.50659113287801
+            ],
+            [
+              174.5,
+              99.7475170767286
+            ],
+            [
+              176.0,
+              100.97365415482943
+            ],
+            [
+              177.5,
+              102.180163649633
+            ],
+            [
+              179.0,
+              103.3622843001286
+            ],
+            [
+              180.5,
+              104.51535109125629
+            ],
+            [
+              182.0,
+              105.63481366350464
+            ],
+            [
+              183.5,
+              106.71625427004184
+            ],
+            [
+              185.0,
+              107.75540521051617
+            ],
+            [
+              186.5,
+              108.74816567272646
+            ],
+            [
+              188.0,
+              109.69061791570002
+            ],
+            [
+              189.5,
+              110.5790427303148
+            ],
+            [
+              191.0,
+              111.40993411645309
+            ],
+            [
+              192.5,
+              112.18001311876644
+            ],
+            [
+              194.0,
+              112.8862407664513
+            ],
+            [
+              195.5,
+              113.52583006597129
+            ],
+            [
+              197.0,
+              114.09625699939883
+            ],
+            [
+              198.5,
+              114.59527048497344
+            ],
+            [
+              200.0,
+              115.0209012605692
+            ],
+            [
+              201.5,
+              115.3714696550144
+            ],
+            [
+              203.0,
+              115.64559221659543
+            ],
+            [
+              204.5,
+              115.84218717258673
+            ],
+            [
+              206.0,
+              115.96047869826178
+            ],
+            [
+              207.5,
+              115.99999997853828
+            ],
+            [
+              209.0,
+              115.96059505017543
+            ],
+            [
+              210.5,
+              115.84241941725325
+            ],
+            [
+              212.0,
+              115.64593943750528
+            ],
+            [
+              213.5,
+              115.37193048192606
+            ],
+            [
+              215.0,
+              115.02147387491664
+            ],
+            [
+              216.5,
+              114.59595262704269
+            ],
+            [
+              218.0,
+              114.0970459772455
+            ],
+            [
+              219.5,
+              113.52672276604389
+            ],
+            [
+              221.0,
+              112.8872336658782
+            ],
+            [
+              222.5,
+              112.18110229925827
+            ],
+            [
+              224.0,
+              111.41111527976553
+            ],
+            [
+              225.5,
+              110.58031121521071
+            ],
+            [
+              227.0,
+              109.69196871634425
+            ],
+            [
+              228.5,
+              108.7495934584403
+            ],
+            [
+              230.0,
+              107.75690434681398
+            ],
+            [
+              231.5,
+              106.71781884086641
+            ],
+            [
+              233.0,
+              105.63643749457378
+            ],
+            [
+              234.5,
+              104.51702777442851
+            ],
+            [
+              236.0,
+              103.36400721869158
+            ],
+            [
+              237.5,
+              102.18192600441527
+            ],
+            [
+              239.0,
+              100.9754489910319
+            ],
+            [
+              240.5,
+              99.74933731137043
+            ],
+            [
+              242.0,
+              98.50842958274825
+            ],
+            [
+              243.5,
+              97.25762281228519
+            ],
+            [
+              245.0,
+              96.0018530717932
+            ],
+            [
+              246.5,
+              94.74607601850467
+            ],
+            [
+              248.0,
+              93.49524733851051
+            ],
+            [
+              249.5,
+              92.25430319008449
+            ],
+            [
+              251.0,
+              91.02814072407028
+            ],
+            [
+              252.5,
+              89.82159875820402
+            ],
+            [
+              254.0,
+              88.6394386816373
+            ],
+            [
+              255.5,
+              87.48632566501755
+            ],
+            [
+              257.0,
+              86.36681025027636
+            ],
+            [
+              258.5,
+              85.28531039277843
+            ],
+            [
+              260.0,
+              84.24609402669813
+            ],
+            [
+              261.5,
+              83.25326222242643
+            ],
+            [
+              263.0,
+              82.31073300247388
+            ],
+            [
+              264.5,
+              81.42222587973765
+            ],
+            [
+              266.0,
+              80.59124717914881
+            ],
+            [
+              267.5,
+              79.82107620062575
+            ],
+            [
+              269.0,
+              79.11475227793869
+            ],
+            [
+              270.5,
+              78.47506278455508
+            ],
+            [
+              272.0,
+              77.90453213379855
+            ],
+            [
+              273.5,
+              77.40541181673039
+            ],
+            [
+              275.0,
+              76.97967151706673
+            ],
+            [
+              276.5,
+              76.62899133819529
+            ],
+            [
+              278.0,
+              76.3547551729657
+            ],
+            [
+              279.5,
+              76.15804524241877
+            ],
+            [
+              281.0,
+              76.03963782500634
+            ],
+            [
+              282.5,
+              76.00000019315547
+            ],
+            [
+              284.0,
+              76.0392887692664
+            ],
+            [
+              285.5,
+              76.1573485084212
+            ],
+            [
+              287.0,
+              76.35371351023915
+            ],
+            [
+              288.5,
+              76.62760885746424
+            ],
+            [
+              290.0,
+              76.97795367402932
+            ],
+            [
+              291.5,
+              77.40336539052852
+            ],
+            [
+              293.0,
+              77.9021652002653
+            ],
+            [
+              294.5,
+              78.47238468434497
+            ],
+            [
+              296.0,
+              79.11177357966653
+            ],
+            [
+              297.5,
+              79.8178086591596
+            ],
+            [
+              299.0,
+              80.58770368922166
+            ],
+            [
+              300.5,
+              81.41842042506079
+            ],
+            [
+              302.0,
+              82.30668060055281
+            ],
+            [
+              303.5,
+              83.24897886529712
+            ],
+            [
+              305.0,
+              84.24159661781755
+            ],
+            [
+              306.5,
+              85.28061668031818
+            ],
+            [
+              308.0,
+              86.3619387570829
+            ],
+            [
+              309.5,
+              87.48129561551531
+            ],
+            [
+              311.0,
+              88.63426992596312
+            ],
+            [
+              312.5,
+              89.81631169387236
+            ],
+            [
+              314.0,
+              91.0227562154783
+            ],
+            [
+              315.5,
+              92.24884248617464
+            ],
+            [
+              317.0,
+              93.48973198891561
+            ],
+            [
+              318.5,
+              94.74052778850638
+            ]
+          ],
+          "c": 2,
+          "w": 3,
+          "smooth": true
+        },
+        {
+          "arrow": [
+            [
+              245.0,
+              58.0
+            ],
+            [
+              170,
+              58
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              245.0,
+              58.0
+            ],
+            [
+              320,
+              58
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "microwave: 122 mm",
+          "at": [
+            245.0,
+            42.0
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              170,
+              14
+            ],
+            [
+              320,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 3
+        },
+        {
+          "text": "light: 0.0005 mm",
+          "at": [
+            245,
+            22
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "The metal sheet in the door of a microwave oven has holes 1.5 millimetres wide. A microwave is 122 millimetres long, a wave of light 0.0005 millimetres.",
+      "w": 370,
+      "h": 160
+    }
+  },
+  "talk": {
+    "ask": "Why do you get sunburnt on a cool, cloudy day?",
+    "listen": "Ultraviolet causes sunburn, and you can't feel it. What feels hot is infrared. So look at the UV index, not at the thermometer."
+  },
+  "toolkit": {
+    "skill": "Working safely",
+    "text": "Before you start, ask three things. What could hurt someone: heat, glass, electricity, movement, radiation? How can you make that less likely? And what will you do if it happens anyway? Write the answers down, and do it with an adult when there is heat or mains electricity. The best safety rule is one that you can say in a single sentence."
+  }
+}

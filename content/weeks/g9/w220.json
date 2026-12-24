@@ -1,0 +1,4514 @@
+{
+  "id": "g9-x20",
+  "year": "g9",
+  "week": 220,
+  "title": "Current and voltage",
+  "unit": "Electricity and magnetism",
+  "code": "X20",
+  "sim": "kit",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "el.current",
+    "el.pd"
+  ],
+  "prerequisites": [
+    "el.charge",
+    "en.work"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can draw and read a circuit with symbols, and say when a current can flow."
+    },
+    {
+      "id": "o2",
+      "text": "I can use $I = Q/t$ to link current, charge and time."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain why the current is the same all round a series circuit, and which way it goes."
+    },
+    {
+      "id": "o4",
+      "text": "I can say what e.m.f. and potential difference mean, use $V = W/Q$, and connect an ammeter and a voltmeter."
+    }
+  ],
+  "hook": {
+    "question": "You press a switch by the door, and the lamp on the ceiling lights at once. But the electrons in the wire creep along more slowly than a snail: less than a millimetre in a second. How can the light come at once?",
+    "reveal": "The electrons don't have to come from the switch. The wire is full of them, all the way to the lamp and back. Close the switch, and all of them start to move at nearly the same moment, like the links of a bicycle chain when you step on the pedal. The electron that lights your lamp first was already sitting in it.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              10,
+              130
+            ],
+            [
+              330,
+              130
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              60,
+              130
+            ],
+            [
+              60,
+              70
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "box": [
+            44,
+            40,
+            32,
+            34
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "dot": [
+            60,
+            57
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "line": [
+            [
+              260,
+              130
+            ],
+            [
+              260,
+              96
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "icon": "bulb",
+          "at": [
+            260,
+            52
+          ],
+          "w": 32,
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              60,
+              122
+            ],
+            [
+              260,
+              122
+            ]
+          ],
+          "c": 1,
+          "w": 6
+        },
+        {
+          "dot": [
+            76,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            96,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            116,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            136,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            156,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            176,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            196,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            216,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            236,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "dot": [
+            256,
+            122
+          ],
+          "c": 3,
+          "r": 4
+        },
+        {
+          "arrow": [
+            [
+              118,
+              104
+            ],
+            [
+              190,
+              104
+            ]
+          ],
+          "c": 3,
+          "w": 3
+        },
+        {
+          "text": "switch",
+          "at": [
+            60,
+            20
+          ],
+          "c": 4
+        },
+        {
+          "text": "lamp",
+          "at": [
+            260,
+            20
+          ],
+          "c": 4
+        },
+        {
+          "text": "0.07 mm in a second",
+          "at": [
+            156,
+            84
+          ],
+          "c": 3
+        },
+        {
+          "text": "at once!",
+          "at": [
+            306,
+            74
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A switch by the door and a lamp on the ceiling, joined by a wire full of electrons, which move 0.07 millimetres in a second.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "coreIdea": "An electric **current** is a flow of charge: $I = \\dfrac{Q}{t}$, in **amperes** (A). It needs a closed path from one end of the battery to the other. In a series circuit the current is the same everywhere, because charge is neither made nor used up. What is given away is **energy**. The **e.m.f.** of a battery is the energy it gives to each coulomb; the **potential difference** across a lamp is the energy that each coulomb leaves there. Both are $V = \\dfrac{W}{Q}$, in **volts** (V). An ammeter goes into the path, a voltmeter beside the part.",
+  "explanation": [
+    "A current needs a closed path. $I = Q/t$: one ampere is one coulomb each second.",
+    "In series the current is the same everywhere. It isn't used up; energy is.",
+    "Conventional current: from plus to minus. Electrons in a metal: the other way.",
+    "e.m.f.: joules given to each coulomb by the battery. p.d.: joules left by each coulomb in a part. $V = W/Q$.",
+    "Ammeter into the path (series), voltmeter beside the part (parallel)."
+  ],
+  "keyEquations": [
+    {
+      "tex": "I = \\dfrac{Q}{t}",
+      "meaning": "Current is the charge that passes in each second. 1 A = 1 C/s."
+    },
+    {
+      "tex": "V = \\dfrac{W}{Q}",
+      "meaning": "Voltage is the energy for each coulomb. 1 V = 1 J/C."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A lamp uses up current, so less comes back to the battery.",
+      "whyWrong": "All of the charge comes back. An ammeter shows the same before and behind the lamp. What the charge leaves in the lamp is energy."
+    },
+    {
+      "id": "m2",
+      "claim": "One wire from the battery to the lamp is enough.",
+      "whyWrong": "Then the charge has no way back and can't move on. It needs a closed path through both ends of the battery and both ends of the lamp."
+    },
+    {
+      "id": "m3",
+      "claim": "The voltage flows through the wires.",
+      "whyWrong": "Charge flows. Voltage is a difference between two points, as height is between two floors, so a voltmeter always has two leads on two points."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "A closed path",
+      "text": "A lamp lights only if there is a complete way for the charge: out of one end of the battery, through the lamp, and back into the other end. Such a path is a **circuit**. Open the switch anywhere, and it stops everywhere. To draw a circuit, people all over the world use the same **symbols**. In a cell the long thin line is the positive end, the short thick one the negative. Two or more cells together are a **battery**. If all the parts lie one after the other on a single path, it is a **series** circuit.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                12,
+                140
+              ],
+              [
+                50.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                50.0,
+                132
+              ],
+              [
+                50.0,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                60.0,
+                125
+              ],
+              [
+                60.0,
+                155
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                60.0,
+                140
+              ],
+              [
+                98,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "cell",
+            "at": [
+              55,
+              110
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                126,
+                140
+              ],
+              [
+                155.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                155.0,
+                132
+              ],
+              [
+                155.0,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                165.0,
+                125
+              ],
+              [
+                165.0,
+                155
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                173.0,
+                132
+              ],
+              [
+                173.0,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                183.0,
+                125
+              ],
+              [
+                183.0,
+                155
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                165.0,
+                140
+              ],
+              [
+                173.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                183.0,
+                140
+              ],
+              [
+                212,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "battery",
+            "at": [
+              169,
+              110
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                240,
+                140
+              ],
+              [
+                269.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "dot": [
+              269.0,
+              140
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "dot": [
+              297.0,
+              140
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "line": [
+              [
+                269.0,
+                140
+              ],
+              [
+                297.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                297.0,
+                140
+              ],
+              [
+                326,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "switch",
+            "at": [
+              283,
+              110
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                12,
+                84
+              ],
+              [
+                43.0,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              55.0,
+              84,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                46.5,
+                75.5
+              ],
+              [
+                63.5,
+                92.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                46.5,
+                92.5
+              ],
+              [
+                63.5,
+                75.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                67.0,
+                84
+              ],
+              [
+                98,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "lamp",
+            "at": [
+              55,
+              54
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                126,
+                84
+              ],
+              [
+                149.0,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "box": [
+              149.0,
+              76,
+              40,
+              16
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                189.0,
+                84
+              ],
+              [
+                212,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "resistor",
+            "at": [
+              169,
+              54
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                240,
+                84
+              ],
+              [
+                263.0,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "box": [
+              263.0,
+              76,
+              40,
+              16
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                263.0,
+                69
+              ],
+              [
+                303.0,
+                100
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                303.0,
+                84
+              ],
+              [
+                326,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "variable",
+            "at": [
+              283,
+              54
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                12,
+                28
+              ],
+              [
+                43.0,
+                28
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              55.0,
+              28,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "A",
+            "at": [
+              55.0,
+              23
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                67.0,
+                28
+              ],
+              [
+                98,
+                28
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "ammeter",
+            "at": [
+              55,
+              -2
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                126,
+                28
+              ],
+              [
+                157.0,
+                28
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              169.0,
+              28,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "V",
+            "at": [
+              169.0,
+              23
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                181.0,
+                28
+              ],
+              [
+                212,
+                28
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "voltmeter",
+            "at": [
+              169,
+              -2
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                240,
+                28
+              ],
+              [
+                272.0,
+                28
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "area": [
+              [
+                274.0,
+                19
+              ],
+              [
+                274.0,
+                37
+              ],
+              [
+                292.0,
+                28
+              ]
+            ],
+            "c": 2,
+            "solid": true
+          },
+          {
+            "line": [
+              [
+                274.0,
+                19
+              ],
+              [
+                274.0,
+                37
+              ],
+              [
+                292.0,
+                28
+              ],
+              [
+                274.0,
+                19
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                292.0,
+                19
+              ],
+              [
+                292.0,
+                37
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                294.0,
+                28
+              ],
+              [
+                326,
+                28
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "diode",
+            "at": [
+              283,
+              -2
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Nine circuit symbols with their names: cell, battery, switch, lamp, resistor, variable resistor, ammeter, voltmeter and diode.",
+        "w": 360,
+        "h": 190
+      }
+    },
+    {
+      "heading": "Charge per second",
+      "text": "The **current** tells you how much charge passes a point in each second: $I = Q/t$. One **ampere** is one coulomb a second. A LED takes about 0.02 A, a phone charger 2 A, a kettle nearly 10 A. An ampere is a huge crowd: more than six million million million electrons each second. But there are so many free electrons in a copper wire that they need to move only a fraction of a millimetre to do it.",
+      "explore": {
+        "params": [
+          {
+            "id": "i",
+            "label": "Current",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "A"
+          },
+          {
+            "id": "t",
+            "label": "Time",
+            "min": 10,
+            "max": 120,
+            "step": 10,
+            "value": 60,
+            "unit": "s"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 120,
+            "label": "time (s)",
+            "step": 20
+          },
+          "y": {
+            "min": 0,
+            "max": 240,
+            "label": "charge (C)",
+            "step": 40
+          },
+          "items": [
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  120,
+                  "=i*120"
+                ]
+              ],
+              "c": 1,
+              "w": 3
+            },
+            {
+              "area": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=t",
+                  0
+                ],
+                [
+                  "=t",
+                  "=i*t"
+                ]
+              ],
+              "c": 1
+            },
+            {
+              "dot": [
+                "=t",
+                "=i*t"
+              ],
+              "c": 2,
+              "r": 5
+            }
+          ],
+          "alt": "A graph of the charge that has passed against the time. It is a straight line whose gradient is the current."
+        },
+        "readout": [
+          {
+            "label": "Charge",
+            "expr": "i*t",
+            "unit": "C"
+          },
+          {
+            "label": "Electrons, in millions of million millions",
+            "expr": "i*t/0.16"
+          }
+        ],
+        "title": "Count the coulombs",
+        "text": "What does the steepness of the line tell you? Find two settings that let the same charge through."
+      }
+    },
+    {
+      "heading": "Which way, and where does it go?",
+      "text": "People agreed on a direction long before anyone knew of electrons: the **conventional current** runs from the positive end of the battery round to the negative end. In a metal it is the electrons that move, and they are negative, so they go **the other way**. For your calculations it makes no difference. Put an ammeter before a lamp and one behind it: both read the same. The electrons that enter the lamp leave it again. From a battery the current always runs one way: **direct current** (d.c.). In the mains it changes direction 50 times to and fro each second: **alternating current** (a.c.).",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          360,
+          160
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                60,
+                120
+              ],
+              [
+                92.0,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              104.0,
+              120,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "A",
+            "at": [
+              104.0,
+              115
+            ],
+            "c": 1
+          },
+          {
+            "text": "0.5 A",
+            "at": [
+              104.0,
+              138
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                116.0,
+                120
+              ],
+              [
+                158.0,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              170.0,
+              120,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                161.5,
+                111.5
+              ],
+              [
+                178.5,
+                128.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                161.5,
+                128.5
+              ],
+              [
+                178.5,
+                111.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                182.0,
+                120
+              ],
+              [
+                224.0,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              236.0,
+              120,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "A",
+            "at": [
+              236.0,
+              115
+            ],
+            "c": 1
+          },
+          {
+            "text": "0.5 A",
+            "at": [
+              236.0,
+              138
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                248.0,
+                120
+              ],
+              [
+                280,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                60,
+                30
+              ],
+              [
+                156.0,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                156.0,
+                22
+              ],
+              [
+                156.0,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                166.0,
+                15
+              ],
+              [
+                166.0,
+                45
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                174.0,
+                22
+              ],
+              [
+                174.0,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                184.0,
+                15
+              ],
+              [
+                184.0,
+                45
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                166.0,
+                30
+              ],
+              [
+                174.0,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                184.0,
+                30
+              ],
+              [
+                280,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                60,
+                30
+              ],
+              [
+                60,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                280,
+                30
+              ],
+              [
+                280,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                292,
+                58
+              ],
+              [
+                292,
+                96
+              ]
+            ],
+            "c": 2,
+            "w": 3.5
+          },
+          {
+            "arrow": [
+              [
+                270,
+                96
+              ],
+              [
+                270,
+                58
+              ]
+            ],
+            "c": 3,
+            "w": 3.5
+          },
+          {
+            "text": "current",
+            "at": [
+              302,
+              72
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "electrons",
+            "at": [
+              262,
+              72
+            ],
+            "c": 3,
+            "anchor": "end"
+          },
+          {
+            "text": "+",
+            "at": [
+              194,
+              38
+            ],
+            "c": 2
+          },
+          {
+            "text": "−",
+            "at": [
+              146,
+              38
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A circuit with a battery, a lamp, and an ammeter on either side of it. Both read 0.5 amperes. The current leaves the positive end. The electrons go the other way.",
+        "w": 380,
+        "h": 180
+      }
+    },
+    {
+      "heading": "Volts are joules for each coulomb",
+      "text": "If no current is used up, what is? **Energy.** The battery does work on the charge and gives each coulomb a load of energy. The work done on each coulomb, all the way round, is the **electromotive force** (e.m.f.). In the lamp the charge does work and leaves its energy as light and heat. The work done by each coulomb between two points is the **potential difference** (p.d.), or voltage. Both are $V = W/Q$: one volt is one joule for each coulomb. Voltage doesn't flow. It is a difference between two points, like the height between two floors. In a series circuit the parts share the e.m.f. between them."
+    },
+    {
+      "heading": "Cells and meters",
+      "text": "Cells in series add up: four cells of 1.5 V make 6.0 V. If one is the wrong way round, it takes away its own 1.5 V and that of another. An **ammeter** goes **into** the path, so that all of the current runs through it. Never join it straight across a battery: it lets so much current through that it burns out. A **voltmeter** goes **beside** a part, with one lead on each side of it, because it compares two points. Both have a plus terminal that belongs on the side of the battery's plus. Choose a range a little above what you expect.",
+      "explore": {
+        "params": [
+          {
+            "id": "n",
+            "label": "Cells in the battery",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 4
+          },
+          {
+            "id": "r",
+            "label": "Of these, the wrong way round",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "value": 0
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            110
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  20,
+                  40
+                ],
+                [
+                  40,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2
+            },
+            {
+              "line": [
+                [
+                  50,
+                  40
+                ],
+                [
+                  88,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2
+            },
+            {
+              "line": [
+                [
+                  40,
+                  40
+                ],
+                [
+                  50,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2,
+              "show": "=0+0.5-n"
+            },
+            {
+              "line": [
+                [
+                  50,
+                  22
+                ],
+                [
+                  50,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-0-0.5,0+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  40,
+                  30
+                ],
+                [
+                  40,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-0-0.5,0+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  40,
+                  22
+                ],
+                [
+                  40,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-0-0.5,min(r,n)-0-0.5)"
+            },
+            {
+              "line": [
+                [
+                  50,
+                  30
+                ],
+                [
+                  50,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-0-0.5,min(r,n)-0-0.5)"
+            },
+            {
+              "line": [
+                [
+                  98,
+                  40
+                ],
+                [
+                  136,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2
+            },
+            {
+              "line": [
+                [
+                  88,
+                  40
+                ],
+                [
+                  98,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2,
+              "show": "=1+0.5-n"
+            },
+            {
+              "line": [
+                [
+                  98,
+                  22
+                ],
+                [
+                  98,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-1-0.5,1+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  88,
+                  30
+                ],
+                [
+                  88,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-1-0.5,1+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  88,
+                  22
+                ],
+                [
+                  88,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-1-0.5,min(r,n)-1-0.5)"
+            },
+            {
+              "line": [
+                [
+                  98,
+                  30
+                ],
+                [
+                  98,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-1-0.5,min(r,n)-1-0.5)"
+            },
+            {
+              "line": [
+                [
+                  146,
+                  40
+                ],
+                [
+                  184,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2
+            },
+            {
+              "line": [
+                [
+                  136,
+                  40
+                ],
+                [
+                  146,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2,
+              "show": "=2+0.5-n"
+            },
+            {
+              "line": [
+                [
+                  146,
+                  22
+                ],
+                [
+                  146,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-2-0.5,2+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  136,
+                  30
+                ],
+                [
+                  136,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-2-0.5,2+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  136,
+                  22
+                ],
+                [
+                  136,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-2-0.5,min(r,n)-2-0.5)"
+            },
+            {
+              "line": [
+                [
+                  146,
+                  30
+                ],
+                [
+                  146,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-2-0.5,min(r,n)-2-0.5)"
+            },
+            {
+              "line": [
+                [
+                  194,
+                  40
+                ],
+                [
+                  232,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2
+            },
+            {
+              "line": [
+                [
+                  184,
+                  40
+                ],
+                [
+                  194,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2,
+              "show": "=3+0.5-n"
+            },
+            {
+              "line": [
+                [
+                  194,
+                  22
+                ],
+                [
+                  194,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-3-0.5,3+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  184,
+                  30
+                ],
+                [
+                  184,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-3-0.5,3+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  184,
+                  22
+                ],
+                [
+                  184,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-3-0.5,min(r,n)-3-0.5)"
+            },
+            {
+              "line": [
+                [
+                  194,
+                  30
+                ],
+                [
+                  194,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-3-0.5,min(r,n)-3-0.5)"
+            },
+            {
+              "line": [
+                [
+                  242,
+                  40
+                ],
+                [
+                  280,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2
+            },
+            {
+              "line": [
+                [
+                  232,
+                  40
+                ],
+                [
+                  242,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2,
+              "show": "=4+0.5-n"
+            },
+            {
+              "line": [
+                [
+                  242,
+                  22
+                ],
+                [
+                  242,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-4-0.5,4+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  232,
+                  30
+                ],
+                [
+                  232,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-4-0.5,4+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  232,
+                  22
+                ],
+                [
+                  232,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-4-0.5,min(r,n)-4-0.5)"
+            },
+            {
+              "line": [
+                [
+                  242,
+                  30
+                ],
+                [
+                  242,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-4-0.5,min(r,n)-4-0.5)"
+            },
+            {
+              "line": [
+                [
+                  290,
+                  40
+                ],
+                [
+                  330,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2
+            },
+            {
+              "line": [
+                [
+                  280,
+                  40
+                ],
+                [
+                  290,
+                  40
+                ]
+              ],
+              "c": 4,
+              "w": 2.2,
+              "show": "=5+0.5-n"
+            },
+            {
+              "line": [
+                [
+                  290,
+                  22
+                ],
+                [
+                  290,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-5-0.5,5+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  280,
+                  30
+                ],
+                [
+                  280,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-5-0.5,5+0.5-min(r,n))"
+            },
+            {
+              "line": [
+                [
+                  280,
+                  22
+                ],
+                [
+                  280,
+                  58
+                ]
+              ],
+              "c": 2,
+              "w": 2.5,
+              "show": "=min(n-5-0.5,min(r,n)-5-0.5)"
+            },
+            {
+              "line": [
+                [
+                  290,
+                  30
+                ],
+                [
+                  290,
+                  50
+                ]
+              ],
+              "c": 1,
+              "w": 6,
+              "show": "=min(n-5-0.5,min(r,n)-5-0.5)"
+            },
+            {
+              "text": "{1.5*abs(n-2*min(r,n))} V",
+              "at": [
+                175,
+                84
+              ],
+              "c": 2,
+              "size": 18
+            }
+          ],
+          "alt": "A row of cells. Those that are the wrong way round are shown first. The text gives the voltage of the whole row.",
+          "w": 360,
+          "h": 130
+        },
+        "title": "Load the torch",
+        "text": "Put in four cells, and turn one round. What is left? And with two turned round?"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Charging a phone",
+      "situation": "A charger sends 2.0 A into a phone for 45 minutes. How much charge is that? How many electrons?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use $Q = It$, with the time in seconds. Then divide by the charge of one electron."
+        },
+        {
+          "kind": "choose",
+          "text": "45 min = 2700 s."
+        },
+        {
+          "kind": "solve",
+          "text": "$Q = 2.0 \\times 2700 = 5400$ C."
+        },
+        {
+          "kind": "solve",
+          "text": "$5400/1.6 \\times 10^{-19} = 3.4 \\times 10^{22}$ electrons."
+        },
+        {
+          "kind": "check",
+          "text": "The battery's label says 5000 mAh, which is $5.0 \\times 3600 = 18\\,000$ C. So 45 minutes fill about a third of it. That fits."
+        }
+      ],
+      "answer": "5400 C; $3.4 \\times 10^{22}$ electrons",
+      "commonSlip": "Putting the time in minutes."
+    },
+    {
+      "title": "Energy in a torch",
+      "situation": "A torch has two cells of 1.5 V in series and a current of 0.30 A. How much energy do the cells give in 5.0 minutes?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the charge that goes round. Each coulomb gets as many joules as the battery has volts."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw the circuit with its symbols.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              350,
+              130
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    60,
+                    100
+                  ],
+                  [
+                    158.0,
+                    100
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "circle": [
+                  170.0,
+                  100,
+                  12
+                ],
+                "c": 3,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    161.5,
+                    91.5
+                  ],
+                  [
+                    178.5,
+                    108.5
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "line": [
+                  [
+                    161.5,
+                    108.5
+                  ],
+                  [
+                    178.5,
+                    91.5
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "text": "torch lamp",
+                "at": [
+                  170.0,
+                  118
+                ],
+                "c": 4
+              },
+              {
+                "line": [
+                  [
+                    182.0,
+                    100
+                  ],
+                  [
+                    280,
+                    100
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    60,
+                    24
+                  ],
+                  [
+                    123.0,
+                    24
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    123.0,
+                    16
+                  ],
+                  [
+                    123.0,
+                    32
+                  ]
+                ],
+                "c": 4,
+                "w": 5
+              },
+              {
+                "line": [
+                  [
+                    133.0,
+                    9
+                  ],
+                  [
+                    133.0,
+                    39
+                  ]
+                ],
+                "c": 4,
+                "w": 2.5
+              },
+              {
+                "line": [
+                  [
+                    141.0,
+                    16
+                  ],
+                  [
+                    141.0,
+                    32
+                  ]
+                ],
+                "c": 4,
+                "w": 5
+              },
+              {
+                "line": [
+                  [
+                    151.0,
+                    9
+                  ],
+                  [
+                    151.0,
+                    39
+                  ]
+                ],
+                "c": 4,
+                "w": 2.5
+              },
+              {
+                "line": [
+                  [
+                    133.0,
+                    24
+                  ],
+                  [
+                    141.0,
+                    24
+                  ]
+                ],
+                "c": 4,
+                "w": 1.5,
+                "dash": true
+              },
+              {
+                "text": "3.0 V",
+                "at": [
+                  137.0,
+                  46
+                ],
+                "c": 4
+              },
+              {
+                "line": [
+                  [
+                    151.0,
+                    24
+                  ],
+                  [
+                    204.4,
+                    24
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "dot": [
+                  204.4,
+                  24
+                ],
+                "c": 4,
+                "r": 3
+              },
+              {
+                "dot": [
+                  232.4,
+                  24
+                ],
+                "c": 4,
+                "r": 3
+              },
+              {
+                "line": [
+                  [
+                    204.4,
+                    24
+                  ],
+                  [
+                    232.4,
+                    24
+                  ]
+                ],
+                "c": 4,
+                "w": 2.5
+              },
+              {
+                "line": [
+                  [
+                    232.4,
+                    24
+                  ],
+                  [
+                    280,
+                    24
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    60,
+                    24
+                  ],
+                  [
+                    60,
+                    50.0
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "circle": [
+                  60,
+                  62.0,
+                  12
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "text": "A",
+                "at": [
+                  60,
+                  57.0
+                ],
+                "c": 1
+              },
+              {
+                "line": [
+                  [
+                    60,
+                    74.0
+                  ],
+                  [
+                    60,
+                    100
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    280,
+                    24
+                  ],
+                  [
+                    280,
+                    100
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "text": "0.30 A",
+                "at": [
+                  40,
+                  57
+                ],
+                "c": 1,
+                "anchor": "end"
+              }
+            ],
+            "alt": "A battery of 3.0 volts, a closed switch, an ammeter that reads 0.30 amperes, and a lamp, in series.",
+            "w": 370,
+            "h": 150
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "e.m.f.: $1.5 + 1.5 = 3.0$ V. Time: 300 s."
+        },
+        {
+          "kind": "solve",
+          "text": "$Q = It = 0.30 \\times 300 = 90$ C."
+        },
+        {
+          "kind": "solve",
+          "text": "$W = VQ = 3.0 \\times 90 = 270$ J."
+        },
+        {
+          "kind": "check",
+          "text": "270 J in 300 s is 0.9 W, which is right for a small torch."
+        }
+      ],
+      "answer": "270 J",
+      "commonSlip": "Multiplying volts by amperes and calling that the energy. It is the energy for one second only."
+    },
+    {
+      "title": "Sharing the volts",
+      "situation": "A 9.0 V battery sends a current through a lamp and a small motor in series. A voltmeter shows 3.5 V across the lamp. What is the p.d. across the motor? How much energy does each take from every coulomb?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Each coulomb gets 9.0 J and has to leave all of it on the way round."
+        },
+        {
+          "kind": "solve",
+          "text": "Motor: $9.0 - 3.5 = 5.5$ V."
+        },
+        {
+          "kind": "solve",
+          "text": "Each coulomb leaves 3.5 J in the lamp and 5.5 J in the motor."
+        },
+        {
+          "kind": "check",
+          "text": "$3.5 + 5.5 = 9.0$. The wires get next to nothing."
+        }
+      ],
+      "answer": "5.5 V; 3.5 J in the lamp and 5.5 J in the motor",
+      "commonSlip": "Taking 9.0 V for both parts."
+    },
+    {
+      "title": "How slow are the electrons?",
+      "situation": "A copper wire has an area of 1.0 mm² and carries 2.0 A. Each cubic millimetre of copper has free electrons with a charge of 13 600 C in all. How far do they move in one second?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "In one second 2.0 C pass. Find the length of wire that holds 2.0 C of free electrons."
+        },
+        {
+          "kind": "solve",
+          "text": "1 mm of this wire has a volume of 1.0 mm³, so it holds 13 600 C."
+        },
+        {
+          "kind": "solve",
+          "text": "2.0 C fill $2.0/13\\,600 = 1.5 \\times 10^{-4}$ mm."
+        },
+        {
+          "kind": "check",
+          "text": "That is 0.00015 mm in a second, half a millimetre in an hour. So the electrons are far slower than any snail, and still there are so many that 2.0 C pass."
+        }
+      ],
+      "answer": "0.00015 mm",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x20-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "el.current",
+          "outcome": "o2",
+          "prompt": "How far do they move in one hour, in mm?",
+          "answer": {
+            "value": 0.529,
+            "unit": "mm",
+            "tolerance": 0.02
+          },
+          "check": "2/13600*3600",
+          "hints": [
+            "In one second: $2.0/13\\,600$ mm.",
+            "$1.47 \\times 10^{-4}$ mm.",
+            "An hour has 3600 s.",
+            "0.53 mm."
+          ],
+          "solution": "$2.0/13\\,600 \\times 3600 = 0.53$ mm."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x20-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "In one minute 24 C pass through a lamp. What is the current, in A?",
+      "answer": {
+        "value": 0.4,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "24/60",
+      "hints": [
+        "$I = Q/t$.",
+        "One minute is 60 s.",
+        "$24/60$.",
+        "0.40 A."
+      ],
+      "solution": "$24/60 = 0.40$ A.",
+      "day": 1
+    },
+    {
+      "id": "g9-x20-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o1",
+      "prompt": "Zoya joins one end of a cell to a lamp with a wire. The lamp stays dark. What is missing?",
+      "options": [
+        {
+          "text": "A second wire, from the lamp back to the cell's other end",
+          "correct": true,
+          "feedback": "Yes: the path has to be closed."
+        },
+        {
+          "text": "A stronger cell, which can push the current to the lamp",
+          "feedback": "Without a way back no cell will do it.",
+          "misconception": "One wire from the battery to the lamp is enough."
+        },
+        {
+          "text": "A switch, because no circuit works until it has a switch",
+          "feedback": "A switch only opens and closes a path."
+        },
+        {
+          "text": "A little time, because the current must first reach the lamp",
+          "feedback": "In a closed circuit all charges start together."
+        }
+      ],
+      "hints": [
+        "Where does the charge go after the lamp?",
+        "It must go on somewhere.",
+        "Where to?",
+        "Back to the other end of the cell, by a second wire."
+      ],
+      "solution": "The circuit isn't closed.",
+      "day": 1
+    },
+    {
+      "id": "g9-x20-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "A current of 0.25 A flows for 2.0 minutes. How much charge passes, in C?",
+      "answer": {
+        "value": 30,
+        "unit": "C",
+        "tolerance": 0.02
+      },
+      "check": "0.25*120",
+      "hints": [
+        "$Q = It$.",
+        "2.0 minutes = 120 s.",
+        "$0.25 \\times 120$.",
+        "30 C."
+      ],
+      "solution": "$0.25 \\times 120 = 30$ C.",
+      "day": 1
+    },
+    {
+      "id": "g9-x20-p4",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "el.current",
+      "outcome": "o1",
+      "prompt": "Look at the circuit. Follow the conventional current, starting at the battery's positive end. In which order does it pass these parts?",
+      "items": [
+        "The switch",
+        "The ammeter",
+        "The lamp",
+        "The resistor"
+      ],
+      "hints": [
+        "Which line of a cell is the positive end?",
+        "The long thin one: here on the right.",
+        "Go up on the right side, then to the left along the top.",
+        "Switch, ammeter, lamp, resistor."
+      ],
+      "solution": "Out of the plus on the right: switch, ammeter, lamp, resistor.",
+      "day": 1,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          350,
+          150
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                60,
+                120
+              ],
+              [
+                112.4,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              124.4,
+              120,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                115.9,
+                111.5
+              ],
+              [
+                132.9,
+                128.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                115.9,
+                128.5
+              ],
+              [
+                132.9,
+                111.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                136.4,
+                120
+              ],
+              [
+                213.6,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              225.6,
+              120,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "A",
+            "at": [
+              225.6,
+              115
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                237.6,
+                120
+              ],
+              [
+                290,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                60,
+                24
+              ],
+              [
+                161.0,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                161.0,
+                16
+              ],
+              [
+                161.0,
+                32
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                171.0,
+                9
+              ],
+              [
+                171.0,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                179.0,
+                16
+              ],
+              [
+                179.0,
+                32
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                189.0,
+                9
+              ],
+              [
+                189.0,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                171.0,
+                24
+              ],
+              [
+                179.0,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                189.0,
+                24
+              ],
+              [
+                290,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                60,
+                24
+              ],
+              [
+                60,
+                52.0
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "box": [
+              52,
+              52.0,
+              16,
+              40
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                60,
+                92.0
+              ],
+              [
+                60,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                290,
+                24
+              ],
+              [
+                290,
+                58.0
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "dot": [
+              290,
+              58.0
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "dot": [
+              290,
+              86.0
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "line": [
+              [
+                290,
+                58.0
+              ],
+              [
+                290,
+                86.0
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                290,
+                86.0
+              ],
+              [
+                290,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          }
+        ],
+        "alt": "A series circuit. The battery is at the bottom, with its positive end on the right. On the right side is a switch, along the top an ammeter on the right and a lamp on the left, and on the left side a resistor.",
+        "w": 370,
+        "h": 170
+      }
+    },
+    {
+      "id": "g9-x20-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.current",
+      "outcome": "o3",
+      "prompt": "“The lamp uses up some of the current. So the wire that leads back to the battery carries less.” How would you test this? What would you find, and why?",
+      "model": "I would put one ammeter between the battery and the lamp and a second one between the lamp and the battery on the way back. Both read the same. Charge can't be made or destroyed, and it can't pile up in the lamp. So as many electrons leave the lamp each second as enter it. What the lamp takes is energy. Each coulomb arrives with some joules and leaves them behind as light and heat. So the claim mixes up current and energy.",
+      "rubric": [
+        "Two ammeters, one on each side of the lamp (or one moved from place to place).",
+        "Both show the same current.",
+        "Charge isn't used up and can't pile up.",
+        "The lamp takes energy from the charge."
+      ],
+      "hints": [
+        "Which instrument measures current?",
+        "An ammeter. Put one on each side.",
+        "Where could charge go, if less came out than went in?",
+        "Nowhere. So the readings are the same. Energy is what the lamp takes."
+      ],
+      "solution": "Ammeters on both sides read the same; the lamp takes energy, not charge.",
+      "day": 1
+    },
+    {
+      "id": "g9-x20-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "A LED carries 0.032 A. How many electrons pass through it in one second, in thousand million millions ($10^{15}$)?",
+      "answer": {
+        "value": 200,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "0.032/(1.6*10^-19)/10^15",
+      "hints": [
+        "In one second 0.032 C pass.",
+        "Divide by the charge of one electron.",
+        "$0.032/1.6 \\times 10^{-19} = 2.0 \\times 10^{17}$.",
+        "That is 200 thousand million million."
+      ],
+      "solution": "$0.032/1.6 \\times 10^{-19} = 2.0 \\times 10^{17} = 200 \\times 10^{15}$.",
+      "day": 1
+    },
+    {
+      "id": "g9-x20-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "In a certain wire the electrons drift at 0.074 mm/s. How many hours does one of them need to get from the switch to the lamp, through 6.0 m of wire?",
+      "answer": {
+        "value": 22.5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "6000/0.074/3600",
+      "hints": [
+        "6.0 m = 6000 mm.",
+        "Time = distance ÷ speed: $6000/0.074$.",
+        "81 000 s.",
+        "22.5 hours. And yet the lamp lights at once."
+      ],
+      "solution": "$6000/0.074 = 81\\,000$ s, which is 22.5 hours.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x20-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "A 6.0 V battery sends 2.0 C round a circuit. How much energy does it give to the charge, in J?",
+      "answer": {
+        "value": 12,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "6*2",
+      "hints": [
+        "Volts are joules for each coulomb.",
+        "$W = VQ$.",
+        "$6.0 \\times 2.0$.",
+        "12 J."
+      ],
+      "solution": "$6.0 \\times 2.0 = 12$ J.",
+      "day": 2
+    },
+    {
+      "id": "g9-x20-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "When 5.0 C pass through a motor, they do 45 J of work. What is the p.d. across the motor, in V?",
+      "answer": {
+        "value": 9.0,
+        "unit": "V",
+        "tolerance": 0.02
+      },
+      "check": "45/5",
+      "hints": [
+        "$V = W/Q$.",
+        "$45/5.0$.",
+        "9.0.",
+        "9.0 V."
+      ],
+      "solution": "$45/5.0 = 9.0$ V.",
+      "day": 2
+    },
+    {
+      "id": "g9-x20-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "You want to measure the p.d. across a lamp. Where does the voltmeter go?",
+      "options": [
+        {
+          "text": "Beside the lamp, with one lead on each side of it",
+          "correct": true,
+          "feedback": "Yes. It compares the two points."
+        },
+        {
+          "text": "In the path, between the battery and the lamp",
+          "feedback": "That is the place of an ammeter.",
+          "misconception": "The voltage flows through the wires."
+        },
+        {
+          "text": "In the path, between the lamp and the switch",
+          "feedback": "In the path it would nearly stop the current."
+        },
+        {
+          "text": "Beside the switch, with one lead on each side of it",
+          "feedback": "Then it would show the p.d. across the switch."
+        }
+      ],
+      "hints": [
+        "What does a voltmeter compare?",
+        "Two points.",
+        "Which two do you need?",
+        "The two ends of the lamp."
+      ],
+      "solution": "In parallel with the lamp.",
+      "day": 2
+    },
+    {
+      "id": "g9-x20-p11",
+      "type": "spot",
+      "difficulty": 3,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "A lamp runs at 3.0 V with 0.50 A for one minute. Hamza works out its power. Which line is wrong?",
+      "lines": [
+        "$Q = It = 0.50 \\times 60 = 30$ C",
+        "$W = VQ = 3.0 \\times 30 = 90$ J",
+        "$P = Wt = 90 \\times 60 = 5400$ W",
+        "So it is as strong as two kettles."
+      ],
+      "wrong": 2,
+      "feedback": "Power is energy **divided** by time: $90/60 = 1.5$ W. That is also volts times amperes.",
+      "hints": [
+        "Can a torch lamp be as strong as two kettles?",
+        "No. So something went wrong before that.",
+        "What is power?",
+        "Energy each second, so divide by the time."
+      ],
+      "solution": "Line 3: $P = W/t = 90/60 = 1.5$ W.",
+      "day": 2
+    },
+    {
+      "id": "g9-x20-p12",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "Four cells of 1.5 V are put into a torch. One of them is the wrong way round. What is the e.m.f. of the battery, in V?",
+      "answer": {
+        "value": 3.0,
+        "unit": "V",
+        "tolerance": 0.02
+      },
+      "check": "1.5*(3-1)",
+      "hints": [
+        "Three cells push one way.",
+        "One pushes the other way.",
+        "$3 \\times 1.5 - 1.5$.",
+        "3.0 V. The torch is dim."
+      ],
+      "solution": "$4.5 - 1.5 = 3.0$ V.",
+      "day": 2
+    },
+    {
+      "id": "g9-x20-p13",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "A phone battery holds 5000 mAh, that is 5 A for one hour. A small charger gives 1.5 A. About how many hours does it need to fill the battery?",
+      "answer": {
+        "value": 3.3,
+        "unit": "",
+        "factor": 1.3
+      },
+      "hints": [
+        "5000 mAh = 5 A × 1 h.",
+        "At a smaller current it takes longer.",
+        "$5/1.5$.",
+        "About 3.3 hours, in truth a little more, as some energy is lost."
+      ],
+      "solution": "$5/1.5 \\approx 3.3$ hours.",
+      "day": 2
+    },
+    {
+      "id": "g9-x20-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "In a flash of lightning 15 C pass through a p.d. of $3.0 \\times 10^8$ V. A home uses 8.0 kWh a day. For how many days would the energy of the flash last, if one could catch all of it?",
+      "answer": {
+        "value": 156,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "15*3*10^8/(3.6*10^6)/8",
+      "hints": [
+        "$W = VQ = 4.5 \\times 10^9$ J.",
+        "1 kWh = $3.6 \\times 10^6$ J, so 1250 kWh.",
+        "$1250/8.0$.",
+        "156 days. But most of it goes into heat, light and thunder."
+      ],
+      "solution": "$4.5 \\times 10^9/3.6 \\times 10^6 = 1250$ kWh, enough for 156 days.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x20-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o3",
+      "prompt": "In the model, use 4 cells, one lamp and the ammeter behind the lamp. What does it read, in A?",
+      "answer": {
+        "value": 0.5,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "0.5",
+      "hints": [
+        "Set the ammeter to place 2.",
+        "Read it.",
+        "It was 0.50 A before the lamp as well.",
+        "0.50 A."
+      ],
+      "solution": "0.50 A, the same as before the lamp.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x20-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "Add a second lamp in parallel, with the ammeter before the lamps. How much charge leaves the battery in one minute, in C?",
+      "answer": {
+        "value": 60,
+        "unit": "C",
+        "tolerance": 0.03
+      },
+      "check": "1*60",
+      "hints": [
+        "Read the ammeter.",
+        "1.0 A: each lamp takes 0.50 A.",
+        "$Q = It$.",
+        "$1.0 \\times 60 = 60$ C."
+      ],
+      "solution": "The ammeter shows 1.0 A, so $1.0 \\times 60 = 60$ C.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x20-p17",
+      "type": "multi",
+      "prompt": "A battery, a lamp and a motor are in series. An ammeter was put in three places, one after the other.",
+      "table": {
+        "columns": [
+          [
+            "Place of the ammeter",
+            ""
+          ],
+          [
+            "Reading",
+            "A"
+          ]
+        ],
+        "rows": [
+          [
+            "Between battery and lamp",
+            0.34
+          ],
+          [
+            "Between lamp and motor",
+            0.34
+          ],
+          [
+            "Between motor and battery",
+            0.34
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x20-p17a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "el.current",
+          "outcome": "o2",
+          "prompt": "How much charge passes through the motor in 5.0 minutes, in C?",
+          "answer": {
+            "value": 102,
+            "unit": "C",
+            "tolerance": 0.02
+          },
+          "check": "0.34*300",
+          "hints": [
+            "The current through the motor is 0.34 A.",
+            "5.0 minutes = 300 s.",
+            "$Q = It$.",
+            "$0.34 \\times 300 = 102$ C."
+          ],
+          "solution": "$0.34 \\times 300 = 102$ C."
+        },
+        {
+          "id": "g9-x20-p17b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "el.current",
+          "outcome": "o3",
+          "prompt": "Suppose the last reading had been 0.30 A, and all of the others 0.34 A. What would that mean?",
+          "options": [
+            {
+              "text": "Charge would pile up in the motor, 0.04 C each second",
+              "correct": true,
+              "feedback": "Yes. After a few seconds this would push the whole circuit apart. It never happens."
+            },
+            {
+              "text": "The motor would use up 0.04 A to turn round",
+              "feedback": "The motor uses energy, not current.",
+              "misconception": "A lamp uses up current, so less comes back to the battery."
+            },
+            {
+              "text": "The battery would be nearly empty by then",
+              "feedback": "Then all three readings would be smaller."
+            },
+            {
+              "text": "The motor would turn a little more slowly",
+              "feedback": "The speed has nothing to do with charge that vanishes."
+            }
+          ],
+          "hints": [
+            "In each second 0.34 C go in and 0.30 C come out.",
+            "Where is the rest?",
+            "It would have to stay in the motor.",
+            "Charge would pile up, and that doesn't happen."
+          ],
+          "solution": "0.04 C would pile up each second. It doesn't, so the readings are equal."
+        }
+      ]
+    },
+    {
+      "id": "g9-x20-p18",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "The current in a circuit is steady. Which graph shows the charge that has passed against the time?",
+      "axes": "charge (up) against time (across)",
+      "shapes": [
+        "rising-line",
+        "flat",
+        "rising-curve-up",
+        "falling-line"
+      ],
+      "answer": "rising-line",
+      "feedback": "Correct. Every second the same charge passes. The gradient is the current.",
+      "shapeFeedback": {
+        "flat": "That is the graph of the current. The charge that has passed keeps growing.",
+        "rising-curve-up": "Then more and more would pass each second: a growing current.",
+        "falling-line": "The charge that has passed can't get less."
+      },
+      "hints": [
+        "How much passes in the first second, and in the second?",
+        "The same.",
+        "So the total grows evenly.",
+        "A straight line that rises."
+      ],
+      "solution": "Q = It: a rising straight line.",
+      "day": 3
+    },
+    {
+      "id": "g9-x20-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.current",
+      "outcome": "o3",
+      "prompt": "A copper wire joins the two ends of a battery through a lamp. Which way do the electrons move in the wire?",
+      "options": [
+        {
+          "text": "From the negative end round to the positive end",
+          "correct": true,
+          "feedback": "Yes. They are negative, so the plus pulls them."
+        },
+        {
+          "text": "From the positive end round to the negative end",
+          "feedback": "That is the direction of the conventional current."
+        },
+        {
+          "text": "From both ends to the lamp, where they are used up",
+          "feedback": "They pass through the lamp and go on.",
+          "misconception": "A lamp uses up current, so less comes back to the battery."
+        },
+        {
+          "text": "To and fro, changing direction many times a second",
+          "feedback": "That happens in the mains: a.c. A battery gives d.c."
+        }
+      ],
+      "hints": [
+        "What charge do electrons have?",
+        "Negative.",
+        "Which end of the battery attracts them?",
+        "The positive end."
+      ],
+      "solution": "From minus to plus, against the conventional current.",
+      "day": 3
+    },
+    {
+      "id": "g9-x20-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "Explain the difference between e.m.f. and potential difference to a friend. Use a battery and two lamps in series, and say what each of the three voltmeters would show.",
+      "model": "Both are measured in volts, and a volt is a joule for each coulomb. The e.m.f. belongs to the battery. It is the energy that the battery gives to each coulomb for its whole way round. The potential difference belongs to two points of the circuit, such as the ends of a lamp. It is the energy that each coulomb leaves between them. With a 6 V battery, a voltmeter across the battery shows 6 V. If the lamps are alike, a voltmeter across each shows 3 V. Together they make 6 V, because each coulomb leaves on its way exactly what it was given.",
+      "rubric": [
+        "Both are energy for each coulomb, in volts.",
+        "e.m.f.: energy given by the battery.",
+        "p.d.: energy left between two points.",
+        "The p.d.s of the lamps add up to the e.m.f."
+      ],
+      "hints": [
+        "Which of the two gives energy, and which takes it?",
+        "The battery gives, the lamps take.",
+        "What does one volt mean?",
+        "One joule for each coulomb. So the shares must add up to the e.m.f."
+      ],
+      "solution": "e.m.f.: joules given to each coulomb; p.d.: joules left between two points; the p.d.s add up to the e.m.f.",
+      "day": 3
+    },
+    {
+      "id": "g9-x20-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "A 9.0 V battery feeds a lamp and a heater in series. The p.d. across the lamp is 6.0 V. In 2.0 minutes the heater gives 72 J. What is the current, in A?",
+      "answer": {
+        "value": 0.2,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "72/(9-6)/120",
+      "hints": [
+        "p.d. of the heater: $9.0 - 6.0 = 3.0$ V.",
+        "Charge: $Q = W/V = 72/3.0 = 24$ C.",
+        "Time: 120 s.",
+        "$24/120 = 0.20$ A."
+      ],
+      "solution": "$Q = 72/3.0 = 24$ C, and $24/120 = 0.20$ A.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x20-p22",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "Use your own table: find the gradient of the line of voltage (up) against the number of cells (across), through the origin. It is the voltage of one cell, in V.",
+      "answer": {
+        "value": 0.5282,
+        "unit": "V",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the voltage on the vertical axis.",
+        "Draw the best line through the origin.",
+        "Gradient = volts ÷ cells.",
+        "The gradient is {value} V for each cell."
+      ],
+      "solution": "From the data, the gradient is {value} V for each cell: e.m.f.s in series add up.",
+      "day": 4
+    },
+    {
+      "id": "g9-x20-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "One home-made cell gives 0.53 V. A red LED needs at least 1.8 V. How many cells in series do you need?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "4",
+      "hints": [
+        "Divide: $1.8/0.53$.",
+        "3.4.",
+        "You can't build 0.4 of a cell.",
+        "4 cells. They give 2.1 V."
+      ],
+      "solution": "$1.8/0.53 = 3.4$, so 4 cells.",
+      "day": 4
+    },
+    {
+      "id": "g9-x20-p24",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "Which heading is right for the second column of the table?",
+      "options": [
+        {
+          "text": "Voltage (V)",
+          "correct": true,
+          "feedback": "Yes: the quantity and its unit stand in the heading, and the column has only numbers."
+        },
+        {
+          "text": "Volts",
+          "feedback": "That is a unit. Which quantity was measured?"
+        },
+        {
+          "text": "V = 0.53 V",
+          "feedback": "A reading belongs in the column, not in the heading."
+        },
+        {
+          "text": "Voltage, in every row with the unit V",
+          "feedback": "Write the unit once, in the heading."
+        }
+      ],
+      "hints": [
+        "A heading needs two things.",
+        "The quantity, and ...",
+        "... its unit.",
+        "Voltage (V)."
+      ],
+      "solution": "Quantity and unit: Voltage (V).",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x20-p25",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "Five home-made cells in series give 0.53 V each. What does the voltmeter show across all five, in V?",
+      "answer": {
+        "value": 2.65,
+        "unit": "V",
+        "tolerance": 0.02
+      },
+      "check": "5*0.53",
+      "hints": [
+        "Cells in series add up.",
+        "$5 \\times 0.53$.",
+        "2.65.",
+        "2.65 V."
+      ],
+      "solution": "$5 \\times 0.53 = 2.65$ V.",
+      "day": 4
+    },
+    {
+      "id": "g9-x20-p26",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "The coin battery sends 2.0 mA through a LED for 5.0 minutes. How much charge passes, in C?",
+      "answer": {
+        "value": 0.6,
+        "unit": "C",
+        "tolerance": 0.02
+      },
+      "check": "0.002*300",
+      "hints": [
+        "2.0 mA = 0.0020 A.",
+        "5.0 minutes = 300 s.",
+        "$0.0020 \\times 300$.",
+        "0.60 C."
+      ],
+      "solution": "$0.0020 \\times 300 = 0.60$ C.",
+      "day": 4
+    },
+    {
+      "id": "g9-x20-p27",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "A group's voltmeter shows 0 V across its battery of five cells, though each single cell shows about 0.5 V. Give two possible reasons and say how you would find the fault.",
+      "model": "Perhaps some cells are the wrong way round. With two the right way and two the other way they cancel, but five equal cells can't give exactly zero, so there is more likely a break: a dry paper, or a layer that doesn't touch the next one. Then the circuit is open. The leads of the voltmeter may also be loose, or salt water may have run down the side, so that it joins the ends. I would measure across one cell, then across two, three and so on, from one end. The place where the reading stops growing is the fault.",
+      "rubric": [
+        "Names a break: a dry paper or a bad contact.",
+        "Names another reason: cells reversed, a short circuit by salt water, loose leads.",
+        "Measures cell by cell along the pile.",
+        "Says that the fault is where the reading stops rising or falls."
+      ],
+      "hints": [
+        "What happens to the voltage if there is a gap?",
+        "The voltmeter shows nothing.",
+        "What does a cell do that lies upside down?",
+        "It takes its voltage away. Measure one cell after the other to find it."
+      ],
+      "solution": "A break, a reversed cell or a short circuit; test the pile one cell at a time.",
+      "day": 4
+    },
+    {
+      "id": "g9-x20-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "A 1.5 V cell can send 2.0 A for one hour, and costs ₹20. Energy from the mains costs ₹7.50 for one kWh. How many times as much does the cell's energy cost?",
+      "answer": {
+        "value": 889,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "20/(1.5*2/1000)/7.5",
+      "hints": [
+        "Energy of the cell: $1.5 \\times 2.0 \\times 3600 = 10\\,800$ J.",
+        "That is $0.0030$ kWh.",
+        "₹20 for 0.0030 kWh is ₹6667 for one kWh.",
+        "$6667/7.50 = 889$ times."
+      ],
+      "solution": "$20/0.0030 = $ ₹6667 for each kWh, 889 times the price of the mains.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x20-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o1",
+      "prompt": "Three lamps and a switch are in series with a battery. You open the switch, which is between the second and the third lamp. What happens?",
+      "options": [
+        {
+          "text": "All three lamps go out",
+          "correct": true,
+          "feedback": "Yes. The path is broken for all."
+        },
+        {
+          "text": "Only the third lamp goes out",
+          "feedback": "The first two have no way back either.",
+          "misconception": "One wire from the battery to the lamp is enough."
+        },
+        {
+          "text": "The first two get brighter",
+          "feedback": "Nothing flows any more, in any of them."
+        },
+        {
+          "text": "The third goes out a little later",
+          "feedback": "All the charges stop together."
+        }
+      ],
+      "hints": [
+        "How many paths are there?",
+        "One.",
+        "Is it still closed?",
+        "No. So nothing flows anywhere."
+      ],
+      "solution": "One path: all go out.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          350,
+          140
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                40,
+                110
+              ],
+              [
+                76.6,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              88.6,
+              110,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                80.1,
+                101.5
+              ],
+              [
+                97.1,
+                118.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                80.1,
+                118.5
+              ],
+              [
+                97.1,
+                101.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "1",
+            "at": [
+              88.6,
+              128
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                100.6,
+                110
+              ],
+              [
+                141.39999999999998,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              153.39999999999998,
+              110,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                144.89999999999998,
+                101.5
+              ],
+              [
+                161.89999999999998,
+                118.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                144.89999999999998,
+                118.5
+              ],
+              [
+                161.89999999999998,
+                101.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "2",
+            "at": [
+              153.39999999999998,
+              128
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                165.39999999999998,
+                110
+              ],
+              [
+                198.8,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "dot": [
+              198.8,
+              110
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "dot": [
+              226.8,
+              110
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "line": [
+              [
+                198.8,
+                110
+              ],
+              [
+                221.8,
+                123
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                226.8,
+                110
+              ],
+              [
+                260.2,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              272.2,
+              110,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                263.7,
+                101.5
+              ],
+              [
+                280.7,
+                118.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                263.7,
+                118.5
+              ],
+              [
+                280.7,
+                101.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "3",
+            "at": [
+              272.2,
+              128
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                284.2,
+                110
+              ],
+              [
+                310,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                40,
+                24
+              ],
+              [
+                161.0,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                161.0,
+                16
+              ],
+              [
+                161.0,
+                32
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                171.0,
+                9
+              ],
+              [
+                171.0,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                179.0,
+                16
+              ],
+              [
+                179.0,
+                32
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                189.0,
+                9
+              ],
+              [
+                189.0,
+                39
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                171.0,
+                24
+              ],
+              [
+                179.0,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                189.0,
+                24
+              ],
+              [
+                310,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                40,
+                24
+              ],
+              [
+                40,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                310,
+                24
+              ],
+              [
+                310,
+                110
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          }
+        ],
+        "alt": "A battery with three lamps in series. An open switch lies between the second and the third lamp.",
+        "w": 370,
+        "h": 160
+      }
+    },
+    {
+      "id": "g9-x20-e2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.current",
+      "outcome": "o2",
+      "prompt": "In 30 s a charge of 75 C passes through a heater. What is the current, in A?",
+      "answer": {
+        "value": 2.5,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "75/30",
+      "hints": [
+        "$I = Q/t$.",
+        "$75/30$.",
+        "2.5.",
+        "2.5 A."
+      ],
+      "solution": "$75/30 = 2.5$ A."
+    },
+    {
+      "id": "g9-x20-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.current",
+      "outcome": "o3",
+      "prompt": "An ammeter before a lamp reads 0.42 A. What does a second one read, which is behind the lamp?",
+      "options": [
+        {
+          "text": "0.42 A",
+          "correct": true,
+          "feedback": "Yes. In series the current is the same everywhere."
+        },
+        {
+          "text": "A little less than 0.42 A",
+          "feedback": "The lamp takes energy, not charge.",
+          "misconception": "A lamp uses up current, so less comes back to the battery."
+        },
+        {
+          "text": "0.21 A",
+          "feedback": "The current isn't shared between the meters."
+        },
+        {
+          "text": "0 A",
+          "feedback": "Then no current could flow at all."
+        }
+      ],
+      "hints": [
+        "Can charge vanish in the lamp?",
+        "No.",
+        "Can it pile up there?",
+        "No. So as much comes out as goes in."
+      ],
+      "solution": "0.42 A."
+    },
+    {
+      "id": "g9-x20-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.pd",
+      "outcome": "o4",
+      "prompt": "A 12 V battery sends 3.0 A through a motor for 20 s. How much energy does the battery give, in J?",
+      "answer": {
+        "value": 720,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "12*3*20",
+      "hints": [
+        "$Q = It = 3.0 \\times 20 = 60$ C.",
+        "$W = VQ$.",
+        "$12 \\times 60$.",
+        "720 J."
+      ],
+      "solution": "$12 \\times 3.0 \\times 20 = 720$ J."
+    }
+  ],
+  "prediction": {
+    "control": "meter",
+    "setup": "Four cells light a lamp. An ammeter between the battery and the lamp reads 0.50 A. Now you move the ammeter to the other side of the lamp, so that the current passes the lamp first.",
+    "explain": "It still reads 0.50 A. As many electrons leave the lamp each second as enter it. They can't pile up, and they can't vanish. The lamp takes energy from them, and this shows on a voltmeter: 6 V across the lamp.",
+    "look": "The dots are charges that go round the circuit. They have the same distance and the same speed everywhere. The ammeter moves to its new place. The voltmeter beside the lamp shows how much energy each coulomb leaves there.",
+    "caption": "In a series circuit the current is the same everywhere.",
+    "from": 1,
+    "to": 2,
+    "more": [
+      {
+        "sim": "wire",
+        "text": "What does a longer or a thicker wire do to the current?"
+      },
+      {
+        "sim": "circuit",
+        "text": "A bench with a cell, a resistor, a lamp and both meters."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How does the voltage of a home-made battery depend on the number of its cells?",
+    "independent": "Number of cells in the pile: 1, 2, 3, 4 and 5",
+    "dependent": "Voltage across the pile",
+    "controlled": [
+      "The same kind of coins, washed with vinegar",
+      "Discs of foil and of kitchen paper cut to the size of the coins",
+      "The same salt water: a teaspoon in half a cup"
+    ],
+    "method": [
+      "Clean five copper-coloured coins with vinegar and rinse them.",
+      "Cut discs of kitchen foil and of kitchen paper, a little smaller than the coins.",
+      "Build one cell: foil, then paper soaked in salt water and pressed out, then a coin.",
+      "Set a multimeter to 2 V or 20 V d.c. Touch one lead to the foil at the bottom and one to the coin on top. Write down the voltage.",
+      "Put the next cell on top, always in the same order, and measure again, up to five.",
+      "Try the pile on a red LED. Its longer leg goes to the coin's side."
+    ],
+    "safety": "Use only your own cells here. Never put wires, coins or a meter into a socket. Wash your hands afterwards, and don't leave the wet pile standing on furniture.",
+    "columns": [
+      {
+        "name": "Number of cells",
+        "unit": ""
+      },
+      {
+        "name": "Voltage",
+        "unit": "V"
+      }
+    ],
+    "analysis": "Plot the voltage against the number of cells. Do the points lie on a line through the origin? Then every cell adds the same voltage. If a point lies too low, look for a dry paper or a cell that is upside down. What would the pile give with ten cells?",
+    "sample": [
+      [
+        1,
+        0.55
+      ],
+      [
+        2,
+        1.08
+      ],
+      [
+        3,
+        1.62
+      ],
+      [
+        4,
+        2.1
+      ],
+      [
+        5,
+        2.6
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            100,
+            12,
+            90,
+            6
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            104,
+            18,
+            82,
+            9
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            98,
+            27,
+            94,
+            9
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            100,
+            38,
+            90,
+            6
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            104,
+            44,
+            82,
+            9
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            98,
+            53,
+            94,
+            9
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            100,
+            64,
+            90,
+            6
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            104,
+            70,
+            82,
+            9
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            98,
+            79,
+            94,
+            9
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            100,
+            90,
+            90,
+            6
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            104,
+            96,
+            82,
+            9
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            98,
+            105,
+            94,
+            9
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "coin",
+          "at": [
+            74,
+            104
+          ],
+          "c": 2,
+          "anchor": "end"
+        },
+        {
+          "text": "wet paper",
+          "at": [
+            74,
+            70
+          ],
+          "c": 1,
+          "anchor": "end"
+        },
+        {
+          "text": "foil",
+          "at": [
+            74,
+            34
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              146,
+              116
+            ],
+            [
+              146,
+              134
+            ],
+            [
+              262,
+              134
+            ],
+            [
+              262,
+              112
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              100,
+              14
+            ],
+            [
+              84,
+              14
+            ],
+            [
+              84,
+              156
+            ],
+            [
+              294,
+              156
+            ],
+            [
+              294,
+              112
+            ]
+          ],
+          "c": 1,
+          "w": 2
+        },
+        {
+          "box": [
+            244,
+            44,
+            70,
+            68
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "box": [
+            252,
+            80,
+            54,
+            24
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "2.10",
+          "at": [
+            279,
+            87
+          ],
+          "c": 1
+        },
+        {
+          "text": "V",
+          "at": [
+            279,
+            56
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A pile of coins, wet paper and foil. A multimeter between the lowest foil and the highest coin shows 2.10 volts.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Current",
+      "The charge that passes in each second. Unit: ampere (A)."
+    ],
+    [
+      "e.m.f.",
+      "Electromotive force: the energy a battery gives to each coulomb, in volts."
+    ],
+    [
+      "Potential difference",
+      "The energy that each coulomb leaves between two points, in volts."
+    ],
+    [
+      "Series circuit",
+      "A circuit with one single path."
+    ],
+    [
+      "Conventional current",
+      "The direction agreed on: from the positive to the negative end."
+    ],
+    [
+      "Alternating current",
+      "A current that changes direction again and again, as in the mains."
+    ]
+  ],
+  "judge": {
+    "situation": "A spark from a jumper can have 10 000 V. The mains in the house has 230 V. Two friends argue about which is more dangerous.",
+    "a": "Yusuf: “The spark, of course. 10 000 V is over forty times as much as 230 V.”",
+    "b": "Ananya: “The mains. The spark has hardly any charge, so it brings almost no energy. The mains goes on and on.”",
+    "better": "b",
+    "why": "Ananya is right. Voltage alone says only how much energy each coulomb brings. The spark from a jumper carries less than a millionth of a coulomb, so all of it brings about a hundredth of a joule: a prick. From a socket a current can go through your body for as long as you touch it, and a tenth of an ampere is enough to stop a heart. So never touch the mains, whatever the number is.",
+    "misconception": "The voltage flows through the wires."
+  },
+  "puzzle": {
+    "question": "A crow sits on a bare power line that carries 11 000 V, and nothing happens to it. A few poles on a larger bird, a black kite, touches two of the lines at once with its wings and is killed. Why does one live and the other die?",
+    "approach": "What drives a current is a **difference** between two points. Both feet of the crow stand on the same wire, a few centimetres apart. Between them there is less than a thousandth of a volt, so hardly any current goes through the crow: it takes the easy way through the metal. The kite joins two wires, and between these there are thousands of volts. So a large current runs through its body. For the same reason a person who stands on the ground must never touch such a wire, not even with a stick or the string of a paper kite: the ground is at 0 V.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              96
+            ],
+            [
+              340,
+              96
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              0,
+              40
+            ],
+            [
+              340,
+              40
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "text": "11 000 V",
+          "at": [
+            40,
+            106
+          ],
+          "c": 2
+        },
+        {
+          "ellipse": [
+            110,
+            114,
+            18,
+            9
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            127,
+            122,
+            6
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              106,
+              106
+            ],
+            [
+              106,
+              97
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              115,
+              106
+            ],
+            [
+              115,
+              97
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "fine",
+          "at": [
+            110,
+            74
+          ],
+          "c": 3
+        },
+        {
+          "ellipse": [
+            246,
+            68,
+            9,
+            18
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "area": [
+            [
+              246,
+              74
+            ],
+            [
+              222,
+              96
+            ],
+            [
+              236,
+              66
+            ]
+          ],
+          "c": 2
+        },
+        {
+          "area": [
+            [
+              246,
+              62
+            ],
+            [
+              272,
+              40
+            ],
+            [
+              256,
+              70
+            ]
+          ],
+          "c": 2
+        },
+        {
+          "text": "touches both",
+          "at": [
+            300,
+            64
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A crow sits on one power line. A larger bird touches two lines with its wings.",
+      "w": 360,
+      "h": 160
+    }
+  },
+  "talk": {
+    "ask": "Does a lamp use up the current?",
+    "listen": "No. As much current comes out as goes in. What the lamp uses is the energy that the charge carries, and that is what volts measure."
+  },
+  "toolkit": {
+    "skill": "Tables of results",
+    "text": "Draw the table before you start. Put what you change in the first column and what you measure in the next. Each heading has the quantity and its unit: Voltage (V). Then the column holds only numbers, all with the same number of decimals: 1.10, not 1.1 next to 1.62. Leave a column for averages, and one for anything you work out."
+  }
+}

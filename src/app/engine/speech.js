@@ -37,7 +37,7 @@ const UNITS = [
   ['g/cm³', 'grams per cubic centimetre'], ['kg/m³', 'kilograms per cubic metre'], ['J/kg', 'joules per kilogram'], ['N/kg', 'newtons per kilogram'],
   ['N/cm²', 'newtons per square centimetre'], ['N/m²', 'newtons per square metre'], ['Pa/m', 'pascals per metre'], ['g/cm', 'grams per centimetre'],
   ['kPa', 'kilopascals'], ['hPa', 'hectopascals'], ['MPa', 'megapascals'], ['Pa', 'pascals'], ['cm³', 'cubic centimetres'], ['cm²', 'square centimetres'], ['mm²', 'square millimetres'],
-  ['°C', 'degrees Celsius'], ['°F', 'degrees Fahrenheit'], ['°', 'degrees'], ['Ω', 'ohms'], ['kWh', 'kilowatt hours'], ['kJ', 'kilojoules'], ['MJ', 'megajoules'], ['kW', 'kilowatts'],
+  ['°C', 'degrees Celsius'], ['°F', 'degrees Fahrenheit'], ['°', 'degrees'], ['Ω', 'ohms'], ['kWh', 'kilowatt hours'], ['MWh', 'megawatt hours'], ['GWh', 'gigawatt hours'], ['TWh', 'terawatt hours'], ['kJ', 'kilojoules'], ['MJ', 'megajoules'], ['kW', 'kilowatts'],
   ['kg', 'kilograms'], ['km', 'kilometres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['Hz', 'hertz'], ['ms', 'milliseconds'],
   ['mm³', 'cubic millimetres'], ['ppm', 'parts per million'], ['cal', 'calories'], ['K', 'kelvins'], ['m²', 'square metres'], ['m³', 'cubic metres'], ['nC', 'nanocoulombs'], ['N', 'newtons'], ['J', 'joules'], ['W', 'watts'], ['V', 'volts'],
   ['A', 'amps'], ['s', 'seconds'], ['m', 'metres'], ['g', 'grams'], ['h', 'hours'], ['%', 'percent']

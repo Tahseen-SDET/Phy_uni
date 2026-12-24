@@ -660,9 +660,23 @@
     },
     "talk": {
       "type": "object",
-      "required": ["ask", "listen"],
+      "required": [
+        "ask",
+        "listen"
+      ],
       "additionalProperties": false,
-      "properties": { "ask": { "type": "string", "minLength": 20, "maxLength": 160 }, "listen": { "type": "string", "minLength": 20, "maxLength": 240 } }
+      "properties": {
+        "ask": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 160
+        },
+        "listen": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 240
+        }
+      }
     },
     "picture": {
       "$ref": "#/definitions/figure"
@@ -692,7 +706,8 @@
             "explain",
             "vector",
             "multi",
-            "fbd"
+            "fbd",
+            "ray"
           ]
         },
         "difficulty": {
@@ -976,7 +991,29 @@
           }
         },
         "object": {
-          "type": "string"
+          "description": "fbd: the object the forces act on. ray: the arrow in front of the mirror, d its distance and h its height in cm.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "d",
+                "h"
+              ],
+              "properties": {
+                "d": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "h": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
         },
         "surface": {
           "enum": [
@@ -989,6 +1026,76 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "mirror": {
+          "enum": [
+            "plane",
+            "concave",
+            "convex"
+          ]
+        },
+        "f": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "ray: the focal length of a curved mirror in cm."
+        },
+        "rays": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "ray: the two rays, by name for a curved mirror, or the heights at which they meet a plane one.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "enum": [
+                  "parallel",
+                  "focus",
+                  "centre",
+                  "pole"
+                ]
+              }
+            ]
+          }
+        },
+        "view": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "left",
+            "right",
+            "up",
+            "down",
+            "step"
+          ],
+          "properties": {
+            "left": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "right": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "up": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "down": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "vstep": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         }
       },
@@ -1177,6 +1284,23 @@
                 ]
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ray"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mirror",
+              "object",
+              "rays",
+              "view"
+            ]
           }
         }
       ]

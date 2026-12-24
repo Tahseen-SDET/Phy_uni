@@ -260,7 +260,7 @@ W23 = pack2(23, sim="echo", covers=["snd.echo"], prereq=["wave.speed", "snd.char
     look="A person claps in front of a wall. Orange arcs show the clap travelling out; blue arcs show the echo coming back. The timer stops when the echo returns, and the graph shows how far away the sound is at each moment.",
     frm=100, to=200,
     caption="An echo travels to the wall and back, so the echo time is t = 2d ÷ v.",
-    more=[("ripple", "Set the ripple tank to 3 and watch waves bounce off a wall.")]),
+    more=[("ripple", "Set the ripple tank to 3 and watch waves bounce off a wall. The optional unit X15 explains the tank, and X17 how light is reflected.")]),
   inv=INV("Can you measure the speed of sound from echoes off a wall?",
           "Distance to the wall (m): 20, 30, 40, 50 and 60 m", "Echo time (s): from the clap to its echo",
           ["The same large, flat wall with open space in front", "The same sharp clap each time", "Quiet surroundings"],

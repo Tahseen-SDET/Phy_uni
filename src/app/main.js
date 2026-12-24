@@ -28,6 +28,7 @@ import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
 import { migrateLegacySave, validateBackup, reorderLegacy, G9_ORDER } from './core/migrate.js';
 import { instance as problemInstance, setTagger } from './engine/problems.js';
+import { rayAnswer } from './engine/raydiag.js';
 import { esc } from './core/dom.js';
 import { currentStreak } from './features/badges.js';
 import { figureHtml } from './engine/figure.js';
@@ -70,7 +71,7 @@ const PU = window.PU = {
   },
   savedPath: () => { const b = plan.boardOf(state.year), o = plan.savedOrder(state.year, b); return b === 'cbse' ? undefined : { board: b, order: o || undefined }; },
   g9Order: G9_ORDER,   // the order every save is now written in (legacy persist() and export use it)
-  problems: { instance: problemInstance },
+  problems: { instance: problemInstance, ray: rayAnswer },
   figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack
   tutor, family, sync, problemSets,
   simReadout: readoutFor,

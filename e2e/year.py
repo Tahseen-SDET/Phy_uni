@@ -17,6 +17,7 @@ ANSWER = """([sel, right]) => {
   if (p.type === 'numeric' || p.type === 'estimate') { const i = card.querySelector('.pu-num'); let v = p.answer && p.answer.value; if (v === undefined) v = PU.expected(p); i.value = right ? `${v} ${(p.answer && p.answer.unit) || ''}` : '987654 ' + ((p.answer && p.answer.unit) || ''); i.dispatchEvent(new Event('input', { bubbles: true })); }
   else if (p.type === 'choice') { const k = p.options.findIndex(o => right ? o.correct : !o.correct); card.querySelector(`[data-pu-opt="${k}"]`).click(); }
   else if (p.type === 'fbd') { inst.fbd = right ? Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])) : {}; }
+  else if (p.type === 'ray') { const a = PU.problems.ray(p); inst.ray = { ...a, img: right ? a.img : [-p.view.left / 2, 0], moved: [0, 1, 'img'] }; }
   else if (p.type === 'vector') { const o = p.origin || [0, 0]; inst.vec = right ? [o[0] + p.answer.x, o[1] + p.answer.y] : [o[0], o[1]]; }
   else if (p.type === 'order') { inst.order = right ? p.items.map((_, i) => i) : p.items.map((_, i) => i).reverse(); }
   else if (p.type === 'spot') { inst.selected = right ? p.wrong : (p.wrong + 1) % p.lines.length; }
@@ -186,7 +187,7 @@ with sync_playwright() as pw:
     tags = ev("[...document.querySelectorAll('#view-class [data-pu-prob] .pu-boards')].map(x => x.textContent)")
     check(len(tags) >= 5 and all('IGCSE 1.2' in x for x in tags), 'each practice question shows its CBSE, ICSE and IGCSE place')
     miss = ev("""() => { const out = []; for (let w = 1; w <= 224; w++) { const p = PU.pack('g9', w); if (!p) continue; for (const q of [...p.problems, ...p.exit]) { const t = q.type === 'multi' ? q.parts[0].topic || q.topic : q.topic; if (!PU.content().boards.topics[t]) out.push(q.id); } } return out; }""")
-    check(miss == [], f'every question in all 48 weeks has a topic with board tags {miss[:3]}')
+    check(miss == [], f'every question of every week has a topic with board tags {miss[:3]}')
 
     # ---------- 10. Everything survives a reload ----------
     ev("PU.store.flush()"); wait(300); pg.reload(); wait(1200)

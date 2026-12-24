@@ -6,6 +6,11 @@ import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scene
 
 import { netAt, crash, crashAt, kickback, throwAt } from './scenes8.js';
 import { liquidP, sinkAt, pumpAt, airAt, column, climbAt, dipped, lowerAt } from './scenes9.js';
+import { chain, lightTime, imagesOf, rubbed, kitOf, wireR, declination, litPart } from '../app/engine/phys7.js';
+import { hourAt, gridNow } from './scenes11.js';
+import { rubAt, compassNow } from './scenes13.js';
+import { moonAt, planetAt, lifeAt, flyAt } from './scenes14.js';
+import { play } from './scenes9.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
 
 const loop = (t, T) => [t % T, Math.floor(t / T)];
@@ -50,6 +55,24 @@ export const TRACES = {
   convection: { name: 'Temperature near the bottom', unit: '°C', f: (p, t) => [warmed(p, boilAt(t || 0.001)).low, Math.floor(t / 12)] },
   greenhouse: { name: 'Average temperature at the ground', unit: '°C', f: (p, t) => [groundT(p, t || 0.001), settleAt(t || 0.001).run] },
   cans: { name: 'Temperature of the water', unit: '°C', f: (p, t) => { const s = canAt(t || 0.001); return [canT(p, 20 * s.q), s.run]; } },
+  sankey: { name: 'Fuel energy used so far', unit: 'J', f: (p, t) => { const [u, n] = loop(t, 6); return [chain(p).fuel * u, n]; } },   // light for the asked-for joules every second
+  grid: { name: 'Power from fuel', unit: 'GW', f: (p, t) => { const s = hourAt(t || 0.001); return [gridNow(p, s.h).fuel, s.run]; } },
+  slinky: { name: 'Displacement of the red coil', unit: 'cm', f: (p, t) => [p.amp * Math.sin(2 * PI * (2.25 * p.freq / p.speed - p.freq * t * 0.25)), 0] },
+  spectrum: { name: 'Distance the waves have gone', unit: 'million km', f: (p, t) => { const s = play(t || 0.001, 5, 2); return [p.dist * s.q, s.run]; } },
+  mirror: { name: 'Part of its way that the light has gone', unit: '%', f: (p, t) => [100 * ((t * 0.35) % 1), Math.floor(t * 0.35)] },
+  twomirrors: { name: 'Images drawn so far', unit: '', f: (p, t) => { const m = imagesOf(p).length, s = play(t || 0.001, 0.6 * Math.max(4, m), 3); return [Math.floor(s.q * m + 1e-6), s.run]; } },
+  bench: { name: 'Part of its way that the light has gone', unit: '%', f: (p, t) => [100 * ((t * 0.3) % 1), Math.floor(t * 0.3)] },
+  rubbing: { name: 'Charge on the rod', unit: 'nC', f: (p, t) => { const s = rubAt(p, t || 0.001); return [rubbed({ ...p, rubs: p.rubs * s.q }), s.run]; } },
+  efield: { name: 'Part of its way that the small charge has gone', unit: '%', f: (p, t) => [100 * ((t * 0.22) % 1), Math.floor(t * 0.22)] },
+  kit: { name: 'Charge that has passed the ammeter', unit: 'C', f: (p, t) => { const [u, n] = loop(t, 10); return [kitOf(p).meter * u, n]; } },
+  wire: { name: 'Charge that has passed through the wire', unit: 'C', f: (p, t) => { const [u, n] = loop(t, 10); return [3 / wireR(p) * u, n]; } },
+  electro: { name: 'Charge that has passed through the coil', unit: 'C', f: (p, t) => { const [u, n] = loop(t, 10); return [(p.turns ? p.current : 0) * u, n]; } },
+  bfield: { name: 'Strength of the field at the compass', unit: 'relative', f: (p, t) => [compassNow(p, t), 0] },
+  seasons: { name: 'Height of the Sun in the sky', unit: '°', f: (p, t) => { const d = declination(p) * PI / 180, l = p.lat * PI / 180; return [Math.asin(Math.sin(l) * Math.sin(d) + Math.cos(l) * Math.cos(d) * Math.cos(PI * t * 0.5)) * 180 / PI, 0]; } },
+  moon: { name: 'Part of its face that is lit', unit: '%', f: (p, t) => { const m = moonAt(p, t || 0.001); return [litPart({ day: m.day }), m.run]; } },
+  planets: { name: 'Distance from the Sun', unit: 'AU', f: (p, t) => [p.r * planetAt(p, t || 0.0001).r, 0] },
+  starlife: { name: 'Part of the star’s life that is over', unit: '%', f: (p, t) => { const s = lifeAt(t || 0.001); return [100 * s.q, s.run]; } },
+  redshift: { name: 'Distance of the galaxy', unit: 'million ly', f: (p, t) => { const s = flyAt(t || 0.001); return [p.dist * (0.55 + 0.45 * s.q), s.run]; } },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.

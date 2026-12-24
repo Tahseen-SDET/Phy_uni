@@ -1,0 +1,3463 @@
+{
+  "id": "g9-x21",
+  "year": "g9",
+  "week": 221,
+  "title": "Resistance",
+  "unit": "Electricity and magnetism",
+  "code": "X21",
+  "sim": "wire",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "el.resistance"
+  ],
+  "prerequisites": [
+    "el.current",
+    "el.pd"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can use $R = V/I$, and measure a resistance with an ammeter and a voltmeter."
+    },
+    {
+      "id": "o2",
+      "text": "I can say how the resistance of a wire depends on its length, its thickness and its metal, and how a rheostat works."
+    },
+    {
+      "id": "o3",
+      "text": "I can read the current–voltage graphs of a resistor, a filament lamp and a diode."
+    },
+    {
+      "id": "o4",
+      "text": "I can compare lamps in series and in parallel."
+    }
+  ],
+  "hook": {
+    "question": "The wire inside a toaster glows orange. The cable that leads to it stays cool. Yet it is one circuit, and the same current runs through both. Why does only one of them get hot?",
+    "reveal": "The current is the same, but not the energy that each coulomb leaves behind. The toaster's wire is thin, long and made of nichrome, a metal alloy that electrons get through with difficulty. The cable is thick and made of copper. So the toaster's wire has several hundred times the **resistance** of the cable, and nearly all of the 230 V, and nearly all of the energy, end up there. If the cable gets warm too, something is wrong with it.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            170,
+            10,
+            130,
+            84
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            186,
+            88,
+            98,
+            10
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              282,
+              28
+            ],
+            [
+              188,
+              28
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              188,
+              40
+            ],
+            [
+              282,
+              40
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              282,
+              52
+            ],
+            [
+              188,
+              52
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              188,
+              64
+            ],
+            [
+              282,
+              64
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              282,
+              76
+            ],
+            [
+              188,
+              76
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              188,
+              28
+            ],
+            [
+              188,
+              40
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              282,
+              40
+            ],
+            [
+              282,
+              52
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              188,
+              52
+            ],
+            [
+              188,
+              64
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              282,
+              64
+            ],
+            [
+              282,
+              76
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              170,
+              24
+            ],
+            [
+              120,
+              14
+            ],
+            [
+              70,
+              40
+            ],
+            [
+              50,
+              90
+            ]
+          ],
+          "c": 1,
+          "w": 7
+        },
+        {
+          "box": [
+            30,
+            90,
+            40,
+            34
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "dot": [
+            43,
+            107
+          ],
+          "c": 4,
+          "r": 3
+        },
+        {
+          "dot": [
+            57,
+            107
+          ],
+          "c": 4,
+          "r": 3
+        },
+        {
+          "text": "glows",
+          "at": [
+            235,
+            104
+          ],
+          "c": 2
+        },
+        {
+          "text": "stays cool",
+          "at": [
+            116,
+            44
+          ],
+          "c": 1
+        },
+        {
+          "text": "4 A everywhere",
+          "at": [
+            130,
+            130
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A toaster whose wire glows. The thick cable from the socket stays cool, although the same 4 amperes run through both.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "coreIdea": "**Resistance** tells how hard it is for a current to get through: $R = \\dfrac{V}{I}$, in **ohms** (Ω). A wire has more resistance if it is **longer**, less if it is **thicker**, and it depends on the metal: twice the length, twice the resistance; twice the diameter, a quarter. For a resistor at a steady temperature the current–voltage graph is a straight line. A filament lamp's graph bends, because the hot wire resists more. A **diode** lets current through in one direction only. Lamps in series share the volts. In parallel each gets all of them.",
+  "explanation": [
+    "$R = V/I$, in ohms: volts for each ampere.",
+    "A wire: twice the length, twice R; twice the area, half R; twice the diameter, a quarter of R.",
+    "Resistor: straight line. Filament lamp: bends over, as it gets hot. Diode: one way only.",
+    "Series: same current, shared volts. Parallel: full volts for each, currents add up."
+  ],
+  "keyEquations": [
+    {
+      "tex": "R = \\dfrac{V}{I}",
+      "meaning": "Resistance is voltage ÷ current. 1 Ω = 1 V/A."
+    },
+    {
+      "tex": "R \\propto \\dfrac{L}{A}",
+      "meaning": "For wires of one metal: proportional to the length, inversely proportional to the area."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "R = V/I, so a resistor has more resistance when the voltage is higher.",
+      "whyWrong": "If the voltage doubles, the current doubles as well, and V/I stays the same. A resistor's resistance changes only when it gets hot."
+    },
+    {
+      "id": "m2",
+      "claim": "A thicker wire has more resistance, because more metal is in the way.",
+      "whyWrong": "A thick wire offers more room for electrons side by side. It is like opening more lanes on a road: more get through."
+    },
+    {
+      "id": "m3",
+      "claim": "Two lamps in parallel share the battery's volts, so each is dimmer.",
+      "whyWrong": "In parallel each lamp is joined to both ends of the battery, so each gets all of the volts. It is in series that they have to share."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Volts for each ampere",
+      "text": "Electrons that run through a metal keep bumping into its atoms. They lose energy, and the wire warms up. **Resistance** measures how many volts are needed for each ampere: $R = V/I$. One **ohm** (Ω) means one volt for one ampere. A metre of copper cable has about 0.02 Ω, a toaster 60 Ω, your dry skin perhaps 100 000 Ω. Turn it round, and you get the current: $I = V/R$. The same battery sends a small current through a large resistance, and a large one through a small resistance."
+    },
+    {
+      "heading": "Long, thin, or a poor metal",
+      "text": "Think of a corridor full of people through which you have to run. If it is twice as **long**, you bump into twice as many. If it is twice as **wide**, twice as many runners get through at the same time. So the resistance of a wire is proportional to its length, and it falls as the area of its cross-section grows. Mind the diameter: a wire twice as thick has **four** times the area, and a quarter of the resistance. The **metal** matters too. Nichrome has about 65 times the resistance of copper. A **rheostat** uses the length: a slider lets the current run through more or less of a long coil.",
+      "explore": {
+        "params": [
+          {
+            "id": "l",
+            "label": "Length",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.5,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "id": "d",
+            "label": "Diameter",
+            "min": 0.2,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.4,
+            "unit": "mm"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            100
+          ],
+          "items": [
+            {
+              "box": [
+                30,
+                "=50-d*26",
+                "=l*92",
+                "=d*52"
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "line": [
+                [
+                  10,
+                  50
+                ],
+                [
+                  30,
+                  50
+                ]
+              ],
+              "c": 4,
+              "w": 2.5
+            },
+            {
+              "line": [
+                [
+                  "=30+l*92",
+                  50
+                ],
+                [
+                  330,
+                  50
+                ]
+              ],
+              "c": 4,
+              "w": 2.5
+            },
+            {
+              "text": "{1.4*l/d^2} Ω",
+              "at": [
+                "=30+l*46",
+                84
+              ],
+              "c": 2,
+              "size": 17
+            }
+          ],
+          "alt": "A wire whose length and thickness can be changed. Its resistance is written above it.",
+          "w": 360,
+          "h": 120
+        },
+        "readout": [
+          {
+            "label": "Resistance",
+            "expr": "1.4*l/d^2",
+            "unit": "Ω"
+          },
+          {
+            "label": "Area",
+            "expr": "0.785*d^2",
+            "unit": "mm²"
+          }
+        ],
+        "title": "Stretch it, squeeze it",
+        "text": "Double the length. Then set it back and double the diameter. Which change makes the larger difference?"
+      }
+    },
+    {
+      "heading": "Measuring a resistance",
+      "text": "Put the part into a circuit with an **ammeter** in the path and a **voltmeter** beside it. Read both, and divide the volts by the amperes. One pair of readings is not enough, so change the current with a **rheostat** in the same path, take five pairs and plot them. Open the switch between two readings, or the wire warms up and its resistance changes while you measure. A multimeter does all of it alone: it sends a small known current through the part and shows ohms.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          350,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                50,
+                108
+              ],
+              [
+                93.0,
+                108
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              105.0,
+              108,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "A",
+            "at": [
+              105.0,
+              103
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                117.0,
+                108
+              ],
+              [
+                195.0,
+                108
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "box": [
+              195.0,
+              100,
+              40,
+              16
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                235.0,
+                108
+              ],
+              [
+                300,
+                108
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                50,
+                26
+              ],
+              [
+                111.0,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                111.0,
+                18
+              ],
+              [
+                111.0,
+                34
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                121.0,
+                11
+              ],
+              [
+                121.0,
+                41
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                129.0,
+                18
+              ],
+              [
+                129.0,
+                34
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                139.0,
+                11
+              ],
+              [
+                139.0,
+                41
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                121.0,
+                26
+              ],
+              [
+                129.0,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                139.0,
+                26
+              ],
+              [
+                216.0,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "dot": [
+              216.0,
+              26
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "dot": [
+              244.0,
+              26
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "line": [
+              [
+                216.0,
+                26
+              ],
+              [
+                244.0,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                244.0,
+                26
+              ],
+              [
+                300,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                50,
+                26
+              ],
+              [
+                50,
+                108
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                300,
+                26
+              ],
+              [
+                300,
+                47.0
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "box": [
+              292,
+              47.0,
+              16,
+              40
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                315,
+                47.0
+              ],
+              [
+                284,
+                87.0
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                300,
+                87.0
+              ],
+              [
+                300,
+                108
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "dot": [
+              180,
+              108
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "dot": [
+              250,
+              108
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "line": [
+              [
+                180,
+                108
+              ],
+              [
+                180,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                250,
+                108
+              ],
+              [
+                250,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                180,
+                148
+              ],
+              [
+                203.0,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              215.0,
+              148,
+              12
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "V",
+            "at": [
+              215.0,
+              143
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                227.0,
+                148
+              ],
+              [
+                250,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "part",
+            "at": [
+              215,
+              80
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A circuit with a battery, a switch, a variable resistor, an ammeter and the part to be measured in series. A voltmeter is joined beside the part.",
+        "w": 370,
+        "h": 190
+      }
+    },
+    {
+      "heading": "Three graphs",
+      "text": "Plot the current against the voltage. A **resistor** that keeps its temperature gives a straight line through the origin: twice the volts, twice the amperes, the same $R$. A **filament lamp** starts steeply and bends over. Its wire gets up to 2500 °C hot, the atoms shake more, and the resistance rises. A **diode** is a gate that opens only one way. Forwards it conducts from about 0.7 V on. Backwards it lets nothing through. LEDs are diodes that shine, so they must be put in the right way round.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": -2,
+          "max": 6,
+          "label": "voltage (V)",
+          "step": 2
+        },
+        "y": {
+          "min": -0.2,
+          "max": 0.6,
+          "label": "current (A)",
+          "step": 0.2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                -2,
+                -0.2
+              ],
+              [
+                6,
+                0.6
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "curve": "0.5*(max(x,0)/6)^0.55",
+            "c": 2,
+            "w": 3,
+            "from": 0,
+            "to": 6
+          },
+          {
+            "line": [
+              [
+                -2,
+                0
+              ],
+              [
+                0.7,
+                0
+              ],
+              [
+                5,
+                0.58
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "resistor",
+            "at": [
+              -1.05,
+              -0.17
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "lamp",
+            "at": [
+              1.0,
+              0.3
+            ],
+            "c": 2
+          },
+          {
+            "text": "diode",
+            "at": [
+              1.6,
+              0.03
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Graphs of current against voltage for three parts. The resistor gives a straight line. The lamp's line bends over. The diode has no current for negative voltages."
+      }
+    },
+    {
+      "heading": "In series or side by side",
+      "text": "Two lamps in **series** lie on one path. The same current goes through both, and they share the volts, so both are dim. If one burns out, both are dark. Two lamps in **parallel** have a path each. Each gets the full voltage and shines as brightly as if it were alone, and one can fail without the other. The battery has to send out both currents, so it is flat sooner. All the lamps and sockets of a house are in parallel. That is why too many things on one socket are dangerous: the currents add up in the wire behind it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                16,
+                116
+              ],
+              [
+                43.2,
+                116
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              55.2,
+              116,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                46.7,
+                107.5
+              ],
+              [
+                63.7,
+                124.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                46.7,
+                124.5
+              ],
+              [
+                63.7,
+                107.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "3 V",
+            "at": [
+              55.2,
+              134
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                67.2,
+                116
+              ],
+              [
+                107.6,
+                116
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              119.6,
+              116,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                111.1,
+                107.5
+              ],
+              [
+                128.1,
+                124.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                111.1,
+                124.5
+              ],
+              [
+                128.1,
+                107.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "text": "3 V",
+            "at": [
+              119.6,
+              134
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                131.6,
+                116
+              ],
+              [
+                156,
+                116
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                16,
+                30
+              ],
+              [
+                72.0,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                72.0,
+                22
+              ],
+              [
+                72.0,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                82.0,
+                15
+              ],
+              [
+                82.0,
+                45
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                90.0,
+                22
+              ],
+              [
+                90.0,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                100.0,
+                15
+              ],
+              [
+                100.0,
+                45
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                82.0,
+                30
+              ],
+              [
+                90.0,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "text": "6 V",
+            "at": [
+              86.0,
+              52
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                100.0,
+                30
+              ],
+              [
+                156,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                16,
+                30
+              ],
+              [
+                16,
+                116
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                156,
+                30
+              ],
+              [
+                156,
+                116
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                194,
+                30
+              ],
+              [
+                245.0,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                245.0,
+                22
+              ],
+              [
+                245.0,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                255.0,
+                15
+              ],
+              [
+                255.0,
+                45
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                263.0,
+                22
+              ],
+              [
+                263.0,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                273.0,
+                15
+              ],
+              [
+                273.0,
+                45
+              ]
+            ],
+            "c": 4,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                255.0,
+                30
+              ],
+              [
+                263.0,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 1.5,
+            "dash": true
+          },
+          {
+            "line": [
+              [
+                273.0,
+                30
+              ],
+              [
+                324,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                194,
+                30
+              ],
+              [
+                194,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                324,
+                30
+              ],
+              [
+                324,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                194,
+                140
+              ],
+              [
+                247.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              259.0,
+              140,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                250.5,
+                131.5
+              ],
+              [
+                267.5,
+                148.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                250.5,
+                148.5
+              ],
+              [
+                267.5,
+                131.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                271.0,
+                140
+              ],
+              [
+                324,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                194,
+                90
+              ],
+              [
+                247.0,
+                90
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              259.0,
+              90,
+              12
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                250.5,
+                81.5
+              ],
+              [
+                267.5,
+                98.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                250.5,
+                98.5
+              ],
+              [
+                267.5,
+                81.5
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                271.0,
+                90
+              ],
+              [
+                324,
+                90
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "dot": [
+              194,
+              90
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "dot": [
+              324,
+              90
+            ],
+            "c": 4,
+            "r": 3
+          },
+          {
+            "text": "6 V",
+            "at": [
+              288,
+              146
+            ],
+            "c": 4
+          },
+          {
+            "text": "6 V",
+            "at": [
+              288,
+              96
+            ],
+            "c": 4
+          },
+          {
+            "text": "6 V",
+            "at": [
+              259,
+              54
+            ],
+            "c": 4
+          },
+          {
+            "text": "in series: dim",
+            "at": [
+              86,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "text": "in parallel: bright",
+            "at": [
+              259,
+              0
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two circuits with a 6 volt battery and two lamps. In series each lamp gets 3 volts. In parallel each gets 6 volts.",
+        "w": 360,
+        "h": 190
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A heater",
+      "situation": "A hair dryer runs on 230 V and takes 5.0 A. What is its resistance? What current would it take in a country with 115 V?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use $R = V/I$ first. The resistance belongs to the dryer, so it stays."
+        },
+        {
+          "kind": "solve",
+          "text": "$R = 230/5.0 = 46$ Ω."
+        },
+        {
+          "kind": "solve",
+          "text": "$I = V/R = 115/46 = 2.5$ A."
+        },
+        {
+          "kind": "check",
+          "text": "Half the voltage gives half the current. The dryer would blow only lukewarm air."
+        }
+      ],
+      "answer": "46 Ω; 2.5 A",
+      "commonSlip": "Thinking that the resistance halves too."
+    },
+    {
+      "title": "Three wires from one roll",
+      "situation": "A piece of nichrome wire 1.0 m long has 9.0 Ω. What is the resistance of 40 cm of it? Of 1.0 m of a nichrome wire with three times the diameter?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Length: in proportion. Diameter: work out the area first."
+        },
+        {
+          "kind": "draw",
+          "text": "Compare the two ends of the wires.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              110
+            ],
+            "items": [
+              {
+                "circle": [
+                  60,
+                  58,
+                  14
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "circle": [
+                  170,
+                  58,
+                  42
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "arrow": [
+                  [
+                    60.0,
+                    82.0
+                  ],
+                  [
+                    46,
+                    82
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    60.0,
+                    82.0
+                  ],
+                  [
+                    74,
+                    82
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              },
+              {
+                "text": "d",
+                "at": [
+                  60.0,
+                  90.0
+                ],
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    170.0,
+                    8.0
+                  ],
+                  [
+                    128,
+                    8
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    170.0,
+                    8.0
+                  ],
+                  [
+                    212,
+                    8
+                  ]
+                ],
+                "c": 1,
+                "w": 2
+              },
+              {
+                "text": "3d",
+                "at": [
+                  224.0,
+                  3.0
+                ],
+                "c": 1
+              },
+              {
+                "text": "area: ? times",
+                "at": [
+                  282,
+                  56
+                ],
+                "c": 3
+              }
+            ],
+            "alt": "The cross-sections of two wires. The second has three times the diameter of the first.",
+            "w": 360,
+            "h": 130
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "40 cm: $0.40 \\times 9.0 = 3.6$ Ω."
+        },
+        {
+          "kind": "solve",
+          "text": "Three times the diameter has $3^2 = 9$ times the area."
+        },
+        {
+          "kind": "solve",
+          "text": "So $9.0/9 = 1.0$ Ω."
+        },
+        {
+          "kind": "check",
+          "text": "Shorter and thicker wires both have less resistance."
+        }
+      ],
+      "answer": "3.6 Ω; 1.0 Ω",
+      "commonSlip": "Dividing by 3 and not by 9."
+    },
+    {
+      "title": "A lamp in two states",
+      "situation": "A lamp takes 0.20 A at 1.0 V and 0.50 A at 6.0 V. Find its resistance in both cases, and explain.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "$R = V/I$ for each pair. Then think about the temperature."
+        },
+        {
+          "kind": "solve",
+          "text": "At 1.0 V: $1.0/0.20 = 5.0$ Ω."
+        },
+        {
+          "kind": "solve",
+          "text": "At 6.0 V: $6.0/0.50 = 12$ Ω."
+        },
+        {
+          "kind": "check",
+          "text": "The wire is much hotter at 6.0 V. Hot atoms shake more and get in the way of the electrons, so the resistance has more than doubled."
+        }
+      ],
+      "answer": "5.0 Ω and 12 Ω: the hot filament resists more",
+      "commonSlip": "Taking one value and using it for every voltage."
+    },
+    {
+      "title": "A resistor for a LED",
+      "situation": "A white LED needs 3.0 V and 20 mA. You have a 9.0 V battery. Which resistor must be in series with it?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "In series the parts share the 9.0 V, and the current is the same in both."
+        },
+        {
+          "kind": "draw",
+          "text": "The LED is a diode, with its arrow pointing the way of the current.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              350,
+              120
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    60,
+                    92
+                  ],
+                  [
+                    104.4,
+                    92
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "box": [
+                  104.4,
+                  84,
+                  40,
+                  16
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "text": "?",
+                "at": [
+                  124.4,
+                  106
+                ],
+                "c": 4
+              },
+              {
+                "line": [
+                  [
+                    144.4,
+                    92
+                  ],
+                  [
+                    214.6,
+                    92
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "area": [
+                  [
+                    216.6,
+                    83
+                  ],
+                  [
+                    216.6,
+                    101
+                  ],
+                  [
+                    234.6,
+                    92
+                  ]
+                ],
+                "c": 2,
+                "solid": true
+              },
+              {
+                "line": [
+                  [
+                    216.6,
+                    83
+                  ],
+                  [
+                    216.6,
+                    101
+                  ],
+                  [
+                    234.6,
+                    92
+                  ],
+                  [
+                    216.6,
+                    83
+                  ]
+                ],
+                "c": 2,
+                "w": 2
+              },
+              {
+                "line": [
+                  [
+                    234.6,
+                    83
+                  ],
+                  [
+                    234.6,
+                    101
+                  ]
+                ],
+                "c": 2,
+                "w": 3
+              },
+              {
+                "text": "3.0 V",
+                "at": [
+                  225.6,
+                  108
+                ],
+                "c": 4
+              },
+              {
+                "line": [
+                  [
+                    236.6,
+                    92
+                  ],
+                  [
+                    290,
+                    92
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    60,
+                    24
+                  ],
+                  [
+                    60,
+                    92
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    290,
+                    24
+                  ],
+                  [
+                    290,
+                    92
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    60,
+                    24
+                  ],
+                  [
+                    160,
+                    24
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    190,
+                    24
+                  ],
+                  [
+                    290,
+                    24
+                  ]
+                ],
+                "c": 4,
+                "w": 2.2
+              },
+              {
+                "line": [
+                  [
+                    160,
+                    9
+                  ],
+                  [
+                    160,
+                    39
+                  ]
+                ],
+                "c": 4,
+                "w": 2.5
+              },
+              {
+                "line": [
+                  [
+                    170,
+                    16
+                  ],
+                  [
+                    170,
+                    32
+                  ]
+                ],
+                "c": 4,
+                "w": 5
+              },
+              {
+                "line": [
+                  [
+                    180,
+                    9
+                  ],
+                  [
+                    180,
+                    39
+                  ]
+                ],
+                "c": 4,
+                "w": 2.5
+              },
+              {
+                "line": [
+                  [
+                    190,
+                    16
+                  ],
+                  [
+                    190,
+                    32
+                  ]
+                ],
+                "c": 4,
+                "w": 5
+              },
+              {
+                "text": "+",
+                "at": [
+                  148,
+                  32
+                ],
+                "c": 2
+              },
+              {
+                "text": "−",
+                "at": [
+                  202,
+                  32
+                ],
+                "c": 1
+              },
+              {
+                "text": "9.0 V",
+                "at": [
+                  175,
+                  46
+                ],
+                "c": 4
+              }
+            ],
+            "alt": "A 9.0 volt battery, a resistor and a LED in series.",
+            "w": 370,
+            "h": 140
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "Resistor: $9.0 - 3.0 = 6.0$ V."
+        },
+        {
+          "kind": "solve",
+          "text": "$R = 6.0/0.020 = 300$ Ω."
+        },
+        {
+          "kind": "check",
+          "text": "Without the resistor the LED would get 9.0 V and burn out at once."
+        }
+      ],
+      "answer": "300 Ω",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-x21-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "el.resistance",
+          "outcome": "o1",
+          "prompt": "What resistance do you need, in Ω?",
+          "answer": {
+            "value": 300,
+            "unit": "Ω",
+            "tolerance": 0.02
+          },
+          "check": "(9-3)/0.02",
+          "hints": [
+            "The resistor gets $9.0 - 3.0 = 6.0$ V.",
+            "20 mA = 0.020 A.",
+            "$6.0/0.020$.",
+            "300 Ω."
+          ],
+          "solution": "$6.0/0.020 = 300$ Ω."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x21-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "A p.d. of 6.0 V drives 0.25 A through a resistor. What is its resistance, in Ω?",
+      "answer": {
+        "value": 24,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "6/0.25",
+      "hints": [
+        "$R = V/I$.",
+        "$6.0/0.25$.",
+        "24.",
+        "24 Ω."
+      ],
+      "solution": "$6.0/0.25 = 24$ Ω.",
+      "day": 1
+    },
+    {
+      "id": "g9-x21-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "What current does a 12 V battery send through 48 Ω, in A?",
+      "answer": {
+        "value": 0.25,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "12/48",
+      "hints": [
+        "$I = V/R$.",
+        "$12/48$.",
+        "0.25.",
+        "0.25 A."
+      ],
+      "solution": "$12/48 = 0.25$ A.",
+      "day": 1
+    },
+    {
+      "id": "g9-x21-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "Four copper wires differ in length and thickness. Which has the greatest resistance?",
+      "options": [
+        {
+          "text": "The one that is long and thin",
+          "correct": true,
+          "feedback": "Yes: more atoms in the way, and less room."
+        },
+        {
+          "text": "The one that is long and thick",
+          "feedback": "It is long, but there is more room.",
+          "misconception": "A thicker wire has more resistance, because more metal is in the way."
+        },
+        {
+          "text": "The one that is short and thin",
+          "feedback": "It is thin, but there is less of it to get through."
+        },
+        {
+          "text": "The one that is short and thick",
+          "feedback": "This one has the least."
+        }
+      ],
+      "hints": [
+        "What does a longer wire do?",
+        "It has more resistance.",
+        "And a thicker one?",
+        "Less. So look for long and thin."
+      ],
+      "solution": "Long and thin.",
+      "day": 1
+    },
+    {
+      "id": "g9-x21-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A wire 1.5 m long has 12 Ω. What is the resistance of 2.5 m of the same wire, in Ω?",
+      "answer": {
+        "value": 20,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "12/1.5*2.5",
+      "hints": [
+        "How many ohms has one metre?",
+        "$12/1.5 = 8.0$ Ω.",
+        "$8.0 \\times 2.5$.",
+        "20 Ω."
+      ],
+      "solution": "$12/1.5 \\times 2.5 = 20$ Ω.",
+      "day": 1
+    },
+    {
+      "id": "g9-x21-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "Explain, with a picture of runners in a crowded corridor or in your own way, why a longer wire has more resistance and a thicker one less. Say what happens if the diameter is doubled.",
+      "model": "In a wire the electrons run through a crowd of atoms and keep bumping into them. In a longer wire each electron has more bumps on its way, so it needs more push, more volts, for the same current. If the wire is twice as long, it is twice as many. In a thicker wire more electrons can run side by side, so for the same push the current is larger, and $V/I$ is smaller. If the diameter is doubled, the area is four times as large, so four times as many get through, and the resistance is a quarter.",
+      "rubric": [
+        "Electrons bump into the atoms of the metal.",
+        "Longer: more bumps, more resistance, in proportion.",
+        "Thicker: more room side by side, so more current for the same voltage.",
+        "Twice the diameter: four times the area, a quarter of the resistance."
+      ],
+      "hints": [
+        "What gets in the electrons' way?",
+        "The atoms of the wire.",
+        "What changes when the wire is wider?",
+        "More electrons pass side by side. And the area goes with the square of the diameter."
+      ],
+      "solution": "Length: more bumps. Thickness: more lanes, and twice the diameter means four times as many.",
+      "day": 1
+    },
+    {
+      "id": "g9-x21-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A wire has 36 Ω. Another of the same metal and length has three times the diameter. What is its resistance, in Ω?",
+      "answer": {
+        "value": 4,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "36/3^2",
+      "hints": [
+        "What happens to the area?",
+        "$3^2 = 9$ times as large.",
+        "The resistance is a ninth.",
+        "$36/9 = 4.0$ Ω."
+      ],
+      "solution": "$36/9 = 4.0$ Ω.",
+      "day": 1
+    },
+    {
+      "id": "g9-x21-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A copper rod with a resistance of 5.0 mΩ is pulled out until it is a wire 10 times as long. Its volume stays the same. What is its resistance now, in mΩ?",
+      "answer": {
+        "value": 500,
+        "unit": "mΩ",
+        "tolerance": 0.02
+      },
+      "check": "5*10*10",
+      "hints": [
+        "10 times the length: 10 times the resistance.",
+        "The volume is the same. So what is the area?",
+        "A tenth. That makes it 10 times again.",
+        "$5.0 \\times 100 = 500$ mΩ."
+      ],
+      "solution": "Length × 10 and area ÷ 10: $5.0 \\times 100 = 500$ mΩ.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x21-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "A current of 0.40 A flows through 30 Ω. What is the p.d. across the resistor, in V?",
+      "answer": {
+        "value": 12,
+        "unit": "V",
+        "tolerance": 0.02
+      },
+      "check": "0.4*30",
+      "hints": [
+        "$V = IR$.",
+        "$0.40 \\times 30$.",
+        "12.",
+        "12 V."
+      ],
+      "solution": "$0.40 \\times 30 = 12$ V.",
+      "day": 2
+    },
+    {
+      "id": "g9-x21-p9",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "Leah measures a resistor: 3.0 V and 15 mA. Which line is wrong?",
+      "lines": [
+        "$R = \\dfrac{V}{I}$",
+        "$V = 3.0$ V, $I = 15$ mA",
+        "$R = \\dfrac{3.0}{15} = 0.20$ Ω",
+        "So it is only a short bit of thick wire."
+      ],
+      "wrong": 2,
+      "feedback": "15 mA is 0.015 A. $3.0/0.015 = 200$ Ω.",
+      "hints": [
+        "Look at the units.",
+        "What does the m in mA stand for?",
+        "A thousandth.",
+        "$3.0/0.015 = 200$ Ω, a thousand times more."
+      ],
+      "solution": "$R = 3.0/0.015 = 200$ Ω.",
+      "day": 2
+    },
+    {
+      "id": "g9-x21-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o3",
+      "prompt": "You raise the voltage on a filament lamp from 1 V to 6 V. What happens to its resistance?",
+      "options": [
+        {
+          "text": "It rises, because the wire gets much hotter",
+          "correct": true,
+          "feedback": "Yes. Hot atoms shake more and are more in the way."
+        },
+        {
+          "text": "It rises, because a higher voltage always does that",
+          "feedback": "For a resistor at a steady temperature it doesn't.",
+          "misconception": "R = V/I, so a resistor has more resistance when the voltage is higher."
+        },
+        {
+          "text": "It falls, because more current flows than before",
+          "feedback": "More current flows, but not six times as much."
+        },
+        {
+          "text": "It stays the same, because it is the same wire",
+          "feedback": "The wire is the same, but its temperature isn't."
+        }
+      ],
+      "hints": [
+        "What does the wire do at 6 V?",
+        "It glows.",
+        "What do the atoms do in a hot metal?",
+        "They shake more. The electrons bump into them more often."
+      ],
+      "solution": "The hot filament has more resistance.",
+      "day": 2
+    },
+    {
+      "id": "g9-x21-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "A long extension cable has 0.50 Ω in all. A heater draws 8.0 A through it. How much power is wasted in the cable, in W? (Power = volts × amperes)",
+      "answer": {
+        "value": 32,
+        "unit": "W",
+        "tolerance": 0.02
+      },
+      "check": "8*0.5*8",
+      "hints": [
+        "First the volts that the cable takes: $V = IR$.",
+        "$8.0 \\times 0.50 = 4.0$ V.",
+        "$P = VI$.",
+        "$4.0 \\times 8.0 = 32$ W, all of it heat."
+      ],
+      "solution": "$V = 8.0 \\times 0.50 = 4.0$ V, and $4.0 \\times 8.0 = 32$ W.",
+      "day": 2
+    },
+    {
+      "id": "g9-x21-p12",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "One metre of a certain copper wire has 0.017 Ω. The cable to a garden pump may take 1 V at most, with a current of 5 A. The current must go there and back. About how far away may the pump be, in m?",
+      "answer": {
+        "value": 6,
+        "unit": "m",
+        "factor": 1.3
+      },
+      "hints": [
+        "Largest resistance: $1/5 = 0.2$ Ω.",
+        "Length of wire: $0.2/0.017 \\approx 12$ m.",
+        "This is for the way there and the way back.",
+        "About 6 m. For more, one needs a thicker cable."
+      ],
+      "solution": "$0.2/0.017 \\approx 12$ m of wire, so about 6 m of cable.",
+      "day": 2
+    },
+    {
+      "id": "g9-x21-p13",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "el.resistance",
+      "outcome": "o3",
+      "prompt": "Old filament bulbs nearly always burn out at the moment when they are switched on, and hardly ever in the middle of the evening. Explain this with their resistance.",
+      "model": "The resistance of the filament depends on its temperature. When it is cold, it is about a tenth of what it is when the lamp glows. The voltage of the mains is the same in both cases. So at the moment of switching on, about ten times the normal current runs through the wire. It heats up very suddenly, and most where the wire has become thin in the years of use. There it can melt. A few hundredths of a second later the filament is hot, its resistance has risen, and the current has fallen to its normal value. Then it is safe again.",
+      "rubric": [
+        "A cold filament has a much smaller resistance.",
+        "The voltage is the same, so the first current is much larger ($I = V/R$).",
+        "The thin places heat up most and melt.",
+        "When it is hot, the resistance is higher and the current normal."
+      ],
+      "hints": [
+        "Compare the filament's resistance cold and hot.",
+        "Cold it is much smaller.",
+        "What follows for the current, at the same voltage?",
+        "It is much larger for a moment, and the weakest place melts."
+      ],
+      "solution": "Cold means low resistance, so a large current rushes in for a moment.",
+      "day": 2
+    },
+    {
+      "id": "g9-x21-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "A lamp takes 0.26 A at 230 V when it glows. Cold, it has only 74 Ω. How many times the normal current flows at the moment when it is switched on?",
+      "answer": {
+        "value": 12,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "230/74/0.26",
+      "hints": [
+        "Current when cold: $I = V/R$.",
+        "$230/74 = 3.1$ A.",
+        "Compare it with 0.26 A.",
+        "12 times."
+      ],
+      "solution": "$230/74 = 3.1$ A, and $3.1/0.26 = 12$ times.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x21-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "In the model, set the nichrome wire to 0.4 mm and make it 2 m long. What is its resistance, in Ω?",
+      "answer": {
+        "value": 17.5,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "8.754*2",
+      "hints": [
+        "Read the resistance.",
+        "1 m had 8.75 Ω.",
+        "Twice the length, twice the resistance.",
+        "17.5 Ω."
+      ],
+      "solution": "$2 \\times 8.75 = 17.5$ Ω.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x21-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "Now take 1 m of copper, 0.4 mm thick. Read its resistance. How many metres of this copper wire would have the same resistance as 1 m of the nichrome wire?",
+      "answer": {
+        "value": 65,
+        "unit": "",
+        "tolerance": 0.04
+      },
+      "check": "8.754/0.1353",
+      "hints": [
+        "Copper: 0.135 Ω for 1 m.",
+        "Nichrome: 8.75 Ω for 1 m.",
+        "$8.75/0.135$.",
+        "About 65 m."
+      ],
+      "solution": "$8.75/0.135 = 65$ metres. That is why cables are made of copper and heaters of nichrome.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x21-p17",
+      "type": "multi",
+      "prompt": "A group measured the current through a small lamp at four voltages.",
+      "table": {
+        "columns": [
+          [
+            "Voltage",
+            "V"
+          ],
+          [
+            "Current",
+            "A"
+          ]
+        ],
+        "rows": [
+          [
+            1.5,
+            0.23
+          ],
+          [
+            3.0,
+            0.34
+          ],
+          [
+            4.5,
+            0.43
+          ],
+          [
+            6.0,
+            0.5
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x21-p17a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "el.resistance",
+          "outcome": "o1",
+          "prompt": "What is the lamp's resistance at 6.0 V, in Ω?",
+          "answer": {
+            "value": 12,
+            "unit": "Ω",
+            "tolerance": 0.02
+          },
+          "check": "6/0.5",
+          "hints": [
+            "Find the row for 6.0 V.",
+            "0.50 A.",
+            "$6.0/0.50$.",
+            "12 Ω."
+          ],
+          "solution": "$6.0/0.50 = 12$ Ω."
+        },
+        {
+          "id": "g9-x21-p17b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "el.resistance",
+          "outcome": "o3",
+          "prompt": "At 1.5 V the resistance was only 6.4 Ω. A pupil says: “At 12 V it will be 24 Ω, twice as much as at 6 V.” What do you think?",
+          "options": [
+            {
+              "text": "It will rise, but the lamp may burn out, and nothing says that it doubles",
+              "correct": true,
+              "feedback": "Yes. From 3.0 V to 6.0 V it grew from 8.8 to 12 Ω, far from double."
+            },
+            {
+              "text": "He is right, because the resistance is in proportion to the voltage",
+              "feedback": "Check it: from 3.0 to 6.0 V the voltage doubles, but not the resistance.",
+              "misconception": "R = V/I, so a resistor has more resistance when the voltage is higher."
+            },
+            {
+              "text": "It will be 12 Ω again, because a lamp's resistance never changes",
+              "feedback": "The table shows that it does change."
+            },
+            {
+              "text": "It will be 6 Ω, because a larger current makes the resistance smaller",
+              "feedback": "The larger the current, the hotter the wire and the higher the resistance."
+            }
+          ],
+          "hints": [
+            "Work out the resistance for 3.0 V.",
+            "$3.0/0.34 = 8.8$ Ω.",
+            "Did it double when the voltage doubled?",
+            "No, it went from 8.8 to 12 Ω. And 12 V may be too much for the lamp."
+          ],
+          "solution": "It rises, but it isn't in proportion; and the lamp may not survive."
+        }
+      ]
+    },
+    {
+      "id": "g9-x21-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o3",
+      "prompt": "Which graph shows the current through a filament lamp against the voltage?",
+      "axes": "current (up) against voltage (across)",
+      "shapes": [
+        "rising-curve-down",
+        "rising-line",
+        "rising-curve-up",
+        "falling-curve"
+      ],
+      "answer": "rising-curve-down",
+      "feedback": "Correct. It bends over, because the hot wire resists more.",
+      "shapeFeedback": {
+        "rising-line": "That is a resistor at a steady temperature.",
+        "rising-curve-up": "Then the resistance would fall. Something like that is seen with a diode.",
+        "falling-curve": "More voltage never gives less current here."
+      },
+      "hints": [
+        "At first the wire is cold. Is the line steep or flat?",
+        "Steep: little resistance.",
+        "And when it glows?",
+        "Flatter. So it rises and bends over."
+      ],
+      "solution": "It rises steeply, then ever more slowly.",
+      "day": 3
+    },
+    {
+      "id": "g9-x21-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o4",
+      "prompt": "One lamp shines on a 6 V battery. You join a second, equal one in parallel. What happens?",
+      "options": [
+        {
+          "text": "Both shine as brightly as the first did alone",
+          "correct": true,
+          "feedback": "Yes. Each has the full 6 V. The battery gives twice the current."
+        },
+        {
+          "text": "Both shine, but dimmer than the first did alone",
+          "feedback": "That is what they do in series.",
+          "misconception": "Two lamps in parallel share the battery's volts, so each is dimmer."
+        },
+        {
+          "text": "The first gets dimmer, and the second stays dark",
+          "feedback": "Each has its own closed path."
+        },
+        {
+          "text": "Both shine brighter than the first did alone",
+          "feedback": "Each gets 6 V, not more."
+        }
+      ],
+      "hints": [
+        "To which points is each lamp joined?",
+        "To both ends of the battery.",
+        "So how many volts does each get?",
+        "All 6 V, as before."
+      ],
+      "solution": "Full voltage for each: just as bright.",
+      "day": 3
+    },
+    {
+      "id": "g9-x21-p20",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o4",
+      "prompt": "Two of the lamps from the table are joined in series to 6.0 V. The current is 0.34 A. What is the resistance of the two together, in Ω?",
+      "answer": {
+        "value": 17.6,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "6/0.34",
+      "hints": [
+        "$R = V/I$ for both together.",
+        "$6.0/0.34$.",
+        "17.6.",
+        "17.6 Ω. That is less than $2 \\times 12$ Ω, because each lamp is cooler now."
+      ],
+      "solution": "$6.0/0.34 = 17.6$ Ω.",
+      "day": 3
+    },
+    {
+      "id": "g9-x21-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.resistance",
+      "outcome": "o3",
+      "prompt": "A red LED needs 1.8 V and 15 mA. It runs on a 6.0 V battery, with a resistor in series. How large must the resistor be, in Ω?",
+      "answer": {
+        "value": 280,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "(6-1.8)/0.015",
+      "hints": [
+        "The resistor gets the rest of the volts.",
+        "$6.0 - 1.8 = 4.2$ V.",
+        "The current is the same: 0.015 A.",
+        "$4.2/0.015 = 280$ Ω."
+      ],
+      "solution": "$(6.0 - 1.8)/0.015 = 280$ Ω.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x21-p22",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "Use your own table: find the gradient of the line of resistance (up) against length (across), through the origin, in kΩ for each centimetre.",
+      "answer": {
+        "value": 1.4982,
+        "unit": "",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the resistance on the vertical axis.",
+        "Draw the best line through the origin.",
+        "Gradient = kilohms ÷ centimetres.",
+        "The gradient is {value} kΩ for each centimetre."
+      ],
+      "solution": "From the data, the gradient is {value} kΩ for each centimetre. A straight line through the origin: resistance is proportional to length.",
+      "day": 4
+    },
+    {
+      "id": "g9-x21-p23",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "Put the steps of planning this experiment in order.",
+      "items": [
+        "Write the question you want to answer",
+        "Decide what to change and what to measure",
+        "Decide what to keep the same",
+        "Choose the range and how often to repeat",
+        "Take the readings and fill in the table"
+      ],
+      "hints": [
+        "What comes before everything else?",
+        "The question.",
+        "What do you need to know before you choose the range?",
+        "What you change, what you measure and what you keep the same. The readings come last."
+      ],
+      "solution": "Question, variables, what stays the same, range and repeats, readings.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x21-p24",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A pencil line has 1.5 kΩ for each centimetre. How long must it be to have 12 kΩ, in cm?",
+      "answer": {
+        "value": 8,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "12/1.5",
+      "hints": [
+        "Resistance ÷ resistance of one centimetre.",
+        "$12/1.5$.",
+        "8.0.",
+        "8.0 cm."
+      ],
+      "solution": "$12/1.5 = 8.0$ cm.",
+      "day": 4
+    },
+    {
+      "id": "g9-x21-p25",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "A pencil line of 15 kΩ is joined to a 9.0 V battery. What is the current, in mA?",
+      "answer": {
+        "value": 0.6,
+        "unit": "mA",
+        "tolerance": 0.02
+      },
+      "check": "9/15000*1000",
+      "hints": [
+        "$I = V/R$, with $R = 15\\,000$ Ω.",
+        "$9.0/15\\,000 = 0.00060$ A.",
+        "In milliamperes: times 1000.",
+        "0.60 mA."
+      ],
+      "solution": "$9.0/15\\,000 = 0.60$ mA.",
+      "day": 4
+    },
+    {
+      "id": "g9-x21-p26",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "In a dimmer you turn a knob, and a contact slides along a strip of carbon. Why does the lamp get dimmer when you turn it down?",
+      "options": [
+        {
+          "text": "The current goes through a longer piece of the strip",
+          "correct": true,
+          "feedback": "Yes: more length, more resistance, less current. It is a rheostat."
+        },
+        {
+          "text": "The strip gets thicker, so more carbon is in the way",
+          "feedback": "A thicker strip would have less resistance.",
+          "misconception": "A thicker wire has more resistance, because more metal is in the way."
+        },
+        {
+          "text": "The knob takes some of the charge out of the wire",
+          "feedback": "Charge doesn't vanish."
+        },
+        {
+          "text": "The voltage of the mains falls when you turn the knob",
+          "feedback": "The mains stays the same. The lamp gets a smaller share."
+        }
+      ],
+      "hints": [
+        "What does the slide contact change?",
+        "The length of strip that the current goes through.",
+        "What does a longer strip do?",
+        "It raises the resistance, and the current falls."
+      ],
+      "solution": "Longer strip, more resistance, less current.",
+      "day": 4
+    },
+    {
+      "id": "g9-x21-p27",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "You go over the same pencil line until it is twice as thick. It had 12 kΩ. What has it now, in kΩ?",
+      "answer": {
+        "value": 6,
+        "unit": "kΩ",
+        "tolerance": 0.02
+      },
+      "check": "12/2",
+      "hints": [
+        "The width is the same and the layer twice as thick.",
+        "So the area of its cross-section doubles.",
+        "Twice the area, half the resistance.",
+        "6.0 kΩ."
+      ],
+      "solution": "$12/2 = 6.0$ kΩ.",
+      "day": 4
+    },
+    {
+      "id": "g9-x21-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "Pencil lead 1 m long with an area of 1 mm² has 30 Ω. A pencil line 8.0 cm long and 2.0 mm wide has 12 kΩ. How thick is the layer of lead on the paper, in millionths of a millimetre ($10^{-6}$ mm)?",
+      "answer": {
+        "value": 100,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "30*0.08/12000/2/10^-6",
+      "hints": [
+        "$R = 30 \\times \\dfrac{L}{A}$, with L in metres and A in mm².",
+        "$A = 30 \\times 0.080/12\\,000 = 2.0 \\times 10^{-4}$ mm².",
+        "Thickness: area ÷ width.",
+        "$1.0 \\times 10^{-4}$ mm, or 100 millionths: a few hundred atoms."
+      ],
+      "solution": "$A = 2.0 \\times 10^{-4}$ mm², and $A/2.0 = 1.0 \\times 10^{-4}$ mm $= 100 \\times 10^{-6}$ mm.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x21-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.resistance",
+      "outcome": "o1",
+      "prompt": "A toaster takes 4.0 A from 230 V. What is its resistance, in Ω?",
+      "answer": {
+        "value": 57.5,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "230/4",
+      "hints": [
+        "$R = V/I$.",
+        "$230/4.0$.",
+        "57.5.",
+        "57.5 Ω."
+      ],
+      "solution": "$230/4.0 = 57.5$ Ω."
+    },
+    {
+      "id": "g9-x21-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o2",
+      "prompt": "A wire has 24 Ω. Another of the same metal is twice as long and has twice the diameter. What is its resistance, in Ω?",
+      "answer": {
+        "value": 12,
+        "unit": "Ω",
+        "tolerance": 0.02
+      },
+      "check": "24*2/4",
+      "hints": [
+        "Twice the length: 48 Ω.",
+        "Twice the diameter: four times the area.",
+        "$48/4$.",
+        "12 Ω."
+      ],
+      "solution": "$24 \\times 2/4 = 12$ Ω."
+    },
+    {
+      "id": "g9-x21-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o3",
+      "prompt": "The graph shows the current through a part against the voltage. What is the part?",
+      "options": [
+        {
+          "text": "A diode",
+          "correct": true,
+          "feedback": "Yes: nothing backwards, and forwards only from about 0.7 V."
+        },
+        {
+          "text": "A resistor",
+          "feedback": "Its graph is a straight line through the origin, on both sides."
+        },
+        {
+          "text": "A filament lamp",
+          "feedback": "It conducts in both directions and bends over."
+        },
+        {
+          "text": "A copper wire",
+          "feedback": "It would give a very steep straight line."
+        }
+      ],
+      "hints": [
+        "What happens at negative voltages?",
+        "No current.",
+        "Which part lets current through one way only?",
+        "The diode."
+      ],
+      "solution": "One way only: a diode.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": -4,
+          "max": 4,
+          "label": "voltage (V)",
+          "step": 2
+        },
+        "y": {
+          "min": -0.2,
+          "max": 0.4,
+          "label": "current (A)",
+          "step": 0.2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                -4,
+                0
+              ],
+              [
+                0.7,
+                0
+              ],
+              [
+                3.7,
+                0.4
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          }
+        ],
+        "alt": "A graph of current against voltage. For negative voltages the current is zero. From about 0.7 volts on it rises steeply."
+      }
+    },
+    {
+      "id": "g9-x21-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.resistance",
+      "outcome": "o4",
+      "prompt": "In a string of lights one lamp burns out, and all of the others stay on. How are the lamps joined?",
+      "options": [
+        {
+          "text": "In parallel, so each has its own path",
+          "correct": true,
+          "feedback": "Yes. The others still have the full voltage."
+        },
+        {
+          "text": "In series, so they all share one path",
+          "feedback": "Then all would go out.",
+          "misconception": "Two lamps in parallel share the battery's volts, so each is dimmer."
+        },
+        {
+          "text": "In series, with a voltmeter beside each",
+          "feedback": "A voltmeter lets almost no current past."
+        },
+        {
+          "text": "In parallel, so they all share the volts",
+          "feedback": "In parallel each lamp gets the full voltage.",
+          "misconception": "Two lamps in parallel share the battery's volts, so each is dimmer."
+        }
+      ],
+      "hints": [
+        "What would happen in series?",
+        "One gap, and all are dark.",
+        "But they stay on.",
+        "So each has a path of its own: parallel."
+      ],
+      "solution": "In parallel."
+    }
+  ],
+  "prediction": {
+    "control": "dia",
+    "setup": "A nichrome wire, 1 m long and 0.2 mm thick, has a resistance of 35 Ω. You take another nichrome wire of the same length. It is twice as thick: 0.4 mm.",
+    "explain": "The resistance falls to 8.75 Ω, a quarter. Twice the diameter gives four times the area, so four times as many electrons can pass side by side. The current for the same voltage is four times as large, and V/I is a quarter.",
+    "look": "The electrons run through the crowd of atoms. In the thicker wire more of them pass at the same time. The round window shows the cut end of the wire. Watch the ammeter, and the resistance worked out from it.",
+    "caption": "Twice the diameter: four times the area, a quarter of the resistance.",
+    "from": 0.2,
+    "to": 0.4,
+    "more": [
+      {
+        "sim": "kit",
+        "text": "Put in a resistor, a lamp or a diode, and turn the battery round."
+      },
+      {
+        "sim": "circuit",
+        "text": "Change the resistance on the bench and read both meters."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How does the resistance of a pencil line depend on its length?",
+    "independent": "Length of line between the two probes: 2, 4, 6, 8 and 10 cm",
+    "dependent": "Resistance",
+    "controlled": [
+      "One line, drawn with a soft pencil (4B or softer), 2 mm wide and equally dark all along",
+      "The probes pressed down equally hard",
+      "The same range of the meter"
+    ],
+    "method": [
+      "Draw a line 12 cm long and 2 mm wide with a soft pencil. Go over it about twenty times, evenly.",
+      "Mark every 2 cm beside it.",
+      "Set a multimeter to resistance (Ω), to a range of 20 kΩ or 200 kΩ.",
+      "Press one probe on the line at 0. Press the other at 2 cm, wait and read. Then at 4, 6, 8 and 10 cm.",
+      "Do it three times and use the averages. No multimeter? Join the line to a 9 V battery and a LED, and see how the light fades as the line gets longer."
+    ],
+    "safety": "Use only the multimeter or a 9 V battery. Never put a pencil, a wire or a probe near a socket. Don't join the two ends of the battery directly.",
+    "columns": [
+      {
+        "name": "Length",
+        "unit": "cm"
+      },
+      {
+        "name": "Resistance",
+        "unit": "kΩ"
+      }
+    ],
+    "analysis": "Plot the resistance against the length. If the points lie on a line through the origin, the two are proportional. If the line cuts the vertical axis above zero, the contacts add a resistance of their own, the same for every length. How would you test the effect of the width?",
+    "sample": [
+      [
+        2,
+        3.1
+      ],
+      [
+        4,
+        5.9
+      ],
+      [
+        6,
+        9.2
+      ],
+      [
+        8,
+        11.8
+      ],
+      [
+        10,
+        15.0
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "box": [
+            10,
+            14,
+            230,
+            118
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "box": [
+            36,
+            66,
+            180,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              36,
+              58
+            ],
+            [
+              36,
+              64
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "text": "0",
+          "at": [
+            36,
+            42
+          ],
+          "c": 4
+        },
+        {
+          "line": [
+            [
+              66,
+              58
+            ],
+            [
+              66,
+              64
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "text": "2",
+          "at": [
+            66,
+            42
+          ],
+          "c": 4
+        },
+        {
+          "line": [
+            [
+              96,
+              58
+            ],
+            [
+              96,
+              64
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "text": "4",
+          "at": [
+            96,
+            42
+          ],
+          "c": 4
+        },
+        {
+          "line": [
+            [
+              126,
+              58
+            ],
+            [
+              126,
+              64
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "text": "6",
+          "at": [
+            126,
+            42
+          ],
+          "c": 4
+        },
+        {
+          "line": [
+            [
+              156,
+              58
+            ],
+            [
+              156,
+              64
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "text": "8",
+          "at": [
+            156,
+            42
+          ],
+          "c": 4
+        },
+        {
+          "line": [
+            [
+              186,
+              58
+            ],
+            [
+              186,
+              64
+            ]
+          ],
+          "c": 4,
+          "w": 1.5
+        },
+        {
+          "text": "10",
+          "at": [
+            186,
+            42
+          ],
+          "c": 4
+        },
+        {
+          "text": "cm",
+          "at": [
+            228,
+            42
+          ],
+          "c": 4
+        },
+        {
+          "text": "pencil line, 2 mm wide",
+          "at": [
+            122,
+            18
+          ],
+          "c": 4
+        },
+        {
+          "line": [
+            [
+              36,
+              72
+            ],
+            [
+              30,
+              112
+            ],
+            [
+              150,
+              146
+            ],
+            [
+              284,
+              146
+            ],
+            [
+              284,
+              112
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              156,
+              72
+            ],
+            [
+              166,
+              116
+            ],
+            [
+              270,
+              128
+            ],
+            [
+              270,
+              112
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "box": [
+            252,
+            40,
+            74,
+            72
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "box": [
+            260,
+            80,
+            58,
+            24
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "11.8",
+          "at": [
+            289,
+            87
+          ],
+          "c": 1
+        },
+        {
+          "text": "kΩ",
+          "at": [
+            289,
+            56
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A pencil line with marks every 2 centimetres. The probes of a multimeter touch it at 0 and at 8 centimetres, and it shows 11.8 kilohms.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "vocabulary": [
+    [
+      "Resistance",
+      "Volts needed for each ampere, R = V/I. Unit: ohm (Ω)."
+    ],
+    [
+      "Ohm",
+      "One volt for one ampere."
+    ],
+    [
+      "Rheostat",
+      "A resistor whose value you can change with a slider or a knob."
+    ],
+    [
+      "Diode",
+      "A part that lets current through in one direction only."
+    ],
+    [
+      "Filament",
+      "The thin wire in an old lamp that glows when a current runs through it."
+    ],
+    [
+      "Parallel circuit",
+      "A circuit in which each part has its own path to both ends of the battery."
+    ]
+  ],
+  "judge": {
+    "situation": "Dadi's old extension cord is too short. Her grandsons want to make a longer one for the room heater.",
+    "a": "Aryan: “Take the thin bell wire from the shed. Copper is copper, and it's the same plug.”",
+    "b": "Nikhil: “It's far too thin. The heater's current would make it hot. We need a cable that is made for 10 A.”",
+    "better": "b",
+    "why": "Nikhil is right. The heater draws about 9 A through whatever leads to it. The bell wire has perhaps a tenth of the area of a proper cable, so ten times the resistance, and ten times as much heat is set free in it. It can melt its plastic and start a fire, even inside a wall or under a carpet. The label on a cable says which current it may carry. And mains cables are a job for an adult who knows how, not for two boys and a shed.",
+    "misconception": "A thicker wire has more resistance, because more metal is in the way."
+  },
+  "puzzle": {
+    "question": "On the bulbs it says 230 V, 60 W and 230 V, 100 W. Side by side in the lamp shop the 100 W bulb is brighter. Now somebody joins them in **series** to 230 V. Which is brighter now?",
+    "approach": "The 60 W bulb! In the shop they are in parallel. Each gets 230 V, and the one that lets more current through gives more light. So the 100 W bulb has the **smaller** resistance: about 530 Ω, against 880 Ω. In series both carry the same current. Now the volts are shared in proportion to the resistance, and the 60 W bulb with its larger resistance gets the larger part. So more energy is set free in it. The number on a bulb holds only for the voltage that is printed beside it.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        345,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              40,
+              104
+            ],
+            [
+              300,
+              104
+            ]
+          ],
+          "c": 4,
+          "w": 2.2
+        },
+        {
+          "line": [
+            [
+              40,
+              24
+            ],
+            [
+              40,
+              104
+            ]
+          ],
+          "c": 4,
+          "w": 2.2
+        },
+        {
+          "line": [
+            [
+              300,
+              24
+            ],
+            [
+              300,
+              104
+            ]
+          ],
+          "c": 4,
+          "w": 2.2
+        },
+        {
+          "line": [
+            [
+              40,
+              24
+            ],
+            [
+              130,
+              24
+            ]
+          ],
+          "c": 4,
+          "w": 2.2
+        },
+        {
+          "line": [
+            [
+              210,
+              24
+            ],
+            [
+              300,
+              24
+            ]
+          ],
+          "c": 4,
+          "w": 2.2
+        },
+        {
+          "text": "230 V",
+          "at": [
+            170,
+            19
+          ],
+          "c": 4
+        },
+        {
+          "icon": "bulb",
+          "at": [
+            110,
+            84
+          ],
+          "w": 32,
+          "c": 1
+        },
+        {
+          "icon": "bulb",
+          "at": [
+            230,
+            84
+          ],
+          "w": 32,
+          "c": 1
+        },
+        {
+          "text": "60 W",
+          "at": [
+            110,
+            62
+          ],
+          "c": 1
+        },
+        {
+          "text": "100 W",
+          "at": [
+            230,
+            62
+          ],
+          "c": 2
+        },
+        {
+          "text": "?",
+          "at": [
+            170,
+            116
+          ],
+          "c": 3,
+          "size": 20
+        }
+      ],
+      "alt": "A 60 watt bulb and a 100 watt bulb are joined one after the other to 230 volts.",
+      "w": 365,
+      "h": 160
+    }
+  },
+  "talk": {
+    "ask": "Why does the wire in a toaster glow while its cable stays cool?",
+    "listen": "The same current runs through both, but the toaster's wire is thin and made of a poor conductor. So nearly all of the energy is left there. A cable that gets warm is a warning."
+  },
+  "toolkit": {
+    "skill": "Planning an investigation",
+    "text": "Begin with a question that can be answered by measuring. Then name three things: what you **change** (one thing only), what you **measure**, and what you **keep the same**, so that the comparison is fair. Choose at least five values over a wide range, and plan to repeat. Think of the table and the graph before you take the first reading."
+  }
+}

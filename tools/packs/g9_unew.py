@@ -22,5 +22,17 @@ from g9x09 import X9   # X9 Thermal expansion and water's odd behaviour (Phase 7
 from g9x10 import X10   # X10 Melting, boiling and evaporation (Phase 7, an Additional unit)
 from g9x11 import X11   # X11 Conduction and convection (Phase 7, an Additional unit)
 from g9x12 import X12   # X12 Radiation, Earth's energy balance and global warming (Phase 7, an Additional unit)
+from g9x13 import X13   # X13 Energy stores, transfers and efficiency (Phase 7, an Additional unit)
+from g9x14 import X14   # X14 Where our electricity comes from (Phase 7, an Additional unit)
+from g9x15 import X15   # X15 Waves, transverse and longitudinal (Phase 7, an Additional unit)
+from g9x16 import X16   # X16 The electromagnetic spectrum at work (Phase 7, an Additional unit)
+from g9x17 import X17   # X17 Reflection and plane mirrors (Phase 7, an Additional unit)
+from g9x18 import X18   # X18 Spherical mirrors (Phase 7, an Additional unit)
+from g9x19 import X19   # X19 Electric charge (Phase 7, an Additional unit)
+from g9x20 import X20   # X20 Current and voltage (Phase 7, an Additional unit)
+from g9x21 import X21   # X21 Resistance (Phase 7, an Additional unit)
+from g9x22 import X22   # X22 Magnets and electromagnets (Phase 7, an Additional unit)
+from g9x23 import X23   # X23 The Earth, the Moon and the planets (Phase 7, an Additional unit)
+from g9x24 import X24   # X24 Stars and the Universe (Phase 7, an Additional unit)
 
-PACKS = [T1, T2, T3, A1, A6, A7, A8, C12, C13, C16, X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, X12]
+PACKS = [T1, T2, T3, A1, A6, A7, A8, C12, C13, C16, X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, X12, X13, X14, X15, X16, X17, X18, X19, X20, X21, X22, X23, X24]

@@ -211,6 +211,18 @@ def TOOL(prob, **extra):
     """A Day 4 problem that practises the week's Toolkit skill."""
     return D(4, prob, toolkit=True, **extra)
 
+def RAY(diff, out, prompt, mirror, d, h, rays, view, hints, solution, f=None, topic=None, right=None, mis=None):
+    """Draw a mirror's ray diagram: the learner turns two reflected rays, then puts the image where they meet.
+    mirror: "plane", "concave" or "convex"; d, h: the object's distance and height in cm; f: the focal length (> 0).
+    rays: two of "parallel", "focus", "centre", "pole"; for a plane mirror, the heights at which they meet the glass.
+    view: (left, right, up, down, step, vstep): the centimetres shown and those between grid lines, across and up."""
+    v = dict(zip(("left", "right", "up", "down", "step", "vstep"), view))
+    q = dict(type="ray", difficulty=diff, outcome=out, prompt=prompt, mirror=mirror, object=dict(d=d, h=h), rays=list(rays), view=v, hints=hints, solution=solution, _topic=topic)
+    if f: q["f"] = f
+    if right: q["feedbackRight"] = right
+    if mis: q["misconception"] = mis
+    return q
+
 def FBD(diff, out, prompt, obj, forces, distractors, hints, solution, sizes=(), surface=None, topic=None):
     """Draw a free-body diagram: the learner adds the forces that act on `obj`, with directions and sizes.
     forces: [(id, label, dir, size)], dir one of up, down, left, right, up-left, up-right, down-left, down-right;

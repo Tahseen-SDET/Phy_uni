@@ -1,0 +1,3636 @@
+{
+  "id": "g9-x19",
+  "year": "g9",
+  "week": 219,
+  "title": "Electric charge",
+  "unit": "Electricity and magnetism",
+  "code": "X19",
+  "sim": "rubbing",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "el.charge",
+    "el.field"
+  ],
+  "prerequisites": [
+    "dyn.force"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain charging by rubbing with electrons, and say why the total charge stays the same."
+    },
+    {
+      "id": "o2",
+      "text": "I can say how charges push and pull, and why a charged thing attracts a neutral one."
+    },
+    {
+      "id": "o3",
+      "text": "I can tell conductors from insulators, and explain sparks, earthing and lightning."
+    },
+    {
+      "id": "o4",
+      "text": "I can work with charge in coulombs, and draw the electric field of a point, a ball and two plates."
+    }
+  ],
+  "hook": {
+    "question": "Rub a balloon on your hair and hold it against the wall. It sticks. You rubbed the balloon, so it is charged. But nobody has rubbed the wall. How can the balloon hold on to it?",
+    "reveal": "The wall is full of charges, positive and negative, in equal numbers. The balloon has taken electrons from your hair and is negative. It pushes the electrons in the wall a tiny way back, so that a little positive charge lies nearest to it. The near charges pull more strongly than the far ones push, and so the balloon clings. When its extra electrons have leaked away into the damp air, it falls.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "box": [
+            250,
+            6,
+            80,
+            136
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "wall",
+          "at": [
+            292,
+            124
+          ],
+          "c": 4
+        },
+        {
+          "icon": "balloon",
+          "at": [
+            214,
+            30
+          ],
+          "w": 62,
+          "c": 1
+        },
+        {
+          "text": "−",
+          "at": [
+            230,
+            106
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "−",
+          "at": [
+            232,
+            90
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "−",
+          "at": [
+            222,
+            120
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "+",
+          "at": [
+            262,
+            104
+          ],
+          "c": 2,
+          "size": 17
+        },
+        {
+          "text": "+",
+          "at": [
+            262,
+            82
+          ],
+          "c": 2,
+          "size": 17
+        },
+        {
+          "text": "−",
+          "at": [
+            314,
+            104
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "−",
+          "at": [
+            314,
+            82
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "icon": "girl",
+          "at": [
+            70,
+            6
+          ],
+          "w": 50,
+          "c": 1
+        },
+        {
+          "text": "rubbed on her hair",
+          "at": [
+            104,
+            128
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              120,
+              90
+            ],
+            [
+              172,
+              90
+            ]
+          ],
+          "c": 3,
+          "w": 3
+        }
+      ],
+      "alt": "A girl has rubbed a balloon on her hair. It sticks to a wall that nobody has rubbed. In the wall the positive charges are nearest to the balloon.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "coreIdea": "All matter is made of positive and negative charges. In a neutral thing there are equally many. **Rubbing** moves **electrons** from one thing to the other: the one that gains them is negative, the other is left positive, and the total stays zero. **Like charges repel, unlike charges attract**, and a charged thing also attracts neutral ones. In a **conductor** electrons can move about, in an **insulator** they can't. Charge is measured in **coulombs** (C); one electron has $1.6 \\times 10^{-19}$ C. Round every charge there is an **electric field**.",
+  "explanation": [
+    "Rubbing moves electrons. The one that gains them is negative, the other is positive by the same amount.",
+    "Like charges repel, unlike attract. A charged thing attracts every neutral thing.",
+    "Only repulsion proves that both things are charged.",
+    "In conductors electrons can move. In insulators they can't, so a charge stays where it is.",
+    "Field lines go from plus to minus. Close lines mean a strong field."
+  ],
+  "keyEquations": [
+    {
+      "tex": "e = 1.6 \\times 10^{-19}\\ \\text{C}",
+      "meaning": "The size of the charge of one electron or one proton."
+    },
+    {
+      "tex": "n = \\dfrac{Q}{e}",
+      "meaning": "The number of electrons that make up a charge Q."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Rubbing makes charge that wasn't there before.",
+      "whyWrong": "Rubbing only moves electrons from one thing to the other. The two charges are always equal and opposite, and the total stays zero."
+    },
+    {
+      "id": "m2",
+      "claim": "A thing becomes positive because it has gained protons.",
+      "whyWrong": "Protons sit in the middle of the atoms and don't move. A thing is positive because it has lost electrons."
+    },
+    {
+      "id": "m3",
+      "claim": "A thing without a charge has no charges in it, so a charged comb can't pull it.",
+      "whyWrong": "A neutral thing is full of charges, equally many of both kinds. A charged comb shifts them a little, and then the near ones are pulled more strongly."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Electrons change places",
+      "text": "In the middle of every atom are **protons**, which are positive. Round them are **electrons**, which are negative and very light. The protons are locked in the middle of the atom. But the outer electrons can be rubbed off. When you rub a polythene rod with a cloth, electrons go from the cloth to the rod. The rod now has too many and is negative. The cloth has too few and is positive, by just as much. **Nothing has been made.** Charge is **conserved**, like energy.",
+      "explore": {
+        "params": [
+          {
+            "id": "n",
+            "label": "Electrons moved to the rod",
+            "min": 0,
+            "max": 6,
+            "step": 1,
+            "value": 3
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            150
+          ],
+          "items": [
+            {
+              "box": [
+                10,
+                30,
+                150,
+                84
+              ],
+              "c": 4,
+              "fill": false
+            },
+            {
+              "box": [
+                180,
+                30,
+                150,
+                84
+              ],
+              "c": 4,
+              "fill": false
+            },
+            {
+              "text": "rod",
+              "at": [
+                85,
+                122
+              ],
+              "c": 4
+            },
+            {
+              "text": "cloth",
+              "at": [
+                255,
+                122
+              ],
+              "c": 4
+            },
+            {
+              "text": "+",
+              "at": [
+                26,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                49,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                72,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                95,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                118,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                141,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                196,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                219,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                242,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                265,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                288,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "+",
+              "at": [
+                311,
+                88
+              ],
+              "c": 2,
+              "size": 17
+            },
+            {
+              "text": "−",
+              "at": [
+                26,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-0"
+            },
+            {
+              "text": "−",
+              "at": [
+                49,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-1"
+            },
+            {
+              "text": "−",
+              "at": [
+                72,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-2"
+            },
+            {
+              "text": "−",
+              "at": [
+                95,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-3"
+            },
+            {
+              "text": "−",
+              "at": [
+                118,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-4"
+            },
+            {
+              "text": "−",
+              "at": [
+                141,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-5"
+            },
+            {
+              "text": "−",
+              "at": [
+                26,
+                38
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-6"
+            },
+            {
+              "text": "−",
+              "at": [
+                49,
+                38
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-7"
+            },
+            {
+              "text": "−",
+              "at": [
+                72,
+                38
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-8"
+            },
+            {
+              "text": "−",
+              "at": [
+                95,
+                38
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-9"
+            },
+            {
+              "text": "−",
+              "at": [
+                118,
+                38
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-10"
+            },
+            {
+              "text": "−",
+              "at": [
+                141,
+                38
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=6.5+n-11"
+            },
+            {
+              "text": "−",
+              "at": [
+                196,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=5.5-n-0"
+            },
+            {
+              "text": "−",
+              "at": [
+                219,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=5.5-n-1"
+            },
+            {
+              "text": "−",
+              "at": [
+                242,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=5.5-n-2"
+            },
+            {
+              "text": "−",
+              "at": [
+                265,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=5.5-n-3"
+            },
+            {
+              "text": "−",
+              "at": [
+                288,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=5.5-n-4"
+            },
+            {
+              "text": "−",
+              "at": [
+                311,
+                62
+              ],
+              "c": 1,
+              "size": 17,
+              "show": "=5.5-n-5"
+            },
+            {
+              "text": "charge −{n}",
+              "at": [
+                85,
+                6
+              ],
+              "c": 1
+            },
+            {
+              "text": "charge +{n}",
+              "at": [
+                255,
+                6
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "A rod and a cloth with six positive charges each. Electrons are moved from the cloth to the rod. The rod becomes negative, the cloth positive by the same amount.",
+          "w": 360,
+          "h": 170
+        },
+        "readout": [
+          {
+            "label": "Rod and cloth together",
+            "expr": "n-n"
+          }
+        ],
+        "title": "Count the charges",
+        "text": "Move the electrons over one by one. Do the plus signs ever move? What is the total?"
+      }
+    },
+    {
+      "heading": "Push and pull",
+      "text": "Two charged balloons hung side by side push each other away. A balloon and the hair it was rubbed on pull each other. So **like charges repel and unlike charges attract**. The force is stronger when the charges are larger, and much stronger when they are closer together. To find out whether a thing is charged, hold it near an **electroscope**: a metal rod with two thin leaves at its end. If charge reaches the leaves, both get the same kind, and they spread apart.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                10,
+                122
+              ],
+              [
+                330,
+                122
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                60,
+                122
+              ],
+              [
+                36,
+                62
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "line": [
+              [
+                74,
+                122
+              ],
+              [
+                98,
+                62
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "circle": [
+              33,
+              50,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              101,
+              50,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "−",
+            "at": [
+              33,
+              44
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              101,
+              44
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "arrow": [
+              [
+                17,
+                50
+              ],
+              [
+                2,
+                50
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                117,
+                50
+              ],
+              [
+                134,
+                50
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                216,
+                122
+              ],
+              [
+                230,
+                62
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "line": [
+              [
+                290,
+                122
+              ],
+              [
+                276,
+                62
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "circle": [
+              233,
+              50,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              273,
+              50,
+              14
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "−",
+            "at": [
+              233,
+              44
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "+",
+            "at": [
+              273,
+              44
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "like: repel",
+            "at": [
+              67,
+              12
+            ],
+            "c": 3
+          },
+          {
+            "text": "unlike: attract",
+            "at": [
+              253,
+              12
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two balls with the same charge hang apart, pushed away from each other. Two balls with opposite charges hang close together.",
+        "w": 360,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Why it pulls neutral things",
+      "text": "A charged comb lifts bits of paper that nobody has rubbed. A neutral thing isn't empty of charge. It holds equal amounts of both kinds. A negative comb pushes the paper's electrons a little way to the far side, and the near side is left positive. The near charge is pulled more strongly than the far one is pushed. So there is always a small pull. This is called **induction**. It never pushes: a charged thing attracts **every** neutral thing near it, whether the charge is positive or negative.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "box": [
+              40,
+              100,
+              260,
+              26
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "−",
+            "at": [
+              60,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              92,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              124,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              156,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              188,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              220,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              252,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              284,
+              106
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "comb",
+            "at": [
+              20,
+              107
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              110,
+              24,
+              120,
+              46
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "text": "+",
+            "at": [
+              126,
+              52
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "+",
+            "at": [
+              155,
+              52
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "+",
+            "at": [
+              184,
+              52
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "+",
+            "at": [
+              213,
+              52
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              126,
+              28
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              155,
+              28
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              184,
+              28
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "−",
+            "at": [
+              213,
+              28
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "text": "paper",
+            "at": [
+              80,
+              42
+            ],
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                250,
+                46
+              ],
+              [
+                250,
+                92
+              ]
+            ],
+            "c": 3,
+            "w": 4
+          },
+          {
+            "text": "strong pull",
+            "at": [
+              296,
+              62
+            ],
+            "c": 3
+          },
+          {
+            "text": "near: +",
+            "at": [
+              296,
+              44
+            ],
+            "c": 2
+          },
+          {
+            "text": "far: −",
+            "at": [
+              296,
+              24
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A negative comb above a piece of paper. In the paper the positive charges are on the near side and the negative ones on the far side.",
+        "w": 360,
+        "h": 160
+      }
+    },
+    {
+      "heading": "Conductors, insulators and sparks",
+      "text": "In a metal some electrons belong to no atom and can wander: it is a **conductor**. In plastic, glass, dry wood and dry air every electron stays with its atom: they are **insulators**. So you can charge a plastic rod in your hand, but not a metal spoon, whose charge runs through you to the ground. That is called **earthing**. When very much charge gathers, the air itself gives way, and the charge jumps: a **spark**. Lightning is a spark a few kilometres long. A lightning conductor gives it a safe path to the ground. And a lorry with petrol is joined to the ground by a wire before it is emptied, because one spark could set the vapour on fire."
+    },
+    {
+      "heading": "Coulombs and fields",
+      "text": "Charge is measured in **coulombs** (C). One electron carries only $1.6 \\times 10^{-19}$ C, so a coulomb is more than six million million million electrons. A rubbed balloon has some 50 nanocoulombs. Round a charge there is a region where other charges feel a force: the **electric field**. Its **lines** show which way a **positive** charge would be pushed: away from plus, towards minus. Where the lines are close together, the field is strong. A ball has the same field outside as a point in its centre. Between two flat plates the lines are parallel and evenly spaced: the field is the same everywhere.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "circle": [
+              50,
+              74,
+              6
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                59.0,
+                74.0
+              ],
+              [
+                94.0,
+                74.0
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                56.36396103067893,
+                80.36396103067892
+              ],
+              [
+                81.11269837220809,
+                105.11269837220809
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                50.0,
+                83.0
+              ],
+              [
+                50.0,
+                118.0
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                43.63603896932107,
+                80.36396103067892
+              ],
+              [
+                18.887301627791913,
+                105.11269837220809
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                41.0,
+                74.0
+              ],
+              [
+                6.0,
+                74.0
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                43.63603896932107,
+                67.63603896932108
+              ],
+              [
+                18.887301627791903,
+                42.88730162779191
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                50.0,
+                65.0
+              ],
+              [
+                49.99999999999999,
+                30.0
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                56.36396103067892,
+                67.63603896932108
+              ],
+              [
+                81.11269837220809,
+                42.8873016277919
+              ]
+            ],
+            "c": 2,
+            "w": 2.2
+          },
+          {
+            "circle": [
+              166,
+              74,
+              20
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                218.0,
+                74.0
+              ],
+              [
+                189.0,
+                74.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                202.76955262170048,
+                110.76955262170047
+              ],
+              [
+                182.26345596729058,
+                90.2634559672906
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                166.0,
+                126.0
+              ],
+              [
+                166.0,
+                97.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                129.23044737829952,
+                110.76955262170048
+              ],
+              [
+                149.73654403270942,
+                90.2634559672906
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                114.0,
+                74.0
+              ],
+              [
+                143.0,
+                74.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                129.23044737829952,
+                37.23044737829953
+              ],
+              [
+                149.7365440327094,
+                57.7365440327094
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                166.0,
+                22.0
+              ],
+              [
+                166.0,
+                51.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                202.76955262170046,
+                37.23044737829952
+              ],
+              [
+                182.26345596729058,
+                57.7365440327094
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "text": "−",
+            "at": [
+              166,
+              68
+            ],
+            "c": 1,
+            "size": 17
+          },
+          {
+            "box": [
+              240,
+              112,
+              92,
+              8
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              240,
+              28,
+              92,
+              8
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                250,
+                110
+              ],
+              [
+                250,
+                39
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                268,
+                110
+              ],
+              [
+                268,
+                39
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                286,
+                110
+              ],
+              [
+                286,
+                39
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                304,
+                110
+              ],
+              [
+                304,
+                39
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                322,
+                110
+              ],
+              [
+                322,
+                39
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "text": "point, +",
+            "at": [
+              50,
+              4
+            ],
+            "c": 2
+          },
+          {
+            "text": "ball, −",
+            "at": [
+              166,
+              2
+            ],
+            "c": 1
+          },
+          {
+            "text": "two plates",
+            "at": [
+              286,
+              4
+            ],
+            "c": 3
+          },
+          {
+            "text": "+",
+            "at": [
+              230,
+              112
+            ],
+            "c": 2
+          },
+          {
+            "text": "−",
+            "at": [
+              230,
+              28
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Three electric fields. Round a positive point the lines run outwards. Round a negative ball they run inwards. Between two plates they are parallel, from plus to minus.",
+        "w": 360,
+        "h": 160
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "What happened to the rod?",
+      "situation": "A glass rod is rubbed with silk. Afterwards the silk has a charge of −24 nC. What is the charge of the rod? Which way did the electrons go, and how many?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The total was zero and stays zero. Then divide the charge by that of one electron."
+        },
+        {
+          "kind": "solve",
+          "text": "The rod has $+24$ nC."
+        },
+        {
+          "kind": "solve",
+          "text": "The silk is negative, so it has gained electrons: they went from the glass to the silk."
+        },
+        {
+          "kind": "solve",
+          "text": "$n = \\dfrac{24 \\times 10^{-9}}{1.6 \\times 10^{-19}} = 1.5 \\times 10^{11}$ electrons."
+        },
+        {
+          "kind": "check",
+          "text": "That is 150 thousand million, and yet fewer than one atom in a million million has lost one."
+        }
+      ],
+      "answer": "+24 nC; $1.5 \\times 10^{11}$ electrons from the glass to the silk",
+      "commonSlip": "Saying that the glass gained protons."
+    },
+    {
+      "title": "Repulsion is the proof",
+      "situation": "Three light balls A, B and C hang on threads. A and B repel each other. B and C attract each other. A is positive. What can you say about B and C?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Repulsion happens only between like charges. Attraction happens between unlike charges, and also with neutral things."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark what is sure.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              110
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    70,
+                    104
+                  ],
+                  [
+                    70,
+                    62
+                  ]
+                ],
+                "c": 4,
+                "w": 1.5
+              },
+              {
+                "circle": [
+                  70,
+                  48,
+                  14
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "text": "A",
+                "at": [
+                  70,
+                  14
+                ],
+                "c": 2
+              },
+              {
+                "line": [
+                  [
+                    150,
+                    104
+                  ],
+                  [
+                    150,
+                    62
+                  ]
+                ],
+                "c": 4,
+                "w": 1.5
+              },
+              {
+                "circle": [
+                  150,
+                  48,
+                  14
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "text": "B",
+                "at": [
+                  150,
+                  14
+                ],
+                "c": 2
+              },
+              {
+                "line": [
+                  [
+                    260,
+                    104
+                  ],
+                  [
+                    260,
+                    62
+                  ]
+                ],
+                "c": 4,
+                "w": 1.5
+              },
+              {
+                "circle": [
+                  260,
+                  48,
+                  14
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "text": "C",
+                "at": [
+                  260,
+                  14
+                ],
+                "c": 4
+              },
+              {
+                "text": "+",
+                "at": [
+                  70,
+                  42
+                ],
+                "c": 2,
+                "size": 17
+              },
+              {
+                "text": "?",
+                "at": [
+                  150,
+                  43
+                ],
+                "c": 4
+              },
+              {
+                "text": "?",
+                "at": [
+                  260,
+                  43
+                ],
+                "c": 4
+              },
+              {
+                "arrow": [
+                  [
+                    92,
+                    72
+                  ],
+                  [
+                    78,
+                    72
+                  ]
+                ],
+                "c": 3,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    128,
+                    72
+                  ],
+                  [
+                    142,
+                    72
+                  ]
+                ],
+                "c": 3,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    182,
+                    72
+                  ],
+                  [
+                    200,
+                    72
+                  ]
+                ],
+                "c": 1,
+                "w": 3
+              },
+              {
+                "arrow": [
+                  [
+                    238,
+                    72
+                  ],
+                  [
+                    220,
+                    72
+                  ]
+                ],
+                "c": 1,
+                "w": 3
+              }
+            ],
+            "alt": "Three hanging balls. A and B push each other away, B and C pull each other together.",
+            "w": 360,
+            "h": 130
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "A and B repel, so B has the same charge as A: positive."
+        },
+        {
+          "kind": "solve",
+          "text": "B and C attract, so C is either negative or neutral. We can't tell."
+        },
+        {
+          "kind": "check",
+          "text": "To decide, bring C near a negative ball. If they repel, C is negative. If they attract, it is neutral."
+        }
+      ],
+      "answer": "B is positive; C is negative or neutral",
+      "commonSlip": "Concluding from attraction that C must be negative."
+    },
+    {
+      "title": "Sharing a charge",
+      "situation": "Two metal balls of the same size stand on plastic. One has +9.0 nC, the other −3.0 nC. They are pushed together until they touch, and then apart. What charge has each?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Metal conducts, so the charge can move. The total stays the same, and equal balls share it equally."
+        },
+        {
+          "kind": "solve",
+          "text": "Total: $+9.0 - 3.0 = +6.0$ nC."
+        },
+        {
+          "kind": "solve",
+          "text": "Each: $+3.0$ nC."
+        },
+        {
+          "kind": "check",
+          "text": "Electrons went from the second ball to the first: 6.0 nC of them. $-3.0 + 6.0 = +3.0$, and $9.0 - 6.0 = +3.0$."
+        }
+      ],
+      "answer": "+3.0 nC each",
+      "commonSlip": "Taking the average without the sign: 6.0 nC."
+    },
+    {
+      "title": "A charge in a field",
+      "situation": "Between two plates the electric field pushes with 40 000 N on each coulomb. A drop of oil has 5 extra electrons. What is the force on it? How heavy a drop could the field hold up? Use $g = 9.8$ m/s².",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "First the charge of the drop, then the force, then compare it with the weight."
+        },
+        {
+          "kind": "solve",
+          "text": "Charge: $5 \\times 1.6 \\times 10^{-19} = 8.0 \\times 10^{-19}$ C."
+        },
+        {
+          "kind": "solve",
+          "text": "Force: $40\\,000 \\times 8.0 \\times 10^{-19} = 3.2 \\times 10^{-14}$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "Mass: $3.2 \\times 10^{-14}/9.8 = 3.3 \\times 10^{-15}$ kg."
+        },
+        {
+          "kind": "check",
+          "text": "That is a drop about two thousandths of a millimetre wide. In 1909 Robert Millikan used such drops to find the charge of one electron."
+        }
+      ],
+      "answer": "$3.2 \\times 10^{-14}$ N; $3.3 \\times 10^{-15}$ kg",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x19-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "el.field",
+          "outcome": "o4",
+          "prompt": "What is the force on the drop, in units of $10^{-14}$ N?",
+          "answer": {
+            "value": 3.2,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "40000*5*1.6*10^-19/10^-14",
+          "hints": [
+            "The charge is $8.0 \\times 10^{-19}$ C.",
+            "On each coulomb the field pushes with 40 000 N.",
+            "$40\\,000 \\times 8.0 \\times 10^{-19}$.",
+            "$3.2 \\times 10^{-14}$ N."
+          ],
+          "solution": "$40\\,000 \\times 8.0 \\times 10^{-19} = 3.2 \\times 10^{-14}$ N."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x19-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "You rub a polythene rod with a woollen cloth. The rod becomes negative. What has happened?",
+      "options": [
+        {
+          "text": "Electrons have moved from the cloth to the rod",
+          "correct": true,
+          "feedback": "Yes. The cloth is now positive by the same amount."
+        },
+        {
+          "text": "Electrons have been made on the rod by rubbing",
+          "feedback": "They were in the cloth before.",
+          "misconception": "Rubbing makes charge that wasn't there before."
+        },
+        {
+          "text": "Protons have moved from the rod to the cloth",
+          "feedback": "Protons stay in the middle of their atoms.",
+          "misconception": "A thing becomes positive because it has gained protons."
+        },
+        {
+          "text": "Protons on the rod have turned into electrons",
+          "feedback": "Particles don't change into each other by rubbing."
+        }
+      ],
+      "hints": [
+        "Which particles can be rubbed off?",
+        "Only the outer electrons.",
+        "The rod has gained negative charge.",
+        "So electrons came to it, from the cloth."
+      ],
+      "solution": "Electrons moved from cloth to rod.",
+      "day": 1
+    },
+    {
+      "id": "g9-x19-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "After rubbing, a rod has a charge of −12 nC. What is the charge on the cloth, in nC?",
+      "answer": {
+        "value": 12,
+        "unit": "nC",
+        "tolerance": 0.02
+      },
+      "check": "12",
+      "hints": [
+        "Both were neutral at first.",
+        "The total must stay zero.",
+        "$-12 + ? = 0$.",
+        "+12 nC."
+      ],
+      "solution": "The total stays zero, so the cloth has +12 nC.",
+      "day": 1
+    },
+    {
+      "id": "g9-x19-p3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o2",
+      "prompt": "A positive glass rod and a negative comb are held, one after the other, over the same bits of neutral paper. What happens?",
+      "options": [
+        {
+          "text": "Both lift the paper",
+          "correct": true,
+          "feedback": "Yes. Each shifts the charges in the paper so that the unlike ones are nearer."
+        },
+        {
+          "text": "Only the comb lifts it",
+          "feedback": "The sign makes no difference. The paper's charges shift the other way."
+        },
+        {
+          "text": "Only the rod lifts it",
+          "feedback": "The sign makes no difference. The paper's charges shift the other way."
+        },
+        {
+          "text": "Neither can lift it",
+          "feedback": "Neutral doesn't mean without charges.",
+          "misconception": "A thing without a charge has no charges in it, so a charged comb can't pull it."
+        }
+      ],
+      "hints": [
+        "What does the negative comb do to the electrons in the paper?",
+        "It pushes them to the far side.",
+        "And the positive rod?",
+        "It pulls them to the near side. In both cases unlike charges are nearest."
+      ],
+      "solution": "A charged thing of either sign attracts neutral ones.",
+      "day": 1
+    },
+    {
+      "id": "g9-x19-p4",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "Rubbed with silk, glass becomes positive. A friend says: “So the rubbing has pushed protons into the glass.” Explain what really happened, and what you would find if you measured the charge of the silk.",
+      "model": "Protons are in the middle of the atoms and hold tight. Rubbing can't move them. The outer electrons are held more loosely, and in glass more loosely than in silk. So some electrons went from the glass to the silk. The glass now has fewer electrons than protons, and that makes it positive. The silk has got just these electrons. So it is negative, with the same size of charge, and both together are still neutral.",
+      "rubric": [
+        "Protons don't move.",
+        "Electrons went from the glass to the silk.",
+        "Positive means too few electrons.",
+        "The silk has an equal negative charge, and the total is zero."
+      ],
+      "hints": [
+        "Which particles are free to go?",
+        "The outer electrons.",
+        "What is a thing with too few electrons?",
+        "Positive. And whoever got them is negative by as much."
+      ],
+      "solution": "Electrons left the glass; the silk has the same charge with a minus sign.",
+      "day": 1
+    },
+    {
+      "id": "g9-x19-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "A comb has a charge of −3.2 nC. How many extra electrons is that, in thousand millions ($10^9$)?",
+      "answer": {
+        "value": 20,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "3.2*10^-9/(1.6*10^-19)/10^9",
+      "hints": [
+        "$n = Q/e$.",
+        "$3.2 \\times 10^{-9}/1.6 \\times 10^{-19}$.",
+        "$2.0 \\times 10^{10}$.",
+        "20 thousand million."
+      ],
+      "solution": "$n = 2.0 \\times 10^{10}$, which is 20 thousand million.",
+      "day": 1
+    },
+    {
+      "id": "g9-x19-p6",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "Put these in order, from the best conductor to the best insulator.",
+      "items": [
+        "Copper wire",
+        "Pencil lead (graphite)",
+        "Salty water",
+        "Dry wood",
+        "Polythene"
+      ],
+      "hints": [
+        "Metals come first.",
+        "Graphite conducts too, but less well.",
+        "Salty water conducts, dry wood hardly at all.",
+        "Copper, graphite, salty water, dry wood, polythene."
+      ],
+      "solution": "Copper, graphite, salty water, dry wood, polythene.",
+      "day": 1
+    },
+    {
+      "id": "g9-x19-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "A flash of lightning carries 15 C. An electron has a mass of $9.1 \\times 10^{-31}$ kg. What is the mass of all the electrons in the flash, in micrograms? (1 µg = $10^{-9}$ kg)",
+      "answer": {
+        "value": 0.0853,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "15/(1.6*10^-19)*9.1*10^-31/10^-9",
+      "hints": [
+        "Number: $15/1.6 \\times 10^{-19} = 9.4 \\times 10^{19}$.",
+        "Mass: $9.4 \\times 10^{19} \\times 9.1 \\times 10^{-31}$ kg.",
+        "$8.5 \\times 10^{-11}$ kg.",
+        "0.085 µg: far less than a grain of dust."
+      ],
+      "solution": "$9.4 \\times 10^{19} \\times 9.1 \\times 10^{-31} = 8.5 \\times 10^{-11}$ kg, or 0.085 µg.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x19-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "How many electrons make up a charge of −1.0 nC? Give it in thousand millions ($10^9$).",
+      "answer": {
+        "value": 6.25,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "10^-9/(1.6*10^-19)/10^9",
+      "hints": [
+        "$n = Q/e$.",
+        "$1.0 \\times 10^{-9}/1.6 \\times 10^{-19}$.",
+        "$6.25 \\times 10^9$.",
+        "6.25 thousand million."
+      ],
+      "solution": "$1.0 \\times 10^{-9}/1.6 \\times 10^{-19} = 6.25 \\times 10^9$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x19-p9",
+      "type": "spot",
+      "difficulty": 3,
+      "topic": "el.charge",
+      "outcome": "o2",
+      "prompt": "Ria tests whether a plastic ruler is charged. Which line is wrong?",
+      "lines": [
+        "The ruler attracts a small ball of foil that is neutral.",
+        "So charges in the foil have shifted a little.",
+        "Next, the ruler attracts a ball that is known to be negative.",
+        "So the ruler must be positive.",
+        "To be sure, she shows that it repels a ball that is known to be positive."
+      ],
+      "wrong": 3,
+      "feedback": "Attraction isn't proof: a neutral ruler would attract the charged ball as well. Only repulsion shows that both are charged, and with which sign.",
+      "hints": [
+        "When do two things attract?",
+        "Unlike charges do, and a charged thing with a neutral one.",
+        "So can the ruler be neutral in line 3?",
+        "Yes, from that test alone. So line 4 goes too far."
+      ],
+      "solution": "Line 4: attraction would happen with a neutral ruler too. Repulsion is the proof.",
+      "day": 2
+    },
+    {
+      "id": "g9-x19-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "Before petrol is pumped from a lorry, the driver joins the lorry to the ground with a wire. Why?",
+      "options": [
+        {
+          "text": "So that charge can flow away before it makes a spark",
+          "correct": true,
+          "feedback": "Yes. Petrol that flows through a pipe charges it by friction."
+        },
+        {
+          "text": "So that the lorry can't roll away while it is pumping",
+          "feedback": "A thin wire wouldn't hold a lorry."
+        },
+        {
+          "text": "So that the engine has enough current for the pump",
+          "feedback": "The wire is there for safety, not for the pump."
+        },
+        {
+          "text": "So that lightning is led into the petrol and not the cab",
+          "feedback": "Nobody would lead lightning to petrol."
+        }
+      ],
+      "hints": [
+        "What happens when petrol rubs along a pipe?",
+        "Both get charged.",
+        "What could a large charge do near petrol vapour?",
+        "Make a spark. The wire takes the charge away before."
+      ],
+      "solution": "Earthing prevents sparks.",
+      "day": 2
+    },
+    {
+      "id": "g9-x19-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "Two equal metal balls on plastic stands have +7.0 nC and −3.0 nC. They touch and are moved apart. What is the charge on each, in nC?",
+      "answer": {
+        "value": 2,
+        "unit": "nC",
+        "tolerance": 0.02
+      },
+      "check": "(7-3)/2",
+      "hints": [
+        "Metal conducts, so the charge can spread over both.",
+        "Total: $7.0 - 3.0 = 4.0$ nC.",
+        "Equal balls share equally.",
+        "+2.0 nC each."
+      ],
+      "solution": "$(7.0 - 3.0)/2 = 2.0$ nC.",
+      "day": 2
+    },
+    {
+      "id": "g9-x19-p12",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "el.charge",
+      "outcome": "o2",
+      "prompt": "You bring a negative rod near the top of a neutral electroscope, without touching it. The leaves spread. You take the rod away, and they fall together again. Explain both.",
+      "model": "The electroscope is of metal, so its electrons can move. The negative rod pushes them down, away from itself, into the leaves. Both leaves now have too many electrons, so both are negative and repel each other. The top is left positive. No charge has jumped over, so the whole electroscope is still neutral. When the rod is taken away, the electrons spread out evenly again. The leaves are neutral, nothing pushes them, and they fall together.",
+      "rubric": [
+        "Electrons can move in the metal.",
+        "The rod pushes them down into the leaves.",
+        "Both leaves have the same charge and repel.",
+        "The total is still zero, so without the rod everything goes back."
+      ],
+      "hints": [
+        "What can move in the metal?",
+        "Electrons.",
+        "Which way does the negative rod push them?",
+        "Down, into the leaves. Both get the same charge."
+      ],
+      "solution": "Electrons are pushed into the leaves, which then repel; without the rod they spread out again.",
+      "day": 2
+    },
+    {
+      "id": "g9-x19-p13",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "In dry air a spark needs about 3000 V for each millimetre. You walk over a carpet, reach for a door handle, and a spark jumps 4 mm. About what voltage was there, in V?",
+      "answer": {
+        "value": 12000,
+        "unit": "V",
+        "factor": 1.4
+      },
+      "hints": [
+        "3000 V for one millimetre.",
+        "How many millimetres?",
+        "$3000 \\times 4$.",
+        "About 12 000 V. It isn't dangerous, because the charge is so small."
+      ],
+      "solution": "$3000 \\times 4 = 12\\,000$ V.",
+      "day": 2
+    },
+    {
+      "id": "g9-x19-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "A metal ball has +8.0 nC. You touch it with an equal, neutral ball and take that away. Then you do the same with another neutral ball, and so on. After how many touches is less than 0.10 nC left?",
+      "answer": {
+        "value": 7,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "7",
+      "hints": [
+        "Each touch halves the charge.",
+        "4.0, 2.0, 1.0, 0.50, ...",
+        "0.25, 0.125, ...",
+        "After the 7th touch: 0.0625 nC."
+      ],
+      "solution": "$8.0/2^7 = 0.063$ nC, so after 7 touches.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x19-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "In the model, rub the polythene rod 15 times. What is the charge on the cloth, in nC?",
+      "answer": {
+        "value": 33.9,
+        "unit": "nC",
+        "tolerance": 0.03
+      },
+      "check": "40*(1-exp(-15/8))",
+      "hints": [
+        "Read both charges.",
+        "The rod has −33.9 nC.",
+        "The cloth has the opposite.",
+        "+33.9 nC."
+      ],
+      "solution": "The cloth has +33.9 nC, the rod −33.9 nC.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x19-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "Now rub it 10 times. How many electrons have moved, in thousand millions ($10^9$)?",
+      "answer": {
+        "value": 178,
+        "unit": "",
+        "tolerance": 0.03
+      },
+      "check": "40*(1-exp(-10/8))*10^-9/(1.6*10^-19)/10^9",
+      "hints": [
+        "Read the charge: 28.5 nC.",
+        "$n = Q/e$.",
+        "$28.5 \\times 10^{-9}/1.6 \\times 10^{-19}$.",
+        "$1.78 \\times 10^{11}$, or 178 thousand million."
+      ],
+      "solution": "$28.5 \\times 10^{-9}/1.6 \\times 10^{-19} = 1.78 \\times 10^{11}$.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x19-p17",
+      "type": "multi",
+      "prompt": "When two materials of this list are rubbed together, the one that stands higher becomes positive. The farther apart they stand, the more charge moves.",
+      "table": {
+        "columns": [
+          [
+            "Place in the list",
+            ""
+          ],
+          [
+            "Material",
+            ""
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Dry skin"
+          ],
+          [
+            2,
+            "Glass"
+          ],
+          [
+            3,
+            "Hair and nylon"
+          ],
+          [
+            4,
+            "Wool"
+          ],
+          [
+            5,
+            "Silk"
+          ],
+          [
+            6,
+            "Paper"
+          ],
+          [
+            7,
+            "Cotton"
+          ],
+          [
+            8,
+            "Rubber"
+          ],
+          [
+            9,
+            "Polythene"
+          ],
+          [
+            10,
+            "Cling film"
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x19-p17a",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "el.charge",
+          "outcome": "o1",
+          "prompt": "You rub a rubber balloon on wool. What charge does the balloon get?",
+          "options": [
+            {
+              "text": "Negative, because wool stands higher in the list",
+              "correct": true,
+              "feedback": "Yes: wool gives electrons to rubber."
+            },
+            {
+              "text": "Positive, because wool stands higher in the list",
+              "feedback": "The higher one becomes positive, and that is the wool."
+            },
+            {
+              "text": "None, because rubber doesn't conduct electricity",
+              "feedback": "Insulators can be charged by rubbing. They even keep the charge."
+            },
+            {
+              "text": "Negative for a balloon, and wool gets none at all",
+              "feedback": "The wool gets the opposite charge.",
+              "misconception": "Rubbing makes charge that wasn't there before."
+            }
+          ],
+          "hints": [
+            "Which of the two stands higher?",
+            "Wool.",
+            "So which becomes positive?",
+            "The wool. The balloon gets the electrons."
+          ],
+          "solution": "Wool +, rubber −."
+        },
+        {
+          "id": "g9-x19-p17b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "el.charge",
+          "outcome": "o1",
+          "prompt": "Which pair gives the most charge?",
+          "options": [
+            {
+              "text": "Glass and cling film",
+              "correct": true,
+              "feedback": "Yes: they are the farthest apart in the list."
+            },
+            {
+              "text": "Wool and silk",
+              "feedback": "They are neighbours."
+            },
+            {
+              "text": "Paper and cotton",
+              "feedback": "They are neighbours, so hardly any charge moves."
+            },
+            {
+              "text": "Rubber and polythene",
+              "feedback": "Both take electrons easily, so little moves."
+            }
+          ],
+          "hints": [
+            "Look for the pair with the largest distance in the list.",
+            "Glass stands second.",
+            "What stands last?",
+            "Cling film."
+          ],
+          "solution": "Glass and cling film."
+        }
+      ]
+    },
+    {
+      "id": "g9-x19-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "You go on rubbing the same rod with the same cloth. Which graph shows the charge on the rod against the number of rubs?",
+      "axes": "size of the charge (up) against number of rubs (across)",
+      "shapes": [
+        "rising-curve-down",
+        "rising-line",
+        "flat",
+        "hump"
+      ],
+      "answer": "rising-curve-down",
+      "feedback": "Correct. A charged rod pushes new electrons away, so each rub adds less.",
+      "shapeFeedback": {
+        "rising-line": "Then a thousand rubs would give a thousand times the charge. The charge that is there already repels more.",
+        "flat": "At the start it does grow.",
+        "hump": "Rubbing on doesn't take the charge away again."
+      },
+      "hints": [
+        "What does the first rub do?",
+        "It brings many electrons.",
+        "What do those do to the next ones?",
+        "They repel them. So the graph rises and levels off."
+      ],
+      "solution": "It rises quickly at first and then levels off.",
+      "day": 3
+    },
+    {
+      "id": "g9-x19-p19",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "Describe the electric field round a small positive ball and between two flat plates, one positive and one negative. How does a drawing show where the field is strong?",
+      "model": "Field lines show the way in which a positive charge would be pushed. Round a positive ball they run straight outwards in all directions. Near the ball they are close together, and farther out they spread, so the field gets weaker with distance. Between two flat plates the lines run straight from the positive to the negative plate. They are parallel and evenly spaced, so the field has the same strength everywhere between the plates. At the edges they bulge out a little.",
+      "rubric": [
+        "Lines show the direction of the push on a positive charge.",
+        "Ball: straight outwards, in all directions.",
+        "Plates: parallel lines from plus to minus.",
+        "Close lines mean a strong field; even spacing means the same strength."
+      ],
+      "hints": [
+        "Which way is a positive charge pushed near the positive ball?",
+        "Away from it.",
+        "And between the plates?",
+        "From the positive to the negative plate, everywhere the same."
+      ],
+      "solution": "Ball: outwards, spreading. Plates: parallel and even.",
+      "day": 3
+    },
+    {
+      "id": "g9-x19-p20",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "A speck of paper has a mass of 2.0 mg and a charge of 4.0 nC. How strong must an electric field be to hold it up, in kN for each coulomb? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 4.9,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "2*10^-6*9.8/(4*10^-9)/1000",
+      "hints": [
+        "The electric force must equal the weight.",
+        "Weight: $2.0 \\times 10^{-6} \\times 9.8 = 1.96 \\times 10^{-5}$ N.",
+        "Field: force ÷ charge $= 1.96 \\times 10^{-5}/4.0 \\times 10^{-9}$.",
+        "4900 N for each coulomb, or 4.9 kN."
+      ],
+      "solution": "$1.96 \\times 10^{-5}/4.0 \\times 10^{-9} = 4900$ N/C, or 4.9 kN/C.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x19-p21",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "Use your own table: find the gradient of the best straight line of the number of bits (up) against the number of rubs (across).",
+      "answer": {
+        "value": 0.54,
+        "unit": "",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the average number of bits on the vertical axis.",
+        "Draw the best straight line.",
+        "Gradient = bits ÷ rubs.",
+        "The gradient is {value}: that many more bits for each rub."
+      ],
+      "solution": "From the data, the gradient is {value} bits for each rub. But look at the points: do they really lie on a straight line?",
+      "day": 4
+    },
+    {
+      "id": "g9-x19-p22",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "After 10 rubs a comb lifts 8, 11 and 8 bits of paper in three tries. What is the average?",
+      "answer": {
+        "value": 9,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(8+11+8)/3",
+      "hints": [
+        "Add the three.",
+        "27.",
+        "$27/3$.",
+        "9 bits."
+      ],
+      "solution": "$27/3 = 9$.",
+      "day": 4
+    },
+    {
+      "id": "g9-x19-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "Four tries with 20 rubs give 14, 15, 3 and 16 bits. In the third try the comb had touched the table. What average should you use?",
+      "answer": {
+        "value": 15,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(14+15+16)/3",
+      "hints": [
+        "One reading doesn't fit, and you know why.",
+        "Leave it out, and say so.",
+        "$14 + 15 + 16 = 45$.",
+        "$45/3 = 15$."
+      ],
+      "solution": "Leave out the 3, as the charge had run off: $45/3 = 15$.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x19-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "The experiment works well in January and hardly at all in July, when it rains. Why?",
+      "options": [
+        {
+          "text": "Damp air leaves a thin film of water, and the charge runs off",
+          "correct": true,
+          "feedback": "Yes. The water on the comb and on you conducts a little."
+        },
+        {
+          "text": "Wet paper is so heavy that no comb can lift it any more",
+          "feedback": "Bits of paper gain almost no weight in damp air."
+        },
+        {
+          "text": "In summer the air is warmer, and warm plastic has no charge",
+          "feedback": "Warm and dry works very well."
+        },
+        {
+          "text": "Rain makes the electrons in the plastic stick to their atoms",
+          "feedback": "The rain outside does nothing to the atoms of a comb."
+        }
+      ],
+      "hints": [
+        "What does charge need in order to run away?",
+        "A conductor.",
+        "Which conductor is everywhere in July?",
+        "Water, in a thin film on every surface."
+      ],
+      "solution": "A film of water conducts the charge away.",
+      "day": 4
+    },
+    {
+      "id": "g9-x19-p25",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "On a damp day a rod loses half of its charge every 3 minutes. It starts with −40 nC. How much is left after 9 minutes? Give the size, in nC.",
+      "answer": {
+        "value": 5,
+        "unit": "nC",
+        "tolerance": 0.02
+      },
+      "check": "40/2^3",
+      "hints": [
+        "How many times 3 minutes are 9 minutes?",
+        "Three.",
+        "$40 \\to 20 \\to 10 \\to 5$.",
+        "5 nC."
+      ],
+      "solution": "$40/2^3 = 5$ nC.",
+      "day": 4
+    },
+    {
+      "id": "g9-x19-p26",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "A charged comb has 225 thousand million extra electrons. What is the size of its charge, in nC?",
+      "answer": {
+        "value": 36,
+        "unit": "nC",
+        "tolerance": 0.02
+      },
+      "check": "2.25*10^11*1.6*10^-19*10^9",
+      "hints": [
+        "$Q = ne$.",
+        "$2.25 \\times 10^{11} \\times 1.6 \\times 10^{-19}$.",
+        "$3.6 \\times 10^{-8}$ C.",
+        "36 nC."
+      ],
+      "solution": "$2.25 \\times 10^{11} \\times 1.6 \\times 10^{-19} = 3.6 \\times 10^{-8}$ C, or 36 nC.",
+      "day": 4
+    },
+    {
+      "id": "g9-x19-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "el.charge",
+      "outcome": "o2",
+      "prompt": "At half the distance two charges push each other 4 times as hard. Two balloons 24 cm apart repel with 0.015 N. With what force do they repel at 6.0 cm, in N?",
+      "answer": {
+        "value": 0.24,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "0.015*4^2",
+      "hints": [
+        "From 24 to 6.0 cm is halving twice.",
+        "At 12 cm: $4 \\times 0.015 = 0.060$ N.",
+        "At 6.0 cm: 4 times that.",
+        "0.24 N."
+      ],
+      "solution": "$0.015 \\times 4 \\times 4 = 0.24$ N.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x19-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "el.charge",
+      "outcome": "o1",
+      "prompt": "A rod gets a charge of −15 nC by rubbing. What is the total charge of the rod and the cloth?",
+      "options": [
+        {
+          "text": "Zero",
+          "correct": true,
+          "feedback": "Yes. The cloth has +15 nC."
+        },
+        {
+          "text": "−15 nC",
+          "feedback": "The cloth isn't neutral any more.",
+          "misconception": "Rubbing makes charge that wasn't there before."
+        },
+        {
+          "text": "−30 nC",
+          "feedback": "The cloth has the opposite charge, not the same."
+        },
+        {
+          "text": "+15 nC",
+          "feedback": "That is the cloth alone."
+        }
+      ],
+      "hints": [
+        "What was the total before?",
+        "Zero.",
+        "Does rubbing make charge?",
+        "No, it only moves it."
+      ],
+      "solution": "Zero, before and after."
+    },
+    {
+      "id": "g9-x19-e2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o2",
+      "prompt": "A ball on a thread is pushed away by a positive rod. What do you know about the ball?",
+      "options": [
+        {
+          "text": "It is positive",
+          "correct": true,
+          "feedback": "Yes. Only like charges repel."
+        },
+        {
+          "text": "It is negative",
+          "feedback": "Then it would be attracted."
+        },
+        {
+          "text": "It is neutral",
+          "feedback": "A neutral ball would be attracted as well.",
+          "misconception": "A thing without a charge has no charges in it, so a charged comb can't pull it."
+        },
+        {
+          "text": "Nothing for sure",
+          "feedback": "From attraction you couldn't be sure. Repulsion is a proof."
+        }
+      ],
+      "hints": [
+        "Which things repel?",
+        "Only things with like charges.",
+        "The rod is positive.",
+        "So the ball is positive too."
+      ],
+      "solution": "Repulsion proves a like charge: positive.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                60,
+                124
+              ],
+              [
+                300,
+                124
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                200,
+                124
+              ],
+              [
+                236,
+                58
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "circle": [
+              241,
+              46,
+              14
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "?",
+            "at": [
+              241,
+              41
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              60,
+              38,
+              110,
+              14
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "+",
+            "at": [
+              76,
+              40
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "+",
+            "at": [
+              102,
+              40
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "+",
+            "at": [
+              128,
+              40
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "text": "+",
+            "at": [
+              154,
+              40
+            ],
+            "c": 2,
+            "size": 17
+          },
+          {
+            "arrow": [
+              [
+                186,
+                46
+              ],
+              [
+                214,
+                46
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                200,
+                124
+              ],
+              [
+                200,
+                70
+              ]
+            ],
+            "c": 4,
+            "w": 1,
+            "dash": true
+          }
+        ],
+        "alt": "A ball on a thread swings away from a positive rod.",
+        "w": 360,
+        "h": 150
+      }
+    },
+    {
+      "id": "g9-x19-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "el.charge",
+      "outcome": "o3",
+      "prompt": "You rub a metal spoon that you hold in your bare hand. Why doesn't it keep a charge?",
+      "options": [
+        {
+          "text": "The charge runs through the metal and your body to the ground",
+          "correct": true,
+          "feedback": "Yes. With a plastic handle it would stay."
+        },
+        {
+          "text": "Metals have no electrons that could be rubbed off or added",
+          "feedback": "Metals have more free electrons than anything else."
+        },
+        {
+          "text": "Metal is too smooth, and so nothing can be rubbed off it",
+          "feedback": "Glass is smooth too, and can be charged."
+        },
+        {
+          "text": "The spoon is too heavy to be charged by a piece of cloth",
+          "feedback": "Weight has nothing to do with it."
+        }
+      ],
+      "hints": [
+        "Is metal a conductor?",
+        "Yes.",
+        "And are you?",
+        "Well enough. So the charge has a way to the ground."
+      ],
+      "solution": "It is earthed through your body."
+    },
+    {
+      "id": "g9-x19-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "el.field",
+      "outcome": "o4",
+      "prompt": "A balloon has a charge of −48 nC. How many extra electrons does it have, in thousand millions ($10^9$)?",
+      "answer": {
+        "value": 300,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "48*10^-9/(1.6*10^-19)/10^9",
+      "hints": [
+        "$n = Q/e$.",
+        "$48 \\times 10^{-9}/1.6 \\times 10^{-19}$.",
+        "$3.0 \\times 10^{11}$.",
+        "300 thousand million."
+      ],
+      "solution": "$3.0 \\times 10^{11}$, which is 300 thousand million."
+    }
+  ],
+  "prediction": {
+    "control": "rubs",
+    "setup": "A polythene rod is rubbed 5 times with a woollen cloth. The rod now has −18.6 nC. Weigh the charge of the rod and the cloth together: what is the total? Now you rub 15 times.",
+    "explain": "The total stays zero. After 15 rubs the rod has −33.9 nC, and the cloth +33.9 nC. Every electron that arrives on the rod has left the cloth. Rubbing never makes charge. It only separates what was there.",
+    "look": "Red plus signs stay where they are. The blue electrons wander from the cloth to the rod. The bars show both charges, always equal and opposite. On the right the electroscope tells you how strong the charge is.",
+    "caption": "Charge is conserved: what one gains, the other loses.",
+    "from": 5,
+    "to": 15,
+    "more": [
+      {
+        "sim": "efield",
+        "text": "See the field of two charged balls, or between two plates."
+      },
+      {
+        "sim": "charge",
+        "text": "How does the force between two charges depend on their distance?"
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How does the number of rubs change how strongly a comb is charged?",
+    "independent": "Number of rubs: 5, 10, 15, 20 and 25",
+    "dependent": "Number of bits of paper that the comb lifts",
+    "controlled": [
+      "The same plastic comb and the same dry woollen cloth",
+      "Bits of paper of the same size, 5 mm square",
+      "The comb held 1 cm above the paper for 3 seconds"
+    ],
+    "method": [
+      "Cut about 40 bits of thin paper, 5 mm square, and spread them on a dry table.",
+      "Touch the comb along its whole length to a metal tap, to take away any charge.",
+      "Rub it 5 times, always in the same direction and equally hard.",
+      "Hold it 1 cm above the bits for 3 seconds, move it away and count the bits it carries.",
+      "Do it three times for each number of rubs. Write down the average, and leave out a try only if you know what went wrong."
+    ],
+    "safety": "Do this well away from petrol, gas and other things that burn. Dry days work best, and dry hands too.",
+    "columns": [
+      {
+        "name": "Number of rubs",
+        "unit": ""
+      },
+      {
+        "name": "Bits lifted (average of 3)",
+        "unit": ""
+      }
+    ],
+    "analysis": "Plot the average number of bits against the number of rubs. Is the line straight, or does it level off? Think about what the electrons on the comb do to those that are still to come. How far do your three tries differ? If they differ by more than the step from one point to the next, you can't be sure of the shape.",
+    "sample": [
+      [
+        5,
+        4
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        25,
+        15
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              10
+            ],
+            [
+              340,
+              10
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "box": [
+            110,
+            13,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            139,
+            15,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            168,
+            13,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            197,
+            15,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            226,
+            13,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            125,
+            15,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            154,
+            13,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            183,
+            15,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            212,
+            13,
+            8,
+            3
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            96,
+            84,
+            150,
+            16
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              100,
+              84
+            ],
+            [
+              100,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              109,
+              84
+            ],
+            [
+              109,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              118,
+              84
+            ],
+            [
+              118,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              127,
+              84
+            ],
+            [
+              127,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              136,
+              84
+            ],
+            [
+              136,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              145,
+              84
+            ],
+            [
+              145,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              154,
+              84
+            ],
+            [
+              154,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              163,
+              84
+            ],
+            [
+              163,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              172,
+              84
+            ],
+            [
+              172,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              181,
+              84
+            ],
+            [
+              181,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              190,
+              84
+            ],
+            [
+              190,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              199,
+              84
+            ],
+            [
+              199,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              208,
+              84
+            ],
+            [
+              208,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              217,
+              84
+            ],
+            [
+              217,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              226,
+              84
+            ],
+            [
+              226,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              235,
+              84
+            ],
+            [
+              235,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              244,
+              84
+            ],
+            [
+              244,
+              62
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "box": [
+            118,
+            52,
+            8,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            150,
+            52,
+            8,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            182,
+            52,
+            8,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            214,
+            52,
+            8,
+            8
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "arrow": [
+            [
+              270.0,
+              40.0
+            ],
+            [
+              270,
+              18
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              270.0,
+              40.0
+            ],
+            [
+              270,
+              62
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "1 cm",
+          "at": [
+            298.0,
+            35.0
+          ],
+          "c": 3
+        },
+        {
+          "icon": "hand",
+          "at": [
+            60,
+            70
+          ],
+          "w": 50,
+          "c": 1
+        },
+        {
+          "text": "5 to 25 rubs",
+          "at": [
+            170,
+            116
+          ],
+          "c": 1
+        },
+        {
+          "text": "bits, 5 mm",
+          "at": [
+            60,
+            30
+          ],
+          "c": 2
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            312,
+            100
+          ],
+          "w": 30,
+          "c": 1
+        },
+        {
+          "text": "3 s",
+          "at": [
+            312,
+            84
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A comb that has been rubbed is held one centimetre above small bits of paper. Some of them hang on its teeth.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "vocabulary": [
+    [
+      "Electron",
+      "A light particle with a negative charge. Rubbing can move it."
+    ],
+    [
+      "Neutral",
+      "With equal amounts of positive and negative charge."
+    ],
+    [
+      "Conductor",
+      "A material in which electrons can move about, such as a metal."
+    ],
+    [
+      "Insulator",
+      "A material in which the electrons stay with their atoms."
+    ],
+    [
+      "Induction",
+      "The shift of charges in a neutral thing when a charge is near."
+    ],
+    [
+      "Electric field",
+      "The region round a charge in which another charge feels a force."
+    ]
+  ],
+  "judge": {
+    "situation": "A storm comes up while two friends are out in the fields. The nearest things are a tall tree, all alone, and a car.",
+    "a": "Bilal: “Under the tree! It's dry there, and wood is an insulator, so the lightning won't touch it.”",
+    "b": "Tara: “Into the car, and shut the windows. Its metal body leads the charge round us to the ground.”",
+    "better": "b",
+    "why": "Tara is right. Lightning takes the easiest way to the ground, and a tall tree is a good part of that way: its sap is salty water and conducts. From the trunk the charge can jump over to people beside it. In a closed car the charge runs along the metal outside and jumps from there to the ground. Inside there is hardly any field. If there is no car and no house, crouch down low, away from trees and with your feet together."
+  },
+  "puzzle": {
+    "question": "Let a thin, smooth stream of water run from a tap. Rub a comb and hold it near. The stream bends towards the comb. Now suppose that you had a glass rod instead, charged the opposite way. Would the stream bend away from it?",
+    "approach": "No, it bends towards the glass rod as well. The water isn't charged. But each water molecule has a slightly positive and a slightly negative end, and it can turn. Near a negative comb the molecules turn their positive ends to it, and near a positive rod their negative ends. Either way, the unlike end is nearer, and the pull wins. So a neutral thing is attracted by both kinds of charge. If the stream ever bent away, you would know that the water itself was charged.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "box": [
+            120,
+            120,
+            60,
+            14
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            160,
+            104,
+            14,
+            18
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              167.0,
+              104
+            ],
+            [
+              167.0,
+              98
+            ],
+            [
+              167.0832,
+              92
+            ],
+            [
+              167.52,
+              86
+            ],
+            [
+              168.3312,
+              80
+            ],
+            [
+              169.5168,
+              74
+            ],
+            [
+              171.0768,
+              68
+            ],
+            [
+              173.0112,
+              62
+            ],
+            [
+              175.32,
+              56
+            ],
+            [
+              178.0032,
+              50
+            ],
+            [
+              181.0608,
+              44
+            ],
+            [
+              184.4928,
+              38
+            ],
+            [
+              188.29919999999998,
+              32
+            ],
+            [
+              192.48,
+              26
+            ],
+            [
+              197.0352,
+              20
+            ],
+            [
+              201.9648,
+              14
+            ],
+            [
+              207.2688,
+              8
+            ]
+          ],
+          "c": 1,
+          "w": 6
+        },
+        {
+          "box": [
+            214,
+            66,
+            110,
+            14
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "−",
+          "at": [
+            230,
+            68
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "−",
+          "at": [
+            256,
+            68
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "−",
+          "at": [
+            282,
+            68
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "−",
+          "at": [
+            308,
+            68
+          ],
+          "c": 1,
+          "size": 17
+        },
+        {
+          "text": "comb",
+          "at": [
+            268,
+            94
+          ],
+          "c": 1
+        },
+        {
+          "text": "water",
+          "at": [
+            136,
+            40
+          ],
+          "c": 1
+        },
+        {
+          "box": [
+            10,
+            66,
+            90,
+            14
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "+",
+          "at": [
+            24,
+            68
+          ],
+          "c": 2,
+          "size": 17
+        },
+        {
+          "text": "+",
+          "at": [
+            46,
+            68
+          ],
+          "c": 2,
+          "size": 17
+        },
+        {
+          "text": "+",
+          "at": [
+            68,
+            68
+          ],
+          "c": 2,
+          "size": 17
+        },
+        {
+          "text": "+",
+          "at": [
+            90,
+            68
+          ],
+          "c": 2,
+          "size": 17
+        },
+        {
+          "text": "glass rod",
+          "at": [
+            54,
+            94
+          ],
+          "c": 2
+        },
+        {
+          "text": "and now?",
+          "at": [
+            54,
+            44
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A thin stream of water from a tap bends towards a negative comb. On the other side a positive glass rod waits.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "talk": {
+    "ask": "Why does a balloon stick to the wall after you have rubbed it on your hair?",
+    "listen": "It has taken electrons from the hair. They push the electrons in the wall a little way back, so the near side of the wall is positive and pulls the balloon. Rubbing makes no charge. It only moves it."
+  },
+  "toolkit": {
+    "skill": "Repeat readings and averages",
+    "text": "Do each measurement at least three times. The average is better than a single reading, and the spread shows how far you can trust it. If one reading lies far from the others, ask what went wrong. If you know the reason, leave it out and write that down. If you don't, measure again. Never throw a reading away only because you don't like it."
+  }
+}

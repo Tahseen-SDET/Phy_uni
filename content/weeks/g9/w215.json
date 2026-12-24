@@ -1,0 +1,4041 @@
+{
+  "id": "g9-x15",
+  "year": "g9",
+  "week": 215,
+  "title": "Waves: transverse and longitudinal",
+  "unit": "Waves",
+  "code": "X15",
+  "sim": "slinky",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "wave.basics",
+    "wave.speed",
+    "wave.ripples"
+  ],
+  "prerequisites": [
+    "kin.speed",
+    "math.graphs"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can say what a wave carries, and describe it by its amplitude, wavelength, frequency and wavefronts."
+    },
+    {
+      "id": "o2",
+      "text": "I can tell a transverse wave from a longitudinal one, and give examples of both."
+    },
+    {
+      "id": "o3",
+      "text": "I can use $v = f\\lambda$ for any wave."
+    },
+    {
+      "id": "o4",
+      "text": "I can say how waves are reflected, refracted and diffracted, and show it in a ripple tank."
+    }
+  ],
+  "hook": {
+    "question": "You drop a stone into a still pond. Rings spread out, and three seconds later they reach a leaf far from the splash. The leaf bobs up and down. When the rings have passed, it floats exactly where it was. Something has travelled across the pond. What was it?",
+    "reveal": "Energy. The water didn't travel: it only moved up and down (in fact in small circles) and came back, and the leaf with it. Each bit of water pulled on the next, and so the disturbance ran outwards. That is what a **wave** is: it carries energy and news from place to place, and leaves the stuff it runs through behind.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            6,
+            340,
+            40
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "ellipse": [
+            70,
+            46,
+            22,
+            5.5
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "ellipse": [
+            70,
+            46,
+            44,
+            11.0
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "ellipse": [
+            70,
+            46,
+            66,
+            16.5
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "icon": "ball",
+          "at": [
+            70,
+            88
+          ],
+          "w": 18,
+          "c": 4
+        },
+        {
+          "arrow": [
+            [
+              70,
+              86
+            ],
+            [
+              70,
+              62
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "splash",
+          "at": [
+            116,
+            98
+          ],
+          "c": 2
+        },
+        {
+          "ellipse": [
+            284,
+            48,
+            14,
+            5
+          ],
+          "c": 3,
+          "fill": true
+        },
+        {
+          "arrow": [
+            [
+              284,
+              58
+            ],
+            [
+              284,
+              82
+            ]
+          ],
+          "c": 3,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              284,
+              40
+            ],
+            [
+              284,
+              16
+            ]
+          ],
+          "c": 3,
+          "w": 3
+        },
+        {
+          "text": "leaf",
+          "at": [
+            284,
+            90
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              150,
+              66
+            ],
+            [
+              238,
+              66
+            ]
+          ],
+          "c": 1,
+          "w": 4
+        },
+        {
+          "text": "What travels?",
+          "at": [
+            194,
+            78
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A stone falls into a pond. Rings spread out towards a leaf, which bobs up and down.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "coreIdea": "A **wave** transfers energy without transferring matter. In a **transverse** wave the particles vibrate at right angles to the direction of travel (light, ripples, a shaken rope). In a **longitudinal** wave they vibrate along it (sound). **Wavelength** λ is the length of one whole wave, **frequency** f the number of waves each second, **amplitude** the greatest distance from rest. Together $v = f\\lambda$. The material sets the speed, and the source sets the frequency. Waves are **reflected** by a wall, **refracted** where their speed changes, and **diffracted** when they pass a gap or an edge.",
+  "explanation": [
+    "A wave transfers energy, not matter.",
+    "Transverse: vibration at right angles to the travel (light, ripples, S-waves). Longitudinal: along it (sound, P-waves).",
+    "Amplitude is measured from the middle line to a crest. Wavelength is from crest to crest.",
+    "$v = f\\lambda$. The source sets f, the material sets v.",
+    "Reflection: equal angles. Refraction: the speed changes, so λ changes and f does not. Diffraction: spreading, most when gap ≈ λ."
+  ],
+  "keyEquations": [
+    {
+      "tex": "v = f\\lambda",
+      "meaning": "Wave speed = frequency × wavelength."
+    },
+    {
+      "tex": "f = \\dfrac{1}{T}",
+      "meaning": "Frequency is one over the period, the time for one wave to pass."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A wave carries the water, or the rope, along with it.",
+      "whyWrong": "The material only vibrates about its place. A floating leaf bobs and stays. What moves along is the energy."
+    },
+    {
+      "id": "m2",
+      "claim": "If you shake a spring faster, the waves travel along it faster.",
+      "whyWrong": "The speed belongs to the spring: its tension and its mass. Faster shaking gives shorter waves at the same speed."
+    },
+    {
+      "id": "m3",
+      "claim": "When a wave slows down, its frequency falls.",
+      "whyWrong": "Every wave that arrives has to leave again, so as many pass each second on both sides. The wavelength changes, not the frequency."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "What travels, and what stays",
+      "text": "Flick one end of a rope. A hump runs along it, but no piece of the rope goes with it. Each piece is pulled up by its neighbour, falls back, and has by then pulled up the next one. So a wave is a **vibration that is passed on**. It carries energy: enough to lift the leaf, to shake your eardrum, or to knock down a sea wall. And it can carry a message. But it doesn't carry matter.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                10.0,
+                52.0
+              ],
+              [
+                15.333333333333332,
+                56.9743284749365
+              ],
+              [
+                20.666666666666664,
+                61.45564220880733
+              ],
+              [
+                26.0,
+                64.9997900480909
+              ],
+              [
+                31.333333333333332,
+                67.25550505533286
+              ],
+              [
+                36.66666666666667,
+                67.99921921410314
+              ],
+              [
+                42.0,
+                67.15722166166707
+              ],
+              [
+                47.333333333333336,
+                64.8129643066358
+              ],
+              [
+                52.666666666666664,
+                61.19879075854487
+              ],
+              [
+                58.0,
+                56.67290833019162
+              ],
+              [
+                63.333333333333336,
+                51.68388545945685
+              ],
+              [
+                68.66666666666666,
+                46.72619327569588
+              ],
+              [
+                74.0,
+                42.291197666902505
+              ],
+              [
+                79.33333333333333,
+                38.81845911299149
+              ],
+              [
+                84.66666666666667,
+                36.6521670472847
+              ],
+              [
+                90.0,
+                36.00702661585929
+              ],
+              [
+                95.33333333333333,
+                36.946978860074466
+              ],
+              [
+                100.66666666666667,
+                39.378863403684335
+              ],
+              [
+                106.0,
+                43.06165174714156
+              ],
+              [
+                111.33333333333333,
+                47.630336040502655
+              ],
+              [
+                116.66666666666667,
+                52.63210567520989
+              ],
+              [
+                122.0,
+                57.57122616695038
+              ],
+              [
+                127.33333333333333,
+                61.958172301899445
+              ],
+              [
+                132.66666666666669,
+                65.35814587087398
+              ],
+              [
+                138.0,
+                67.43416931053373
+              ],
+              [
+                143.33333333333334,
+                67.98048416248434
+              ],
+              [
+                148.66666666666666,
+                66.94294416826462
+              ],
+              [
+                154.0,
+                64.42438180348867
+              ],
+              [
+                159.33333333333334,
+                60.67441636418493
+              ],
+              [
+                164.66666666666666,
+                56.06471374442912
+              ],
+              [
+                170.0,
+                51.05214995370058
+              ],
+              [
+                175.33333333333334,
+                46.13352930474483
+              ],
+              [
+                180.66666666666666,
+                41.79634523468883
+              ],
+              [
+                186.0,
+                38.4704639439708
+              ],
+              [
+                191.33333333333334,
+                36.48551957549471
+              ],
+              [
+                196.66666666666666,
+                36.03824357528086
+              ],
+              [
+                202.0,
+                37.172966281090666
+              ],
+              [
+                207.33333333333334,
+                39.77722326203564
+              ],
+              [
+                212.66666666666666,
+                43.59290187284148
+              ],
+              [
+                218.0,
+                48.24182326750427
+              ],
+              [
+                223.33333333333334,
+                53.263224392443405
+              ],
+              [
+                228.66666666666666,
+                58.159425050648906
+              ],
+              [
+                234.0,
+                62.44515389104834
+              ],
+              [
+                239.33333333333334,
+                65.69564453458703
+              ],
+              [
+                244.66666666666666,
+                67.58873494250236
+              ],
+              [
+                250.0,
+                67.93679748184347
+              ],
+              [
+                255.33333333333334,
+                66.70533504137765
+              ],
+              [
+                260.66666666666663,
+                64.01640010301828
+              ],
+              [
+                266.0,
+                60.136497898387525
+              ],
+              [
+                271.3333333333333,
+                55.450172590665254
+              ],
+              [
+                276.6666666666667,
+                50.421894403275
+              ],
+              [
+                282.0,
+                45.55002513139243
+              ],
+              [
+                287.3333333333333,
+                41.31742459814444
+              ],
+              [
+                292.6666666666667,
+                38.143593539449
+              ],
+              [
+                298.0,
+                36.343096123207935
+              ],
+              [
+                303.3333333333333,
+                36.09438292258511
+              ],
+              [
+                308.6666666666667,
+                37.42210435518412
+              ],
+              [
+                314.0,
+                40.19466753533236
+              ],
+              [
+                319.3333333333333,
+                44.13727868428437
+              ],
+              [
+                324.6666666666667,
+                48.859178441351226
+              ],
+              [
+                330.0,
+                53.89237073474183
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "smooth": true
+          },
+          {
+            "ellipse": [
+              143,
+              71,
+              13,
+              5
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                143,
+                80
+              ],
+              [
+                143,
+                104
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                143,
+                62
+              ],
+              [
+                143,
+                20
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                232,
+                100
+              ],
+              [
+                316,
+                100
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "text": "the leaf: up and down",
+            "at": [
+              60,
+              100
+            ],
+            "c": 3
+          },
+          {
+            "text": "the wave",
+            "at": [
+              200,
+              95
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Ripples run to the right across a pond. A leaf on the water moves only up and down.",
+        "w": 360,
+        "h": 140
+      }
+    },
+    {
+      "heading": "Two kinds of wave",
+      "text": "Lay a long spring on the floor and hold one end. Shake your hand **sideways**, and the coils move sideways while the wave runs along: a **transverse** wave. Light, radio, ripples on water and the slow S-waves of an earthquake are like this. Now push your hand **forwards and back**. The coils crowd together in **compressions** and spread out in **rarefactions**, and these run along: a **longitudinal** wave. Sound is one, and so are the fast P-waves of an earthquake.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                20.0,
+                122.0
+              ],
+              [
+                25.0,
+                128.18033988749895
+              ],
+              [
+                30.0,
+                133.75570504584945
+              ],
+              [
+                35.0,
+                138.18033988749895
+              ],
+              [
+                40.0,
+                141.02113032590307
+              ],
+              [
+                45.0,
+                142.0
+              ],
+              [
+                50.0,
+                141.02113032590307
+              ],
+              [
+                55.0,
+                138.18033988749895
+              ],
+              [
+                60.0,
+                133.75570504584945
+              ],
+              [
+                65.0,
+                128.18033988749895
+              ],
+              [
+                70.0,
+                122.0
+              ],
+              [
+                75.0,
+                115.81966011250105
+              ],
+              [
+                80.0,
+                110.24429495415055
+              ],
+              [
+                85.0,
+                105.81966011250105
+              ],
+              [
+                90.0,
+                102.97886967409693
+              ],
+              [
+                95.0,
+                102.0
+              ],
+              [
+                100.0,
+                102.97886967409693
+              ],
+              [
+                105.0,
+                105.81966011250105
+              ],
+              [
+                110.0,
+                110.24429495415053
+              ],
+              [
+                115.0,
+                115.81966011250105
+              ],
+              [
+                120.0,
+                122.0
+              ],
+              [
+                125.0,
+                128.18033988749895
+              ],
+              [
+                130.0,
+                133.75570504584945
+              ],
+              [
+                135.0,
+                138.18033988749895
+              ],
+              [
+                140.0,
+                141.02113032590307
+              ],
+              [
+                145.0,
+                142.0
+              ],
+              [
+                150.0,
+                141.02113032590307
+              ],
+              [
+                155.0,
+                138.18033988749895
+              ],
+              [
+                160.0,
+                133.75570504584948
+              ],
+              [
+                165.0,
+                128.18033988749895
+              ],
+              [
+                170.0,
+                122.00000000000001
+              ],
+              [
+                175.0,
+                115.81966011250105
+              ],
+              [
+                180.0,
+                110.24429495415055
+              ],
+              [
+                185.0,
+                105.81966011250108
+              ],
+              [
+                190.0,
+                102.97886967409693
+              ],
+              [
+                195.0,
+                102.0
+              ],
+              [
+                200.0,
+                102.97886967409693
+              ],
+              [
+                205.0,
+                105.81966011250105
+              ],
+              [
+                210.0,
+                110.24429495415053
+              ],
+              [
+                215.0,
+                115.81966011250104
+              ],
+              [
+                220.0,
+                121.99999999999999
+              ],
+              [
+                225.0,
+                128.18033988749895
+              ],
+              [
+                230.0,
+                133.75570504584945
+              ],
+              [
+                235.0,
+                138.18033988749895
+              ],
+              [
+                240.0,
+                141.02113032590307
+              ],
+              [
+                245.0,
+                142.0
+              ],
+              [
+                250.0,
+                141.02113032590307
+              ],
+              [
+                255.0,
+                138.18033988749895
+              ],
+              [
+                260.0,
+                133.7557050458495
+              ],
+              [
+                265.0,
+                128.18033988749897
+              ],
+              [
+                270.0,
+                122.00000000000004
+              ],
+              [
+                275.0,
+                115.81966011250103
+              ],
+              [
+                280.0,
+                110.24429495415055
+              ],
+              [
+                285.0,
+                105.81966011250104
+              ],
+              [
+                290.0,
+                102.97886967409693
+              ],
+              [
+                295.0,
+                102.0
+              ],
+              [
+                300.0,
+                102.97886967409693
+              ],
+              [
+                305.0,
+                105.81966011250107
+              ],
+              [
+                310.0,
+                110.24429495415052
+              ],
+              [
+                315.0,
+                115.81966011250107
+              ],
+              [
+                320.0,
+                121.99999999999999
+              ]
+            ],
+            "c": 1,
+            "w": 3,
+            "smooth": true
+          },
+          {
+            "arrow": [
+              [
+                45,
+                122
+              ],
+              [
+                45,
+                156
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                45,
+                122
+              ],
+              [
+                45,
+                92
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "transverse",
+            "at": [
+              270,
+              156
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                20.0,
+                31.0
+              ],
+              [
+                20.0,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                31.38774696120257,
+                31.0
+              ],
+              [
+                31.38774696120257,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                41.94960895426048,
+                31.0
+              ],
+              [
+                41.94960895426048,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                51.008968164304925,
+                31.0
+              ],
+              [
+                51.008968164304925,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                58.16076313341753,
+                31.0
+              ],
+              [
+                58.16076313341753,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                63.34469795205209,
+                31.0
+              ],
+              [
+                63.34469795205209,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                66.85613990110248,
+                31.0
+              ],
+              [
+                66.85613990110248,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                69.29273594827886,
+                31.0
+              ],
+              [
+                69.29273594827886,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                71.44639642019882,
+                31.0
+              ],
+              [
+                71.44639642019882,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                74.16016829023823,
+                31.0
+              ],
+              [
+                74.16016829023823,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                78.17586623291848,
+                31.0
+              ],
+              [
+                78.17586623291848,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                84.0,
+                31.0
+              ],
+              [
+                84.0,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                91.8122298692821,
+                31.0
+              ],
+              [
+                91.8122298692821,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                101.43289556296551,
+                31.0
+              ],
+              [
+                101.43289556296551,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                112.35548732928973,
+                31.0
+              ],
+              [
+                112.35548732928973,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                123.83819049373339,
+                31.0
+              ],
+              [
+                123.83819049373339,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                135.03795808292065,
+                31.0
+              ],
+              [
+                135.03795808292065,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                145.1628797702339,
+                31.0
+              ],
+              [
+                145.1628797702339,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                153.615308587963,
+                31.0
+              ],
+              [
+                153.615308587963,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                160.099877255214,
+                31.0
+              ],
+              [
+                160.099877255214,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                164.67688168153322,
+                31.0
+              ],
+              [
+                164.67688168153322,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                167.75138332483894,
+                31.0
+              ],
+              [
+                167.75138332483894,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                170.0,
+                31.0
+              ],
+              [
+                170.0,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                172.2486166751611,
+                31.0
+              ],
+              [
+                172.2486166751611,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                175.32311831846678,
+                31.0
+              ],
+              [
+                175.32311831846678,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                179.900122744786,
+                31.0
+              ],
+              [
+                179.900122744786,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                186.38469141203703,
+                31.0
+              ],
+              [
+                186.38469141203703,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                194.8371202297661,
+                31.0
+              ],
+              [
+                194.8371202297661,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                204.96204191707932,
+                31.0
+              ],
+              [
+                204.96204191707932,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                216.16180950626656,
+                31.0
+              ],
+              [
+                216.16180950626656,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                227.64451267071024,
+                31.0
+              ],
+              [
+                227.64451267071024,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                238.56710443703452,
+                31.0
+              ],
+              [
+                238.56710443703452,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                248.1877701307179,
+                31.0
+              ],
+              [
+                248.1877701307179,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                256.0,
+                31.0
+              ],
+              [
+                256.0,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                261.82413376708155,
+                31.0
+              ],
+              [
+                261.82413376708155,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                265.83983170976177,
+                31.0
+              ],
+              [
+                265.83983170976177,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                268.55360357980123,
+                31.0
+              ],
+              [
+                268.55360357980123,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                270.7072640517211,
+                31.0
+              ],
+              [
+                270.7072640517211,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                273.14386009889756,
+                31.0
+              ],
+              [
+                273.14386009889756,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                276.65530204794794,
+                31.0
+              ],
+              [
+                276.65530204794794,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                281.8392368665825,
+                31.0
+              ],
+              [
+                281.8392368665825,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                288.9910318356951,
+                31.0
+              ],
+              [
+                288.9910318356951,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                298.05039104573956,
+                31.0
+              ],
+              [
+                298.05039104573956,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                308.61225303879746,
+                31.0
+              ],
+              [
+                308.61225303879746,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                320.0,
+                31.0
+              ],
+              [
+                320.0,
+                57.0
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                46,
+                20
+              ],
+              [
+                84,
+                20
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                46,
+                20
+              ],
+              [
+                18,
+                20
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "longitudinal",
+            "at": [
+              270,
+              72
+            ],
+            "c": 1
+          },
+          {
+            "text": "coils",
+            "at": [
+              104,
+              13
+            ],
+            "c": 3
+          },
+          {
+            "text": "coils",
+            "at": [
+              80,
+              150
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                170,
+                12
+              ],
+              [
+                230,
+                12
+              ]
+            ],
+            "c": 2,
+            "w": 3.5
+          },
+          {
+            "text": "wave",
+            "at": [
+              254,
+              7
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Two waves on a spring, both running to the right. In the transverse one the coils move up and down. In the longitudinal one they move left and right.",
+        "w": 360,
+        "h": 190
+      }
+    },
+    {
+      "heading": "Measuring a wave",
+      "text": "Take a photograph of a wave. The highest points are **crests**, the lowest **troughs**. The **wavelength** λ (lambda) is the distance from one crest to the next, in metres. The **amplitude** is the distance from the middle line to a crest, not from trough to crest. Now stand still and count: the number of waves that pass each second is the **frequency** $f$, in hertz (Hz). A line along a crest, seen from above, is a **wavefront**. Wavefronts are one wavelength apart and at right angles to the direction of travel.",
+      "explore": {
+        "params": [
+          {
+            "id": "a",
+            "label": "Amplitude",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.5,
+            "value": 2,
+            "unit": "cm"
+          },
+          {
+            "id": "l",
+            "label": "Wavelength",
+            "min": 2,
+            "max": 10,
+            "step": 0.5,
+            "value": 5,
+            "unit": "cm"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 20,
+            "label": "distance (cm)",
+            "step": 5
+          },
+          "y": {
+            "min": -4,
+            "max": 4,
+            "label": "height (cm)",
+            "step": 2
+          },
+          "items": [
+            {
+              "curve": "a*sin(360*x/l)",
+              "c": 1,
+              "w": 3
+            },
+            {
+              "arrow": [
+                [
+                  "=l/4",
+                  0
+                ],
+                [
+                  "=l/4",
+                  "=a"
+                ]
+              ],
+              "c": 2,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  "=l/4",
+                  3.5
+                ],
+                [
+                  "=5*l/4",
+                  3.5
+                ]
+              ],
+              "c": 3,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  "=l/4",
+                  3.2
+                ],
+                [
+                  "=l/4",
+                  3.8
+                ]
+              ],
+              "c": 3,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  "=5*l/4",
+                  3.2
+                ],
+                [
+                  "=5*l/4",
+                  3.8
+                ]
+              ],
+              "c": 3,
+              "w": 3
+            }
+          ],
+          "alt": "A wave on a graph of height against distance. A red arrow shows the amplitude, and a green line the wavelength."
+        },
+        "readout": [
+          {
+            "label": "Amplitude",
+            "expr": "a",
+            "unit": "cm"
+          },
+          {
+            "label": "Wavelength",
+            "expr": "l",
+            "unit": "cm"
+          },
+          {
+            "label": "Trough to crest",
+            "expr": "2*a",
+            "unit": "cm"
+          }
+        ],
+        "title": "Change one, keep the other",
+        "text": "Make a low wave with a long wavelength, then a high one with a short wavelength. Does one of them set the other?"
+      }
+    },
+    {
+      "heading": "Speed, frequency and wavelength",
+      "text": "In one second $f$ waves leave the source, and each is λ long. So the first has moved $f \\times \\lambda$ metres. That is the speed: $v = f\\lambda$. It holds for every wave there is. But mind who decides what. The **source** sets the frequency. The **material** sets the speed: a tight spring carries waves faster than a slack one, however quickly you shake it. The wavelength is what is left. Shake twice as fast, and the waves are half as long. They don't arrive any sooner."
+    },
+    {
+      "heading": "In a ripple tank",
+      "text": "A **ripple tank** is a flat glass tray of water with a lamp above it. A bar taps the water, and the crests show as bright lines. At a wall the ripples are **reflected**, at the same angle at which they came. Where the water is shallow they go slower. The frequency stays, so the wavelength shrinks, and if they come in at an angle they turn: **refraction**. Behind a gap they spread out: **diffraction**. It is strongest when the gap is about one wavelength wide. Behind a wide gap only the edges bend.",
+      "explore": {
+        "params": [
+          {
+            "id": "g",
+            "label": "Width of the gap",
+            "min": 10,
+            "max": 120,
+            "step": 10,
+            "value": 80,
+            "unit": "mm"
+          },
+          {
+            "id": "l",
+            "label": "Wavelength",
+            "min": 10,
+            "max": 30,
+            "step": 5,
+            "value": 20,
+            "unit": "mm"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            180
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  30,
+                  "=52-0*l"
+                ],
+                [
+                  310,
+                  "=52-0*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=60-0*l"
+            },
+            {
+              "line": [
+                [
+                  30,
+                  "=52-1*l"
+                ],
+                [
+                  310,
+                  "=52-1*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=60-1*l"
+            },
+            {
+              "line": [
+                [
+                  30,
+                  "=52-2*l"
+                ],
+                [
+                  310,
+                  "=52-2*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=60-2*l"
+            },
+            {
+              "line": [
+                [
+                  30,
+                  "=52-3*l"
+                ],
+                [
+                  310,
+                  "=52-3*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=60-3*l"
+            },
+            {
+              "line": [
+                [
+                  30,
+                  "=52-4*l"
+                ],
+                [
+                  310,
+                  "=52-4*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=60-4*l"
+            },
+            {
+              "line": [
+                [
+                  30,
+                  "=52-5*l"
+                ],
+                [
+                  310,
+                  "=52-5*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=60-5*l"
+            },
+            {
+              "line": [
+                [
+                  10,
+                  62
+                ],
+                [
+                  "=170-g/2",
+                  62
+                ]
+              ],
+              "c": 4,
+              "w": 6
+            },
+            {
+              "line": [
+                [
+                  "=170+g/2",
+                  62
+                ],
+                [
+                  330,
+                  62
+                ]
+              ],
+              "c": 4,
+              "w": 6
+            },
+            {
+              "line": [
+                [
+                  "=170-g/2",
+                  "=62+1*l"
+                ],
+                [
+                  "=170+g/2",
+                  "=62+1*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=112-1*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170-g/2",
+                  62
+                ],
+                90,
+                "=90+min(88,60*l/g)",
+                "=1*l"
+              ],
+              "c": 1,
+              "show": "=112-1*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170+g/2",
+                  62
+                ],
+                "=90-min(88,60*l/g)",
+                90,
+                "=1*l"
+              ],
+              "c": 1,
+              "show": "=112-1*l"
+            },
+            {
+              "line": [
+                [
+                  "=170-g/2",
+                  "=62+2*l"
+                ],
+                [
+                  "=170+g/2",
+                  "=62+2*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=112-2*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170-g/2",
+                  62
+                ],
+                90,
+                "=90+min(88,60*l/g)",
+                "=2*l"
+              ],
+              "c": 1,
+              "show": "=112-2*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170+g/2",
+                  62
+                ],
+                "=90-min(88,60*l/g)",
+                90,
+                "=2*l"
+              ],
+              "c": 1,
+              "show": "=112-2*l"
+            },
+            {
+              "line": [
+                [
+                  "=170-g/2",
+                  "=62+3*l"
+                ],
+                [
+                  "=170+g/2",
+                  "=62+3*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=112-3*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170-g/2",
+                  62
+                ],
+                90,
+                "=90+min(88,60*l/g)",
+                "=3*l"
+              ],
+              "c": 1,
+              "show": "=112-3*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170+g/2",
+                  62
+                ],
+                "=90-min(88,60*l/g)",
+                90,
+                "=3*l"
+              ],
+              "c": 1,
+              "show": "=112-3*l"
+            },
+            {
+              "line": [
+                [
+                  "=170-g/2",
+                  "=62+4*l"
+                ],
+                [
+                  "=170+g/2",
+                  "=62+4*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=112-4*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170-g/2",
+                  62
+                ],
+                90,
+                "=90+min(88,60*l/g)",
+                "=4*l"
+              ],
+              "c": 1,
+              "show": "=112-4*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170+g/2",
+                  62
+                ],
+                "=90-min(88,60*l/g)",
+                90,
+                "=4*l"
+              ],
+              "c": 1,
+              "show": "=112-4*l"
+            },
+            {
+              "line": [
+                [
+                  "=170-g/2",
+                  "=62+5*l"
+                ],
+                [
+                  "=170+g/2",
+                  "=62+5*l"
+                ]
+              ],
+              "c": 1,
+              "w": 2.5,
+              "show": "=112-5*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170-g/2",
+                  62
+                ],
+                90,
+                "=90+min(88,60*l/g)",
+                "=5*l"
+              ],
+              "c": 1,
+              "show": "=112-5*l"
+            },
+            {
+              "arc": [
+                [
+                  "=170+g/2",
+                  62
+                ],
+                "=90-min(88,60*l/g)",
+                90,
+                "=5*l"
+              ],
+              "c": 1,
+              "show": "=112-5*l"
+            }
+          ],
+          "alt": "Straight waves come from below to a wall with a gap. Behind a wide gap they stay nearly straight. Behind a narrow one they spread out in half circles.",
+          "w": 360,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Gap ÷ wavelength",
+            "expr": "g/l"
+          }
+        ],
+        "title": "Squeeze the gap",
+        "text": "Make the gap as narrow as the wavelength. What happens to the waves behind it? Then try a longer wavelength with a wide gap."
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Counting crests",
+      "situation": "From a pier Nisha counts 10 crests that pass in 40 s. From the first crest to the fifth she measures 24 m. Find the frequency, the wavelength and the speed.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Frequency is waves ÷ time. For the wavelength, count the spaces between the crests, not the crests."
+        },
+        {
+          "kind": "draw",
+          "text": "Five crests have four spaces between them.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              110
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    20.0,
+                    60.0
+                  ],
+                  [
+                    25.0,
+                    58.25781464020709
+                  ],
+                  [
+                    30.0,
+                    53.41065978931294
+                  ],
+                  [
+                    35.0,
+                    46.514115724552184
+                  ],
+                  [
+                    40.0,
+                    39.07006470877393
+                  ],
+                  [
+                    45.0,
+                    32.69962132913324
+                  ],
+                  [
+                    50.0,
+                    28.79009723455507
+                  ],
+                  [
+                    55.0,
+                    28.19288188020589
+                  ],
+                  [
+                    60.0,
+                    31.038032746959537
+                  ],
+                  [
+                    65.0,
+                    36.705952311508454
+                  ],
+                  [
+                    70.0,
+                    43.96231976312256
+                  ],
+                  [
+                    75.0,
+                    51.22689295936683
+                  ],
+                  [
+                    80.0,
+                    56.917642766786166
+                  ],
+                  [
+                    85.0,
+                    59.79527656028931
+                  ],
+                  [
+                    90.0,
+                    59.233122906640425
+                  ],
+                  [
+                    95.0,
+                    55.35360378900714
+                  ],
+                  [
+                    100.0,
+                    49.0015743836117
+                  ],
+                  [
+                    105.0,
+                    41.56033626983579
+                  ],
+                  [
+                    110.0,
+                    34.650391460248606
+                  ],
+                  [
+                    115.0,
+                    29.77654054038014
+                  ],
+                  [
+                    120.0,
+                    28.000177475031393
+                  ],
+                  [
+                    125.0,
+                    29.70814647996831
+                  ],
+                  [
+                    130.0,
+                    34.52849773076823
+                  ],
+                  [
+                    135.0,
+                    41.41148805515577
+                  ],
+                  [
+                    140.0,
+                    48.858186831287874
+                  ],
+                  [
+                    145.0,
+                    55.246902860843946
+                  ],
+                  [
+                    150.0,
+                    59.186345202003096
+                  ],
+                  [
+                    155.0,
+                    59.81860900820085
+                  ],
+                  [
+                    160.0,
+                    57.00600418610163
+                  ],
+                  [
+                    165.0,
+                    51.36104060369845
+                  ],
+                  [
+                    170.0,
+                    44.113039874719696
+                  ],
+                  [
+                    175.0,
+                    36.84042209388973
+                  ],
+                  [
+                    180.0,
+                    31.126968289350074
+                  ],
+                  [
+                    185.0,
+                    28.21691540761593
+                  ],
+                  [
+                    190.0,
+                    28.743994889534854
+                  ],
+                  [
+                    195.0,
+                    32.59342296550101
+                  ],
+                  [
+                    200.0,
+                    38.926897480823996
+                  ],
+                  [
+                    205.0,
+                    46.36515761335161
+                  ],
+                  [
+                    210.0,
+                    53.288349874931235
+                  ],
+                  [
+                    215.0,
+                    58.188788740418396
+                  ],
+                  [
+                    220.0,
+                    59.9992901038116
+                  ],
+                  [
+                    225.0,
+                    58.325575343962306
+                  ],
+                  [
+                    230.0,
+                    53.5321346297553
+                  ],
+                  [
+                    235.0,
+                    46.66285074060644
+                  ],
+                  [
+                    240.0,
+                    39.21366940450779
+                  ],
+                  [
+                    245.0,
+                    32.80682245473366
+                  ],
+                  [
+                    250.0,
+                    28.837549261075164
+                  ],
+                  [
+                    255.0,
+                    28.170251029408707
+                  ],
+                  [
+                    260.0,
+                    30.950247410962348
+                  ],
+                  [
+                    265.0,
+                    36.572129781208666
+                  ],
+                  [
+                    270.0,
+                    43.8116029951575
+                  ],
+                  [
+                    275.0,
+                    51.09210402206451
+                  ],
+                  [
+                    280.0,
+                    56.82813507430029
+                  ],
+                  [
+                    285.0,
+                    59.77054248654966
+                  ],
+                  [
+                    290.0,
+                    59.278548869291626
+                  ],
+                  [
+                    295.0,
+                    55.45929723216352
+                  ],
+                  [
+                    300.0,
+                    49.14451811111165
+                  ],
+                  [
+                    305.0,
+                    41.70940097301367
+                  ],
+                  [
+                    310.0,
+                    34.77311484616213
+                  ],
+                  [
+                    315.0,
+                    29.846196748248968
+                  ],
+                  [
+                    320.0,
+                    28.001597251659582
+                  ]
+                ],
+                "c": 1,
+                "w": 3,
+                "smooth": true
+              },
+              {
+                "arrow": [
+                  [
+                    153.5,
+                    78.0
+                  ],
+                  [
+                    20,
+                    78
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "arrow": [
+                  [
+                    153.5,
+                    78.0
+                  ],
+                  [
+                    287,
+                    78
+                  ]
+                ],
+                "c": 3,
+                "w": 2
+              },
+              {
+                "text": "24 m",
+                "at": [
+                  153.5,
+                  86.0
+                ],
+                "c": 3
+              },
+              {
+                "text": "1",
+                "at": [
+                  20.0,
+                  14
+                ],
+                "c": 4
+              },
+              {
+                "text": "2",
+                "at": [
+                  86.7,
+                  14
+                ],
+                "c": 4
+              },
+              {
+                "text": "3",
+                "at": [
+                  153.4,
+                  14
+                ],
+                "c": 4
+              },
+              {
+                "text": "4",
+                "at": [
+                  220.10000000000002,
+                  14
+                ],
+                "c": 4
+              },
+              {
+                "text": "5",
+                "at": [
+                  286.8,
+                  14
+                ],
+                "c": 4
+              }
+            ],
+            "alt": "A wave with five numbered crests. The distance from the first to the fifth is 24 metres.",
+            "w": 360,
+            "h": 130
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "$f = 10/40 = 0.25$ Hz."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\lambda = 24/4 = 6.0$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$v = f\\lambda = 0.25 \\times 6.0 = 1.5$ m/s."
+        },
+        {
+          "kind": "check",
+          "text": "1.5 m/s is walking speed: she could walk along with a crest."
+        }
+      ],
+      "answer": "0.25 Hz, 6.0 m, 1.5 m/s",
+      "commonSlip": "Dividing 24 m by 5 because there are five crests."
+    },
+    {
+      "title": "A note in air and in water",
+      "situation": "A whistle gives a note of 1700 Hz. Sound travels at 340 m/s in air and at 1500 m/s in water. Find the wavelength in each.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The frequency is the same in both, because the whistle sets it. Use $\\lambda = v/f$."
+        },
+        {
+          "kind": "solve",
+          "text": "Air: $\\lambda = 340/1700 = 0.20$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "Water: $\\lambda = 1500/1700 = 0.88$ m."
+        },
+        {
+          "kind": "check",
+          "text": "The wave is faster in water, so each one is longer. The ratio $0.88/0.20 = 4.4$ is the ratio of the speeds."
+        }
+      ],
+      "answer": "0.20 m in air, 0.88 m in water",
+      "commonSlip": "Changing the frequency together with the speed."
+    },
+    {
+      "title": "Into the shallow end",
+      "situation": "In a ripple tank the bar taps 6.0 times a second. In deep water the wavelength is 4.0 cm. In shallow water the ripples move at 15 cm/s. What are the speed in deep water and the wavelength in shallow water?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Both parts have 6.0 Hz. Use $v = f\\lambda$ on each side."
+        },
+        {
+          "kind": "solve",
+          "text": "Deep: $v = 6.0 \\times 4.0 = 24$ cm/s."
+        },
+        {
+          "kind": "solve",
+          "text": "Shallow: $\\lambda = 15/6.0 = 2.5$ cm."
+        },
+        {
+          "kind": "check",
+          "text": "Slower and shorter in the shallow part, and the lines on the screen crowd together. That is what one sees."
+        }
+      ],
+      "answer": "24 cm/s; 2.5 cm",
+      "commonSlip": "Using the deep-water wavelength for the shallow water."
+    },
+    {
+      "title": "How far away was the earthquake?",
+      "situation": "An earthquake sends out P-waves at 6.0 km/s and S-waves at 3.5 km/s. At a station the S-waves arrive 60 s after the P-waves. How far away was the earthquake?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Both travel the same distance $d$. The difference of the times is 60 s."
+        },
+        {
+          "kind": "choose",
+          "text": "Time = distance ÷ speed: $d/3.5 - d/6.0 = 60$."
+        },
+        {
+          "kind": "solve",
+          "text": "$d\\,(0.2857 - 0.1667) = 60$, so $0.1190\\,d = 60$."
+        },
+        {
+          "kind": "solve",
+          "text": "$d = 60/0.1190 = 504$ km."
+        },
+        {
+          "kind": "check",
+          "text": "P needs 84 s and S 144 s, and the difference is 60 s."
+        }
+      ],
+      "answer": "About 500 km",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x15-y1",
+          "type": "numeric",
+          "difficulty": 3,
+          "topic": "wave.basics",
+          "outcome": "o2",
+          "prompt": "Finish it: find the distance in km.",
+          "answer": {
+            "value": 504,
+            "unit": "km",
+            "tolerance": 0.02
+          },
+          "check": "60/(1/3.5-1/6)",
+          "hints": [
+            "Take $d$ out: $d\\,(1/3.5 - 1/6.0) = 60$.",
+            "$1/3.5 - 1/6.0 = 0.1190$.",
+            "$60/0.1190$.",
+            "504 km."
+          ],
+          "solution": "$d = 60/0.1190 = 504$ km."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x15-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "wave.basics",
+      "outcome": "o1",
+      "prompt": "Rings spread out on a pond, and a leaf far away begins to bob. What have the rings brought to the leaf?",
+      "options": [
+        {
+          "text": "Energy",
+          "correct": true,
+          "feedback": "Yes. The leaf is lifted, and lifting needs energy."
+        },
+        {
+          "text": "Water from the splash",
+          "feedback": "The water near the splash stays near the splash.",
+          "misconception": "A wave carries the water, or the rope, along with it."
+        },
+        {
+          "text": "Air bubbles",
+          "feedback": "Ripples run on without any bubbles."
+        },
+        {
+          "text": "Nothing whatever",
+          "feedback": "Then why does the leaf move?"
+        }
+      ],
+      "hints": [
+        "Does the leaf drift away with the rings?",
+        "No, it stays and bobs.",
+        "What does it take to lift a leaf?",
+        "Energy."
+      ],
+      "solution": "A wave carries energy, not matter.",
+      "day": 1
+    },
+    {
+      "id": "g9-x15-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.basics",
+      "outcome": "o1",
+      "prompt": "A wave is 36 cm high from trough to crest. What is its amplitude, in cm?",
+      "answer": {
+        "value": 18,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "36/2",
+      "hints": [
+        "The amplitude starts at the middle line.",
+        "Trough to crest is twice the amplitude.",
+        "$36/2$.",
+        "18 cm."
+      ],
+      "solution": "$36/2 = 18$ cm.",
+      "day": 1
+    },
+    {
+      "id": "g9-x15-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.basics",
+      "outcome": "o1",
+      "prompt": "In 8.0 s, 12 waves pass a post. What is the frequency, in Hz?",
+      "answer": {
+        "value": 1.5,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "12/8",
+      "hints": [
+        "Frequency is waves per second.",
+        "$12/8.0$.",
+        "1.5.",
+        "1.5 Hz."
+      ],
+      "solution": "$f = 12/8.0 = 1.5$ Hz.",
+      "day": 1
+    },
+    {
+      "id": "g9-x15-p4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.basics",
+      "outcome": "o2",
+      "prompt": "Which of these is a longitudinal wave?",
+      "options": [
+        {
+          "text": "The sound of a drum",
+          "correct": true,
+          "feedback": "Yes: the air moves forwards and back, along the direction of travel."
+        },
+        {
+          "text": "The light of a torch",
+          "feedback": "Light is transverse."
+        },
+        {
+          "text": "A shake sent along a rope",
+          "feedback": "The rope moves sideways, so it is transverse."
+        },
+        {
+          "text": "The ripples round a duck",
+          "feedback": "The surface moves mostly up and down."
+        }
+      ],
+      "hints": [
+        "In which do the particles move along the way the wave goes?",
+        "In compressions and rarefactions.",
+        "What makes these in air?",
+        "A drum skin that moves forwards and back."
+      ],
+      "solution": "Sound is longitudinal.",
+      "day": 1
+    },
+    {
+      "id": "g9-x15-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "wave.basics",
+      "outcome": "o2",
+      "prompt": "You have a long slinky on the floor. Explain how to make a transverse and a longitudinal wave with it, and what a piece of thread tied to one coil would show in each case.",
+      "model": "For a transverse wave I shake my hand sideways, at right angles to the spring. The humps run along the spring, and the thread moves from side to side. For a longitudinal wave I push my hand forwards and back along the spring. Compressions run along it, and the thread moves forwards and back. In both cases the thread ends where it began. It vibrates about its place, and only the energy goes to the other end.",
+      "rubric": [
+        "Transverse: the hand moves at right angles to the spring.",
+        "Longitudinal: the hand moves along the spring, which gives compressions.",
+        "Says how the thread moves in each case.",
+        "Says that the thread doesn't travel with the wave."
+      ],
+      "hints": [
+        "In which two ways can your hand move?",
+        "Across the spring, or along it.",
+        "What does the thread do?",
+        "The same as the hand, a little later. Then it stops where it was."
+      ],
+      "solution": "Sideways: transverse. Forwards and back: longitudinal. The thread vibrates and stays.",
+      "day": 1
+    },
+    {
+      "id": "g9-x15-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.basics",
+      "outcome": "o1",
+      "prompt": "From the first crest to the seventh it is 15 m. What is the wavelength, in m?",
+      "answer": {
+        "value": 2.5,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "15/6",
+      "hints": [
+        "How many spaces are there between seven crests?",
+        "Six.",
+        "$15/6$.",
+        "2.5 m."
+      ],
+      "solution": "Seven crests have six spaces: $15/6 = 2.5$ m.",
+      "day": 1
+    },
+    {
+      "id": "g9-x15-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.basics",
+      "outcome": "o2",
+      "prompt": "Of an earthquake 420 km away, the P-waves travel at 6.0 km/s and the S-waves at 3.5 km/s. The P-waves ring an alarm. How many seconds does a town at that distance have before the S-waves, which shake it hard, arrive?",
+      "answer": {
+        "value": 50,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "420/3.5-420/6",
+      "hints": [
+        "Time = distance ÷ speed for each.",
+        "P: $420/6.0 = 70$ s.",
+        "S: $420/3.5 = 120$ s.",
+        "50 s: enough to leave a building or stop a train."
+      ],
+      "solution": "$120 - 70 = 50$ s.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x15-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "Ripples of wavelength 4.0 cm have a frequency of 5.0 Hz. How fast do they move, in cm/s?",
+      "answer": {
+        "value": 20,
+        "unit": "cm/s",
+        "tolerance": 0.02
+      },
+      "check": "4*5",
+      "hints": [
+        "$v = f\\lambda$.",
+        "$5.0 \\times 4.0$.",
+        "20.",
+        "20 cm/s."
+      ],
+      "solution": "$5.0 \\times 4.0 = 20$ cm/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x15-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "The note A has 440 Hz. Sound travels at 340 m/s in air. What is the wavelength, in m?",
+      "answer": {
+        "value": 0.773,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "340/440",
+      "hints": [
+        "$\\lambda = v/f$.",
+        "$340/440$.",
+        "0.77.",
+        "0.77 m, about the length of your arm."
+      ],
+      "solution": "$340/440 = 0.77$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-x15-p10",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "Tara finds the speed of sea waves. Crests are 30 m apart, and one arrives every 6.0 s. Which line is wrong?",
+      "lines": [
+        "Wavelength: $\\lambda = 30$ m.",
+        "One wave each 6.0 s, so $f = 6.0$ Hz.",
+        "$v = f\\lambda = 6.0 \\times 30$",
+        "$v = 180$ m/s"
+      ],
+      "wrong": 1,
+      "feedback": "6.0 s is the period. The frequency is $1/6.0 = 0.167$ Hz, so $v = 5.0$ m/s. A wave of 180 m/s would overtake a racing car.",
+      "hints": [
+        "Is 180 m/s likely for waves on a beach?",
+        "No, that is the speed of an aeroplane.",
+        "What is 6.0 s: a period or a frequency?",
+        "The period. $f = 1/T$."
+      ],
+      "solution": "Line 2: $f = 1/6.0 = 0.167$ Hz and $v = 5.0$ m/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x15-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "A radio station sends at 98.3 MHz. Radio waves travel at $3.00 \\times 10^8$ m/s. How long is one wave, in m?",
+      "answer": {
+        "value": 3.05,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "3*10^8/(98.3*10^6)",
+      "hints": [
+        "Mega means $10^6$.",
+        "$\\lambda = v/f$.",
+        "$3.00 \\times 10^8/98.3 \\times 10^6$.",
+        "3.05 m."
+      ],
+      "solution": "$3.00 \\times 10^8/(98.3 \\times 10^6) = 3.05$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-x15-p12",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.basics",
+      "outcome": "o1",
+      "prompt": "A singer holds a note and sings it louder and louder. What changes in the sound wave?",
+      "options": [
+        {
+          "text": "Only its amplitude",
+          "correct": true,
+          "feedback": "Yes: louder means a larger vibration."
+        },
+        {
+          "text": "Only its frequency",
+          "feedback": "Then the note itself would change."
+        },
+        {
+          "text": "Its speed in the air",
+          "feedback": "The air sets the speed, not the singer.",
+          "misconception": "If you shake a spring faster, the waves travel along it faster."
+        },
+        {
+          "text": "Its wavelength in air",
+          "feedback": "The note and the air stay the same, so λ does too."
+        }
+      ],
+      "hints": [
+        "Is it still the same note?",
+        "Yes, so the frequency is the same.",
+        "What is larger in a loud sound?",
+        "The vibration of the air."
+      ],
+      "solution": "Loudness goes with the amplitude.",
+      "day": 2
+    },
+    {
+      "id": "g9-x15-p13",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "A tsunami has crests about 200 km apart, and one arrives every 17 minutes or so. About how fast does it cross the open sea, in km/h?",
+      "answer": {
+        "value": 700,
+        "unit": "",
+        "factor": 1.4
+      },
+      "hints": [
+        "Speed = wavelength ÷ period.",
+        "17 minutes is about $0.28$ h.",
+        "$200/0.28$.",
+        "About 700 km/h, as fast as a jet."
+      ],
+      "solution": "$200/(17/60) \\approx 700$ km/h.",
+      "day": 2
+    },
+    {
+      "id": "g9-x15-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "A boat at anchor bobs up and down 12 times a minute. A crest takes 5.0 s to run along its length of 15 m. What is the wavelength of the waves, in m?",
+      "answer": {
+        "value": 15,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "15/5/(12/60)",
+      "hints": [
+        "Speed: $15/5.0 = 3.0$ m/s.",
+        "Frequency: $12/60 = 0.20$ Hz.",
+        "$\\lambda = v/f$.",
+        "$3.0/0.20 = 15$ m: just as long as the boat."
+      ],
+      "solution": "$v = 3.0$ m/s, $f = 0.20$ Hz, so $\\lambda = 15$ m.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x15-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "In the model, set the speed along the spring to 3 m/s and the frequency to 1.5 Hz. How long is one wave, in m?",
+      "answer": {
+        "value": 2.0,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "3/1.5",
+      "hints": [
+        "Read the wavelength, or use $\\lambda = v/f$.",
+        "$3/1.5$.",
+        "2.0.",
+        "2.0 m."
+      ],
+      "solution": "$3/1.5 = 2.0$ m.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x15-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "Set the frequency to 2 Hz. At what speed along the spring is the wavelength 2.0 m, in m/s?",
+      "answer": {
+        "value": 4.0,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "2*2",
+      "hints": [
+        "$v = f\\lambda$.",
+        "$2 \\times 2.0$.",
+        "4.0.",
+        "4.0 m/s. In real life you would pull the spring tighter."
+      ],
+      "solution": "$2 \\times 2.0 = 4.0$ m/s.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x15-p17",
+      "type": "multi",
+      "prompt": "Ripples run from the deep part of a tank into the shallow part. The table shows what was measured.",
+      "table": {
+        "columns": [
+          [
+            "Part of the tank",
+            ""
+          ],
+          [
+            "Frequency",
+            "Hz"
+          ],
+          [
+            "Wavelength",
+            "cm"
+          ]
+        ],
+        "rows": [
+          [
+            "Deep",
+            5.0,
+            4.0
+          ],
+          [
+            "Shallow",
+            5.0,
+            2.4
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x15-p17a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "wave.ripples",
+          "outcome": "o4",
+          "prompt": "How fast do the ripples move in the shallow part, in cm/s?",
+          "answer": {
+            "value": 12,
+            "unit": "cm/s",
+            "tolerance": 0.02
+          },
+          "check": "5*2.4",
+          "hints": [
+            "The bar taps 5.0 times a second for both parts.",
+            "$v = f\\lambda$.",
+            "$5.0 \\times 2.4$.",
+            "12 cm/s, against 20 cm/s in the deep part."
+          ],
+          "solution": "$5.0 \\times 2.4 = 12$ cm/s."
+        },
+        {
+          "id": "g9-x15-p17b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "wave.ripples",
+          "outcome": "o4",
+          "prompt": "What stays the same when the ripples cross into the shallow part?",
+          "options": [
+            {
+              "text": "Their frequency",
+              "correct": true,
+              "feedback": "Yes. As many crests leave the border as arrive there."
+            },
+            {
+              "text": "Their wavelength",
+              "feedback": "It shrinks from 4.0 to 2.4 cm."
+            },
+            {
+              "text": "Their speed",
+              "feedback": "It falls from 20 to 12 cm/s."
+            },
+            {
+              "text": "All three of them",
+              "feedback": "Two of the three change.",
+              "misconception": "When a wave slows down, its frequency falls."
+            }
+          ],
+          "hints": [
+            "Could crests pile up at the border, or vanish there?",
+            "No.",
+            "So how many cross each second?",
+            "As many as before: the same frequency."
+          ],
+          "solution": "f stays, v and λ fall together."
+        }
+      ]
+    },
+    {
+      "id": "g9-x15-p18",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "On one spring you try many frequencies. Which graph shows the wavelength against the frequency?",
+      "axes": "wavelength (up) against frequency (across)",
+      "shapes": [
+        "falling-curve",
+        "rising-line",
+        "flat",
+        "falling-line"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. Twice the frequency, half the wavelength.",
+      "shapeFeedback": {
+        "rising-line": "Faster shaking makes the waves shorter, not longer.",
+        "flat": "The speed is the same. The wavelength isn't.",
+        "falling-line": "It falls, but a straight line would reach zero at some frequency."
+      },
+      "hints": [
+        "The speed is fixed.",
+        "$\\lambda = v/f$.",
+        "Double f: what happens to λ?",
+        "It halves. That is a falling curve."
+      ],
+      "solution": "λ = v/f: a falling curve.",
+      "day": 3
+    },
+    {
+      "id": "g9-x15-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.ripples",
+      "outcome": "o4",
+      "prompt": "Waves of wavelength 2 cm meet a wall with a gap. Behind which gap do they spread out most?",
+      "options": [
+        {
+          "text": "A gap of 2 cm",
+          "correct": true,
+          "feedback": "Yes: diffraction is strongest when the gap is about one wavelength."
+        },
+        {
+          "text": "A gap of 10 cm",
+          "feedback": "Some spreading, but only near the edges."
+        },
+        {
+          "text": "A gap of 40 cm",
+          "feedback": "Here the waves go nearly straight on."
+        },
+        {
+          "text": "All the same",
+          "feedback": "The width of the gap makes the difference."
+        }
+      ],
+      "hints": [
+        "Which is easier to squeeze through without bending: a wide or a narrow gap?",
+        "A wide one.",
+        "Compare each gap with the wavelength.",
+        "2 cm is one wavelength: the most spreading."
+      ],
+      "solution": "Gap ≈ λ gives the most diffraction.",
+      "day": 3
+    },
+    {
+      "id": "g9-x15-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "wave.ripples",
+      "outcome": "o4",
+      "prompt": "Your friend stands round the corner of a school building. You can hear her talk, but you can't see her. Explain this with diffraction. (The sound of a voice has a wavelength of about 1 m, light less than a thousandth of a millimetre.)",
+      "model": "Waves spread out behind an edge or a gap, and they do it most when the gap or the obstacle is about as large as the wavelength. The sound of her voice has waves about a metre long, like the size of doors and corners, so it bends round the corner and reaches me. Light has waves a million times shorter. For light the corner is enormous, so it goes on almost perfectly straight and doesn't reach me. Sound may also be reflected from another wall.",
+      "rubric": [
+        "Says that diffraction means spreading round an edge or gap.",
+        "Says that it is strong when the size is about one wavelength.",
+        "Sound: about 1 m, so it bends round the corner.",
+        "Light: far shorter, so it goes straight on."
+      ],
+      "hints": [
+        "What do waves do at an edge?",
+        "They spread a little round it.",
+        "For which waves is it a lot?",
+        "For those about as long as the obstacle: sound, but not light."
+      ],
+      "solution": "Sound's wavelength fits the corner, so it diffracts; light's is far too short.",
+      "day": 3
+    },
+    {
+      "id": "g9-x15-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.ripples",
+      "outcome": "o4",
+      "prompt": "A doorway is 0.85 m wide. For which frequency of sound is it just one wavelength wide, in Hz? (Speed of sound: 340 m/s)",
+      "answer": {
+        "value": 400,
+        "unit": "Hz",
+        "tolerance": 0.02
+      },
+      "check": "340/0.85",
+      "hints": [
+        "You need $\\lambda = 0.85$ m.",
+        "$f = v/\\lambda$.",
+        "$340/0.85$.",
+        "400 Hz. So voices spread well through doors, and high whistles less."
+      ],
+      "solution": "$340/0.85 = 400$ Hz.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x15-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "Use your own table: find the gradient of the line of speed squared (up) against depth (across), through the origin.",
+      "answer": {
+        "value": 945.1,
+        "unit": "cm/s^2",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 2
+        }
+      },
+      "hints": [
+        "Work out the speed squared for each depth first.",
+        "Plot it on the vertical axis against the depth.",
+        "Gradient = speed squared ÷ depth.",
+        "The gradient is {value} cm/s². Compare it with $g$: 980 cm/s²."
+      ],
+      "solution": "From the data, the gradient is {value} cm/s². For shallow water $v^2 = gd$, so your tray has measured the strength of gravity.",
+      "day": 4
+    },
+    {
+      "id": "g9-x15-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "In a tray 0.40 m long, a wave crosses 4 times in 3.7 s. How fast is it, in m/s?",
+      "answer": {
+        "value": 0.432,
+        "unit": "m/s",
+        "tolerance": 0.02
+      },
+      "check": "4*0.4/3.7",
+      "hints": [
+        "Four crossings: $4 \\times 0.40 = 1.6$ m.",
+        "Speed = distance ÷ time.",
+        "$1.6/3.7$.",
+        "0.43 m/s."
+      ],
+      "solution": "$1.6/3.7 = 0.43$ m/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-x15-p24",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "A best line of $v^2$ against depth goes through the origin and the point (3.0 cm, 2850 cm²/s²). What speed does it give for a depth of 4.0 cm, in cm/s?",
+      "answer": {
+        "value": 61.6,
+        "unit": "cm/s",
+        "tolerance": 0.02
+      },
+      "check": "(2850/3*4)^0.5",
+      "hints": [
+        "Gradient: $2850/3.0 = 950$.",
+        "At 4.0 cm: $v^2 = 950 \\times 4.0 = 3800$.",
+        "Take the square root.",
+        "62 cm/s."
+      ],
+      "solution": "$v = \\sqrt{950 \\times 4.0} = 62$ cm/s.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x15-p25",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.ripples",
+      "outcome": "o4",
+      "prompt": "Far out, sea waves come from all sides. Close to a beach they nearly always run straight at the shore. Why?",
+      "options": [
+        {
+          "text": "In shallow water they are slower, so they turn",
+          "correct": true,
+          "feedback": "Yes, it is refraction: the end that is in shallow water first falls behind, and the wave swings round."
+        },
+        {
+          "text": "The beach pulls the waves towards it by gravity",
+          "feedback": "The sand's pull is far too weak to notice."
+        },
+        {
+          "text": "The wind always blows straight at the beach",
+          "feedback": "The wind has many directions, and the waves still turn."
+        },
+        {
+          "text": "The waves are reflected again by the sand",
+          "feedback": "Then they would run away from the beach."
+        }
+      ],
+      "hints": [
+        "What happens to the speed where it gets shallow?",
+        "It falls.",
+        "Which end of a slanting wave gets there first, and what happens to it?",
+        "The end nearer the shore slows down first. The wave turns."
+      ],
+      "solution": "Refraction: the wave is slower in shallow water.",
+      "day": 4
+    },
+    {
+      "id": "g9-x15-p26",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "Put these waves in order, from the longest wavelength to the shortest. Use $\\lambda = v/f$ where you need it.",
+      "items": [
+        "A tsunami in the open sea",
+        "A radio wave of 1 MHz",
+        "The sound of a 100 Hz drum in air",
+        "Ripples in a tank",
+        "Red light"
+      ],
+      "hints": [
+        "A tsunami: 200 km.",
+        "Radio: $3 \\times 10^8/10^6 = 300$ m.",
+        "Drum: $340/100 = 3.4$ m.",
+        "Ripples: a few centimetres. Light: less than a thousandth of a millimetre."
+      ],
+      "solution": "200 km, 300 m, 3.4 m, a few cm, 0.0007 mm.",
+      "day": 4
+    },
+    {
+      "id": "g9-x15-p27",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "A ripple moves 36 cm across a tank in 1.5 s. What is its speed, in cm/s?",
+      "answer": {
+        "value": 24,
+        "unit": "cm/s",
+        "tolerance": 0.02
+      },
+      "check": "36/1.5",
+      "hints": [
+        "Speed = distance ÷ time.",
+        "$36/1.5$.",
+        "24.",
+        "24 cm/s."
+      ],
+      "solution": "$36/1.5 = 24$ cm/s.",
+      "day": 4
+    },
+    {
+      "id": "g9-x15-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "For waves much longer than the water is deep, $v = \\sqrt{gd}$. A tsunami crosses 1600 km of sea that is 4000 m deep. How many hours does it need? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 2.24,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1600000/(9.8*4000)^0.5/3600",
+      "hints": [
+        "$v = \\sqrt{9.8 \\times 4000} = 198$ m/s.",
+        "Time: $1.6 \\times 10^6/198$.",
+        "8080 s.",
+        "$8080/3600 = 2.2$ hours."
+      ],
+      "solution": "$v = 198$ m/s, so 8080 s, which is 2.2 hours.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x15-e1",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.basics",
+      "outcome": "o1",
+      "prompt": "The graph shows a wave at one moment. What is its wavelength, in cm?",
+      "answer": {
+        "value": 8,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "8",
+      "hints": [
+        "Look for two crests next to each other.",
+        "The first is at 2 cm.",
+        "The next is at 10 cm.",
+        "$10 - 2 = 8$ cm."
+      ],
+      "solution": "From crest to crest: $10 - 2 = 8$ cm.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "label": "distance (cm)",
+          "step": 2
+        },
+        "y": {
+          "min": -4,
+          "max": 4,
+          "label": "height (cm)",
+          "step": 2
+        },
+        "items": [
+          {
+            "curve": "3*sin(360*x/8)",
+            "c": 1,
+            "w": 3
+          }
+        ],
+        "alt": "A graph of a wave: height against distance. Crests at 2, 10 and 18 centimetres, troughs at 6 and 14 centimetres."
+      }
+    },
+    {
+      "id": "g9-x15-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "wave.basics",
+      "outcome": "o2",
+      "prompt": "In a longitudinal wave, how do the particles move?",
+      "options": [
+        {
+          "text": "Forwards and back, along the wave's direction",
+          "correct": true,
+          "feedback": "Yes. That makes compressions and rarefactions."
+        },
+        {
+          "text": "Up and down, at right angles to the direction",
+          "feedback": "That is a transverse wave."
+        },
+        {
+          "text": "Steadily forwards, together with the wave",
+          "feedback": "They only vibrate about their places.",
+          "misconception": "A wave carries the water, or the rope, along with it."
+        },
+        {
+          "text": "Not at all, because only the energy moves on",
+          "feedback": "The energy is passed on by particles that vibrate."
+        }
+      ],
+      "hints": [
+        "Think of the slinky that you push and pull.",
+        "Which way do the coils move?",
+        "Along the spring.",
+        "Forwards and back, along the direction of the wave."
+      ],
+      "solution": "Along the direction of travel."
+    },
+    {
+      "id": "g9-x15-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "wave.speed",
+      "outcome": "o3",
+      "prompt": "A bat squeaks at 50 kHz. The speed of sound is 340 m/s. How long is one wave, in mm?",
+      "answer": {
+        "value": 6.8,
+        "unit": "mm",
+        "tolerance": 0.02
+      },
+      "check": "340/50000*1000",
+      "hints": [
+        "$\\lambda = v/f$.",
+        "$50$ kHz $= 50\\,000$ Hz.",
+        "$340/50\\,000 = 0.0068$ m.",
+        "6.8 mm: about the size of a moth."
+      ],
+      "solution": "$340/50\\,000 = 0.0068$ m $= 6.8$ mm."
+    },
+    {
+      "id": "g9-x15-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "wave.ripples",
+      "outcome": "o4",
+      "prompt": "Ripples cross a slanting border into shallow water. What happens to them?",
+      "options": [
+        {
+          "text": "They get slower and shorter, and turn",
+          "correct": true,
+          "feedback": "Yes, that is refraction. Their frequency stays the same."
+        },
+        {
+          "text": "They get slower, and fewer pass each second",
+          "feedback": "As many leave the border as arrive.",
+          "misconception": "When a wave slows down, its frequency falls."
+        },
+        {
+          "text": "They get faster and longer, and turn round",
+          "feedback": "That is how they come out again into deep water."
+        },
+        {
+          "text": "They spread in half circles from the border",
+          "feedback": "That is what they do behind a narrow gap."
+        }
+      ],
+      "hints": [
+        "Are ripples faster or slower in shallow water?",
+        "Slower.",
+        "$\\lambda = v/f$, with the same $f$.",
+        "Shorter waves, and a new direction."
+      ],
+      "solution": "Refraction: v and λ fall, f stays, and the direction changes.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "box": [
+              0,
+              0,
+              340,
+              140
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "area": [
+              [
+                150,
+                0
+              ],
+              [
+                340,
+                0
+              ],
+              [
+                340,
+                140
+              ],
+              [
+                230,
+                140
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                150,
+                0
+              ],
+              [
+                230,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                24,
+                6
+              ],
+              [
+                24,
+                134
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                60,
+                6
+              ],
+              [
+                60,
+                134
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                96,
+                6
+              ],
+              [
+                96,
+                134
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                132,
+                6
+              ],
+              [
+                132,
+                134
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                60,
+                70
+              ],
+              [
+                120,
+                70
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "text": "deep",
+            "at": [
+              40,
+              116
+            ],
+            "c": 1
+          },
+          {
+            "text": "shallow",
+            "at": [
+              290,
+              116
+            ],
+            "c": 2
+          },
+          {
+            "text": "?",
+            "at": [
+              262,
+              58
+            ],
+            "c": 2,
+            "size": 20
+          }
+        ],
+        "alt": "Ripples in deep water run to the right towards a slanting border with shallow water.",
+        "w": 360,
+        "h": 160
+      }
+    }
+  ],
+  "prediction": {
+    "control": "freq",
+    "setup": "A long spring lies on the floor. You shake its end once a second, and waves run along it at 2 m/s. Now you shake twice a second. You don't pull the spring any tighter.",
+    "explain": "The wavelength falls from 2 m to 1 m. The spring sets the speed, and it is the same spring, so each wave still moves 2 m in a second. But now two waves have to fit into those 2 m. The other end doesn't get the news any sooner.",
+    "look": "The upper spring is shaken sideways, the lower one forwards and back. Follow the coloured coil: it vibrates and stays where it is. The green line shows one wavelength.",
+    "caption": "The spring sets the speed. Shaking faster makes the waves shorter.",
+    "from": 1,
+    "to": 2,
+    "more": [
+      {
+        "sim": "ripple",
+        "text": "Look at a ripple tank from above: a gap, a wall and a shallow end."
+      },
+      {
+        "sim": "sound",
+        "text": "The same crowding and spreading, in air."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How does the speed of a wave in a tray depend on the depth of the water?",
+    "independent": "Depth of the water: 1.0, 1.5, 2.0, 2.5 and 3.0 cm",
+    "dependent": "Time for 4 crossings of the tray",
+    "controlled": [
+      "The same tray, on a level floor",
+      "The same small push: one end lifted by 1 cm and set down",
+      "The same person with the stopwatch"
+    ],
+    "method": [
+      "Measure the inside length of a long flat tray or baking tin. The sample is for 40 cm.",
+      "Pour in water to a depth of 1.0 cm. Check it with a ruler at both ends.",
+      "Lift one end by about 1 cm and set it down gently. A single wave runs to and fro.",
+      "Time 4 crossings. Do it three times and take the average.",
+      "Work out the speed, 4 × length ÷ time, and square it.",
+      "Repeat for the other depths."
+    ],
+    "safety": "Wipe up spilt water at once, so that nobody slips. Keep the tray and wet hands away from plugs and sockets.",
+    "columns": [
+      {
+        "name": "Depth",
+        "unit": "cm"
+      },
+      {
+        "name": "Time for 4 crossings",
+        "unit": "s"
+      },
+      {
+        "name": "Speed squared",
+        "unit": "cm²/s²"
+      }
+    ],
+    "analysis": "First plot the speed against the depth: the points bend. Then plot the speed **squared** against the depth: they lie on a line through the origin. Its gradient should be close to 980 cm/s², the gravitational field strength. So shallow water slows waves down.",
+    "sample": [
+      [
+        1.0,
+        5.2,
+        947
+      ],
+      [
+        1.5,
+        4.2,
+        1451
+      ],
+      [
+        2.0,
+        3.7,
+        1870
+      ],
+      [
+        2.5,
+        3.3,
+        2351
+      ],
+      [
+        3.0,
+        3.0,
+        2844
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              40,
+              24
+            ],
+            [
+              300,
+              24
+            ],
+            [
+              300,
+              52
+            ],
+            [
+              220,
+              54
+            ],
+            [
+              150,
+              62
+            ],
+            [
+              100,
+              74
+            ],
+            [
+              60,
+              66
+            ],
+            [
+              40,
+              62
+            ]
+          ],
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              40,
+              92
+            ],
+            [
+              40,
+              24
+            ],
+            [
+              300,
+              24
+            ],
+            [
+              300,
+              92
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "arrow": [
+            [
+              104,
+              88
+            ],
+            [
+              172,
+              88
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "text": "one wave, to and fro",
+          "at": [
+            176,
+            100
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              170.0,
+              126.0
+            ],
+            [
+              40,
+              126
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              170.0,
+              126.0
+            ],
+            [
+              300,
+              126
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "40 cm",
+          "at": [
+            170.0,
+            134.0
+          ],
+          "c": 3
+        },
+        {
+          "icon": "ruler",
+          "at": [
+            320,
+            60
+          ],
+          "w": 70,
+          "c": 1,
+          "rot": 90,
+          "mid": true
+        },
+        {
+          "text": "depth",
+          "at": [
+            268,
+            34
+          ],
+          "c": 1
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            20,
+            110
+          ],
+          "w": 32,
+          "c": 1
+        }
+      ],
+      "alt": "A flat tray with a little water. One wave runs to and fro along its 40 centimetres, and a ruler shows the depth.",
+      "w": 370,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Transverse wave",
+      "The vibration is at right angles to the direction of travel."
+    ],
+    [
+      "Longitudinal wave",
+      "The vibration is along the direction of travel."
+    ],
+    [
+      "Wavelength",
+      "The distance from one crest to the next, λ."
+    ],
+    [
+      "Wavefront",
+      "A line along a crest. All of its points are at the same stage of the wave."
+    ],
+    [
+      "Refraction",
+      "A change of direction because the wave's speed changes."
+    ],
+    [
+      "Diffraction",
+      "The spreading of a wave behind a gap or an edge."
+    ]
+  ],
+  "judge": {
+    "situation": "Two friends hold a long rope. They want a wave to get from one end to the other in less time.",
+    "a": "Omar: “Shake it faster. More shakes each second, so the waves run faster.”",
+    "b": "Diya: “Pull it tighter. Shaking faster only makes the waves shorter.”",
+    "better": "b",
+    "why": "Diya is right. The speed depends on the rope: how tight it is, and how heavy each metre is. A tight rope pulls its neighbours up more quickly. Shaking faster raises the frequency, and by $v = f\\lambda$ the wavelength shrinks. The first wave arrives at the same moment as before.",
+    "misconception": "If you shake a spring faster, the waves travel along it faster."
+  },
+  "puzzle": {
+    "question": "At the end of a match a “wave” runs round a stadium. Each spectator stands up just after the one beside him and sits down again. It goes once round the 400 m in 40 s. Is it a real wave? Is it transverse or longitudinal? What sets its speed? And what is missing?",
+    "approach": "It has much in common with a wave. Something runs round at $400/40 = 10$ m/s, and nobody leaves his seat. The people move up and down while the wave runs sideways, so it is transverse. Its speed depends on how close the seats are and how quickly people react: if each waits 0.1 s and the seats are 1 m apart, you get 10 m/s. What is missing is the energy. In a real wave each particle gets its energy from the one before. Here every spectator uses his own. So the stadium wave carries news, but no energy.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "icon": "sitter",
+          "at": [
+            24,
+            10
+          ],
+          "w": 26,
+          "c": 1
+        },
+        {
+          "icon": "sitter",
+          "at": [
+            60,
+            10
+          ],
+          "w": 26,
+          "c": 2
+        },
+        {
+          "icon": "sitter",
+          "at": [
+            96,
+            10
+          ],
+          "w": 26,
+          "c": 3
+        },
+        {
+          "icon": "person",
+          "at": [
+            132,
+            10
+          ],
+          "w": 24,
+          "c": 1
+        },
+        {
+          "icon": "person",
+          "at": [
+            168,
+            10
+          ],
+          "w": 24,
+          "c": 2
+        },
+        {
+          "icon": "person",
+          "at": [
+            204,
+            10
+          ],
+          "w": 24,
+          "c": 3
+        },
+        {
+          "icon": "sitter",
+          "at": [
+            240,
+            10
+          ],
+          "w": 26,
+          "c": 1
+        },
+        {
+          "icon": "sitter",
+          "at": [
+            276,
+            10
+          ],
+          "w": 26,
+          "c": 2
+        },
+        {
+          "icon": "sitter",
+          "at": [
+            312,
+            10
+          ],
+          "w": 26,
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              210,
+              108
+            ],
+            [
+              280,
+              108
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "text": "once round: 400 m in 40 s",
+          "at": [
+            120,
+            104
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A row of spectators. Those in the middle stand, the others sit, and the wave runs to the right.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "talk": {
+    "ask": "When waves come to the beach, does the water travel all the way from the open sea?",
+    "listen": "No. The water mostly goes round in small circles and stays. Energy travels in, and that is what you feel when a wave pushes you."
+  },
+  "toolkit": {
+    "skill": "Graphs and gradients",
+    "text": "Many laws give a curve, and one can't tell one curve from another by eye. So choose what to plot that should give a **straight line**. If you expect $v^2 = gd$, plot $v^2$ against $d$. If the points lie on a line through the origin, the law fits, and the gradient gives you the constant."
+  }
+}

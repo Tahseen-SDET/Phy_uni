@@ -182,6 +182,7 @@ function item(it, spec, F, P) {
   }
   if (it.area) {
     const pts = it.area.map(p => pt(p, P));
+    if (/^#[0-9a-f]{6}$/i.test(it.color || '')) return `<path style="fill:${it.color}" d="${pathOf(pts, F)} Z"/>`;   // a colour that means something, such as the Moon's lit side
     return `<path class="pu-fill-soft pu-c${c}" d="${pathOf(pts, F)} Z"/>${labelAt(it, pts, F, P, 'mid')}`;
   }
   if (it.arrow) {

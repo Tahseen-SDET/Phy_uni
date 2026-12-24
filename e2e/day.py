@@ -65,6 +65,7 @@ with sync_playwright() as pw:
       else if(p.type==='order'){i.order=p.items.map((_,j)=>j);}
       else if(p.type==='spot'){c.querySelector('[data-pu-line="0"]').click();}
       else if(p.type==='sketch'){c.querySelector('[data-pu-shape]').click();}
+      else if(p.type==='ray'){i.ray={...PU.problems.ray(p),moved:[0,1,'img']};}
       const b=document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"] [data-pu-check="unsure"]`); if(b) b.click();}})()""")
     pg.wait_for_timeout(300)
     check('✓' in pg.inner_text('.pu-daybar .pu-step >> nth=2') and pg.evaluate("document.getElementById('puStage-practise').dataset.marker") == 'same', 'trying every practice problem of the day ticks Practise without redrawing the page')
@@ -121,7 +122,8 @@ with sync_playwright() as pw:
     expected.update({CODE['A1']: 'down', CODE['C12']: 'down', CODE['C13']: 'down', CODE['C16']: 'up',
                      CODE['A6']: 'down', CODE['A7']: 'down', CODE['A8']: 'down',
                      CODE['T1']: 'down', CODE['T2']: 'up', CODE['T3']: 'down', CODE['X1']: 'up', CODE['X2']: 'same', CODE['X3']: 'down', CODE['X4']: 'same', CODE['X5']: 'down', CODE['X6']: 'down',
-                     CODE['X7']: 'up', CODE['X8']: 'same', CODE['X9']: 'up', CODE['X10']: 'down', CODE['X11']: 'down', CODE['X12']: 'up'})   # new-slot weeks: time for 100 m at twice the speed, lever effort arm, pulley strands, the Sun's height; a stiffer spring's energy, the resultant moment, a driven gear's turns with twice the teeth; a shadow's height, ten swings of a longer pendulum, a shadow graph's gradient, the force of a longer stop, the speed after a collision with a heavier trolley; and a squeezed gas's pressure, the energy from a kettle of either liquid, water cooled below 4 °C, a cloth in the wind, a copper rod, and a thicker greenhouse
+                     CODE['X7']: 'up', CODE['X8']: 'same', CODE['X9']: 'up', CODE['X10']: 'down', CODE['X11']: 'down', CODE['X12']: 'up',
+                     CODE['X13']: 'down', CODE['X14']: 'up', CODE['X15']: 'down', CODE['X16']: 'same', CODE['X17']: 'same', CODE['X18']: 'up', CODE['X19']: 'same', CODE['X20']: 'same', CODE['X21']: 'down', CODE['X22']: 'up', CODE['X23']: 'down', CODE['X24']: 'down'})   # new-slot weeks: time for 100 m at twice the speed, lever effort arm, pulley strands, the Sun's height; a stiffer spring's energy, the resultant moment, a driven gear's turns with twice the teeth; a shadow's height, ten swings of a longer pendulum, a shadow graph's gradient, the force of a longer stop, the speed after a collision with a heavier trolley; and a squeezed gas's pressure, the energy from a kettle of either liquid, water cooled below 4 °C, a cloth in the wind, a copper rod, and a thicker greenhouse; then fuel for a better lamp, storage on a grid, the length of faster waves, gamma rays from the Sun, stepping back from a mirror, an object nearer to F, the total charge after more rubbing, an ammeter behind the lamp, a thicker wire, more turns, an upright Earth, and a heavier star
     got = {3: 'same'}; broken = []; questions = {q}   # C1 (week 3) was tested above
     for w in [x for x in PACKED if x != 3]:
         pg.evaluate(f"jump({w},3,'class')"); pg.wait_for_timeout(120)

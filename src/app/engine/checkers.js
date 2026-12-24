@@ -1,5 +1,6 @@
 // Answer checkers for every problem type. Pure functions: (problem, response) -> result.
 // result = { correct: bool, status: 'right'|'wrong'|'unit'|'nounit'|'format'|'close', feedback: string, misconception?: string }
+import { checkRay } from './raydiag.js';
 import { splitQuantity, parseUnit, sameDims, convert } from './units.js';
 import { tryEvaluate } from './expr.js';
 
@@ -189,6 +190,7 @@ export function checkFbd(problem, r) {
 export function check(problem, response) {
   switch (problem.type) {
     case 'fbd': return checkFbd(problem, response);
+    case 'ray': return checkRay(problem, response);
     case 'vector': return checkVector(problem, response);
     case 'numeric': return checkNumeric(problem, response);
     case 'estimate': return checkEstimate(problem, response);

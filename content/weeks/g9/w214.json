@@ -1,0 +1,2352 @@
+{
+  "id": "g9-x14",
+  "year": "g9",
+  "week": 214,
+  "title": "Energy resources",
+  "unit": "Energy",
+  "code": "X14",
+  "sim": "grid",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "en.resources"
+  ],
+  "prerequisites": [
+    "en.transfers"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can describe how each energy resource is turned into electrical energy, and say where a boiler, a turbine and a generator are used."
+    },
+    {
+      "id": "o2",
+      "text": "I can follow the energy of a resource back to the Sun, and name the three that don't come from it."
+    },
+    {
+      "id": "o3",
+      "text": "I can compare resources: renewable or not, reliable or not, how large, and what harm they do."
+    },
+    {
+      "id": "o4",
+      "text": "I can work with power and energy in watts, kilowatt-hours and joules, and say how to use less."
+    }
+  ],
+  "hook": {
+    "question": "In October 2026 more than half of all the power stations in India, measured in watts, burned no fuel from the ground. Yet over the year before, they made less than a third of its electrical energy. How can both be true?",
+    "reveal": "Most of them are solar farms. At night they make nothing, and they reach full power only around noon, so over a year a solar farm gives about a fifth of what its label promises. A coal station can run day and night. The label tells you the **power**. The **energy** also depends on how many hours it runs. In 2025-26 about 29% of India's electrical energy came from sources that aren't fossil fuels.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        160
+      ],
+      "items": [
+        {
+          "box": [
+            70,
+            112,
+            255.0,
+            34
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            70,
+            112,
+            140.25,
+            34
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "power",
+          "at": [
+            62,
+            123
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "text": "55%",
+          "at": [
+            140.125,
+            123
+          ],
+          "c": 1
+        },
+        {
+          "box": [
+            70,
+            52,
+            255.0,
+            34
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            70,
+            52,
+            74.25,
+            34
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "energy",
+          "at": [
+            62,
+            63
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "text": "29%",
+          "at": [
+            107.125,
+            63
+          ],
+          "c": 1
+        },
+        {
+          "text": "no fossil fuel",
+          "at": [
+            92,
+            22
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "text": "coal, oil and gas",
+          "at": [
+            232,
+            22
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "box": [
+            74,
+            20,
+            12,
+            12
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            214,
+            20,
+            12,
+            12
+          ],
+          "c": 2,
+          "fill": true
+        }
+      ],
+      "alt": "India's electricity in two bars. By power, 55 percent of the stations use no fossil fuel. By energy, they made only 29 percent.",
+      "w": 360,
+      "h": 180
+    }
+  },
+  "coreIdea": "Electricity isn't a source of energy. It has to be made from one. Most power stations heat water to steam, which drives a **turbine**, which turns a **generator**. Water and wind drive the turbine directly, and solar cells need no turbine at all. Nearly every resource gets its energy from the **Sun**; only geothermal, nuclear and tidal energy don't. Each has a price: carbon dioxide, waste, land, or hours when it gives nothing. So a country needs a mixture, and the cheapest joule is the one you don't use.",
+  "explanation": [
+    "A turbine turns a generator. Steam, water, wind, waves or tides turn the turbine. Solar cells need neither.",
+    "All resources get their energy from the Sun, except geothermal, nuclear and tidal.",
+    "Renewable: replaced as fast as we use it. Fossil and nuclear fuels are not renewable.",
+    "Compare resources by five things: renewable, available here, reliable, how large, and the harm they do.",
+    "Energy = power × time. 1 kWh = 3.6 MJ. A label in MW says nothing about the hours."
+  ],
+  "keyEquations": [
+    {
+      "tex": "E = Pt",
+      "meaning": "Energy is power × time: in joules from watts and seconds, in kilowatt-hours from kilowatts and hours."
+    },
+    {
+      "tex": "1\\ \\text{kWh} = 3.6 \\times 10^6\\ \\text{J}",
+      "meaning": "The unit on your electricity bill."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Electricity is a source of energy, like coal or wind.",
+      "whyWrong": "Electricity carries energy from the power station to you. Somebody has to put the energy in first, from coal, water, wind, light or atoms."
+    },
+    {
+      "id": "m2",
+      "claim": "A 100 MW solar farm makes as much energy in a year as a 100 MW coal station.",
+      "whyWrong": "The two have the same greatest power, but the solar farm reaches it for only a few hours a day. It makes about a third as much energy."
+    },
+    {
+      "id": "m3",
+      "claim": "A renewable source does no harm at all.",
+      "whyWrong": "Renewable only means that it doesn't run out. A dam floods a valley, turbines and panels need land and metals, and smoke from wood is bad for the lungs."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Boiler, turbine, generator",
+      "text": "Coal, oil, gas and wood hold chemical energy. In a power station the fuel burns under a **boiler** and turns water into steam at high pressure. The steam rushes through a **turbine**, a wheel with hundreds of blades. The turbine turns a **generator**, and that sends out electrical energy. A nuclear station works in the same way, but its heat comes from uranium atoms that split. A **geothermal** station takes its steam from hot rocks deep in the ground. Because steam carries so much heat away, only about 35 to 60% of the energy reaches the lines.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          350,
+          130
+        ],
+        "items": [
+          {
+            "box": [
+              10,
+              30,
+              70,
+              60
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              112,
+              30,
+              76,
+              60
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              224,
+              30,
+              86,
+              60
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "boiler",
+            "at": [
+              45,
+              56
+            ],
+            "c": 2
+          },
+          {
+            "text": "turbine",
+            "at": [
+              150,
+              56
+            ],
+            "c": 1
+          },
+          {
+            "text": "generator",
+            "at": [
+              267,
+              56
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                80,
+                60
+              ],
+              [
+                110,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                188,
+                60
+              ],
+              [
+                222,
+                60
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                310,
+                60
+              ],
+              [
+                338,
+                60
+              ]
+            ],
+            "c": 3,
+            "w": 4
+          },
+          {
+            "text": "steam",
+            "at": [
+              96,
+              100
+            ],
+            "c": 1
+          },
+          {
+            "text": "turns",
+            "at": [
+              206,
+              100
+            ],
+            "c": 4
+          },
+          {
+            "icon": "flame",
+            "at": [
+              45,
+              2
+            ],
+            "w": 24,
+            "c": 1
+          },
+          {
+            "text": "to the lines",
+            "at": [
+              300,
+              10
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A flame heats a boiler. Steam goes to a turbine, which turns a generator. Electrical energy leaves for the power lines.",
+        "w": 370,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Without a fire",
+      "text": "Other things can push the blades. Water behind a dam falls through pipes and drives a turbine: **hydroelectric** power. The **tides** can fill a basin and drain it through turbines twice a day. **Waves** and **wind** also turn generators, with no boiler. A **solar cell** has nothing that moves: light itself drives the current. Don't confuse it with a **solar panel** for hot water, which is a black plate with pipes that the Sun warms. **Biofuels**, such as wood, cow dung, or alcohol from sugar cane, are burned like other fuels, but new plants can be grown."
+    },
+    {
+      "heading": "Back to the Sun",
+      "text": "Follow the energy backwards and you nearly always reach the **Sun**. Coal, oil and gas are plants and tiny sea creatures of long ago, which grew by sunlight. The Sun warms the air, and the air moves: wind. Wind makes waves. The Sun lifts water into clouds, and rain fills the dams. There are three exceptions. **Geothermal** energy comes from inside the Earth, **nuclear** energy from the atoms of old stars, and the **tides** from the pull of the Moon. The Sun itself runs on **nuclear fusion**: small atoms join and give out energy. People have tried since the 1950s to build a power station that does the same. It is still being researched."
+    },
+    {
+      "heading": "Every resource has a price",
+      "text": "**Fossil fuels** work at any hour, but they run out, and they give off carbon dioxide, which warms the Earth. **Nuclear** fuel gives off none and lasts long, but its waste stays dangerous for thousands of years. **Hydro** starts in a minute, but a dam drowns a valley. **Wind** and **solar** are clean and by now the cheapest, but they come and go with the weather. **Geothermal** and **tidal** power are steady, but only a few places have them. **Renewable** means that nature replaces it as fast as we use it. It doesn't mean harmless.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "box": [
+              86,
+              146,
+              178.2608695652174,
+              15
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "coal",
+            "at": [
+              80,
+              149
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "820 g",
+            "at": [
+              270.2608695652174,
+              149
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              86,
+              121,
+              106.5217391304348,
+              15
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "gas",
+            "at": [
+              80,
+              124
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "490 g",
+            "at": [
+              198.5217391304348,
+              124
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              86,
+              96,
+              9.782608695652174,
+              15
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "solar cells",
+            "at": [
+              80,
+              99
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "45 g",
+            "at": [
+              101.78260869565217,
+              99
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              86,
+              71,
+              5.217391304347826,
+              15
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "hydro",
+            "at": [
+              80,
+              74
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "24 g",
+            "at": [
+              97.21739130434783,
+              74
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              86,
+              46,
+              3,
+              15
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "nuclear",
+            "at": [
+              80,
+              49
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "12 g",
+            "at": [
+              95,
+              49
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              86,
+              21,
+              3,
+              15
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "wind",
+            "at": [
+              80,
+              24
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "11 g",
+            "at": [
+              95,
+              24
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Bars for the carbon dioxide given off for each kilowatt-hour, building included: coal 820 grams, gas 490, solar cells 45, hydro 24, nuclear 12, wind 11.",
+        "caption": "Carbon dioxide for each kilowatt-hour, with building and mining counted in.",
+        "w": 360,
+        "h": 190
+      }
+    },
+    {
+      "heading": "Watts are not kilowatt-hours",
+      "text": "A power station is sold by its **power**, in megawatts. But you use **energy**: power × time. One **kilowatt-hour** (kWh) is what 1 kW takes in one hour: $1000 \\times 3600 = 3.6 \\times 10^6$ J. Your meter counts these, and people call them “units”. No station runs at full power all year. Set the share of full power below, and see what the same label can mean. The cheapest power station of all is the one nobody has to build: LED lamps, a fan before an air conditioner, and switches that are off.",
+      "explore": {
+        "params": [
+          {
+            "id": "p",
+            "label": "Power on the label",
+            "min": 100,
+            "max": 1000,
+            "step": 100,
+            "value": 500,
+            "unit": "MW"
+          },
+          {
+            "id": "s",
+            "label": "Share of full power, on average",
+            "min": 10,
+            "max": 90,
+            "step": 5,
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            120
+          ],
+          "items": [
+            {
+              "box": [
+                20,
+                40,
+                300,
+                44
+              ],
+              "c": 4,
+              "fill": false
+            },
+            {
+              "box": [
+                20,
+                40,
+                "=300*p/1000*s/100",
+                44
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "text": "0",
+              "at": [
+                20,
+                20
+              ],
+              "c": 4
+            },
+            {
+              "text": "24 GWh",
+              "at": [
+                306,
+                20
+              ],
+              "c": 4
+            },
+            {
+              "text": "{p*s*24/100000} GWh a day",
+              "at": [
+                170,
+                98
+              ],
+              "c": 1
+            }
+          ],
+          "alt": "A bar of the energy that a power station makes in a day. It grows with the power on its label and with the share of full power it reaches.",
+          "w": 360,
+          "h": 140
+        },
+        "readout": [
+          {
+            "label": "Energy a day",
+            "expr": "p*s*24/100000",
+            "unit": "GWh"
+          },
+          {
+            "label": "Homes at 8 kWh a day",
+            "expr": "p*s*24*10/8"
+          }
+        ],
+        "title": "One label, many answers",
+        "text": "Compare a 500 MW solar farm (20%) with a 500 MW coal station (70%). How large must the solar farm be to match it?"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Water behind a dam",
+      "situation": "In a small hydro station 1200 kg of water fall 65 m every second. The turbine and generator are 88% efficient. What is the electrical power? Use $g = 9.8$ m/s².",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the energy that the water loses each second, then take 88% of it."
+        },
+        {
+          "kind": "choose",
+          "text": "$E_p = mgh$, for the mass that falls in one second."
+        },
+        {
+          "kind": "solve",
+          "text": "$1200 \\times 9.8 \\times 65 = 7.64 \\times 10^5$ J each second, which is 764 kW."
+        },
+        {
+          "kind": "solve",
+          "text": "$0.88 \\times 764 = 673$ kW."
+        },
+        {
+          "kind": "check",
+          "text": "It is a little less than the water gives, as it must be. That is enough for about 2000 homes at 8 kWh a day."
+        }
+      ],
+      "answer": "About 670 kW",
+      "commonSlip": "Forgetting that the mass per second gives a power, not an energy."
+    },
+    {
+      "title": "From the meter to joules",
+      "situation": "A home uses 9.5 kWh a day. How many joules is that, and what is its average power?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "1 kWh = 3.6 MJ. Then power = energy ÷ time."
+        },
+        {
+          "kind": "solve",
+          "text": "$9.5 \\times 3.6 = 34.2$ MJ."
+        },
+        {
+          "kind": "solve",
+          "text": "One day is $24 \\times 3600 = 86\\,400$ s."
+        },
+        {
+          "kind": "solve",
+          "text": "$34.2 \\times 10^6/86\\,400 = 396$ W."
+        },
+        {
+          "kind": "check",
+          "text": "The short way: $9.5$ kWh ÷ 24 h $= 0.396$ kW. It is the same."
+        }
+      ],
+      "answer": "34 MJ; about 400 W on average",
+      "commonSlip": "Taking 1 kWh as 1000 J. It is 1000 W for 3600 s."
+    },
+    {
+      "title": "Solar farm or coal station?",
+      "situation": "A solar farm has a full power of 300 MW and reaches 20% of it on average. A 100 MW coal station reaches 70%. Which makes more energy in a day?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Energy = full power × share × hours, for both."
+        },
+        {
+          "kind": "draw",
+          "text": "Put both on one scale.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              370,
+              110
+            ],
+            "items": [
+              {
+                "box": [
+                  100,
+                  64,
+                  216,
+                  26
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "box": [
+                  100,
+                  24,
+                  252,
+                  26
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "text": "solar, 300 MW",
+                "at": [
+                  94,
+                  72
+                ],
+                "c": 1,
+                "anchor": "end"
+              },
+              {
+                "text": "coal, 100 MW",
+                "at": [
+                  94,
+                  32
+                ],
+                "c": 2,
+                "anchor": "end"
+              },
+              {
+                "text": "?",
+                "at": [
+                  208,
+                  71
+                ],
+                "c": 1
+              },
+              {
+                "text": "?",
+                "at": [
+                  226,
+                  31
+                ],
+                "c": 2
+              }
+            ],
+            "alt": "Two bars of energy a day, one for the solar farm of 300 megawatts and one for the coal station of 100 megawatts.",
+            "w": 390,
+            "h": 130
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "Solar: $300 \\times 0.20 \\times 24 = 1440$ MWh."
+        },
+        {
+          "kind": "solve",
+          "text": "Coal: $100 \\times 0.70 \\times 24 = 1680$ MWh."
+        },
+        {
+          "kind": "check",
+          "text": "The solar farm is three times as large on paper, and still makes a little less. But it burns nothing."
+        }
+      ],
+      "answer": "The coal station: 1680 MWh against 1440 MWh",
+      "commonSlip": "Comparing 300 MW with 100 MW and stopping there."
+    },
+    {
+      "title": "How much coal?",
+      "situation": "A 500 MW coal station is 36% efficient. A kilogram of its coal gives 20 MJ. How much coal does it burn each second at full power? How many tonnes a day?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Total power in = useful power ÷ efficiency. Then divide by the energy of a kilogram."
+        },
+        {
+          "kind": "solve",
+          "text": "$500/0.36 = 1389$ MW, so 1389 MJ each second."
+        },
+        {
+          "kind": "solve",
+          "text": "$1389/20 = 69.4$ kg each second."
+        },
+        {
+          "kind": "solve",
+          "text": "In a day: $69.4 \\times 86\\,400 = 6.0 \\times 10^6$ kg, or 6000 tonnes."
+        },
+        {
+          "kind": "check",
+          "text": "That is about two long goods trains a day, which is just what such stations get."
+        }
+      ],
+      "answer": "69 kg each second; 6000 tonnes a day",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x14-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.resources",
+          "outcome": "o4",
+          "prompt": "Now find how many kilograms it burns each second.",
+          "answer": {
+            "value": 69.4,
+            "unit": "kg",
+            "tolerance": 0.02
+          },
+          "check": "500/0.36/20",
+          "hints": [
+            "1389 MJ are needed each second.",
+            "Each kilogram gives 20 MJ.",
+            "$1389/20$.",
+            "69 kg."
+          ],
+          "solution": "$1389/20 = 69$ kg each second."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x14-p1",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o1",
+      "prompt": "Follow the energy through a coal-fired power station. Put the parts in order, from the first to the last.",
+      "items": [
+        "The furnace, where coal burns",
+        "The boiler, where water turns to steam",
+        "The turbine, which the steam turns",
+        "The generator, on the same shaft",
+        "The power lines"
+      ],
+      "hints": [
+        "Where is the energy at the start?",
+        "In the coal, so the furnace comes first.",
+        "What does the steam push?",
+        "The turbine. Furnace, boiler, turbine, generator, lines."
+      ],
+      "solution": "Furnace → boiler → turbine → generator → lines.",
+      "day": 1
+    },
+    {
+      "id": "g9-x14-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o1",
+      "prompt": "Which of these makes electrical energy **without** a turbine?",
+      "options": [
+        {
+          "text": "A roof of solar cells",
+          "correct": true,
+          "feedback": "Yes. Light drives the current directly, and nothing turns."
+        },
+        {
+          "text": "A nuclear power station",
+          "feedback": "Its heat makes steam, and the steam drives a turbine."
+        },
+        {
+          "text": "A dam across a river valley",
+          "feedback": "The falling water drives a turbine."
+        },
+        {
+          "text": "A geothermal power station",
+          "feedback": "Steam from hot rocks drives a turbine."
+        }
+      ],
+      "hints": [
+        "Which of them has a part that spins?",
+        "Nuclear, hydro and geothermal stations have.",
+        "What moves in a solar cell?",
+        "Nothing that you could see."
+      ],
+      "solution": "Solar cells have no turbine and no generator.",
+      "day": 1
+    },
+    {
+      "id": "g9-x14-p3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o2",
+      "prompt": "A village gets its power from a tidal station. Where does this energy come from?",
+      "options": [
+        {
+          "text": "From the Moon's pull on the moving, turning Earth",
+          "correct": true,
+          "feedback": "Yes. It is one of the three that don't come from the Sun."
+        },
+        {
+          "text": "From the wind, which piles the sea up into waves",
+          "feedback": "That is wave power. The wind does get its energy from the Sun."
+        },
+        {
+          "text": "From the Sun, which warms the water of the sea",
+          "feedback": "Warm water doesn't make tides."
+        },
+        {
+          "text": "From the hot rocks that lie under the sea floor",
+          "feedback": "That would be geothermal energy."
+        }
+      ],
+      "hints": [
+        "What makes the sea rise and fall twice a day?",
+        "The Moon pulls on it.",
+        "Is that sunlight?",
+        "No."
+      ],
+      "solution": "Tides come from the pull of the Moon, and a little from that of the Sun, not from sunlight.",
+      "day": 1
+    },
+    {
+      "id": "g9-x14-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A gas power station burns gas with 800 MJ every second and sends out 440 MJ. How efficient is it, in %?",
+      "answer": {
+        "value": 55,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*440/800",
+      "hints": [
+        "Useful ÷ total.",
+        "$440/800$.",
+        "0.55.",
+        "55%."
+      ],
+      "solution": "$440/800 = 55\\%$.",
+      "day": 1
+    },
+    {
+      "id": "g9-x14-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o2",
+      "prompt": "Follow the energy of a wind turbine back to its beginning. Then say how the energy in a lump of coal has the same beginning.",
+      "model": "The turbine gets its energy from moving air. The air moves because the Sun warms some places more than others: warm air rises and cooler air flows in. The Sun's energy comes from nuclear fusion. Coal was once plants. They took in sunlight as they grew and stored it as chemical energy. Then they were buried and pressed for millions of years. So both began as light from the Sun. The wind's energy is a few days old, the coal's is hundreds of millions of years old.",
+      "rubric": [
+        "Wind: moving air, set in motion by the Sun's heating.",
+        "Says that some places are warmed more than others, so air flows.",
+        "Coal: plants that stored the energy of sunlight long ago.",
+        "Names the Sun (or fusion in the Sun) as the beginning of both."
+      ],
+      "hints": [
+        "What makes air move?",
+        "The Sun warms land and sea unequally.",
+        "What was coal before it was coal?",
+        "Plants, which grew by sunlight."
+      ],
+      "solution": "Both start with the Sun: one through moving air, the other through plants of long ago.",
+      "day": 1
+    },
+    {
+      "id": "g9-x14-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "Every second 500 kg of water fall 80 m through a turbine. It turns 90% of their energy into electrical energy. What is the power in kW? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 353,
+        "unit": "kW",
+        "tolerance": 0.02
+      },
+      "check": "0.9*500*9.8*80/1000",
+      "hints": [
+        "Energy that the water loses in one second: $mgh$.",
+        "$500 \\times 9.8 \\times 80 = 392\\,000$ J.",
+        "Take 90% of it.",
+        "$353\\,000$ W, or 353 kW."
+      ],
+      "solution": "$0.90 \\times 500 \\times 9.8 \\times 80 = 353$ kW.",
+      "day": 1
+    },
+    {
+      "id": "g9-x14-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A lake behind a dam holds $2.0 \\times 10^9$ kg of water, on average 100 m above the turbines. At 90% efficiency, how many **thousand** homes could it supply for one day, at 8.0 kWh each? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 61,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "0.9*2*10^9*9.8*100/(3.6*10^6)/8/1000",
+      "hints": [
+        "Energy: $0.90 \\times mgh = 1.76 \\times 10^{12}$ J.",
+        "In kWh: divide by $3.6 \\times 10^6$.",
+        "490 000 kWh.",
+        "$490\\,000/8.0 = 61\\,000$ homes, so 61 thousand."
+      ],
+      "solution": "$1.76 \\times 10^{12}/3.6 \\times 10^6 = 490\\,000$ kWh, enough for 61 thousand homes.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x14-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A family's solar cells give 3.0 kW for 5.0 hours. How much energy is that, in kWh?",
+      "answer": {
+        "value": 15,
+        "unit": "kWh",
+        "tolerance": 0.02
+      },
+      "check": "3*5",
+      "hints": [
+        "Energy = power × time.",
+        "With kilowatts and hours the answer is in kilowatt-hours.",
+        "$3.0 \\times 5.0$.",
+        "15 kWh."
+      ],
+      "solution": "$3.0 \\times 5.0 = 15$ kWh.",
+      "day": 2
+    },
+    {
+      "id": "g9-x14-p9",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "Which of these energy resources is **not** renewable?",
+      "options": [
+        {
+          "text": "Uranium for a nuclear power station",
+          "correct": true,
+          "feedback": "Right. It gives off no carbon dioxide, but the ore is mined and used up."
+        },
+        {
+          "text": "Wood from a forest that is planted again",
+          "feedback": "New trees grow in a few decades."
+        },
+        {
+          "text": "Hot steam from the rocks under a volcano",
+          "feedback": "The Earth keeps those rocks hot for millions of years."
+        },
+        {
+          "text": "Water that is stored behind a high dam",
+          "feedback": "Rain fills the lake again."
+        }
+      ],
+      "hints": [
+        "Renewable means that nature replaces it as fast as we use it.",
+        "Trees grow again, and rain falls again.",
+        "Is new uranium made in the ground?",
+        "No."
+      ],
+      "solution": "Uranium is mined and used up.",
+      "day": 2
+    },
+    {
+      "id": "g9-x14-p10",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "Kabir changes 1 kWh into joules. Which line is wrong?",
+      "lines": [
+        "1 kWh is the energy of 1 kW for 1 hour.",
+        "1 kW = 1000 W = 1000 J each second.",
+        "1 hour = 60 seconds.",
+        "So 1 kWh $= 1000 \\times 60 = 60\\,000$ J."
+      ],
+      "wrong": 2,
+      "feedback": "An hour has 60 minutes of 60 seconds: 3600 seconds. So 1 kWh is 3 600 000 J.",
+      "hints": [
+        "Check each unit on its own.",
+        "How many seconds are there in a minute?",
+        "And how many minutes in an hour?",
+        "$60 \\times 60 = 3600$, so line 3 is wrong."
+      ],
+      "solution": "1 hour = 3600 s, so 1 kWh = 3.6 MJ.",
+      "day": 2
+    },
+    {
+      "id": "g9-x14-p11",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "A town must choose a power station that runs at any hour, gives off almost no carbon dioxide and doesn't depend on the weather or on its place on the map. Which one fits best?",
+      "options": [
+        {
+          "text": "A nuclear power station",
+          "correct": true,
+          "feedback": "Yes. Its price is waste that must be kept safe for thousands of years, and it costs much to build."
+        },
+        {
+          "text": "A gas-fired power station",
+          "feedback": "It runs at any hour, but it gives off carbon dioxide."
+        },
+        {
+          "text": "A large wind farm on the hills",
+          "feedback": "It stops when the wind does.",
+          "misconception": "A renewable source does no harm at all."
+        },
+        {
+          "text": "A geothermal power station",
+          "feedback": "It runs at any hour, but only where hot rocks lie near the surface."
+        }
+      ],
+      "hints": [
+        "Cross out what gives off carbon dioxide.",
+        "Cross out what the weather can stop.",
+        "Nuclear and geothermal are left. Which can be built anywhere?",
+        "The nuclear station."
+      ],
+      "solution": "Nuclear: steady, no carbon dioxide, not tied to a place. It has other costs.",
+      "day": 2
+    },
+    {
+      "id": "g9-x14-p12",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A home needs 8 kWh a day. Each square metre of roof gets about 5 kWh of sunlight a day, and solar cells are 20% efficient. About how many square metres of cells does the home need?",
+      "answer": {
+        "value": 8,
+        "unit": "m²",
+        "factor": 1.5
+      },
+      "hints": [
+        "How much electrical energy does one square metre give a day?",
+        "20% of 5 kWh is 1 kWh.",
+        "How many of those make 8 kWh?",
+        "About 8 m², the size of a small room's floor."
+      ],
+      "solution": "Each square metre gives about 1 kWh a day, so about 8 m².",
+      "day": 2
+    },
+    {
+      "id": "g9-x14-p13",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "A village far from the lines has strong sun, little wind, and a clinic that needs light and a fridge at night. Compare solar cells with batteries and a diesel generator. Recommend one, with reasons on both sides.",
+      "model": "Solar cells need no fuel, make no smoke and no carbon dioxide while they run, and the village has strong sun. But they give nothing at night, so the clinic needs batteries. These cost much at the start, wear out after some ten years and must be large enough for cloudy days. A diesel generator is cheap to buy and works at any hour. But diesel must be bought and carried to the village for ever, it is noisy, and its smoke is harmful, just beside a clinic. I would choose solar cells with batteries, and perhaps keep a small generator for a week of rain.",
+      "rubric": [
+        "Names a strength of solar cells here: strong sun, no fuel, no smoke.",
+        "Names their weakness: nothing at night, so batteries are needed.",
+        "Names a strength and a weakness of diesel.",
+        "Makes a choice that follows from the reasons."
+      ],
+      "hints": [
+        "What do solar cells do at 9 pm?",
+        "Nothing, so the fridge needs a battery.",
+        "What does a diesel generator need every week?",
+        "Fuel, which has to be bought and carried. Now weigh the two."
+      ],
+      "solution": "Solar with batteries suits the strong sun; diesel is steady, but needs fuel and pollutes.",
+      "day": 2
+    },
+    {
+      "id": "g9-x14-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A 1000 MW coal station is 38% efficient. Its coal gives 24 MJ for each kilogram. How many thousand tonnes does it burn in a day at full power?",
+      "answer": {
+        "value": 9.5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1000/0.38/24*86400/10^6",
+      "hints": [
+        "Power in: $1000/0.38 = 2632$ MW.",
+        "Coal each second: $2632/24 = 110$ kg.",
+        "A day has 86 400 s.",
+        "$9.5 \\times 10^6$ kg = 9.5 thousand tonnes."
+      ],
+      "solution": "$1000/0.38/24 \\times 86\\,400 = 9.5 \\times 10^6$ kg, so 9.5 thousand tonnes.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x14-p15",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "In the model, leave the storage at 0 and double the solar panels, from 20 to 40 GW. By how many percentage points does the share that needs no fuel rise?",
+      "answer": {
+        "value": 2.2,
+        "unit": "",
+        "tolerance": 0.1
+      },
+      "check": "62.66-60.46",
+      "hints": [
+        "Read the share at 20 GW and at 40 GW.",
+        "60.5% and 62.7%.",
+        "Subtract.",
+        "Only 2.2: at noon there was already too much, and at night panels don't help."
+      ],
+      "solution": "$62.7 - 60.5 = 2.2$ percentage points. Twice the panels, and hardly any fuel saved.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x14-p16",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "Go back to 20 GW of solar panels. What is the smallest storage, in GWh, with which no fuel is burned at 8 pm?",
+      "answer": {
+        "value": 40,
+        "unit": "GWh",
+        "tolerance": 0.02
+      },
+      "check": "40",
+      "hints": [
+        "Watch “Fuel at 8 pm” while you raise the storage.",
+        "With 20 GWh it is still 11 GW.",
+        "With 30 GWh it is small, but not zero.",
+        "40 GWh."
+      ],
+      "solution": "At 40 GWh the storage lasts through the evening peak.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x14-p17",
+      "type": "multi",
+      "prompt": "The table shows how the world made its electrical energy in 2025. Together it was 31 800 TWh.",
+      "table": {
+        "columns": [
+          [
+            "Source",
+            ""
+          ],
+          [
+            "Share",
+            "%"
+          ]
+        ],
+        "rows": [
+          [
+            "Coal",
+            33.0
+          ],
+          [
+            "Gas and oil",
+            24.4
+          ],
+          [
+            "Hydro",
+            14.0
+          ],
+          [
+            "Nuclear",
+            8.9
+          ],
+          [
+            "Solar",
+            8.7
+          ],
+          [
+            "Wind",
+            8.5
+          ],
+          [
+            "Other renewables",
+            2.6
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x14-p17a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.resources",
+          "outcome": "o4",
+          "prompt": "How much electrical energy came from solar cells, in TWh?",
+          "answer": {
+            "value": 2767,
+            "unit": "TWh",
+            "tolerance": 0.03
+          },
+          "check": "0.087*31800",
+          "hints": [
+            "8.7% of the total.",
+            "$0.087 \\times 31\\,800$.",
+            "2767.",
+            "About 2770 TWh."
+          ],
+          "solution": "$0.087 \\times 31\\,800 = 2770$ TWh."
+        },
+        {
+          "id": "g9-x14-p17b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "en.resources",
+          "outcome": "o3",
+          "prompt": "Which statement does the table support?",
+          "options": [
+            {
+              "text": "Renewables together made a little more than coal did",
+              "correct": true,
+              "feedback": "Yes: $14.0 + 8.7 + 8.5 + 2.6 = 33.8\\%$, against 33.0%. It was the first year for a century."
+            },
+            {
+              "text": "Most of the world's electricity came from renewables",
+              "feedback": "They made about a third. Fossil fuels made more than half."
+            },
+            {
+              "text": "Nuclear power made more energy than wind and solar",
+              "feedback": "Wind and solar together made 17.2%, nuclear 8.9%."
+            },
+            {
+              "text": "Solar cells made more energy than all of the dams",
+              "feedback": "Hydro made 14.0%, solar 8.7%."
+            }
+          ],
+          "hints": [
+            "Which rows are renewable?",
+            "Hydro, solar, wind and other renewables.",
+            "Add them.",
+            "33.8%, against 33.0% for coal."
+          ],
+          "solution": "Renewables 33.8%, coal 33.0%."
+        }
+      ]
+    },
+    {
+      "id": "g9-x14-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "Which graph shows the power of a solar farm on a clear day, from midnight to midnight?",
+      "axes": "power (up) against time of day (across)",
+      "shapes": [
+        "hump",
+        "flat",
+        "rising-line",
+        "valley"
+      ],
+      "answer": "hump",
+      "feedback": "Correct. Nothing at night, most around noon.",
+      "shapeFeedback": {
+        "flat": "A nuclear station runs like that. The Sun doesn't shine at midnight.",
+        "rising-line": "Then the farm would give most at midnight.",
+        "valley": "That is upside down: it says most at midnight and least at noon."
+      },
+      "hints": [
+        "What does it give at midnight?",
+        "Nothing, at both ends of the graph.",
+        "And at noon?",
+        "The most: a hump in the middle."
+      ],
+      "solution": "Zero at night, a peak at noon.",
+      "day": 3
+    },
+    {
+      "id": "g9-x14-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "In the model, what does storage really do?",
+      "options": [
+        {
+          "text": "It carries spare noon energy over to the evening",
+          "correct": true,
+          "feedback": "Yes. It makes no energy. About a fifth is even lost on the way."
+        },
+        {
+          "text": "It makes more energy than the panels put into it",
+          "feedback": "No store gives back more than it gets. This one gives back 80%."
+        },
+        {
+          "text": "It makes the sun shine on the panels for longer",
+          "feedback": "The panels give what they gave before."
+        },
+        {
+          "text": "It lowers the energy that people use in a day",
+          "feedback": "People use the same. Only its source changes."
+        }
+      ],
+      "hints": [
+        "Does the need for energy change?",
+        "No.",
+        "When is there too much, and when too little?",
+        "Too much at noon, too little in the evening. Storage moves it."
+      ],
+      "solution": "Storage moves energy in time.",
+      "day": 3
+    },
+    {
+      "id": "g9-x14-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o1",
+      "prompt": "In a pumped-storage plant water is pumped uphill at noon and runs down again in the evening. Describe the energy stores and transfers, from the solar cells to the lamps in the evening.",
+      "model": "At noon light falls on the solar cells, which give electrical energy. A current carries it to motors that pump water into the high lake. There the energy is kept in the gravitational store of the water. In the evening the water runs down. Its energy becomes kinetic, and it drives a turbine, which turns a generator. A current carries the energy to the lamps, which give light and heat. At every step a part is wasted and warms the surroundings, so about 80% comes back.",
+      "rubric": [
+        "Light to electrical energy in the solar cells.",
+        "Pumps: energy goes to the gravitational store of the water.",
+        "Evening: kinetic energy, turbine, generator, lamps.",
+        "Says that some energy is wasted at each step."
+      ],
+      "hints": [
+        "In which store is the energy while it waits?",
+        "In the gravitational store of the high water.",
+        "What happens in the evening?",
+        "The water runs down and turns a turbine and a generator."
+      ],
+      "solution": "Light → current → gravitational store → kinetic → turbine and generator → lamps.",
+      "day": 3
+    },
+    {
+      "id": "g9-x14-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A pumped-storage plant must deliver 2.0 GW for 5.0 h. Its lake is 400 m up. How many million cubic metres of water must run down, if nothing is lost? (1 m³ has a mass of 1000 kg; $g = 9.8$ m/s²)",
+      "answer": {
+        "value": 9.2,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "2*10^9*5*3600/(9.8*400)/1000/10^6",
+      "hints": [
+        "Energy: $2.0 \\times 10^9 \\times 5.0 \\times 3600 = 3.6 \\times 10^{13}$ J.",
+        "It is $mgh$.",
+        "$m = 3.6 \\times 10^{13}/(9.8 \\times 400) = 9.2 \\times 10^9$ kg.",
+        "That is $9.2 \\times 10^6$ m³, so 9.2 million."
+      ],
+      "solution": "$m = Pt/(gh) = 9.2 \\times 10^9$ kg, which is 9.2 million cubic metres.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x14-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "Use your own table: find the gradient of the best line of the meter reading (up) against the time (across). It is the average power of your home, in kW.",
+      "answer": {
+        "value": 0.46857,
+        "unit": "kW",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the reading on the vertical axis.",
+        "Draw the best straight line.",
+        "Gradient = kilowatt-hours ÷ hours = kilowatts.",
+        "The gradient is {value} kW."
+      ],
+      "solution": "From the data, the gradient is {value} kW. That is your home's average power.",
+      "day": 4
+    },
+    {
+      "id": "g9-x14-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A meter shows 1452.6 kWh one morning and 1459.8 kWh the next. Each unit costs ₹7.50. What did the day cost, in rupees?",
+      "answer": {
+        "value": 54,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(1459.8-1452.6)*7.5",
+      "hints": [
+        "Subtract the readings.",
+        "7.2 kWh.",
+        "$7.2 \\times 7.50$.",
+        "₹54."
+      ],
+      "solution": "$7.2 \\times 7.50 = $ ₹54.",
+      "day": 4
+    },
+    {
+      "id": "g9-x14-p24",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "Change 7.2 kWh into megajoules.",
+      "answer": {
+        "value": 25.9,
+        "unit": "MJ",
+        "tolerance": 0.02
+      },
+      "check": "7.2*3.6",
+      "hints": [
+        "$1\\ \\text{kWh} = 3.6 \\times 10^6$ J.",
+        "And 1 MJ is $10^6$ J.",
+        "So 1 kWh = 3.6 MJ.",
+        "$7.2 \\times 3.6 = 26$ MJ."
+      ],
+      "solution": "$7.2 \\times 3.6 = 25.9$ MJ.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x14-p25",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "Put these in order, by the energy they use in a day, from most to least.",
+      "items": [
+        "Air conditioner, 1.5 kW for 6 hours",
+        "Fridge, 60 W on average, all day",
+        "Water heater, 2 kW for half an hour",
+        "Television, 100 W for 4 hours",
+        "LED lamp, 9 W for 6 hours"
+      ],
+      "hints": [
+        "Energy = power × time. Use kW and hours.",
+        "Air conditioner: 9 kWh. Fridge: $0.06 \\times 24 = 1.4$ kWh.",
+        "Heater: 1 kWh. Television: 0.4 kWh.",
+        "The lamp: 0.05 kWh, the least of all."
+      ],
+      "solution": "9 kWh, 1.4 kWh, 1.0 kWh, 0.4 kWh, 0.05 kWh.",
+      "day": 4
+    },
+    {
+      "id": "g9-x14-p26",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "An air conditioner takes 1.50 kW and a fan 0.05 kW. A family uses the fan instead for 6.0 hours. How much energy does it save, in kWh?",
+      "answer": {
+        "value": 8.7,
+        "unit": "kWh",
+        "tolerance": 0.02
+      },
+      "check": "(1.5-0.05)*6",
+      "hints": [
+        "Find the difference of the powers.",
+        "$1.50 - 0.05 = 1.45$ kW.",
+        "$1.45 \\times 6.0$.",
+        "8.7 kWh, about a whole day's energy for a small home."
+      ],
+      "solution": "$1.45 \\times 6.0 = 8.7$ kWh. Cooling and heating use most, so save there first.",
+      "day": 4
+    },
+    {
+      "id": "g9-x14-p27",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A home changes ten 60 W lamps for 8 W LEDs. Each is on for 5 hours a day. How much energy does it save in 30 days, in kWh?",
+      "answer": {
+        "value": 78,
+        "unit": "kWh",
+        "tolerance": 0.02
+      },
+      "check": "10*(60-8)*5*30/1000",
+      "hints": [
+        "Each lamp saves 52 W.",
+        "Ten lamps: 520 W = 0.52 kW.",
+        "$0.52 \\times 5 = 2.6$ kWh a day.",
+        "$2.6 \\times 30 = 78$ kWh."
+      ],
+      "solution": "$0.52 \\times 5 \\times 30 = 78$ kWh.",
+      "day": 4
+    },
+    {
+      "id": "g9-x14-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "In 300 million homes things on standby take 4.0 W on average. How many 600 MW power stations, running at 80% of full power, does this keep busy?",
+      "answer": {
+        "value": 2.5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "300*4/(600*0.8)",
+      "hints": [
+        "Power for all homes: $300 \\times 10^6 \\times 4.0$ W.",
+        "1200 MW.",
+        "Each station gives $0.80 \\times 600 = 480$ MW.",
+        "$1200/480 = 2.5$ stations."
+      ],
+      "solution": "$1200/480 = 2.5$ power stations, only for lamps that nobody looks at.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x14-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.resources",
+      "outcome": "o1",
+      "prompt": "What does the steam do in a coal-fired power station?",
+      "options": [
+        {
+          "text": "It turns a turbine, which turns a generator",
+          "correct": true,
+          "feedback": "Yes. The steam only carries the energy from the fire to the blades."
+        },
+        {
+          "text": "It burns in the furnace and heats the boiler",
+          "feedback": "Coal burns. Steam is water and can't burn."
+        },
+        {
+          "text": "It flows along the wires to the people's homes",
+          "feedback": "The wires carry a current, not steam."
+        },
+        {
+          "text": "It is turned into an electric current directly",
+          "feedback": "Only a turning generator makes the current here.",
+          "misconception": "Electricity is a source of energy, like coal or wind."
+        }
+      ],
+      "hints": [
+        "Where does the steam go from the boiler?",
+        "Through the blades of a turbine.",
+        "What is on the same shaft?",
+        "The generator."
+      ],
+      "solution": "Steam → turbine → generator."
+    },
+    {
+      "id": "g9-x14-e2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o2",
+      "prompt": "Three of these get their energy from the Sun. Which one doesn't?",
+      "options": [
+        {
+          "text": "Hot water from a geothermal well",
+          "correct": true,
+          "feedback": "Right: its heat comes from inside the Earth."
+        },
+        {
+          "text": "Electrical energy from a river dam",
+          "feedback": "The Sun lifts the water into the clouds."
+        },
+        {
+          "text": "Alcohol made from sugar cane",
+          "feedback": "The cane grows by sunlight."
+        },
+        {
+          "text": "Waves that rock a floating generator",
+          "feedback": "Wind makes waves, and the Sun makes wind."
+        }
+      ],
+      "hints": [
+        "What lifts the water that falls as rain?",
+        "The Sun.",
+        "What makes hot rock deep in the ground?",
+        "The heat inside the Earth."
+      ],
+      "solution": "Geothermal, nuclear and tidal energy don't come from the Sun."
+    },
+    {
+      "id": "g9-x14-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o3",
+      "prompt": "A country builds many wind farms. What must it plan for?",
+      "options": [
+        {
+          "text": "Hours without wind, by storage or other stations",
+          "correct": true,
+          "feedback": "Yes: wind is clean and cheap, but not reliable."
+        },
+        {
+          "text": "The day when all of the wind has been used up",
+          "feedback": "Wind is renewable. The Sun keeps making it."
+        },
+        {
+          "text": "The carbon dioxide that the turbines breathe out",
+          "feedback": "They give off none while they run."
+        },
+        {
+          "text": "The cooling water that the turbines' boilers need",
+          "feedback": "Wind turbines have no boilers."
+        }
+      ],
+      "hints": [
+        "What is the weak side of wind?",
+        "It comes and goes.",
+        "What helps in a calm hour?",
+        "Storage, or stations that can run at any time."
+      ],
+      "solution": "Reliability is the problem, not fuel or carbon dioxide."
+    },
+    {
+      "id": "g9-x14-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.resources",
+      "outcome": "o4",
+      "prompt": "A 50 MW wind farm reaches 30% of its full power on average. How much energy does it make in a day, in MWh?",
+      "answer": {
+        "value": 360,
+        "unit": "MWh",
+        "tolerance": 0.02
+      },
+      "check": "50*0.3*24",
+      "hints": [
+        "Average power: $0.30 \\times 50 = 15$ MW.",
+        "Energy = power × time.",
+        "$15 \\times 24$.",
+        "360 MWh."
+      ],
+      "solution": "$50 \\times 0.30 \\times 24 = 360$ MWh.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                50,
+                9
+              ],
+              [
+                50,
+                78
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                50,
+                78
+              ],
+              [
+                50,
+                112
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                50,
+                78
+              ],
+              [
+                78,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                50,
+                78
+              ],
+              [
+                22,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                120,
+                9
+              ],
+              [
+                120,
+                78
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                120,
+                78
+              ],
+              [
+                120,
+                112
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                120,
+                78
+              ],
+              [
+                148,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                120,
+                78
+              ],
+              [
+                92,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                190,
+                9
+              ],
+              [
+                190,
+                78
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                190,
+                78
+              ],
+              [
+                190,
+                112
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                190,
+                78
+              ],
+              [
+                218,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                190,
+                78
+              ],
+              [
+                162,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "text": "50 MW",
+            "at": [
+              278,
+              84
+            ],
+            "c": 1
+          },
+          {
+            "text": "30% on average",
+            "at": [
+              278,
+              62
+            ],
+            "c": 3
+          },
+          {
+            "text": "24 h",
+            "at": [
+              278,
+              40
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Three wind turbines. The label says 50 megawatts, and they reach 30 percent of it on average.",
+        "w": 360,
+        "h": 150
+      }
+    }
+  ],
+  "prediction": {
+    "control": "store",
+    "setup": "A country has 20 GW of solar panels and 3 GW of wind. Without storage they cover 60% of the day's energy. At noon some of it is even thrown away. You build batteries that hold 40 GWh. You add no panels and no turbines.",
+    "explain": "The share rises to 76%, although not one panel was added. At noon the panels make more than people use. Before, that energy was lost. Now the batteries take it and give most of it back in the evening, when the lamps go on and the Sun has set.",
+    "look": "The curve is what people need during the day, with its peak at 8 pm. Yellow is the Sun, and blue the wind. What they can't cover comes from fuel. Watch the battery fill around noon and empty in the evening.",
+    "caption": "Storage makes no energy. It moves spare energy from noon to the evening.",
+    "from": 0,
+    "to": 40,
+    "more": [
+      {
+        "sim": "sankey",
+        "text": "Follow the fuel of a power station to a lamp."
+      },
+      {
+        "sim": "induction",
+        "text": "A magnet and a coil: this is how a generator makes a current."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How much electrical energy does your home use through a day?",
+    "independent": "Time of day, about every 3 hours",
+    "dependent": "Reading of the electricity meter",
+    "controlled": [
+      "The same meter, read to its last digit",
+      "An ordinary day, with nothing switched on or off for the experiment"
+    ],
+    "method": [
+      "Ask an adult to show you the meter. Only look at it: never open it or touch the wires.",
+      "Early in the morning write down the time and the reading in kWh, with every digit after the point. Take a photo too.",
+      "Read it again about every 3 hours until bedtime. Note what was running: fridge, fans, pump, heater.",
+      "Subtract the first reading from each of the others.",
+      "If you can't get to the meter, use the readings on two old bills instead, and the days between them."
+    ],
+    "safety": "A meter is part of the mains. Look, but don't touch it. Don't climb to reach it, and keep away if the box is broken or wet.",
+    "columns": [
+      {
+        "name": "Hours since the start",
+        "unit": "h"
+      },
+      {
+        "name": "Energy used",
+        "unit": "kWh"
+      }
+    ],
+    "analysis": "Plot the energy against the time. The gradient is the power: kWh ÷ h = kW. Where is the line steepest, and what was running then? Where it is almost flat, only the fridge and things on standby are at work. Which of your home's hours could solar panels cover?",
+    "sample": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1.6
+      ],
+      [
+        6,
+        2.7
+      ],
+      [
+        9,
+        3.9
+      ],
+      [
+        12,
+        5.6
+      ],
+      [
+        15,
+        7.2
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "box": [
+            20,
+            22,
+            170,
+            130
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "box": [
+            38,
+            96,
+            134,
+            34
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "01452.6",
+          "at": [
+            105,
+            106
+          ],
+          "c": 1,
+          "size": 20
+        },
+        {
+          "text": "kWh",
+          "at": [
+            105,
+            76
+          ],
+          "c": 4
+        },
+        {
+          "circle": [
+            105,
+            48,
+            18
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "line": [
+            [
+              92,
+              48
+            ],
+            [
+              118,
+              48
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "icon": "girl",
+          "at": [
+            236,
+            14
+          ],
+          "w": 60,
+          "c": 1
+        },
+        {
+          "icon": "clock",
+          "at": [
+            304,
+            100
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "text": "look, never",
+          "at": [
+            304,
+            60
+          ],
+          "c": 2
+        },
+        {
+          "text": "touch",
+          "at": [
+            304,
+            44
+          ],
+          "c": 2
+        },
+        {
+          "text": "every 3 h",
+          "at": [
+            304,
+            146
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "An electricity meter that shows 1452.6 kilowatt-hours. A girl reads it every three hours and does not touch it.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Energy resource",
+      "Something we can take energy from, such as coal, wind, uranium or sunlight."
+    ],
+    [
+      "Renewable",
+      "Replaced by nature as fast as we use it."
+    ],
+    [
+      "Turbine",
+      "A wheel with blades that steam, water or wind turns."
+    ],
+    [
+      "Generator",
+      "A machine that turns kinetic energy into electrical energy."
+    ],
+    [
+      "Nuclear fusion",
+      "Small atoms join to make larger ones and give out energy. It powers the Sun."
+    ],
+    [
+      "Kilowatt-hour",
+      "The energy that 1 kW takes in one hour: 3.6 MJ. One “unit” on the bill."
+    ]
+  ],
+  "judge": {
+    "situation": "A neighbour has bought an electric scooter. Two friends argue about whether it is clean.",
+    "a": "Vikram: “It has no exhaust, so it makes no carbon dioxide at all. Electricity is a clean source of energy.”",
+    "b": "Sana: “It depends on how the electricity was made. If it comes from coal, the smoke is only somewhere else.”",
+    "better": "b",
+    "why": "Sana is right. Electricity isn't a source, it only carries energy. In a coal-fired grid the scooter causes carbon dioxide at the power station, though less than a petrol scooter, because its motor is so much more efficient. With solar cells on the roof it causes almost none. And in both cases the air in the street is cleaner.",
+    "misconception": "Electricity is a source of energy, like coal or wind."
+  },
+  "puzzle": {
+    "question": "In April 2025 a laboratory in California fired lasers at a grain of hydrogen. They put in 2.08 MJ of light, and nuclear fusion gave 8.6 MJ back, four times as much. The headline said: “Energy problem solved!” What would you want to know before you believe it?",
+    "approach": "Ask what the whole chain needs, not just one step. The lasers took about 300 MJ from the grid to make those 2.08 MJ of light, so the experiment as a whole used 35 times more energy than it gave. The 8.6 MJ came as heat, and a power station would turn only about 40% of it into electrical energy. And it was one shot. A power station would need about ten a second, day and night. It is a real success, because no one had ever got more out of the fuel than the light put in before 2022. But between that and a power station there is still a long way to go.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "box": [
+            6,
+            44,
+            86,
+            46
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            128,
+            44,
+            86,
+            46
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            250,
+            44,
+            86,
+            46
+          ],
+          "c": 3,
+          "fill": true
+        },
+        {
+          "text": "lasers",
+          "at": [
+            49,
+            70
+          ],
+          "c": 2
+        },
+        {
+          "text": "fuel grain",
+          "at": [
+            171,
+            70
+          ],
+          "c": 1
+        },
+        {
+          "text": "heat",
+          "at": [
+            293,
+            70
+          ],
+          "c": 3
+        },
+        {
+          "text": "? MJ",
+          "at": [
+            49,
+            52
+          ],
+          "c": 2
+        },
+        {
+          "text": "8.6 MJ",
+          "at": [
+            293,
+            52
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              92,
+              67
+            ],
+            [
+              126,
+              67
+            ]
+          ],
+          "c": 1,
+          "w": 4
+        },
+        {
+          "arrow": [
+            [
+              214,
+              67
+            ],
+            [
+              248,
+              67
+            ]
+          ],
+          "c": 3,
+          "w": 4
+        },
+        {
+          "text": "2.08 MJ of light",
+          "at": [
+            110,
+            104
+          ],
+          "c": 1
+        },
+        {
+          "text": "What went in at the very start?",
+          "at": [
+            171,
+            16
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "Lasers send 2.08 megajoules of light on to a grain of fuel, which gives 8.6 megajoules of heat. What the lasers took from the grid is not shown.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "talk": {
+    "ask": "Where does our electricity come from at night?",
+    "listen": "Mostly from coal, water and nuclear stations. Solar panels work only by day, so countries are adding batteries and pumped water to carry noon energy into the evening."
+  },
+  "toolkit": {
+    "skill": "Units and conversions",
+    "text": "Energy has several units. Change them by writing down what one of them is: 1 kWh = 1000 W × 3600 s = 3.6 MJ. Then multiply. The prefixes go up in thousands: kilo, mega ($10^6$), giga ($10^9$), tera ($10^{12}$). Watts and kilowatt-hours are not the same kind of thing: one is power, the other energy."
+  }
+}

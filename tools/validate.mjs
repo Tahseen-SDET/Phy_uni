@@ -1,5 +1,6 @@
 // Content validator: schema + meaning checks for week packs, the prerequisite graph, placement bank and lab data.
 // Usage: node tools/validate.mjs   (exit code 1 on any error)
+import { checkRay, rayAnswer, rayImage, rayLines } from '../src/app/engine/raydiag.js';
 import { ICONS } from '../src/app/engine/icons.js';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -124,6 +125,14 @@ function checkProblem(where, p, outcomes, pk) {
     if (right && others.length && len(right) > 20 && len(right) >= 1.3 * Math.max(...others)) warn(where, 'the right option is much the longest, which gives the answer away');
   }
   if (p.type === 'spot' && (p.wrong < 0 || p.wrong >= p.lines.length)) err(where, 'spot: "wrong" is out of range');
+  if (p.type === 'ray') {
+    // Ray diagrams: everything the learner has to reach is inside the drawing, and a right answer passes.
+    const im = rayImage(p), v = p.view, a = rayAnswer(p);
+    if (!['plane', 'concave', 'convex'].includes(p.mirror) || (p.mirror !== 'plane' && !(p.f > 0)) || p.rays.length !== 2) err(where, 'ray: needs a mirror, two rays and, for a curved mirror, f');
+    if (p.object.d > v.left * 0.95 || im.x < -v.left * 0.95 || im.x > v.right * 0.95 || im.h > v.up * 0.95 || im.h < -v.down * 0.95 || p.object.h > v.up * 0.95) err(where, 'ray: the object or its image lies outside the drawing');
+    for (const l of rayLines(p)) if (Math.abs(l.y) > Math.min(v.up, v.down) * 0.9) err(where, `ray: ray "${l.ray}" misses the mirror (it arrives ${l.y.toFixed(1)} cm from the axis)`);
+    if (!checkRay(p, a).correct) err(where, 'ray: the reference answer is not accepted');
+  }
   if (p.type === 'fbd') {
     // Free-body diagrams: unique forces, distractors that explain themselves, and reference sizes that satisfy the comparisons.
     const ids = [...p.forces, ...(p.distractors || [])].map(f => f.id);
@@ -231,7 +240,7 @@ if (has('content/weeks')) {
       checkFigure(where + ' investigation', pk.investigation.figure); checkFigure(where + ' puzzle', pk.puzzle.figure);
       if (yr === 'g9') {
         // Every class day has something to look at (review of 23 December 2026). Day 3 always has its animation.
-        const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
+        const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'ray' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
         for (const [day, ok] of [["Day 1's opening question", pk.hook.scene], ['Day 1', (pk.chapter || []).some(c => c.figure || c.explore) || pk.picture], ['Day 2', wx], ['Day 4', pk.investigation.figure], ['Day 5', pk.puzzle.figure || pk.exit.some(drawn)]]) if (!ok) err(where, `${day} has no picture (tools/packs/pictures.py)`);
       }
       for (const [i, w] of pk.workedExamples.entries()) { checkFigure(`${where} worked ${i + 1}`, w.figure); for (const st of w.steps) if (typeof st !== 'string') checkFigure(`${where} worked ${i + 1}`, st.figure); }
@@ -298,7 +307,7 @@ function checkV2(where, pk) {
   // The mix (C4): reported against the targets, warned when far off.
   const flat = l => l.flatMap(p => p.type === 'multi' ? p.parts.map(q => ({ ...q, figure: q.figure || p.figure, table: q.table || p.table })) : [p]);
   const all = flat(main), n = all.length;
-  const cat = p => (p.figure && p.figure.type === 'plot') || p.table || (p.answer && p.answer.fromData) ? 'graphs and data' : p.type === 'numeric' ? (p.difficulty >= 2 ? 'multi-step' : 'one-step') : p.type === 'explain' ? 'explanations' : ['estimate', 'spot', 'order'].includes(p.type) ? 'estimates, spot, order' : 'concept';
+  const cat = p => p.type === 'ray' || (p.figure && p.figure.type === 'plot') || p.table || (p.answer && p.answer.fromData) ? 'graphs and data' : p.type === 'numeric' ? (p.difficulty >= 2 ? 'multi-step' : 'one-step') : p.type === 'explain' ? 'explanations' : ['estimate', 'spot', 'order'].includes(p.type) ? 'estimates, spot, order' : 'concept';
   const target = { 'one-step': 30, 'multi-step': 20, 'graphs and data': 15, concept: 15, explanations: 10, 'estimates, spot, order': 10 };
   const got = {}; for (const p of all) got[cat(p)] = (got[cat(p)] || 0) + 1;
   if (!pk.focus) for (const [k, t] of Object.entries(target)) { const pc = Math.round(100 * (got[k] || 0) / n); if (Math.abs(pc - t) > 12) warn(where, `mix: ${k} is ${pc}% (target about ${t}%)`); }

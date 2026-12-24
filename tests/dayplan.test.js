@@ -3,6 +3,8 @@ import { dayStages, finishCheck, words, dayProblems, flat } from '../src/app/eng
 import { speakable, texToWords } from '../src/app/engine/speech.js';
 import { turn } from '../src/late/dark.js';
 import * as heat from '../src/late/scenes10.js';
+import * as phys from '../src/app/engine/phys7.js';
+import { rayImage } from '../src/app/engine/raydiag.js';
 import { MODELS, OUTPUTS, outputFor } from '../src/app/engine/predict.js';
 import fs from 'node:fs';
 
@@ -217,6 +219,42 @@ describe('prediction quantities', () => {
     for (const p of [{ power: 100, mass: 2, bottom: 1 }, { power: 500, mass: 1, bottom: 0 }]) { expect(heat.warmed(p, 120).low - 20).toBeCloseTo(f('convection', null, p), 6); }
     for (const p of [{ emit: 95, start: 95, room: 10 }, { emit: 5, start: 50, room: 35 }]) { expect(heat.canT(p, 20)).toBeCloseTo(f('cans', null, p), 4); expect(heat.glow(p)).toBeCloseTo(f('cans', 'ir', p), 6); }
     for (const p of [{ trap: 0, reflect: 60, sun: 80 }, { trap: 100, reflect: 10, sun: 120 }]) { const b = heat.balance(p); expect(b.T).toBeCloseTo(f('greenhouse', null, p), 2); expect(b.back).toBeCloseTo(f('greenhouse', 'back', p), 6); expect(b.pass + b.away).toBeCloseTo(b.inn - b.back, 6); }   // what comes in goes out
+  });
+  it('energy, grid and waves (X13 to X16)', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p), c = { lamp: 5, plant: 40, light: 10 };
+    expect(f('sankey', null, c)).toBeCloseTo(10 / (0.4 * 0.92 * 0.05), 9); expect(f('sankey', null, { ...c, lamp: 40 })).toBeCloseTo(f('sankey', null, c) / 8, 9); expect(f('sankey', 'waste', c) + 10).toBeCloseTo(f('sankey', null, c), 9); expect(f('sankey', 'all', c)).toBeCloseTo(1.84, 9);
+    // The grid: storage helps, more panels alone don't help at 8 pm, and every hour what comes in is what is needed.
+    const g = { store: 0, solar: 20, wind: 3 }; expect(f('grid', null, { ...g, store: 40 })).toBeGreaterThan(f('grid', null, g) + 10); expect(f('grid', 'evening', { ...g, solar: 40 })).toBe(f('grid', 'evening', g)); expect(f('grid', null, { store: 0, solar: 0, wind: 0 })).toBeCloseTo(0, 9);
+    for (const p of [g, { store: 60, solar: 40, wind: 5 }]) for (const r of phys.gridDay(p).rows) { expect(r.sun + r.wind + r.from + r.fuel - r.into - r.spare).toBeCloseTo(r.need, 9); expect(r.level).toBeLessThanOrEqual(p.store + 1e-9); expect(r.level).toBeGreaterThanOrEqual(-1e-9); }
+    expect(f('slinky', null, { freq: 1, speed: 2 }) / f('slinky', null, { freq: 2, speed: 2 })).toBe(2);
+    expect(f('spectrum', null, { lf: 8, dist: 150 })).toBe(500); expect(f('spectrum', null, { lf: 19, dist: 150 })).toBe(500); expect(f('spectrum', 'wave', { lf: 8 })).toBeCloseTo(3, 9); expect(phys.REGIONS[phys.regionOf(14.75)].name).toBe('visible light');
+  });
+  it('mirrors, lenses and the optics bench (X17, X18)', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    for (const dist of [0.5, 1, 4]) expect(f('mirror', null, { dist, glass: 0.6, tall: 1.6 })).toBeCloseTo(1.2, 9); expect(f('mirror', null, { dist: 1, glass: 0.9, tall: 1.6 })).toBe(1.6);
+    expect([180, 120, 90, 60, 30].map(angle => f('twomirrors', null, { angle, place: 25, parallel: 0 }))).toEqual([1, 2, 3, 5, 11]);
+    const b = p => phys.benchImage({ thing: 1, object: 30, focal: 10, ...p }); expect(b({}).at).toBeCloseTo(15, 9); expect(b({}).size).toBeCloseTo(2, 9); expect(b({ object: 20 }).size).toBeCloseTo(4, 9); expect(b({ object: 6 })).toMatchObject({ real: false, size: 10 }); expect(b({ object: 10 }).none).toBe(true);
+    expect(b({ thing: 2 }).size).toBeCloseTo(1, 9); expect(b({ thing: 2 }).at).toBeCloseTo(-7.5, 9); expect(b({ thing: 3 })).toMatchObject({ at: 30, size: 4, real: false }); expect(b({ thing: 4, object: 15 }).at).toBeCloseTo(30, 9); expect(b({ thing: 5 }).at).toBeCloseTo(2, 9);
+    // The ray-diagram tool and the bench put the image in the same place.
+    for (const [mirror, thing, d] of [['concave', 1, 30], ['concave', 1, 6], ['convex', 2, 25], ['plane', 3, 20]]) { const im = rayImage({ mirror, f: 10, object: { d, h: 4 } }), m = b({ thing, object: d }); expect(Math.abs(im.x)).toBeCloseTo(Math.abs(m.at), 9); expect(Math.abs(im.h)).toBeCloseTo(m.size, 9); expect(im.real).toBe(m.real); }
+  });
+  it('charge, circuits, wires and magnets (X19 to X22)', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    for (const rubs of [0, 5, 20]) for (const plastic of [0, 1]) { expect(f('rubbing', null, { rubs, plastic })).toBe(0); expect(f('rubbing', 'rod', { rubs, plastic })).toBeCloseTo(-f('rubbing', 'cloth', { rubs, plastic }), 9); } expect(f('rubbing', 'rod', { rubs: 5, plastic: 1 })).toBeLessThan(0);
+    expect(f('efield', null, { q1: 3, q2: 3, gap: 8, plates: 0 })).toBe(0); expect(f('efield', null, { q1: 3, q2: -3, gap: 12, plates: 0 })).toBeCloseTo(15, 9);
+    const k = { cells: 4, part: 2, second: 0, meter: 1 }; expect(f('kit', null, k)).toBeCloseTo(0.5, 9); expect(f('kit', null, { ...k, meter: 2 })).toBe(f('kit', null, k)); expect(f('kit', null, { ...k, second: 2 })).toBeCloseTo(1, 9); expect(f('kit', null, { ...k, second: 1 })).toBeLessThan(0.5); expect(f('kit', 'volts', { ...k, second: 1 })).toBe(3);
+    expect(f('kit', null, { ...k, part: 1 })).toBeCloseTo(0.6, 9); expect(f('kit', null, { ...k, part: 3, cells: -4 })).toBe(0); expect(f('kit', 'ohms', { ...k, part: 1, cells: 2 })).toBeCloseTo(10, 9); expect(f('kit', 'ohms', { ...k, cells: 2 })).toBeLessThan(f('kit', 'ohms', k));   // a hot filament resists more
+    const w = { dia: 0.2, length: 1, metal: 3 }; expect(f('wire', null, w) / f('wire', null, { ...w, dia: 0.4 })).toBeCloseTo(4, 9); expect(f('wire', null, { ...w, length: 2 }) / f('wire', null, w)).toBeCloseTo(2, 9); expect(f('wire', null, { ...w, dia: 0.4 })).toBeCloseTo(8.75, 2);
+    const e = { turns: 60, current: 2, core: 2 }; expect(f('electro', null, e)).toBe(6); expect(f('electro', null, { ...e, turns: 120 })).toBe(12); expect(f('electro', null, { ...e, current: -2 })).toBe(6); expect(f('electro', null, { ...e, current: 0 })).toBe(0); expect(f('electro', null, { ...e, current: 0, core: 3 })).toBe(4);
+    expect(f('bfield', null, { strength: 3 }) / f('bfield', null, { strength: 1 })).toBeCloseTo(Math.cbrt(3), 9);
+  });
+  it('seasons, the Moon, planets, stars and galaxies (X23, X24)', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p), s = { tilt: 23.5, month: 6, lat: 28 };
+    expect(f('seasons', null, s)).toBeCloseTo(13.78, 1); expect(f('seasons', null, { ...s, month: 12 })).toBeCloseTo(24 - f('seasons', null, s), 9); expect(f('seasons', null, { ...s, tilt: 0 })).toBeCloseTo(12, 9); expect(f('seasons', null, { ...s, lat: 68 })).toBe(24); expect(f('seasons', null, { ...s, lat: 0 })).toBeCloseTo(12, 9); expect(f('seasons', 'noon', s)).toBeCloseTo(85.5, 9);
+    expect(f('moon', null, { day: 0 })).toBe(0); expect(f('moon', null, { day: 14.75 })).toBeCloseTo(100, 9); expect(phys.phaseOf(7.4)).toBe('first quarter'); expect(phys.phaseOf(29)).toBe('new Moon');
+    expect(f('planets', null, { r: 1 })).toBe(29.8); expect(f('planets', 'year', { r: 5.2 })).toBeCloseTo(11.86, 2); for (const [, r] of phys.PLANETS) expect(2 * Math.PI * r * 1.496e8 / (phys.orbitYears(r) * 3.156e7) / phys.orbitSpeed(r)).toBeCloseTo(1, 2);
+    expect(f('starlife', null, { mass: 1 })).toBe(10); expect(f('starlife', null, { mass: 10 })).toBeCloseTo(0.0316, 4); expect([1, 10, 30].map(phys.starEnd)).toEqual(['white dwarf', 'neutron star', 'black hole']);
+    expect(f('redshift', null, { dist: 2000, hubble: 70 }) / f('redshift', null, { dist: 1000, hubble: 70 })).toBeCloseTo(2, 9); expect(f('redshift', 'line', { dist: 1000, hubble: 70 })).toBeCloseTo(702.9, 1); expect(f('redshift', 'age', { hubble: 70 })).toBeCloseTo(13.97, 2);
   });
   it('dark mode turns surfaces dark and ink light, and leaves strong colours and white words alone', () => {
     const light = c => Number(/,([\d.]+)%,[\d.]+\)$/.exec(c)[1]);

@@ -1,0 +1,2527 @@
+{
+  "id": "g9-x13",
+  "year": "g9",
+  "week": 213,
+  "title": "Energy stores, transfers and efficiency",
+  "unit": "Energy",
+  "code": "X13",
+  "sim": "sankey",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "en.transfers",
+    "en.efficiency"
+  ],
+  "prerequisites": [
+    "en.forms",
+    "en.conservation"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can name the store that energy is in, and the way it is transferred to another store."
+    },
+    {
+      "id": "o2",
+      "text": "I can read and draw a Sankey diagram, with arrows as wide as the energy they carry."
+    },
+    {
+      "id": "o3",
+      "text": "I can work out an efficiency as a percentage, from energies or from powers."
+    },
+    {
+      "id": "o4",
+      "text": "I can follow energy through a chain of steps, and say where it is best saved."
+    }
+  ],
+  "hook": {
+    "question": "An old light bulb and an LED lamp light a room equally well. The bulb is marked 60 W, the LED only 8 W. Every second the bulb takes 52 joules more. Where do they go?",
+    "reveal": "They warm the room. Only about 3 of the bulb's 60 joules leave as light. The other 57 become thermal energy of the glass, the air and the walls. The LED makes nearly the same light from 8 J and wastes about 5. No energy disappears in either lamp. It only ends up where nobody asked for it, spread out so thinly that you can't use it again.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "box": [
+            14,
+            8,
+            128,
+            118
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            198,
+            8,
+            128,
+            118
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "icon": "bulb",
+          "at": [
+            78,
+            44
+          ],
+          "w": 40,
+          "c": 2
+        },
+        {
+          "icon": "bulb",
+          "at": [
+            262,
+            44
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "text": "old bulb: 60 W",
+          "at": [
+            78,
+            20
+          ],
+          "c": 2
+        },
+        {
+          "text": "LED: 8 W",
+          "at": [
+            262,
+            20
+          ],
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              48,
+              70
+            ],
+            [
+              36,
+              70
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              108,
+              70
+            ],
+            [
+              120,
+              70
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              57.0,
+              91.0
+            ],
+            [
+              48.6,
+              99.4
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              99.0,
+              91.0
+            ],
+            [
+              107.4,
+              99.4
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              78,
+              101.5
+            ],
+            [
+              78,
+              114.1
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              232,
+              70
+            ],
+            [
+              220,
+              70
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              292,
+              70
+            ],
+            [
+              304,
+              70
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              241.0,
+              91.0
+            ],
+            [
+              232.6,
+              99.4
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              283.0,
+              91.0
+            ],
+            [
+              291.4,
+              99.4
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              262,
+              101.5
+            ],
+            [
+              262,
+              114.1
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "text": "equally bright",
+          "at": [
+            170,
+            134
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "Two rooms, equally bright. One is lit by an old 60 watt bulb and the other by an 8 watt LED.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "coreIdea": "Energy sits in **stores** (chemical, kinetic, gravitational, elastic, thermal, nuclear, electrostatic) and is **transferred** between them by forces, by electric currents, by heating and by radiation. The total never changes. In every transfer some energy goes where it isn't wanted, mostly into the thermal store of the surroundings. **Efficiency** is the useful share of what goes in. A **Sankey diagram** shows it with arrows as wide as the energy. In a chain of steps the efficiencies multiply.",
+  "explanation": [
+    "Energy is kept in stores and moved by forces, currents, heating and radiation. The total never changes.",
+    "Wasted energy is dissipated: it spreads into the surroundings and warms them a little.",
+    "Sankey diagram: the width of each arrow shows the energy, and the widths out add up to the width in.",
+    "Efficiency = useful energy out ÷ total energy in × 100%. The same with powers. It is never above 100%.",
+    "Efficiencies of a chain multiply, so saving at the end of the chain saves most."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{efficiency} = \\dfrac{\\text{useful energy output}}{\\text{total energy input}} \\times 100\\%",
+      "meaning": "The useful share of the energy."
+    },
+    {
+      "tex": "\\text{efficiency} = \\dfrac{\\text{useful power output}}{\\text{total power input}} \\times 100\\%",
+      "meaning": "The same share, from powers."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "When a battery is flat or the petrol is gone, the energy has been used up.",
+      "whyWrong": "The energy still exists. It has moved into the thermal store of the surroundings, where it is too spread out to use again."
+    },
+    {
+      "id": "m2",
+      "claim": "A good machine gives out more energy than you put in.",
+      "whyWrong": "Energy can't come from nothing, so no machine gives out more than it takes in. At best it gives out all of it, and real ones give less."
+    },
+    {
+      "id": "m3",
+      "claim": "Wasted energy is energy that has disappeared.",
+      "whyWrong": "Wasted energy hasn't gone. It has warmed something that nobody wanted to warm."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Stores and ways between them",
+      "text": "Think of energy as money that moves between accounts. The accounts are **stores**: **chemical** (food, fuel, batteries), **kinetic** (things that move), **gravitational** (things lifted up), **elastic** (things stretched), **thermal** (warm things), **nuclear** (atoms) and **electrostatic** (separated charges). There are four ways to move it. A **force** can push something along. An **electric current** can carry it. **Heating** takes it from hot to cold. And **radiation**, such as light, or sound waves can take it away. Light and electricity are not stores: energy is only passing through. On most journeys it changes stores several times. A bow stores your work as elastic energy, the arrow carries it as kinetic energy, and the target ends up with it as thermal energy.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "box": [
+              8,
+              40,
+              92,
+              44
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "chemical",
+            "at": [
+              54,
+              56
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              124,
+              40,
+              92,
+              44
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "kinetic",
+            "at": [
+              170,
+              56
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              240,
+              40,
+              92,
+              44
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "thermal",
+            "at": [
+              286,
+              56
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                100,
+                62
+              ],
+              [
+                122,
+                62
+              ]
+            ],
+            "c": 3,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                216,
+                62
+              ],
+              [
+                238,
+                62
+              ]
+            ],
+            "c": 3,
+            "w": 4
+          },
+          {
+            "text": "force",
+            "at": [
+              111,
+              96
+            ],
+            "c": 3
+          },
+          {
+            "text": "friction",
+            "at": [
+              227,
+              96
+            ],
+            "c": 3
+          },
+          {
+            "text": "petrol",
+            "at": [
+              54,
+              20
+            ],
+            "c": 1
+          },
+          {
+            "text": "moving car",
+            "at": [
+              170,
+              20
+            ],
+            "c": 4
+          },
+          {
+            "text": "hot brakes and air",
+            "at": [
+              280,
+              20
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Energy moves from the chemical store of petrol to the kinetic store of a car, and then by friction to the thermal store of the brakes and the air.",
+        "w": 360,
+        "h": 140
+      }
+    },
+    {
+      "heading": "The total never changes",
+      "text": "This is the **conservation of energy**. No machine makes energy, and none destroys it. People say that a flat battery's energy is “used up”. It isn't. It is all still there, in the warm air round the torch. But it is **dissipated**: spread out among so many particles that it can't drive anything any more. So a machine doesn't use up energy. It uses up energy that is *easy to use*. That is why we still have to save energy, although it can never run out."
+    },
+    {
+      "heading": "Arrows as wide as the energy",
+      "text": "An engineer draws this as a **Sankey diagram**. The arrow on the left is all the energy that goes in. It splits. The useful part goes straight on, and the wasted parts bend away. The width of each arrow shows how much it carries, so the widths on the right add up to the width on the left. Move the slider and check it.",
+      "explore": {
+        "params": [
+          {
+            "id": "e",
+            "label": "Efficiency",
+            "min": 5,
+            "max": 95,
+            "step": 5,
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            150
+          ],
+          "items": [
+            {
+              "box": [
+                10,
+                40,
+                100,
+                100
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "box": [
+                110,
+                "=140-e",
+                130,
+                "=e"
+              ],
+              "c": 3,
+              "fill": true
+            },
+            {
+              "box": [
+                110,
+                14,
+                "=100-e",
+                "=126-e"
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "arrow": [
+                [
+                  230,
+                  "=140-e/2"
+                ],
+                [
+                  246,
+                  "=140-e/2"
+                ]
+              ],
+              "c": 3,
+              "w": 4
+            },
+            {
+              "arrow": [
+                [
+                  "=160-e/2",
+                  14
+                ],
+                [
+                  "=160-e/2",
+                  1
+                ]
+              ],
+              "c": 2,
+              "w": 4
+            },
+            {
+              "text": "100 J in",
+              "at": [
+                60,
+                86
+              ],
+              "c": 1
+            },
+            {
+              "text": "useful {e} J",
+              "at": [
+                252,
+                "=136-e/2"
+              ],
+              "c": 3,
+              "anchor": "start"
+            },
+            {
+              "text": "wasted {100-e} J",
+              "at": [
+                "=222-e",
+                18
+              ],
+              "c": 2,
+              "anchor": "start"
+            }
+          ],
+          "alt": "A Sankey diagram. 100 joules go in on the left. The useful part goes straight on and the wasted part turns down. Their widths add up to 100.",
+          "w": 360,
+          "h": 170
+        },
+        "readout": [
+          {
+            "label": "Useful",
+            "expr": "e",
+            "unit": "J"
+          },
+          {
+            "label": "Wasted",
+            "expr": "100-e",
+            "unit": "J"
+          }
+        ],
+        "title": "Split 100 joules",
+        "text": "Set 5% for an old light bulb, 40% for an LED, 90% for a big electric motor. Which arrow would you sell?"
+      }
+    },
+    {
+      "heading": "Efficiency",
+      "text": "**Efficiency** is the useful share: useful energy out ÷ total energy in, times 100%. You may also use **power**, the energy that passes each second, in watts, because both go through in the same time. It has no unit. A petrol engine manages about 25%, a cyclist's muscles 25%, a gas-fired power station up to 60%, a big electric motor 95%. An electric heater reaches 100%, because heat is what it is for. Nothing gets above 100%: that would make energy out of nothing.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "box": [
+              110,
+              118,
+              9.5,
+              18
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "filament lamp",
+            "at": [
+              104,
+              122
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "5%",
+            "at": [
+              125.5,
+              122
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              110,
+              84,
+              47.5,
+              18
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "petrol engine",
+            "at": [
+              104,
+              88
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "25%",
+            "at": [
+              163.5,
+              88
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              110,
+              50,
+              76.0,
+              18
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "LED lamp",
+            "at": [
+              104,
+              54
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "40%",
+            "at": [
+              192.0,
+              54
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              110,
+              16,
+              171.0,
+              18
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "electric motor",
+            "at": [
+              104,
+              20
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "90%",
+            "at": [
+              287.0,
+              20
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Bars for the efficiency of four devices: filament lamp 5 percent, petrol engine 25, LED lamp 40, electric motor 90.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "heading": "Chains multiply",
+      "text": "Electric light starts far away, with burning coal. The station turns 40% of the coal's energy into electrical energy. The lines deliver 92% of that. The bulb turns 5% of the rest into light. The efficiencies **multiply**: $0.40 \\times 0.92 \\times 0.05 = 0.018$. Less than 2% of the coal's energy ever becomes light. So a joule saved at the *end* of a chain is worth the most: it saves many joules at the start. That is why changing a lamp beats almost any repair at the power station."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "An electric scooter's motor",
+      "situation": "A scooter's battery gives its motor 900 kJ on a trip. The motor does 765 kJ of useful work on the wheels. What is its efficiency, and where is the rest?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Efficiency is useful ÷ total. The rest is the difference."
+        },
+        {
+          "kind": "choose",
+          "text": "Useful: 765 kJ. Total: 900 kJ. Both are in kJ, so I can divide at once."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\dfrac{765}{900} = 0.85$, which is 85%."
+        },
+        {
+          "kind": "solve",
+          "text": "Wasted: $900 - 765 = 135$ kJ. It warms the motor and the air, and a little leaves as sound."
+        },
+        {
+          "kind": "check",
+          "text": "85% is below 100%, as it must be, and it is typical for a small electric motor."
+        }
+      ],
+      "answer": "85%; 135 kJ warm the motor and the air",
+      "commonSlip": "Dividing the total by the useful energy, which gives more than 100%."
+    },
+    {
+      "title": "Draw it as a Sankey diagram",
+      "situation": "Every second a television takes 80 J. It gives out 16 J as light and 4 J as sound. Draw the energies as arrows on squared paper, 1 mm for each joule. How wide is the wasted arrow?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "All the arrows on the right together are as wide as the one on the left."
+        },
+        {
+          "kind": "draw",
+          "text": "Start with 80 mm, then split it.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              150
+            ],
+            "items": [
+              {
+                "box": [
+                  14,
+                  44,
+                  96,
+                  80
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "box": [
+                  110,
+                  108,
+                  120,
+                  16
+                ],
+                "c": 3,
+                "fill": true
+              },
+              {
+                "box": [
+                  110,
+                  104,
+                  120,
+                  4
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "box": [
+                  110,
+                  16,
+                  60,
+                  88
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "arrow": [
+                  [
+                    230,
+                    116
+                  ],
+                  [
+                    248,
+                    116
+                  ]
+                ],
+                "c": 3,
+                "w": 4
+              },
+              {
+                "arrow": [
+                  [
+                    140,
+                    16
+                  ],
+                  [
+                    140,
+                    2
+                  ]
+                ],
+                "c": 2,
+                "w": 4
+              },
+              {
+                "text": "80 J",
+                "at": [
+                  62,
+                  80
+                ],
+                "c": 1
+              },
+              {
+                "text": "light, 16 J",
+                "at": [
+                  254,
+                  114
+                ],
+                "c": 3,
+                "anchor": "start"
+              },
+              {
+                "text": "sound, 4 J",
+                "at": [
+                  254,
+                  94
+                ],
+                "c": 4,
+                "anchor": "start"
+              },
+              {
+                "text": "wasted, ? J",
+                "at": [
+                  178,
+                  24
+                ],
+                "c": 2,
+                "anchor": "start"
+              }
+            ],
+            "alt": "A Sankey diagram of a television: 80 joules in, 16 joules of light, 4 joules of sound, and a wide arrow of wasted energy that turns down.",
+            "w": 360,
+            "h": 170
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "Wasted: $80 - 16 - 4 = 60$ J, so 60 mm."
+        },
+        {
+          "kind": "solve",
+          "text": "Useful: $16 + 4 = 20$ J, so the efficiency is $20/80 = 25\\%$."
+        },
+        {
+          "kind": "check",
+          "text": "$16 + 4 + 60 = 80$. The widths add up."
+        }
+      ],
+      "answer": "60 mm; the television is 25% efficient",
+      "commonSlip": "Drawing the arrows by eye, so that the widths don't add up."
+    },
+    {
+      "title": "A pump on the roof",
+      "situation": "A 750 W pump lifts 1200 kg of water every hour to a tank 9.0 m up. What is the efficiency? Use $g = 9.8$ m/s².",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Useful power is the potential energy gained each second. Compare it with 750 W."
+        },
+        {
+          "kind": "choose",
+          "text": "$E_p = mgh$ and power = energy ÷ time, with one hour = 3600 s."
+        },
+        {
+          "kind": "solve",
+          "text": "$E_p = 1200 \\times 9.8 \\times 9.0 = 1.06 \\times 10^5$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "Useful power: $1.06 \\times 10^5 / 3600 = 29.4$ W."
+        },
+        {
+          "kind": "solve",
+          "text": "Efficiency: $29.4/750 = 0.039$, only 3.9%."
+        },
+        {
+          "kind": "check",
+          "text": "That is poor. A pump that runs far below the load it is made for wastes most of its power. It should lift much more water in an hour."
+        }
+      ],
+      "answer": "3.9%",
+      "commonSlip": "Forgetting to change the hour into seconds."
+    },
+    {
+      "title": "From wire to wheels",
+      "situation": "An electric train gets its energy through a transformer (98% efficient), motors (92%) and gears (95%). What is the efficiency of the whole chain? The wheels need 4.0 MJ of work. How much energy must the wire supply?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Multiply the three efficiencies. Then total = useful ÷ efficiency."
+        },
+        {
+          "kind": "solve",
+          "text": "$0.98 \\times 0.92 \\times 0.95 = 0.857$, which is 85.7%."
+        },
+        {
+          "kind": "solve",
+          "text": "$4.0/0.857 = 4.67$ MJ."
+        },
+        {
+          "kind": "check",
+          "text": "The answer is a little more than 4.0 MJ, as it has to be. A diesel engine would need about 10 MJ of fuel for the same work."
+        }
+      ],
+      "answer": "85.7%; 4.67 MJ",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x13-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "en.efficiency",
+          "outcome": "o4",
+          "prompt": "Now work out how much energy the wire must supply, in MJ.",
+          "answer": {
+            "value": 4.67,
+            "unit": "MJ",
+            "tolerance": 0.02
+          },
+          "check": "4/(0.98*0.92*0.95)",
+          "hints": [
+            "The useful energy is 85.7% of what goes in.",
+            "Total = useful ÷ efficiency.",
+            "$4.0/0.857$.",
+            "4.67 MJ."
+          ],
+          "solution": "$4.0/0.857 = 4.67$ MJ."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x13-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.transfers",
+      "outcome": "o1",
+      "prompt": "You wind up a toy car and let it go. Which path does the energy take?",
+      "options": [
+        {
+          "text": "Elastic store of the spring → kinetic store of the car → thermal store",
+          "correct": true,
+          "feedback": "Yes. In the end friction has warmed the car, the floor and the air."
+        },
+        {
+          "text": "Kinetic store of the car → elastic store of the spring → nothing left",
+          "feedback": "The spring gives its energy to the car, and energy never becomes nothing.",
+          "misconception": "When a battery is flat or the petrol is gone, the energy has been used up."
+        },
+        {
+          "text": "Chemical store of the spring → gravitational store → kinetic store",
+          "feedback": "A wound spring is an elastic store, and the car doesn't go uphill."
+        },
+        {
+          "text": "Thermal store of the car → kinetic store of the car → elastic store",
+          "feedback": "It runs the other way: at the end the energy is thermal."
+        }
+      ],
+      "hints": [
+        "What do you do to the spring when you wind it?",
+        "You bend it: elastic store.",
+        "What has the car while it runs?",
+        "Kinetic energy, which friction turns into thermal energy."
+      ],
+      "solution": "Elastic → kinetic → thermal.",
+      "day": 1
+    },
+    {
+      "id": "g9-x13-p2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.transfers",
+      "outcome": "o1",
+      "prompt": "Which of these is **not** an energy store?",
+      "options": [
+        {
+          "text": "The electric current in the wires of a lamp",
+          "correct": true,
+          "feedback": "Right: a current moves energy from one place to another. It doesn't keep it."
+        },
+        {
+          "text": "The petrol in the tank of a motorcycle",
+          "feedback": "That is a chemical store."
+        },
+        {
+          "text": "The water behind a dam, high in the hills",
+          "feedback": "That is a gravitational store."
+        },
+        {
+          "text": "The stretched rubber of a loaded catapult",
+          "feedback": "That is an elastic store."
+        }
+      ],
+      "hints": [
+        "Which of them can wait with its energy for a week?",
+        "Petrol, water and rubber can.",
+        "What happens to a current when you switch off?",
+        "It is gone at once. It is a way of moving energy."
+      ],
+      "solution": "A current transfers energy; it doesn't store it.",
+      "day": 1
+    },
+    {
+      "id": "g9-x13-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.transfers",
+      "outcome": "o2",
+      "prompt": "A Sankey diagram for a fan shows 50 J in, and an arrow of 32 J for the kinetic energy of the air. How many joules must the wasted arrow show?",
+      "answer": {
+        "value": 18,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "50-32",
+      "hints": [
+        "The arrows out add up to the arrow in.",
+        "$50 - 32$.",
+        "18.",
+        "18 J: the motor and the air get warmer."
+      ],
+      "solution": "$50 - 32 = 18$ J.",
+      "day": 1
+    },
+    {
+      "id": "g9-x13-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A phone charger takes 20 J from the socket every second and gives the phone 17 J. What is its efficiency, in %?",
+      "answer": {
+        "value": 85,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*17/20",
+      "hints": [
+        "Useful ÷ total.",
+        "$17/20 = 0.85$.",
+        "Times 100%.",
+        "85%. The other 3 J each second make it warm."
+      ],
+      "solution": "$17/20 = 85\\%$.",
+      "day": 1
+    },
+    {
+      "id": "g9-x13-p5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "en.transfers",
+      "outcome": "o1",
+      "prompt": "“The torch's battery is flat. Its energy has been used up.” Explain what really happened to the energy, step by step, and why the torch can't use it again.",
+      "model": "The battery stored energy chemically. While the torch was on, an electric current carried this energy to the lamp. There some of it left as light and the rest warmed the lamp and the air. The light was absorbed by the walls and warmed them too. So all of the energy is still there, in the thermal store of the room. It is spread out among a huge number of particles, so the room is only a tiny bit warmer. Energy that is so spread out can't be collected to light the lamp again.",
+      "rubric": [
+        "Names the chemical store of the battery.",
+        "Says that the current transfers it to the lamp, which gives light and heat.",
+        "Says that all of it ends in the thermal store of the surroundings.",
+        "Says that the total is unchanged, but spread out too much to use."
+      ],
+      "hints": [
+        "Where was the energy at the start?",
+        "In the chemical store of the battery.",
+        "Where does the light end up?",
+        "It is absorbed and warms the walls. The energy is still there, but dissipated."
+      ],
+      "solution": "Chemical → light and heat → thermal store of the room; not gone, but dissipated.",
+      "day": 1
+    },
+    {
+      "id": "g9-x13-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.transfers",
+      "outcome": "o2",
+      "prompt": "On squared paper a car's fuel arrow is 60 mm wide. The useful arrow is 15 mm, the exhaust arrow 21 mm. The rest goes to the cooling water. The fuel's energy is 40 MJ. How many MJ go to the cooling water?",
+      "answer": {
+        "value": 16,
+        "unit": "MJ",
+        "tolerance": 0.02
+      },
+      "check": "(60-15-21)/60*40",
+      "hints": [
+        "How wide is the arrow for the cooling water?",
+        "$60 - 15 - 21 = 24$ mm.",
+        "That is $24/60 = 0.40$ of the fuel's energy.",
+        "$0.40 \\times 40 = 16$ MJ."
+      ],
+      "solution": "$(60 - 15 - 21)/60 \\times 40 = 16$ MJ.",
+      "day": 1
+    },
+    {
+      "id": "g9-x13-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.transfers",
+      "outcome": "o2",
+      "prompt": "In a Sankey diagram the useful arrow is 3 times as wide as the wasted one. What is the efficiency, in %?",
+      "answer": {
+        "value": 75,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*3/4",
+      "hints": [
+        "Call the wasted width 1.",
+        "Then the useful width is 3, and the total 4.",
+        "$3/4$.",
+        "75%."
+      ],
+      "solution": "Useful 3, wasted 1, total 4: $3/4 = 75\\%$.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x13-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A solar panel gets 1600 W of sunlight and gives 340 W of electrical power. What is its efficiency, in %?",
+      "answer": {
+        "value": 21.25,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*340/1600",
+      "hints": [
+        "Use the powers: useful ÷ total.",
+        "$340/1600$.",
+        "0.2125.",
+        "21%."
+      ],
+      "solution": "$340/1600 = 21\\%$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x13-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A cyclist's muscles are 25% efficient. She does 180 kJ of work on the pedals. How much chemical energy did her body use, in kJ?",
+      "answer": {
+        "value": 720,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "180/0.25",
+      "hints": [
+        "180 kJ is the useful part, 25% of the total.",
+        "Total = useful ÷ efficiency.",
+        "$180/0.25$.",
+        "720 kJ. The other 540 kJ make her hot."
+      ],
+      "solution": "$180/0.25 = 720$ kJ.",
+      "day": 2
+    },
+    {
+      "id": "g9-x13-p10",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "Rohit works out the efficiency of a crane. It takes 50 kJ of electrical energy and lifts 200 kg by 15 m. Which line is wrong?",
+      "lines": [
+        "$E_p = 200 \\times 9.8 \\times 15 = 29\\,400$ J",
+        "Useful energy: 29.4 kJ",
+        "Efficiency $= 50/29.4 = 1.7 = 170\\%$",
+        "The rest warms the motor and the ropes."
+      ],
+      "wrong": 2,
+      "feedback": "The efficiency is useful ÷ total: $29.4/50 = 59\\%$. An answer above 100% always means that something is upside down.",
+      "hints": [
+        "Can an efficiency be 170%?",
+        "No, never more than 100%.",
+        "Which of the two numbers is the total?",
+        "50 kJ, so it goes underneath."
+      ],
+      "solution": "Line 3 is upside down: $29.4/50 = 59\\%$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x13-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "An electric room heater turns 2000 J of electrical energy into 2000 J of thermal energy. What is true?",
+      "options": [
+        {
+          "text": "It is 100% efficient, because heat is just what we want from it",
+          "correct": true,
+          "feedback": "Yes. “Useful” depends on the job. For a lamp the same heat would be waste."
+        },
+        {
+          "text": "It is 0% efficient, because all of its energy ends up as waste heat",
+          "feedback": "For a heater the heat is the useful part."
+        },
+        {
+          "text": "It can't be true, because every machine must waste some energy",
+          "feedback": "Waste is energy that goes where you don't want it. Here all of it warms the room."
+        },
+        {
+          "text": "It is more than 100% efficient, as the room stays warm afterwards",
+          "feedback": "The room gets 2000 J and no more.",
+          "misconception": "A good machine gives out more energy than you put in."
+        }
+      ],
+      "hints": [
+        "What is the heater for?",
+        "To warm the room.",
+        "How much of the energy does that?",
+        "All of it."
+      ],
+      "solution": "All of the energy does the job, so 100%.",
+      "day": 2
+    },
+    {
+      "id": "g9-x13-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A 60 kg boy runs up stairs 5.0 m high. His body uses 14.7 kJ of chemical energy for it. What is his efficiency, in %? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 20,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*60*9.8*5/14700",
+      "hints": [
+        "Useful: the gravitational potential energy that he gains.",
+        "$60 \\times 9.8 \\times 5.0 = 2940$ J.",
+        "$2940/14\\,700 = 0.20$.",
+        "20%."
+      ],
+      "solution": "$60 \\times 9.8 \\times 5.0 = 2940$ J, and $2940/14\\,700 = 20\\%$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x13-p13",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "How many litres of petrol does a car burn just to warm the air and the road on a 400 km drive? Its engine is about 25% efficient, and it needs 1 litre for 16 km.",
+      "answer": {
+        "value": 19,
+        "unit": "",
+        "factor": 1.6
+      },
+      "hints": [
+        "How many litres does it need in all?",
+        "$400/16 = 25$ litres.",
+        "What share is wasted?",
+        "75% of 25 is about 19 litres."
+      ],
+      "solution": "$400/16 = 25$ litres, and three quarters of that, about 19 litres, are wasted.",
+      "day": 2
+    },
+    {
+      "id": "g9-x13-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A ball drops from 2.0 m and bounces back to 1.3 m. It then drops again and bounces with the same efficiency. How high does it get the second time, in m?",
+      "answer": {
+        "value": 0.845,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1.3*1.3/2",
+      "hints": [
+        "Efficiency of a bounce: height after ÷ height before.",
+        "$1.3/2.0 = 0.65$.",
+        "The second bounce starts from 1.3 m.",
+        "$0.65 \\times 1.3 = 0.85$ m."
+      ],
+      "solution": "$1.3 \\times (1.3/2.0) = 0.85$ m.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x13-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "In the model, set the lamp to 25% and leave the rest. How many joules of fuel are needed for the 10 J of light?",
+      "answer": {
+        "value": 108.7,
+        "unit": "J",
+        "tolerance": 0.03
+      },
+      "check": "10/(0.4*0.92*0.25)",
+      "hints": [
+        "Read “Fuel” above the picture.",
+        "With 5% it was 543 J.",
+        "The lamp is 5 times as good.",
+        "109 J."
+      ],
+      "solution": "The model shows 109 J, a fifth of 543 J.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x13-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "Set the lamp back to 5%. Now make the power station better, from 40% to 60%. By how many joules does the fuel fall?",
+      "answer": {
+        "value": 181,
+        "unit": "J",
+        "tolerance": 0.03
+      },
+      "check": "10/(0.92*0.05)*(1/0.4-1/0.6)",
+      "hints": [
+        "Read the fuel at 40% and at 60%.",
+        "543 J and 362 J.",
+        "Subtract.",
+        "181 J. Changing the lamp to an LED saves 475 J."
+      ],
+      "solution": "$543 - 362 = 181$ J.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x13-p17",
+      "type": "multi",
+      "prompt": "The table shows where 100 J of fuel energy go in two cars.",
+      "table": {
+        "columns": [
+          [
+            "Petrol car",
+            ""
+          ],
+          [
+            "Energy",
+            "J"
+          ]
+        ],
+        "rows": [
+          [
+            "Fuel in",
+            100
+          ],
+          [
+            "Lost in the exhaust",
+            34
+          ],
+          [
+            "Lost in the cooling water",
+            36
+          ],
+          [
+            "Lost to friction inside",
+            6
+          ],
+          [
+            "To the wheels",
+            "?"
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x13-p17a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "en.efficiency",
+          "outcome": "o3",
+          "prompt": "What is the efficiency of the petrol car, in %?",
+          "answer": {
+            "value": 24,
+            "unit": "%",
+            "tolerance": 0.02
+          },
+          "check": "100-34-36-6",
+          "hints": [
+            "The useful part is what is left for the wheels.",
+            "$100 - 34 - 36 - 6$.",
+            "24 J of 100 J.",
+            "24%."
+          ],
+          "solution": "$100 - 34 - 36 - 6 = 24$, so 24%."
+        },
+        {
+          "id": "g9-x13-p17b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "en.efficiency",
+          "outcome": "o4",
+          "prompt": "The electric car turns 80% of its battery's energy into motion. Its battery was charged from a coal-fired power station. What is a fair comparison?",
+          "options": [
+            {
+              "text": "Count the losses at the power station and in the lines as well",
+              "correct": true,
+              "feedback": "Yes. $0.40 \\times 0.92 \\times 0.80 = 29\\%$: still better than petrol, but not by so much."
+            },
+            {
+              "text": "Compare 80% with 24%, as the power station isn't part of the car",
+              "feedback": "The coal's energy had to be bought and burned too, so the whole chain counts."
+            },
+            {
+              "text": "Compare nothing, as coal and petrol are quite different fuels",
+              "feedback": "Both store chemical energy, in joules, so they can be compared."
+            },
+            {
+              "text": "Count 100% for the electric car, as it has no exhaust pipe",
+              "feedback": "It has losses in the battery, the motor and the tyres."
+            }
+          ],
+          "hints": [
+            "Where did the electrical energy come from?",
+            "From coal, 40% of whose energy became electrical.",
+            "What do efficiencies in a chain do?",
+            "They multiply: about 29% in all."
+          ],
+          "solution": "Fair means from fuel to wheels in both cases."
+        }
+      ]
+    },
+    {
+      "id": "g9-x13-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A lamp must give 10 J of light. Which graph shows the energy it takes in against its efficiency?",
+      "axes": "energy taken in (up) against efficiency (across)",
+      "shapes": [
+        "falling-curve",
+        "rising-line",
+        "falling-line",
+        "flat"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. Twice the efficiency needs half the energy, three times a third, and so on.",
+      "shapeFeedback": {
+        "rising-line": "A better lamp needs less energy, not more.",
+        "falling-line": "It falls, but not by the same amount each time: the first improvements save most.",
+        "flat": "The light stays the same, but the energy that goes in doesn't."
+      },
+      "hints": [
+        "What does a lamp of 5% need, and one of 10%?",
+        "200 J, and 100 J.",
+        "And one of 20%?",
+        "50 J. It halves each time: a curve that falls and levels off."
+      ],
+      "solution": "Energy in = 10 J ÷ efficiency: a falling curve.",
+      "day": 3
+    },
+    {
+      "id": "g9-x13-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.transfers",
+      "outcome": "o1",
+      "prompt": "Water runs down from a dam, turns a turbine and a generator, and lights a town. In which store was the energy just before the turbine turned?",
+      "options": [
+        {
+          "text": "The kinetic store of the rushing water",
+          "correct": true,
+          "feedback": "Yes. It came from the gravitational store of the water behind the dam."
+        },
+        {
+          "text": "The chemical store of the river water",
+          "feedback": "Water isn't a fuel: nothing burns here."
+        },
+        {
+          "text": "The electrostatic store of the generator",
+          "feedback": "The generator gets its energy later, from the turbine."
+        },
+        {
+          "text": "The thermal store of the warm river bed",
+          "feedback": "The river bed gives the turbine nothing."
+        }
+      ],
+      "hints": [
+        "What has the water at the top?",
+        "Gravitational potential energy.",
+        "What does it have at the bottom of the pipe?",
+        "Speed, so kinetic energy."
+      ],
+      "solution": "Gravitational → kinetic → electrical transfer.",
+      "day": 3
+    },
+    {
+      "id": "g9-x13-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A family can afford one change: a new pump for the water tank that is 60% efficient instead of 30%, or LED lamps (40%) instead of filament lamps (5%). Pump and lamps use the same energy now. Which change saves more? Explain with numbers.",
+      "model": "Say each uses 100 J now. The pump gives 30 J of useful work. A 60% pump needs $30/0.60 = 50$ J for that, so it saves 50 J. The lamps give 5 J of light. LED lamps need $5/0.40 = 12.5$ J for that, so they save 87.5 J. The lamps save more, because their efficiency becomes 8 times as large and the pump's only twice. It is the factor by which the efficiency grows that counts, not the difference in per cent.",
+      "rubric": [
+        "Starts from the same energy for both.",
+        "Finds that the pump then needs half: 50 J saved of 100 J.",
+        "Finds that the lamps then need an eighth: 87.5 J saved.",
+        "Concludes that the factor counts, so the lamps save more."
+      ],
+      "hints": [
+        "Say that each uses 100 J now. What useful energy does each give?",
+        "30 J from the pump, 5 J from the lamps.",
+        "What does the new one need for the same useful energy?",
+        "Useful ÷ efficiency: 50 J, and 12.5 J."
+      ],
+      "solution": "Pump: 50 J saved. Lamps: 87.5 J saved.",
+      "day": 3
+    },
+    {
+      "id": "g9-x13-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A chain has three steps, each 90% efficient. A fourth step, also 90%, is added. By how many percentage points does the efficiency of the whole chain fall?",
+      "answer": {
+        "value": 7.29,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "100*(0.9^3-0.9^4)",
+      "hints": [
+        "Three steps: $0.9^3$.",
+        "$0.729$, or 72.9%.",
+        "Four steps: $0.9^4 = 0.656$.",
+        "It falls by 7.3 percentage points."
+      ],
+      "solution": "$72.9 - 65.6 = 7.3$ percentage points.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x13-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the height after each bounce (up) against the height before it (across), and find the gradient of the best straight line through the origin.",
+      "answer": {
+        "value": 0.72,
+        "unit": "",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the height after on the vertical axis.",
+        "Draw the best line through the origin, or use the proportional fit.",
+        "Gradient = height after ÷ height before.",
+        "The gradient is {value}. It is the efficiency of one bounce."
+      ],
+      "solution": "From the data, the gradient is {value}. Height and energy go together, so the ball keeps this share of its energy at every bounce.",
+      "day": 4
+    },
+    {
+      "id": "g9-x13-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A ball keeps 70% of its energy at each bounce. What share is left after three bounces, in %?",
+      "answer": {
+        "value": 34.3,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*0.7^3",
+      "hints": [
+        "The shares multiply.",
+        "$0.70 \\times 0.70 \\times 0.70$.",
+        "0.343.",
+        "34%."
+      ],
+      "solution": "$0.70^3 = 34\\%$.",
+      "day": 4
+    },
+    {
+      "id": "g9-x13-p24",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A table tennis ball is dropped from 30.5 cm and bounces to 24.0 cm. Give the share of the energy that it **loses**, in %, to a sensible number of figures.",
+      "answer": {
+        "value": 21.3,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*(30.5-24)/30.5",
+      "hints": [
+        "Lost height: $30.5 - 24.0 = 6.5$ cm.",
+        "Compare it with the height at the start, not the end.",
+        "$6.5/30.5 = 0.213$.",
+        "21%. A share is always a share of the start value."
+      ],
+      "solution": "$6.5/30.5 = 21\\%$.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x13-p25",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "en.transfers",
+      "outcome": "o1",
+      "prompt": "Where is the energy that a bouncing ball loses?",
+      "options": [
+        {
+          "text": "In the thermal store of the ball, the floor and the air",
+          "correct": true,
+          "feedback": "Yes: the rubber is squashed and gets a little warmer, and the sound ends as heat too."
+        },
+        {
+          "text": "In the kinetic store of the ball, until it is dropped again",
+          "feedback": "When it lies still it has no kinetic energy."
+        },
+        {
+          "text": "Nowhere: a ball that has come to rest has used it up",
+          "feedback": "Energy is never used up. It has moved.",
+          "misconception": "When a battery is flat or the petrol is gone, the energy has been used up."
+        },
+        {
+          "text": "In the gravitational store, because the ball has come down",
+          "feedback": "On the floor its gravitational store is at its lowest."
+        }
+      ],
+      "hints": [
+        "Can energy disappear?",
+        "No.",
+        "What happens to rubber that is squashed again and again?",
+        "It gets warm. So do the floor and the air."
+      ],
+      "solution": "Dissipated: ball, floor and air are a tiny bit warmer.",
+      "day": 4
+    },
+    {
+      "id": "g9-x13-p26",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "Put these in order, from the most efficient at its job to the least.",
+      "items": [
+        "Electric room heater",
+        "Large electric motor",
+        "New gas-fired power station",
+        "Petrol engine",
+        "Filament lamp"
+      ],
+      "hints": [
+        "Which has heat as its job?",
+        "The heater: 100%.",
+        "Which of the others gives the least useful energy?",
+        "The filament lamp, 5%. Motors are above 90%, the power station about 60%, the engine about 25%."
+      ],
+      "solution": "Heater 100%, motor about 95%, power station about 60%, engine about 25%, lamp 5%.",
+      "day": 4
+    },
+    {
+      "id": "g9-x13-p27",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A squash ball is dropped from 1.50 m and bounces to 0.30 m. How efficient is the bounce, in %?",
+      "answer": {
+        "value": 20,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*0.3/1.5",
+      "hints": [
+        "Height after ÷ height before.",
+        "$0.30/1.50$.",
+        "0.20.",
+        "20%. That is why players have to hit it so hard, and why it gets warm."
+      ],
+      "solution": "$0.30/1.50 = 20\\%$.",
+      "day": 4
+    },
+    {
+      "id": "g9-x13-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A ball of 60 g is dropped from 2.0 m and bounces to 1.5 m. It has a specific heat capacity of 1400 J/(kg °C). If all the lost energy stays in the ball, by how many degrees does it warm? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 0.0035,
+        "unit": "°C",
+        "tolerance": 0.04,
+        "delta": true
+      },
+      "check": "9.8*0.5/1400",
+      "hints": [
+        "Lost energy: $mg \\times 0.5$ m.",
+        "It warms the ball: $mc\\Delta\\theta$.",
+        "The mass cancels: $\\Delta\\theta = 9.8 \\times 0.5/1400$.",
+        "0.0035 °C. You would never notice it."
+      ],
+      "solution": "$\\Delta\\theta = 9.8 \\times 0.5/1400 = 0.0035$ °C.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x13-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "en.transfers",
+      "outcome": "o1",
+      "prompt": "A child slides down a slide and stops at the bottom. Where is the energy now?",
+      "options": [
+        {
+          "text": "In the thermal store of the slide, the clothes and the air",
+          "correct": true,
+          "feedback": "Yes: friction warmed them."
+        },
+        {
+          "text": "In the gravitational store of the child, as before",
+          "feedback": "The child is lower down, so that store has shrunk."
+        },
+        {
+          "text": "In the kinetic store of the child, who has just moved",
+          "feedback": "The child has stopped, so there is no kinetic energy."
+        },
+        {
+          "text": "Nowhere, because the ride has used all of it up",
+          "feedback": "Energy is conserved. It has only spread out.",
+          "misconception": "When a battery is flat or the petrol is gone, the energy has been used up."
+        }
+      ],
+      "hints": [
+        "What did the child have at the top?",
+        "Gravitational potential energy.",
+        "What stopped the child?",
+        "Friction, and that warms things."
+      ],
+      "solution": "Gravitational → kinetic → thermal."
+    },
+    {
+      "id": "g9-x13-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.transfers",
+      "outcome": "o2",
+      "prompt": "A Sankey diagram of a hair dryer shows 1500 J in, 1380 J of thermal energy and 90 J of kinetic energy of the air. The rest is sound. The arrow for the input is 75 mm wide. How wide is the arrow for the sound, in mm?",
+      "answer": {
+        "value": 1.5,
+        "unit": "mm",
+        "tolerance": 0.02
+      },
+      "check": "(1500-1380-90)/1500*75",
+      "hints": [
+        "Sound: $1500 - 1380 - 90 = 30$ J.",
+        "Each joule is $75/1500 = 0.05$ mm.",
+        "$30 \\times 0.05$.",
+        "1.5 mm."
+      ],
+      "solution": "$30/1500 \\times 75 = 1.5$ mm.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          350,
+          120
+        ],
+        "items": [
+          {
+            "box": [
+              10,
+              20,
+              90,
+              75
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              100,
+              26,
+              130,
+              69
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              100,
+              21.5,
+              130,
+              4.5
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "box": [
+              100,
+              20,
+              130,
+              1.5
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "1500 J",
+            "at": [
+              55,
+              54
+            ],
+            "c": 1
+          },
+          {
+            "text": "thermal, 1380 J",
+            "at": [
+              165,
+              56
+            ],
+            "c": 2
+          },
+          {
+            "text": "moving air, 90 J",
+            "at": [
+              236,
+              26
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "sound, ?",
+            "at": [
+              236,
+              8
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                231,
+                60
+              ],
+              [
+                246,
+                60
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                4.0,
+                57.5
+              ],
+              [
+                4,
+                20
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                4.0,
+                57.5
+              ],
+              [
+                4,
+                95
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "text": "",
+            "at": [
+              4.0,
+              57.5
+            ],
+            "c": 1
+          },
+          {
+            "text": "75 mm",
+            "at": [
+              10,
+              104
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A Sankey diagram of a hair dryer. 1500 joules go in through an arrow 75 millimetres wide. 1380 joules are thermal, 90 are kinetic energy of the air, and the rest is sound.",
+        "w": 370,
+        "h": 140
+      }
+    },
+    {
+      "id": "g9-x13-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "en.efficiency",
+      "outcome": "o3",
+      "prompt": "A motor takes 2.4 kW and lifts a load of 480 N at 3.5 m/s. What is its efficiency, in %?",
+      "answer": {
+        "value": 70,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100*480*3.5/2400",
+      "hints": [
+        "Useful power = force × speed.",
+        "$480 \\times 3.5 = 1680$ W.",
+        "$1680/2400 = 0.70$.",
+        "70%."
+      ],
+      "solution": "$480 \\times 3.5 = 1680$ W, and $1680/2400 = 70\\%$."
+    },
+    {
+      "id": "g9-x13-e4",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "en.efficiency",
+      "outcome": "o4",
+      "prompt": "A power station is 45% efficient, the lines 92% and a lamp 30%. How many joules of fuel energy are needed for 100 J of light?",
+      "answer": {
+        "value": 805,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "100/(0.45*0.92*0.3)",
+      "hints": [
+        "Multiply the efficiencies.",
+        "$0.45 \\times 0.92 \\times 0.30 = 0.124$.",
+        "Total = useful ÷ efficiency.",
+        "$100/0.124 = 805$ J."
+      ],
+      "solution": "$100/(0.45 \\times 0.92 \\times 0.30) = 805$ J."
+    }
+  ],
+  "prediction": {
+    "control": "lamp",
+    "setup": "A filament lamp is 5% efficient. To get 10 J of light from it, a power station has to burn fuel with 543 J. You change the lamp for an LED that is 40% efficient. The light stays the same: 10 J.",
+    "explain": "The fuel falls to 68 J, an eighth of 543 J. The LED is 8 times as efficient, so it needs an eighth of the electrical energy. Then the lines and the power station have to handle only an eighth as well, and their waste shrinks with it. A saving at the end of the chain saves all the way back.",
+    "look": "The energy of the fuel comes in on the left. At the power station, in the lines and in the lamp a part of it turns down: that part is wasted. What is left at the end is light. The bars on the right compare your lamp with a filament lamp and an LED.",
+    "caption": "A saving at the end of the chain saves energy all the way back to the fuel.",
+    "from": 5,
+    "to": 40,
+    "more": [
+      {
+        "sim": "motor",
+        "text": "An electric motor lifts a load: where does the rest of its power go?"
+      },
+      {
+        "sim": "coaster",
+        "text": "A roller coaster loses a share of its energy to friction."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How much of its energy does a ball lose at each bounce?",
+    "independent": "Height before a bounce: 100 cm at the start, then the height the ball reached itself",
+    "dependent": "Height after that bounce, read from a slow-motion video",
+    "controlled": [
+      "The same ball, at the same temperature",
+      "The same hard floor",
+      "Dropped, not thrown, close to the wall"
+    ],
+    "method": [
+      "Tape a paper scale from 0 to 100 cm on a wall, or mark every 5 cm with pencil.",
+      "Hold the ball with its bottom at 100 cm and drop it close to the wall.",
+      "Film it in slow motion, with the phone fixed at half the height, until it has bounced five times.",
+      "Step through the video. Write down the highest point after each bounce.",
+      "Each height is the “after” of one bounce and the “before” of the next. Fill in both columns.",
+      "Do it twice more and use the averages."
+    ],
+    "safety": "Keep the floor clear of things that you or others could slip on, and stand the phone where nobody can kick it.",
+    "columns": [
+      {
+        "name": "Height before",
+        "unit": "cm"
+      },
+      {
+        "name": "Height after",
+        "unit": "cm"
+      }
+    ],
+    "analysis": "Plot the height after against the height before. If the points lie on one line through the origin, the ball keeps the same share at every bounce. Its potential energy is $mgh$, so the share of the height is the share of the energy. Multiply the share by itself for each bounce: this is a chain.",
+    "sample": [
+      [
+        100,
+        72
+      ],
+      [
+        72,
+        52
+      ],
+      [
+        52,
+        37
+      ],
+      [
+        37,
+        27
+      ],
+      [
+        27,
+        19
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        186
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              64,
+              8
+            ],
+            [
+              64,
+              168
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              64,
+              10
+            ],
+            [
+              76,
+              10
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "0",
+          "at": [
+            56,
+            13
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              64,
+              40
+            ],
+            [
+              76,
+              40
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "20",
+          "at": [
+            56,
+            35
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              64,
+              70
+            ],
+            [
+              76,
+              70
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "40",
+          "at": [
+            56,
+            65
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              64,
+              100
+            ],
+            [
+              76,
+              100
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "60",
+          "at": [
+            56,
+            95
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              64,
+              130
+            ],
+            [
+              76,
+              130
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "80",
+          "at": [
+            56,
+            125
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "line": [
+            [
+              64,
+              160
+            ],
+            [
+              76,
+              160
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "100",
+          "at": [
+            56,
+            155
+          ],
+          "c": 4,
+          "anchor": "end"
+        },
+        {
+          "text": "cm",
+          "at": [
+            64,
+            176
+          ],
+          "c": 4
+        },
+        {
+          "icon": "ball",
+          "at": [
+            104,
+            160
+          ],
+          "w": 14,
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              108,
+              158
+            ],
+            [
+              132,
+              10
+            ],
+            [
+              148,
+              90
+            ],
+            [
+              156,
+              118
+            ],
+            [
+              164,
+              118
+            ],
+            [
+              172,
+              90
+            ],
+            [
+              188,
+              10
+            ],
+            [
+              200,
+              64
+            ],
+            [
+              208,
+              84
+            ],
+            [
+              216,
+              64
+            ],
+            [
+              228,
+              10
+            ]
+          ],
+          "c": 2,
+          "w": 2,
+          "dash": true
+        },
+        {
+          "text": "100",
+          "at": [
+            128,
+            156
+          ],
+          "c": 2
+        },
+        {
+          "text": "72",
+          "at": [
+            160,
+            126
+          ],
+          "c": 2
+        },
+        {
+          "text": "52",
+          "at": [
+            208,
+            94
+          ],
+          "c": 2
+        },
+        {
+          "icon": "phone",
+          "at": [
+            300,
+            70
+          ],
+          "w": 30,
+          "c": 1
+        },
+        {
+          "text": "film it in",
+          "at": [
+            300,
+            54
+          ],
+          "c": 1
+        },
+        {
+          "text": "slow motion",
+          "at": [
+            300,
+            38
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A ball dropped beside a scale on the wall. It bounces to 72 and then to 52 centimetres, and a phone films it.",
+      "w": 360,
+      "h": 206
+    }
+  },
+  "vocabulary": [
+    [
+      "Energy store",
+      "A place where energy is kept: chemical, kinetic, gravitational, elastic, thermal, nuclear or electrostatic."
+    ],
+    [
+      "Energy transfer",
+      "The movement of energy from one store to another, by a force, a current, heating or radiation."
+    ],
+    [
+      "Dissipated",
+      "Spread out into the surroundings, so that it can't be used again."
+    ],
+    [
+      "Efficiency",
+      "Useful energy out ÷ total energy in, as a percentage."
+    ],
+    [
+      "Sankey diagram",
+      "A flow diagram in which the width of each arrow shows the energy it carries."
+    ],
+    [
+      "Conservation of energy",
+      "Energy can't be made or destroyed. It only moves between stores."
+    ]
+  ],
+  "judge": {
+    "situation": "A video shows a wheel with weights on hinged arms. The seller says that it turns for ever and can charge your phone.",
+    "a": "Ishaan: “It might work. The weights fall on one side all the time, so gravity keeps pushing it.”",
+    "b": "Leela: “It can't. Every weight that falls has to be lifted again on the other side, and friction takes some energy each turn.”",
+    "better": "b",
+    "why": "Leela is right. What the falling weights give, the rising ones take back. Friction turns a little energy into heat at every turn, so the wheel slows down and stops. If it charged a phone as well, it would stop even sooner. A machine that gives out more energy than it takes in has never been built, and it can't be.",
+    "misconception": "A good machine gives out more energy than you put in."
+  },
+  "puzzle": {
+    "question": "On a hot day you leave the door of the fridge open, to cool the kitchen. The fridge runs all day. Does the kitchen get cooler, warmer, or stay the same? And how can a heat pump warm a house with 3 kW while it takes only 1 kW from the socket?",
+    "approach": "The kitchen gets warmer. A fridge doesn't make cold. It takes energy out of the air in front and gives it back at the pipes behind, together with the energy its motor takes from the socket. Everything stays in the kitchen, so in total there is more. The heat pump does the same thing, but its cold side is outside the house. It takes 2 kW from the outdoor air, adds its own 1 kW, and gives 3 kW to the rooms. No energy is made: most of it is moved. So we don't call it 300% efficient. Engineers use another name, the coefficient of performance.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "box": [
+            10,
+            8,
+            320,
+            124
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "box": [
+            60,
+            10,
+            70,
+            104
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              60,
+              114
+            ],
+            [
+              28,
+              100
+            ],
+            [
+              28,
+              10
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "text": "cold",
+          "at": [
+            95,
+            60
+          ],
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              24,
+              60
+            ],
+            [
+              56,
+              60
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              134,
+              60
+            ],
+            [
+              176,
+              60
+            ]
+          ],
+          "c": 2,
+          "w": 3
+        },
+        {
+          "text": "warm air at",
+          "at": [
+            226,
+            66
+          ],
+          "c": 2
+        },
+        {
+          "text": "the back",
+          "at": [
+            226,
+            50
+          ],
+          "c": 2
+        },
+        {
+          "icon": "sun",
+          "at": [
+            296,
+            96
+          ],
+          "w": 30,
+          "c": 1
+        },
+        {
+          "text": "Is the kitchen cooler?",
+          "at": [
+            226,
+            24
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A fridge with its door open in a closed kitchen. Cold air comes out at the front and warm air at the back.",
+      "w": 360,
+      "h": 160
+    }
+  },
+  "talk": {
+    "ask": "When a torch battery is flat, where has its energy gone?",
+    "listen": "Into the room, as a tiny bit of warmth. Energy is never used up. It only spreads out until nobody can use it."
+  },
+  "toolkit": {
+    "skill": "Maths for physics",
+    "text": "A share is a number between 0 and 1. As a percentage it is 100 times as large: 0.72 is 72%. To find a share **of** something, multiply. To go back from a part to the whole, divide by the share. For several steps, multiply the shares: $0.72^3 = 0.37$. Never add percentages of different things."
+  }
+}

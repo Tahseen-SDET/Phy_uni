@@ -235,11 +235,11 @@ function backToPath() {
   const nx = onPath(state.year, state.week) ? null : nextFor(state.year);
   return nx ? `<button class="btn" data-jump="${nx.week}:${nx.day}">Back to your path: week ${nx.n}, day ${nx.day} →</button>` : '';
 }
-// Finished a week that an Additional unit builds on: offer it (momentum, after Newton's second and third laws).
+// Finished a week that Additional units build on: offer them (momentum, after Newton's second and third laws).
 function furtherHtml(p) {
-  const s = slotOf(p.year, p.week), a = goFurther(p.year, p.week)[0]; if (!a || !s || !visibleIndexed(p.year, a.week)) return '';
-  const done = [1, 2, 3, 4, 5].every(d => state.done[key(a.week, d)]);
-  return done ? '' : `<div class="callout pu-offer"><strong>Want to go further? ${esc(a.code)}: ${esc(a.title)}</strong><p class="small">An optional unit of five days that builds on this week. It covers ${esc(a.covers)}.</p><button class="btn sm outline" data-jump="${a.week}:1">Open ${esc(a.code)}</button></div>`;
+  const s = slotOf(p.year, p.week); if (!s) return '';
+  const list = goFurther(p.year, p.week).filter(a => a.after === s.code && visibleIndexed(p.year, a.week) && ![1, 2, 3, 4, 5].every(d => state.done[key(a.week, d)]));
+  return list.length ? `<div class="callout pu-offer">${list.map((a, i) => `<strong>${i ? 'Or' : 'Want to go further?'} ${esc(a.code)}: ${esc(a.title)}</strong><p class="small">An optional unit of five days that builds on this week. It covers ${esc(a.covers)}.</p><button class="btn sm outline" data-jump="${a.week}:1">Open ${esc(a.code)}</button>`).join('')}</div>` : '';
 }
 function finishHtml(p, day) {
   const k = key();

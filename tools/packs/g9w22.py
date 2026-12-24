@@ -263,7 +263,7 @@ W22 = pack2(22, sim="sound", covers=["snd.characteristics", "wave.speed"], prere
     look="A loudspeaker vibrates and pushes on the air. The dots are air particles: they bunch up at compressions and spread out at rarefactions as the wave travels right. The purple graph shows the air pressure along the same line.",
     frm=2, to=6,
     caption="Sound is a longitudinal wave: the particles bunch and spread as the compressions travel.",
-    more=[("ripple", "See waves from above: change the frequency and measure the wavelength of ripples on water.")]),
+    more=[("slinky", "Shake a spring sideways, and push it forwards and back: two kinds of wave."), ("ripple", "See waves from above, on water. The optional unit X15 explains what you see there.")]),
   inv=INV("How fast does a pulse travel along a stretched slinky?",
           "Distance the pulse travels (m): one, two, three, four and five lengths of a 2.0 m slinky",
           "Time for the pulse to travel that distance (s), timed three times",

@@ -1,0 +1,3376 @@
+{
+  "id": "g9-x22",
+  "year": "g9",
+  "week": 222,
+  "title": "Magnets and magnetic fields",
+  "unit": "Electricity and magnetism",
+  "code": "X22",
+  "sim": "electro",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "em.magnetism",
+    "em.electromagnets"
+  ],
+  "prerequisites": [
+    "el.current",
+    "dyn.force"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can say what magnets attract and repel, and explain induced magnetism in soft iron and steel."
+    },
+    {
+      "id": "o2",
+      "text": "I can draw the field lines of a magnet, find them with a compass, and read the strength from them."
+    },
+    {
+      "id": "o3",
+      "text": "I can describe the Earth's magnetic field and say where a neutral point lies."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how an electromagnet works, what makes it stronger, and what it is used for."
+    }
+  ],
+  "hook": {
+    "question": "The end of a compass needle that points north is called its north pole. North poles repel north poles and are pulled by south poles. So what kind of magnetic pole must lie near the Earth's North Pole?",
+    "reveal": "A magnetic **south** pole! It pulls the north pole of every compass. The Earth behaves as if a huge bar magnet were inside it, with its south pole up near the Arctic. The name is a muddle from old times: sailors called the end of the needle that looked for the north its “north-seeking pole”, and it got shortened.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        160
+      ],
+      "items": [
+        {
+          "icon": "earth",
+          "at": [
+            84,
+            10
+          ],
+          "w": 130,
+          "c": 1
+        },
+        {
+          "box": [
+            76,
+            44,
+            16,
+            32
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            76,
+            76,
+            16,
+            32
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "?",
+          "at": [
+            60,
+            86
+          ],
+          "c": 1,
+          "size": 20
+        },
+        {
+          "text": "?",
+          "at": [
+            60,
+            54
+          ],
+          "c": 2,
+          "size": 20
+        },
+        {
+          "circle": [
+            250,
+            78,
+            46
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "area": [
+            [
+              250,
+              116
+            ],
+            [
+              243,
+              78
+            ],
+            [
+              257,
+              78
+            ]
+          ],
+          "c": 2,
+          "solid": true
+        },
+        {
+          "area": [
+            [
+              250,
+              40
+            ],
+            [
+              243,
+              78
+            ],
+            [
+              257,
+              78
+            ]
+          ],
+          "c": 1,
+          "solid": true
+        },
+        {
+          "text": "N",
+          "at": [
+            270,
+            100
+          ],
+          "c": 2
+        },
+        {
+          "text": "S",
+          "at": [
+            270,
+            48
+          ],
+          "c": 1
+        },
+        {
+          "text": "north",
+          "at": [
+            250,
+            130
+          ],
+          "c": 4
+        },
+        {
+          "text": "a compass",
+          "at": [
+            250,
+            12
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A compass needle with its north pole pointing north. Beside it is the Earth with a bar magnet inside, whose poles are marked with question marks.",
+      "w": 360,
+      "h": 180
+    }
+  },
+  "coreIdea": "Every magnet has two **poles**. Like poles repel, unlike poles attract, and iron, steel, nickel and cobalt are attracted by both. A magnet turns a piece of iron near it into a magnet for a while: **induced magnetism**. **Soft iron** loses it at once, **steel** keeps it. Round a magnet there is a **magnetic field**. Its lines run from N to S outside the magnet and are close together where the field is strong. The Earth has a field too. Where it cancels that of a magnet, there is a **neutral point**. A coil with a current is an **electromagnet**: more turns, more current and an iron core make it stronger, and it can be switched off.",
+  "explanation": [
+    "Like poles repel, unlike attract. Only repulsion proves that both things are magnets.",
+    "Magnetic materials: iron, steel, nickel, cobalt. Not copper, aluminium or gold.",
+    "Induced magnetism comes first, then attraction. Soft iron loses it, steel keeps it.",
+    "Field lines: from N to S outside, never crossing, close together where the field is strong.",
+    "Electromagnet: more turns, more current, soft iron core. It can be switched off."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{strength} \\propto N \\times I",
+      "meaning": "An electromagnet's field grows with the number of turns N and the current I, until the iron can't be magnetised any further."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Magnets attract all metals.",
+      "whyWrong": "Only iron, nickel, cobalt and steels with much iron. A magnet doesn't move copper coins of the old kind, gold or a drink can of aluminium."
+    },
+    {
+      "id": "m2",
+      "claim": "The north pole of a compass points north, so there is a magnetic north pole up there.",
+      "whyWrong": "Unlike poles attract. What pulls the compass's N must be a magnetic S. It lies in the Arctic, near the geographic North Pole."
+    },
+    {
+      "id": "m3",
+      "claim": "If you cut a magnet in half, you get a north pole alone and a south pole alone.",
+      "whyWrong": "Each half is a complete magnet with an N and an S. You can go on cutting down to the atoms: they are magnets with two poles too."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Poles and materials",
+      "text": "Hang up a bar magnet, and it turns until one end points north. That is its **north pole** (N), and the other its **south pole** (S). **Like poles repel, unlike poles attract.** Only a few materials are attracted: iron, nickel, cobalt, and steels that contain much iron. Copper, aluminium, gold, wood and plastic are not. Cut a magnet in half, and you get two smaller magnets, each with an N and an S. You never get one pole alone. In iron, tiny regions are magnets themselves. Usually they point in all directions and cancel. In a magnet most of them are lined up."
+    },
+    {
+      "heading": "Magnets for a moment",
+      "text": "Bring a nail near a magnet. The tiny regions in the nail turn, and the nail becomes a magnet: the end near the N becomes an S. So the two attract. This **induced magnetism** always comes first, and the attraction follows. That is why a nail is pulled by either pole, but never pushed. **Soft iron**, which is nearly pure, falls back into disorder when the magnet is gone. **Steel** is hard to magnetise, but it keeps its magnetism. So permanent magnets are made of steel or of stronger alloys, and things that must be switched on and off are made of soft iron.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              104,
+              80,
+              26
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              100,
+              104,
+              80,
+              26
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "S",
+            "at": [
+              60,
+              112
+            ],
+            "c": 1
+          },
+          {
+            "text": "N",
+            "at": [
+              140,
+              112
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              119,
+              60,
+              10,
+              43
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              119,
+              14,
+              10,
+              43
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "S",
+            "at": [
+              106,
+              88
+            ],
+            "c": 1
+          },
+          {
+            "text": "N",
+            "at": [
+              106,
+              62
+            ],
+            "c": 2
+          },
+          {
+            "text": "S",
+            "at": [
+              106,
+              42
+            ],
+            "c": 1
+          },
+          {
+            "text": "N",
+            "at": [
+              106,
+              16
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              153,
+              60,
+              10,
+              43
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              153,
+              14,
+              10,
+              43
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "S",
+            "at": [
+              176,
+              88
+            ],
+            "c": 1
+          },
+          {
+            "text": "N",
+            "at": [
+              176,
+              62
+            ],
+            "c": 2
+          },
+          {
+            "text": "S",
+            "at": [
+              176,
+              42
+            ],
+            "c": 1
+          },
+          {
+            "text": "N",
+            "at": [
+              176,
+              16
+            ],
+            "c": 2
+          },
+          {
+            "text": "two chains of",
+            "at": [
+              262,
+              74
+            ],
+            "c": 4
+          },
+          {
+            "text": "soft iron nails",
+            "at": [
+              262,
+              58
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Two chains of nails hang from the north pole of a bar magnet. Every nail has become a magnet, with its south pole at the top and its north pole at the bottom.",
+        "w": 360,
+        "h": 160
+      }
+    },
+    {
+      "heading": "Field lines",
+      "text": "Round a magnet there is a region in which other magnets and iron feel a force: the **magnetic field**. We draw it with **lines**. Their direction is that in which the north pole of a small compass points: outside the magnet from N to S. The lines never cross, because a needle can't point in two directions at once. Where they are close together, the field is strong: at the poles. To find a line, put a compass at the N pole, mark both ends of the needle with dots, move the compass on to the last dot, and go on until you reach the S pole. Iron filings on a sheet of paper show the whole pattern at once, but not the direction.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                219.2763114494309,
+                89.10424171990803
+              ],
+              [
+                230.50427526478444,
+                93.3386122450476
+              ],
+              [
+                241.65251154513751,
+                97.77846404460563
+              ],
+              [
+                252.70547649468773,
+                102.45037579743756
+              ],
+              [
+                263.65428148951804,
+                107.36141310284553
+              ],
+              [
+                274.4932409815096,
+                112.51035752172587
+              ],
+              [
+                285.2184001892304,
+                117.8923447472155
+              ],
+              [
+                295.82682218974344,
+                123.50094568829277
+              ],
+              [
+                306.3162079865911,
+                129.32915409730944
+              ],
+              [
+                316.68467852174825,
+                135.36986997725728
+              ],
+              [
+                326.9306420888522,
+                141.6161369926899
+              ],
+              [
+                334.53387813062926,
+                146.4316883710125
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                290.5373588797065,
+                120.66875015557163
+              ],
+              [
+                297.423292785824,
+                124.3326161794023
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                215.71345131623846,
+                94.19253331742773
+              ],
+              [
+                223.15000897851849,
+                103.6093721850655
+              ],
+              [
+                230.09943554186046,
+                113.39040751735426
+              ],
+              [
+                236.4372292252529,
+                123.57791669619759
+              ],
+              [
+                242.0788843665797,
+                134.16650123622756
+              ],
+              [
+                246.95964837240217,
+                145.12641898552982
+              ],
+              [
+                251.02516469361066,
+                156.4139894746223
+              ],
+              [
+                253.50988289907798,
+                165.06306244471583
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                242.0788843665797,
+                134.16650123622756
+              ],
+              [
+                245.44270856331983,
+                141.20387906986886
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                209.67007721152078,
+                96.88321682489885
+              ],
+              [
+                210.7447975715597,
+                108.83216753548298
+              ],
+              [
+                210.62727753836833,
+                120.82481265395592
+              ],
+              [
+                208.86073833374067,
+                132.68261410735806
+              ],
+              [
+                205.0870087543045,
+                144.05601973989502
+              ],
+              [
+                199.04749394228656,
+                154.39736318073844
+              ],
+              [
+                190.6577154390465,
+                162.92922388708354
+              ],
+              [
+                188.21262533336582,
+                164.66748001754945
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                208.86073833374067,
+                132.68261410735806
+              ],
+              [
+                206.92844963612617,
+                140.2394825321139
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                202.3663412465693,
+                95.59537111430713
+              ],
+              [
+                196.05293602110808,
+                105.79321407993496
+              ],
+              [
+                188.12605658722708,
+                114.76983701895718
+              ],
+              [
+                177.9797700575562,
+                121.06421543882053
+              ],
+              [
+                166.19851325113183,
+                122.75071420658801
+              ],
+              [
+                154.8922787352917,
+                119.01509610443914
+              ],
+              [
+                145.83562824826262,
+                111.2215978329608
+              ],
+              [
+                139.16816186919672,
+                101.26929741571479
+              ],
+              [
+                135.28708769675023,
+                93.15199401084213
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                169.19700656535153,
+                122.845781785603
+              ],
+              [
+                161.4009239483803,
+                122.59860608016405
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                219.2763114494309,
+                80.89575828009197
+              ],
+              [
+                230.50427526478444,
+                76.6613877549524
+              ],
+              [
+                241.65251154513751,
+                72.22153595539437
+              ],
+              [
+                252.70547649468773,
+                67.54962420256244
+              ],
+              [
+                263.65428148951804,
+                62.63858689715447
+              ],
+              [
+                274.4932409815096,
+                57.48964247827414
+              ],
+              [
+                285.2184001892304,
+                52.10765525278448
+              ],
+              [
+                295.82682218974344,
+                46.49905431170723
+              ],
+              [
+                306.3162079865911,
+                40.67084590269059
+              ],
+              [
+                316.68467852174825,
+                34.63013002274276
+              ],
+              [
+                326.9306420888522,
+                28.383863007310186
+              ],
+              [
+                334.53387813062926,
+                23.568311628987566
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                290.5373588797065,
+                49.33124984442837
+              ],
+              [
+                297.423292785824,
+                45.667383820597706
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                215.71345131623846,
+                75.80746668257227
+              ],
+              [
+                223.15000897851849,
+                66.3906278149345
+              ],
+              [
+                230.09943554186046,
+                56.60959248264574
+              ],
+              [
+                236.4372292252529,
+                46.42208330380242
+              ],
+              [
+                242.0788843665797,
+                35.83349876377247
+              ],
+              [
+                246.95964837240217,
+                24.87358101447023
+              ],
+              [
+                251.0251646936107,
+                13.586010525377766
+              ],
+              [
+                253.509882899078,
+                4.936937555284245
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                242.0788843665797,
+                35.83349876377247
+              ],
+              [
+                245.44270856331983,
+                28.7961209301312
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                209.67007721152078,
+                73.11678317510115
+              ],
+              [
+                210.7447975715597,
+                61.16783246451702
+              ],
+              [
+                210.62727753836833,
+                49.17518734604407
+              ],
+              [
+                208.86073833374067,
+                37.31738589264191
+              ],
+              [
+                205.0870087543045,
+                25.943980260104954
+              ],
+              [
+                199.04749394228654,
+                15.602636819261559
+              ],
+              [
+                190.65771543904648,
+                7.070776112916445
+              ],
+              [
+                188.2126253333658,
+                5.332519982450524
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                208.86073833374067,
+                37.31738589264191
+              ],
+              [
+                206.92844963612617,
+                29.76051746788609
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                202.3663412465693,
+                74.40462888569287
+              ],
+              [
+                196.05293602110808,
+                64.20678592006504
+              ],
+              [
+                188.12605658722708,
+                55.23016298104281
+              ],
+              [
+                177.9797700575562,
+                48.935784561179446
+              ],
+              [
+                166.19851325113183,
+                47.249285793411936
+              ],
+              [
+                154.8922787352917,
+                50.984903895560834
+              ],
+              [
+                145.83562824826262,
+                58.77840216703916
+              ],
+              [
+                139.16816186919672,
+                68.73070258428517
+              ],
+              [
+                135.28708769675023,
+                76.84800598915783
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                169.19700656535153,
+                47.154218214396955
+              ],
+              [
+                161.4009239483803,
+                47.401393919835904
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                5.4661218693705464,
+                146.43168837101206
+              ],
+              [
+                15.619284955663327,
+                140.03567121715133
+              ],
+              [
+                25.896012267306897,
+                133.840152666351
+              ],
+              [
+                36.29487033920803,
+                127.85190328023673
+              ],
+              [
+                46.8142050025559,
+                122.07792939550629
+              ],
+              [
+                57.45204714687051,
+                116.52533669123646
+              ],
+              [
+                68.20596330407976,
+                111.201046166602
+              ],
+              [
+                79.07280667600033,
+                106.11121706322233
+              ],
+              [
+                90.04827585187823,
+                101.26006154742532
+              ],
+              [
+                101.1260687193607,
+                96.64731784992489
+              ],
+              [
+                112.29608465928179,
+                92.26251545772615
+              ],
+              [
+                120.72368855056911,
+                89.10424171990803
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                46.8142050025559,
+                122.07792939550629
+              ],
+              [
+                53.700138908673445,
+                118.41406337167562
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                5.466121869370568,
+                23.56831162898787
+              ],
+              [
+                15.619284955663344,
+                29.964328782848597
+              ],
+              [
+                25.89601226730691,
+                36.15984733364895
+              ],
+              [
+                36.294870339208046,
+                42.148096719763245
+              ],
+              [
+                46.8142050025559,
+                47.92207060449369
+              ],
+              [
+                57.45204714687051,
+                53.47466330876352
+              ],
+              [
+                68.20596330407976,
+                58.79895383339798
+              ],
+              [
+                79.07280667600033,
+                63.888782936777666
+              ],
+              [
+                90.04827585187823,
+                68.73993845257468
+              ],
+              [
+                101.1260687193607,
+                73.35268215007511
+              ],
+              [
+                112.29608465928179,
+                77.73748454227385
+              ],
+              [
+                120.72368855056911,
+                80.89575828009197
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                46.8142050025559,
+                47.92207060449369
+              ],
+              [
+                53.700138908673445,
+                51.58593662832434
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                86.49011710092178,
+                165.06306244471565
+              ],
+              [
+                89.91205484360155,
+                153.56414394563865
+              ],
+              [
+                94.1861132886904,
+                142.3538335105677
+              ],
+              [
+                99.26249797133279,
+                131.48309045449162
+              ],
+              [
+                105.08481794786806,
+                120.99269477094737
+              ],
+              [
+                111.58453184098548,
+                110.90761597284012
+              ],
+              [
+                118.66969836273789,
+                101.22427990337542
+              ],
+              [
+                124.28654868376152,
+                94.19253331742773
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                96.62733709621244,
+                136.87318501839715
+              ],
+              [
+                99.99116129295261,
+                129.8358071847559
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                86.49011710092174,
+                4.936937555284352
+              ],
+              [
+                89.91205484360151,
+                16.435856054361373
+              ],
+              [
+                94.18611328869036,
+                27.646166489432275
+              ],
+              [
+                99.26249797133276,
+                38.51690954550838
+              ],
+              [
+                105.08481794786805,
+                49.00730522905264
+              ],
+              [
+                111.58453184098548,
+                59.092384027159895
+              ],
+              [
+                118.66969836273789,
+                68.77572009662458
+              ],
+              [
+                124.28654868376152,
+                75.80746668257227
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                96.62733709621241,
+                33.12681498160282
+              ],
+              [
+                99.99116129295258,
+                40.16419281524409
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                151.78737466663418,
+                164.66748001754945
+              ],
+              [
+                142.8321707326001,
+                156.7354950653812
+              ],
+              [
+                136.2032223466517,
+                146.76439632119337
+              ],
+              [
+                131.8824496268803,
+                135.5891019630334
+              ],
+              [
+                129.64428647545472,
+                123.81249620252599
+              ],
+              [
+                129.15296059129682,
+                111.83042479708304
+              ],
+              [
+                129.97930946506898,
+                99.86265809759533
+              ],
+              [
+                130.32992278847922,
+                96.88321682489885
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                134.9129912456955,
+                144.05601973989502
+              ],
+              [
+                131.92861680253046,
+                136.84952897233117
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                151.7873746666342,
+                5.332519982450524
+              ],
+              [
+                142.83217073260013,
+                13.264504934618785
+              ],
+              [
+                136.20322234665173,
+                23.235603678806605
+              ],
+              [
+                131.8824496268803,
+                34.41089803696659
+              ],
+              [
+                129.64428647545472,
+                46.18750379747399
+              ],
+              [
+                129.15296059129682,
+                58.16957520291695
+              ],
+              [
+                129.97930946506898,
+                70.13734190240467
+              ],
+              [
+                130.32992278847922,
+                73.11678317510115
+              ]
+            ],
+            "c": 3,
+            "w": 1.8
+          },
+          {
+            "arrow": [
+              [
+                134.9129912456955,
+                25.943980260104954
+              ],
+              [
+                131.92861680253046,
+                33.15047102766882
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "box": [
+              126.0,
+              74.0,
+              44.0,
+              22
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              170,
+              74.0,
+              44.0,
+              22
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "S",
+            "at": [
+              148.0,
+              80
+            ],
+            "c": 1
+          },
+          {
+            "text": "N",
+            "at": [
+              192.0,
+              80
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "The field lines of a bar magnet. They leave the north pole, curve round and enter the south pole. They are closest together at the poles.",
+        "w": 360,
+        "h": 190
+      }
+    },
+    {
+      "heading": "The Earth is a magnet",
+      "text": "Deep in the Earth liquid iron flows, and it makes a magnetic field. Three things show it. A magnet that hangs freely always turns to the same direction. An iron rod that lies in the ground pointing north becomes a weak magnet. And near a bar magnet there are places where a compass points nowhere in particular. There the magnet's field and the Earth's are equally strong and opposite: a **neutral point**. If the magnet's N points north, the two neutral points lie beside its middle, to the east and west. If its N points south, they lie beyond its ends. Away from magnets, the Earth's lines in a room are parallel and evenly spaced: a uniform field.",
+      "explore": {
+        "params": [
+          {
+            "id": "d",
+            "label": "Magnet's distance",
+            "min": 8,
+            "max": 30,
+            "step": 1,
+            "value": 16,
+            "unit": "cm"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            0,
+            0,
+            340,
+            170
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  70,
+                  12
+                ],
+                [
+                  70,
+                  150
+                ]
+              ],
+              "c": 4,
+              "w": 1,
+              "dash": true
+            },
+            {
+              "text": "north",
+              "at": [
+                70,
+                154
+              ],
+              "c": 4
+            },
+            {
+              "arrow": [
+                [
+                  70,
+                  30
+                ],
+                [
+                  70,
+                  90
+                ]
+              ],
+              "c": 3,
+              "w": 3.5
+            },
+            {
+              "arrow": [
+                [
+                  70,
+                  30
+                ],
+                [
+                  "=70+min(120,60*(16/d)^3)",
+                  30
+                ]
+              ],
+              "c": 2,
+              "w": 3.5
+            },
+            {
+              "arrow": [
+                [
+                  70,
+                  30
+                ],
+                [
+                  "=70+min(120,60*(16/d)^3)",
+                  90
+                ]
+              ],
+              "c": 1,
+              "w": 5
+            },
+            {
+              "text": "Earth",
+              "at": [
+                42,
+                58
+              ],
+              "c": 3
+            },
+            {
+              "text": "magnet",
+              "at": [
+                104,
+                12
+              ],
+              "c": 2
+            },
+            {
+              "box": [
+                "=196+d*2.6",
+                18,
+                30,
+                22
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "box": [
+                "=226+d*2.6",
+                18,
+                30,
+                22
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "text": "N",
+              "at": [
+                "=241+d*2.6",
+                24
+              ],
+              "c": 2
+            },
+            {
+              "text": "S",
+              "at": [
+                "=211+d*2.6",
+                24
+              ],
+              "c": 1
+            },
+            {
+              "text": "the needle points here",
+              "at": [
+                200,
+                128
+              ],
+              "c": 1
+            }
+          ],
+          "alt": "A compass and a bar magnet to the east of it. The Earth's field points north, the magnet's field points east, and the needle points between them.",
+          "w": 360,
+          "h": 190
+        },
+        "title": "Two fields, one needle",
+        "text": "Bring the magnet closer. Which way does the needle turn? At which distance are the two fields equally strong?"
+      }
+    },
+    {
+      "heading": "Magnets with a switch",
+      "text": "In 1820 Hans Christian Ørsted saw a compass needle turn beside a wire when he switched on a current. A current makes a magnetic field. Wind the wire into a coil, and the fields of all the turns add up: at one end there is an N, at the other an S. Put a **soft iron** core inside, and the field becomes hundreds of times as strong. This is an **electromagnet**. It is stronger with **more turns** and with a **larger current**, and it can be switched off. Turn the current round, and the poles change places. Electromagnets lift scrap cars, ring bells, move loudspeakers, work door locks and relays, and hold up trains that float. **Permanent** magnets need no current: they are in compasses, fridge doors and small motors."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Which bar is the magnet?",
+      "situation": "Three painted bars look the same. A attracts B at both ends. A attracts C at one end and repels it at the other. What is each of them?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Repulsion happens only between two magnets. Attraction can also happen with plain iron."
+        },
+        {
+          "kind": "draw",
+          "text": "Write down what each test shows.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              350,
+              110
+            ],
+            "items": [
+              {
+                "box": [
+                  20,
+                  64,
+                  90,
+                  22
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "box": [
+                  130,
+                  64,
+                  90,
+                  22
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "text": "A",
+                "at": [
+                  65,
+                  70
+                ],
+                "c": 4
+              },
+              {
+                "text": "B",
+                "at": [
+                  175,
+                  70
+                ],
+                "c": 4
+              },
+              {
+                "text": "attracts, both ends",
+                "at": [
+                  284,
+                  70
+                ],
+                "c": 1
+              },
+              {
+                "box": [
+                  20,
+                  20,
+                  90,
+                  22
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "box": [
+                  130,
+                  20,
+                  90,
+                  22
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "text": "A",
+                "at": [
+                  65,
+                  26
+                ],
+                "c": 4
+              },
+              {
+                "text": "C",
+                "at": [
+                  175,
+                  26
+                ],
+                "c": 4
+              },
+              {
+                "text": "repels at one end",
+                "at": [
+                  284,
+                  26
+                ],
+                "c": 2
+              }
+            ],
+            "alt": "Bar A beside bar B: attraction at both ends. Bar A beside bar C: repulsion at one end.",
+            "w": 370,
+            "h": 130
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "A and C repel at one end, so both are magnets."
+        },
+        {
+          "kind": "solve",
+          "text": "B is attracted at both ends and never repelled, so it is not a magnet, but iron."
+        },
+        {
+          "kind": "check",
+          "text": "If B were a magnet, one of its ends would be pushed away by the same end of A."
+        }
+      ],
+      "answer": "A and C are magnets, B is plain iron",
+      "commonSlip": "Taking attraction as proof of a magnet."
+    },
+    {
+      "title": "How strong must the crane be?",
+      "situation": "An electromagnet on a crane must hold a car of 1100 kg. It is safe only if it can hold three times that. What force must it be able to give? Use $g = 9.8$ m/s².",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Weight first, then three times as much."
+        },
+        {
+          "kind": "solve",
+          "text": "Weight: $1100 \\times 9.8 = 1.08 \\times 10^4$ N."
+        },
+        {
+          "kind": "solve",
+          "text": "Three times: $3.2 \\times 10^4$ N."
+        },
+        {
+          "kind": "check",
+          "text": "32 kN is the weight of over three tonnes, which is usual for a scrapyard magnet. And if the current fails, everything falls. So nobody may stand below."
+        }
+      ],
+      "answer": "$3.2 \\times 10^4$ N",
+      "commonSlip": "Using the mass as if it were the force."
+    },
+    {
+      "title": "Turns and amperes",
+      "situation": "A coil of 80 turns on an iron nail lifts 9 clips with 1.5 A. As long as the iron isn't full, the number goes with turns × current. How many clips does a coil of 120 turns lift with 2.0 A?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Compare the products of turns and current."
+        },
+        {
+          "kind": "solve",
+          "text": "First: $80 \\times 1.5 = 120$. Second: $120 \\times 2.0 = 240$."
+        },
+        {
+          "kind": "solve",
+          "text": "Twice as much, so $2 \\times 9 = 18$ clips."
+        },
+        {
+          "kind": "check",
+          "text": "Both the turns and the current went up, so it must lift more."
+        }
+      ],
+      "answer": "18 clips",
+      "commonSlip": "Comparing only the turns, which gives 13 or 14."
+    },
+    {
+      "title": "Finding a neutral point",
+      "situation": "A bar magnet lies on a table with its N pole pointing south. On its axis the magnet's field falls with the cube of the distance from its middle. At 12 cm it is 27 times as strong as the Earth's. Where is the neutral point?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the distance at which the magnet's field has fallen to a 27th of what it is at 12 cm."
+        },
+        {
+          "kind": "solve",
+          "text": "$27 = 3^3$. So the distance must be 3 times as large."
+        },
+        {
+          "kind": "solve",
+          "text": "$3 \\times 12 = 36$ cm from the middle."
+        },
+        {
+          "kind": "check",
+          "text": "With the N pointing south, the magnet's field beyond its ends points south as well, against the Earth's. So a neutral point lies there, one at each end."
+        }
+      ],
+      "answer": "36 cm from the middle, on the axis, beyond each end",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x22-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "em.magnetism",
+          "outcome": "o3",
+          "prompt": "How far from the middle of the magnet is the neutral point, in cm?",
+          "answer": {
+            "value": 36,
+            "unit": "cm",
+            "tolerance": 0.02
+          },
+          "check": "12*3",
+          "hints": [
+            "The field must fall to a 27th.",
+            "It falls with the cube of the distance.",
+            "$3^3 = 27$, so three times the distance.",
+            "36 cm."
+          ],
+          "solution": "$3 \\times 12 = 36$ cm."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x22-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "Which of these is attracted by a magnet?",
+      "options": [
+        {
+          "text": "A steel needle",
+          "correct": true,
+          "feedback": "Yes. Steel is mostly iron."
+        },
+        {
+          "text": "A copper wire",
+          "feedback": "Copper isn't magnetic.",
+          "misconception": "Magnets attract all metals."
+        },
+        {
+          "text": "A gold ring",
+          "feedback": "Gold isn't magnetic. So a magnet can unmask a fake one.",
+          "misconception": "Magnets attract all metals."
+        },
+        {
+          "text": "A foil dish",
+          "feedback": "It is made of aluminium.",
+          "misconception": "Magnets attract all metals."
+        }
+      ],
+      "hints": [
+        "Which metals are magnetic?",
+        "Iron, nickel and cobalt.",
+        "Which of the four contains one of them?",
+        "Steel is mostly iron."
+      ],
+      "solution": "The steel needle.",
+      "day": 1
+    },
+    {
+      "id": "g9-x22-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "A bar magnet is broken into 4 pieces. How many poles are there now, in all?",
+      "answer": {
+        "value": 8,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "4*2",
+      "hints": [
+        "What has each piece?",
+        "An N and an S.",
+        "$4 \\times 2$.",
+        "8 poles."
+      ],
+      "solution": "Each piece has two poles: $4 \\times 2 = 8$.",
+      "day": 1
+    },
+    {
+      "id": "g9-x22-p3",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "A nail is attracted by the north pole of a magnet, and by the south pole just as much. Explain why, and why this can't happen with a second magnet in place of the nail.",
+      "model": "The nail isn't a magnet at first. When it comes near the N pole, the tiny magnetic regions in it turn, and its near end becomes an S. Unlike poles attract. If I bring the S pole instead, the regions turn the other way, and the near end becomes an N. So it is attracted again. The magnetism is induced first, and always in such a way that the nearer pole is the unlike one. A second magnet has fixed poles. Its near end can't change, so one of the two poles pushes it away.",
+      "rubric": [
+        "Near a magnet the nail becomes a magnet itself: induced magnetism.",
+        "The near end always becomes the unlike pole.",
+        "Unlike poles attract, so both poles pull the nail.",
+        "A permanent magnet has fixed poles, so it is repelled by one of them."
+      ],
+      "hints": [
+        "What happens inside the nail when the N comes near?",
+        "Its regions line up, with an S towards the N.",
+        "And when the S comes near?",
+        "They line up the other way. So it is always attraction."
+      ],
+      "solution": "Induction makes the near end the unlike pole every time; a magnet's poles are fixed.",
+      "day": 1
+    },
+    {
+      "id": "g9-x22-p4",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "You make a compass from a sewing needle. Put the steps in order.",
+      "items": [
+        "Stroke the needle 30 times with one pole, always the same way",
+        "Test it: does it pick up a pin?",
+        "Lay it on a slice of cork",
+        "Float it on water in a plastic bowl",
+        "Wait until it stops, and mark the end that points north"
+      ],
+      "hints": [
+        "What is the needle before you stroke it?",
+        "Unmagnetised steel.",
+        "What must you check before you go on?",
+        "That it has become a magnet. Then cork, water, and wait."
+      ],
+      "solution": "Stroke, test, cork, water, mark.",
+      "day": 1
+    },
+    {
+      "id": "g9-x22-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "Three nails of 4.0 g each hang from a magnet, one below the other. What force does the magnet have to give to hold them, in N? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 0.118,
+        "unit": "N",
+        "tolerance": 0.02
+      },
+      "check": "3*0.004*9.8",
+      "hints": [
+        "What is the mass of all three?",
+        "12.0 g = 0.0120 kg.",
+        "Weight = $mg$.",
+        "$0.0120 \\times 9.8 = 0.12$ N."
+      ],
+      "solution": "$3 \\times 0.0040 \\times 9.8 = 0.12$ N.",
+      "day": 1
+    },
+    {
+      "id": "g9-x22-p6",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "The core of an electromagnet that has to let go at once is made of soft iron and not of steel. Why?",
+      "options": [
+        {
+          "text": "Soft iron loses its magnetism when the current stops",
+          "correct": true,
+          "feedback": "Yes. Steel would keep some and hold on to the load."
+        },
+        {
+          "text": "Soft iron is not so heavy, so the crane can lift more",
+          "feedback": "Both have nearly the same density."
+        },
+        {
+          "text": "Soft iron conducts the current better than steel does",
+          "feedback": "The current runs through the copper wire, not through the core."
+        },
+        {
+          "text": "Soft iron is attracted by one pole, steel by both poles",
+          "feedback": "Both are attracted by both poles."
+        }
+      ],
+      "hints": [
+        "What must happen when the current is switched off?",
+        "The magnetism must go.",
+        "Which of the two keeps its magnetism?",
+        "Steel. So it is no use here."
+      ],
+      "solution": "Soft iron is a magnet only as long as the current flows.",
+      "day": 1
+    },
+    {
+      "id": "g9-x22-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "Two poles pull each other with 0.90 N at a distance of 2.0 cm. The force falls with the square of the distance. At what distance is it 0.10 N, in cm?",
+      "answer": {
+        "value": 6,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "2*(0.9/0.1)^0.5",
+      "hints": [
+        "By what factor has the force fallen?",
+        "$0.90/0.10 = 9$.",
+        "$3^2 = 9$, so three times the distance.",
+        "$3 \\times 2.0 = 6.0$ cm."
+      ],
+      "solution": "$2.0 \\times \\sqrt{9} = 6.0$ cm.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x22-p8",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o2",
+      "prompt": "Farida describes the field lines of a bar magnet. Which line is wrong?",
+      "lines": [
+        "Outside the magnet they run from N to S.",
+        "They are closest together at the poles.",
+        "They show which way a compass needle points.",
+        "In the middle, where many lines meet, they cross each other."
+      ],
+      "wrong": 3,
+      "feedback": "Field lines never cross. At a crossing a compass would have to point in two directions at once.",
+      "hints": [
+        "Which way does a compass point at a place?",
+        "In one direction only.",
+        "What would it do where two lines cross?",
+        "It can't point both ways. So lines never cross."
+      ],
+      "solution": "Lines never cross.",
+      "day": 2
+    },
+    {
+      "id": "g9-x22-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o2",
+      "prompt": "In a drawing of a field, 12 lines pass through 3.0 cm at place A, and 4 lines through 2.0 cm at place B. How many times as strong is the field at A as at B?",
+      "answer": {
+        "value": 2,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(12/3)/(4/2)",
+      "hints": [
+        "Strength goes with the number of lines per centimetre.",
+        "A: 4 lines for each cm.",
+        "B: 2 lines for each cm.",
+        "$4/2 = 2$ times."
+      ],
+      "solution": "$4 \\div 2 = 2$ times as strong.",
+      "day": 2
+    },
+    {
+      "id": "g9-x22-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o3",
+      "prompt": "A compass needle points north. What does that tell you about the Earth?",
+      "options": [
+        {
+          "text": "Near its North Pole it has a magnetic south pole",
+          "correct": true,
+          "feedback": "Yes: it pulls the needle's N."
+        },
+        {
+          "text": "Near its North Pole it has a magnetic north pole",
+          "feedback": "It would push the needle's N away.",
+          "misconception": "The north pole of a compass points north, so there is a magnetic north pole up there."
+        },
+        {
+          "text": "At its North Pole there is a mountain of iron ore",
+          "feedback": "Compasses worked long before anyone looked, and there is only ice and sea."
+        },
+        {
+          "text": "Its gravity pulls the lighter end of needles north",
+          "feedback": "Gravity pulls down, not north."
+        }
+      ],
+      "hints": [
+        "Which pole attracts an N?",
+        "An S.",
+        "The needle's N is pulled north.",
+        "So a magnetic S is there."
+      ],
+      "solution": "A magnetic S lies in the Arctic.",
+      "day": 2
+    },
+    {
+      "id": "g9-x22-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o3",
+      "prompt": "At a certain place the compass points 2° east of true north. You want to walk exactly to the east. Which number of degrees must you read on the compass?",
+      "answer": {
+        "value": 88,
+        "unit": "°",
+        "tolerance": 0.02
+      },
+      "check": "90-2",
+      "hints": [
+        "True east is 90° from true north.",
+        "The compass counts from its own north.",
+        "Its north is 2° farther to the east.",
+        "$90° - 2° = 88°$."
+      ],
+      "solution": "$90 - 2 = 88°$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x22-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "em.magnetism",
+      "outcome": "o3",
+      "prompt": "A hiker doesn't know about these 2.0° and walks 5.0 km by the compass. How far from the place he wants to reach does he arrive, in m? (An arc of 360° has the length $2\\pi r$.)",
+      "answer": {
+        "value": 175,
+        "unit": "m",
+        "tolerance": 0.03
+      },
+      "check": "2*pi*5000*2/360",
+      "hints": [
+        "He goes along a line that is turned by 2.0°.",
+        "The error is an arc with a radius of 5000 m.",
+        "$2\\pi \\times 5000 \\times 2.0/360$.",
+        "175 m."
+      ],
+      "solution": "$2\\pi \\times 5000 \\times 2.0/360 = 175$ m.",
+      "day": 2
+    },
+    {
+      "id": "g9-x22-p13",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "em.magnetism",
+      "outcome": "o3",
+      "prompt": "A bar magnet lies on the table with its N pole pointing north. Explain why there are two places beside it where a compass needle doesn't know where to point. Where are they, and what would you see if you moved the magnet away?",
+      "model": "At every place the compass feels two fields: that of the Earth, which points north, and that of the magnet. Beside the middle of the magnet, its field lines run from N back to S. The N is at the north end, so there they point south, against the Earth's field. Close to the magnet its own field is stronger, far away the Earth's is. In between there is a distance at which both are equally strong. They cancel there: a neutral point. There is one to the east and one to the west of the magnet's middle. If I take the magnet away, only the Earth's field is left, and the needle points north again.",
+      "rubric": [
+        "Two fields act on the needle: the Earth's and the magnet's.",
+        "Beside the middle the magnet's field points south, against the Earth's.",
+        "At one distance the two are equal, so they cancel.",
+        "East and west of the middle; without the magnet the needle points north."
+      ],
+      "hints": [
+        "Which way does the Earth's field point?",
+        "North.",
+        "Which way do the magnet's lines run beside its middle, if N is in the north?",
+        "From N to S, so towards the south. The two are opposite."
+      ],
+      "solution": "The magnet's field beside its middle points south; where it equals the Earth's, the two cancel.",
+      "day": 2
+    },
+    {
+      "id": "g9-x22-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "em.magnetism",
+      "outcome": "o3",
+      "prompt": "On the axis of a magnet its field falls with the cube of the distance from the middle. At 10 cm it is 8.0 times as strong as the Earth's. How far from the middle is the neutral point, in cm?",
+      "answer": {
+        "value": 20,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "10*2",
+      "hints": [
+        "The magnet's field must fall to an eighth.",
+        "$2^3 = 8$.",
+        "So the distance doubles.",
+        "20 cm."
+      ],
+      "solution": "$8 = 2^3$, so $2 \\times 10 = 20$ cm.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x22-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "In the model, use 100 turns and the soft iron core. How many clips are lifted with 1 A?",
+      "answer": {
+        "value": 5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "5",
+      "hints": [
+        "Set the current to 1 A.",
+        "Read the number of clips.",
+        "With 2 A it was 10.",
+        "5: half the current, half the clips."
+      ],
+      "solution": "5 clips: half the current, half the strength.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x22-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "Now take only 40 turns. Which current lifts 6 clips, in A?",
+      "answer": {
+        "value": 3,
+        "unit": "A",
+        "tolerance": 0.02
+      },
+      "check": "3",
+      "hints": [
+        "Turns × current decides.",
+        "100 turns with 1 A lifted 5, so 120 lifts 6.",
+        "$120/40$.",
+        "3 A."
+      ],
+      "solution": "$40 \\times 3 = 120$, and this lifts 6 clips.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x22-p17",
+      "type": "multi",
+      "prompt": "Three cores were tested in the same coil, with 100 turns and 2 A. Then the current was switched off.",
+      "table": {
+        "columns": [
+          [
+            "Core",
+            ""
+          ],
+          [
+            "Clips, current on",
+            ""
+          ],
+          [
+            "Clips, current off",
+            ""
+          ]
+        ],
+        "rows": [
+          [
+            "Air",
+            0,
+            0
+          ],
+          [
+            "Soft iron",
+            10,
+            0
+          ],
+          [
+            "Steel",
+            7,
+            4
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x22-p17a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "em.electromagnets",
+          "outcome": "o4",
+          "prompt": "With the soft iron core, how many clips fell off when the current was switched off?",
+          "answer": {
+            "value": 10,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "10-0",
+          "hints": [
+            "Look at both columns for soft iron.",
+            "10 before, 0 after.",
+            "$10 - 0$.",
+            "10."
+          ],
+          "solution": "All 10 fell off."
+        },
+        {
+          "id": "g9-x22-p17b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "em.electromagnets",
+          "outcome": "o4",
+          "prompt": "You want to make a permanent magnet out of a rod. Which rod do you choose, and what do you do?",
+          "options": [
+            {
+              "text": "The steel rod: put it into the coil, switch on, switch off, take it out",
+              "correct": true,
+              "feedback": "Yes. It keeps some of its magnetism, as the last column shows."
+            },
+            {
+              "text": "The soft iron rod: it holds more clips, so it is the best magnet",
+              "feedback": "Only as long as the current runs. After that it holds none."
+            },
+            {
+              "text": "No rod at all: an air core never loses any of its magnetism",
+              "feedback": "It never had any to lose."
+            },
+            {
+              "text": "The steel rod: leave it in the coil and never switch off",
+              "feedback": "That would be an electromagnet with a steel core."
+            }
+          ],
+          "hints": [
+            "Permanent means: without the current.",
+            "Look at the last column.",
+            "Which core still holds clips?",
+            "Steel."
+          ],
+          "solution": "Steel keeps its magnetism."
+        }
+      ]
+    },
+    {
+      "id": "g9-x22-p18",
+      "type": "sketch",
+      "difficulty": 1,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "The current stays the same. Which graph shows the number of clips against the number of turns, as long as the iron isn't full?",
+      "axes": "clips (up) against turns (across)",
+      "shapes": [
+        "rising-line",
+        "flat",
+        "falling-curve",
+        "hump"
+      ],
+      "answer": "rising-line",
+      "feedback": "Correct. Each turn adds its own field.",
+      "shapeFeedback": {
+        "flat": "Then the number of turns would make no difference.",
+        "falling-curve": "More turns make it stronger, not weaker.",
+        "hump": "Adding turns doesn't make it weaker again if the current stays the same."
+      },
+      "hints": [
+        "Each turn makes a field.",
+        "What do the fields of many turns do?",
+        "They add up.",
+        "Twice the turns, twice the clips: a straight line."
+      ],
+      "solution": "Clips go up in proportion to the turns.",
+      "day": 3
+    },
+    {
+      "id": "g9-x22-p19",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "A scrapyard magnet holds a steel block of 1200 kg. What force does it need at least, in kN? ($g = 9.8$ m/s²)",
+      "answer": {
+        "value": 11.8,
+        "unit": "kN",
+        "tolerance": 0.02
+      },
+      "check": "1200*9.8/1000",
+      "hints": [
+        "It must carry the weight.",
+        "$W = mg$.",
+        "$1200 \\times 9.8 = 11\\,760$ N.",
+        "11.8 kN."
+      ],
+      "solution": "$1200 \\times 9.8 = 11.8$ kN.",
+      "day": 3
+    },
+    {
+      "id": "g9-x22-p20",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "An electromagnet needs 240 ampere-turns (current × number of turns). The current is 3.0 A. How many turns must it have?",
+      "answer": {
+        "value": 80,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "240/3",
+      "hints": [
+        "Current × turns = 240.",
+        "$240/3.0$.",
+        "80.",
+        "80 turns."
+      ],
+      "solution": "$240/3.0 = 80$ turns.",
+      "day": 3
+    },
+    {
+      "id": "g9-x22-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "You wind 120 turns of thin wire on a nail 6.0 mm thick. One metre of the wire has 0.50 Ω. What current does a 1.5 V cell send through the coil, in A, if nothing else matters?",
+      "answer": {
+        "value": 1.33,
+        "unit": "A",
+        "tolerance": 0.03
+      },
+      "check": "1.5/(120*pi*0.006*0.5)",
+      "hints": [
+        "Length of one turn: $\\pi d = 18.8$ mm.",
+        "120 turns: 2.26 m.",
+        "Resistance: $2.26 \\times 0.50 = 1.13$ Ω.",
+        "$1.5/1.13 = 1.3$ A."
+      ],
+      "solution": "Length 2.26 m, resistance 1.13 Ω, so $1.5/1.13 = 1.3$ A.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x22-p22",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "Use your own table: find the gradient of the line of clips (up) against turns (across), through the origin.",
+      "answer": {
+        "value": 0.2327,
+        "unit": "",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the average number of clips on the vertical axis.",
+        "Draw the best line through the origin.",
+        "Gradient = clips ÷ turns.",
+        "The gradient is {value} clips for each turn."
+      ],
+      "solution": "From the data, the gradient is {value} clips for each turn.",
+      "day": 4
+    },
+    {
+      "id": "g9-x22-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "You can only count whole clips, so a count is uncertain by about 1 clip. What is that in per cent for a count of 12 clips?",
+      "answer": {
+        "value": 8.33,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "100/12",
+      "hints": [
+        "Uncertainty ÷ value.",
+        "$1/12$.",
+        "0.083.",
+        "8%. For a count of 2 clips it is 50%!"
+      ],
+      "solution": "$1/12 = 8\\%$.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x22-p24",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "A nail magnet lifts 0.24 clips for each turn. How many turns are needed for 18 clips?",
+      "answer": {
+        "value": 75,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "18/0.24",
+      "hints": [
+        "Clips ÷ clips for each turn.",
+        "$18/0.24$.",
+        "75.",
+        "75 turns."
+      ],
+      "solution": "$18/0.24 = 75$ turns.",
+      "day": 4
+    },
+    {
+      "id": "g9-x22-p25",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "You turn the cell round, so that the current runs the other way. What happens to the nail magnet?",
+      "options": [
+        {
+          "text": "Its N and S change places, and it still lifts the clips",
+          "correct": true,
+          "feedback": "Yes. The clips are attracted by either pole."
+        },
+        {
+          "text": "Its N and S change places, and it pushes the clips away",
+          "feedback": "Plain steel is never pushed away."
+        },
+        {
+          "text": "Nothing at all, as a coil has no north or south pole",
+          "feedback": "It has both. A compass shows them."
+        },
+        {
+          "text": "It stops working, as the current now flows out of it",
+          "feedback": "Current flows through it either way."
+        }
+      ],
+      "hints": [
+        "What decides which end is N?",
+        "The direction of the current.",
+        "Are clips magnets?",
+        "No. So both poles attract them."
+      ],
+      "solution": "The poles swap; clips are attracted all the same.",
+      "day": 4
+    },
+    {
+      "id": "g9-x22-p26",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "In an electric bell a coil pulls a springy strip of iron with a hammer on it. The current runs through this strip and a contact that it touches only when it is at rest. Explain why the hammer strikes again and again.",
+      "model": "When the button is pressed, a current runs through the coil and the contact. The coil becomes a magnet and pulls the iron strip, so the hammer strikes the bell. But by moving, the strip leaves the contact, and this breaks the circuit. The coil has a soft iron core, so it loses its magnetism at once. The spring brings the strip back, it touches the contact again, and the current flows again. So the whole thing repeats many times each second, as long as someone presses the button.",
+      "rubric": [
+        "The current makes the coil a magnet, which pulls the strip: the hammer strikes.",
+        "Moving, the strip breaks the circuit at the contact.",
+        "Without current the magnetism is gone, and the spring pulls the strip back.",
+        "The circuit closes again, and it all repeats."
+      ],
+      "hints": [
+        "What does the coil do when the current flows?",
+        "It pulls the strip.",
+        "What happens at the contact then?",
+        "It opens. The magnet lets go, and the strip springs back and closes it again."
+      ],
+      "solution": "The strip switches off its own magnet and springs back, again and again.",
+      "day": 4
+    },
+    {
+      "id": "g9-x22-p27",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "With 30 turns a nail lifts 7, 6 and 8 clips in three tries. What is the average?",
+      "answer": {
+        "value": 7,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(7+6+8)/3",
+      "hints": [
+        "Add them.",
+        "21.",
+        "$21/3$.",
+        "7 clips."
+      ],
+      "solution": "$21/3 = 7$.",
+      "day": 4
+    },
+    {
+      "id": "g9-x22-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "A nail with 50 turns and 1.0 A lifts 12 clips of 0.40 g. The mass it can lift goes with turns × current. How many hundred turns would be needed to lift 1.0 kg with 5.0 A, if the iron could take it?",
+      "answer": {
+        "value": 20.8,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1000/(12*0.4)*50/5/100",
+      "hints": [
+        "12 clips are 4.8 g, with 50 ampere-turns.",
+        "1.0 kg is $1000/4.8 = 208$ times as much.",
+        "$208 \\times 50 = 10\\,400$ ampere-turns.",
+        "$10\\,400/5.0 = 2080$ turns, or 21 hundred."
+      ],
+      "solution": "$208 \\times 50/5.0 = 2080$ turns, about 21 hundred.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x22-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "em.magnetism",
+      "outcome": "o1",
+      "prompt": "Two bars push each other away. What do you know?",
+      "options": [
+        {
+          "text": "Both are magnets",
+          "correct": true,
+          "feedback": "Yes. Only like poles repel."
+        },
+        {
+          "text": "At least one is a magnet",
+          "feedback": "That would be right if they attracted each other."
+        },
+        {
+          "text": "Both are of plain iron",
+          "feedback": "Plain iron is never pushed away."
+        },
+        {
+          "text": "One is iron, one copper",
+          "feedback": "Copper isn't moved at all.",
+          "misconception": "Magnets attract all metals."
+        }
+      ],
+      "hints": [
+        "What can repel?",
+        "Like poles.",
+        "Has a piece of plain iron fixed poles?",
+        "No. So both must be magnets."
+      ],
+      "solution": "Repulsion proves two magnets."
+    },
+    {
+      "id": "g9-x22-e2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o2",
+      "prompt": "The picture shows field lines. Where is the field strongest?",
+      "options": [
+        {
+          "text": "At A",
+          "correct": true,
+          "feedback": "Yes. There the lines are closest together."
+        },
+        {
+          "text": "At B",
+          "feedback": "Here the lines are farther apart than at A."
+        },
+        {
+          "text": "At C",
+          "feedback": "Here they are farthest apart."
+        },
+        {
+          "text": "The same everywhere",
+          "feedback": "Only parallel, evenly spaced lines mean that."
+        }
+      ],
+      "hints": [
+        "What shows the strength in a drawing?",
+        "How close the lines are.",
+        "Compare the spaces at A, B and C.",
+        "They are smallest at A."
+      ],
+      "solution": "At A, where the lines are closest.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                10,
+                51
+              ],
+              [
+                90,
+                51
+              ],
+              [
+                330,
+                21
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                10,
+                58
+              ],
+              [
+                90,
+                58
+              ],
+              [
+                330,
+                43
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                10,
+                65
+              ],
+              [
+                90,
+                65
+              ],
+              [
+                330,
+                65
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                10,
+                72
+              ],
+              [
+                90,
+                72
+              ],
+              [
+                330,
+                87
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                10,
+                79
+              ],
+              [
+                90,
+                79
+              ],
+              [
+                330,
+                109
+              ]
+            ],
+            "c": 3,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                50,
+                51
+              ],
+              [
+                56,
+                51
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                50,
+                58
+              ],
+              [
+                56,
+                58
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                50,
+                65
+              ],
+              [
+                56,
+                65
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                50,
+                72
+              ],
+              [
+                56,
+                72
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                50,
+                79
+              ],
+              [
+                56,
+                79
+              ]
+            ],
+            "c": 3,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                40,
+                18
+              ],
+              [
+                40,
+                112
+              ]
+            ],
+            "c": 2,
+            "w": 1.2,
+            "dash": true
+          },
+          {
+            "text": "A",
+            "at": [
+              40,
+              2
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                180,
+                18
+              ],
+              [
+                180,
+                112
+              ]
+            ],
+            "c": 2,
+            "w": 1.2,
+            "dash": true
+          },
+          {
+            "text": "B",
+            "at": [
+              180,
+              2
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                310,
+                18
+              ],
+              [
+                310,
+                112
+              ]
+            ],
+            "c": 2,
+            "w": 1.2,
+            "dash": true
+          },
+          {
+            "text": "C",
+            "at": [
+              310,
+              2
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Five field lines that are close together at A, farther apart at B and farthest apart at C.",
+        "w": 360,
+        "h": 150
+      }
+    },
+    {
+      "id": "g9-x22-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "em.magnetism",
+      "outcome": "o3",
+      "prompt": "What is a neutral point near a bar magnet?",
+      "options": [
+        {
+          "text": "A place where the magnet's field and the Earth's cancel",
+          "correct": true,
+          "feedback": "Yes: equally strong and opposite."
+        },
+        {
+          "text": "The middle of the magnet, where N and S meet",
+          "feedback": "The field outside the middle isn't zero there."
+        },
+        {
+          "text": "A place on a pole where the field lines all begin",
+          "feedback": "There the field is strongest."
+        },
+        {
+          "text": "A spot in the iron that has lost its magnetism",
+          "feedback": "It lies in the space round the magnet, not in the iron."
+        }
+      ],
+      "hints": [
+        "Which two fields are there?",
+        "The magnet's and the Earth's.",
+        "What must they be like to give zero?",
+        "Equal and opposite."
+      ],
+      "solution": "Where the two fields cancel."
+    },
+    {
+      "id": "g9-x22-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "em.electromagnets",
+      "outcome": "o4",
+      "prompt": "An electromagnet with 60 turns and 2.5 A lifts 15 clips. How many does it lift with 100 turns and 1.0 A?",
+      "answer": {
+        "value": 10,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "15*100/(60*2.5)",
+      "hints": [
+        "Compare turns × current.",
+        "$60 \\times 2.5 = 150$, and $100 \\times 1.0 = 100$.",
+        "$15 \\times 100/150$.",
+        "10 clips."
+      ],
+      "solution": "$15 \\times 100/150 = 10$ clips."
+    }
+  ],
+  "prediction": {
+    "control": "turns",
+    "setup": "A coil of 60 turns is wound on a rod of soft iron. With a current of 2 A it lifts 6 paper clips. You wind on another 60 turns, so that there are 120. The current stays 2 A.",
+    "explain": "It lifts 12 clips. Every turn makes its own small field, and all of them point the same way through the iron. Twice as many turns give twice the field. The current was kept the same: that needs a little more voltage, because the longer wire has more resistance.",
+    "look": "The coil, the core and the clips are in the middle. The field lines get denser as the magnet gets stronger. Try steel and air as cores too, and then switch off by setting the current to 0.",
+    "caption": "Every turn adds its field: twice the turns, twice the strength.",
+    "from": 60,
+    "to": 120,
+    "more": [
+      {
+        "sim": "bfield",
+        "text": "Look at the field of one magnet, of two, and of a magnet with the Earth."
+      },
+      {
+        "sim": "induction",
+        "text": "Move a magnet in a coil, and you get a current."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How does the strength of an electromagnet depend on the number of its turns?",
+    "independent": "Number of turns: 10, 20, 30, 40 and 50",
+    "dependent": "Number of paper clips lifted",
+    "controlled": [
+      "The same iron nail, 8 to 10 cm long",
+      "The same fresh 1.5 V cell and the same length of wire, unwound or not",
+      "The same steel paper clips, picked from the same heap"
+    ],
+    "method": [
+      "Take 2 m of thin covered wire. Leave 20 cm free, then wind 10 turns tightly on the nail, all in the same direction.",
+      "Dip the tip of the nail into a heap of clips.",
+      "Touch the two bare ends of the wire to the cell for 3 seconds, lift, and count the clips.",
+      "Let go at once, or wire and cell get hot. Do it three times.",
+      "Wind on 10 more turns, and so on up to 50. Use the whole wire every time, so that the current stays the same."
+    ],
+    "safety": "Use one 1.5 V cell only, never the mains or a phone battery. Connect it for 3 seconds at a time: the wire can get hot enough to burn.",
+    "columns": [
+      {
+        "name": "Number of turns",
+        "unit": ""
+      },
+      {
+        "name": "Clips lifted (average of 3)",
+        "unit": ""
+      }
+    ],
+    "analysis": "Plot the clips against the turns. Do the points lie on a line through the origin? Each count is uncertain by about one clip, so draw a short upright line of ±1 through every point. Does your straight line pass through all of them? Why is the first point the least certain, in per cent?",
+    "sample": [
+      [
+        10,
+        2
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        30,
+        7
+      ],
+      [
+        40,
+        9
+      ],
+      [
+        50,
+        12
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        170
+      ],
+      "items": [
+        {
+          "box": [
+            80,
+            104,
+            160,
+            12
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            74,
+            98,
+            8,
+            24
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              110,
+              98
+            ],
+            [
+              116,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              121,
+              98
+            ],
+            [
+              127,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              132,
+              98
+            ],
+            [
+              138,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              143,
+              98
+            ],
+            [
+              149,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              154,
+              98
+            ],
+            [
+              160,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              165,
+              98
+            ],
+            [
+              171,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              176,
+              98
+            ],
+            [
+              182,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              187,
+              98
+            ],
+            [
+              193,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              198,
+              98
+            ],
+            [
+              204,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              209,
+              98
+            ],
+            [
+              215,
+              122
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              110,
+              98
+            ],
+            [
+              142,
+              76
+            ],
+            [
+              142,
+              46
+            ],
+            [
+              132,
+              46
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              215,
+              122
+            ],
+            [
+              216,
+              142
+            ],
+            [
+              56,
+              142
+            ],
+            [
+              56,
+              46
+            ],
+            [
+              66,
+              46
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "box": [
+            66,
+            36,
+            66,
+            20
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "1.5 V",
+          "at": [
+            99,
+            41
+          ],
+          "c": 1
+        },
+        {
+          "ellipse": [
+            238,
+            92,
+            4,
+            9
+          ],
+          "c": 3,
+          "w": 2.5
+        },
+        {
+          "ellipse": [
+            245,
+            75,
+            4,
+            9
+          ],
+          "c": 3,
+          "w": 2.5
+        },
+        {
+          "ellipse": [
+            238,
+            58,
+            4,
+            9
+          ],
+          "c": 3,
+          "w": 2.5
+        },
+        {
+          "ellipse": [
+            245,
+            41,
+            4,
+            9
+          ],
+          "c": 3,
+          "w": 2.5
+        },
+        {
+          "ellipse": [
+            206,
+            14,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            229,
+            19,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            252,
+            24,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            275,
+            14,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            298,
+            19,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            221,
+            24,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            244,
+            14,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            267,
+            19,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "ellipse": [
+            290,
+            24,
+            9,
+            4
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "10 turns, then 20 ...",
+          "at": [
+            290,
+            126
+          ],
+          "c": 2
+        },
+        {
+          "text": "clips",
+          "at": [
+            290,
+            60
+          ],
+          "c": 3
+        },
+        {
+          "text": "3 s only",
+          "at": [
+            99,
+            18
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A nail with a coil of ten turns, joined to a 1.5 volt cell. Paper clips hang from its tip, and more lie below.",
+      "w": 370,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Pole",
+      "An end of a magnet, N or S, where its force is strongest."
+    ],
+    [
+      "Induced magnetism",
+      "Magnetism that a piece of iron has only because a magnet is near."
+    ],
+    [
+      "Soft iron",
+      "Nearly pure iron. It is easily magnetised and loses its magnetism at once."
+    ],
+    [
+      "Magnetic field",
+      "The region round a magnet or a current in which magnets feel a force."
+    ],
+    [
+      "Neutral point",
+      "A place where two magnetic fields cancel."
+    ],
+    [
+      "Electromagnet",
+      "A coil with a core that is a magnet only while a current flows."
+    ]
+  ],
+  "judge": {
+    "situation": "A school collects cans. Some are made of steel, some of aluminium, and they have to be sorted.",
+    "a": "Rohan: “A magnet won't help. Both are metal, so it will pick up everything.”",
+    "b": "Sneha: “It will pick up the steel ones only. Aluminium isn't magnetic.”",
+    "better": "b",
+    "why": "Sneha is right. Among the common metals only iron, and steel made from it, is attracted, besides nickel and cobalt. Recycling plants do exactly this. A large electromagnet hangs over a moving belt and pulls out the steel cans. Then the current is switched off, and they fall into their own box. An ordinary magnet would do the first half of the job, but one would have to scrape the cans off.",
+    "misconception": "Magnets attract all metals."
+  },
+  "puzzle": {
+    "question": "You get two iron bars that look exactly alike. One of them is a magnet, the other isn't. You have nothing else: no string, no compass, no nails. How can you find out which is which?",
+    "approach": "Hold one bar level and touch its **middle** with the end of the other, like a letter T. A magnet is strongest at its ends, and in the middle it has almost no pull. If the bar in your hand sticks to the middle of the other, then the one in your hand is the magnet: its end pulls on plain iron everywhere. If it doesn't stick, the one in your hand is the plain iron, and you are touching the weak middle of the magnet. Touching end to end tells you nothing, because they attract each other in both cases.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        140
+      ],
+      "items": [
+        {
+          "box": [
+            30,
+            88,
+            120,
+            22
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            79,
+            24,
+            22,
+            62
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            200,
+            88,
+            120,
+            22
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            249,
+            24,
+            22,
+            62
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "in your hand",
+          "at": [
+            90,
+            6
+          ],
+          "c": 3
+        },
+        {
+          "text": "in your hand",
+          "at": [
+            260,
+            6
+          ],
+          "c": 3
+        },
+        {
+          "text": "sticks",
+          "at": [
+            90,
+            118
+          ],
+          "c": 1
+        },
+        {
+          "text": "falls off",
+          "at": [
+            260,
+            118
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "Two bars held like a letter T. On the left the upright bar sticks to the middle of the other. On the right it falls off.",
+      "w": 370,
+      "h": 160
+    }
+  },
+  "talk": {
+    "ask": "Does a magnet attract every metal?",
+    "listen": "No. Only iron, most steels, nickel and cobalt. Try a steel can and an aluminium one: that is how recycling plants sort them."
+  },
+  "toolkit": {
+    "skill": "Errors and uncertainty",
+    "text": "Every reading is a little uncertain. When you count, a clip that hangs by a hair may or may not count, so allow ±1. Compare the uncertainty with the value: 1 clip in 12 is 8%, 1 in 2 is 50%. So small readings are the least certain. If two results differ by less than their uncertainty, you can't say that they are different."
+  }
+}

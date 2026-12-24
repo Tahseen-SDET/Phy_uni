@@ -1,7 +1,8 @@
-// Locked-in predictions for the 65 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 83 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
+import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
 // Two forces A and B at an angle: the size of their resultant.
 const resultant = p => sqrt(p.a * p.a + p.b * p.b + 2 * p.a * p.b * cos(rad(p.angle)));
@@ -100,6 +101,25 @@ export const MODELS = {
   convection: { control: 'power', output: 'Temperature rise at the bottom in 2 minutes', unit: '°C', f: p => p.bottom ? p.power * 120 / (p.mass * 4200) : 0 },
   greenhouse: { control: 'trap', output: 'Average temperature at the ground', unit: '°C', f: p => Math.pow(lit(p) / 5.67e-8, 0.25) - 273 },
   cans: { control: 'emit', output: 'Temperature of the water after 20 minutes', unit: '°C', f: cooled },
+  // The rest of Phase 7 (X13 to X24): the formulas are in phys7.js, which the drawings use as well.
+  sankey: { control: 'lamp', output: 'Fuel energy needed for the light', unit: 'J', f: p => chain(p).fuel },
+  grid: { control: 'store', output: 'Share of the day’s energy that needs no fuel', unit: '%', f: p => gridDay(p).share },
+  slinky: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
+  spectrum: { control: 'lf', output: 'Time the waves take', unit: 's', f: lightTime },
+  mirror: { control: 'dist', output: 'Height of yourself that you can see', unit: 'm', f: seen },
+  twomirrors: { control: 'angle', output: 'Number of images', unit: '', f: p => imagesOf(p).length },
+  bench: { control: 'object', output: 'Size of the image', unit: 'cm', f: p => benchImage(p).size },
+  rubbing: { control: 'rubs', output: 'Charge of the rod and the cloth together', unit: 'nC', f: p => rubbed(p) - rubbed(p) },
+  efield: { control: 'gap', output: 'Field half-way between them', unit: 'kN/C', f: p => Math.abs(midField(p)) },
+  kit: { control: 'meter', output: 'Reading of the ammeter', unit: 'A', f: p => kitOf(p).meter },
+  wire: { control: 'dia', output: 'Resistance of the wire', unit: 'Ω', f: wireR },
+  electro: { control: 'turns', output: 'Number of paper clips it holds', unit: 'clips', f: clips },
+  bfield: { control: 'strength', output: 'Distance of the neutral points from the magnet', unit: 'cm', f: neutralAt },
+  seasons: { control: 'tilt', output: 'Hours of daylight', unit: 'h', f: p => daylight(p) },
+  moon: { control: 'day', output: 'Part of the Moon’s face that is lit', unit: '%', f: litPart },
+  planets: { control: 'r', output: 'Average speed on the orbit', unit: 'km/s', f: p => orbitSpeed(p.r) },
+  starlife: { control: 'mass', output: 'Time it shines steadily', unit: 'billion years', f: p => starYears(p.mass) },
+  redshift: { control: 'dist', output: 'Speed at which the galaxy moves away', unit: 'km/s', f: runsAway },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -243,6 +263,18 @@ export const OUTPUTS = {
   convection: { top: O('temperature rise at the top in 2 minutes', '°C', p => p.power * 120 / (p.mass * 4200) * (p.bottom ? 1 : 5)) },
   greenhouse: { back: O('infrared that the air sends back to each square metre', 'W', p => p.trap / 200 * lit(p)), kept: O('sunlight that each square metre of the Earth takes in', 'W', p => 340 * p.sun / 100 * (1 - p.reflect / 100)) },
   cans: { ir: O('infrared energy the can loses each second at the start', 'J', p => ir(p, p.start)) },
+  sankey: { all: O('efficiency from fuel to light', '%', p => chain(p).all), waste: O('energy wasted on the way', 'J', p => chain(p).fuel - p.light), lampwaste: O('energy wasted in the lamp', 'J', p => chain(p).lost[2]) },
+  grid: { evening: O('power from fuel at 8 pm', 'GW', p => gridDay(p).evening), spare: O('energy that can be neither used nor stored', 'GWh', p => gridDay(p).spare) },
+  slinky: { period: O('time for one wave to pass', 's', p => 1 / p.freq), v: O('speed of the wave', 'm/s', p => p.speed) },
+  spectrum: { wave: O('wavelength', 'm', waveOf) },
+  mirror: { part: O('part of yourself that you can see', '%', p => 100 * seen(p) / p.tall), apart: O('distance between you and your image', 'm', p => 2 * p.dist) },
+  bench: { at: O('distance of the image', 'cm', p => Math.abs(benchImage(p).at)), times: O('magnification', '', p => benchImage(p).size / 4) },
+  rubbing: { rod: O('charge on the rod', 'nC', rubbed), cloth: O('charge on the cloth', 'nC', p => -rubbed(p)), many: O('number of electrons moved, in million millions', '', electrons) },
+  kit: { volts: O('reading of the voltmeter', 'V', p => kitOf(p).each), power: O('power of each part', 'W', p => kitOf(p).power), ohms: O('resistance of each part, V ÷ I', 'Ω', p => { const k = kitOf(p); return k.I ? k.each / k.I : Infinity; }) },
+  wire: { amps: O('current with 3 V across it', 'A', p => 3 / wireR(p)) },
+  seasons: { noon: O('height of the Sun at noon', '°', noonSun) },
+  planets: { year: O('time for one orbit', 'years', p => orbitYears(p.r)) },
+  redshift: { line: O('wavelength of the 656 nm line when it arrives', 'nm', p => shifted(p, 656)), age: O('age of the Universe from 1 ÷ H₀', 'billion years', p => hubbleAge(p.hubble)) },
   circuit: { power: O('power transferred in the resistor', 'W', p => p.closed ? p.voltage * p.voltage / p.resistance : 0) }
 };
 const lcFirst = s => s.charAt(0).toLowerCase() + s.slice(1);

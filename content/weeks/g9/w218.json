@@ -1,0 +1,3079 @@
+{
+  "id": "g9-x18",
+  "year": "g9",
+  "week": 218,
+  "title": "Spherical mirrors",
+  "unit": "Light",
+  "code": "X18",
+  "sim": "bench",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "opt.mirrors"
+  ],
+  "prerequisites": [
+    "opt.reflection",
+    "math.algebra"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can name the pole, the axis, the centre of curvature and the focus of a curved mirror, and use $f = R/2$."
+    },
+    {
+      "id": "o2",
+      "text": "I can draw a ray diagram for a concave mirror, and say what the image is like for each place of the object."
+    },
+    {
+      "id": "o3",
+      "text": "I can say what a convex mirror shows, and choose the right mirror for a job."
+    },
+    {
+      "id": "o4",
+      "text": "I can use the mirror formula and the magnification, with signs."
+    }
+  ],
+  "hook": {
+    "question": "Look into the hollow side of a shiny spoon: you are upside down. Now bring the tip of your finger closer and closer to it. When it almost touches, the finger is suddenly the right way up, and huge. Same spoon, same finger. What has changed?",
+    "reveal": "The distance, and with it the kind of image. When the finger is far away, the hollow mirror brings its light together again in front of the spoon: a **real** image, upside down and small. When it is closer than a certain point, the **focus**, the reflected rays never meet. They only seem to come from behind the spoon. That is a **virtual** image, upright and large. At the focus one kind changes into the other.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "ellipse": [
+            70,
+            78,
+            40,
+            54
+          ],
+          "c": 4,
+          "w": 3,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              70,
+              24
+            ],
+            [
+              70,
+              2
+            ]
+          ],
+          "c": 4,
+          "w": 7
+        },
+        {
+          "ellipse": [
+            230,
+            78,
+            40,
+            54
+          ],
+          "c": 4,
+          "w": 3,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              230,
+              24
+            ],
+            [
+              230,
+              2
+            ]
+          ],
+          "c": 4,
+          "w": 7
+        },
+        {
+          "area": [
+            [
+              62,
+              98
+            ],
+            [
+              62,
+              72
+            ],
+            [
+              70,
+              62
+            ],
+            [
+              78,
+              72
+            ],
+            [
+              78,
+              98
+            ]
+          ],
+          "c": 3
+        },
+        {
+          "area": [
+            [
+              208,
+              44
+            ],
+            [
+              208,
+              92
+            ],
+            [
+              230,
+              116
+            ],
+            [
+              252,
+              92
+            ],
+            [
+              252,
+              44
+            ]
+          ],
+          "c": 2
+        },
+        {
+          "text": "far",
+          "at": [
+            120,
+            78
+          ],
+          "c": 3,
+          "anchor": "start"
+        },
+        {
+          "text": "close",
+          "at": [
+            280,
+            78
+          ],
+          "c": 2,
+          "anchor": "start"
+        }
+      ],
+      "alt": "The hollow side of a spoon, twice. A finger far away shows small and upside down. A finger very close shows large and upright.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "coreIdea": "A **concave** mirror is hollow and brings parallel light together at its **focus** F, half-way to the centre of curvature: $f = R/2$. A **convex** mirror bulges out and spreads light, as if it came from a focus behind it. Two rays are enough to find an image: the ray parallel to the axis goes through F, and the ray to the pole leaves at the same angle. A concave mirror gives a real, upside-down image when the object is beyond F, and a virtual, upright, larger one when it is nearer. A convex mirror always gives a small, upright, virtual one.",
+  "explanation": [
+    "Concave: hollow, gathers light at F. Convex: bulges out, spreads light as if from F behind it. $f = R/2$.",
+    "Known rays: parallel → through F; through F → parallel; through C → straight back; to P → same angle.",
+    "Concave, object beyond F: real and upside down. Nearer than F: virtual, upright, larger.",
+    "Convex: always virtual, upright, smaller, but with a wide view.",
+    "Signs: in front of the mirror is negative. $u$ is always negative."
+  ],
+  "keyEquations": [
+    {
+      "tex": "f = \\dfrac{R}{2}",
+      "meaning": "The focal length is half the radius of curvature."
+    },
+    {
+      "tex": "\\dfrac{1}{v} + \\dfrac{1}{u} = \\dfrac{1}{f}",
+      "meaning": "The mirror formula, with distances in front of the mirror negative."
+    },
+    {
+      "tex": "m = -\\dfrac{v}{u}",
+      "meaning": "Magnification: image height ÷ object height. Negative means upside down."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A concave mirror always makes its image at the focus.",
+      "whyWrong": "Only light that comes in parallel, from something very far away, meets at the focus. For a near object the image lies farther out, or behind the mirror."
+    },
+    {
+      "id": "m2",
+      "claim": "A concave mirror always makes things look larger.",
+      "whyWrong": "It does so only when the object is nearer than C. A hollow mirror shows a far-off tree tiny and upside down."
+    },
+    {
+      "id": "m3",
+      "claim": "If you cover half of a mirror, half of the image is gone.",
+      "whyWrong": "Every part of the mirror gets light from every part of the object and makes the whole image. If you cover half, the image is complete, but dimmer."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "The parts of a curved mirror",
+      "text": "Cut a piece out of a shiny hollow ball. If the inside shines, it is a **concave** mirror; if the outside, a **convex** one. The middle of the mirror is the **pole** P. The centre of the ball is the **centre of curvature** C, and its radius is $R$. The line through C and P is the **principal axis**. Light that comes in parallel to the axis is brought together by a concave mirror at one point, the **principal focus** F. It lies half-way between P and C, so the **focal length** is $f = R/2$. That holds if the mirror is only a small part of the ball.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                14,
+                84
+              ],
+              [
+                330,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "arc": [
+              [
+                112,
+                84
+              ],
+              -21,
+              21,
+              200
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                30,
+                134
+              ],
+              [
+                184.33600000000004,
+                134.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                184.33600000000004,
+                134.0
+              ],
+              [
+                305.6,
+                134
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                305.6,
+                134
+              ],
+              [
+                224.06400000000002,
+                90.43199999999999
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                224.06400000000002,
+                90.43199999999999
+              ],
+              [
+                160,
+                56.2
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                30,
+                34
+              ],
+              [
+                184.33600000000004,
+                34.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                184.33600000000004,
+                34.0
+              ],
+              [
+                305.6,
+                34
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                305.6,
+                34
+              ],
+              [
+                224.06400000000002,
+                77.56800000000001
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                224.06400000000002,
+                77.56800000000001
+              ],
+              [
+                160,
+                111.8
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "dot": [
+              212,
+              84
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              112,
+              84
+            ],
+            "c": 3,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              312,
+              84
+            ],
+            "c": 4,
+            "r": 4.5
+          },
+          {
+            "text": "F",
+            "at": [
+              212,
+              58
+            ],
+            "c": 2
+          },
+          {
+            "text": "C",
+            "at": [
+              112,
+              60
+            ],
+            "c": 3
+          },
+          {
+            "text": "P",
+            "at": [
+              326,
+              90
+            ],
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                262.0,
+                8.0
+              ],
+              [
+                212,
+                8
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                262.0,
+                8.0
+              ],
+              [
+                312,
+                8
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "text": "f",
+            "at": [
+              262.0,
+              14.0
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Two rays parallel to the axis are reflected by a concave mirror and cross at the focus F, half-way between the pole P and the centre C.",
+        "w": 360,
+        "h": 190
+      }
+    },
+    {
+      "heading": "Two rays find the image",
+      "text": "From the tip of an object light goes out in all directions. You need only two rays whose way you know. A ray **parallel** to the axis goes through F. A ray through **F** leaves parallel to the axis. A ray through **C** meets the mirror head-on and comes straight back. A ray to the **pole** leaves at the same angle on the other side of the axis. Where two of them cross, there is the tip of the image. If they spread apart, carry them back behind the mirror with dashed lines: there the image is virtual.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          345,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                14,
+                92
+              ],
+              [
+                336,
+                92
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "line": [
+              [
+                300,
+                20
+              ],
+              [
+                300,
+                160
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                300,
+                160
+              ],
+              [
+                292,
+                166
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                300,
+                20
+              ],
+              [
+                292,
+                14
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                60,
+                92
+              ],
+              [
+                60,
+                142
+              ]
+            ],
+            "c": 3,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                60,
+                142
+              ],
+              [
+                194.4,
+                142.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                194.4,
+                142.0
+              ],
+              [
+                300,
+                142
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                300,
+                142
+              ],
+              [
+                219.35999999999999,
+                91.6
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                219.35999999999999,
+                91.6
+              ],
+              [
+                156,
+                52
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                60,
+                142
+              ],
+              [
+                194.4,
+                100.0
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                194.4,
+                100.0
+              ],
+              [
+                300,
+                67
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                300,
+                67
+              ],
+              [
+                219.35999999999999,
+                67.0
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                219.35999999999999,
+                67.0
+              ],
+              [
+                156,
+                67
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                180,
+                92
+              ],
+              [
+                180,
+                67
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "dot": [
+              220,
+              92
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "dot": [
+              140,
+              92
+            ],
+            "c": 3,
+            "r": 4.5
+          },
+          {
+            "text": "F",
+            "at": [
+              226,
+              98
+            ],
+            "c": 2
+          },
+          {
+            "text": "C",
+            "at": [
+              136,
+              100
+            ],
+            "c": 3
+          },
+          {
+            "text": "P",
+            "at": [
+              312,
+              98
+            ],
+            "c": 4
+          },
+          {
+            "text": "object",
+            "at": [
+              60,
+              150
+            ],
+            "c": 3
+          },
+          {
+            "text": "image",
+            "at": [
+              182,
+              40
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "An object beyond C. The ray parallel to the axis goes through F, the ray through F leaves parallel. They cross between F and C: the image is small and upside down.",
+        "w": 365,
+        "h": 190
+      }
+    },
+    {
+      "heading": "Move the object",
+      "text": "Everything depends on where the object is. **Far beyond C** the image is small and close to F. **At C** it is just as large as the object. **Between C and F** it is larger and lies beyond C: so a mirror can throw a picture on a wall. All of these are real and upside down. **At F** the reflected rays are parallel and there is no image. That is how a torch makes its beam. **Nearer than F** the image jumps behind the mirror: virtual, upright and larger. That is a make-up mirror.",
+      "explore": {
+        "params": [
+          {
+            "id": "d",
+            "label": "Object's distance",
+            "min": 4,
+            "max": 40,
+            "step": 1,
+            "value": 30,
+            "unit": "cm"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -45,
+            -14,
+            25,
+            14
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  -45,
+                  0
+                ],
+                [
+                  25,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 1.5
+            },
+            {
+              "line": [
+                [
+                  0,
+                  -13
+                ],
+                [
+                  0,
+                  13
+                ]
+              ],
+              "c": 4,
+              "w": 4
+            },
+            {
+              "dot": [
+                -10,
+                0
+              ],
+              "c": 2,
+              "r": 4
+            },
+            {
+              "dot": [
+                -20,
+                0
+              ],
+              "c": 3,
+              "r": 4
+            },
+            {
+              "line": [
+                [
+                  -10,
+                  0
+                ],
+                [
+                  -10,
+                  -11
+                ]
+              ],
+              "c": 2,
+              "w": 1,
+              "dash": true
+            },
+            {
+              "line": [
+                [
+                  -20,
+                  0
+                ],
+                [
+                  -20,
+                  -11
+                ]
+              ],
+              "c": 3,
+              "w": 1,
+              "dash": true
+            },
+            {
+              "text": "F",
+              "at": [
+                -10,
+                -13.4
+              ],
+              "c": 2
+            },
+            {
+              "text": "C",
+              "at": [
+                -20,
+                -13.4
+              ],
+              "c": 3
+            },
+            {
+              "arrow": [
+                [
+                  "=-d",
+                  0
+                ],
+                [
+                  "=-d",
+                  4
+                ]
+              ],
+              "c": 3,
+              "w": 4
+            },
+            {
+              "line": [
+                [
+                  "=-d",
+                  4
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  -42,
+                  -12.8
+                ]
+              ],
+              "c": 1,
+              "w": 2.5
+            },
+            {
+              "line": [
+                [
+                  "=-d",
+                  4
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=-min(42,12.8*d/4)",
+                  "=-4*min(42,12.8*d/4)/d"
+                ]
+              ],
+              "c": 2,
+              "w": 2.5
+            },
+            {
+              "line": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  "=min(24,10*d/max(0.01,10-d))",
+                  "=4+0.4*min(24,10*d/max(0.01,10-d))"
+                ]
+              ],
+              "c": 1,
+              "w": 2,
+              "dash": true,
+              "show": "=9.5-d"
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  "=min(24,10*d/max(0.01,10-d))",
+                  "=4/d*min(24,10*d/max(0.01,10-d))"
+                ]
+              ],
+              "c": 2,
+              "w": 2,
+              "dash": true,
+              "show": "=9.5-d"
+            },
+            {
+              "arrow": [
+                [
+                  "=-10*d/(d-10.0001)",
+                  0
+                ],
+                [
+                  "=-10*d/(d-10.0001)",
+                  "=-40/(d-10.0001)"
+                ]
+              ],
+              "c": 4,
+              "w": 4,
+              "show": "=max(d-13.5,7.2-d)"
+            }
+          ],
+          "alt": "A ray diagram for a concave mirror with a focal length of 10 centimetres. The object can be moved along the axis, and the image moves with it.",
+          "stretch": true,
+          "w": 360,
+          "h": 190
+        },
+        "title": "Walk the object along the axis",
+        "text": "Start at 40 cm and come closer. Where is the image as large as the object? What happens at 10 cm? And what is new at 5 cm?"
+      }
+    },
+    {
+      "heading": "The mirror that bulges out",
+      "text": "A **convex** mirror spreads the light. Rays parallel to the axis leave as if they came from a focus **behind** the mirror. So the image is always behind it: virtual, upright and smaller than the object, wherever that stands. That sounds like a weakness, but it lets you see a wide piece of the world in a small glass. So convex mirrors hang at blind corners and in shops, and sit on the side of a car. They have one danger: a car that looks small seems far away. **Concave** mirrors gather light. You find them in solar cookers, torches, headlamps and telescopes, and behind the dentist's little mirror.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          160
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                14,
+                74
+              ],
+              [
+                336,
+                74
+              ]
+            ],
+            "c": 4,
+            "w": 1.5
+          },
+          {
+            "arc": [
+              [
+                340,
+                74
+              ],
+              154,
+              206,
+              160
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                50,
+                74
+              ],
+              [
+                50,
+                122
+              ]
+            ],
+            "c": 3,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                50,
+                122
+              ],
+              [
+                126.88800000000002,
+                122.0
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                126.88800000000002,
+                122.0
+              ],
+              [
+                187.3,
+                122
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                187.3,
+                122
+              ],
+              [
+                160.812,
+                140.648
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                160.812,
+                140.648
+              ],
+              [
+                140,
+                155.3
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                187.3,
+                122
+              ],
+              [
+                254,
+                75
+              ]
+            ],
+            "c": 1,
+            "w": 2,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                50,
+                122
+              ],
+              [
+                122.80000000000001,
+                95.12
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                122.80000000000001,
+                95.12
+              ],
+              [
+                180,
+                74
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "arrow": [
+              [
+                180,
+                74
+              ],
+              [
+                107.19999999999999,
+                47.12
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                107.19999999999999,
+                47.12
+              ],
+              [
+                50,
+                26
+              ]
+            ],
+            "c": 2,
+            "w": 2.5
+          },
+          {
+            "line": [
+              [
+                180,
+                74
+              ],
+              [
+                242,
+                96.9
+              ]
+            ],
+            "c": 2,
+            "w": 2,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                229.5,
+                74
+              ],
+              [
+                229.5,
+                92.3
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "dot": [
+              260,
+              74
+            ],
+            "c": 2,
+            "r": 4.5
+          },
+          {
+            "text": "F",
+            "at": [
+              262,
+              52
+            ],
+            "c": 2
+          },
+          {
+            "text": "object",
+            "at": [
+              50,
+              132
+            ],
+            "c": 3
+          },
+          {
+            "text": "image",
+            "at": [
+              226,
+              52
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A convex mirror. The reflected rays spread apart. Carried back behind the mirror they meet at a small, upright image between the mirror and its focus.",
+        "w": 360,
+        "h": 180
+      }
+    },
+    {
+      "heading": "The mirror formula",
+      "text": "Measure all distances from the pole. Those **in front** of the mirror, against the incoming light, are **negative**, and those behind it positive. The object stands in front, so $u$ is always negative. A concave mirror has a negative $f$, a convex one a positive $f$. Then one formula holds for both: $\\dfrac{1}{v} + \\dfrac{1}{u} = \\dfrac{1}{f}$. If $v$ comes out negative, the image is in front of the mirror and real. If it is positive, it is behind and virtual. The **magnification** is $m = -\\dfrac{v}{u}$. A negative $m$ means upside down."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A tree in a shaving mirror",
+      "situation": "A concave mirror has a radius of curvature of 40 cm. Where is the image of a distant tree? Where is the image of a candle 60 cm in front of the mirror, and how large is it?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find $f$ first. Light from the tree is parallel. For the candle use the formula, with signs."
+        },
+        {
+          "kind": "solve",
+          "text": "$f = R/2 = 20$ cm. The tree's image is at the focus, 20 cm in front of the mirror."
+        },
+        {
+          "kind": "choose",
+          "text": "Candle: $u = -60$ cm, $f = -20$ cm."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\dfrac{1}{v} = \\dfrac{1}{-20} - \\dfrac{1}{-60} = -\\dfrac{3}{60} + \\dfrac{1}{60} = -\\dfrac{1}{30}$, so $v = -30$ cm."
+        },
+        {
+          "kind": "solve",
+          "text": "$m = -\\dfrac{-30}{-60} = -0.5$."
+        },
+        {
+          "kind": "check",
+          "text": "The candle is beyond C (40 cm), so its image must be between F and C, upside down and smaller. It is."
+        }
+      ],
+      "answer": "20 cm; 30 cm in front of the mirror, half as tall, upside down",
+      "commonSlip": "Leaving out the signs, which gives $v = 15$ cm."
+    },
+    {
+      "title": "By drawing",
+      "situation": "An arrow 4 cm tall stands 15 cm in front of a concave mirror with $f = 10$ cm. Find the image by drawing.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use the parallel ray and the ray to the pole."
+        },
+        {
+          "kind": "draw",
+          "text": "Draw the axis, and mark F at 10 cm and C at 20 cm.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              -36,
+              -10,
+              6,
+              7
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -36,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "w": 1.5
+              },
+              {
+                "line": [
+                  [
+                    0,
+                    -9.5
+                  ],
+                  [
+                    0,
+                    6.5
+                  ]
+                ],
+                "c": 4,
+                "w": 4
+              },
+              {
+                "dot": [
+                  -10,
+                  0
+                ],
+                "c": 2,
+                "r": 4
+              },
+              {
+                "dot": [
+                  -20,
+                  0
+                ],
+                "c": 3,
+                "r": 4
+              },
+              {
+                "text": "F",
+                "at": [
+                  -10,
+                  1.2
+                ],
+                "c": 2
+              },
+              {
+                "text": "C",
+                "at": [
+                  -20,
+                  1.2
+                ],
+                "c": 3
+              },
+              {
+                "arrow": [
+                  [
+                    -15,
+                    0
+                  ],
+                  [
+                    -15,
+                    4
+                  ]
+                ],
+                "c": 3,
+                "w": 4
+              },
+              {
+                "line": [
+                  [
+                    -15,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    -32,
+                    -8.8
+                  ]
+                ],
+                "c": 1,
+                "w": 2.5
+              },
+              {
+                "line": [
+                  [
+                    -15,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    -33,
+                    -8.8
+                  ]
+                ],
+                "c": 2,
+                "w": 2.5
+              },
+              {
+                "arrow": [
+                  [
+                    -30,
+                    0
+                  ],
+                  [
+                    -30,
+                    -8
+                  ]
+                ],
+                "c": 4,
+                "w": 4
+              }
+            ],
+            "alt": "A ray diagram. The object stands between F and C. The two reflected rays cross 30 centimetres in front of the mirror, 8 centimetres below the axis.",
+            "stretch": true,
+            "w": 360,
+            "h": 190
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "The two reflected rays cross 30 cm in front of the mirror and 8 cm below the axis."
+        },
+        {
+          "kind": "check",
+          "text": "The formula says the same: $1/v = -1/10 + 1/15 = -1/30$, and $m = -2$."
+        }
+      ],
+      "answer": "30 cm in front, 8 cm tall, real and upside down",
+      "commonSlip": "Letting the parallel ray go through C instead of F."
+    },
+    {
+      "title": "A make-up mirror",
+      "situation": "A concave mirror has a focal length of 45 cm. Your face is 15 cm from it. Where is the image, and how many times as large?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The face is nearer than F, so expect a virtual image behind the mirror."
+        },
+        {
+          "kind": "choose",
+          "text": "$u = -15$ cm, $f = -45$ cm."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\dfrac{1}{v} = -\\dfrac{1}{45} + \\dfrac{1}{15} = \\dfrac{2}{45}$, so $v = +22.5$ cm."
+        },
+        {
+          "kind": "solve",
+          "text": "$m = -\\dfrac{22.5}{-15} = +1.5$."
+        },
+        {
+          "kind": "check",
+          "text": "$v$ is positive, so the image is behind the mirror. $m$ is positive, so it is upright. As expected."
+        }
+      ],
+      "answer": "22.5 cm behind the mirror, 1.5 times as large, upright",
+      "commonSlip": "Putting $f = +45$ cm for a concave mirror."
+    },
+    {
+      "title": "A motorcycle in the side mirror",
+      "situation": "A car's side mirror is convex, with $f = 2.0$ m. A motorcycle 1.2 m tall is 10 m behind it. Where is the image, and how tall is it?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Convex: $f$ is positive. The image must be virtual and small."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\dfrac{1}{v} = \\dfrac{1}{2.0} + \\dfrac{1}{10} = 0.60$, so $v = +1.67$ m."
+        },
+        {
+          "kind": "solve",
+          "text": "$m = -\\dfrac{1.67}{-10} = 0.167$."
+        },
+        {
+          "kind": "solve",
+          "text": "Height: $0.167 \\times 1.2 = 0.20$ m."
+        },
+        {
+          "kind": "check",
+          "text": "The image is behind the glass, upright and a sixth of the size. So the motorcycle looks much farther away than it is."
+        }
+      ],
+      "answer": "1.67 m behind the mirror, 20 cm tall",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x18-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "opt.mirrors",
+          "outcome": "o4",
+          "prompt": "Now find the magnification.",
+          "answer": {
+            "value": 0.167,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "(1/(1/2+1/10))/10",
+          "hints": [
+            "$m = -v/u$.",
+            "$v = +1.67$ m and $u = -10$ m.",
+            "$1.67/10$.",
+            "0.167, one sixth."
+          ],
+          "solution": "$m = 1.67/10 = 0.167$."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x18-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o1",
+      "prompt": "A concave mirror is part of a ball with a radius of 30 cm. What is its focal length, in cm?",
+      "answer": {
+        "value": 15,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "30/2",
+      "hints": [
+        "The focus is half-way between P and C.",
+        "$f = R/2$.",
+        "$30/2$.",
+        "15 cm."
+      ],
+      "solution": "$f = 30/2 = 15$ cm.",
+      "day": 1
+    },
+    {
+      "id": "g9-x18-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o1",
+      "prompt": "Where does a concave mirror bring sunlight together that comes in along its axis?",
+      "options": [
+        {
+          "text": "At the focus",
+          "correct": true,
+          "feedback": "Yes. The Sun is so far away that its rays are parallel."
+        },
+        {
+          "text": "At the centre",
+          "feedback": "Only rays from C itself come back to C."
+        },
+        {
+          "text": "At the pole",
+          "feedback": "There the rays are only reflected."
+        },
+        {
+          "text": "Behind the mirror",
+          "feedback": "That is where a convex mirror's focus is."
+        }
+      ],
+      "hints": [
+        "What are the Sun's rays like when they reach us?",
+        "Parallel.",
+        "Which point is made by parallel rays?",
+        "The focus."
+      ],
+      "solution": "Parallel light meets at F.",
+      "day": 1
+    },
+    {
+      "id": "g9-x18-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o1",
+      "prompt": "In a solar cooker the pot stands at the focus, 60 cm from the pole of the dish. What is the dish's radius of curvature, in cm?",
+      "answer": {
+        "value": 120,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "2*60",
+      "hints": [
+        "$f = R/2$.",
+        "So $R = 2f$.",
+        "$2 \\times 60$.",
+        "120 cm."
+      ],
+      "solution": "$R = 2 \\times 60 = 120$ cm.",
+      "day": 1
+    },
+    {
+      "id": "g9-x18-p4",
+      "type": "ray",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "A concave mirror has $f = 10$ cm. An arrow 6 cm tall stands 30 cm in front of it. Turn the two reflected rays, then put the tip of the image where they cross.",
+      "mirror": "concave",
+      "object": {
+        "d": 30,
+        "h": 6
+      },
+      "rays": [
+        "parallel",
+        "pole"
+      ],
+      "view": {
+        "left": 40,
+        "right": 10,
+        "up": 8,
+        "down": 8,
+        "step": 5,
+        "vstep": 2
+      },
+      "hints": [
+        "The first ray comes in parallel to the axis. Which point must it go through?",
+        "Through F, 10 cm in front of the mirror.",
+        "The second hits the pole and leaves at the same angle below the axis.",
+        "They cross 15 cm in front of the mirror, 3 cm below the axis."
+      ],
+      "solution": "The rays cross 15 cm in front of the mirror, 3 cm below the axis: real, upside down, half as tall.",
+      "f": 10,
+      "misconception": "A concave mirror always makes its image at the focus.",
+      "day": 1
+    },
+    {
+      "id": "g9-x18-p5",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "A concave mirror throws the picture of a window on a sheet of paper. You cover the lower half of the mirror with a card. What happens to the picture?",
+      "options": [
+        {
+          "text": "It stays complete, but gets dimmer",
+          "correct": true,
+          "feedback": "Yes. The upper half alone still gets light from the whole window."
+        },
+        {
+          "text": "Its lower half disappears",
+          "feedback": "Each point of the picture gets light from every part of the mirror.",
+          "misconception": "If you cover half of a mirror, half of the image is gone."
+        },
+        {
+          "text": "Its upper half disappears",
+          "feedback": "The picture is upside down, but no half of it is lost.",
+          "misconception": "If you cover half of a mirror, half of the image is gone."
+        },
+        {
+          "text": "It is now half as large as before",
+          "feedback": "The size depends on the distances, not on how much mirror is used."
+        }
+      ],
+      "hints": [
+        "From how much of the window does the upper half of the mirror get light?",
+        "From all of it.",
+        "So can it make a whole picture?",
+        "Yes, only with half as much light."
+      ],
+      "solution": "The whole image, half as bright.",
+      "day": 1
+    },
+    {
+      "id": "g9-x18-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o1",
+      "prompt": "In a torch the small lamp sits at the focus of a concave mirror. Explain why, and say what the beam looks like if the lamp is pushed a little closer to the mirror.",
+      "model": "A mirror sends parallel light to its focus. Rays can run along the same path both ways. So light that starts at the focus leaves the mirror parallel to the axis, and the beam stays narrow and bright far away. If the lamp is closer to the mirror than the focus, the reflected rays are no longer parallel but spread apart. The beam gets wider and weaker. Many torches use this to change the beam.",
+      "rubric": [
+        "Parallel rays meet at the focus, and the path can be reversed.",
+        "Light from the focus leaves as a parallel beam.",
+        "A parallel beam stays narrow, so it reaches far.",
+        "Lamp nearer than F: the rays spread, and the beam gets wider."
+      ],
+      "hints": [
+        "What does a concave mirror do with parallel light?",
+        "It brings it to F.",
+        "Now run it backwards.",
+        "Light from F leaves parallel. From a point nearer than F it spreads."
+      ],
+      "solution": "From F: a parallel beam. From nearer than F: a spreading beam.",
+      "day": 1
+    },
+    {
+      "id": "g9-x18-p7",
+      "type": "ray",
+      "difficulty": 3,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "The same mirror ($f = 10$ cm), but now the arrow is 3 cm tall and stands 15 cm in front. Use the ray through F and the ray to the pole.",
+      "mirror": "concave",
+      "object": {
+        "d": 15,
+        "h": 3
+      },
+      "rays": [
+        "focus",
+        "pole"
+      ],
+      "view": {
+        "left": 40,
+        "right": 10,
+        "up": 8,
+        "down": 8,
+        "step": 5,
+        "vstep": 2
+      },
+      "hints": [
+        "A ray that comes through F leaves parallel to the axis.",
+        "It meets the mirror 6 cm below the axis.",
+        "The ray to the pole leaves at the same angle below the axis.",
+        "They cross 30 cm in front of the mirror, 6 cm below the axis."
+      ],
+      "solution": "The image is 30 cm in front of the mirror and 6 cm tall: real, upside down, twice as tall.",
+      "f": 10,
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x18-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "An object is 4.0 cm tall. Its image in a make-up mirror is upright and 10 cm tall. What is the magnification?",
+      "answer": {
+        "value": 2.5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "10/4",
+      "hints": [
+        "Magnification is image height ÷ object height.",
+        "$10/4.0$.",
+        "2.5.",
+        "+2.5, because it is upright."
+      ],
+      "solution": "$10/4.0 = 2.5$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x18-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "An object stands 30 cm in front of a concave mirror with a focal length of 12 cm. How far in front of the mirror is the image, in cm?",
+      "answer": {
+        "value": 20,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "1/(1/12-1/30)",
+      "hints": [
+        "$u = -30$ cm and $f = -12$ cm.",
+        "$\\dfrac{1}{v} = \\dfrac{1}{f} - \\dfrac{1}{u} = -\\dfrac{1}{12} + \\dfrac{1}{30}$.",
+        "$= -\\dfrac{5}{60} + \\dfrac{2}{60} = -\\dfrac{1}{20}$.",
+        "$v = -20$ cm: 20 cm in front."
+      ],
+      "solution": "$1/v = -1/12 + 1/30 = -1/20$, so the image is 20 cm in front of the mirror.",
+      "day": 2
+    },
+    {
+      "id": "g9-x18-p10",
+      "type": "spot",
+      "difficulty": 3,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "Fatima finds the image for a concave mirror with $f = 15$ cm and an object 10 cm in front of it. Which line is wrong?",
+      "lines": [
+        "$u = -10$ cm, $f = -15$ cm",
+        "$\\dfrac{1}{v} = \\dfrac{1}{f} - \\dfrac{1}{u} = -\\dfrac{1}{15} + \\dfrac{1}{10} = \\dfrac{1}{30}$",
+        "$v = +30$ cm",
+        "$v$ is positive, so the image is real and in front of the mirror."
+      ],
+      "wrong": 3,
+      "feedback": "Positive distances lie **behind** the mirror. So this image is virtual, upright and three times as large.",
+      "hints": [
+        "The object is nearer than F. What kind of image do you expect?",
+        "A virtual one.",
+        "What does a positive v mean?",
+        "Behind the mirror. So the last line is wrong."
+      ],
+      "solution": "Line 4: $v = +30$ cm means behind the mirror, so virtual.",
+      "day": 2
+    },
+    {
+      "id": "g9-x18-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "Your face is 20 cm from a concave mirror with $f = 40$ cm. How many times as large as your face is its image?",
+      "answer": {
+        "value": 2,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(1/(1/20-1/40))/20",
+      "hints": [
+        "$u = -20$ cm, $f = -40$ cm.",
+        "$1/v = -1/40 + 1/20 = 1/40$, so $v = +40$ cm.",
+        "$m = -v/u$.",
+        "$40/20 = 2$."
+      ],
+      "solution": "$v = +40$ cm, and $m = 40/20 = 2$.",
+      "day": 2
+    },
+    {
+      "id": "g9-x18-p12",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o3",
+      "prompt": "A dentist wants to see a tooth larger and upright. Which mirror does she need, and how does she hold it?",
+      "options": [
+        {
+          "text": "A concave one, nearer to the tooth than its focal length",
+          "correct": true,
+          "feedback": "Yes: the image is virtual, upright and larger."
+        },
+        {
+          "text": "A concave one, farther from the tooth than its focal length",
+          "feedback": "Then the image would be upside down."
+        },
+        {
+          "text": "A convex one, as near to the tooth as it will go",
+          "feedback": "A convex mirror always makes things smaller."
+        },
+        {
+          "text": "A plane one, at twice the distance of the tooth",
+          "feedback": "A plane mirror never makes anything larger."
+        }
+      ],
+      "hints": [
+        "Which mirrors can make an image larger than the object?",
+        "Only concave ones.",
+        "When is this image upright?",
+        "When the object is nearer than F."
+      ],
+      "solution": "Concave, with the tooth nearer than F.",
+      "day": 2
+    },
+    {
+      "id": "g9-x18-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "A shop has a convex mirror with a focal length of 1.5 m. A customer stands 6.0 m in front of it. How far behind the mirror is his image, in m?",
+      "answer": {
+        "value": 1.2,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "1/(1/1.5+1/6)",
+      "hints": [
+        "Convex: $f = +1.5$ m. And $u = -6.0$ m.",
+        "$1/v = 1/1.5 + 1/6.0$.",
+        "$0.667 + 0.167 = 0.833$.",
+        "$v = +1.2$ m."
+      ],
+      "solution": "$1/v = 1/1.5 + 1/6.0 = 0.833$, so $v = 1.2$ m behind the mirror.",
+      "day": 2
+    },
+    {
+      "id": "g9-x18-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "A concave mirror throws the image of a small lamp on a wall 2.0 m away from it. The image is 4 times as large as the lamp. What is the focal length of the mirror, in cm?",
+      "answer": {
+        "value": 40,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "1/(1/200+1/50)",
+      "hints": [
+        "Real image: $v = -200$ cm and $m = -4$.",
+        "$m = -v/u$, so $u = -50$ cm.",
+        "$1/f = -1/200 - 1/50 = -5/200$.",
+        "$f = -40$ cm: a focal length of 40 cm."
+      ],
+      "solution": "$u = -50$ cm, and $1/f = -1/200 - 1/50 = -1/40$, so 40 cm.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x18-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "In the model, use the concave mirror with $f = 10$ cm and put the object at 25 cm. How far from the mirror is the image, in cm?",
+      "answer": {
+        "value": 16.7,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "1/(1/10-1/25)",
+      "hints": [
+        "Read the image's distance above the picture.",
+        "Or: $1/v = -1/10 + 1/25$.",
+        "$-0.06$.",
+        "16.7 cm in front of the mirror."
+      ],
+      "solution": "$1/v = -0.10 + 0.04 = -0.06$, so 16.7 cm.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x18-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "The object is 4 cm tall. At which distance is the image exactly as tall as the object, in cm?",
+      "answer": {
+        "value": 20,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "2*10",
+      "hints": [
+        "Move the object and watch the image's size.",
+        "It has to be at a special point.",
+        "At C: $R = 2f$.",
+        "20 cm."
+      ],
+      "solution": "At C, 20 cm in front of the mirror.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x18-p17",
+      "type": "multi",
+      "prompt": "With one concave mirror a group measured where the object and its sharp image were.",
+      "table": {
+        "columns": [
+          [
+            "Object's distance",
+            "cm"
+          ],
+          [
+            "Image's distance",
+            "cm"
+          ]
+        ],
+        "rows": [
+          [
+            36,
+            18
+          ],
+          [
+            30,
+            20
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            18,
+            36
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x18-p17a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "opt.mirrors",
+          "outcome": "o4",
+          "prompt": "What is the focal length of the mirror, in cm?",
+          "answer": {
+            "value": 12,
+            "unit": "cm",
+            "tolerance": 0.02
+          },
+          "check": "1/(1/24+1/24)",
+          "hints": [
+            "Take any row and use the formula.",
+            "The row 24 and 24 is the quickest: the object is at C.",
+            "$2f = 24$.",
+            "12 cm."
+          ],
+          "solution": "Object and image both at 24 cm means C, so $f = 12$ cm."
+        },
+        {
+          "id": "g9-x18-p17b",
+          "type": "choice",
+          "difficulty": 3,
+          "topic": "opt.mirrors",
+          "outcome": "o2",
+          "prompt": "Compare the first row with the last one. What do they show?",
+          "options": [
+            {
+              "text": "Object and image can change places",
+              "correct": true,
+              "feedback": "Yes. Light can take the same path in both directions."
+            },
+            {
+              "text": "The image is always at the focus",
+              "feedback": "In neither row is the image at 12 cm.",
+              "misconception": "A concave mirror always makes its image at the focus."
+            },
+            {
+              "text": "The image is always closer than the object",
+              "feedback": "In the last row it is farther away."
+            },
+            {
+              "text": "The two distances always add up to the same",
+              "feedback": "$36 + 18 = 54$, but $24 + 24 = 48$."
+            }
+          ],
+          "hints": [
+            "Write the two rows under each other.",
+            "36 and 18, then 18 and 36.",
+            "What has happened?",
+            "The two numbers have changed places."
+          ],
+          "solution": "u and v can be swapped: the path of light is reversible."
+        }
+      ]
+    },
+    {
+      "id": "g9-x18-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "An object comes from far away towards the focus of a concave mirror. Which graph shows the distance of the image against the distance of the object?",
+      "axes": "image's distance (up) against object's distance (across)",
+      "shapes": [
+        "falling-curve",
+        "rising-line",
+        "flat",
+        "falling-line"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. Far objects have images near F, and near F the image runs far away.",
+      "shapeFeedback": {
+        "rising-line": "In a plane mirror it is like that. Here the image goes away when the object comes closer.",
+        "flat": "Then the image would always be at the same place, such as F.",
+        "falling-line": "It falls, but steeply near F and hardly at all far away."
+      },
+      "hints": [
+        "Where is the image of a very far object?",
+        "Near F.",
+        "And when the object is just beyond F?",
+        "Very far away. So a curve that falls and levels off."
+      ],
+      "solution": "A falling curve that levels off at the focal length.",
+      "day": 3
+    },
+    {
+      "id": "g9-x18-p19",
+      "type": "ray",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o3",
+      "prompt": "A convex mirror has $f = 10$ cm. An arrow 4.5 cm tall stands 20 cm in front. Turn the reflected rays, then find the image.",
+      "mirror": "convex",
+      "object": {
+        "d": 20,
+        "h": 4.5
+      },
+      "rays": [
+        "parallel",
+        "centre"
+      ],
+      "view": {
+        "left": 30,
+        "right": 24,
+        "up": 8,
+        "down": 6,
+        "step": 5,
+        "vstep": 2
+      },
+      "hints": [
+        "The parallel ray leaves as if it came from F, behind the mirror.",
+        "The ray towards C goes straight back.",
+        "In front of the mirror they spread. Follow the dashed lines.",
+        "They cross 6.7 cm behind the mirror, 1.5 cm above the axis."
+      ],
+      "solution": "The dashed lines cross 6.7 cm behind the mirror, 1.5 cm above the axis: virtual, upright, a third as tall.",
+      "f": 10,
+      "day": 3
+    },
+    {
+      "id": "g9-x18-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "opt.mirrors",
+      "outcome": "o3",
+      "prompt": "A shopkeeper wants one mirror in the corner to watch the whole shop. Compare a plane, a concave and a convex mirror of the same size. Which should he choose, and what must he remember when he uses it?",
+      "model": "A plane mirror shows things in their true size, but only the small part of the shop that fits into its frame. A concave mirror shows distant people upside down, and some of them blurred and large, so it is of no use here. A convex mirror makes everything smaller and upright, and so a wide view fits into the small frame. He should choose the convex one. But he must remember that people look smaller and so farther away than they are, and that small movements of the hands are hard to see.",
+      "rubric": [
+        "Plane: true size, but a narrow view.",
+        "Concave: distant people are upside down, so not useful.",
+        "Convex: upright and smaller, so a wide view.",
+        "Warns that things look farther away than they are."
+      ],
+      "hints": [
+        "Which mirror gives upright images at every distance?",
+        "Plane and convex.",
+        "Which of the two shows more of the room?",
+        "The convex one, because it makes everything smaller."
+      ],
+      "solution": "Convex: upright, small, wide view; but distances are misjudged.",
+      "day": 3
+    },
+    {
+      "id": "g9-x18-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "In a convex side mirror with $f = 1.0$ m a car 1.5 m tall is seen, 20 m away. How tall is its image, in cm?",
+      "answer": {
+        "value": 7.14,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "150*(1/(1/1+1/20))/20",
+      "hints": [
+        "$1/v = 1/1.0 + 1/20 = 1.05$, so $v = 0.952$ m.",
+        "$m = 0.952/20 = 0.0476$.",
+        "Times 150 cm.",
+        "7.1 cm."
+      ],
+      "solution": "$m = 0.952/20 = 0.0476$, and $0.0476 \\times 150 = 7.1$ cm.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x18-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "Use your own table: find the gradient of the best line of the image's distance (up) against $v \\div u$ (across). It is the focal length, in cm.",
+      "answer": {
+        "value": 20.09,
+        "unit": "cm",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope",
+          "x": 2,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Work out image's distance ÷ object's distance for every row.",
+        "Plot the image's distance on the vertical axis against it.",
+        "Draw the best straight line and use a large triangle.",
+        "The gradient is {value} cm. That is $f$."
+      ],
+      "solution": "From the data, the gradient is {value} cm, and this is $f$. The line also meets the vertical axis near $f$.",
+      "day": 4
+    },
+    {
+      "id": "g9-x18-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "The object is 35 cm from the mirror, and its sharp image 46 cm. How many times as large as the object is the image?",
+      "answer": {
+        "value": 1.31,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "46/35",
+      "hints": [
+        "Size of the magnification: $v \\div u$.",
+        "$46/35$.",
+        "1.31.",
+        "1.31 times, and upside down."
+      ],
+      "solution": "$46/35 = 1.31$.",
+      "day": 4
+    },
+    {
+      "id": "g9-x18-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o1",
+      "prompt": "A mirror's focal length is 20.0 cm. Four groups measure it three times each. Whose results are precise, but not accurate?",
+      "options": [
+        {
+          "text": "17.9, 18.0 and 18.1 cm",
+          "correct": true,
+          "feedback": "Yes. They lie close together, but all are 2 cm too small: a systematic error."
+        },
+        {
+          "text": "19.9, 20.1 and 20.0 cm",
+          "feedback": "These are both precise and accurate."
+        },
+        {
+          "text": "17.0, 20.5 and 22.5 cm",
+          "feedback": "The average is 20.0 cm, but the readings are spread out."
+        },
+        {
+          "text": "15.5, 18.0 and 24.5 cm",
+          "feedback": "These are neither close together nor close to 20.0 cm."
+        }
+      ],
+      "hints": [
+        "Precise means close together.",
+        "Two groups have readings close together.",
+        "Accurate means close to the true value.",
+        "The one near 18 cm isn't."
+      ],
+      "solution": "17.9, 18.0 and 18.1 cm: close together, but off by 2 cm.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x18-p25",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "A concave mirror has $f = 10$ cm. Put these places of the object in order, from the one that gives the largest image to the one that gives the smallest.",
+      "items": [
+        "12 cm from the mirror",
+        "15 cm from the mirror",
+        "20 cm from the mirror",
+        "30 cm from the mirror",
+        "60 cm from the mirror"
+      ],
+      "hints": [
+        "At C, 20 cm, the image is as large as the object.",
+        "Nearer than C it is larger.",
+        "It grows as the object comes closer to F.",
+        "12, 15, 20, 30, 60 cm: 5, 2, 1, 0.5 and 0.2 times."
+      ],
+      "solution": "The closer to F, the larger: 5, 2, 1, 0.5 and 0.2 times.",
+      "day": 4
+    },
+    {
+      "id": "g9-x18-p26",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o1",
+      "prompt": "Before the experiment you hold the mirror opposite a window. The picture of a far-off house is sharp on a card 18 cm from the mirror. What is the radius of curvature, in cm?",
+      "answer": {
+        "value": 36,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "2*18",
+      "hints": [
+        "The house is far away, so its light is nearly parallel.",
+        "So the card is at the focus: $f = 18$ cm.",
+        "$R = 2f$.",
+        "36 cm."
+      ],
+      "solution": "$R = 2 \\times 18 = 36$ cm.",
+      "day": 4
+    },
+    {
+      "id": "g9-x18-p27",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "Four values for the focal length are 19.6, 20.3, 20.1 and 20.4 cm. What is the average, in cm?",
+      "answer": {
+        "value": 20.1,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "(19.6+20.3+20.1+20.4)/4",
+      "hints": [
+        "Add the four.",
+        "80.4.",
+        "$80.4/4$.",
+        "20.1 cm."
+      ],
+      "solution": "$80.4/4 = 20.1$ cm.",
+      "day": 4
+    },
+    {
+      "id": "g9-x18-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "A candle stands 90 cm from a wall. A concave mirror throws a sharp image of it on the wall, twice as large as the candle. What is the mirror's focal length, in cm?",
+      "answer": {
+        "value": 60,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "1/(1/90+1/180)",
+      "hints": [
+        "The image is real, so $v = 2u$, and both are in front of the mirror.",
+        "The wall is 90 cm farther from the mirror than the candle: $v - u = 90$ cm.",
+        "So the distances are 90 cm and 180 cm.",
+        "$1/f = 1/90 + 1/180 = 3/180$: 60 cm."
+      ],
+      "solution": "Distances 90 cm and 180 cm, so $1/f = 3/180$ and $f = 60$ cm.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x18-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "opt.mirrors",
+      "outcome": "o1",
+      "prompt": "A spoon is like a mirror with a radius of curvature of 5.0 cm. How far from it is its focus, in cm?",
+      "answer": {
+        "value": 2.5,
+        "unit": "cm",
+        "tolerance": 0.02
+      },
+      "check": "5/2",
+      "hints": [
+        "$f = R/2$.",
+        "$5.0/2$.",
+        "2.5.",
+        "2.5 cm."
+      ],
+      "solution": "$5.0/2 = 2.5$ cm."
+    },
+    {
+      "id": "g9-x18-e2",
+      "type": "ray",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o2",
+      "prompt": "A concave mirror has $f = 12$ cm. An arrow 4 cm tall stands 24 cm in front of it. Turn the two reflected rays, then put the tip of the image in its place.",
+      "mirror": "concave",
+      "object": {
+        "d": 24,
+        "h": 4
+      },
+      "rays": [
+        "parallel",
+        "focus"
+      ],
+      "view": {
+        "left": 36,
+        "right": 9,
+        "up": 6,
+        "down": 6,
+        "step": 3,
+        "vstep": 2
+      },
+      "hints": [
+        "Parallel in: out through F.",
+        "In through F: out parallel.",
+        "The object is at C, twice the focal length.",
+        "The rays cross 24 cm in front of the mirror, 4 cm below the axis."
+      ],
+      "solution": "At C the image is at C too: 24 cm in front, 4 cm below the axis, just as tall.",
+      "f": 12,
+      "misconception": "A concave mirror always makes its image at the focus."
+    },
+    {
+      "id": "g9-x18-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o3",
+      "prompt": "A car's side mirror says: “Objects in the mirror are closer than they appear.” Why?",
+      "options": [
+        {
+          "text": "It is convex, so everything looks smaller and farther away",
+          "correct": true,
+          "feedback": "Yes. In exchange the driver sees a wide part of the road."
+        },
+        {
+          "text": "It is concave, so everything looks larger and farther away",
+          "feedback": "Then far-off cars would be upside down.",
+          "misconception": "A concave mirror always makes things look larger."
+        },
+        {
+          "text": "It is plane, so the image is twice as far as the car itself",
+          "feedback": "A plane mirror shows things in their true size."
+        },
+        {
+          "text": "It is convex, so the image of a car lies in front of the glass",
+          "feedback": "A convex mirror's image is always behind it."
+        }
+      ],
+      "hints": [
+        "Which mirror gives a wide view?",
+        "A convex one.",
+        "How large is the image?",
+        "Small, and what looks small seems far away."
+      ],
+      "solution": "Convex: small images, which seem far away.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "area": [
+              [
+                40,
+                26
+              ],
+              [
+                300,
+                40
+              ],
+              [
+                290,
+                116
+              ],
+              [
+                60,
+                126
+              ]
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                40,
+                26
+              ],
+              [
+                300,
+                40
+              ],
+              [
+                290,
+                116
+              ],
+              [
+                60,
+                126
+              ],
+              [
+                40,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "icon": "car",
+            "at": [
+              176,
+              60
+            ],
+            "w": 50,
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                60,
+                40
+              ],
+              [
+                150,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                280,
+                44
+              ],
+              [
+                206,
+                84
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "closer than they appear",
+            "at": [
+              172,
+              6
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A car seen small in a side mirror, with the words: closer than they appear.",
+        "w": 360,
+        "h": 160
+      }
+    },
+    {
+      "id": "g9-x18-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "opt.mirrors",
+      "outcome": "o4",
+      "prompt": "An object is 25 cm in front of a concave mirror with a focal length of 10 cm. How many times as tall as the object is the image?",
+      "answer": {
+        "value": 0.667,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(1/(1/10-1/25))/25",
+      "hints": [
+        "$1/v = -1/10 + 1/25 = -0.06$.",
+        "$v = -16.7$ cm.",
+        "$m = -v/u = -16.7/25$.",
+        "0.67 times, upside down."
+      ],
+      "solution": "$v = -16.7$ cm, and $16.7/25 = 0.67$."
+    }
+  ],
+  "prediction": {
+    "control": "object",
+    "setup": "An arrow 4 cm tall stands 40 cm in front of a concave mirror. The focal length is 10 cm, so C is at 20 cm. The image is upside down and only 1.3 cm tall. You bring the arrow closer, to 15 cm. That is between C and F.",
+    "explain": "The image grows to 8 cm, twice the size of the arrow. While the arrow came closer, its image moved away from the mirror, from 13 cm to 30 cm. The farther the reflected rays run before they meet, the larger the picture. At F they never meet at all.",
+    "look": "Two rays leave the tip of the arrow: one parallel to the axis, one to the pole. Where they meet after the mirror, the tip of the image is. F and C are marked on the axis. Go past F as well, and see what the dashed lines do.",
+    "caption": "Nearer to the focus means a larger image, farther away.",
+    "from": 40,
+    "to": 15,
+    "more": [
+      {
+        "sim": "mirror",
+        "text": "How much of yourself does a plane mirror show?"
+      },
+      {
+        "sim": "lens",
+        "text": "A lens has the same kind of ray diagram, but the light goes through."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "What is the focal length of a hollow mirror? Find it from the places of an object and its image.",
+    "independent": "Object's distance: 30, 35, 40, 50 and 60 cm",
+    "dependent": "Distance at which the image on a card is sharp",
+    "controlled": [
+      "The same shaving or make-up mirror",
+      "The same bright object: a cross drawn on the shade of a small lamp, or a bright phone screen",
+      "All distances measured from the middle of the mirror"
+    ],
+    "method": [
+      "In a dark room, hold the mirror opposite a window with a bright view. Move a card until the view is sharp on it. The distance is about $f$.",
+      "Stand the mirror upright. Put the bright object in front of it, a little to one side, 30 cm away. (Choose distances between 1.5 and 3 times your $f$.)",
+      "Move a white card on the other side until the picture is sharp. Measure its distance from the mirror.",
+      "Do it three times, coming from nearer and from farther away. Take the average.",
+      "Repeat for the other distances. Work out image's distance ÷ object's distance for each."
+    ],
+    "safety": "Never point a hollow mirror at the Sun: it can burn your eyes, your skin or the curtain in seconds. Put it away in a drawer afterwards.",
+    "columns": [
+      {
+        "name": "Object's distance",
+        "unit": "cm"
+      },
+      {
+        "name": "Image's distance",
+        "unit": "cm"
+      },
+      {
+        "name": "Image ÷ object",
+        "unit": ""
+      }
+    ],
+    "analysis": "Multiply the mirror formula by $v$ and $f$, and leave out the signs: $v = f + f \\times \\dfrac{v}{u}$. So plot the image's distance (up) against $v \\div u$ (across). The points lie on a line whose gradient is $f$, and it meets the vertical axis at $f$ too. Compare your $f$ with the first quick value. Which is more accurate?",
+    "sample": [
+      [
+        30,
+        61,
+        2.03
+      ],
+      [
+        35,
+        46,
+        1.31
+      ],
+      [
+        40,
+        41,
+        1.03
+      ],
+      [
+        50,
+        33,
+        0.66
+      ],
+      [
+        60,
+        30.5,
+        0.51
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        345,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "arc": [
+            [
+              180,
+              84
+            ],
+            -30,
+            30,
+            130
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              310,
+              84
+            ],
+            [
+              310,
+              10
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "bulb",
+          "at": [
+            120,
+            60
+          ],
+          "w": 34,
+          "c": 3
+        },
+        {
+          "line": [
+            [
+              120,
+              62
+            ],
+            [
+              120,
+              10
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            36,
+            40,
+            8,
+            90
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "arrow": [
+            [
+              132,
+              84
+            ],
+            [
+              228.88,
+              101.92
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              228.88,
+              101.92
+            ],
+            [
+              305,
+              116
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              305,
+              116
+            ],
+            [
+              159.95999999999998,
+              92.47999999999999
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              159.95999999999998,
+              92.47999999999999
+            ],
+            [
+              46,
+              74
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              132,
+              84
+            ],
+            [
+              229.44,
+              70.56
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              229.44,
+              70.56
+            ],
+            [
+              306,
+              60
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              306,
+              60
+            ],
+            [
+              160.39999999999998,
+              67.84
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              160.39999999999998,
+              67.84
+            ],
+            [
+              46,
+              74
+            ]
+          ],
+          "c": 2,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              215.0,
+              146.0
+            ],
+            [
+              120,
+              146
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              215.0,
+              146.0
+            ],
+            [
+              310,
+              146
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "object: 30 cm",
+          "at": [
+            215.0,
+            154.0
+          ],
+          "c": 3
+        },
+        {
+          "arrow": [
+            [
+              175.0,
+              24.0
+            ],
+            [
+              40,
+              24
+            ]
+          ],
+          "c": 1,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              175.0,
+              24.0
+            ],
+            [
+              310,
+              24
+            ]
+          ],
+          "c": 1,
+          "w": 2
+        },
+        {
+          "text": "sharp image: ?",
+          "at": [
+            175.0,
+            31.0
+          ],
+          "c": 1
+        },
+        {
+          "text": "card",
+          "at": [
+            30,
+            136
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A bright lamp stands in front of a hollow mirror. Farther away a white card catches its sharp image.",
+      "w": 365,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Concave mirror",
+      "A hollow mirror. It brings parallel light together."
+    ],
+    [
+      "Convex mirror",
+      "A mirror that bulges out. It spreads light."
+    ],
+    [
+      "Principal focus",
+      "The point where light parallel to the axis meets, or seems to come from."
+    ],
+    [
+      "Centre of curvature",
+      "The centre of the ball that the mirror is a part of."
+    ],
+    [
+      "Real image",
+      "An image where light really meets. It can be caught on a screen."
+    ],
+    [
+      "Magnification",
+      "Image height ÷ object height. Negative if the image is upside down."
+    ]
+  ],
+  "judge": {
+    "situation": "Two cousins choose a new side mirror for a scooter.",
+    "a": "Farhan: “Take a concave one. It makes things larger, so I'll see the cars behind me better.”",
+    "b": "Meera: “Take a convex one. Cars look smaller, but I see the whole road, and the right way up.”",
+    "better": "b",
+    "why": "Meera is right. A concave mirror makes things larger only when they are close to it. A car far behind is well beyond C, so its image is small, upside down and floats in front of the glass. As the car comes closer, the picture blurs and turns over. A convex mirror gives an upright, sharp image at every distance and a wide view. One must only remember that cars are closer than they look.",
+    "misconception": "A concave mirror always makes things look larger."
+  },
+  "puzzle": {
+    "question": "A toy is made of two hollow mirrors, put together like two bowls, one upside down on the other. The upper one has a hole in the middle. Lay a coin inside, at the bottom. In the hole a coin seems to float. You reach for it, and your fingers go right through. Where is the light coming from?",
+    "approach": "The coin lies near the focus of the upper mirror. So the light that goes up from it leaves that mirror as parallel beams, running down. The lower mirror takes these parallel beams and brings them together again at its own focus, and this is just in the hole. The rays really cross there and then go on into your eye, exactly as if they came from a coin at that place. So it is a **real** image, without any screen. You see it because the light meets there and spreads out again. But there is nothing to touch: the coin is at the bottom.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "arc": [
+            [
+              170,
+              200
+            ],
+            230,
+            310,
+            190
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "arc": [
+            [
+              170,
+              -76
+            ],
+            50,
+            82,
+            190
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "arc": [
+            [
+              170,
+              -76
+            ],
+            98,
+            130,
+            190
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "ellipse": [
+            170,
+            18,
+            16,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "ellipse": [
+            170,
+            120,
+            16,
+            5
+          ],
+          "c": 3,
+          "dash": true
+        },
+        {
+          "arrow": [
+            [
+              164,
+              22
+            ],
+            [
+              134.88,
+              65.68
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              134.88,
+              65.68
+            ],
+            [
+              112,
+              100
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              112,
+              100
+            ],
+            [
+              112.0,
+              56.31999999999999
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              112.0,
+              56.31999999999999
+            ],
+            [
+              112,
+              22
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              112,
+              22
+            ],
+            [
+              142.24,
+              74.64000000000001
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "line": [
+            [
+              142.24,
+              74.64000000000001
+            ],
+            [
+              166,
+              116
+            ]
+          ],
+          "c": 1,
+          "w": 2.5
+        },
+        {
+          "text": "coin",
+          "at": [
+            206,
+            30
+          ],
+          "c": 2
+        },
+        {
+          "text": "floating coin?",
+          "at": [
+            170,
+            132
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "Two hollow mirrors lie on each other like closed bowls, with a coin at the bottom. Above the hole in the upper mirror a coin seems to float.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "talk": {
+    "ask": "Why are you upside down in the bowl of a spoon?",
+    "listen": "The hollow side brings the light from your face together in front of the spoon, and the rays cross on the way. So top and bottom change places. The back of the spoon spreads the light, and there you are upright."
+  },
+  "toolkit": {
+    "skill": "Accuracy and precision",
+    "text": "**Precise** readings lie close together. **Accurate** ones lie close to the true value. You can see precision by repeating. Accuracy you can only check in another way: with a second method, or against a known value. If your readings are precise but wrong, look for a systematic error, such as measuring from the rim of the mirror instead of its middle."
+  }
+}

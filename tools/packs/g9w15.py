@@ -260,7 +260,7 @@ W15 = pack2(15, sim="fall", covers=["grav.orbits", "kin.freefall", "dyn.terminal
     look="On the left, the orange arrow is the skydiver's weight and the teal arrow is the air resistance on her. The purple curve on the right is her speed; the dashed grey line shows a fall with no air.",
     frm=0.8, to=3.2,
     caption="A bigger area lets air resistance balance the weight at a lower speed.",
-    more=[("cannon", "Fire a ball sideways faster and faster, until its fall never reaches the ground: an orbit."), ("orbit", "Watch a planet orbit close to its star, and farther out.")]),
+    more=[("cannon", "Fire a ball sideways faster and faster, until its fall never reaches the ground: an orbit."), ("planets", "Move a planet outwards, or stretch its orbit. The optional unit X23 is about the Solar System.")]),
   inv=INV("Does a falling paper cake case reach a terminal velocity?",
           "Distance fallen (m): 0.40, 0.80, 1.20, 1.60 and 2.00", "Time to fall (s), the mean of several drops",
           ["The same paper case, kept the same shape", "Released from rest, open side up", "Still air: windows shut and fans off"],

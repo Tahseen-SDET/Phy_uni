@@ -1,5 +1,6 @@
 # The board switch and the Additional units (Phase 7): the path follows the board, progress stays with its weeks, a
-# parent can change the order, weeks still being written are passed over, and the written units are offered after the week they build on.
+# parent can change the order, and the units are offered after the week they build on. All 24 are written now, so the
+# pages for a week that is still being written are tested by taking some units away in the test page (WITHOUT).
 # Usage: python3 e2e/boards.py dist/Pocket_Uni.html
 import sys, pathlib, json
 from playwright.sync_api import sync_playwright
@@ -11,6 +12,8 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 
 DONE = "ws => { for (const w of ws) for (let d = 1; d <= 5; d++) state.done['g9:' + w + ':' + d] = true; persist(); }"
+WITHOUT = """codes => { const c = PU.content(); window.__all = window.__all || c.weekIndex; window.__packs = window.__packs || { ...c.weeks }; const out = new Set(PU.path.additional('g9').filter(a => codes.includes(a.code)).map(a => a.week)), gone = e => e.year === 'g9' && out.has(e.week);
+  c.weekIndex = window.__all.filter(e => !gone(e)); for (const [k, p] of Object.entries(window.__packs)) if (gone(p)) delete c.weeks[k]; else c.weeks[k] = p; }"""
 ORDER = "() => Array.from({ length: 36 }, (_, i) => PU.path.label('g9', PU.path.at('g9', i + 1)).replace(/^Week \\d+( · )?/, '') || 'O')"
 with sync_playwright() as pw:
     b = pw.chromium.launch(); errs = []
@@ -37,9 +40,9 @@ with sync_playwright() as pw:
     ev(DONE, [1, 2, 3, 4]); ev("navigate('home')"); wait(120)
     check('WEEK 5 · C3' in view(), 'on the CBSE path the next class is week 5, C3')
     board('igcse')
-    check(ev("[1,2,3,4].every(w => state.done['g9:' + w + ':5'])") and '20 of 170 classes done' in view(), 'after the switch the same classes are done, out of those that are written')
+    check(ev("[1,2,3,4].every(w => state.done['g9:' + w + ':5'])") and '20 of 180 classes done' in view(), 'after the switch the same classes are done, and all 180 are written')
     ev("navigate('home')"); wait(120)
-    check('WEEK 3 · T2' in view() and '170' in pg.inner_text('#progressTop'), 'the next class is the first one left on the new path: week 3, T2')
+    check('WEEK 3 · T2' in view() and '180' in pg.inner_text('#progressTop'), 'the next class is the first one left on the new path: week 3, T2')
     igcse = ev(ORDER); check(igcse[11:13] == ['X5', 'X6'] and igcse[27:33] == ['X7', 'X8', 'X9', 'X10', 'X11', 'X12'] and igcse[35] == 'O', f'the IGCSE path has the plan\'s order {igcse}')
     ev("jump(PU.path.at('g9', 9), 1)"); wait(150)
     check('TERM 1 · WEEK 9 / 36 · UNIT 3 · C6' in view() and pg.inner_text('.pu-tagrow .pu-board >> nth=0') == 'IGCSE 1.5.1', "a class shows its place on the path, and the learner's own board first")
@@ -50,6 +53,9 @@ with sync_playwright() as pw:
     want = ev("prettyDate(dateSequence()[8 * 5])"); check(want in pg.inner_text('#view-class .day >> nth=0'), 'its dates follow the path too')
 
     # ---------- 3. Weeks still being written, and older lessons in their place ----------
+    ev("navigate('year')"); wait(150); check('being written' not in view() and 'standing in' not in view(), 'no week of the IGCSE path is still being written')
+    def without(*codes): ev(WITHOUT, list(codes)); ev("PU.store.update(d => { d.settings.board = 'cbse' }); PU.path.at('g9', 1)"); return lambda x: board(x)   # another board in between, so that the path is worked out anew
+    without('X13', 'X14')('igcse'); ev("navigate('home')"); wait(120); check('170' in pg.inner_text('#progressTop'), 'two unwritten weeks: 170 classes')
     ev("jump(PU.path.at('g9', 20), 5)"); wait(120); ev("moveDay(1)"); wait(150)
     check(ev("PU.path.pos('g9', state.week)") == 22 and '· C11 ·' in view(), 'moving on passes over X13, which is being written, to C11')
     ev("jump(213, 1)"); wait(120); t = view()
@@ -74,6 +80,7 @@ with sync_playwright() as pw:
     check('Why does an airbag save you' in t and 'Momentum and impulse' in t and 'week 9' in t, "the board's own unit has its page")
     ev("PU.unit = 6; navigate('unit')"); wait(120)
     check(pg.locator('[data-pu-testout]').count() == 0, 'a unit that is only part written cannot be tested out of')
+    without()('igcse'); ev("PU.unit = 6; navigate('unit')"); wait(120); check(pg.locator('[data-pu-testout]').count() == 1, 'the same unit, all written, can')
     ev("PU.unit = 8; navigate('unit')"); wait(120); pg.click('[data-pu-testout="8"]'); wait(300)
     topics = ev("[...document.querySelectorAll('#view-exams [data-pu-prob]')].map(x => PU.problems.instance(x.dataset.puProb).problem.topic)")
     check(len(topics) >= 5 and all(x.startswith('th.') for x in topics), f'the heat unit, now written, has its own test {topics}'); pg.click('[data-ex-abandon]'); wait(100)
@@ -107,9 +114,12 @@ with sync_playwright() as pw:
         check(bad == [], f'all 36 weeks, 9 unit pages and the main pages open on the {bid.upper()} path {bad[:5]}')
     board('icse'); icse = ev(ORDER)
     check([x for x in icse if x[0] == 'X'] == ['X1', 'X2', 'X3', 'X4', 'X8', 'X9', 'X12', 'X17', 'X18', 'X15', 'X19', 'X20', 'X21', 'X22'] and icse.count('O') == 7, f'the ICSE path has its 14 Additional units and 7 open weeks {icse}')
-    board('icse'); t = (ev("navigate('year')"), wait(150), view())[2]; check('5 are still being written' in t, 'the ICSE map counts 5 weeks still to come')
+    t = (ev("navigate('year')"), wait(150), view())[2]; check('being written' not in t and 'standing in' not in t, 'no week of the ICSE path is still being written')
     ev("jump(PU.path.at('g9', 13), 1)"); wait(150); t = view(); check('X1' in t and 'standing in' not in t and 'WEEK 13 / 36' in t and 'ICSE 9 Fluids' in pg.inner_text('.pu-tagrow'), 'X1 has its own lessons now, so none stand in for it')
-    ev("jump(PU.path.at('g9', 27), 5)"); wait(120); ev("moveDay(1)"); wait(150); check(ev("PU.path.pos('g9', state.week)") == 28 and 'standing in for X19' in view(), 'the older lessons on charge still stand in for X19')
+    ev("jump(PU.path.at('g9', 27), 5)"); wait(120); ev("moveDay(1)"); wait(150); check(ev('state.week') == 219 and 'standing in' not in view(), 'charge has its own lessons now')
+    without('X17', 'X18', 'X19', 'X20', 'X21')('icse'); t = (ev("navigate('year')"), wait(150), view())[2]; check('3 are still being written' in t, 'with five units taken away, the ICSE map counts the three that no older week stands in for')
+    ev("jump(PU.path.at('g9', 27), 5)"); wait(120); ev("moveDay(1)"); wait(150); check(ev("PU.path.pos('g9', state.week)") == 28 and 'standing in for X19' in view(), 'and the older lessons on charge stand in for X19')
+    without()('icse')
     ev(DONE, [117]); ev("navigate('home')"); ev(DONE, [1, 2, 6, 3, 4, 5, 9, 10, 12, 13, 14, 16]); ev("navigate('home')"); wait(150)
     check('· X2' in view(), 'a learner who finished the older week that stood in for X1 goes on to X2')
     ev("[1,2,3,4,5].forEach(d => delete state.done['g9:117:' + d]); [1,2,6,3,4,5,9,10,12,13,14,16].forEach(w => { if (w > 4) for (let d = 1; d <= 5; d++) delete state.done['g9:' + w + ':' + d]; }); persist()")
@@ -127,11 +137,20 @@ with sync_playwright() as pw:
     check(ev("PU.path.count('g9').done") == n + 5 and '/ 180' in pg.inner_text('#progressTop'), 'optional classes do not count towards the 180')
     ev("jump(16, 4)"); wait(120); check(pg.locator('[data-jump="205:1"]').count() == 1, 'the first open week offers them too')
     ev(DONE, [14]); ev("jump(14, 5)"); wait(150); check('Want to go further? X1' in view(), 'finishing A4 offers density')
-    ev("navigate('year')"); wait(120); u = ev("[...document.querySelectorAll('[data-pu-udet]')].findIndex(d => d.querySelector('.pu-further [data-jump^=\"201:\"]'))"); check(ev("i => [...document.querySelectorAll('[data-pu-udet]')][i].querySelectorAll('.pu-further .pu-tile').length", u) == 4, 'its unit offers the four fluids units as optional')
-    ev(DONE, [30]); ev("jump(30, 5)"); wait(150); check('Want to go further? X7' in view(), 'finishing C16 offers the first heat unit')
-    for old, new in [(125, 208), (126, 210), (127, 209), (128, 211)]:
-        ev(f"jump({old}, 1)"); wait(120); check(pg.locator(f'#view-class [data-jump="{new}:1"]').count() == 1 and 'older lessons' in view(), f'the older heat week {old - 100} points to the unit that rewrote it')
+    ev("navigate('year')"); wait(120); u = ev("[...document.querySelectorAll('[data-pu-udet]')].findIndex(d => d.querySelector('.pu-further [data-jump^=\"201:\"]'))"); check(ev("i => [...document.querySelectorAll('[data-pu-udet]')][i].querySelectorAll('.pu-further .pu-tile').length", u) == 6, 'its unit offers the four fluids units and the two on space as optional')
+    ev(DONE, [30]); ev("jump(30, 5)"); wait(150); t = view(); check('Want to go further? X7' in t and 'Or X16' in t and pg.locator('.pu-offer [data-jump]').count() == 2, 'finishing C16 offers the first heat unit, and the spectrum')
+    ev(DONE, [207]); ev("jump(30, 1); jump(30, 5)"); wait(150); check('Want to go further? X16' in view(), 'a unit that is finished is not offered again')
+    code = {c: ev(f"[...Array(36)].map((_, i) => i + 1).find(w => PU.path.label('g9', w).endsWith('· {c}'))") for c in ('C10', 'C13', 'C15', 'A5')}
+    for c, x in [('C10', 'X13'), ('C13', 'X15'), ('C15', 'X17'), ('A5', 'X23')]:
+        ev(DONE, [code[c]]); ev(f"jump({code[c]}, 5)"); wait(150); check(f'Want to go further? {x}' in view(), f'finishing {c} offers {x}')
+    ev("navigate('year')"); wait(120); all24 = ev("[...new Set([...document.querySelectorAll('.pu-further [data-jump]')].map(x => +x.dataset.jump.split(':')[0]))].sort((a, b) => a - b)")
+    check(all24 == list(range(201, 225)), f'the course map offers every one of the 24 Additional units {all24}')
+    for old, news in [(125, [208]), (126, [210]), (127, [209]), (128, [211]), (129, [217, 218]), (130, [219]), (131, [220, 221])]:
+        ev(f"jump({old}, 1)"); wait(120); check(all(pg.locator(f'#view-class [data-jump="{n}:1"]').count() == 1 for n in news) and 'older lessons' in view(), f'the older week {old - 100} points to the units that rewrote it')
     ev("jump(32, 2)"); wait(150); check(pg.locator('#view-class [data-jump="207:1"]').count() == 1 and pg.locator('#view-class [data-jump="212:1"]').count() == 1, 'the open week about heat offers the six heat units')
+    ev("jump(32, 3)"); wait(150); check(all(pg.locator(f'#view-class [data-jump="{n}:1"]').count() == 1 for n in range(215, 223)), 'its next day offers waves, light, electricity and magnetism')
+    ev("jump(27, 3)"); wait(150); check(all(pg.locator(f'#view-class [data-jump="{n}:1"]').count() == 1 for n in (203, 204, 213, 214)), 'the open week before it offers the energy units')
+    ev("jump(16, 4)"); wait(150); check(pg.locator('#view-class [data-jump="223:1"]').count() == 1, 'and the first one the units on space')
     ev("jump(118, 1)"); wait(120); check(pg.locator('#view-class [data-jump="202:1"]').count() == 1 and pg.locator('#view-class [data-jump="204:1"]').count() == 1 and 'older lessons' in view(), 'an older week points to the units that rewrote it')
     board('igcse'); check(ev("PU.path.pos('g9', 205)") == 12 and ev("[1,2,3,4,5].every(d => state.done['g9:205:' + d])"), 'and on the IGCSE path the same finished week is week 12')
     ctx.close()
@@ -139,7 +158,7 @@ with sync_playwright() as pw:
     # ---------- 8. Phones ----------
     ctx, pg = fresh(viewport={'width': 360, 'height': 780}, has_touch=True, is_mobile=True); pg.click('[data-pl-close]'); pg.evaluate("setYear('g9'); PU.store.update(d => { d.settings.board = 'icse' })")
     wide = []
-    for name, js in [('board', "navigate('board')"), ('editor', "document.querySelector('[data-pb=edit]').click()"), ('map', "PU.mapOpen={g9:true};navigate('year')"), ('being written', "jump(213,1)"), ('X7', "jump(207,1)"), ('X8 day 3', "jump(208,3)"), ('X10 day 4', "jump(210,4)"), ('X12', "jump(212,1)"), ('X12 day 2', "jump(212,2)"), ('X1', "jump(201,1)"), ('X3 day 3', "jump(203,3)"), ('X4 day 4', "jump(204,4)"), ('X5', "jump(205,1)"), ('X5 day 3', "jump(205,3)"), ('X6 day 4', "jump(206,4)"), ('unit', "PU.unit=4;navigate('unit')")]:
+    for name, js in [('board', "navigate('board')"), ('editor', "document.querySelector('[data-pb=edit]').click()"), ('map', "PU.mapOpen={g9:true};navigate('year')"), ('being written', f"({WITHOUT})(['X13']); jump(213,1)"), ('X13', f"({WITHOUT})([]); jump(213,1)"), ('X14 day 3', "jump(214,3)"), ('X15 day 4', "jump(215,4)"), ('X16', "jump(216,1)"), ('X17', "jump(217,1)"), ('X18', "jump(218,1)"), ('X18 day 3', "jump(218,3)"), ('X19 day 3', "jump(219,3)"), ('X20', "jump(220,1)"), ('X21 day 3', "jump(221,3)"), ('X22 day 2', "jump(222,2)"), ('X23 day 3', "jump(223,3)"), ('X24', "jump(224,1)"), ('X7', "jump(207,1)"), ('X8 day 3', "jump(208,3)"), ('X10 day 4', "jump(210,4)"), ('X12', "jump(212,1)"), ('X12 day 2', "jump(212,2)"), ('X1', "jump(201,1)"), ('X3 day 3', "jump(203,3)"), ('X4 day 4', "jump(204,4)"), ('X5', "jump(205,1)"), ('X5 day 3', "jump(205,3)"), ('X6 day 4', "jump(206,4)"), ('unit', "PU.unit=4;navigate('unit')")]:
         pg.evaluate(js); pg.wait_for_timeout(200); w = pg.evaluate("document.documentElement.scrollWidth")
         if w > 362: wide.append((name, w))
     check(not wide, f'the new pages fit a 360 px phone {wide}')

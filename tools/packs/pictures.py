@@ -592,3 +592,131 @@ pic('g9-x12',
     'Cans covered in foil stand in the sun, each with a thermometer in its lid. None, two quarters or all of the side is covered in dull black paper.'),
   puzzle=P(140, [circ(84, 70, 44, 1), circ(256, 70, 44, 2), circ(256, 70, 56, 2, False, dash=True), tx('no blanket', 84, 66, 1), tx('thick air', 256, 66, 2), ar(136, 96, 168, 112, 3, 2.5), ar(204, 96, 174, 112, 3, 2.5), tx('238 W out', 170, 122, 3), tx('?', 170, 60, 4, s=20)],
     'Two planets that give out the same 238 watts from each square metre. One has no greenhouse gases, the other a thick air.'))
+
+# ---------- energy and waves (X13 to X16) ----------
+pic('g9-x13',
+  scene=P(150, [box(14, 8, 128, 118, 2), box(198, 8, 128, 118, 1), ic('bulb', 78, 44, 40, 2), ic('bulb', 262, 44, 40, 1), tx('old bulb: 60 W', 78, 20, 2), tx('LED: 8 W', 262, 20, 1), *[ln([[78 + 30 * a, 70 + 30 * b], [78 + 42 * a, 70 + 42 * b]], 2, 2.5) for a, b in ((-1, 0), (1, 0), (-.7, .7), (.7, .7), (0, 1.05))], *[ln([[262 + 30 * a, 70 + 30 * b], [262 + 42 * a, 70 + 42 * b]], 1, 2.5) for a, b in ((-1, 0), (1, 0), (-.7, .7), (.7, .7), (0, 1.05))], tx('equally bright', 170, 134, 3)],
+    'Two rooms, equally bright. One is lit by an old 60 watt bulb and the other by an 8 watt LED.'),
+  setup=P(186, [gl(0, 340, 8), ln([[64, 8], [64, 168]], 4, 3), *[t for k in range(0, 6) for t in (ln([[64, 10 + 30 * k], [76, 10 + 30 * k]], 4, 2), tx(str(20 * k), 56, (13 if k == 0 else 5) + 30 * k, 4, 'end'))], tx('cm', 64, 176, 4), ic('ball', 104, 160, 14, 2), ln([[108, 158], [132, 10], [148, 90], [156, 118], [164, 118], [172, 90], [188, 10], [200, 64], [208, 84], [216, 64], [228, 10]], 2, 2, dash=True), tx('100', 128, 156, 2), tx('72', 160, 126, 2), tx('52', 208, 94, 2), ic('phone', 300, 70, 30), tx('film it in', 300, 54, 1), tx('slow motion', 300, 38, 1)],
+    'A ball dropped beside a scale on the wall. It bounces to 72 and then to 52 centimetres, and a phone films it.'),
+  exit={'e2': P(120, [box(10, 20, 90, 75, 1), box(100, 26, 130, 69, 2), box(100, 21.5, 130, 4.5, 3), box(100, 20, 130, 1.5, 4), tx('1500 J', 55, 54, 1), tx('thermal, 1380 J', 165, 56, 2), tx('moving air, 90 J', 236, 26, 3, 'start'), tx('sound, ?', 236, 8, 4, 'start'), ar(231, 60, 246, 60, 2, 4), dim(4, 20, 4, 95, '', 0, 0, 1), tx('75 mm', 10, 104, 1, 'start')],
+      'A Sankey diagram of a hair dryer. 1500 joules go in through an arrow 75 millimetres wide. 1380 joules are thermal, 90 are kinetic energy of the air, and the rest is sound.', W=350)},
+  puzzle=P(140, [box(10, 8, 320, 124, 4, False), box(60, 10, 70, 104, 1), ln([[60, 114], [28, 100], [28, 10]], 1, 3), tx('cold', 95, 60, 1), ar(24, 60, 56, 60, 1, 3), ar(134, 60, 176, 60, 2, 3), tx('warm air at', 226, 66, 2), tx('the back', 226, 50, 2), ic('sun', 296, 96, 30), tx('Is the kitchen cooler?', 226, 24, 3)],
+    'A fridge with its door open in a closed kitchen. Cold air comes out at the front and warm air at the back.'))
+
+pic('g9-x14',
+  scene=P(160, [*[z for y, lab, a, c, v in ((112, 'power', 187, 1, '55%'), (52, 'energy', 99, 1, '29%')) for z in (box(70, y, 340 * .75, 34, 2), box(70, y, a * .75, 34, c), tx(lab, 62, y + 11, 4, 'end'), tx(v, 70 + a * .375, y + 11, c))], tx('no fossil fuel', 92, 22, 1, 'start'), tx('coal, oil and gas', 232, 22, 2, 'start'), box(74, 20, 12, 12, 1), box(214, 20, 12, 12, 2)],
+    "India's electricity in two bars. By power, 55 percent of the stations use no fossil fuel. By energy, they made only 29 percent."),
+  setup=P(170, [box(20, 22, 170, 130, 4, False), box(38, 96, 134, 34, 1), tx('01452.6', 105, 106, 1, s=20), tx('kWh', 105, 76, 4), circ(105, 48, 18, 4, False), ln([[92, 48], [118, 48]], 2, 3), ic('girl', 236, 14, 60), ic('clock', 304, 100, 40), tx('look, never', 304, 60, 2), tx('touch', 304, 44, 2), tx('every 3 h', 304, 146, 3)],
+    'An electricity meter that shows 1452.6 kilowatt-hours. A girl reads it every three hours and does not touch it.'),
+  exit={'e4': P(130, [gl(0, 340, 8), *[z for x in (50, 120, 190) for z in (ln([[x, 9], [x, 78]], 4, 4), ln([[x, 78], [x, 112]], 1, 4), ln([[x, 78], [x + 28, 60]], 1, 4), ln([[x, 78], [x - 28, 60]], 1, 4))], tx('50 MW', 278, 84, 1), tx('30% on average', 278, 62, 3), tx('24 h', 278, 40, 4)],
+      'Three wind turbines. The label says 50 megawatts, and they reach 30 percent of it on average.')},
+  puzzle=P(130, [box(6, 44, 86, 46, 2), box(128, 44, 86, 46, 1), box(250, 44, 86, 46, 3), tx('lasers', 49, 70, 2), tx('fuel grain', 171, 70, 1), tx('heat', 293, 70, 3), tx('? MJ', 49, 52, 2), tx('8.6 MJ', 293, 52, 3), ar(92, 67, 126, 67, 1, 4), ar(214, 67, 248, 67, 3, 4), tx('2.08 MJ of light', 110, 104, 1), tx('What went in at the very start?', 171, 16, 4)],
+    'Lasers send 2.08 megajoules of light on to a grain of fuel, which gives 8.6 megajoules of heat. What the lasers took from the grid is not shown.'))
+
+pic('g9-x15',
+  scene=P(130, [box(0, 6, 340, 40, 1), *[dict(ellipse=[70, 46, 22 * k, 5.5 * k], c=1, w=2.5) for k in (1, 2, 3)], ic('ball', 70, 88, 18, 4), ar(70, 86, 70, 62, 2, 3), tx('splash', 116, 98, 2), dict(ellipse=[284, 48, 14, 5], c=3, fill=True), ar(284, 58, 284, 82, 3, 3), ar(284, 40, 284, 16, 3, 3), tx('leaf', 284, 90, 3), ar(150, 66, 238, 66, 1, 4), tx('What travels?', 194, 78, 1)],
+    'A stone falls into a pond. Rings spread out towards a leaf, which bobs up and down.'),
+  setup=P(170, [gl(0, 340, 8), dict(area=[[40, 24], [300, 24], [300, 52], [220, 54], [150, 62], [100, 74], [60, 66], [40, 62]], c=1), ln([[40, 92], [40, 24], [300, 24], [300, 92]], 4, 4), ar(104, 88, 172, 88, 2, 4), tx('one wave, to and fro', 176, 100, 2), dim(40, 126, 300, 126, '40 cm', 0, 8), ic('ruler', 320, 60, 70, rot=90, mid=True), tx('depth', 268, 34, 1), ic('stopwatch', 20, 110, 32)],
+    'A flat tray with a little water. One wave runs to and fro along its 40 centimetres, and a ruler shows the depth.', W=350),
+  exit={'e1': PLOT((0, 20, "distance (cm)", 2), (-4, 4, "height (cm)", 2), [dict(curve="3*sin(360*x/8)", c=1, w=3)], 'A graph of a wave: height against distance. Crests at 2, 10 and 18 centimetres, troughs at 6 and 14 centimetres.'),
+        'e4': P(140, [box(0, 0, 340, 140, 1), dict(area=[[150, 0], [340, 0], [340, 140], [230, 140]], c=2), ln([[150, 0], [230, 140]], 4, 3), *[ln([[x, 6], [x, 134]], 1, 2.5) for x in (24, 60, 96, 132)], ar(60, 70, 120, 70, 2, 4), tx('deep', 40, 116, 1), tx('shallow', 290, 116, 2), tx('?', 262, 58, 2, s=20)],
+        'Ripples in deep water run to the right towards a slanting border with shallow water.')},
+  puzzle=P(130, [*[ic('sitter' if abs(i - 4) > 1 else 'person', 24 + 36 * i, 10, 26 if abs(i - 4) > 1 else 24, 1 + (i % 3)) for i in range(9)], ar(210, 108, 280, 108, 2, 4), tx('once round: 400 m in 40 s', 120, 104, 2)],
+    'A row of spectators. Those in the middle stand, the others sit, and the wave runs to the right.'))
+
+pic('g9-x16',
+  scene=P(130, [ic('earth', 36, 30, 56), tx('Earth', 36, 12, 1), ic('satellite', 300, 40, 50), tx('Voyager 1', 300, 100, 4), ar(76, 74, 250, 74, 1, 3.5), ar(76, 44, 250, 44, 3, 3.5), tx('radio: 1 day', 160, 82, 1), tx('gamma: ?', 160, 24, 3)],
+    'A radio wave and a gamma ray leave the Earth together for the probe Voyager 1. The radio wave needs one day.'),
+  setup=P(170, [box(20, 14, 240, 140, 4, False), box(206, 26, 44, 116, 4), dict(ellipse=[112, 30, 84, 8], c=4, fill=True), box(40, 38, 144, 18, 2), *[dot(x, 50, 3, 7) for x in (62, 112, 162)], dim(62, 78, 112, 78, '', 0, 0), dim(112, 78, 162, 78, '6 cm', -26, 8), tx('melted spots', 112, 118, 3), tx('2450', 228, 92, 4), tx('MHz', 228, 76, 4), ic('stopwatch', 300, 100, 34), tx('20 s', 300, 84, 1), tx('no turning', 302, 50, 2), tx('plate', 302, 34, 2)],
+    'A bar of chocolate lies still in a microwave oven. After 20 seconds it has melted spots about 6 centimetres apart. The label says 2450 megahertz.', W=350),
+  exit={'e4': P(130, [*cap(70, 270, 10, 700, 3), ic('satellite', 170, 92, 40), ic('person', 120, 4, 20), ic('house', 214, 2, 30), ar(126, 34, 158, 88, 2, 3), ar(182, 88, 210, 40, 3, 3), dim(262, 10, 262, 104, '550 km', 36, -6)],
+        'A satellite 550 kilometres above the ground. A signal goes up from a person and down to a house.')},
+  puzzle=P(140, [box(16, 20, 120, 108, 4, False), *[circ(34 + 14 * i, 36 + 14 * j, 3.4, 4) for i in range(7) for j in range(6)], tx('holes: 1.5 mm', 76, 2, 4), ln([[170 + 1.5 * i, 96 + 20 * math.sin(i / 100 * 6.283)] for i in range(100)], 2, 3, smooth=True), dim(170, 58, 320, 58, 'microwave: 122 mm', 0, -16, 2), ar(170, 14, 320, 14, 3, 3), tx('light: 0.0005 mm', 245, 22, 3)],
+    'The metal sheet in the door of a microwave oven has holes 1.5 millimetres wide. A microwave is 122 millimetres long, a wave of light 0.0005 millimetres.', W=350))
+
+# ---------- light (X17, X18) ----------
+pic('g9-x17',
+  scene=P(130, [gl(0, 340, 8), ic('lorry', 84, 9, 130, 2), box(30, 72, 92, 22, 4, False), tx('ECNALUBMA', 76, 78, 2), ic('car', 260, 9, 90, 1), ar(150, 84, 214, 60, 3, 3), box(206, 92, 116, 26, 1), tx('AMBULANCE', 264, 100, 1), tx('in his mirror', 264, 74, 1)],
+    'An ambulance with its name painted back to front drives behind a car. In the car’s mirror the word is the right way round.'),
+  setup=P(170, [mir(310, 24, 30, 24), ln([[170, 24], [170, 160]], 4, 2, dash=True), tx('normal', 176, 150, 4, 'start'), *[ln([[170, 24], [170 - 130 * math.sin(math.radians(a)), 24 + 130 * math.cos(math.radians(a))]], 4, 1.2) for a in (20, 30, 40, 50, 60)], ray([[70.4, 142.7], [170, 24], [269.6, 142.7]], 2), ic('torch', 58, 144, 40, rot=-50, mid=True), dot(233, 99, 3, 5), dot(258, 129, 3, 5), tx('two dots', 268, 92, 3, 'start'), tx('mirror', 306, 2, 4)],
+    'A narrow beam from a torch follows a line at 40 degrees to the normal and is reflected by a mirror. Two dots mark the reflected beam.'),
+  exit={'e3': P(150, [gl(0, 340, 8), ic('girl', 60, 9, 56), mir(200, 134, 200, 74), dim(110, 9, 110, 138, '1.56 m', 30, -4), tx('mirror: ?', 262, 100, 2), tx('2.0 m or 3.0 m away', 262, 24, 1)],
+        'A girl 1.56 metres tall in front of a mirror that hangs on a wall.')},
+  puzzle=P(150, [mir(60, 40, 170, 140), mir(170, 140, 280, 40), circ(170, 44, 24, 3), dot(161, 48, 4, 3), ln([[174, 48], [184, 48]], 4, 3), circ(170, 118, 13, 2), tx('?', 170, 113, 4), tx('you, winking', 170, 4, 3), tx('90°', 170, 88, 4)],
+    'A winking face looks into the corner of two mirrors at right angles.'))
+
+def bowl(x, y, R, a=26, up=True, c=4):
+    """A curved mirror seen from the side, lying like a bowl with its lowest (or, upside down, highest) point at (x, y)."""
+    return dict(arc=[[x, y + R], 270 - a, 270 + a, R], c=c, w=4) if up else dict(arc=[[x, y - R], 90 - a, 90 + a, R], c=c, w=4)
+pic('g9-x18',
+  scene=P(150, [dict(ellipse=[70, 78, 40, 54], c=4, w=3, fill=True), ln([[70, 24], [70, 2]], 4, 7), dict(ellipse=[230, 78, 40, 54], c=4, w=3, fill=True), ln([[230, 24], [230, 2]], 4, 7), dict(area=[[62, 98], [62, 72], [70, 62], [78, 72], [78, 98]], c=3), dict(area=[[208, 44], [208, 92], [230, 116], [252, 92], [252, 44]], c=2), tx('far', 120, 78, 3, 'start'), tx('close', 280, 78, 2, 'start')],
+    'The hollow side of a spoon, twice. A finger far away shows small and upside down. A finger very close shows large and upright.'),
+  setup=P(170, [gl(0, 340, 8), dict(arc=[[180, 84], -30, 30, 130], c=4, w=5), ln([[310, 84], [310, 10]], 4, 3), ic('bulb', 120, 60, 34, 3), ln([[120, 62], [120, 10]], 4, 3), box(36, 40, 8, 90, 1), ray([[132, 84], [305, 116], [46, 74]], 2), ray([[132, 84], [306, 60], [46, 74]], 2), dim(120, 146, 310, 146, 'object: 30 cm', 0, 8, 3), dim(40, 24, 310, 24, 'sharp image: ?', 0, 7, 1), tx('card', 30, 136, 1)],
+    'A bright lamp stands in front of a hollow mirror. Farther away a white card catches its sharp image.', W=345),
+  exit={'e3': P(140, [dict(area=[[40, 26], [300, 40], [290, 116], [60, 126]], c=1), ln([[40, 26], [300, 40], [290, 116], [60, 126], [40, 26]], 4, 5), ic('car', 176, 60, 50, 2), ln([[60, 40], [150, 84]], 4, 2), ln([[280, 44], [206, 84]], 4, 2), tx('closer than they appear', 172, 6, 2)],
+        'A car seen small in a side mirror, with the words: closer than they appear.')},
+  puzzle=P(150, [bowl(170, 10, 190, 40), dict(arc=[[170, -76], 50, 82, 190], c=4, w=4), dict(arc=[[170, -76], 98, 130, 190], c=4, w=4), dict(ellipse=[170, 18, 16, 5], c=2, fill=True), dict(ellipse=[170, 120, 16, 5], c=3, dash=True), ray([[164, 22], [112, 100], [112, 22], [166, 116]], 1), tx('coin', 206, 30, 2), tx('floating coin?', 170, 132, 3)],
+    'Two hollow mirrors lie on each other like closed bowls, with a coin at the bottom. Above the hole in the upper mirror a coin seems to float.'))
+
+# ---------- electricity and magnetism (X19 to X22) ----------
+def sgn(x, y, s, c=None): return tx(s, x, y, c or (2 if s == '+' else 1), s=17)
+pic('g9-x19',
+  scene=P(150, [box(250, 6, 80, 136, 4), tx('wall', 292, 124, 4), ic('balloon', 214, 30, 62, 1), *[sgn(x, y, '−') for x, y in ((230, 106), (232, 90), (222, 120))], sgn(262, 104, '+'), sgn(262, 82, '+'), sgn(314, 104, '−'), sgn(314, 82, '−'), ic('girl', 70, 6, 50), tx('rubbed on her hair', 104, 128, 3), ar(120, 90, 172, 90, 3, 3)],
+    'A girl has rubbed a balloon on her hair. It sticks to a wall that nobody has rubbed. In the wall the positive charges are nearest to the balloon.'),
+  setup=P(150, [bench(0, 340, 10), *[box(110 + (i * 29) % 130, 13 + (i % 2) * 2, 8, 3, 2) for i in range(9)], box(96, 84, 150, 16, 1), *[ln([[100 + 9 * i, 84], [100 + 9 * i, 62]], 1, 3) for i in range(17)], *[box(118 + 32 * i, 52, 8, 8, 2) for i in range(4)], dim(270, 18, 270, 62, '1 cm', 28, -5), ic('hand', 60, 70, 50), tx('5 to 25 rubs', 170, 116, 1), tx('bits, 5 mm', 60, 30, 2), ic('stopwatch', 312, 100, 30), tx('3 s', 312, 84, 4)],
+    'A comb that has been rubbed is held one centimetre above small bits of paper. Some of them hang on its teeth.'),
+  exit={'e2': P(130, [ln([[60, 124], [300, 124]], 4, 4), ln([[200, 124], [236, 58]], 4, 1.5), circ(241, 46, 14, 4), tx('?', 241, 41, 4), box(60, 38, 110, 14, 2), *[sgn(76 + 26 * i, 40, '+') for i in range(4)], ar(186, 46, 214, 46, 3, 3), ln([[200, 124], [200, 70]], 4, 1, dash=True)],
+        'A ball on a thread swings away from a positive rod.')},
+  puzzle=P(150, [box(120, 120, 60, 14, 4), box(160, 104, 14, 18, 4), ln([[167 + 0.0052 * max(0, 96 - y) ** 2, y] for y in range(104, 4, -6)], 1, 6), box(214, 66, 110, 14, 1), *[sgn(230 + 26 * i, 68, '−') for i in range(4)], tx('comb', 268, 94, 1), tx('water', 136, 40, 1), box(10, 66, 90, 14, 2), *[sgn(24 + 22 * i, 68, '+') for i in range(4)], tx('glass rod', 54, 94, 2), tx('and now?', 54, 44, 2)],
+    'A thin stream of water from a tap bends towards a negative comb. On the other side a positive glass rod waits.'))
+
+pic('g9-x20',
+  scene=P(150, [ln([[10, 130], [330, 130]], 4, 4), ln([[60, 130], [60, 70]], 4, 2.5), box(44, 40, 32, 34, 4), dot(60, 57, 2, 5), ln([[260, 130], [260, 96]], 4, 2.5), ic('bulb', 260, 52, 32), ln([[60, 122], [260, 122]], 1, 6), *[dot(76 + 20 * i, 122, 3, 4) for i in range(10)], ar(118, 104, 190, 104, 3, 3), tx('switch', 60, 20, 4), tx('lamp', 260, 20, 4), tx('0.07 mm in a second', 156, 84, 3), tx('at once!', 306, 74, 2)],
+    'A switch by the door and a lamp on the ceiling, joined by a wire full of electrons, which move 0.07 millimetres in a second.'),
+  setup=P(170, [gl(0, 340, 8), *[z for k in range(4) for z in (box(100, 12 + 26 * k, 90, 6, 4), box(104, 18 + 26 * k, 82, 9, 1), box(98, 27 + 26 * k, 94, 9, 2))], tx('coin', 74, 104, 2, 'end'), tx('wet paper', 74, 70, 1, 'end'), tx('foil', 74, 34, 4, 'end'), ln([[146, 116], [146, 134], [262, 134], [262, 112]], 2, 2), ln([[100, 14], [84, 14], [84, 156], [294, 156], [294, 112]], 1, 2), box(244, 44, 70, 68, 4, False), box(252, 80, 54, 24, 1), tx('2.10', 279, 87, 1), tx('V', 279, 56, 4)],
+    'A pile of coins, wet paper and foil. A multimeter between the lowest foil and the highest coin shows 2.10 volts.'),
+  exit={'e1': P(140, [*loop(40, 24, 310, 110, top=[(0.18, 'lamp', '1'), (0.42, 'lamp', '2'), (0.64, 'open'), (0.86, 'lamp', '3')], bottom=[(0.5, 'battery')])],
+        'A battery with three lamps in series. An open switch lies between the second and the third lamp.', W=350)},
+  puzzle=P(140, [ln([[0, 96], [340, 96]], 4, 4), ln([[0, 40], [340, 40]], 4, 4), tx('11 000 V', 40, 106, 2), *[z for x in (110,) for z in (dict(ellipse=[x, 114, 18, 9], c=4, fill=True), circ(x + 17, 122, 6, 4), ln([[x - 4, 106], [x - 4, 97]], 4, 2), ln([[x + 5, 106], [x + 5, 97]], 4, 2))], tx('fine', 110, 74, 3), dict(ellipse=[246, 68, 9, 18], c=2, fill=True), dict(area=[[246, 74], [222, 96], [236, 66]], c=2), dict(area=[[246, 62], [272, 40], [256, 70]], c=2), tx('touches both', 300, 64, 2)],
+    'A crow sits on one power line. A larger bird touches two lines with its wings.'))
+
+pic('g9-x21',
+  scene=P(150, [gl(0, 340, 8), box(170, 10, 130, 84, 4), box(186, 88, 98, 10, 4), *[ln([[188 + 94 * (i % 2 == 0) - 0, 28 + 12 * i], [188 + 94 * (i % 2), 28 + 12 * i]], 2, 4) for i in range(5)], *[ln([[188 + 94 * (i % 2), 28 + 12 * i], [188 + 94 * (i % 2), 40 + 12 * i]], 2, 4) for i in range(4)], ln([[170, 24], [120, 14], [70, 40], [50, 90]], 1, 7), box(30, 90, 40, 34, 4), dot(43, 107, 4, 3), dot(57, 107, 4, 3), tx('glows', 235, 104, 2), tx('stays cool', 116, 44, 1), tx('4 A everywhere', 130, 130, 3)],
+    'A toaster whose wire glows. The thick cable from the socket stays cool, although the same 4 amperes run through both.'),
+  setup=P(150, [box(10, 14, 230, 118, 4, False), box(36, 66, 180, 8, 4), *[z for i in range(6) for z in (ln([[36 + 30 * i, 58], [36 + 30 * i, 64]], 4, 1.5), tx(str(2 * i), 36 + 30 * i, 42, 4))], tx('cm', 228, 42, 4), tx('pencil line, 2 mm wide', 122, 18, 4), ln([[36, 72], [30, 112], [150, 146], [284, 146], [284, 112]], 1, 2.5), ln([[156, 72], [166, 116], [270, 128], [270, 112]], 2, 2.5), box(252, 40, 74, 72, 4, False), box(260, 80, 58, 24, 1), tx('11.8', 289, 87, 1), tx('kΩ', 289, 56, 4)],
+    'A pencil line with marks every 2 centimetres. The probes of a multimeter touch it at 0 and at 8 centimetres, and it shows 11.8 kilohms.'),
+  exit={'e3': PLOT((-4, 4, "voltage (V)", 2), (-0.2, 0.4, "current (A)", 0.2), [dict(line=[[-4, 0], [0.7, 0], [3.7, 0.4]], c=1, w=3)], 'A graph of current against voltage. For negative voltages the current is zero. From about 0.7 volts on it rises steeply.')},
+  puzzle=P(140, [*wired([40, 104], [300, 104]), ln([[40, 24], [40, 104]], 4, 2.2), ln([[300, 24], [300, 104]], 4, 2.2), ln([[40, 24], [130, 24]], 4, 2.2), ln([[210, 24], [300, 24]], 4, 2.2), tx('230 V', 170, 19, 4), ic('bulb', 110, 84, 32), ic('bulb', 230, 84, 32), tx('60 W', 110, 62, 1), tx('100 W', 230, 62, 2), tx('?', 170, 116, 3, s=20)],
+    'A 60 watt bulb and a 100 watt bulb are joined one after the other to 230 volts.', W=345))
+
+pic('g9-x22',
+  scene=P(160, [ic('earth', 84, 10, 130), box(76, 44, 16, 32, 2), box(76, 76, 16, 32, 1), tx('?', 60, 86, 1, s=20), tx('?', 60, 54, 2, s=20), circ(250, 78, 46, 4, False), dict(area=[[250, 116], [243, 78], [257, 78]], c=2, solid=True), dict(area=[[250, 40], [243, 78], [257, 78]], c=1, solid=True), tx('N', 270, 100, 2), tx('S', 270, 48, 1), tx('north', 250, 130, 4), tx('a compass', 250, 12, 4)],
+    'A compass needle with its north pole pointing north. Beside it is the Earth with a bar magnet inside, whose poles are marked with question marks.'),
+  setup=P(170, [box(80, 104, 160, 12, 4), box(74, 98, 8, 24, 4), *[ln([[110 + 11 * i, 98], [116 + 11 * i, 122]], 2, 4) for i in range(10)], ln([[110, 98], [142, 76], [142, 46], [132, 46]], 2, 2.5), ln([[215, 122], [216, 142], [56, 142], [56, 46], [66, 46]], 2, 2.5), box(66, 36, 66, 20, 1), tx('1.5 V', 99, 41, 1), *[z for k in range(4) for z in (dict(ellipse=[238 + (k % 2) * 7, 92 - 17 * k, 4, 9], c=3, w=2.5),)], *[dict(ellipse=[206 + (i * 23) % 100, 14 + (i % 3) * 5, 9, 4], c=3, w=2) for i in range(9)], tx('10 turns, then 20 ...', 290, 126, 2), tx('clips', 290, 60, 3), tx('3 s only', 99, 18, 2)],
+    'A nail with a coil of ten turns, joined to a 1.5 volt cell. Paper clips hang from its tip, and more lie below.', W=350),
+  exit={'e2': P(130, [*[ln([[10, 65 + 7 * k], [90, 65 + 7 * k], [330, 65 + 22 * k]], 3, 2) for k in (-2, -1, 0, 1, 2)], *[ar(50, 65 + 7 * k, 56, 65 + 7 * k, 3, 2.2) for k in (-2, -1, 0, 1, 2)], *[z for n, x in (('A', 40), ('B', 180), ('C', 310)) for z in (ln([[x, 18], [x, 112]], 2, 1.2, dash=True), tx(n, x, 2, 2))]],
+        'Five field lines that are close together at A, farther apart at B and farthest apart at C.')},
+  puzzle=P(140, [box(30, 88, 120, 22, 4), box(79, 24, 22, 62, 4), box(200, 88, 120, 22, 4), box(249, 24, 22, 62, 4), tx('in your hand', 90, 6, 3), tx('in your hand', 260, 6, 3), tx('sticks', 90, 118, 1), tx('falls off', 260, 118, 2)],
+    'Two bars held like a letter T. On the left the upright bar sticks to the middle of the other. On the right it falls off.', W=350))
+
+# ---------- space (X23, X24) ----------
+from g9x23 import moonface
+pic('g9-x23',
+  scene=P(140, [dict(ellipse=[170, 74, 140, 50], c=4, w=1.5), ic('sun', 182, 54, 40), ic('earth', 44, 64, 20), ic('earth', 296, 64, 20), ln([[66, 74], [160, 74]], 1, 1.5, dash=True), ln([[204, 74], [284, 74]], 2, 1.5, dash=True), tx('July', 100, 56, 1), tx('January', 250, 56, 2), tx('152', 112, 80, 1), tx('147', 246, 80, 2), tx('million km', 170, 32, 4), tx('colder in Delhi?', 270, 8, 2)],
+    'The Earth’s path round the Sun. In January it is 147 million kilometres away, in July 152 million.'),
+  setup=P(160, [gl(0, 340, 14), dict(area=[[272, 14], [280, 28], [296, 34], [312, 28], [320, 14]], c=2, solid=True), *moonface(72, 128, 13, 0.19), ic('person', 130, 15, 26), ln([[137, 54], [280, 26]], 2, 1.5, dash=True), ln([[124, 66], [81, 118]], 1, 1.5, dash=True), dict(arc=[[132, 60], -13, 126, 34], c=3), tx('count the fists', 200, 112, 3), tx('one fist: 10°', 208, 94, 4), tx('the Sun has set', 270, 44, 2), tx('Moon', 34, 122, 1)],
+    'After sunset a person measures the angle between the place where the Sun has set and the Moon, in fists at arm’s length.'),
+  exit={'e2': P(110, [*moonface(170, 56, 40, 0.25), tx('tonight', 256, 50, 4)], 'The Moon with its right half lit.')},
+  puzzle=P(150, [dict(area=[[0, 0], [0, 34], [60, 44], [170, 48], [280, 44], [340, 34], [340, 0]], c=4), ic('person', 170, 48, 24, 1), dict(area=[[196, 47], [202, 66], [216, 74], [230, 66], [236, 47]], c=1), ic('earth', 170, 116, 30), ln([[170, 102], [170, 86]], 3, 1.5, dash=True), ic('sun', 32, 100, 34), tx('your station', 280, 60, 1), tx('the Earth', 226, 126, 3)],
+    'A person stands beside a station on the Moon and looks up at the Earth.'))
+
+pic('g9-x24',
+  scene=P(140, [circ(64, 76, 44, 2), *[ar(64 + 50 * math.cos(math.radians(a)), 76 + 50 * math.sin(math.radians(a)), 64 + 62 * math.cos(math.radians(a)), 76 + 62 * math.sin(math.radians(a)), 2, 3) for a in range(0, 360, 45)], tx('a star', 64, 71, 2), ar(140, 76, 236, 76, 3, 4), tx('iron', 188, 88, 3), ic('girl', 276, 14, 48), tx('4 g in you', 276, 128, 3), tx('how did it get here?', 188, 44, 4)],
+    'A star that blows up sends out its atoms. An arrow leads to a girl who has four grams of iron in her blood.'),
+  setup=P(170, [circ(70, 84, 34, 1), circ(236, 84, 68, 1), *[z for cx, k in ((70, 1), (236, 2)) for z in (dot(cx - 14 * k, 84, 2, 6), *[dot(cx - 14 * k + dx * k, 84 + dy * k, 4, 4) for dx, dy in ((9, 10), (18, -8), (26, 14), (34, -4))])], ar(116, 84, 156, 84, 3, 4), tx('home', 52, 30, 2), ln([[56, 78], [53, 44]], 2, 1.2, dash=True), tx('blow', 136, 96, 3), tx('twice as wide', 236, 158, 1)],
+    'A small balloon with a home dot and four other dots. Beside it is the same balloon, twice as wide, with all of the dots farther apart.'),
+  exit={'e4': P(110, [*[z for y in (66, 18) for z in [sw(20 + (a - 400) * 0.9, y, (b - a) * 0.9 + 0.6, 24, c) for c, a, b in (('#5b3fa8', 400, 440), ('#3f63c9', 440, 490), ('#3f9e8f', 490, 520), ('#55a84f', 520, 560), ('#d9c93a', 560, 590), ('#e58a2e', 590, 630), ('#cc4438', 630, 700))]], sw(108.5, 66, 3, 24, '#14161f'), sw(122, 18, 3, 24, '#14161f'), tx('500 nm', 110, 96, 4), tx('515 nm', 123, 2, 4), tx('here', 312, 74, 4), tx('galaxy', 318, 26, 4)],
+        'Two coloured bands. A dark line at 500 nanometres in the first is at 515 nanometres in the light of the galaxy.', W=350)},
+  puzzle=P(140, [dict(area=[[0, 30], [340, 30], [340, 138], [0, 138]], color='#1c2236'), *[sw((37 * i * i + 53 * i) % 330 + 5, 38 + (61 * i + 17 * i * i) % 94, 1.6 + (i % 3) * 0.8, 1.6 + (i % 3) * 0.8, '#f6e7a6') for i in range(46)], ic('person', 60, 4, 22), tx('Why isn’t it bright everywhere?', 210, 10, 2)],
+    'A person looks up at a dark sky with some stars.'))

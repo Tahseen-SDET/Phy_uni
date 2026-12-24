@@ -58,6 +58,60 @@ def tick(x, y, t, c=4, h=7): return [ln([[x, y - h], [x, y + h]], c, 2), tx(t, x
 def sw(x, y, w, h, color): return dict(swatch=[x, y, w, h], color=color)
 def wheel(x, y, r=14, c=4): return [circ(x, y, r, c), dot(x, y, c, 3)]
 
+def cap(x0, x1, top, r, c=1, base=0):
+    """The curved ground of a round Earth (or a lens-shaped cap): its highest point is `top`, its radius r, and it is cut off at `base`."""
+    m = (x0 + x1) / 2; pts = [[x0 + (x1 - x0) * i / 24, top - r + max(0, r * r - (x0 + (x1 - x0) * i / 24 - m) ** 2) ** 0.5] for i in range(25)]
+    return [dict(area=[[x0, base]] + [[x, max(base, y)] for x, y in pts] + [[x1, base]], c=c), ln([[x, y] for x, y in pts if y >= base], c, 3)]
+
+# ---------- light (X17, X18) ----------
+def mir(x1, y1, x2, y2, c=4, n=None):
+    """A plane mirror from (x1, y1) to (x2, y2), with short strokes on its back. The back is on the left as you go along it."""
+    L = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5; ux, uy = (x2 - x1) / L, (y2 - y1) / L; n = n or max(3, round(L / 16))
+    out = [ln([[x1, y1], [x2, y2]], c, 4)]
+    for i in range(n):
+        s = (i + 0.5) * L / n; x, y = x1 + ux * s, y1 + uy * s
+        out.append(ln([[x, y], [x - uy * 7 - ux * 5, y + ux * 7 - uy * 5]], c, 1.5))
+    return out
+def ray(pts, c=1, w=2.5):
+    """A ray of light through the points, with an arrowhead in the middle of each part."""
+    out = []
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        mx, my = x1 + (x2 - x1) * 0.56, y1 + (y2 - y1) * 0.56
+        out += [ar(x1, y1, mx, my, c, w), ln([[mx, my], [x2, y2]], c, w)]
+    return out
+
+# ---------- circuits (X20, X21) ----------
+HALF = dict(cell=5, battery=14, lamp=12, res=20, var=20, A=12, V=12, open=14, closed=14, diode=11, heater=20)
+def part(kind, x, y, up=False, label=None, c=None, off=None):
+    """The symbol of a part in the middle of a wire at (x, y); up=True on a wire that runs up. Cells: the long line (plus) is on the
+    right, or at the top. A diode points to the right, or up. label goes above the part, or to its right (off: how far)."""
+    T = (lambda u, v: [x - v, y + u]) if up else (lambda u, v: [x + u, y + v]); L = lambda pts, col, w=2.5: ln([T(*p) for p in pts], col, w)
+    if kind in ('cell', 'battery'):
+        out = [z for d in ([0] if kind == 'cell' else [-9, 9]) for z in (L([[d - 5, -8], [d - 5, 8]], 4, 5), L([[d + 5, -15], [d + 5, 15]], 4, 2.5))] + ([ln([T(-4, 0), T(4, 0)], 4, 1.5, dash=True)] if kind == 'battery' else [])
+        r = 18
+    elif kind == 'lamp': k = 8.5; out = [circ(x, y, 12, c or 3), ln([[x - k, y - k], [x + k, y + k]], c or 3, 2), ln([[x - k, y + k], [x + k, y - k]], c or 3, 2)]; r = 14
+    elif kind in ('A', 'V'): out = [circ(x, y, 12, c or 1), tx(kind, x, y - 5, c or 1)]; r = 14
+    elif kind in ('res', 'var', 'heater'):
+        out = [box(x - (8 if up else 20), y - (20 if up else 8), 16 if up else 40, 40 if up else 16, c or 2)]; r = 10
+        if kind == 'var': a, b = T(-20, -15), T(20, 16); out.append(ar(a[0], a[1], b[0], b[1], 4, 2)); r = 18
+    elif kind in ('open', 'closed'): a, b = T(-14, 0), T(14, 0); e = T(9, 13) if kind == 'open' else b; out = [dot(a[0], a[1], 4, 3), dot(b[0], b[1], 4, 3), ln([a, e], 4, 2.5)]; r = 14
+    elif kind == 'diode': out = [dict(area=[T(-9, -9), T(-9, 9), T(9, 0)], c=c or 2, solid=True), L([[-9, -9], [-9, 9], [9, 0], [-9, -9]], c or 2, 2), L([[9, -9], [9, 9]], c or 2, 3)]; r = 12
+    if label: out.append(tx(label, x + (off or r + 6), y - 5, c or 4, 'start') if up else tx(label, x, y + (off if off is not None else r + 4), c or 4))
+    return out
+def wired(p, q, *parts):
+    """A straight wire from p to q (across or up) with parts on it: (how far along, 0 to 1, kind, label, options)."""
+    up = p[0] == q[0]; i = 1 if up else 0; a, b = sorted((p, q), key=lambda k: k[i]); L = b[i] - a[i]; at = a[i]; out = []
+    for f, kind, *rest in sorted(parts, key=lambda k: k[0]):
+        m = a[i] + f * L; h = HALF[kind]; out.append(ln([[a[0], at], [a[0], m - h]] if up else [[at, a[1]], [m - h, a[1]]], 4, 2.2)); at = m + h
+        out += part(kind, a[0] if up else m, m if up else a[1], up, rest[0] if rest else None, **(rest[1] if len(rest) > 1 else {}))
+    return out + [ln([[a[0], at], b] if up else [[at, a[1]], b], 4, 2.2)]
+def loop(x0, y0, x1, y1, top=(), bottom=(), left=(), right=()):
+    """A circuit drawn as a rectangle, with parts on its four sides."""
+    return wired([x0, y1], [x1, y1], *top) + wired([x0, y0], [x1, y0], *bottom) + wired([x0, y0], [x0, y1], *left) + wired([x1, y0], [x1, y1], *right)
+def beside(xa, xb, y, y2, kind, label=None, c=None):
+    """A meter joined to both sides of a part: from (xa, y) and (xb, y) on the wire to a second wire at the height y2."""
+    return [dot(xa, y, 4, 3), dot(xb, y, 4, 3), ln([[xa, y], [xa, y2]], 4, 2.2), ln([[xb, y], [xb, y2]], 4, 2.2), *wired([xa, y2], [xb, y2], (0.5, kind, label, dict(c=c)))]
+
 # ---------- fluids (X1 to X4) ----------
 def cyl(x, y, w, h, lo, hi, step, level, c=1, unit='cm³', num=True, minor=0):
     """A measuring cylinder standing at (x, y): a scale from lo to hi, liquid up to `level`. minor: small marks between."""

@@ -98,10 +98,12 @@ export const isAdditional = (year, week) => week > 200 && week < 300 && addition
 export const isOpenWeek = (year, week) => { const s = slotOf(year, week); return !!s && s.track === 'open'; };
 // A week of the path with no lessons yet: its place is kept, and the next class passes over it.
 export const isWaiting = (year, week) => !isOpenWeek(year, week) && !!slotOf(year, week) && !indexed(year, week);
-// Written Additional units that follow on from a week and are not on the learner's path: X5 after C6, then X6 after X5.
+// Written Additional units that follow on from a week and are not on the learner's path: X5 after C6, then X6 after X5. A week can
+// have two: after C16 come the heat units (X7 to X12) and the spectrum (X16).
 export function goFurther(year, week) {
-  const list = additionalOf(year), out = [], s = slotOf(year, week); let code = s && s.code;
-  while (code) { const a = list.find(x => x.after === code); if (!a || onPath(year, a.week)) break; if (indexed(year, a.week)) out.push(a); code = a.code; }
+  const list = additionalOf(year), out = [], s = slotOf(year, week);
+  const walk = code => list.filter(a => a.after === code && !onPath(year, a.week)).forEach(a => { if (indexed(year, a.week)) out.push(a); walk(a.code); });
+  if (s && s.code) walk(s.code);
   return out;
 }
 

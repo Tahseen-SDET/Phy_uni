@@ -16,6 +16,15 @@ describe('board paths', () => {
     expect(has('igcse', 'T1-6 A1 A2 C1-11 A4-7 X1 X2 X5-14')).toBe(true);
     for (const b of ['icse', 'igcse']) expect(codes(P.boards[b].units)).toHaveLength(PATH_WEEKS);
   });
+  it('has all 24 Additional units written, each hanging on a week of the main path', () => {
+    const main = new Set(O.slots.map(s => s.code).filter(Boolean)), by = Object.fromEntries(P.additional.map(a => [a.code, a]));
+    expect(P.additional.map(a => a.code)).toEqual(Array.from({ length: 24 }, (_, i) => `X${i + 1}`));
+    for (const a of P.additional) {
+      expect(fs.existsSync(`content/weeks/g9/w${a.week}.json`), a.code).toBe(true);
+      let c = a.after, n = 0; while (by[c] && n++ < 24) c = by[c].after;
+      expect(main.has(c), `${a.code} after ${a.after}`).toBe(true);
+    }
+  });
   it('a saved order is used, cleaned and always 36 weeks', () => {
     expect(applySaved(base, null, known)).toEqual(base.map(u => ({ key: u.key, weeks: u.weeks })));
     const moved = moveWeek(base, 'A2', -1); expect(codes(moved).slice(0, 7)).toEqual(['T1', 'A1', 'T2', 'C1', 'C2', 'A2', 'C3']);

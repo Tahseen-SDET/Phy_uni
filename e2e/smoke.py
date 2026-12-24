@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     q = pg.locator('#view-exams [data-pu-prob]').count()
     check(q == 24, f'term 1 exam has 24 questions ({q})')
     pg.evaluate("""(()=>{document.querySelectorAll('#view-exams [data-pu-prob]').forEach((c,k)=>{if(k%2)return;const i=PU.problems.instance(c.dataset.puProb),p=i.problem;
-      if(p.type==='numeric'||p.type==='estimate'){i.text=p.answer.value+' '+(p.answer.unit||'')}else if(p.type==='vector'){const o=p.origin||[0,0];i.vec=[o[0]+p.answer.x,o[1]+p.answer.y]}else if(p.type==='choice'){i.selected=p.options.findIndex(o=>o.correct)}else if(p.type==='spot'){i.selected=p.wrong}else if(p.type==='sketch'){i.selected=p.answer}else if(p.type==='order'){i.order=p.items.map((_,j)=>j)}else if(p.type==='fbd'){i.fbd=Object.fromEntries(p.forces.map(f=>[f.id,{dir:f.dir,size:f.size||3}]))}})})()""")
+      if(p.type==='numeric'||p.type==='estimate'){i.text=p.answer.value+' '+(p.answer.unit||'')}else if(p.type==='vector'){const o=p.origin||[0,0];i.vec=[o[0]+p.answer.x,o[1]+p.answer.y]}else if(p.type==='choice'){i.selected=p.options.findIndex(o=>o.correct)}else if(p.type==='spot'){i.selected=p.wrong}else if(p.type==='sketch'){i.selected=p.answer}else if(p.type==='order'){i.order=p.items.map((_,j)=>j)}else if(p.type==='fbd'){i.fbd=Object.fromEntries(p.forces.map(f=>[f.id,{dir:f.dir,size:f.size||3}]))}else if(p.type==='ray'){i.ray={...PU.problems.ray(p),moved:[0,1,'img']}}})})()""")
     pg.on('dialog', lambda d: d.accept())
     pg.click('[data-ex-submit]'); pg.wait_for_timeout(200)
     txt = pg.inner_text('#view-exams')
