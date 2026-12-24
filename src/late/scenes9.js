@@ -7,7 +7,7 @@ import { BLUE, ORANGE, TEAL, GROUND, SLATE, RED, G, C1, C2, C3, C4, C5, say, dot
 const big = v => fmt(v).replace(/^\d{5,}/, d => d.replace(/\B(?=(\d{3})+$)/g, ' '));
 const clamp = v => Math.max(0, Math.min(1, v));
 // Each one moves for `go` seconds, then rests for `hold`, and starts again. At time 0 it shows the end, where the idea is.
-const play = (t, go, hold) => { const u = t % (go + hold); return { q: t ? clamp(u / go) : 1, run: Math.floor(t / (go + hold)) }; };
+export const play = (t, go, hold) => { const u = t % (go + hold); return { q: t ? clamp(u / go) : 1, run: Math.floor(t / (go + hold)) }; };
 const waves = (g, x0, x1, y, t, c = '#52b2ec') => path(g, Array.from({ length: 31 }, (_, i) => { const x = x0 + (x1 - x0) * i / 30; return [x, y + 1.6 * Math.sin(x / 13 + t * 2)]; }), c, 3);
 
 // ---------- X2: pressure grows with depth ----------

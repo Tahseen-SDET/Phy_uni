@@ -1,0 +1,2711 @@
+{
+  "id": "g9-x10",
+  "year": "g9",
+  "week": 210,
+  "title": "Melting, boiling and evaporation",
+  "unit": "Thermal physics",
+  "code": "X10",
+  "sim": "drying",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "th.latent",
+    "th.evaporation"
+  ],
+  "prerequisites": [
+    "th.particles",
+    "th.shc"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain why the temperature stays the same while a substance melts or boils, and where the energy goes."
+    },
+    {
+      "id": "o2",
+      "text": "I can read heating and cooling curves."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain evaporation with particles, and why it cools what is left behind."
+    },
+    {
+      "id": "o4",
+      "text": "I can say what makes evaporation faster, and how it differs from boiling."
+    }
+  ],
+  "hook": {
+    "question": "It is 40 °C in the shade, hotter than your body. You climb out of a swimming pool, a breeze blows, and you shiver. How can air that is hotter than you make you feel cold?",
+    "reveal": "The air isn't cooling you: the water on your skin is. Its fastest particles escape into the air, and they take energy with them. The slower ones stay behind, so the film of water gets cold, and it takes heat out of your skin. Each gram that evaporates carries off about 2400 J, enough to cool a cup of water by 3 °C. The breeze helps by blowing the vapour away, so that more can escape. Dry yourself, and the same breeze feels hot.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            0,
+            150,
+            26
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              150,
+              0
+            ],
+            [
+              150,
+              30
+            ],
+            [
+              340,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "icon": "girl",
+          "at": [
+            206,
+            31
+          ],
+          "w": 46,
+          "c": 1
+        },
+        {
+          "icon": "drop",
+          "at": [
+            186,
+            60
+          ],
+          "w": 8,
+          "c": 1
+        },
+        {
+          "icon": "drop",
+          "at": [
+            226,
+            74
+          ],
+          "w": 8,
+          "c": 1
+        },
+        {
+          "icon": "drop",
+          "at": [
+            190,
+            96
+          ],
+          "w": 8,
+          "c": 1
+        },
+        {
+          "icon": "drop",
+          "at": [
+            228,
+            44
+          ],
+          "w": 8,
+          "c": 1
+        },
+        {
+          "icon": "sun",
+          "at": [
+            300,
+            82
+          ],
+          "w": 50,
+          "c": 1
+        },
+        {
+          "text": "40 °C",
+          "at": [
+            262,
+            118
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              60,
+              92
+            ],
+            [
+              160,
+              92
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              60,
+              74
+            ],
+            [
+              150,
+              74
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "text": "breeze",
+          "at": [
+            84,
+            104
+          ],
+          "c": 1
+        },
+        {
+          "text": "Brr!",
+          "at": [
+            206,
+            130
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A wet girl stands beside a swimming pool in the hot sun. A breeze blows and she shivers.",
+      "w": 360,
+      "h": 160
+    }
+  },
+  "coreIdea": "To melt a solid or boil a liquid you must give it energy, and yet its **temperature stays the same** until the change is finished. The energy pulls the particles apart instead of making them faster. When the substance condenses or freezes again, the same energy comes back out. **Evaporation** is different from boiling: it happens at any temperature and only at the surface. The fastest particles escape, so those left behind are slower on average, and the liquid **cools**. Warmth, a large surface, wind and dry air make it faster.",
+  "explanation": [
+    "While a substance melts or boils, its temperature stays the same: the energy separates the particles.",
+    "Condensing and freezing give the same energy back. That is why steam burns so badly.",
+    "On a heating curve the flat parts are changes of state.",
+    "Evaporation: the fastest particles leave the surface at any temperature, and the liquid left behind is cooler.",
+    "It is faster with warmth, a large surface, wind and dry air. Boiling happens at one temperature, all through the liquid."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{energy} = \\text{grams} \\times \\text{energy for each gram}",
+      "meaning": "Melting ice 334 J, boiling water away 2260 J, evaporating sweat about 2400 J for each gram."
+    },
+    {
+      "tex": "\\text{energy} = \\text{power} \\times \\text{time}",
+      "meaning": "What a heater of known power supplies."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A stronger flame makes boiling water hotter.",
+      "whyWrong": "Water in an open pan boils at about 100 °C and gets no hotter. A stronger flame only turns it into steam faster."
+    },
+    {
+      "id": "m2",
+      "claim": "Water has to boil before it can turn into a gas.",
+      "whyWrong": "Puddles, wet hair and washing dry at room temperature. The fastest particles escape from the surface all the time."
+    },
+    {
+      "id": "m3",
+      "claim": "Wind is cold air, and that is why it dries and cools things.",
+      "whyWrong": "A fan blows air that is as warm as the room. It cools you because it carries the vapour from your skin away, so more sweat can evaporate."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Energy in, but no warmer",
+      "text": "Put crushed ice at 0 °C in a pan on a low flame and stir. The thermometer shows 0 °C, and goes on showing 0 °C until the last bit of ice has gone. The flame gives energy all the time. Where does it go? In ice each particle is held in its place by its neighbours. To melt the ice, these bonds have to be loosened, and that takes energy. It goes into **separating** the particles, not into making them faster, so the temperature doesn't rise. Melting 1 g of ice takes 334 J. The same energy would warm that gram of water from 0 °C to 80 °C."
+    },
+    {
+      "heading": "The curve with two steps",
+      "text": "Heat ice from −20 °C with a steady heater and plot its temperature. The graph climbs, waits at 0 °C, climbs again, and waits at 100 °C. The sloping parts are a solid, a liquid or a gas warming up. The **flat parts** are changes of state: two states are there together. The second step is much longer than the first, because pulling the particles right apart takes far more energy: 2260 J to boil away 1 g of water. Cool steam down and you walk back along the same curve: it **condenses** at 100 °C and **freezes** at 0 °C, and at each step it gives the energy back.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 40,
+          "label": "time (minutes)",
+          "step": 10
+        },
+        "y": {
+          "min": -20,
+          "max": 120,
+          "label": "temperature (°C)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                -20
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                19,
+                100
+              ],
+              [
+                40,
+                100
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "melting",
+            "at": [
+              5,
+              8
+            ],
+            "c": 1
+          },
+          {
+            "text": "boiling",
+            "at": [
+              30,
+              108
+            ],
+            "c": 1
+          },
+          {
+            "text": "water warms",
+            "at": [
+              16.5,
+              44
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "ice",
+            "at": [
+              1.4,
+              -14
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A heating curve. The temperature climbs from minus 20 to 0 degrees, stays at 0 while the ice melts, climbs to 100 while the water warms, and stays at 100 while it boils for a long time.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "heading": "Steam burns and boiling eggs",
+      "text": "Two things follow. First, steam at 100 °C burns far worse than water at 100 °C. When a gram of steam touches your skin it condenses and hands over 2260 J, before it even starts to cool as water. Second, turning up the gas under a pan that is already boiling doesn't make the water hotter. It stays at 100 °C and only boils away faster, so the egg isn't cooked any sooner. Turn the flame down until it just boils, put the lid on, and save gas. (A pressure cooker is different: the squeezed steam raises the boiling point to about 120 °C.)"
+    },
+    {
+      "heading": "The fastest get away",
+      "text": "A puddle dries at 20 °C. It never boils. In a liquid some particles are always faster than others. Near the surface a fast one that happens to move upwards can break free and fly off. That is **evaporation**. The ones left behind are the slower ones, so their average energy is lower: the liquid is now **cooler**. If heat flows in from around it, the liquid stays only a little cooler and goes on evaporating. That is how sweat cools you: each gram takes about 2400 J, mostly from your skin.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          158
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              24,
+              300,
+              54
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                20,
+                78
+              ],
+              [
+                320,
+                78
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "circle": [
+              46,
+              36,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                46,
+                36
+              ],
+              [
+                56,
+                41
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              84,
+              56,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                84,
+                56
+              ],
+              [
+                75,
+                64
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              112,
+              40,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                112,
+                40
+              ],
+              [
+                118,
+                32
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              150,
+              58,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                150,
+                58
+              ],
+              [
+                161,
+                62
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              186,
+              34,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                186,
+                34
+              ],
+              [
+                178,
+                41
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              222,
+              56,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                222,
+                56
+              ],
+              [
+                229,
+                48
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              262,
+              38,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                262,
+                38
+              ],
+              [
+                271,
+                44
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              298,
+              54,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                298,
+                54
+              ],
+              [
+                289,
+                49
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              90,
+              100,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                90,
+                100
+              ],
+              [
+                104,
+                128
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "circle": [
+              204,
+              96,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                204,
+                96
+              ],
+              [
+                196,
+                128
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "circle": [
+              276,
+              104,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                276,
+                104
+              ],
+              [
+                296,
+                128
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "text": "the fastest escape",
+            "at": [
+              146,
+              142
+            ],
+            "c": 2
+          },
+          {
+            "text": "the slower ones stay: the liquid is cooler",
+            "at": [
+              170,
+              6
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Particles in a liquid with short arrows for slow ones. Three particles with long arrows have left the surface. The slower ones stay behind, so the liquid is cooler.",
+        "w": 360,
+        "h": 178
+      }
+    },
+    {
+      "heading": "Drying the washing",
+      "text": "Four things make a cloth dry faster. **Warmth**: more particles are fast enough to escape. A **large surface**: more of them are near it, so spread the cloth out. **Wind**: it blows the vapour away before the particles can fall back. **Dry air**: fewer particles come back from the air. On a humid monsoon day the air is almost full of vapour, and nothing dries. A clay **matka** uses all this: water seeps through its wall, evaporates outside and keeps the water inside several degrees cooler than the room. Boiling is something else: it happens at one temperature, with bubbles all through the liquid, and it needs a heater to keep it going.",
+      "explore": {
+        "params": [
+          {
+            "id": "v",
+            "label": "Wind",
+            "min": 0,
+            "max": 6,
+            "step": 0.5,
+            "value": 0,
+            "unit": "m/s"
+          },
+          {
+            "id": "A",
+            "label": "Cloth spread out",
+            "min": 0.25,
+            "max": 1,
+            "step": 0.25,
+            "value": 1,
+            "unit": "m²"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 200,
+            "label": "time (minutes)",
+            "step": 50
+          },
+          "y": {
+            "min": 0,
+            "max": 200,
+            "label": "water left (g)",
+            "step": 50
+          },
+          "items": [
+            {
+              "curve": "max(0, 200-1.207*(1+0.76*v)*A*x)",
+              "c": 1,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  0,
+                  200
+                ],
+                [
+                  165.7,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 1.6,
+              "dash": true
+            },
+            {
+              "text": "no wind, 1 m²",
+              "at": [
+                98,
+                96
+              ],
+              "c": 4,
+              "anchor": "start"
+            }
+          ],
+          "alt": "A graph of the water left in a cloth against time: a straight line that falls to zero when the cloth is dry. A dashed line shows no wind and the cloth fully spread.",
+          "w": 350,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Dry after",
+            "expr": "200/(1.207*(1+0.76*v)*A)",
+            "unit": "minutes"
+          }
+        ],
+        "title": "Wind or a folded cloth?",
+        "text": "How much does a 2 m/s breeze save? What happens if you fold the cloth in half (0.5 m²)?"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Reading a cooling curve",
+      "situation": "Molten wax cools in a test tube. The graph shows its temperature. At what temperature does it freeze? How long does freezing take? In which state is it after 4 minutes, and after 12?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the flat part: that is the change of state. Read its height and its length."
+        },
+        {
+          "kind": "draw",
+          "text": "Mark the flat part.",
+          "figure": {
+            "type": "plot",
+            "x": {
+              "min": 0,
+              "max": 24,
+              "label": "time (minutes)",
+              "step": 4
+            },
+            "y": {
+              "min": 20,
+              "max": 80,
+              "label": "temperature (°C)",
+              "step": 10
+            },
+            "items": [
+              {
+                "line": [
+                  [
+                    0,
+                    80
+                  ],
+                  [
+                    6,
+                    56
+                  ],
+                  [
+                    16,
+                    56
+                  ],
+                  [
+                    24,
+                    30
+                  ]
+                ],
+                "c": 2,
+                "w": 3
+              },
+              {
+                "line": [
+                  [
+                    6,
+                    56
+                  ],
+                  [
+                    16,
+                    56
+                  ]
+                ],
+                "c": 1,
+                "w": 6
+              },
+              {
+                "line": [
+                  [
+                    6,
+                    20
+                  ],
+                  [
+                    6,
+                    56
+                  ]
+                ],
+                "c": 4,
+                "w": 1.4,
+                "dash": true
+              },
+              {
+                "line": [
+                  [
+                    16,
+                    20
+                  ],
+                  [
+                    16,
+                    56
+                  ]
+                ],
+                "c": 4,
+                "w": 1.4,
+                "dash": true
+              }
+            ],
+            "alt": "A cooling curve for wax. It falls from 80 to 56 degrees in 6 minutes, stays at 56 until 16 minutes, and then falls to 30 degrees at 24 minutes.",
+            "w": 350,
+            "h": 210
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "The flat part is at 56 °C, from 6 to 16 minutes: freezing takes 10 minutes."
+        },
+        {
+          "kind": "solve",
+          "text": "At 4 minutes it is still on the first slope: all liquid. At 12 minutes it is on the flat part: liquid and solid together."
+        },
+        {
+          "kind": "check",
+          "text": "The tube loses heat to the room all the time. On the flat part, the freezing wax gives out just as much, so the temperature waits."
+        }
+      ],
+      "answer": "56 °C; 10 minutes; liquid; liquid and solid together",
+      "commonSlip": "Thinking that no energy leaves the wax on the flat part."
+    },
+    {
+      "title": "Ice or ice-cold water?",
+      "situation": "Which cools a glass of lemonade more: 30 g of ice at 0 °C, or 30 g of water at 0 °C? In both cases it ends at 5 °C. (Melting: 334 J for each gram. Warming water: 4.2 J for each gram and degree.)",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Work out the energy that each takes out of the lemonade."
+        },
+        {
+          "kind": "solve",
+          "text": "Water: it only warms by 5 °C: $30 \\times 4.2 \\times 5 = 630$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "Ice: it melts first: $30 \\times 334 = 10\\,020$ J. Then it warms, as water: another 630 J. Together 10 650 J."
+        },
+        {
+          "kind": "check",
+          "text": "The ice takes about 17 times as much, although both start at 0 °C. The melting does nearly all of the cooling."
+        }
+      ],
+      "answer": "The ice: 10 650 J against 630 J",
+      "commonSlip": "Leaving out the melting, because its temperature doesn't change."
+    },
+    {
+      "title": "Keeping cool on a run",
+      "situation": "A runner's body makes 600 J of heat every second. If it all had to go into evaporating sweat, how many grams an hour would that take? (2400 J for each gram)",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the energy for one hour, then divide by the energy for each gram."
+        },
+        {
+          "kind": "choose",
+          "text": "One hour is 3600 s: $600 \\times 3600 = 2.16 \\times 10^6$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "$2.16 \\times 10^6/2400 = 900$ g."
+        },
+        {
+          "kind": "check",
+          "text": "Nearly a litre of water in an hour. That is why runners must drink. On a humid day sweat only drips and hardly cools at all."
+        }
+      ],
+      "answer": "900 g, nearly a litre",
+      "commonSlip": "Using 600 J as the energy for the whole hour."
+    },
+    {
+      "title": "When will it be dry?",
+      "situation": "A spun shirt holds 180 g of water. Indoors it loses 1.5 g every minute. After 40 minutes you carry it out into the wind, where it loses 6.0 g every minute. How long does it take altogether?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the water lost indoors. The rest evaporates at the faster rate."
+        },
+        {
+          "kind": "solve",
+          "text": "Indoors: $1.5 \\times 40 = 60$ g. That leaves $180 - 60 = 120$ g."
+        },
+        {
+          "kind": "solve",
+          "text": "Outside: $120/6.0 = 20$ minutes. Altogether $40 + 20 = 60$ minutes."
+        },
+        {
+          "kind": "check",
+          "text": "Indoors all the way it would take $180/1.5 = 120$ minutes, and outside from the start 30 minutes. 60 lies between them."
+        }
+      ],
+      "answer": "60 minutes",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x10-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.evaporation",
+          "outcome": "o4",
+          "prompt": "Now find the total time until the shirt is dry, in minutes.",
+          "answer": {
+            "value": 60,
+            "unit": "min",
+            "tolerance": 0.02
+          },
+          "check": "40+120/6",
+          "hints": [
+            "120 g are left, and 6.0 g go every minute.",
+            "$120/6.0 = 20$ minutes outside.",
+            "Add the 40 minutes indoors.",
+            "60 minutes."
+          ],
+          "solution": "$40 + 120/6.0 = 60$ minutes."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x10-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "Melting 1 g of ice takes 334 J. How much energy melts 50 g of ice at 0 °C? Give it in kJ.",
+      "answer": {
+        "value": 16.7,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "50*334/1000",
+      "hints": [
+        "Each gram takes 334 J.",
+        "$50 \\times 334$.",
+        "16 700 J.",
+        "16.7 kJ."
+      ],
+      "solution": "$50 \\times 334 = 16\\,700$ J $= 16.7$ kJ.",
+      "day": 1
+    },
+    {
+      "id": "g9-x10-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "The graph shows candle wax being heated steadily. What is its melting point?",
+      "answer": {
+        "value": 60,
+        "unit": "°C",
+        "tolerance": 0.03
+      },
+      "check": "60",
+      "hints": [
+        "Look for the flat part of the graph.",
+        "The temperature stays the same while the wax melts.",
+        "Read its height.",
+        "60 °C."
+      ],
+      "solution": "The flat part is at 60 °C.",
+      "day": 1,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "label": "time (minutes)",
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "label": "temperature (°C)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                20
+              ],
+              [
+                5,
+                60
+              ],
+              [
+                11,
+                60
+              ],
+              [
+                16,
+                90
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "A heating curve for wax: from 20 to 60 degrees in 5 minutes, flat at 60 until 11 minutes, then up to 90 degrees at 16 minutes.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "id": "g9-x10-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "Ice at 0 °C is melting in a pan on a flame. The temperature stays at 0 °C. What does the flame's energy do?",
+      "options": [
+        {
+          "text": "It loosens the bonds that hold the particles in place",
+          "correct": true,
+          "feedback": "Yes: it separates them, so they don't get faster."
+        },
+        {
+          "text": "It makes the particles move faster and faster inside",
+          "feedback": "Then the temperature would rise."
+        },
+        {
+          "text": "Nothing: the energy bounces off the ice into the air",
+          "feedback": "The ice is melting, and that needs energy."
+        },
+        {
+          "text": "It turns into cold, which keeps the ice at 0 °C",
+          "feedback": "There is no such thing as cold that can be made. The energy goes into melting."
+        }
+      ],
+      "hints": [
+        "Does the temperature rise?",
+        "No, so the particles don't get faster.",
+        "What else changes when ice melts?",
+        "The particles are no longer held in their places: that takes energy."
+      ],
+      "solution": "The energy separates the particles instead of speeding them up.",
+      "day": 1
+    },
+    {
+      "id": "g9-x10-p4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "The graph shows a pan of water on a low flame. An egg cooks in it once it boils. You turn the gas up high, and the water boils furiously. Does the egg cook faster?",
+      "options": [
+        {
+          "text": "No: the water is still at 100 °C, and only boils away faster",
+          "correct": true,
+          "feedback": "Yes: the extra energy goes into making steam."
+        },
+        {
+          "text": "Yes: the water is now much hotter than it was with a low flame",
+          "feedback": "In an open pan water gets no hotter than its boiling point.",
+          "misconception": "A stronger flame makes boiling water hotter."
+        },
+        {
+          "text": "Yes: the big bubbles knock the heat into the egg much harder",
+          "feedback": "What counts is the temperature of the water, and it is the same."
+        },
+        {
+          "text": "No: the water gets cooler when it makes as many bubbles as that",
+          "feedback": "It stays at 100 °C as long as it boils."
+        }
+      ],
+      "hints": [
+        "What is the temperature of boiling water in an open pan?",
+        "About 100 °C.",
+        "Does a stronger flame change it?",
+        "No. It only makes more steam every second."
+      ],
+      "solution": "Boiling water stays at 100 °C, so the egg takes just as long.",
+      "day": 1,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "label": "time (minutes)",
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 120,
+          "label": "temperature (°C)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                25
+              ],
+              [
+                8,
+                100
+              ],
+              [
+                16,
+                100
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "The temperature of a pan of water: it climbs from 25 to 100 degrees in 8 minutes and then stays at 100.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "id": "g9-x10-p5",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "Estimate how many litres of sweat evaporate from a farm worker in an eight-hour day in the hot sun. Each gram takes away 2400 J, and the body has to lose about 400 J every second.",
+      "answer": {
+        "value": 4.8,
+        "unit": "L",
+        "factor": 2
+      },
+      "hints": [
+        "Energy for the day: 400 J × the seconds in 8 hours.",
+        "$400 \\times 8 \\times 3600 \\approx 1.2 \\times 10^7$ J.",
+        "Divide by 2400 J for each gram.",
+        "About 4800 g, or 5 litres. He must drink at least that much."
+      ],
+      "solution": "$400 \\times 28\\,800/2400 = 4800$ g, about 5 litres. Anything from 3 to 9 litres is sensible.",
+      "day": 1
+    },
+    {
+      "id": "g9-x10-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "A nurse says: “A burn from steam at 100 °C is much worse than one from water at 100 °C.” Explain why, although the temperatures are the same.",
+      "model": "When steam touches the skin it is cooled and condenses to water. While it condenses it gives out a lot of energy, 2260 J for each gram, because its particles come together again. Only then does it cool down as hot water, and it gives out more energy, just like water that was at 100 °C from the start. So for the same mass and the same temperature, steam gives the skin several times as much energy as boiling water does.",
+      "rubric": [
+        "Says that the steam condenses on the skin.",
+        "Says that condensing gives out energy (2260 J for each gram).",
+        "Says that this comes on top of the energy that hot water gives as it cools.",
+        "Compares equal masses at the same temperature."
+      ],
+      "hints": [
+        "What happens to steam on a cool surface?",
+        "It turns into water.",
+        "Does that take energy in or give it out?",
+        "It gives it out: the same energy that was needed to boil it."
+      ],
+      "solution": "Condensing steam gives out 2260 J for each gram before it even starts to cool.",
+      "day": 1
+    },
+    {
+      "id": "g9-x10-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "A 2000 W kettle doesn't switch itself off. It holds 500 g of water that has just started to boil. How many minutes does it take to boil dry? (2260 J for each gram)",
+      "answer": {
+        "value": 9.42,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "500*2260/2000/60",
+      "hints": [
+        "Energy: $500 \\times 2260 = 1.13 \\times 10^6$ J.",
+        "Time = energy ÷ power $= 1.13 \\times 10^6/2000$.",
+        "565 s.",
+        "9.4 minutes. Bringing it from 25 °C to the boil took only 1.3 minutes."
+      ],
+      "solution": "$1.13 \\times 10^6/2000 = 565$ s $= 9.4$ minutes.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x10-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "Evaporating 1 g of sweat takes about 2400 J from your skin. How much energy do 5.0 g take away, in kJ?",
+      "answer": {
+        "value": 12,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "5*2400/1000",
+      "hints": [
+        "2400 J for each gram.",
+        "$5.0 \\times 2400$.",
+        "12 000 J.",
+        "12 kJ."
+      ],
+      "solution": "$5.0 \\times 2400 = 12\\,000$ J $= 12$ kJ.",
+      "day": 2
+    },
+    {
+      "id": "g9-x10-p9",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "Why does a liquid get cooler when some of it evaporates?",
+      "options": [
+        {
+          "text": "The fastest particles leave, so the average speed of the rest is lower",
+          "correct": true,
+          "feedback": "Yes: lower average energy means a lower temperature."
+        },
+        {
+          "text": "The slowest particles leave, and they take the cold away with them",
+          "feedback": "Slow particles can't break free. The fast ones do."
+        },
+        {
+          "text": "The particles that are left behind bump into each other much less",
+          "feedback": "The number of bumps isn't what counts. It is their average energy."
+        },
+        {
+          "text": "The air above it is always colder than the liquid, so it cools down",
+          "feedback": "It happens even when the air is warmer than the liquid.",
+          "misconception": "Wind is cold air, and that is why it dries and cools things."
+        }
+      ],
+      "hints": [
+        "Which particles can break free from the surface?",
+        "The fastest ones.",
+        "What does that do to the average of those left behind?",
+        "It goes down, so the liquid is cooler."
+      ],
+      "solution": "The fastest leave, so those left behind are slower on average: the liquid is cooler.",
+      "day": 2
+    },
+    {
+      "id": "g9-x10-p10",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "A matka holds 4.0 kg of water. 21 g seep through and evaporate, taking 2400 J for each gram out of the water. By how many degrees does the water cool? (Water: 4200 J for each kilogram and degree)",
+      "answer": {
+        "value": 3,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "21*2400/(4*4200)",
+      "hints": [
+        "Energy taken: $21 \\times 2400 = 50\\,400$ J.",
+        "One degree of cooling needs $4.0 \\times 4200 = 16\\,800$ J.",
+        "$50\\,400/16\\,800$.",
+        "3.0 °C."
+      ],
+      "solution": "$50\\,400/16\\,800 = 3.0$ °C.",
+      "day": 2
+    },
+    {
+      "id": "g9-x10-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "Why does blowing across hot tea cool it faster?",
+      "options": [
+        {
+          "text": "It carries the vapour away, so more fast particles can escape",
+          "correct": true,
+          "feedback": "Yes: without it, many particles fall back from the damp air above the tea."
+        },
+        {
+          "text": "The breath is cold, so it puts cold into the tea from above",
+          "feedback": "Your breath is at about 35 °C, and nothing called cold goes in.",
+          "misconception": "Wind is cold air, and that is why it dries and cools things."
+        },
+        {
+          "text": "It pushes the particles down, so they can't move so quickly",
+          "feedback": "A gentle breath can't slow particles that move at hundreds of metres a second."
+        },
+        {
+          "text": "It makes the tea boil at the surface, which uses up energy",
+          "feedback": "The tea is well below 100 °C. It evaporates, but it doesn't boil.",
+          "misconception": "Water has to boil before it can turn into a gas."
+        }
+      ],
+      "hints": [
+        "What is in the air just above the tea?",
+        "A lot of water vapour.",
+        "What does blowing do to it?",
+        "It blows it away, so evaporation goes faster and takes more energy."
+      ],
+      "solution": "Moving air takes the vapour away, so evaporation speeds up and cools the tea.",
+      "day": 2
+    },
+    {
+      "id": "g9-x10-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "Rohan compares evaporation and boiling. Which line is wrong?",
+      "lines": [
+        "Evaporation happens at any temperature; boiling at one temperature.",
+        "Evaporation happens at the surface; boiling all through the liquid.",
+        "Evaporation needs no energy, because the liquid isn't on a flame.",
+        "In both, particles of the liquid become a gas."
+      ],
+      "wrong": 2,
+      "feedback": "Evaporation needs just as much energy for each gram. Without a flame it takes the energy from the liquid itself and from whatever touches it, and that is why it cools.",
+      "hints": [
+        "Why does wet skin feel cold?",
+        "Because energy leaves it.",
+        "So does evaporation need energy?",
+        "Yes, so line 3 is wrong."
+      ],
+      "solution": "Line 3: evaporation takes energy from the liquid and its surroundings.",
+      "day": 2
+    },
+    {
+      "id": "g9-x10-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "A cyclist's body has to get rid of 480 J of heat every second. If evaporating sweat did all of it, how many grams a minute would that be? (2400 J for each gram)",
+      "answer": {
+        "value": 12,
+        "unit": "g/min",
+        "tolerance": 0.02
+      },
+      "check": "480*60/2400",
+      "hints": [
+        "Energy in one minute: $480 \\times 60 = 28\\,800$ J.",
+        "Each gram takes 2400 J.",
+        "$28\\,800/2400$.",
+        "12 g every minute."
+      ],
+      "solution": "$480 \\times 60/2400 = 12$ g/min.",
+      "day": 2
+    },
+    {
+      "id": "g9-x10-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "A freezer takes 100 J out of a tray of water every second. The tray holds 500 g of water, already at 0 °C. How many minutes does the water need to freeze? (Freezing gives out 334 J for each gram)",
+      "answer": {
+        "value": 27.8,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "500*334/100/60",
+      "hints": [
+        "The water gives out $500 \\times 334 = 167\\,000$ J as it freezes.",
+        "Time = energy ÷ power.",
+        "$167\\,000/100 = 1670$ s.",
+        "28 minutes, and all that time the thermometer shows 0 °C."
+      ],
+      "solution": "$167\\,000/100 = 1670$ s $= 28$ minutes.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x10-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "In the model, set the wind to 4 m/s and leave the rest. How long does the cloth take to dry, in minutes?",
+      "answer": {
+        "value": 41.3,
+        "unit": "min",
+        "tolerance": 0.03
+      },
+      "check": "41.3",
+      "hints": [
+        "Read the label above the picture.",
+        "With no wind it was 2.8 hours.",
+        "In the wind it is much less.",
+        "41 minutes."
+      ],
+      "solution": "The model shows 41.3 minutes.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x10-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "Turn the wind off again and fold the cloth from 1 m² to 0.25 m². How many times as long does it take to dry?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.04
+      },
+      "check": "1/0.25",
+      "hints": [
+        "Read both times: spread out, and folded.",
+        "2.8 hours and 11 hours.",
+        "Divide.",
+        "4 times as long: a quarter of the surface."
+      ],
+      "solution": "$11.1/2.78 = 4.0$. A quarter of the surface takes four times as long.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x10-p17",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "A dish of water stands in a room where nothing changes. Which graph shows the mass of the water against time, until the dish is dry?",
+      "axes": "mass of water (up) against time (across)",
+      "shapes": [
+        "falling-line",
+        "falling-curve",
+        "flat",
+        "rising-line"
+      ],
+      "answer": "falling-line",
+      "feedback": "Correct. The surface stays the same, so the same mass leaves every minute.",
+      "shapeFeedback": {
+        "falling-curve": "That would mean evaporation slows down. With the same surface, air and temperature, it doesn't.",
+        "flat": "Water leaves all the time, even in still air at room temperature.",
+        "rising-line": "The dish loses water. Nothing is added."
+      },
+      "hints": [
+        "What decides how much evaporates every minute?",
+        "The surface, the temperature, the wind and the damp air.",
+        "Do any of these change?",
+        "No, so the mass falls by the same amount every minute: a straight line."
+      ],
+      "solution": "The same surface and air: equal losses every minute, a falling straight line.",
+      "day": 3
+    },
+    {
+      "id": "g9-x10-p18",
+      "type": "multi",
+      "prompt": "Four equal wet towels, each with 180 g of water, dried on the same day. The table shows how.",
+      "table": {
+        "columns": [
+          [
+            "Towel",
+            ""
+          ],
+          [
+            "Hung",
+            ""
+          ],
+          [
+            "Wind",
+            ""
+          ],
+          [
+            "Dry after",
+            "minutes"
+          ]
+        ],
+        "rows": [
+          [
+            "A",
+            "spread out",
+            "none",
+            120
+          ],
+          [
+            "B",
+            "spread out",
+            "fan",
+            40
+          ],
+          [
+            "C",
+            "folded",
+            "fan",
+            80
+          ],
+          [
+            "D",
+            "rolled up",
+            "none",
+            420
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x10-p18a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "th.evaporation",
+          "outcome": "o4",
+          "prompt": "How many grams a minute did towel A lose, on average?",
+          "answer": {
+            "value": 1.5,
+            "unit": "g/min",
+            "tolerance": 0.02
+          },
+          "check": "180/120",
+          "hints": [
+            "Mass of water ÷ time.",
+            "$180/120$.",
+            "1.5.",
+            "1.5 g every minute."
+          ],
+          "solution": "$180/120 = 1.5$ g/min."
+        },
+        {
+          "id": "g9-x10-p18b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "th.evaporation",
+          "outcome": "o4",
+          "prompt": "Which two towels should you compare to see what the wind does?",
+          "options": [
+            {
+              "text": "A and B",
+              "correct": true,
+              "feedback": "Yes: only the wind is different."
+            },
+            {
+              "text": "A and D",
+              "feedback": "Neither had any wind. Here the hanging differs."
+            },
+            {
+              "text": "B and C",
+              "feedback": "Both had the fan. Here the hanging differs."
+            },
+            {
+              "text": "C and D",
+              "feedback": "Two things differ here: the wind and the hanging."
+            }
+          ],
+          "hints": [
+            "Only one thing may differ in a fair comparison.",
+            "Look for two towels that differ only in the wind.",
+            "A: spread, no wind. B: spread, wind.",
+            "A and B."
+          ],
+          "solution": "A and B are both spread out, and only the wind differs."
+        }
+      ]
+    },
+    {
+      "id": "g9-x10-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "In the model the wet cloth is at 18 °C, although the air is at 25 °C. Why doesn't it get colder and colder?",
+      "options": [
+        {
+          "text": "The warmer air gives it heat as fast as evaporation takes it",
+          "correct": true,
+          "feedback": "Yes: at 18 °C the two are equal, so the temperature stays."
+        },
+        {
+          "text": "At 18 °C the water stops evaporating, so nothing cools it",
+          "feedback": "It goes on evaporating until the cloth is dry.",
+          "misconception": "Water has to boil before it can turn into a gas."
+        },
+        {
+          "text": "Water can never be colder than 18 °C when it evaporates",
+          "feedback": "In drier air it gets much colder than that."
+        },
+        {
+          "text": "The cloth has reached the temperature of the room by then",
+          "feedback": "The room is at 25 °C, and the cloth is cooler."
+        }
+      ],
+      "hints": [
+        "What takes energy out of the cloth?",
+        "Evaporation.",
+        "What gives energy to a cloth that is colder than the air?",
+        "The air. When both are equal, the temperature stays the same."
+      ],
+      "solution": "It settles where the heat from the air balances the energy that evaporation takes.",
+      "day": 3
+    },
+    {
+      "id": "g9-x10-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "In Chennai in November the air is at 28 °C and very humid. In Jaipur in April it is at 35 °C and dry, with a breeze. Explain in which city washing dries faster, naming each thing that helps and saying what it does to the particles.",
+      "model": "It dries faster in Jaipur, for three reasons. The air and the cloth are warmer, so more water particles are fast enough to escape. The air is dry, so few water particles are in it, and few of them fall back into the cloth. In Chennai the air is almost full of vapour, so nearly as many come back as leave. The breeze carries the vapour away from the cloth, so the air next to it stays dry and the particles that have escaped can't return.",
+      "rubric": [
+        "Names Jaipur.",
+        "Temperature: more particles are fast enough to escape.",
+        "Dry air: fewer particles return to the cloth.",
+        "Wind: it carries the vapour away, so that it can't fall back."
+      ],
+      "hints": [
+        "List what makes evaporation faster.",
+        "Warmth, a large surface, wind and dry air.",
+        "Which of these differ between the two cities?",
+        "Warmth, dryness and wind all help in Jaipur. Now say what each does to the particles."
+      ],
+      "solution": "Jaipur: warmer, drier and windier, so more particles escape and fewer come back.",
+      "day": 3
+    },
+    {
+      "id": "g9-x10-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "In the model's still air a cloth with 200 g of water loses 1.2 g every minute. After 50 minutes a wind starts, and it loses 5.0 g every minute. How many minutes does it take to dry, counted from the start?",
+      "answer": {
+        "value": 78,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "50+(200-60)/5",
+      "hints": [
+        "First 50 minutes: $1.2 \\times 50 = 60$ g.",
+        "Left: 140 g.",
+        "$140/5.0 = 28$ minutes.",
+        "$50 + 28 = 78$ minutes."
+      ],
+      "solution": "$50 + (200 - 60)/5.0 = 78$ minutes.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x10-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "Use your own table for the cloth in front of the **fan**: plot the mass lost (up) against the time (across), and find the gradient of the best straight line through the origin, in grams each minute.",
+      "answer": {
+        "value": 1.68,
+        "unit": "g/min",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the mass lost on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = mass lost ÷ time.",
+        "The gradient is {value} g/min."
+      ],
+      "solution": "From the data, the cloth loses {value} g every minute in front of the fan.",
+      "day": 4
+    },
+    {
+      "id": "g9-x10-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "A class finds that a cloth loses 1.6 g every minute in front of a fan and 0.40 g every minute without it. How many times faster does it dry with the fan?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "1.6/0.4",
+      "hints": [
+        "Compare the two rates.",
+        "$1.6/0.40$.",
+        "4.",
+        "4 times faster."
+      ],
+      "solution": "$1.6/0.40 = 4$ times.",
+      "day": 4
+    },
+    {
+      "id": "g9-x10-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "A group wants to test whether a fan makes a cloth dry faster. Which plan is a fair test?",
+      "options": [
+        {
+          "text": "Two equal cloths with equal water, side by side: one with the fan, one behind a screen",
+          "correct": true,
+          "feedback": "Yes: only the wind differs, and both have the same air at the same time."
+        },
+        {
+          "text": "One cloth with the fan at noon, and the same cloth without it in the evening",
+          "feedback": "The temperature and the damp of the air change too, not only the wind."
+        },
+        {
+          "text": "A towel with the fan and a handkerchief without it, both soaking wet",
+          "feedback": "They have different sizes and hold different amounts of water."
+        },
+        {
+          "text": "Two equal cloths, one spread out before the fan and one rolled up without it",
+          "feedback": "Now the surface differs as well as the wind."
+        }
+      ],
+      "hints": [
+        "How many things may differ in a fair test?",
+        "One: the thing you test.",
+        "Which plan changes only the wind?",
+        "Two equal cloths, side by side, at the same time."
+      ],
+      "solution": "Change only the wind. Keep the cloth, the water, the surface and the air the same.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x10-p25",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "In front of the fan a cloth lost 50 g of water in half an hour. Each gram took 2400 J with it. How much energy is that, in kJ?",
+      "answer": {
+        "value": 120,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "50*2400/1000",
+      "hints": [
+        "2400 J for each gram.",
+        "$50 \\times 2400$.",
+        "120 000 J.",
+        "120 kJ, out of the air and the cloth. That is why the cloth feels cold."
+      ],
+      "solution": "$50 \\times 2400 = 120\\,000$ J $= 120$ kJ.",
+      "day": 4
+    },
+    {
+      "id": "g9-x10-p26",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "You heat ice from −10 °C in a pan until all of it has gone. Put these in the order in which they happen.",
+      "items": [
+        "The ice warms up to 0 °C",
+        "Ice and water are both at 0 °C",
+        "The water warms up from 0 °C to 100 °C",
+        "Bubbles of steam form all through the water at 100 °C"
+      ],
+      "hints": [
+        "Start with the ice.",
+        "It must reach 0 °C before it can melt.",
+        "Then water alone warms up.",
+        "At 100 °C it boils until the pan is dry."
+      ],
+      "solution": "Ice warms, ice melts, water warms, water boils.",
+      "day": 4
+    },
+    {
+      "id": "g9-x10-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "A doctor puts a few drops of spirit (alcohol) on your arm before an injection. It feels icy, although the bottle has stood in the warm room all day. Water at the same temperature feels less cold. Explain both facts.",
+      "model": "The spirit is at the temperature of the room, so it isn't cold itself. On the skin it evaporates very quickly. Its fastest particles escape and take energy with them, so the liquid left behind is cooler and takes heat out of the skin. Alcohol particles hold on to each other less strongly than water particles do, so more of them can break free every second at the same temperature. The faster a liquid evaporates, the faster it takes energy away, so spirit feels colder than water.",
+      "rubric": [
+        "Says that the spirit starts at room temperature.",
+        "Says that evaporation takes energy from the liquid and the skin.",
+        "Says that the fastest particles leave (or that the average energy falls).",
+        "Says that spirit evaporates faster than water, so it takes energy away faster."
+      ],
+      "hints": [
+        "Is the spirit cold before it touches you?",
+        "No, it is as warm as the room.",
+        "What does it do very fast on your skin?",
+        "It evaporates and takes heat with it. Water does the same more slowly."
+      ],
+      "solution": "Spirit evaporates faster than water, so it takes heat from the skin faster.",
+      "day": 4
+    },
+    {
+      "id": "g9-x10-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "An air cooler blows air through wet straw pads. 6.0 kg of water evaporates in an hour, and each gram takes 2400 J out of the air. How much cooling power does that give, in kW?",
+      "answer": {
+        "value": 4,
+        "unit": "kW",
+        "tolerance": 0.02
+      },
+      "check": "6000*2400/3600/1000",
+      "hints": [
+        "Energy in an hour: $6000 \\times 2400 = 1.44 \\times 10^7$ J.",
+        "Power = energy ÷ time in seconds.",
+        "$1.44 \\times 10^7/3600 = 4000$ W.",
+        "4.0 kW, while its fan uses only about 0.2 kW. It works only where the air is dry."
+      ],
+      "solution": "$6000 \\times 2400/3600 = 4000$ W $= 4.0$ kW.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x10-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.latent",
+      "outcome": "o1",
+      "prompt": "Water boils in an open pan on a big flame. What happens to its temperature?",
+      "options": [
+        {
+          "text": "It stays at about 100 °C until the water has gone",
+          "correct": true,
+          "feedback": "Yes: the energy goes into turning water into steam."
+        },
+        {
+          "text": "It goes on rising as long as the flame is there",
+          "feedback": "While it boils, the temperature stays the same.",
+          "misconception": "A stronger flame makes boiling water hotter."
+        },
+        {
+          "text": "It falls slowly, because the steam takes heat away",
+          "feedback": "The flame replaces the energy that the steam takes."
+        },
+        {
+          "text": "It jumps to 120 °C when the bubbles are very big",
+          "feedback": "That happens only under pressure, in a pressure cooker.",
+          "misconception": "A stronger flame makes boiling water hotter."
+        }
+      ],
+      "hints": [
+        "Is boiling a change of state?",
+        "Yes.",
+        "What does the temperature do during a change of state?",
+        "It stays the same."
+      ],
+      "solution": "While it boils, water stays at about 100 °C."
+    },
+    {
+      "id": "g9-x10-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.latent",
+      "outcome": "o2",
+      "prompt": "The graph shows a liquid cooling down. For how many minutes does it freeze?",
+      "answer": {
+        "value": 8,
+        "unit": "min",
+        "tolerance": 0.05
+      },
+      "check": "14-6",
+      "hints": [
+        "Freezing is the flat part.",
+        "It starts at 6 minutes and ends at 14 minutes.",
+        "Subtract.",
+        "8 minutes."
+      ],
+      "solution": "The flat part lasts from 6 to 14 minutes: 8 minutes.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "label": "time (minutes)",
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "label": "temperature (°C)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                90
+              ],
+              [
+                6,
+                45
+              ],
+              [
+                14,
+                45
+              ],
+              [
+                20,
+                20
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "A cooling curve: from 90 to 45 degrees in 6 minutes, flat at 45 until 14 minutes, then down to 20 degrees at 20 minutes.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "id": "g9-x10-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o3",
+      "prompt": "You feel cold when you get out of the shower, even in a warm room. Which is the best explanation?",
+      "options": [
+        {
+          "text": "Water evaporates from your skin and takes energy from it",
+          "correct": true,
+          "feedback": "Yes: the fastest particles leave, and heat flows out of your skin."
+        },
+        {
+          "text": "The air in the room is colder than the water in the shower",
+          "feedback": "Even air that is warmer than your skin makes you feel cold when you are wet.",
+          "misconception": "Wind is cold air, and that is why it dries and cools things."
+        },
+        {
+          "text": "Water always conducts cold from the air into your skin",
+          "feedback": "Nothing called cold flows. Energy leaves your skin."
+        },
+        {
+          "text": "The water on your skin starts to freeze when it is in air",
+          "feedback": "It is far above 0 °C."
+        }
+      ],
+      "hints": [
+        "What happens to the film of water on your skin?",
+        "It dries: it evaporates.",
+        "Where does the energy for that come from?",
+        "From your skin, so you feel cold."
+      ],
+      "solution": "Evaporating water takes energy from your skin."
+    },
+    {
+      "id": "g9-x10-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.evaporation",
+      "outcome": "o4",
+      "prompt": "Which change would make a puddle dry **more slowly**?",
+      "options": [
+        {
+          "text": "The air becomes more humid",
+          "correct": true,
+          "feedback": "Yes: more particles come back from the damp air."
+        },
+        {
+          "text": "A stronger wind starts to blow",
+          "feedback": "Wind carries the vapour away and speeds it up."
+        },
+        {
+          "text": "Someone sweeps it out into a thin film",
+          "feedback": "A larger surface makes it dry faster."
+        },
+        {
+          "text": "The sun comes out and warms the ground",
+          "feedback": "Warmth gives more particles enough energy to escape."
+        }
+      ],
+      "hints": [
+        "What speeds evaporation up?",
+        "Warmth, wind, a large surface and dry air.",
+        "Which change is the opposite of one of these?",
+        "More humid air."
+      ],
+      "solution": "Humid air sends many particles back, so the puddle dries more slowly."
+    }
+  ],
+  "prediction": {
+    "control": "wind",
+    "setup": "A wet cloth hangs on a line in still air at 25 °C. It holds 200 g of water. Then a wind of 4 m/s starts to blow. The air stays just as warm and just as damp.",
+    "explain": "The time falls from 2.8 hours to about 41 minutes. The wind isn't colder than the still air was. It carries the vapour away from the cloth, so the particles that have escaped can't fall back, and far more get away every minute. Look at the cloth's thermometer: it is 7 °C cooler than the air, wind or no wind, because the fastest particles take energy with them.",
+    "look": "A wet cloth hangs on a line. The blue dots are water particles that escape from it. One thermometer is in the air, the other on the wet cloth. The graph shows the water that is left; the dashed line is the same cloth with the wind changed.",
+    "caption": "Wind carries the vapour away, so more particles can escape for good.",
+    "from": 0,
+    "to": 4,
+    "more": [
+      {
+        "sim": "melting",
+        "text": "Ice to water to steam: watch the temperature wait at 0 °C and at 100 °C."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How much faster does a wet cloth dry in front of a fan?",
+    "independent": "Time in front of the fan: 5, 10, 15, 20, 25 and 30 minutes",
+    "dependent": "Mass of water lost, from a kitchen balance",
+    "controlled": [
+      "Two equal cloths, wetted with the same mass of water",
+      "Both spread out in the same way, in the same room at the same time",
+      "The second cloth behind a screen, out of the wind"
+    ],
+    "method": [
+      "Weigh two equal cotton cloths dry. Wet them, wring them out, and add or shake off water until each holds 80 g.",
+      "Hang both over plastic hangers in the same room, one 1 m in front of a fan and one behind a big piece of card.",
+      "Every 5 minutes take each cloth down, weigh it with its hanger, and hang it back quickly.",
+      "Mass lost = mass at the start − mass now. Write both columns, with and without the fan.",
+      "Touch both cloths after 15 minutes. Which one feels colder?"
+    ],
+    "safety": "Keep water, wet hands and wet cloths away from the fan, its plug and its cable. Don't put anything through the fan's guard.",
+    "columns": [
+      {
+        "name": "Time",
+        "unit": "min"
+      },
+      {
+        "name": "Mass lost with the fan",
+        "unit": "g"
+      }
+    ],
+    "analysis": "Plot the mass lost against the time for both cloths. The gradients are the grams lost every minute. Divide one by the other: how many times faster is the fan? What did you keep the same, and why?",
+    "sample": [
+      [
+        5,
+        8
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        20,
+        34
+      ],
+      [
+        25,
+        42
+      ],
+      [
+        30,
+        50
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              20,
+              150
+            ],
+            [
+              320,
+              150
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            96,
+            78,
+            56,
+            66
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            236,
+            78,
+            56,
+            66
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              96,
+              148
+            ],
+            [
+              152,
+              148
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              236,
+              148
+            ],
+            [
+              292,
+              148
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "circle": [
+            34,
+            100,
+            24
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "line": [
+            [
+              34,
+              76
+            ],
+            [
+              34,
+              10
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              20,
+              88
+            ],
+            [
+              48,
+              112
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              20,
+              112
+            ],
+            [
+              48,
+              88
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              62,
+              108
+            ],
+            [
+              90,
+              108
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              62,
+              94
+            ],
+            [
+              90,
+              94
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              196,
+              10
+            ],
+            [
+              196,
+              144
+            ]
+          ],
+          "c": 2,
+          "w": 6
+        },
+        {
+          "text": "fan",
+          "at": [
+            34,
+            130
+          ],
+          "c": 4
+        },
+        {
+          "text": "screen",
+          "at": [
+            196,
+            154
+          ],
+          "c": 2
+        },
+        {
+          "text": "weigh both",
+          "at": [
+            124,
+            50
+          ],
+          "c": 3
+        },
+        {
+          "text": "every 5 min",
+          "at": [
+            124,
+            32
+          ],
+          "c": 3
+        },
+        {
+          "text": "no wind",
+          "at": [
+            264,
+            50
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "Two equal wet cloths hang from a line. A fan blows on the first. A screen keeps the wind away from the second.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Melting point",
+      "The temperature at which a solid turns into its liquid, and freezes again."
+    ],
+    [
+      "Boiling point",
+      "The temperature at which a liquid boils: water at sea level, 100 °C."
+    ],
+    [
+      "Condensation",
+      "The change from gas to liquid; it gives energy out."
+    ],
+    [
+      "Evaporation",
+      "The escape of the fastest particles from a liquid's surface, at any temperature."
+    ],
+    [
+      "Heating curve",
+      "A graph of temperature against time while a substance is heated steadily."
+    ],
+    [
+      "Humidity",
+      "How much water vapour the air holds, compared with the most it could."
+    ]
+  ],
+  "judge": {
+    "situation": "Two friends see a dog panting on a hot day, with its tongue hanging out.",
+    "a": "Aman: “It breathes out hot air. That's how it cools down: the heat leaves with the air.”",
+    "b": "Sara: “The water on its tongue and in its mouth evaporates. That takes far more energy than a little warm air could carry.”",
+    "better": "b",
+    "why": "Sara is right. Dogs hardly sweat. Panting moves air quickly over the wet tongue and mouth, so water evaporates there, and every gram takes about 2400 J. Warming a whole litre of breath by 10 °C takes only about 12 J.",
+    "misconception": "Wind is cold air, and that is why it dries and cools things."
+  },
+  "puzzle": {
+    "question": "On a dry April night in Rajasthan people once made ice without a fridge: they put water in shallow clay dishes on straw, in the open, under a clear sky. The air never went below 5 °C. Where did the water's heat go? Give two ways, and say why the dishes are shallow and stand on straw.",
+    "approach": "First, evaporation. The air is very dry, so water evaporates fast and takes 2400 J with each gram. Freezing gives out only 334 J for each gram, so one gram that evaporates can freeze seven others. Second, radiation: under a clear, dry sky the water gives out infrared and hardly any comes back (more on that when you study radiation). Shallow dishes have a large surface for little water. Straw holds still air, a poor conductor, so hardly any heat comes up from the warm ground.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            0,
+            340,
+            14
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              40,
+              14
+            ],
+            [
+              49,
+              26
+            ],
+            [
+              58,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              56,
+              14
+            ],
+            [
+              65,
+              26
+            ],
+            [
+              74,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              72,
+              14
+            ],
+            [
+              81,
+              26
+            ],
+            [
+              90,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              88,
+              14
+            ],
+            [
+              97,
+              26
+            ],
+            [
+              106,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              104,
+              14
+            ],
+            [
+              113,
+              26
+            ],
+            [
+              122,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              120,
+              14
+            ],
+            [
+              129,
+              26
+            ],
+            [
+              138,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              136,
+              14
+            ],
+            [
+              145,
+              26
+            ],
+            [
+              154,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              152,
+              14
+            ],
+            [
+              161,
+              26
+            ],
+            [
+              170,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              168,
+              14
+            ],
+            [
+              177,
+              26
+            ],
+            [
+              186,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              184,
+              14
+            ],
+            [
+              193,
+              26
+            ],
+            [
+              202,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              200,
+              14
+            ],
+            [
+              209,
+              26
+            ],
+            [
+              218,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              216,
+              14
+            ],
+            [
+              225,
+              26
+            ],
+            [
+              234,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              232,
+              14
+            ],
+            [
+              241,
+              26
+            ],
+            [
+              250,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              248,
+              14
+            ],
+            [
+              257,
+              26
+            ],
+            [
+              266,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              264,
+              14
+            ],
+            [
+              273,
+              26
+            ],
+            [
+              282,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              280,
+              14
+            ],
+            [
+              289,
+              26
+            ],
+            [
+              298,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              296,
+              14
+            ],
+            [
+              305,
+              26
+            ],
+            [
+              314,
+              14
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "icon": "dishwater",
+          "at": [
+            110,
+            26
+          ],
+          "w": 84,
+          "c": 1
+        },
+        {
+          "icon": "dishwater",
+          "at": [
+            224,
+            26
+          ],
+          "w": 84,
+          "c": 1
+        },
+        {
+          "text": "straw",
+          "at": [
+            24,
+            26
+          ],
+          "c": 3
+        },
+        {
+          "icon": "moon",
+          "at": [
+            300,
+            84
+          ],
+          "w": 34,
+          "c": 1
+        },
+        {
+          "text": "air: 5 °C, dry",
+          "at": [
+            90,
+            104
+          ],
+          "c": 1
+        },
+        {
+          "text": "ice by morning?",
+          "at": [
+            190,
+            74
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "Two shallow dishes of water stand on straw under a clear night sky. The air is at 5 degrees and dry.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "talk": {
+    "ask": "Why do you feel cold when you get out of the shower?",
+    "listen": "The water on the skin evaporates. Its fastest particles leave and take energy from the skin with them."
+  },
+  "toolkit": {
+    "skill": "Planning an investigation",
+    "text": "Change one thing, measure one thing, and keep the rest the same. Here only the wind may differ, so the two cloths must hold the same mass of water and hang in the same way. Run them **at the same time**, side by side, because the room gets warmer or damper while you work."
+  }
+}

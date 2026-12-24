@@ -156,9 +156,9 @@ async function siteContent() {
       files[name] = json; weekFiles[year] = name;
       continue;
     }
-    // A year with its own order loads a term at a time (plan, stage 4b), plus files for its Extra weeks and its Additional units.
+    // A year with its own order loads a term at a time (plan, stage 4b), plus files for its Extra weeks and its Additional units (eight to a file).
     weekFiles[year] = [];
-    const parts = [...order.terms.map((r, i) => ['t' + (i + 1), r[0], r[1]]), ['extra', 101, 199], ['more', 201, 299]];
+    const parts = [...order.terms.map((r, i) => ['t' + (i + 1), r[0], r[1]]), ['extra', 101, 199], ['more1', 201, 208], ['more2', 209, 216], ['more3', 217, 299]].filter(([, from, to]) => packs.some(p => p.week >= from && p.week <= to));
     for (const [label, from, to] of parts) {
       const json = JSON.stringify(packs.filter(p => p.week >= from && p.week <= to));
       const name = `content/weeks-${year}-${label}.${hash(json)}.json`;

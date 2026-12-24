@@ -6,6 +6,7 @@ import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scene
 
 import { netAt, crash, crashAt, kickback, throwAt } from './scenes8.js';
 import { liquidP, sinkAt, pumpAt, airAt, column, climbAt, dipped, lowerAt } from './scenes9.js';
+import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
 
 const loop = (t, T) => [t % T, Math.floor(t / T)];
 const PI = Math.PI;
@@ -42,6 +43,13 @@ export const TRACES = {
   press: { name: 'Distance the small piston has moved', unit: 'cm', f: (p, t) => { const s = pumpAt(t || 0.001); return [20 * s.q, s.run]; } },
   barometer: { name: 'Height of the mercury column', unit: 'cm', f: (p, t) => { const s = climbAt(t || 0.001); return [column(airAt(p.sea, p.height * s.q)), s.run]; } },
   dip: { name: 'Reading of the balance', unit: 'N', f: (p, t) => { const s = lowerAt(t || 0.001); return [dipped({ ...p, depth: p.depth * s.q }).read, s.run]; } },
+  piston: { name: 'Pressure of the gas', unit: 'kPa', f: (p, t) => { const s = squeezeAt(t || 0.001); return [gasP({ ...p, volume: 60 + (p.volume - 60) * s.q }), s.run]; } },
+  coldwater: { name: 'Level of the water above its lowest', unit: 'mm', f: (p, t) => { const s = coolAt(t || 0.001); return [waterUp({ ...p, temp: 12 + (p.temp - 12) * s.q }), s.run]; } },
+  drying: { name: 'Water left in the cloth', unit: 'g', f: (p, t) => { const s = dryAt(t || 0.001); return [200 * (1 - s.q), s.run]; } },
+  rod: { name: 'Temperature of the far end of the rod', unit: '°C', f: (p, t) => { const s = rodAt(t || 0.001); return [rodT(p, 1, s.q * 1.06 * dropTime(p)), s.run]; } },
+  convection: { name: 'Temperature near the bottom', unit: '°C', f: (p, t) => [warmed(p, boilAt(t || 0.001)).low, Math.floor(t / 12)] },
+  greenhouse: { name: 'Average temperature at the ground', unit: '°C', f: (p, t) => [groundT(p, t || 0.001), settleAt(t || 0.001).run] },
+  cans: { name: 'Temperature of the water', unit: '°C', f: (p, t) => { const s = canAt(t || 0.001); return [canT(p, 20 * s.q), s.run]; } },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.

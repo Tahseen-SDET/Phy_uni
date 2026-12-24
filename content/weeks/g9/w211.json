@@ -1,0 +1,2402 @@
+{
+  "id": "g9-x11",
+  "year": "g9",
+  "week": 211,
+  "title": "Conduction and convection",
+  "unit": "Thermal physics",
+  "code": "X11",
+  "sim": "rod",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "th.conduction"
+  ],
+  "prerequisites": [
+    "th.transfer",
+    "th.particles",
+    "fl.density"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain conduction with particles, and why metals conduct so well."
+    },
+    {
+      "id": "o2",
+      "text": "I can compare good and bad conductors, test them, and choose a material for a job."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain convection by changes in density."
+    },
+    {
+      "id": "o4",
+      "text": "I can use conduction and convection to explain insulation, sea breezes, fridges and warm homes."
+    }
+  ],
+  "hook": {
+    "question": "On a cold morning the metal tap feels icy, but the wooden door doesn't. Both have been in the same room all night. A thermometer shows the same 15 °C on each of them. So what is your hand really feeling?",
+    "reveal": "Your hand doesn't feel temperature. It feels how fast heat leaves it. Your skin is at about 33 °C, warmer than both. Metal conducts well, so it carries heat away from your fingers as fast as they supply it, and they get cold. Wood conducts badly: the layer you touch warms up and then hardly any more heat leaves. In a sauna at 80 °C it is the other way round. The wooden bench is comfortable, and a metal nail in it burns you.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "box": [
+            30,
+            8,
+            90,
+            122
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "dot": [
+            108,
+            66
+          ],
+          "c": 4,
+          "r": 5
+        },
+        {
+          "text": "wood",
+          "at": [
+            75,
+            90
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              210,
+              8
+            ],
+            [
+              210,
+              84
+            ],
+            [
+              262,
+              84
+            ],
+            [
+              262,
+              66
+            ]
+          ],
+          "c": 4,
+          "w": 9
+        },
+        {
+          "line": [
+            [
+              222,
+              96
+            ],
+            [
+              240,
+              96
+            ]
+          ],
+          "c": 4,
+          "w": 6
+        },
+        {
+          "line": [
+            [
+              231,
+              84
+            ],
+            [
+              231,
+              96
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "text": "metal",
+          "at": [
+            290,
+            90
+          ],
+          "c": 4
+        },
+        {
+          "text": "both: 15 °C",
+          "at": [
+            168,
+            120
+          ],
+          "c": 1
+        },
+        {
+          "icon": "hand",
+          "at": [
+            170,
+            44
+          ],
+          "w": 48,
+          "c": 1
+        },
+        {
+          "text": "Which feels",
+          "at": [
+            290,
+            44
+          ],
+          "c": 2
+        },
+        {
+          "text": "colder?",
+          "at": [
+            290,
+            26
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A wooden door and a metal tap in the same cold room, both at 15 degrees, and a hand that touches them.",
+      "w": 360,
+      "h": 160
+    }
+  },
+  "coreIdea": "**Conduction** passes energy from particle to particle through a material that stays where it is. In metals **free electrons** carry it quickly, so metals are good conductors. Wood, plastic, water and above all **still air** are bad ones: insulators. **Convection** carries energy with a moving liquid or gas. Warm fluid expands, gets less dense and rises; cooler fluid sinks and takes its place. The loop is a **convection current**. To keep something warm, trap air so that it can neither conduct much nor circulate.",
+  "explanation": [
+    "Conduction: energy is passed from particle to particle; the material stays where it is.",
+    "Free electrons make metals good conductors. Still air is one of the best insulators.",
+    "Your hand feels how fast heat leaves it, not the temperature.",
+    "Convection: warm fluid is less dense and rises, cooler fluid sinks, and a current forms. It needs a liquid or a gas.",
+    "Blankets make no heat. They trap air, which slows the heat down in both directions."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{energy} = \\text{power} \\times \\text{time}",
+      "meaning": "Heat that leaks through a wall: joules each second × seconds."
+    },
+    {
+      "tex": "\\rho = \\dfrac{m}{V}",
+      "meaning": "Warm fluid has the same mass in a larger volume, so it is less dense."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Metal things in a room are colder than wooden ones.",
+      "whyWrong": "After a night in one room, everything in it has the same temperature. Metal only takes heat from your hand faster, so it feels colder."
+    },
+    {
+      "id": "m2",
+      "claim": "Heat rises.",
+      "whyWrong": "Warm air and warm water rise, because they are less dense. Energy itself goes from hot to cold in any direction: a rod heated at the top gets hot at the bottom too."
+    },
+    {
+      "id": "m3",
+      "claim": "Blankets and jumpers make heat.",
+      "whyWrong": "They only slow heat down. Round a person they keep it in; round a block of ice they keep it out."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Passing it along",
+      "text": "Hold one end of a steel spoon in a flame, and soon the other end is hot. No steel has moved. The atoms at the hot end shake harder. They jostle their neighbours, those jostle the next ones, and so the energy travels along the spoon, although every atom stays in its place. This is **conduction**. It happens in all solids. In liquids it is weak, because the particles are held less tightly. In gases it is weakest of all: the particles are so far apart that they rarely meet.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "icon": "flame",
+            "at": [
+              30,
+              24
+            ],
+            "w": 26,
+            "c": 1
+          },
+          {
+            "circle": [
+              76,
+              62,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              76,
+              86,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              110,
+              62,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              110,
+              86,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              144,
+              62,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              144,
+              86,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              178,
+              62,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              178,
+              86,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              212,
+              62,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              212,
+              86,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              246,
+              62,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              246,
+              86,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              280,
+              62,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              280,
+              86,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              314,
+              62,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              314,
+              86,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                63,
+                56
+              ],
+              [
+                60,
+                62
+              ],
+              [
+                63,
+                68
+              ]
+            ],
+            "c": 2,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                63,
+                80
+              ],
+              [
+                60,
+                86
+              ],
+              [
+                63,
+                92
+              ]
+            ],
+            "c": 2,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                97,
+                56
+              ],
+              [
+                94,
+                62
+              ],
+              [
+                97,
+                68
+              ]
+            ],
+            "c": 2,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                97,
+                80
+              ],
+              [
+                94,
+                86
+              ],
+              [
+                97,
+                92
+              ]
+            ],
+            "c": 2,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                131,
+                56
+              ],
+              [
+                128,
+                62
+              ],
+              [
+                131,
+                68
+              ]
+            ],
+            "c": 2,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                131,
+                80
+              ],
+              [
+                128,
+                86
+              ],
+              [
+                131,
+                92
+              ]
+            ],
+            "c": 2,
+            "w": 1.6
+          },
+          {
+            "arrow": [
+              [
+                96,
+                30
+              ],
+              [
+                300,
+                30
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "energy is passed along",
+            "at": [
+              200,
+              12
+            ],
+            "c": 2
+          },
+          {
+            "text": "hot end: big shakes",
+            "at": [
+              100,
+              112
+            ],
+            "c": 2
+          },
+          {
+            "text": "cold end: small shakes",
+            "at": [
+              274,
+              112
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A row of atoms in a rod. Those near a flame shake strongly, those far from it only a little. An arrow shows energy passed along from the hot end to the cold end.",
+        "w": 360,
+        "h": 150
+      }
+    },
+    {
+      "heading": "Why metals win",
+      "text": "In a metal some electrons don't belong to any one atom. These **free electrons** race through the whole piece. At the hot end they pick up energy, and they carry it far before they hand it on. That is far quicker than shaking neighbours. So the best conductors of electricity are also the best conductors of heat. Here is how well some materials conduct, in W/(m °C): copper 400, aluminium 240, brass 110, steel 50, glass 1, water 0.6, wood 0.15, wool 0.04, still air 0.025. Copper conducts 16 000 times better than air. So we make pans of metal and their handles of wood or plastic."
+    },
+    {
+      "heading": "The blanket that makes no heat",
+      "text": "A blanket isn't warm. It has the temperature of the room. But its fibres trap thousands of small pockets of **still air**, the worst conductor in the house, so the heat your body makes escapes slowly. Wrap ice in the same blanket and it keeps the heat *out*: the ice lasts for hours. Birds fluff up their feathers, a razai is stuffed with cotton, and good windows have two panes with a gap. Two thin jumpers beat one thick one, because of the extra layer of air between them. The air must be trapped. If it can move, it carries the heat away.",
+      "explore": {
+        "params": [
+          {
+            "id": "n",
+            "label": "Layers of blanket",
+            "min": 0,
+            "max": 6,
+            "step": 1,
+            "value": 1
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 6,
+            "label": "layers",
+            "step": 1
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "label": "heat lost each second (J)",
+            "step": 20
+          },
+          "items": [
+            {
+              "curve": "100/(1+x)",
+              "c": 1,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  "=n",
+                  0
+                ],
+                [
+                  "=n",
+                  "=100/(1+n)"
+                ],
+                [
+                  0,
+                  "=100/(1+n)"
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "dot": [
+                "=n",
+                "=100/(1+n)"
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "A graph of the heat lost each second against the number of blanket layers. It falls from 100 joules with none to 50 with one, 33 with two and 14 with six.",
+          "w": 350,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Heat lost each second",
+            "expr": "100/(1+n)",
+            "unit": "J"
+          }
+        ],
+        "title": "Is a sixth blanket worth it?",
+        "text": "In this simple model each layer resists as much as the first. What does the second layer save? And the sixth?"
+      }
+    },
+    {
+      "heading": "Warm fluid floats up",
+      "text": "Heat a pan of water from below. The water at the bottom warms, expands and gets less **dense** than the water above it. So it floats up, as a cork would. Cooler, denser water sinks at the sides and takes its place. It is warmed in its turn, and a steady loop forms: a **convection current**. It carries energy far faster than conduction could. Note what rises. It isn't “heat”: energy flows in every direction, from hot to cold. It is the warm *fluid* that rises. In a solid the particles can't move about, so there is no convection. And if you heat water at the top, no current starts at all.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          400,
+          166
+        ],
+        "items": [
+          {
+            "box": [
+              80,
+              26,
+              180,
+              104
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                80,
+                152
+              ],
+              [
+                80,
+                26
+              ],
+              [
+                260,
+                26
+              ],
+              [
+                260,
+                152
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "flame",
+            "at": [
+              170,
+              0
+            ],
+            "w": 17,
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                170,
+                40
+              ],
+              [
+                170,
+                116
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                176,
+                122
+              ],
+              [
+                236,
+                122
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                164,
+                122
+              ],
+              [
+                104,
+                122
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                244,
+                114
+              ],
+              [
+                244,
+                46
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                96,
+                114
+              ],
+              [
+                96,
+                46
+              ]
+            ],
+            "c": 1,
+            "w": 4
+          },
+          {
+            "arrow": [
+              [
+                236,
+                38
+              ],
+              [
+                184,
+                38
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                104,
+                38
+              ],
+              [
+                156,
+                38
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "warm, less dense: up",
+            "at": [
+              268,
+              96
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "cool, denser: down",
+            "at": [
+              268,
+              66
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A pan of water over a flame. Warm water rises in the middle, spreads out at the top, cools, sinks at the sides and comes back along the bottom.",
+        "w": 420,
+        "h": 186
+      }
+    },
+    {
+      "heading": "Currents around you",
+      "text": "By day the land warms faster than the sea. The air over it rises, and cooler air blows in from the sea: a **sea breeze**. At night it is the other way round. An air conditioner is fixed high on the wall, because cooled air sinks; a room heater stands on the floor, because warmed air rises. In a fridge the freezer is often at the top, and in a chimney the hot gases pull fresh air into the fire. A **thermos flask** stops nearly all of this: between its double walls there is no air at all, so there is nothing to conduct or to circulate."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Copper or steel?",
+      "situation": "Two pans of the same shape stand on equal flames. Copper conducts with 400 W/(m °C), steel with 50. How many times better does copper conduct? If 300 J flow through the steel base every second, how many joules flow through the copper base for the same temperatures on both sides?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Compare the two numbers. The flow of heat goes up in the same proportion."
+        },
+        {
+          "kind": "solve",
+          "text": "$400/50 = 8$ times better."
+        },
+        {
+          "kind": "solve",
+          "text": "$8 \\times 300 = 2400$ J every second."
+        },
+        {
+          "kind": "check",
+          "text": "In practice the flame can't supply so much. But the copper base has the same temperature all over, so nothing burns in the middle. That is what cooks pay for."
+        }
+      ],
+      "answer": "8 times; 2400 J each second",
+      "commonSlip": "Dividing the wrong way round and giving copper the smaller flow."
+    },
+    {
+      "title": "What a second pane saves",
+      "situation": "Through each square metre of a single window 120 J leak out every second on a winter night. With two panes and air between them it is 60 J. A house in Shimla has 15 m² of windows. How much energy does double glazing save in a night of 10 hours? What does it save in kWh?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the saving each second for all the windows, then multiply by the time."
+        },
+        {
+          "kind": "choose",
+          "text": "Saving: $120 - 60 = 60$ J each second for each m². Time: $10 \\times 3600 = 36\\,000$ s."
+        },
+        {
+          "kind": "solve",
+          "text": "$60 \\times 15 = 900$ J each second, so $900 \\times 36\\,000 = 3.24 \\times 10^7$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "1 kWh $= 3.6 \\times 10^6$ J, so that is 9.0 kWh."
+        },
+        {
+          "kind": "check",
+          "text": "900 W for 10 hours is 9.0 kWh: the same answer in one line. It is like not having to run a 900 W heater all night."
+        }
+      ],
+      "answer": "32 MJ, or 9.0 kWh",
+      "commonSlip": "Forgetting to change hours into seconds."
+    },
+    {
+      "title": "Will the balloon lift off?",
+      "situation": "The air outside a hot-air balloon has a density of 1.20 kg/m³. The burner warms the 2000 m³ inside until its density is 0.95 kg/m³. What mass can this hold up in all?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The balloon floats when all of it together has the mass of the cool air it pushes aside."
+        },
+        {
+          "kind": "draw",
+          "text": "Compare equal volumes.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              150
+            ],
+            "items": [
+              {
+                "icon": "balloon",
+                "at": [
+                  90,
+                  14
+                ],
+                "w": 66,
+                "c": 2
+              },
+              {
+                "text": "warm air",
+                "at": [
+                  90,
+                  90
+                ],
+                "c": 2
+              },
+              {
+                "box": [
+                  210,
+                  34,
+                  86,
+                  86
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "text": "2000 m³ of",
+                "at": [
+                  253,
+                  84
+                ],
+                "c": 1
+              },
+              {
+                "text": "cool air",
+                "at": [
+                  253,
+                  66
+                ],
+                "c": 1
+              },
+              {
+                "text": "0.95 kg/m³",
+                "at": [
+                  90,
+                  4
+                ],
+                "c": 2
+              },
+              {
+                "text": "1.20 kg/m³",
+                "at": [
+                  253,
+                  18
+                ],
+                "c": 1
+              }
+            ],
+            "alt": "A hot-air balloon filled with warm air of 0.95 kilograms per cubic metre, beside the same volume of cool air of 1.20 kilograms per cubic metre.",
+            "w": 360,
+            "h": 170
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "Cool air pushed aside: $2000 \\times 1.20 = 2400$ kg. Warm air inside: $2000 \\times 0.95 = 1900$ kg."
+        },
+        {
+          "kind": "solve",
+          "text": "The difference is $2400 - 1900 = 500$ kg."
+        },
+        {
+          "kind": "check",
+          "text": "500 kg for the bag, the basket, the gas and the people: about right for four passengers. The same small difference in density drives every convection current."
+        }
+      ],
+      "answer": "500 kg",
+      "commonSlip": "Thinking that the hot air has no mass at all."
+    },
+    {
+      "title": "How long until it burns?",
+      "situation": "Along a steel rod the time for the heat to arrive grows with the **square** of the distance. A place 5.0 cm from the flame gets too hot to touch after 50 s. How long does it take at 15 cm? A cook holds the rod there for 6 minutes. Is that safe?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Compare the distances, square the ratio, and multiply the time by it."
+        },
+        {
+          "kind": "solve",
+          "text": "$15/5.0 = 3$ times the distance."
+        },
+        {
+          "kind": "solve",
+          "text": "$3^2 = 9$ times the time: $9 \\times 50 = 450$ s."
+        },
+        {
+          "kind": "check",
+          "text": "450 s is 7.5 minutes, longer than 6 minutes, so it is just safe. A wooden handle is a much better idea."
+        }
+      ],
+      "answer": "450 s, or 7.5 minutes; just safe",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "g9-x11-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.conduction",
+          "outcome": "o1",
+          "prompt": "Now work out the time at 15 cm, in seconds.",
+          "answer": {
+            "value": 450,
+            "unit": "s",
+            "tolerance": 0.02
+          },
+          "check": "9*50",
+          "hints": [
+            "The distance is 3 times as long.",
+            "The time grows with the square: $3^2 = 9$.",
+            "$9 \\times 50$.",
+            "450 s."
+          ],
+          "solution": "$9 \\times 50 = 450$ s."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x11-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "Aluminium conducts with 240 W/(m °C) and stainless steel with 16. How many times better does aluminium conduct?",
+      "answer": {
+        "value": 15,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "240/16",
+      "hints": [
+        "Compare the two numbers.",
+        "$240/16$.",
+        "15.",
+        "15 times. That is why good steel pans have an aluminium layer in the base."
+      ],
+      "solution": "$240/16 = 15$ times.",
+      "day": 1
+    },
+    {
+      "id": "g9-x11-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "A steel spoon in hot tea carries 1.5 J along its handle every second. How much energy is that in 4 minutes?",
+      "answer": {
+        "value": 360,
+        "unit": "J",
+        "tolerance": 0.02
+      },
+      "check": "1.5*240",
+      "hints": [
+        "Energy = joules each second × seconds.",
+        "4 minutes = 240 s.",
+        "$1.5 \\times 240$.",
+        "360 J."
+      ],
+      "solution": "$1.5 \\times 240 = 360$ J.",
+      "day": 1
+    },
+    {
+      "id": "g9-x11-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "How does heat get from the hot end of a steel rod to its cold end?",
+      "options": [
+        {
+          "text": "Shaking atoms and free electrons pass energy along the rod",
+          "correct": true,
+          "feedback": "Yes: the energy travels, and the atoms stay in their places."
+        },
+        {
+          "text": "Hot atoms travel along the rod and push the cold ones back",
+          "feedback": "In a solid the atoms stay in their places."
+        },
+        {
+          "text": "Warm steel is less dense, so it rises to the end of the rod",
+          "feedback": "That is convection, and it needs a liquid or a gas."
+        },
+        {
+          "text": "Air inside the steel carries the heat from end to end",
+          "feedback": "There is no air in solid steel."
+        }
+      ],
+      "hints": [
+        "Can atoms in a solid move from place to place?",
+        "No, they only shake.",
+        "What else is there in a metal that can move?",
+        "Free electrons. They and the shaking atoms hand the energy on."
+      ],
+      "solution": "The atoms shake and pass energy on, and free electrons carry it quickly.",
+      "day": 1
+    },
+    {
+      "id": "g9-x11-p4",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "Through a brick wall 1800 J leak out every second. A layer of foam cuts this to a quarter. How much energy does the foam save in 8.0 hours? Give it in MJ.",
+      "answer": {
+        "value": 38.9,
+        "unit": "MJ",
+        "tolerance": 0.02
+      },
+      "check": "1800*0.75*8*3600/1000000",
+      "hints": [
+        "What share does it save?",
+        "Three quarters: $0.75 \\times 1800 = 1350$ J each second.",
+        "8.0 hours = 28 800 s.",
+        "$1350 \\times 28\\,800 = 3.89 \\times 10^7$ J = 38.9 MJ."
+      ],
+      "solution": "$0.75 \\times 1800 \\times 28\\,800 = 3.89 \\times 10^7$ J $= 38.9$ MJ.",
+      "day": 1
+    },
+    {
+      "id": "g9-x11-p5",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o4",
+      "prompt": "Every person gives out about 100 J of heat each second. Estimate the heating power of your whole class, in kW. How many 1 kW room heaters is that?",
+      "answer": {
+        "value": 4,
+        "unit": "kW",
+        "factor": 2
+      },
+      "hints": [
+        "How many people are in the room?",
+        "About 40.",
+        "$40 \\times 100 = 4000$ W.",
+        "4 kW: like four room heaters. A full classroom warms itself."
+      ],
+      "solution": "$40 \\times 100 = 4000$ W $= 4$ kW. Anything from 2 to 6 kW is sensible.",
+      "day": 1
+    },
+    {
+      "id": "g9-x11-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "At 6 am you touch the metal frame of a bicycle and its rubber grips. Both have stood outside all night. The frame feels much colder. Explain why, and say what a thermometer would show.",
+      "model": "A thermometer would show the same temperature on both, because they have been in the same air all night. My hand is warmer than both, so heat flows out of it. Metal is a good conductor. It carries the heat away from the place I touch, so my hand goes on losing heat quickly and feels cold. Rubber is a bad conductor. The part I touch soon warms up, and then heat leaves my hand only slowly, so it doesn't feel cold.",
+      "rubric": [
+        "Says that both have the same temperature.",
+        "Says that heat flows out of the hand, which is warmer.",
+        "Says that metal conducts it away quickly.",
+        "Says that rubber conducts badly, so the hand loses heat slowly."
+      ],
+      "hints": [
+        "What would a thermometer show?",
+        "The same for both.",
+        "So what is different?",
+        "How fast each takes heat away from your hand: metal quickly, rubber slowly."
+      ],
+      "solution": "Same temperature; the metal takes heat from the hand much faster.",
+      "day": 1
+    },
+    {
+      "id": "g9-x11-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "Heat reaches a pin 10 cm along a rod after 3.4 minutes. The time grows with the square of the distance. After how many minutes does it reach a pin 25 cm along the rod?",
+      "answer": {
+        "value": 21.25,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "3.4*(25/10)^2",
+      "hints": [
+        "The distance is 2.5 times as long.",
+        "$2.5^2 = 6.25$.",
+        "$6.25 \\times 3.4$.",
+        "21 minutes. A long handle really helps."
+      ],
+      "solution": "$3.4 \\times 2.5^2 = 21$ minutes.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x11-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o3",
+      "prompt": "Air at 20 °C has a density of 1.20 kg/m³, and at 60 °C 1.06 kg/m³. How much lighter is 50 m³ of the warm air than 50 m³ of the cool air, in kg?",
+      "answer": {
+        "value": 7,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "50*(1.2-1.06)",
+      "hints": [
+        "Mass = density × volume.",
+        "The difference for each m³ is $1.20 - 1.06 = 0.14$ kg.",
+        "$50 \\times 0.14$.",
+        "7.0 kg. That is the push that makes the warm air rise."
+      ],
+      "solution": "$50 \\times (1.20 - 1.06) = 7.0$ kg.",
+      "day": 2
+    },
+    {
+      "id": "g9-x11-p9",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o3",
+      "prompt": "Why does the warm water at the bottom of a heated pan rise?",
+      "options": [
+        {
+          "text": "It has expanded, so it is less dense than the water round it",
+          "correct": true,
+          "feedback": "Yes: it floats up, like oil in water."
+        },
+        {
+          "text": "Heat always rises, and it takes the water along with it",
+          "feedback": "Energy flows in every direction. It is the less dense water that rises.",
+          "misconception": "Heat rises."
+        },
+        {
+          "text": "The flame pushes it upwards through the bottom of the pan",
+          "feedback": "The flame can't push through metal. It only gives energy."
+        },
+        {
+          "text": "Its particles have become lighter than those of cold water",
+          "feedback": "Each particle has the same mass as before. There are fewer of them in each cm³."
+        }
+      ],
+      "hints": [
+        "What does warming do to the volume of the water?",
+        "It gets larger.",
+        "And to the density?",
+        "It gets smaller, so the water floats up."
+      ],
+      "solution": "Warm water expands, is less dense, and floats up.",
+      "day": 2
+    },
+    {
+      "id": "g9-x11-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o3",
+      "prompt": "A drop of ink in a heated beaker goes round with the convection current: 8.0 cm up, 6.0 cm across, 8.0 cm down and 6.0 cm back. One round takes 14 s. How fast does the water move, in cm/s?",
+      "answer": {
+        "value": 2,
+        "unit": "cm/s",
+        "tolerance": 0.02
+      },
+      "check": "28/14",
+      "hints": [
+        "Find the whole way round.",
+        "$8.0 + 6.0 + 8.0 + 6.0 = 28$ cm.",
+        "Speed = distance ÷ time.",
+        "$28/14 = 2.0$ cm/s."
+      ],
+      "solution": "$28/14 = 2.0$ cm/s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x11-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o3",
+      "prompt": "A long test tube of water has ice held at its **bottom** by a wire net. You heat the tube near its **top**. The water boils at the top, and the ice doesn't melt for minutes. What does this show?",
+      "options": [
+        {
+          "text": "Water conducts badly, and warm water doesn't sink",
+          "correct": true,
+          "feedback": "Yes: no current starts, and conduction down the tube is very slow."
+        },
+        {
+          "text": "Water conducts well, but ice can't take in any heat",
+          "feedback": "If it conducted well, the ice would melt at once."
+        },
+        {
+          "text": "The wire net keeps the heat away from the ice",
+          "feedback": "The net only holds the ice down. Metal would help the heat, not stop it."
+        },
+        {
+          "text": "Heat can only go upwards, never down through water",
+          "feedback": "It does go down, by conduction, but very slowly.",
+          "misconception": "Heat rises."
+        }
+      ],
+      "hints": [
+        "Where is the less dense water?",
+        "At the top already, so nothing moves.",
+        "Which way of carrying energy is left?",
+        "Conduction. In water it is very slow, so the ice stays."
+      ],
+      "solution": "No convection from top to bottom, and water is a poor conductor.",
+      "day": 2
+    },
+    {
+      "id": "g9-x11-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o4",
+      "prompt": "Tara explains why an air conditioner is fixed near the ceiling. Which line is wrong?",
+      "lines": [
+        "It cools the air near the ceiling.",
+        "The cooled air contracts and gets denser.",
+        "So cold rises, and it stays near the ceiling where the machine is.",
+        "Warm air takes its place and is cooled in turn."
+      ],
+      "wrong": 2,
+      "feedback": "The denser, cooled air **sinks**. It spreads through the room, and warm air moves up to the machine. If the cold air stayed at the ceiling, nobody would feel it.",
+      "hints": [
+        "What does denser air do?",
+        "It sinks.",
+        "Which line says something else?",
+        "Line 3."
+      ],
+      "solution": "Line 3: cooled air is denser, so it sinks.",
+      "day": 2
+    },
+    {
+      "id": "g9-x11-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o4",
+      "prompt": "A room holds 60 kg of air. Each kilogram needs 1000 J for each degree. How many seconds does a 1500 W heater need to warm the air by 5.0 °C, if no heat escapes?",
+      "answer": {
+        "value": 200,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "60*1000*5/1500",
+      "hints": [
+        "Energy: $60 \\times 1000 \\times 5.0 = 300\\,000$ J.",
+        "Time = energy ÷ power.",
+        "$300\\,000/1500$.",
+        "200 s. In a real room the walls take in much more, so it takes far longer."
+      ],
+      "solution": "$300\\,000/1500 = 200$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x11-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.conduction",
+      "outcome": "o3",
+      "prompt": "A paper lantern holds 0.10 m³ of hot air. The air outside has a density of 1.20 kg/m³. The paper, frame and candle have a mass of 25 g. How low must the density of the air inside be for the lantern to rise, in kg/m³?",
+      "answer": {
+        "value": 0.95,
+        "unit": "kg/m^3",
+        "tolerance": 0.02
+      },
+      "check": "1.2-0.025/0.1",
+      "hints": [
+        "The cool air pushed aside has a mass of $0.10 \\times 1.20 = 0.120$ kg.",
+        "The lantern may have that much in all, so $0.120 - 0.025 = 0.095$ kg is left for the air inside.",
+        "Density = mass ÷ volume.",
+        "$0.095/0.10 = 0.95$ kg/m³, or less. (Sky lanterns start fires: don't fly one.)"
+      ],
+      "solution": "$(0.120 - 0.025)/0.10 = 0.95$ kg/m³.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x11-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "In the model, set how well the rod conducts to 240 W/(m °C), which is aluminium. After how many minutes does the last pin drop?",
+      "answer": {
+        "value": 2.8,
+        "unit": "min",
+        "tolerance": 0.03
+      },
+      "check": "13.45*50/240",
+      "hints": [
+        "Read the label above the picture.",
+        "For steel, 50, it was 13.5 minutes.",
+        "Aluminium conducts almost five times as well.",
+        "2.8 minutes."
+      ],
+      "solution": "The model shows 2.8 minutes, almost five times sooner than steel.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x11-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "Go back to steel (50) and compare a rod of 20 cm with one of 40 cm. How many times as long does the last pin take on the longer rod?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.04
+      },
+      "check": "(40/20)^2",
+      "hints": [
+        "Read both times.",
+        "13.5 minutes, and nearly 54 minutes.",
+        "Divide.",
+        "4 times: twice the distance, four times the time."
+      ],
+      "solution": "$53.8/13.5 = 4.0$. Twice the distance takes four times as long.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x11-p17",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "One end of a long steel rod has been in a flame for a minute. Which graph shows its temperature along the rod?",
+      "axes": "temperature (up) against distance from the flame (across)",
+      "shapes": [
+        "falling-curve",
+        "flat",
+        "rising-line",
+        "hump"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. It is hot near the flame, falls quickly, and levels off at room temperature, where the heat hasn't arrived yet.",
+      "shapeFeedback": {
+        "flat": "That would mean the whole rod has one temperature. The heat needs time to travel.",
+        "rising-line": "The rod is hottest at the flame, not at the far end.",
+        "hump": "The hottest place is at the flame, not in the middle."
+      },
+      "hints": [
+        "Where is the rod hottest?",
+        "At the flame.",
+        "What is the temperature at the far end after only a minute?",
+        "Still that of the room, so the graph falls and then levels off."
+      ],
+      "solution": "Hot at the flame, falling quickly, then level at room temperature.",
+      "day": 3
+    },
+    {
+      "id": "g9-x11-p18",
+      "type": "multi",
+      "prompt": "Four rods of the same size have one end in the same flame. The table shows when a drawing pin, held 10 cm away with wax, drops off each.",
+      "table": {
+        "columns": [
+          [
+            "Rod",
+            ""
+          ],
+          [
+            "Pin drops after",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            "Copper",
+            40
+          ],
+          [
+            "Brass",
+            130
+          ],
+          [
+            "Iron",
+            240
+          ],
+          [
+            "Glass",
+            "not in 900"
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x11-p18a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "th.conduction",
+          "outcome": "o2",
+          "prompt": "How many times sooner does the pin drop from copper than from iron?",
+          "answer": {
+            "value": 6,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "240/40",
+          "hints": [
+            "Compare the two times.",
+            "$240/40$.",
+            "6.",
+            "6 times sooner."
+          ],
+          "solution": "$240/40 = 6$ times."
+        },
+        {
+          "id": "g9-x11-p18b",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "th.conduction",
+          "outcome": "o2",
+          "prompt": "What does the glass rod's result tell you?",
+          "options": [
+            {
+              "text": "Glass conducts far worse than any of the metals",
+              "correct": true,
+              "feedback": "Yes: it has no free electrons, so the heat creeps along."
+            },
+            {
+              "text": "Glass can't be heated by a flame at all",
+              "feedback": "Its end in the flame gets very hot. The heat just doesn't travel."
+            },
+            {
+              "text": "The wax on the glass was of a harder kind",
+              "feedback": "In a fair test all four pins are held with the same wax."
+            },
+            {
+              "text": "Glass conducts so well that the pin sticks",
+              "feedback": "If it conducted well, the wax would melt soon."
+            }
+          ],
+          "hints": [
+            "Did the heat get to the pin?",
+            "Not in 15 minutes.",
+            "What do metals have that glass doesn't?",
+            "Free electrons."
+          ],
+          "solution": "The heat travels very slowly in glass: it is a poor conductor."
+        }
+      ]
+    },
+    {
+      "id": "g9-x11-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o4",
+      "prompt": "By day a breeze often blows from the sea to the land. What starts it?",
+      "options": [
+        {
+          "text": "Air over the warm land rises, and cooler sea air flows in",
+          "correct": true,
+          "feedback": "Yes: a convection current on the scale of a coast."
+        },
+        {
+          "text": "The cold sea pushes its cold out over the warmer land",
+          "feedback": "Nothing called cold flows. Air moves because of differences in density."
+        },
+        {
+          "text": "The waves push the air in front of them towards the beach",
+          "feedback": "Waves are made by wind, not the other way round."
+        },
+        {
+          "text": "Heat rises from the sea, because water is warmer by day",
+          "feedback": "By day the land is warmer than the sea.",
+          "misconception": "Heat rises."
+        }
+      ],
+      "hints": [
+        "Which warms faster by day: land or sea?",
+        "The land.",
+        "What does the air above it do?",
+        "It warms, gets less dense and rises, so sea air flows in below."
+      ],
+      "solution": "Warm air rises over the land, and cooler air from the sea takes its place.",
+      "day": 3
+    },
+    {
+      "id": "g9-x11-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.conduction",
+      "outcome": "o4",
+      "prompt": "A razai (cotton quilt) and an ice-seller's straw do opposite jobs. Explain why the same idea keeps you warm in January and keeps ice cold in May. Why does a wet or flattened razai hardly work?",
+      "model": "Both work by trapping air in many small pockets. Still air is a very poor conductor, and in small pockets it can't move about, so there is no convection either. Heat always flows from hot to cold. In January you are warmer than the room, and the razai slows the heat that leaves you. In May the air is warmer than the ice, and the straw slows the heat that flows into the ice. If the razai is wet, water, which conducts over twenty times better, fills the pockets. If it is flattened, there is little air left in it. In both cases heat gets through much faster.",
+      "rubric": [
+        "Says that both trap still air, a poor conductor.",
+        "Says that trapped air can't circulate, so there is no convection.",
+        "Says that heat flows from hot to cold: out of you, but into the ice.",
+        "Says that wet or flat means less trapped air (water conducts better)."
+      ],
+      "hints": [
+        "What is the insulator in both: the cotton, or something between it?",
+        "The trapped air.",
+        "Which way does the heat want to go in each case?",
+        "From hot to cold: out of you, into the ice. Both are slowed. Without the air pockets nothing slows it."
+      ],
+      "solution": "Trapped still air slows heat, whichever way it flows.",
+      "day": 3
+    },
+    {
+      "id": "g9-x11-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "In a simple model a wall with $n$ equal layers of insulation loses $\\dfrac{90}{1 + n}$ J every second for each square metre. How many layers bring the loss down to 15 J?",
+      "answer": {
+        "value": 5,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "90/15-1",
+      "hints": [
+        "$90/(1 + n) = 15$.",
+        "$1 + n = 90/15 = 6$.",
+        "Take away 1.",
+        "5 layers. The first saves 45 J, the fifth only 3 J."
+      ],
+      "solution": "$1 + n = 90/15 = 6$, so $n = 5$.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x11-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "Use your own table: plot the time (up) against the distance squared (across), and find the gradient of the best straight line through the origin, in s/cm².",
+      "answer": {
+        "value": 15.6,
+        "unit": "s/cm^2",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the time on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = time ÷ distance squared.",
+        "The gradient is {value} s/cm²."
+      ],
+      "solution": "From the data, the gradient is {value} s/cm². The points lie on a line, so the time grows with the square of the distance.",
+      "day": 4
+    },
+    {
+      "id": "g9-x11-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "A class times the same bead three times: 245 s, 262 s and 255 s. What is the average?",
+      "answer": {
+        "value": 254,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "(245+262+255)/3",
+      "hints": [
+        "Add the three times.",
+        "762 s.",
+        "Divide by 3.",
+        "254 s."
+      ],
+      "solution": "$762/3 = 254$ s.",
+      "day": 4
+    },
+    {
+      "id": "g9-x11-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "The table shows a class's times for two of the beads. What should they do with the 134 s?",
+      "options": [
+        {
+          "text": "Look for a mistake, time that bead again, and leave out the wrong reading",
+          "correct": true,
+          "feedback": "Yes: it is far from the other two. Perhaps the spoon was still warm, or the bead was smaller."
+        },
+        {
+          "text": "Put it in the average, because every reading that you take must be counted",
+          "feedback": "One wrong reading would pull the average far away from the truth."
+        },
+        {
+          "text": "Keep only this reading, because the fastest time is always the best one",
+          "feedback": "The other two agree with each other. This one is the odd one out."
+        },
+        {
+          "text": "Change it to 254 s, so that all three of the readings agree with one another",
+          "feedback": "Never change a reading. Repeat it."
+        }
+      ],
+      "hints": [
+        "Which two readings agree?",
+        "251 s and 258 s.",
+        "What do you do with a reading that is far off?",
+        "Find out why, repeat it, and say in your report that you left it out."
+      ],
+      "solution": "An odd reading is checked and repeated, not averaged in and not changed.",
+      "day": 4,
+      "toolkit": true,
+      "table": {
+        "columns": [
+          [
+            "Distance",
+            "cm"
+          ],
+          [
+            "First",
+            "s"
+          ],
+          [
+            "Second",
+            "s"
+          ],
+          [
+            "Third",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            3,
+            142,
+            136,
+            139
+          ],
+          [
+            4,
+            251,
+            134,
+            258
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g9-x11-p25",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "A cook wants a pan that heats evenly and can be lifted with bare hands. Which choice is best?",
+      "options": [
+        {
+          "text": "A thick aluminium base and a wooden handle",
+          "correct": true,
+          "feedback": "Yes: a good conductor for the base, a bad one for the handle."
+        },
+        {
+          "text": "A glass base and a copper handle, polished",
+          "feedback": "The base would heat slowly and unevenly, and the handle would burn."
+        },
+        {
+          "text": "A thin steel base and a thin steel handle",
+          "feedback": "Steel conducts well enough to burn the hand, and a thin base has hot spots."
+        },
+        {
+          "text": "A wooden base and an aluminium handle",
+          "feedback": "The base would burn, and the food would stay cold."
+        }
+      ],
+      "hints": [
+        "What should the base do with heat?",
+        "Pass it on quickly and evenly: a good conductor.",
+        "And the handle?",
+        "Keep it away from your hand: a bad conductor."
+      ],
+      "solution": "Good conductor for the base, insulator for the handle.",
+      "day": 4
+    },
+    {
+      "id": "g9-x11-p26",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "Put these materials in order, from the best conductor of heat to the worst.",
+      "items": [
+        "Copper",
+        "Steel",
+        "Glass",
+        "Wood",
+        "Still air"
+      ],
+      "hints": [
+        "Metals come first.",
+        "Copper conducts better than steel.",
+        "Of the others, glass conducts better than wood.",
+        "Still air is the worst."
+      ],
+      "solution": "Copper, steel, glass, wood, still air.",
+      "day": 4
+    },
+    {
+      "id": "g9-x11-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.conduction",
+      "outcome": "o4",
+      "prompt": "Your friend builds a cardboard house and heats it with a lamp. She glues foil over the windows, puts thick cotton on the walls, and leaves the roof uncovered. The house is still cold. Explain where most of the heat goes, and what one change you would make first.",
+      "model": "The lamp warms the air inside. Warm air is less dense, so it rises to the roof, and the warmest air in the house is there. The roof is only cardboard, with no layer of trapped air, so heat passes through it quickly to the cold air outside. The cooled air sinks again and more warm air rises, so the convection current keeps bringing heat to the weakest place. I would put the cotton on the roof first, because the air there is the warmest, so the most heat leaves there. I would also close any holes in the roof, because warm air would flow straight out.",
+      "rubric": [
+        "Says that warm air rises to the roof because it is less dense.",
+        "Says that the uncovered roof conducts heat out quickly.",
+        "Links this to a convection current that keeps bringing warm air.",
+        "Chooses to insulate the roof first, with a reason."
+      ],
+      "hints": [
+        "Where in the house is the warmest air?",
+        "At the top, under the roof.",
+        "What is there between it and the outside?",
+        "Only cardboard. Insulate that first."
+      ],
+      "solution": "Warm air collects under the roof, and there is no insulation there.",
+      "day": 4
+    },
+    {
+      "id": "g9-x11-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "On a steel spoon butter 5.0 cm from the hot water melts after 390 s. The time grows with the square of the distance. How many minutes would it take at 8.0 cm, if no heat were lost to the air?",
+      "answer": {
+        "value": 16.64,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "390*(8/5)^2/60",
+      "hints": [
+        "The distance is 1.6 times as long.",
+        "$1.6^2 = 2.56$.",
+        "$2.56 \\times 390 = 998$ s.",
+        "17 minutes. A real spoon loses so much heat to the air that the butter may never melt."
+      ],
+      "solution": "$390 \\times (8.0/5.0)^2 = 998$ s $= 17$ minutes.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x11-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.conduction",
+      "outcome": "o1",
+      "prompt": "Why are metals much better conductors of heat than wood?",
+      "options": [
+        {
+          "text": "They have free electrons that carry energy quickly",
+          "correct": true,
+          "feedback": "Yes: electrons race through the whole piece of metal."
+        },
+        {
+          "text": "They are colder than wood, so heat goes into them",
+          "feedback": "In one room both have the same temperature.",
+          "misconception": "Metal things in a room are colder than wooden ones."
+        },
+        {
+          "text": "Their atoms can move from the hot end to the cold end",
+          "feedback": "In a solid the atoms stay in their places."
+        },
+        {
+          "text": "They are shiny, so the heat slides along their surface",
+          "feedback": "Shine has to do with radiation, not with conduction."
+        }
+      ],
+      "hints": [
+        "What do metals have that wood hasn't?",
+        "Free electrons.",
+        "What can those do?",
+        "Move through the whole piece and carry energy."
+      ],
+      "solution": "Free electrons carry energy quickly through a metal."
+    },
+    {
+      "id": "g9-x11-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o2",
+      "prompt": "A window loses 80 J every second for each square metre. How much energy is lost through 3.0 m² in 30 minutes? Give it in kJ.",
+      "answer": {
+        "value": 432,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "80*3*1800/1000",
+      "hints": [
+        "For all of the window: $80 \\times 3.0 = 240$ J each second.",
+        "30 minutes = 1800 s.",
+        "$240 \\times 1800 = 432\\,000$ J.",
+        "432 kJ."
+      ],
+      "solution": "$80 \\times 3.0 \\times 1800 = 432\\,000$ J $= 432$ kJ."
+    },
+    {
+      "id": "g9-x11-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o3",
+      "prompt": "Which sentence describes a convection current correctly?",
+      "options": [
+        {
+          "text": "Warm fluid is less dense and rises; cooler fluid sinks and takes its place",
+          "correct": true,
+          "feedback": "Yes: that is the whole loop."
+        },
+        {
+          "text": "Heat rises from the bottom to the top, and the fluid itself doesn't move",
+          "feedback": "In convection the fluid moves. Without that it would be conduction.",
+          "misconception": "Heat rises."
+        },
+        {
+          "text": "Warm fluid is denser and sinks; cooler fluid rises and takes its place",
+          "feedback": "It is the other way round: warming makes a fluid less dense."
+        },
+        {
+          "text": "Particles pass energy to their neighbours, and all stay in their places",
+          "feedback": "That is conduction."
+        }
+      ],
+      "hints": [
+        "Does the fluid move in convection?",
+        "Yes.",
+        "Which part of it rises?",
+        "The warm part, because it is less dense."
+      ],
+      "solution": "Warm, less dense fluid rises; cool, denser fluid sinks."
+    },
+    {
+      "id": "g9-x11-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.conduction",
+      "outcome": "o4",
+      "prompt": "You wrap a block of ice in a woollen blanket on a hot day. What happens?",
+      "options": [
+        {
+          "text": "The ice lasts longer, because the wool slows the heat coming in",
+          "correct": true,
+          "feedback": "Yes: trapped air slows heat in either direction."
+        },
+        {
+          "text": "The ice melts sooner, because the wool makes everything warm",
+          "feedback": "Wool makes no heat. It has the temperature of the air.",
+          "misconception": "Blankets and jumpers make heat."
+        },
+        {
+          "text": "It makes no difference, because wool works only for living things",
+          "feedback": "It works for anything that is warmer or colder than its surroundings."
+        },
+        {
+          "text": "The ice melts sooner, because the wool lets the cold out quickly",
+          "feedback": "Cold isn't a thing that gets out. Heat comes in, and the wool slows it."
+        }
+      ],
+      "hints": [
+        "Which way does heat flow here?",
+        "From the hot air into the ice.",
+        "What does the blanket do to heat that passes through it?",
+        "It slows it down, so the ice lasts longer."
+      ],
+      "solution": "The blanket slows the heat that flows into the ice.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "icon": "icecube",
+            "at": [
+              90,
+              10
+            ],
+            "w": 56,
+            "c": 1
+          },
+          {
+            "box": [
+              200,
+              9,
+              84,
+              74
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "icon": "icecube",
+            "at": [
+              242,
+              16
+            ],
+            "w": 56,
+            "c": 1
+          },
+          {
+            "text": "in the open",
+            "at": [
+              90,
+              82
+            ],
+            "c": 1
+          },
+          {
+            "text": "in a woollen blanket",
+            "at": [
+              242,
+              98
+            ],
+            "c": 2
+          },
+          {
+            "icon": "sun",
+            "at": [
+              24,
+              74
+            ],
+            "w": 36,
+            "c": 1
+          }
+        ],
+        "alt": "A block of ice in the open and another one wrapped in a woollen blanket on a hot day.",
+        "w": 360,
+        "h": 140
+      }
+    }
+  ],
+  "prediction": {
+    "control": "k",
+    "setup": "A steel rod is heated at one end. Four pins hang from it on wax. The last one, at the far end, drops after 13.5 minutes. You change the rod for a copper one of the same size. Copper conducts eight times as well (400 instead of 50).",
+    "explain": "The time gets shorter: 1.7 minutes instead of 13.5, an eighth of it. Copper's free electrons carry the energy along the rod eight times as fast. The atoms don't travel in either metal; they only shake. Watch the graph: the hot curve reaches the far end much sooner.",
+    "look": "A flame keeps one end of a metal rod at 100 °C. Four pins are stuck to the rod with wax, which melts at 50 °C. The strip below shows the inside of the metal: atoms that shake, and free electrons in blue. The graph shows the temperature along the rod.",
+    "caption": "Free electrons carry the energy; the better the conductor, the sooner the pins drop.",
+    "from": 50,
+    "to": 400,
+    "more": [
+      {
+        "sim": "convection",
+        "text": "Heat water at the bottom, then at the top: does a current start?"
+      },
+      {
+        "sim": "sun",
+        "text": "A sea breeze: convection on the scale of a coast."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How long does heat take to travel along a spoon?",
+    "independent": "Distance of a bead of butter from the hot water: 2, 3, 4, 5 and 6 cm along the handle",
+    "dependent": "Time until the butter melts and the bead slides",
+    "controlled": [
+      "The same long steel spoon, cooled in cold water and dried each time",
+      "Hot water from the same kettle, to the same depth",
+      "Equal small dabs of cold butter, each holding one mustard seed"
+    ],
+    "method": [
+      "Mark a long steel spoon at 2, 3, 4, 5 and 6 cm above the place the water will reach.",
+      "Stick a mustard seed on each mark with a small dab of cold butter, all the same size.",
+      "Ask an adult to pour hot water into a mug. Stand the spoon in it and start the stopwatch.",
+      "Write down when each seed starts to slide.",
+      "Cool and dry the spoon, and do it all twice more. Use the average of the three times.",
+      "Work out the square of each distance: 4, 9, 16, 25 and 36 cm²."
+    ],
+    "safety": "Hot water scalds: an adult pours it, and the mug stands on a tray. Hold the spoon only at its cool end.",
+    "columns": [
+      {
+        "name": "Distance squared",
+        "unit": "cm²"
+      },
+      {
+        "name": "Time",
+        "unit": "s"
+      }
+    ],
+    "analysis": "Plot the time against the distance squared. If the points lie on a straight line through the origin, twice the distance takes four times as long. The farthest beads may be late: some heat is lost to the air on the way.",
+    "sample": [
+      [
+        4,
+        58
+      ],
+      [
+        9,
+        139
+      ],
+      [
+        16,
+        251
+      ],
+      [
+        25,
+        388
+      ],
+      [
+        36,
+        566
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        400,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "box": [
+            90,
+            11,
+            70,
+            44
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              90,
+              73
+            ],
+            [
+              90,
+              11
+            ],
+            [
+              160,
+              11
+            ],
+            [
+              160,
+              73
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              128,
+              22
+            ],
+            [
+              214,
+              150
+            ]
+          ],
+          "c": 4,
+          "w": 6
+        },
+        {
+          "dot": [
+            167.56,
+            87.88
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            177.01999999999998,
+            101.96
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            186.48000000000002,
+            116.04
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            195.94,
+            130.12
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            205.4,
+            144.2
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "text": "butter and a mustard seed",
+          "at": [
+            224,
+            82
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "text": "hot water",
+          "at": [
+            84,
+            34
+          ],
+          "c": 1,
+          "anchor": "end"
+        },
+        {
+          "text": "6 cm",
+          "at": [
+            196,
+            146
+          ],
+          "c": 2,
+          "anchor": "end"
+        },
+        {
+          "text": "2 cm",
+          "at": [
+            152,
+            88
+          ],
+          "c": 2,
+          "anchor": "end"
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            306,
+            12
+          ],
+          "w": 40,
+          "c": 1
+        }
+      ],
+      "alt": "A long steel spoon stands in hot water. Small dabs of butter, each with a mustard seed, are stuck along its handle at 2 to 6 centimetres.",
+      "w": 420,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Conduction",
+      "Energy passed from particle to particle through a material that stays where it is."
+    ],
+    [
+      "Free electrons",
+      "Electrons in a metal that can move through the whole piece."
+    ],
+    [
+      "Conductor and insulator",
+      "A material that lets heat through easily, and one that hardly does."
+    ],
+    [
+      "Convection",
+      "Energy carried by a liquid or a gas that moves."
+    ],
+    [
+      "Convection current",
+      "The loop of rising warm fluid and sinking cooler fluid."
+    ],
+    [
+      "Density",
+      "Mass ÷ volume. Warming a fluid makes it smaller."
+    ]
+  ],
+  "judge": {
+    "situation": "Two friends put a thermometer inside a woollen cap that has been in a cupboard all day. The room is at 22 °C.",
+    "a": "Pooja: “It will show about 22 °C. The cap has the temperature of the room.”",
+    "b": "Karan: “It will show more, perhaps 30 °C. Wool is warm, that's why we wear it.”",
+    "better": "a",
+    "why": "Pooja is right. The cap makes no heat, so it is at the temperature of the room. It feels warm on your head because it slows down the heat that your head gives out. Without a head in it, there is nothing to keep in.",
+    "misconception": "Blankets and jumpers make heat."
+  },
+  "puzzle": {
+    "question": "You wake up at night in a cold tent, with one blanket and a thin foam mat. Should the foam go **over** you or **under** you? And why do people in the Himalayas build their houses with the animals on the ground floor and the family above?",
+    "approach": "Under you. The blanket below you is squashed flat by your weight, so there is hardly any air left in it, and the cold ground conducts your heat away. Foam keeps its air pockets when you lie on it. Above you the blanket is loose and full of trapped air. In the houses, the animals give out several hundred joules each second. The air they warm rises to the rooms above: a heating system by convection. The animals and the hay are also a thick, insulating layer between the family and the frozen ground.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            0,
+            340,
+            24
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            30,
+            24,
+            120,
+            12
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "ellipse": [
+            90,
+            48,
+            54,
+            12
+          ],
+          "c": 1,
+          "w": 2.5,
+          "fill": true
+        },
+        {
+          "text": "foam under",
+          "at": [
+            90,
+            68
+          ],
+          "c": 2
+        },
+        {
+          "ellipse": [
+            250,
+            36,
+            54,
+            12
+          ],
+          "c": 1,
+          "w": 2.5,
+          "fill": true
+        },
+        {
+          "box": [
+            190,
+            49,
+            120,
+            12
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "foam over",
+          "at": [
+            250,
+            70
+          ],
+          "c": 2
+        },
+        {
+          "text": "cold ground",
+          "at": [
+            170,
+            5
+          ],
+          "c": 4
+        },
+        {
+          "text": "Which keeps you warmer?",
+          "at": [
+            170,
+            104
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A sleeper on a foam mat, and a sleeper on the bare ground with the foam on top.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "talk": {
+    "ask": "The tap feels colder than the door. Is it?",
+    "listen": "No, both are at the temperature of the room. Metal takes heat away from the hand faster."
+  },
+  "toolkit": {
+    "skill": "Repeat readings and averages",
+    "text": "Small things differ every time: the size of the dab, the moment you see it slide. Do each distance three times and take the average. If one time is far from the other two, don't average it in and don't change it. Look for the mistake and repeat it."
+  }
+}

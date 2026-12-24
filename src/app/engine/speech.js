@@ -33,12 +33,13 @@ export function texToWords(src) {
 // Units after a number, longest first.
 const UNITS = [
   ['m/s²', 'metres per second squared'], ['m/s^2', 'metres per second squared'], ['km/h', 'kilometres per hour'], ['m/s', 'metres per second'],
+  ['J/(kg °C)', 'joules per kilogram per degree Celsius'], ['J/(g °C)', 'joules per gram per degree Celsius'], ['kPa cm³', 'kilopascal cubic centimetres'], ['W/m²', 'watts per square metre'], ['J/g', 'joules per gram'],
   ['g/cm³', 'grams per cubic centimetre'], ['kg/m³', 'kilograms per cubic metre'], ['J/kg', 'joules per kilogram'], ['N/kg', 'newtons per kilogram'],
   ['N/cm²', 'newtons per square centimetre'], ['N/m²', 'newtons per square metre'], ['Pa/m', 'pascals per metre'], ['g/cm', 'grams per centimetre'],
   ['kPa', 'kilopascals'], ['hPa', 'hectopascals'], ['MPa', 'megapascals'], ['Pa', 'pascals'], ['cm³', 'cubic centimetres'], ['cm²', 'square centimetres'], ['mm²', 'square millimetres'],
-  ['°C', 'degrees Celsius'], ['°', 'degrees'], ['Ω', 'ohms'], ['kWh', 'kilowatt hours'], ['kJ', 'kilojoules'], ['MJ', 'megajoules'], ['kW', 'kilowatts'],
+  ['°C', 'degrees Celsius'], ['°F', 'degrees Fahrenheit'], ['°', 'degrees'], ['Ω', 'ohms'], ['kWh', 'kilowatt hours'], ['kJ', 'kilojoules'], ['MJ', 'megajoules'], ['kW', 'kilowatts'],
   ['kg', 'kilograms'], ['km', 'kilometres'], ['cm', 'centimetres'], ['mm', 'millimetres'], ['Hz', 'hertz'], ['ms', 'milliseconds'],
-  ['m²', 'square metres'], ['m³', 'cubic metres'], ['nC', 'nanocoulombs'], ['N', 'newtons'], ['J', 'joules'], ['W', 'watts'], ['V', 'volts'],
+  ['mm³', 'cubic millimetres'], ['ppm', 'parts per million'], ['cal', 'calories'], ['K', 'kelvins'], ['m²', 'square metres'], ['m³', 'cubic metres'], ['nC', 'nanocoulombs'], ['N', 'newtons'], ['J', 'joules'], ['W', 'watts'], ['V', 'volts'],
   ['A', 'amps'], ['s', 'seconds'], ['m', 'metres'], ['g', 'grams'], ['h', 'hours'], ['%', 'percent']
 ];
 const escRe = t => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');

@@ -1,0 +1,2333 @@
+{
+  "id": "g9-x8",
+  "year": "g9",
+  "week": 208,
+  "title": "Heat, temperature and specific heat capacity",
+  "unit": "Thermal physics",
+  "code": "X8",
+  "sim": "heating",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "th.heat",
+    "th.shc"
+  ],
+  "prerequisites": [
+    "th.temperature",
+    "th.particles",
+    "en.power"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can say how heat, temperature and thermal energy differ, and which way heat flows."
+    },
+    {
+      "id": "o2",
+      "text": "I can use joules and calories, and change between °C, °F and kelvin."
+    },
+    {
+      "id": "o3",
+      "text": "I can use $\\Delta E = mc\\Delta\\theta$ to find an energy, a mass, a change of temperature or $c$."
+    },
+    {
+      "id": "o4",
+      "text": "I can measure a specific heat capacity, and explain why water's large one matters."
+    }
+  ],
+  "hook": {
+    "question": "A spark from a Diwali sparkler is at more than 1000 °C, yet when one lands on your hand you hardly feel it. Tea at 80 °C can scald you badly. How can the cooler thing do more harm?",
+    "reveal": "The spark is very hot, but it is a tiny speck of metal, far less than a milligram. As it cools it can give your skin only about a twentieth of a joule. The tea in a spilt cup can give it thousands of joules. **Temperature** says how energetic each particle is. The **thermal energy** a thing can hand over also depends on how many particles it has, and on what they are made of. (Never test this on purpose: the wire of a sparkler is hot *and* heavy.)",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "cup",
+          "at": [
+            86,
+            9
+          ],
+          "w": 74,
+          "c": 1
+        },
+        {
+          "text": "tea, 80 °C",
+          "at": [
+            72,
+            84
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              252,
+              20
+            ],
+            [
+              284,
+              74
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              291,
+              76
+            ],
+            [
+              308,
+              76
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              288.9,
+              80.9
+            ],
+            [
+              300.8,
+              92.8
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              284,
+              83
+            ],
+            [
+              284,
+              100
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              279.1,
+              80.9
+            ],
+            [
+              267.2,
+              92.8
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              277,
+              76.7
+            ],
+            [
+              260,
+              78.4
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              289.6,
+              72.5
+            ],
+            [
+              303.2,
+              64.0
+            ]
+          ],
+          "c": 2,
+          "w": 2
+        },
+        {
+          "text": "spark, 1000 °C",
+          "at": [
+            280,
+            112
+          ],
+          "c": 2
+        },
+        {
+          "text": "Which",
+          "at": [
+            180,
+            60
+          ],
+          "c": 4
+        },
+        {
+          "text": "burns you?",
+          "at": [
+            180,
+            42
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A cup of tea at 80 degrees and a sparkler whose sparks are at 1000 degrees.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "coreIdea": "**Temperature** tells you how energetic the particles of a thing are on average. **Thermal energy** is what all of them have together. **Heat** is energy on the move: it flows by itself from hotter to colder until the temperatures are equal. We measure it in joules; 1 calorie = 4.186 J. To warm a mass $m$ by $\\Delta\\theta$ you need $\\Delta E = mc\\Delta\\theta$. The **specific heat capacity** $c$ says how much energy 1 kg of the material needs for each degree. Water's is very large, 4200 J/(kg °C), so water warms and cools slowly.",
+  "explanation": [
+    "Temperature: how energetic the particles are on average. Thermal energy: what they all have together.",
+    "Heat is energy flowing from a higher temperature to a lower one, until they are equal.",
+    "1 cal = 4.186 J. $F = \\frac{9}{5}C + 32$ and $K = C + 273$.",
+    "$\\Delta E = mc\\Delta\\theta$. The specific heat capacity $c$ is the energy that warms 1 kg by 1 °C.",
+    "Water's $c$ is very large, 4200 J/(kg °C), so it warms and cools slowly and carries a lot of energy."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\Delta E = mc\\Delta\\theta",
+      "meaning": "Energy needed = mass × specific heat capacity × change of temperature."
+    },
+    {
+      "tex": "c = \\dfrac{\\Delta E}{m\\Delta\\theta}",
+      "meaning": "The specific heat capacity from a measurement."
+    },
+    {
+      "tex": "F = \\tfrac{9}{5}C + 32",
+      "meaning": "Degrees Fahrenheit from degrees Celsius."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Heat and temperature are two names for the same thing.",
+      "whyWrong": "Temperature is a property of a thing, in degrees. Heat is energy that flows, in joules. A spark has a high temperature but can give you very little heat."
+    },
+    {
+      "id": "m2",
+      "claim": "Cold flows from a cold thing into a warm one.",
+      "whyWrong": "Only energy flows, from hot to cold. An ice pack feels cold because heat leaves your skin and goes into it."
+    },
+    {
+      "id": "m3",
+      "claim": "Things that warm up quickly must have been given more energy.",
+      "whyWrong": "How fast the temperature rises also depends on the mass and on $c$. The same heater warms 1 kg of iron nine times as fast as 1 kg of water, with the same energy every second."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Hot, and full of energy: not the same thing",
+      "text": "A cup of tea at 80 °C is hotter than a bath at 40 °C. Its particles are, on average, more energetic. But the bath has a thousand times more of them, so it holds far more **thermal energy** (also called internal energy). Put a hot thing against a cold one, and fast particles hand energy to slow ones. The energy that flows is called **heat**. It always flows by itself from the higher temperature to the lower one, whichever of the two holds more energy. When both have the same temperature the flow stops: they are in **thermal equilibrium**. There is no such thing as “cold” that flows. When you feel cold, heat is leaving you.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              20,
+              110,
+              74
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "hot: 80 °C",
+            "at": [
+              75,
+              104
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              210,
+              20,
+              110,
+              74
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "cold: 20 °C",
+            "at": [
+              265,
+              104
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                134,
+                56
+              ],
+              [
+                206,
+                56
+              ]
+            ],
+            "c": 2,
+            "w": 5
+          },
+          {
+            "text": "heat",
+            "at": [
+              170,
+              70
+            ],
+            "c": 2
+          },
+          {
+            "circle": [
+              40,
+              40,
+              4.5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                40,
+                40
+              ],
+              [
+                56,
+                48
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "circle": [
+              72,
+              74,
+              4.5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                72,
+                74
+              ],
+              [
+                58,
+                84
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "circle": [
+              100,
+              38,
+              4.5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                100,
+                38
+              ],
+              [
+                110,
+                54
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "circle": [
+              60,
+              52,
+              4.5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                60,
+                52
+              ],
+              [
+                68,
+                34
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "circle": [
+              112,
+              70,
+              4.5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                112,
+                70
+              ],
+              [
+                94,
+                64
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "circle": [
+              232,
+              42,
+              4.5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                232,
+                42
+              ],
+              [
+                238,
+                46
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              262,
+              70,
+              4.5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                262,
+                70
+              ],
+              [
+                256,
+                75
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              294,
+              36,
+              4.5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                294,
+                36
+              ],
+              [
+                297,
+                44
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              252,
+              34,
+              4.5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                252,
+                34
+              ],
+              [
+                257,
+                29
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "circle": [
+              302,
+              68,
+              4.5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                302,
+                68
+              ],
+              [
+                295,
+                65
+              ]
+            ],
+            "c": 1,
+            "w": 2
+          },
+          {
+            "text": "fast particles",
+            "at": [
+              75,
+              4
+            ],
+            "c": 2
+          },
+          {
+            "text": "slow particles",
+            "at": [
+              265,
+              4
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A hot block at 80 degrees with fast particles touches a cold block at 20 degrees with slow ones. An arrow marked heat points from the hot block to the cold one.",
+        "w": 360,
+        "h": 160
+      }
+    },
+    {
+      "heading": "Joules and calories",
+      "text": "Heat is energy, so its SI unit is the **joule**. An older unit, still on food packets, is the **calorie**: the energy that warms 1 g of water by 1 °C. James Joule let falling weights stir water and measured how much it warmed. His result: 1 cal = 4.186 J. Food labels use the kilocalorie, 1 kcal = 1000 cal = 4186 J. A chapati of 100 kcal gives you about 420 000 J, enough to lift you about 850 m up a mountain if your body could use all of it. (It uses about a quarter; the rest warms you.)"
+    },
+    {
+      "heading": "Three scales for one temperature",
+      "text": "On the **Celsius** scale ice melts at 0° and water boils at 100°. On the **Fahrenheit** scale, used on clinical thermometers and in the USA, the same two points are 32° and 212°. So 100 Celsius steps are as big as 180 Fahrenheit steps, and $F = \\frac{9}{5}C + 32$. The **kelvin** scale has steps as big as Celsius ones and starts at absolute zero: $K = C + 273$. A healthy body is at 37 °C, which is 98.6 °F or 310 K. For a *change* of temperature, 1 °C and 1 K are the same.",
+      "explore": {
+        "params": [
+          {
+            "id": "c",
+            "label": "Temperature",
+            "min": -40,
+            "max": 120,
+            "step": 1,
+            "value": 37,
+            "unit": "°C"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": -40,
+            "max": 120,
+            "label": "°C",
+            "step": 20
+          },
+          "y": {
+            "min": -50,
+            "max": 250,
+            "label": "°F",
+            "step": 50
+          },
+          "items": [
+            {
+              "line": [
+                [
+                  -40,
+                  -40
+                ],
+                [
+                  120,
+                  248
+                ]
+              ],
+              "c": 1,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  "=c",
+                  -50
+                ],
+                [
+                  "=c",
+                  "=1.8*c+32"
+                ],
+                [
+                  -40,
+                  "=1.8*c+32"
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "dot": [
+                "=c",
+                "=1.8*c+32"
+              ],
+              "c": 2
+            },
+            {
+              "line": [
+                [
+                  0,
+                  -50
+                ],
+                [
+                  0,
+                  32
+                ]
+              ],
+              "c": 3,
+              "w": 1.4,
+              "dash": true
+            },
+            {
+              "text": "ice melts",
+              "at": [
+                4,
+                -30
+              ],
+              "c": 3,
+              "anchor": "start"
+            }
+          ],
+          "alt": "A graph of degrees Fahrenheit against degrees Celsius: a straight line through 32 at zero Celsius and 212 at 100.",
+          "w": 350,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "In °F",
+            "expr": "1.8*c+32",
+            "unit": "°F"
+          },
+          {
+            "label": "In kelvin",
+            "expr": "c+273",
+            "unit": "K"
+          }
+        ],
+        "title": "One temperature, three numbers",
+        "text": "Find your body's temperature in °F. Is there a temperature at which °C and °F show the same number?"
+      }
+    },
+    {
+      "heading": "Some things are harder to warm",
+      "text": "Give 1 kg of water and 1 kg of iron the same 42 000 J. The water warms by 10 °C, the iron by more than 90 °C. Each material has its own **specific heat capacity** $c$: the energy that warms 1 kg of it by 1 °C. Double the mass and you need double the energy; double the rise and you need double the energy again. Together: $\\Delta E = mc\\Delta\\theta$. (Many books write $Q = mc\\Delta T$.) Some values in J/(kg °C): water 4200, cooking oil 2000, air 1000, aluminium 900, glass 800, iron 450, copper 390, lead 130.",
+      "explore": {
+        "params": [
+          {
+            "id": "s",
+            "label": "Specific heat capacity of the material",
+            "min": 400,
+            "max": 4200,
+            "step": 100,
+            "value": 900,
+            "unit": "J/(kg °C)"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "label": "energy given to 1 kg (kJ)",
+            "step": 10
+          },
+          "y": {
+            "min": 0,
+            "max": 120,
+            "label": "temperature rise (°C)",
+            "step": 20
+          },
+          "items": [
+            {
+              "curve": "min(120, 1000*x/s)",
+              "c": 1,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  50,
+                  11.9
+                ]
+              ],
+              "c": 4,
+              "w": 1.8,
+              "dash": true
+            },
+            {
+              "text": "water",
+              "at": [
+                49,
+                3
+              ],
+              "c": 4,
+              "anchor": "end"
+            },
+            {
+              "dot": [
+                42,
+                "=min(120,42000/s)"
+              ],
+              "c": 2
+            },
+            {
+              "line": [
+                [
+                  42,
+                  0
+                ],
+                [
+                  42,
+                  "=min(120,42000/s)"
+                ]
+              ],
+              "c": 2,
+              "w": 1.4,
+              "dash": true
+            }
+          ],
+          "alt": "A graph of temperature rise against the energy given to one kilogram. The smaller the specific heat capacity, the steeper the straight line. A dashed line shows water.",
+          "w": 350,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Rise after 42 kJ",
+            "expr": "42000/s",
+            "unit": "°C"
+          }
+        ],
+        "title": "The same 42 kJ",
+        "text": "Set the slider to iron (about 450), then aluminium (900), then water (4200). What happens to the rise when the specific heat capacity doubles?"
+      }
+    },
+    {
+      "heading": "Why water's big number matters",
+      "text": "Water's $c$ is ten times that of most metals. So water is good at carrying energy: a car's engine and a power station are cooled by it, and a hot-water bottle stays warm for hours. It also keeps the climate gentle. The sea takes in a huge amount of energy in summer without warming much, and gives it back in winter. That is why Mumbai, by the sea, changes by only a few degrees through the year, while Delhi, far inland, swings from about 7 °C on a January night to over 40 °C on a May afternoon. Your own body is mostly water, which helps to keep it at 37 °C."
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "A fever in three scales",
+      "situation": "An old clinical thermometer shows 102 °F. What is that in °C and in kelvin? Is it a fever? (Normal: 37 °C)",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Turn $F = \\frac{9}{5}C + 32$ round: take away 32, then multiply by $\\frac{5}{9}$."
+        },
+        {
+          "kind": "solve",
+          "text": "$C = \\frac{5}{9} \\times (102 - 32) = \\frac{5}{9} \\times 70 = 38.9$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "$K = 38.9 + 273 = 312$ K."
+        },
+        {
+          "kind": "check",
+          "text": "98.6 °F is 37 °C. 3.4 °F more is about 1.9 °C more. It is a fever."
+        }
+      ],
+      "answer": "38.9 °C, or 312 K: a fever",
+      "commonSlip": "Multiplying by 5/9 before taking away the 32."
+    },
+    {
+      "title": "A bucket for a warm bath",
+      "situation": "A 1500 W immersion rod warms a bucket with 15 kg of water from 18 °C to 40 °C. How much energy does the water need, and how long does it take?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the energy with $\\Delta E = mc\\Delta\\theta$. Then time = energy ÷ power."
+        },
+        {
+          "kind": "choose",
+          "text": "$m = 15$ kg, $c = 4200$ J/(kg °C), $\\Delta\\theta = 40 - 18 = 22$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\Delta E = 15 \\times 4200 \\times 22 = 1.39 \\times 10^6$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "$t = 1.39 \\times 10^6/1500 = 920$ s, about 15 minutes."
+        },
+        {
+          "kind": "check",
+          "text": "1500 J each second warms 15 kg by about 0.024 °C a second, so 22 °C takes some 920 s. A real bucket takes longer, because it also warms the air. Unplug the rod before you touch the water."
+        }
+      ],
+      "answer": "1.39 MJ; about 15 minutes",
+      "commonSlip": "Using 40 °C instead of the rise, 22 °C."
+    },
+    {
+      "title": "What a samosa could boil",
+      "situation": "A samosa gives 260 kcal. If all of this energy went into water at 20 °C, how much water could it bring to 100 °C?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Kilocalories into joules first, then $m = \\Delta E/(c\\Delta\\theta)$."
+        },
+        {
+          "kind": "choose",
+          "text": "$260 \\times 4186 = 1.09 \\times 10^6$ J, and $\\Delta\\theta = 80$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "$m = \\dfrac{1.09 \\times 10^6}{4200 \\times 80} = 3.2$ kg."
+        },
+        {
+          "kind": "check",
+          "text": "In calories: 260 000 cal ÷ 80 °C = 3250 g. The same answer, because 1 cal warms 1 g by 1 °C."
+        }
+      ],
+      "answer": "About 3.2 kg of water",
+      "commonSlip": "Taking the kcal on a food label as calories: 1 kcal is 1000 cal."
+    },
+    {
+      "title": "Which metal is it?",
+      "situation": "A 48 W heater runs for 5.0 minutes inside a 0.80 kg block of metal, wrapped in wool. The temperature goes from 24 °C to 44 °C. Find $c$. Is the metal copper (390), iron (450) or aluminium (900)?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Energy = power × time. Then $c = \\Delta E/(m\\Delta\\theta)$."
+        },
+        {
+          "kind": "draw",
+          "text": "Sketch the block, the heater and the thermometer.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              140
+            ],
+            "items": [
+              {
+                "box": [
+                  110,
+                  14,
+                  110,
+                  84
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "icon": "thermometer",
+                "at": [
+                  192,
+                  40
+                ],
+                "w": 15,
+                "c": 1
+              },
+              {
+                "box": [
+                  134,
+                  34,
+                  12,
+                  84
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    140,
+                    118
+                  ],
+                  [
+                    140,
+                    130
+                  ],
+                  [
+                    60,
+                    130
+                  ]
+                ],
+                "c": 2,
+                "w": 2
+              },
+              {
+                "text": "48 W for 5.0 min",
+                "at": [
+                  56,
+                  112
+                ],
+                "c": 2
+              },
+              {
+                "text": "0.80 kg",
+                "at": [
+                  164,
+                  22
+                ],
+                "c": 4
+              },
+              {
+                "text": "24 °C → 44 °C",
+                "at": [
+                  214,
+                  122
+                ],
+                "c": 1,
+                "anchor": "start"
+              }
+            ],
+            "alt": "A metal block of 0.80 kilograms with a 48 watt heater and a thermometer in two holes. The temperature goes from 24 to 44 degrees Celsius.",
+            "w": 360,
+            "h": 160
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "$\\Delta E = 48 \\times 300 = 14\\,400$ J, and $\\Delta\\theta = 20$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "$c = \\dfrac{14\\,400}{0.80 \\times 20} = 900$ J/(kg °C)."
+        },
+        {
+          "kind": "check",
+          "text": "That is aluminium. Some energy always leaks out through the wool, so a real result comes out a little too large."
+        }
+      ],
+      "answer": "900 J/(kg °C): aluminium",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-x8-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.shc",
+          "outcome": "o3",
+          "prompt": "Now work out the specific heat capacity of the metal.",
+          "answer": {
+            "value": 900,
+            "unit": "J/(kg °C)",
+            "tolerance": 0.02
+          },
+          "check": "14400/(0.8*20)",
+          "hints": [
+            "The energy is 14 400 J and the rise 20 °C.",
+            "$c = \\Delta E/(m\\Delta\\theta)$.",
+            "$14\\,400/(0.80 \\times 20)$.",
+            "900 J/(kg °C)."
+          ],
+          "solution": "$c = 14\\,400/(0.80 \\times 20) = 900$ J/(kg °C)."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x8-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.heat",
+      "outcome": "o2",
+      "prompt": "A healthy body is at 37 °C. What is that in °F?",
+      "answer": {
+        "value": 98.6,
+        "unit": "°F",
+        "tolerance": 0.004
+      },
+      "check": "37*9/5+32",
+      "hints": [
+        "$F = \\frac{9}{5}C + 32$.",
+        "$\\frac{9}{5} \\times 37 = 66.6$.",
+        "Add 32.",
+        "98.6 °F."
+      ],
+      "solution": "$F = 66.6 + 32 = 98.6$ °F.",
+      "day": 1
+    },
+    {
+      "id": "g9-x8-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.heat",
+      "outcome": "o2",
+      "prompt": "A packet of biscuits says 120 kcal. How much energy is that in kJ? (1 cal = 4.186 J)",
+      "answer": {
+        "value": 502,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "120*4.186",
+      "hints": [
+        "1 kcal = 4.186 kJ.",
+        "$120 \\times 4.186$.",
+        "502.",
+        "502 kJ, half a million joules."
+      ],
+      "solution": "$120 \\times 4.186 = 502$ kJ.",
+      "day": 1
+    },
+    {
+      "id": "g9-x8-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.heat",
+      "outcome": "o1",
+      "prompt": "You hold a cold steel glass of lassi. Which way does energy flow?",
+      "options": [
+        {
+          "text": "Heat flows from your hand into the glass",
+          "correct": true,
+          "feedback": "Yes: from the higher temperature to the lower."
+        },
+        {
+          "text": "Cold flows from the glass into your hand",
+          "feedback": "Nothing called cold flows. Your hand loses energy.",
+          "misconception": "Cold flows from a cold thing into a warm one."
+        },
+        {
+          "text": "Heat flows from the glass into your hand",
+          "feedback": "The glass is colder than your hand, so the energy goes the other way."
+        },
+        {
+          "text": "Nothing flows, because the glass isn't warm",
+          "feedback": "The two temperatures are different, so energy flows until they are equal."
+        }
+      ],
+      "hints": [
+        "Which is at the higher temperature?",
+        "Your hand.",
+        "Which way does heat flow by itself?",
+        "From hot to cold: out of your hand."
+      ],
+      "solution": "Heat flows from the warmer hand to the colder glass.",
+      "day": 1
+    },
+    {
+      "id": "g9-x8-p4",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.heat",
+      "outcome": "o1",
+      "prompt": "A cup holds 0.20 kg of water at 90 °C, and a bath 100 kg at 40 °C. Both cool to 20 °C. How many times as much energy does the bath give out? (1 cal for each gram and each degree)",
+      "answer": {
+        "value": 143,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "100*20/(0.2*70)",
+      "hints": [
+        "Work out grams × degrees for each.",
+        "Cup: $200 \\times 70 = 14\\,000$ cal.",
+        "Bath: $100\\,000 \\times 20 = 2\\,000\\,000$ cal.",
+        "$2\\,000\\,000/14\\,000 = 143$ times, although the bath is much less hot."
+      ],
+      "solution": "$\\dfrac{100 \\times 20}{0.20 \\times 70} = 143$ times. The larger mass counts for more than the higher temperature.",
+      "day": 1
+    },
+    {
+      "id": "g9-x8-p5",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "th.heat",
+      "outcome": "o2",
+      "prompt": "Estimate the energy, in kJ, that warms the water for one cup of tea from the tap to boiling. Remember: 1 cal warms 1 g by 1 °C.",
+      "answer": {
+        "value": 63,
+        "unit": "kJ",
+        "factor": 2
+      },
+      "hints": [
+        "Guess the mass of water in a cup and the temperature of tap water.",
+        "About 200 g, from 25 °C to 100 °C.",
+        "$200 \\times 75 = 15\\,000$ cal.",
+        "$15\\,000 \\times 4.186 \\approx 63\\,000$ J, or 63 kJ."
+      ],
+      "solution": "About $200 \\times 75 = 15\\,000$ cal $\\approx 63$ kJ. Anything from 40 to 100 kJ is sensible.",
+      "day": 1
+    },
+    {
+      "id": "g9-x8-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.heat",
+      "outcome": "o1",
+      "prompt": "Neha says: “The spark was at 1000 °C and the tea only at 80 °C, so the spark must have given my hand more heat.” Explain what is wrong with this, using the words temperature, heat and mass.",
+      "model": "Temperature and heat are different things. The spark has a high temperature, which means that each of its particles is very energetic. But its mass is tiny, so it has very few particles and can give only a very small amount of heat to the hand. The tea has a lower temperature but a much larger mass, so as it cools to the temperature of the skin it gives out thousands of times more heat. That is why the tea burns and the spark doesn't.",
+      "rubric": [
+        "Says that temperature and heat are not the same.",
+        "Says that the spark has a high temperature but a very small mass.",
+        "Says that the tea has a much larger mass, so it can give out much more heat.",
+        "Links the burn to the energy given to the skin, not to the temperature alone."
+      ],
+      "hints": [
+        "What is temperature a measure of?",
+        "How energetic the particles are on average.",
+        "What decides how much heat a thing can hand over?",
+        "Its mass too: a speck has hardly any particles."
+      ],
+      "solution": "High temperature, but almost no mass: the spark can hand over very little heat.",
+      "day": 1
+    },
+    {
+      "id": "g9-x8-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.heat",
+      "outcome": "o2",
+      "prompt": "There is one temperature at which a Celsius and a Fahrenheit thermometer show the same number. What is it, in °C?",
+      "answer": {
+        "value": -40,
+        "unit": "°C",
+        "tolerance": 0.005
+      },
+      "check": "-32/0.8",
+      "hints": [
+        "Call the number $x$. On the Fahrenheit scale it is $\\frac{9}{5}x + 32$.",
+        "They are the same: $x = 1.8x + 32$.",
+        "$-0.8x = 32$.",
+        "$x = -40$."
+      ],
+      "solution": "$x = 1.8x + 32$, so $x = -32/0.8 = -40$. −40 °C is −40 °F.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x8-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "How much energy warms 2.0 kg of water by 30 °C? Use $c = 4200$ J/(kg °C). Give it in kJ.",
+      "answer": {
+        "value": 252,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "2*4200*30/1000",
+      "hints": [
+        "$\\Delta E = mc\\Delta\\theta$.",
+        "$2.0 \\times 4200 \\times 30$.",
+        "252 000 J.",
+        "252 kJ."
+      ],
+      "solution": "$2.0 \\times 4200 \\times 30 = 252\\,000$ J $= 252$ kJ.",
+      "day": 2
+    },
+    {
+      "id": "g9-x8-p9",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "Two equal pans hold 1 kg of water and 1 kg of cooking oil ($c = 2000$). They stand on two equal hotplates for the same time. Compare them.",
+      "options": [
+        {
+          "text": "They get the same energy, but the oil is hotter",
+          "correct": true,
+          "feedback": "Yes: the oil needs only about half the energy for each degree."
+        },
+        {
+          "text": "They get the same energy and are equally hot",
+          "feedback": "The same energy warms the material with the smaller $c$ by more degrees."
+        },
+        {
+          "text": "The oil is hotter, as it was given more energy",
+          "feedback": "The hotplates are equal, so the energy is equal too.",
+          "misconception": "Things that warm up quickly must have been given more energy."
+        },
+        {
+          "text": "The water is hotter, as it can hold more energy",
+          "feedback": "It can take in more energy for each degree, so its temperature rises less."
+        }
+      ],
+      "hints": [
+        "Do the hotplates give the same energy?",
+        "Yes: the same power for the same time.",
+        "Which material needs less energy for each degree?",
+        "The oil, so its temperature rises more."
+      ],
+      "solution": "Equal energy; the oil has the smaller $c$, so its temperature rises more.",
+      "day": 2
+    },
+    {
+      "id": "g9-x8-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "An iron tawa of mass 0.80 kg takes in 54 000 J. By how many degrees does it warm? Use $c = 450$ J/(kg °C).",
+      "answer": {
+        "value": 150,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "54000/(0.8*450)",
+      "hints": [
+        "$\\Delta\\theta = \\Delta E/(mc)$.",
+        "$mc = 0.80 \\times 450 = 360$ J for each degree.",
+        "$54\\,000/360$.",
+        "150 °C."
+      ],
+      "solution": "$\\Delta\\theta = 54\\,000/(0.80 \\times 450) = 150$ °C.",
+      "day": 2
+    },
+    {
+      "id": "g9-x8-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "The table shows the average temperatures of two cities. Mumbai stands by the sea, Delhi far from it. Why does Mumbai's temperature change so much less?",
+      "options": [
+        {
+          "text": "The sea takes in and gives out a lot of energy for a small change of temperature",
+          "correct": true,
+          "feedback": "Yes: water's $c$ is very large, and there is a great deal of it."
+        },
+        {
+          "text": "The sea is always cold, so it takes the heat out of the air all through the year",
+          "feedback": "In winter the sea is warmer than the land and gives energy to the air."
+        },
+        {
+          "text": "Mumbai is nearer to the equator, where the Sun gives the same heat every day",
+          "feedback": "That helps a little, but inland places just as far south change much more."
+        },
+        {
+          "text": "Delhi is higher above the sea, so it is nearer to the Sun in the hot months",
+          "feedback": "The height makes no difference to the distance from the Sun that matters."
+        }
+      ],
+      "hints": [
+        "What is special about water?",
+        "A large specific heat capacity.",
+        "What does that do to its temperature when it takes in energy?",
+        "It rises only a little, so the air above it stays mild."
+      ],
+      "solution": "Water's large $c$ keeps the sea's temperature, and the air over it, nearly steady.",
+      "day": 2,
+      "table": {
+        "columns": [
+          [
+            "City",
+            ""
+          ],
+          [
+            "Coldest month",
+            "°C"
+          ],
+          [
+            "Hottest month",
+            "°C"
+          ]
+        ],
+        "rows": [
+          [
+            "Mumbai",
+            24,
+            30
+          ],
+          [
+            "Delhi",
+            14,
+            34
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g9-x8-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "Kabir works out the energy to bring 500 g of water from 20 °C to 100 °C. Which line is wrong?",
+      "lines": [
+        "The rise is $100 - 20 = 80$ °C.",
+        "$\\Delta E = mc\\Delta\\theta$",
+        "$\\Delta E = 500 \\times 4200 \\times 80 = 1.68 \\times 10^8$ J",
+        "A 2 kW kettle gives 2000 J every second."
+      ],
+      "wrong": 2,
+      "feedback": "The mass has to be in kilograms, because $c$ is for 1 kg: $0.500 \\times 4200 \\times 80 = 168\\,000$ J. His answer would keep a kettle busy for 23 hours.",
+      "hints": [
+        "Check the units in each line.",
+        "What is the unit of $c$?",
+        "J for each **kg** and degree.",
+        "Line 3: 500 g is 0.500 kg."
+      ],
+      "solution": "Line 3: use 0.500 kg. The energy is 168 000 J.",
+      "day": 2
+    },
+    {
+      "id": "g9-x8-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "A 2000 W kettle holds 1.2 kg of water at 25 °C. How many seconds does it need to bring the water to 100 °C, if all of the energy goes into the water?",
+      "answer": {
+        "value": 189,
+        "unit": "s",
+        "tolerance": 0.02
+      },
+      "check": "1.2*4200*75/2000",
+      "hints": [
+        "First the energy: $mc\\Delta\\theta$.",
+        "$1.2 \\times 4200 \\times 75 = 378\\,000$ J.",
+        "Time = energy ÷ power.",
+        "$378\\,000/2000 = 189$ s, just over 3 minutes."
+      ],
+      "solution": "$378\\,000/2000 = 189$ s.",
+      "day": 2
+    },
+    {
+      "id": "g9-x8-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "A car of mass 1000 kg brakes from 20 m/s to rest. Its kinetic energy goes into four iron brake discs, 5.0 kg each. By how many degrees do they warm? Use $c = 450$ J/(kg °C).",
+      "answer": {
+        "value": 22.2,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "0.5*1000*400/(20*450)",
+      "hints": [
+        "Kinetic energy: $\\frac{1}{2}mv^2 = \\frac{1}{2} \\times 1000 \\times 20^2 = 200\\,000$ J.",
+        "The four discs together have a mass of 20 kg.",
+        "$\\Delta\\theta = 200\\,000/(20 \\times 450)$.",
+        "22 °C. On a long way downhill they can glow."
+      ],
+      "solution": "$\\Delta\\theta = 200\\,000/(20 \\times 450) = 22$ °C.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x8-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "In the model, warm 1.0 kg of water with the 500 W heater for 2 minutes. By how many degrees does it rise? Check it with $\\Delta E = mc\\Delta\\theta$.",
+      "answer": {
+        "value": 14.3,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "500*120/4200",
+      "hints": [
+        "Read the label above the picture.",
+        "Energy: $500 \\times 120 = 60\\,000$ J.",
+        "$60\\,000/(1.0 \\times 4200)$.",
+        "14.3 °C."
+      ],
+      "solution": "$\\Delta\\theta = 60\\,000/4200 = 14.3$ °C.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x8-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "Now set $c$ to 900 (aluminium) and leave the rest. How many times as large is the temperature rise as it was for water?",
+      "answer": {
+        "value": 4.67,
+        "unit": "",
+        "tolerance": 0.03
+      },
+      "check": "4200/900",
+      "hints": [
+        "Read the new rise.",
+        "66.7 °C.",
+        "Divide it by 14.3 °C.",
+        "4.7 times, the same as $4200/900$."
+      ],
+      "solution": "$66.7/14.3 = 4.7$. The rise goes the opposite way to $c$: $4200/900 = 4.7$.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x8-p17",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "A steady heater warms a block that is wrapped so well that no energy escapes. Which graph shows its temperature against time?",
+      "axes": "temperature (up) against time (across)",
+      "shapes": [
+        "rising-line",
+        "rising-curve-down",
+        "flat",
+        "falling-line"
+      ],
+      "answer": "rising-line",
+      "feedback": "Correct. The same energy every second gives the same rise every second.",
+      "shapeFeedback": {
+        "rising-curve-down": "That is what happens when energy escapes: the hotter the block, the faster it leaks away.",
+        "flat": "Energy goes in all the time, so the temperature must rise.",
+        "falling-line": "Energy goes in, not out."
+      },
+      "hints": [
+        "Does the heater give the same energy every second?",
+        "Yes, and none escapes.",
+        "Does the block need the same energy for each degree?",
+        "Yes, so the temperature climbs in a straight line."
+      ],
+      "solution": "Equal energy each second gives equal rises: a straight rising line.",
+      "day": 3
+    },
+    {
+      "id": "g9-x8-p18",
+      "type": "multi",
+      "prompt": "A 100 W heater warms 0.50 kg of a liquid. The table shows its temperature. Hardly any energy escapes.",
+      "table": {
+        "columns": [
+          [
+            "Time",
+            "min"
+          ],
+          [
+            "Temperature",
+            "°C"
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            20.0
+          ],
+          [
+            2,
+            29.6
+          ],
+          [
+            4,
+            39.2
+          ],
+          [
+            6,
+            48.8
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x8-p18a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "th.shc",
+          "outcome": "o3",
+          "prompt": "How much energy does the heater give in the 6 minutes, in kJ?",
+          "answer": {
+            "value": 36,
+            "unit": "kJ",
+            "tolerance": 0.02
+          },
+          "check": "100*360/1000",
+          "hints": [
+            "Energy = power × time, with the time in seconds.",
+            "6 minutes = 360 s.",
+            "$100 \\times 360 = 36\\,000$ J.",
+            "36 kJ."
+          ],
+          "solution": "$100 \\times 360 = 36\\,000$ J $= 36$ kJ."
+        },
+        {
+          "id": "g9-x8-p18b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.shc",
+          "outcome": "o4",
+          "prompt": "Find the specific heat capacity of the liquid.",
+          "answer": {
+            "value": 2500,
+            "unit": "J/(kg °C)",
+            "tolerance": 0.03
+          },
+          "check": "36000/(0.5*28.8)",
+          "hints": [
+            "Find the rise from the table.",
+            "$48.8 - 20.0 = 28.8$ °C.",
+            "$c = 36\\,000/(0.50 \\times 28.8)$.",
+            "2500 J/(kg °C): close to alcohol."
+          ],
+          "solution": "$c = 36\\,000/(0.50 \\times 28.8) = 2500$ J/(kg °C)."
+        }
+      ]
+    },
+    {
+      "id": "g9-x8-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.heat",
+      "outcome": "o1",
+      "prompt": "A nail and a hammer have been on the same table all night. Which statement is right?",
+      "options": [
+        {
+          "text": "They have the same temperature, but the hammer has more thermal energy",
+          "correct": true,
+          "feedback": "Yes: both are at room temperature, and the hammer has far more particles."
+        },
+        {
+          "text": "They have the same temperature, so they have the same thermal energy",
+          "feedback": "Thermal energy depends on the mass as well.",
+          "misconception": "Heat and temperature are two names for the same thing."
+        },
+        {
+          "text": "The hammer is warmer, because it has more thermal energy than the nail",
+          "feedback": "After a night both are at the temperature of the room.",
+          "misconception": "Heat and temperature are two names for the same thing."
+        },
+        {
+          "text": "The nail is colder, because a small thing loses its heat much faster",
+          "feedback": "It gets to room temperature sooner, and then it stays there."
+        }
+      ],
+      "hints": [
+        "What happens to temperatures after a long time in one room?",
+        "They become equal.",
+        "What does the thermal energy depend on besides temperature?",
+        "On the mass, so the hammer has more."
+      ],
+      "solution": "Equal temperatures, but the larger mass holds more thermal energy.",
+      "day": 3
+    },
+    {
+      "id": "g9-x8-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "Why is water, and not oil or air, used to carry heat away from a car's engine and to fill a hot-water bottle? Use the idea of specific heat capacity in both answers.",
+      "model": "Water has a very large specific heat capacity: each kilogram takes in 4200 J for every degree it warms, about twice as much as oil and four times as much as air. In the engine a small mass of water can therefore carry away a lot of energy without getting too hot, so the engine stays cool. In a hot-water bottle the same property works the other way: each kilogram gives out 4200 J for every degree it cools, so the bottle can warm the bed for hours while its temperature falls only slowly.",
+      "rubric": [
+        "Says that water's specific heat capacity is very large (compared with oil or air).",
+        "Engine: it takes in a lot of energy for a small rise of temperature.",
+        "Bottle: it gives out a lot of energy for a small fall of temperature.",
+        "Gives a number or a comparison for each kilogram and degree."
+      ],
+      "hints": [
+        "What does a large $c$ mean for warming up?",
+        "A lot of energy for each degree.",
+        "And for cooling down?",
+        "A lot of energy is given out for each degree: good for the bottle."
+      ],
+      "solution": "A large $c$ means a lot of energy taken in or given out for each degree.",
+      "day": 3
+    },
+    {
+      "id": "g9-x8-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "A solar water heater on a roof puts 600 W into 100 kg of water. How many hours of sunshine does it need to warm the water from 22 °C to 52 °C?",
+      "answer": {
+        "value": 5.83,
+        "unit": "h",
+        "tolerance": 0.02
+      },
+      "check": "100*4200*30/600/3600",
+      "hints": [
+        "Energy: $100 \\times 4200 \\times 30 = 1.26 \\times 10^7$ J.",
+        "Time = energy ÷ power: $1.26 \\times 10^7/600 = 21\\,000$ s.",
+        "Divide by 3600.",
+        "5.8 hours: a sunny day."
+      ],
+      "solution": "$1.26 \\times 10^7/600 = 21\\,000$ s $= 5.8$ h.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x8-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "Use your own table: plot the energy supplied (up) against the temperature rise (across), and find the gradient of the best straight line through the origin, in kJ for each °C.",
+      "answer": {
+        "value": 4.56,
+        "unit": "kJ/°C",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the energy on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = energy ÷ temperature rise.",
+        "The gradient is {value} kJ/°C. For 1.0 kg of water alone it would be 4.2."
+      ],
+      "solution": "From the data, the gradient is {value} kJ/°C. It is $mc$ for the water, and a little more, because the kettle warms up too.",
+      "day": 4
+    },
+    {
+      "id": "g9-x8-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "A class warms 1.0 kg of water and finds $c = 4600$ J/(kg °C). The accepted value is 4200 J/(kg °C). By how many percent is their result too large?",
+      "answer": {
+        "value": 9.52,
+        "unit": "%",
+        "tolerance": 0.03
+      },
+      "check": "400/4200*100",
+      "hints": [
+        "The difference is 400 J/(kg °C).",
+        "Compare it with the accepted value: $400/4200$.",
+        "0.095.",
+        "9.5%."
+      ],
+      "solution": "$400/4200 = 0.095$, or 9.5%.",
+      "day": 4
+    },
+    {
+      "id": "g9-x8-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "Their result came out too large, not too small, every time they tried. What is the most likely reason?",
+      "options": [
+        {
+          "text": "Some of the energy warmed the kettle and the air, not the water",
+          "correct": true,
+          "feedback": "Yes: they counted energy that the water never got. It always pushes $c$ the same way, so it is a systematic error."
+        },
+        {
+          "text": "They read the thermometer a little wrongly, up or down, each time",
+          "feedback": "Then some results would be too large and others too small. That is a random error."
+        },
+        {
+          "text": "They used too much water, which always gives a larger value of $c$",
+          "feedback": "$c$ is for each kilogram, so the mass doesn't change it."
+        },
+        {
+          "text": "The water was heated for too long, so it took in too much energy",
+          "feedback": "More energy gives a larger rise too, and the ratio stays the same."
+        }
+      ],
+      "hints": [
+        "Is the error in the same direction every time?",
+        "Yes: a systematic error.",
+        "Which energy did they count, but the water didn't get?",
+        "The energy that warmed the kettle and the room."
+      ],
+      "solution": "Energy lost to the kettle and the air is counted but doesn't warm the water, so $c$ comes out too large every time.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x8-p25",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "How could the class make their error smaller?",
+      "options": [
+        {
+          "text": "Wrap the kettle in a towel, and stir before each reading",
+          "correct": true,
+          "feedback": "Yes: less energy leaks out, and the thermometer shows the temperature of all the water."
+        },
+        {
+          "text": "Use a much smaller amount of water in the same kettle",
+          "feedback": "Then the kettle takes a bigger share of the energy, and the error grows."
+        },
+        {
+          "text": "Heat the water until it boils hard for several minutes",
+          "feedback": "Boiling water takes in energy without getting hotter. That would spoil the result."
+        },
+        {
+          "text": "Hold the thermometer against the hot plate of the kettle",
+          "feedback": "That shows the plate's temperature, not the water's."
+        }
+      ],
+      "hints": [
+        "Where does the lost energy go?",
+        "Into the kettle and the air.",
+        "What slows heat down on its way out?",
+        "Wrapping it up. (Keep the towel away from the spout and the switch.)"
+      ],
+      "solution": "Insulate the kettle and stir, so that less energy is lost and the reading is fair.",
+      "day": 4
+    },
+    {
+      "id": "g9-x8-p26",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "Each of these gets the same energy: 1 kg of lead, water, iron, cooking oil. Put them in order of their temperature rise, from the smallest to the largest. ($c$ in J/(kg °C): lead 130, water 4200, iron 450, oil 2000)",
+      "items": [
+        "Water",
+        "Cooking oil",
+        "Iron",
+        "Lead"
+      ],
+      "hints": [
+        "$\\Delta\\theta = \\Delta E/(mc)$.",
+        "The same energy and mass, so the larger $c$, the smaller the rise.",
+        "Which has the largest $c$?",
+        "Water, then oil, iron and lead."
+      ],
+      "solution": "The larger $c$, the smaller the rise: water, oil, iron, lead.",
+      "day": 4
+    },
+    {
+      "id": "g9-x8-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.heat",
+      "outcome": "o1",
+      "prompt": "You put a thermometer in your mouth and must wait for a minute before you read it. Why wait? And why would a thermometer as heavy as a spoon full of water be a bad one? Use the words heat and thermal equilibrium.",
+      "model": "At first the thermometer is colder than your mouth, so heat flows from your mouth into it and its reading climbs. Only when both have the same temperature, in thermal equilibrium, does the flow stop, and then the reading is the temperature of your mouth. Read it sooner and it is too low. A heavy thermometer needs a lot more energy for each degree. It would take longer to get there, and it would take so much heat from the place it touches that it would cool it down, so it would change the very temperature it is meant to measure.",
+      "rubric": [
+        "Says that heat flows into the thermometer while it is colder.",
+        "Says that the flow stops at thermal equilibrium, when the temperatures are equal.",
+        "Says that an early reading is too low.",
+        "Says that a large mass needs more energy, so it is slower or cools what it measures."
+      ],
+      "hints": [
+        "What does a thermometer really show?",
+        "Its own temperature.",
+        "When is that the same as the temperature of your mouth?",
+        "At thermal equilibrium, when heat has stopped flowing. A heavy one gets there slowly."
+      ],
+      "solution": "It shows its own temperature, so wait until heat stops flowing. A light one gets there fast and takes little heat.",
+      "day": 4
+    },
+    {
+      "id": "g9-x8-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "A 2000 W kettle takes 200 s to bring 1.0 kg of water from 20 °C to 100 °C. What percentage of the energy does **not** go into the water?",
+      "answer": {
+        "value": 16,
+        "unit": "%",
+        "tolerance": 0.03
+      },
+      "check": "(400000-336000)/400000*100",
+      "hints": [
+        "The kettle gives $2000 \\times 200 = 400\\,000$ J.",
+        "The water takes in $1.0 \\times 4200 \\times 80 = 336\\,000$ J.",
+        "The rest: 64 000 J.",
+        "$64/400 = 16\\%$."
+      ],
+      "solution": "$(400 - 336)/400 = 0.16$, or 16%.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x8-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.heat",
+      "outcome": "o1",
+      "prompt": "What is heat?",
+      "options": [
+        {
+          "text": "Energy that flows from a hotter thing to a colder one",
+          "correct": true,
+          "feedback": "Yes, and it is measured in joules."
+        },
+        {
+          "text": "Another word for the temperature of an object, in °C",
+          "feedback": "Temperature is measured in degrees, heat in joules.",
+          "misconception": "Heat and temperature are two names for the same thing."
+        },
+        {
+          "text": "A substance that a hot object is filled with inside it",
+          "feedback": "People thought so once and called it caloric. It is energy."
+        },
+        {
+          "text": "The opposite of cold, which flows out of cold objects",
+          "feedback": "Cold doesn't flow. Only energy does.",
+          "misconception": "Cold flows from a cold thing into a warm one."
+        }
+      ],
+      "hints": [
+        "In which unit do we measure heat?",
+        "Joules, so it is energy.",
+        "Which way does it go?",
+        "From hot to cold."
+      ],
+      "solution": "Heat is energy on its way from a higher temperature to a lower one."
+    },
+    {
+      "id": "g9-x8-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o3",
+      "prompt": "A 0.50 kg copper pan takes in 31 200 J on a stove. By how many degrees does it warm? Use $c = 390$ J/(kg °C).",
+      "answer": {
+        "value": 160,
+        "unit": "°C",
+        "tolerance": 0.02,
+        "delta": true
+      },
+      "check": "31200/(0.5*390)",
+      "hints": [
+        "$\\Delta\\theta = \\Delta E/(mc)$.",
+        "$mc = 0.50 \\times 390 = 195$.",
+        "$31\\,200/195$.",
+        "160 °C."
+      ],
+      "solution": "$\\Delta\\theta = 31\\,200/195 = 160$ °C."
+    },
+    {
+      "id": "g9-x8-e3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.heat",
+      "outcome": "o2",
+      "prompt": "A weather app shows 86 °F. What is that in °C?",
+      "answer": {
+        "value": 30,
+        "unit": "°C",
+        "tolerance": 0.01
+      },
+      "check": "(86-32)*5/9",
+      "hints": [
+        "Take away 32 first.",
+        "54.",
+        "Multiply by $\\frac{5}{9}$.",
+        "30 °C."
+      ],
+      "solution": "$C = \\frac{5}{9}(86 - 32) = 30$ °C."
+    },
+    {
+      "id": "g9-x8-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.shc",
+      "outcome": "o4",
+      "prompt": "A cup of tea and an equally heavy metal ball are both at 80 °C. Which one warms your cold hands for longer, and why?",
+      "options": [
+        {
+          "text": "The tea: it gives out much more energy for each degree it cools",
+          "correct": true,
+          "feedback": "Yes: water's $c$ is about ten times a metal's."
+        },
+        {
+          "text": "The metal: it feels hotter, so it must hold more thermal energy",
+          "feedback": "It feels hotter because it conducts well. It holds far less energy.",
+          "misconception": "Heat and temperature are two names for the same thing."
+        },
+        {
+          "text": "Both the same: they have equal masses and equal temperatures",
+          "feedback": "The third thing that counts is $c$, and the two are very different."
+        },
+        {
+          "text": "The metal: it cools down faster, so it hands over more energy",
+          "feedback": "It cools fast because it has little energy to give.",
+          "misconception": "Things that warm up quickly must have been given more energy."
+        }
+      ],
+      "hints": [
+        "Compare mass, change of temperature and $c$.",
+        "Only $c$ is different.",
+        "Which is larger: water's or a metal's?",
+        "Water's, by about ten times, so the tea lasts longer."
+      ],
+      "solution": "The tea is mostly water: about ten times as much energy for each degree.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "icon": "cup",
+            "at": [
+              90,
+              9
+            ],
+            "w": 74,
+            "c": 1
+          },
+          {
+            "icon": "ball",
+            "at": [
+              250,
+              10
+            ],
+            "w": 40,
+            "c": 4
+          },
+          {
+            "text": "tea, 80 °C",
+            "at": [
+              90,
+              86
+            ],
+            "c": 1
+          },
+          {
+            "text": "metal, 80 °C",
+            "at": [
+              250,
+              86
+            ],
+            "c": 4
+          },
+          {
+            "text": "equal masses",
+            "at": [
+              170,
+              108
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A cup of tea and a metal ball of the same mass, both at 80 degrees.",
+        "w": 360,
+        "h": 140
+      }
+    }
+  ],
+  "prediction": {
+    "control": "c",
+    "setup": "A 500 W heater warms 1 kg of water ($c$ = 4200) for 2 minutes. Then the same heater warms 1 kg of aluminium ($c$ = 900) for the same 2 minutes. Think about the **energy** the heater gives, not the temperature.",
+    "explain": "The energy is the same: $500 \\times 120 = 60\\,000$ J both times. A heater doesn't know what it is warming. What differs is the temperature rise: 14 °C for the water and 67 °C for the aluminium. A thing that warms up quickly hasn't been given more energy. It only needs less for each degree.",
+    "look": "A heater warms something on a hotplate, and a thermometer shows its temperature. “Energy in” counts the joules. The graph shows the temperature rise; the dashed line is the same mass of another material.",
+    "output": "energy",
+    "caption": "The same heater for the same time gives the same energy, whatever it warms.",
+    "from": 4200,
+    "to": 900,
+    "more": [
+      {
+        "sim": "mixing",
+        "text": "Pour hot water into cold: heat flows until both have one temperature."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How much energy does it take to warm a kilogram of water by one degree?",
+    "independent": "Energy supplied by an electric kettle: its power × the time it is on, in steps of 10 s",
+    "dependent": "Temperature rise of the water, with a kitchen thermometer",
+    "controlled": [
+      "The same 1.0 kg of water, and the same kettle",
+      "Stirred before each reading, so that all of the water has one temperature",
+      "Fresh cold water at the start of each run"
+    ],
+    "method": [
+      "Weigh 1.0 kg of cold water into an electric kettle. Read the kettle's power on its label, such as 1500 W.",
+      "Stir and write down the starting temperature.",
+      "Switch the kettle on for exactly 10 s, switch it **off at the wall**, stir and read the temperature.",
+      "Switch it on for another 10 s, and go on like this to 60 s in all.",
+      "Energy supplied in kJ = power in kW × total time in s. Temperature rise = temperature now − starting temperature."
+    ],
+    "safety": "Switch off at the wall before you put anything in the water. Hot water and steam scald: stop at 45 °C, and work with an adult.",
+    "columns": [
+      {
+        "name": "Temperature rise",
+        "unit": "°C"
+      },
+      {
+        "name": "Energy supplied",
+        "unit": "kJ"
+      }
+    ],
+    "analysis": "Plot the energy against the temperature rise. The gradient is the energy for each degree. For 1.0 kg of water it should be 4.2 kJ/°C. Is yours larger? Where did the rest of the energy go?",
+    "sample": [
+      [
+        3.1,
+        15
+      ],
+      [
+        6.4,
+        30
+      ],
+      [
+        9.9,
+        45
+      ],
+      [
+        13.1,
+        60
+      ],
+      [
+        16.6,
+        75
+      ],
+      [
+        19.7,
+        90
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "kettle",
+          "at": [
+            104,
+            9
+          ],
+          "w": 124,
+          "c": 1
+        },
+        {
+          "icon": "thermometer",
+          "at": [
+            196,
+            12
+          ],
+          "w": 15,
+          "c": 1
+        },
+        {
+          "text": "stir, then read",
+          "at": [
+            208,
+            96
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "icon": "stopwatch",
+          "at": [
+            290,
+            12
+          ],
+          "w": 44,
+          "c": 1
+        },
+        {
+          "text": "10 s at a time",
+          "at": [
+            290,
+            78
+          ],
+          "c": 4
+        },
+        {
+          "text": "1.0 kg of water",
+          "at": [
+            104,
+            124
+          ],
+          "c": 1
+        },
+        {
+          "text": "switch off at the wall",
+          "at": [
+            104,
+            152
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "An electric kettle with one kilogram of water, a thermometer and a stopwatch. The kettle is switched on for ten seconds at a time.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Temperature",
+      "How hot a thing is: a measure of how energetic its particles are on average."
+    ],
+    [
+      "Thermal energy",
+      "The energy of all the particles of a thing together; also called internal energy."
+    ],
+    [
+      "Heat",
+      "Energy that flows from a higher temperature to a lower one; in joules."
+    ],
+    [
+      "Thermal equilibrium",
+      "Equal temperatures, so that no heat flows."
+    ],
+    [
+      "Specific heat capacity",
+      "The energy that warms 1 kg of a material by 1 °C, in J/(kg °C)."
+    ],
+    [
+      "Calorie",
+      "The energy that warms 1 g of water by 1 °C: 4.186 J."
+    ]
+  ],
+  "judge": {
+    "situation": "Two friends leave a steel spoon and a bowl of water in the midday sun for ten minutes. The spoon gets much hotter.",
+    "a": "Riya: “The spoon got more energy from the Sun than the water. You can tell, because it's hotter.”",
+    "b": "Sameer: “You can't tell from the temperature alone. The spoon has a small mass and a small specific heat capacity, so a little energy makes it hot.”",
+    "better": "b",
+    "why": "Sameer is right. The temperature rise is $\\Delta E/(mc)$. The spoon has perhaps 0.05 kg and $c = 450$, the water 0.5 kg and $c = 4200$: the water needs almost a hundred times the energy for the same rise. It may well have taken in more energy than the spoon and still be cooler.",
+    "misconception": "Things that warm up quickly must have been given more energy."
+  },
+  "puzzle": {
+    "question": "Joule spent part of his honeymoon in the Alps with a long thermometer. He wanted to know whether the water at the bottom of a waterfall is warmer than at the top. How much warmer should it be for a fall of 100 m? Would an ordinary thermometer show it?",
+    "approach": "Each kilogram loses $mgh = 1 \\times 9.8 \\times 100 = 980$ J of potential energy. If all of it warms the water, $\\Delta\\theta = 980/4200 = 0.23$ °C. A school thermometer with marks every 1 °C can't show it. The mass cancels, so a big river and a trickle warm by the same amount. In fact the spray also evaporates, and that cools the water, so Joule never got a clear answer there. His paddle wheel in a closed can did.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              20,
+              150
+            ],
+            [
+              104,
+              150
+            ],
+            [
+              110,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "box": [
+            112,
+            12,
+            200,
+            12
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              60,
+              154
+            ],
+            [
+              100,
+              154
+            ],
+            [
+              116,
+              140
+            ],
+            [
+              124,
+              30
+            ]
+          ],
+          "c": 1,
+          "w": 8,
+          "smooth": true
+        },
+        {
+          "arrow": [
+            [
+              200.0,
+              87.0
+            ],
+            [
+              200,
+              24
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "arrow": [
+            [
+              200.0,
+              87.0
+            ],
+            [
+              200,
+              150
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "100 m",
+          "at": [
+            212.0,
+            83.0
+          ],
+          "c": 3,
+          "anchor": "start"
+        },
+        {
+          "text": "? °C",
+          "at": [
+            60,
+            166
+          ],
+          "c": 1
+        },
+        {
+          "text": "? °C warmer",
+          "at": [
+            268,
+            36
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A waterfall 100 metres high. Is the water at the bottom warmer than at the top?",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "talk": {
+    "ask": "Which gives out more energy as it cools: a cup of boiling water or a warm bath?",
+    "listen": "The bath. It isn't as hot, but there is far more water in it. Temperature and heat are different things."
+  },
+  "toolkit": {
+    "skill": "Errors and uncertainty",
+    "text": "Ask which way each error pushes the result. Energy that leaks out is always counted and never reaches the water, so it makes $c$ too large every time: a **systematic** error. Repeating doesn't help; better insulation does. A shaky thermometer reading is a **random** error, and more readings do help."
+  }
+}

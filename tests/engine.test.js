@@ -43,6 +43,7 @@ describe('units', () => {
     expect(convert(72, 'km/h', 'm/s')).toBeCloseTo(20);
     expect(convert(2, 'kWh', 'J')).toBeCloseTo(7.2e6);
     expect(convert(25, '°C', 'K')).toBeCloseTo(298.15);
+    expect(convert(98.6, '°F', '°C')).toBeCloseTo(37, 6); expect(convert(-40, '°C', '°F')).toBeCloseTo(-40, 6); expect(convert(300, 'K', '°F')).toBeCloseTo(80.33, 2); expect(convert(427, 'ppm', '%')).toBeCloseTo(0.0427, 9);
     expect(convert(1, 'kg', 'm')).toBeNull();
   });
   it('knows the older units ICSE uses (force, work, power)', () => {

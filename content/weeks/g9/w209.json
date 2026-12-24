@@ -1,0 +1,3253 @@
+{
+  "id": "g9-x9",
+  "year": "g9",
+  "week": 209,
+  "title": "Thermal expansion and water's odd behaviour",
+  "unit": "Thermal physics",
+  "code": "X9",
+  "sim": "coldwater",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "th.expansion"
+  ],
+  "prerequisites": [
+    "th.particles",
+    "fl.density"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain why things expand when they warm up, and compare solids, liquids and gases."
+    },
+    {
+      "id": "o2",
+      "text": "I can describe where expansion is useful and where it causes trouble, and work out how much a thing grows."
+    },
+    {
+      "id": "o3",
+      "text": "I can describe how the volume and the density of water change between 0 °C and 10 °C."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain Hope's experiment, and why lakes freeze from the top."
+    }
+  ],
+  "hook": {
+    "question": "In January the top of Dal Lake in Srinagar can freeze hard enough to stand on. Under the ice, fish swim about as usual. Why does the ice form at the top and not at the bottom? How warm is the water that the fish are in?",
+    "reveal": "Most liquids shrink as they cool, all the way until they freeze, and their coldest part sinks. Water does something odd: it shrinks only down to 4 °C. Below that it swells again. So water at 4 °C is the densest and lies at the bottom, while the colder water, at 3, 2, 1 and 0 °C, floats on top and freezes there. Ice is lighter still, so it stays up. It covers the lake like a lid, and the fish live in water at about 4 °C all winter.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "box": [
+            0,
+            92,
+            340,
+            16
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "box": [
+            0,
+            0,
+            340,
+            92
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "icon": "walker",
+          "at": [
+            74,
+            108
+          ],
+          "w": 24,
+          "c": 1
+        },
+        {
+          "text": "ice",
+          "at": [
+            200,
+            96
+          ],
+          "c": 4
+        },
+        {
+          "icon": "fish",
+          "at": [
+            120,
+            40
+          ],
+          "w": 60,
+          "c": 2
+        },
+        {
+          "icon": "fish",
+          "at": [
+            246,
+            22
+          ],
+          "w": 48,
+          "c": 3,
+          "flip": true
+        },
+        {
+          "text": "How warm is it down here?",
+          "at": [
+            190,
+            74
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A person walks on the ice of a frozen lake while two fish swim in the water below.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "coreIdea": "Warm particles shake or move about more, and need more room: almost everything **expands** when it warms and **contracts** when it cools. Gases expand most, liquids less, solids least. Expansion is tiny in solids, but its forces are huge, so bridges and rails need gaps. **Water is odd.** It contracts as it cools to 4 °C, where it is densest, but expands from 4 °C down to 0 °C, and by 9% more when it freezes. So lakes freeze from the top, and life goes on below.",
+  "explanation": [
+    "Warm particles need more room, so things expand. The particles don't grow.",
+    "For the same warming, gases expand most, then liquids, then solids.",
+    "Expansion makes gaps, rollers and loops necessary. It works for us in thermometers and bimetallic strips.",
+    "Water contracts down to 4 °C, then expands down to 0 °C. It is densest at 4 °C.",
+    "So water at 4 °C sinks, colder water floats, and a lake freezes from the top."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{growth} = 0.012\\ \\text{mm} \\times L \\times \\Delta\\theta",
+      "meaning": "For steel: 0.012 mm for each metre of length $L$ and each degree of warming."
+    },
+    {
+      "tex": "\\rho = \\dfrac{m}{V}",
+      "meaning": "The same mass in a smaller volume has a greater density."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "When a solid warms up, its particles get bigger.",
+      "whyWrong": "The particles stay the same size. They shake more, so they sit farther apart, and the whole object grows."
+    },
+    {
+      "id": "m2",
+      "claim": "Water shrinks all the way down to 0 °C, like other liquids.",
+      "whyWrong": "Down to 4 °C it does. Between 4 °C and 0 °C it swells again, because its molecules begin to line up in the open pattern of ice."
+    },
+    {
+      "id": "m3",
+      "claim": "The coldest water is always at the bottom of a lake.",
+      "whyWrong": "In a lake near freezing, the water at the bottom is the densest, and that is water at 4 °C. The coldest water, at 0 °C, is at the top."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Shaking takes room",
+      "text": "In a solid each particle shakes about its own place. Warm the solid and the shaking gets wilder, so neighbours keep each other a little farther off, and the whole thing grows in every direction. The particles themselves don't grow. In a liquid they are held less tightly, so it expands more. In a gas nothing holds them back. Take a litre of each and warm it by 10 °C. The steel grows by 0.4 cm³, the water by about 2 cm³, the alcohol by 11 cm³, and the air, at a steady pressure, by 34 cm³. All gases expand by the same amount.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "circle": [
+              38,
+              44,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              38,
+              66,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              38,
+              88,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              38,
+              110,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              60,
+              44,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              60,
+              66,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              60,
+              88,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              60,
+              110,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              82,
+              44,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              82,
+              66,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              82,
+              88,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              82,
+              110,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              104,
+              44,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              104,
+              66,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              104,
+              88,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              104,
+              110,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              126,
+              44,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              126,
+              66,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              126,
+              88,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              126,
+              110,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              206,
+              40,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              206,
+              65,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              206,
+              90,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              206,
+              115,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              231,
+              40,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              231,
+              65,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              231,
+              90,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              231,
+              115,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              256,
+              40,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              256,
+              65,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              256,
+              90,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              256,
+              115,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              281,
+              40,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              281,
+              65,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              281,
+              90,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              281,
+              115,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              306,
+              40,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              306,
+              65,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              306,
+              90,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              306,
+              115,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                195,
+                45
+              ],
+              [
+                191,
+                40
+              ],
+              [
+                195,
+                35
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                195,
+                70
+              ],
+              [
+                191,
+                65
+              ],
+              [
+                195,
+                60
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                195,
+                95
+              ],
+              [
+                191,
+                90
+              ],
+              [
+                195,
+                85
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                195,
+                120
+              ],
+              [
+                191,
+                115
+              ],
+              [
+                195,
+                110
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                220,
+                45
+              ],
+              [
+                216,
+                40
+              ],
+              [
+                220,
+                35
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                220,
+                70
+              ],
+              [
+                216,
+                65
+              ],
+              [
+                220,
+                60
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                220,
+                95
+              ],
+              [
+                216,
+                90
+              ],
+              [
+                220,
+                85
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                220,
+                120
+              ],
+              [
+                216,
+                115
+              ],
+              [
+                220,
+                110
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                245,
+                45
+              ],
+              [
+                241,
+                40
+              ],
+              [
+                245,
+                35
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                245,
+                70
+              ],
+              [
+                241,
+                65
+              ],
+              [
+                245,
+                60
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                245,
+                95
+              ],
+              [
+                241,
+                90
+              ],
+              [
+                245,
+                85
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                245,
+                120
+              ],
+              [
+                241,
+                115
+              ],
+              [
+                245,
+                110
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                270,
+                45
+              ],
+              [
+                266,
+                40
+              ],
+              [
+                270,
+                35
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                270,
+                70
+              ],
+              [
+                266,
+                65
+              ],
+              [
+                270,
+                60
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                270,
+                95
+              ],
+              [
+                266,
+                90
+              ],
+              [
+                270,
+                85
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                270,
+                120
+              ],
+              [
+                266,
+                115
+              ],
+              [
+                270,
+                110
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                295,
+                45
+              ],
+              [
+                291,
+                40
+              ],
+              [
+                295,
+                35
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                295,
+                70
+              ],
+              [
+                291,
+                65
+              ],
+              [
+                295,
+                60
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                295,
+                95
+              ],
+              [
+                291,
+                90
+              ],
+              [
+                295,
+                85
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "line": [
+              [
+                295,
+                120
+              ],
+              [
+                291,
+                115
+              ],
+              [
+                295,
+                110
+              ]
+            ],
+            "c": 2,
+            "w": 1.3
+          },
+          {
+            "text": "cold: small shakes",
+            "at": [
+              82,
+              8
+            ],
+            "c": 1
+          },
+          {
+            "text": "hot: big shakes, more room",
+            "at": [
+              256,
+              8
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                148,
+                76
+              ],
+              [
+                180,
+                76
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          }
+        ],
+        "alt": "Two blocks of particles in rows. In the cold one they are close together. In the hot one the same particles, the same size, shake more and sit a little farther apart.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "heading": "Useful, and dangerous",
+      "text": "Each metre of steel grows by about 0.012 mm for every degree. That sounds like nothing. But a 100 m bridge that warms by 40 °C grows by $0.012 \\times 100 \\times 40 = 48$ mm. If it can't, it pushes with a force that bends steel. So bridges stand on rollers and have toothed gaps, long pipes have loops, and power lines are hung with some slack. Expansion is also useful. Liquid climbing a thin tube makes a thermometer. Hot water frees a tight metal lid, because the metal grows more than the glass. A **bimetallic strip**, two metals joined back to back, bends when it warms, because one grows more than the other. It switches an electric iron off when it is hot enough.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          164
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              118,
+              130,
+              10
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              20,
+              108,
+              130,
+              10
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "brass",
+            "at": [
+              158,
+              122
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "steel",
+            "at": [
+              158,
+              102
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "cold: straight",
+            "at": [
+              84,
+              140
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                200,
+                50
+              ],
+              [
+                240,
+                80
+              ],
+              [
+                282,
+                94
+              ],
+              [
+                326,
+                98
+              ]
+            ],
+            "c": 2,
+            "w": 9,
+            "smooth": true
+          },
+          {
+            "line": [
+              [
+                204,
+                42
+              ],
+              [
+                243,
+                71
+              ],
+              [
+                284,
+                84
+              ],
+              [
+                326,
+                88
+              ]
+            ],
+            "c": 1,
+            "w": 9,
+            "smooth": true
+          },
+          {
+            "text": "hot: it bends",
+            "at": [
+              268,
+              124
+            ],
+            "c": 4
+          },
+          {
+            "text": "brass grows more, so it is on the outside",
+            "at": [
+              170,
+              8
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A bimetallic strip of brass and steel. Cold, it is straight. Hot, it is bent into a curve with the brass on the outside.",
+        "w": 360,
+        "h": 184
+      }
+    },
+    {
+      "heading": "Water breaks the rule",
+      "text": "Cool water from 10 °C and it contracts, like any liquid. At 4 °C it stops. Cool it further and it **expands** again, until it freezes at 0 °C. This is the **anomalous expansion of water**: anomalous means “not following the rule”. The reason is in the shape of its molecules. Close to freezing they begin to join up in the open, airy pattern of ice, which takes more room. The same mass in the smallest volume has the greatest density, so water is **densest at 4 °C**: 1000 kg/m³. The changes are small, a few parts in ten thousand, but they decide what a lake does in winter.",
+      "explore": {
+        "params": [
+          {
+            "id": "t",
+            "label": "Temperature of the water",
+            "min": 0,
+            "max": 10,
+            "step": 0.5,
+            "value": 8,
+            "unit": "°C"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "label": "temperature (°C)",
+            "step": 2
+          },
+          "y": {
+            "min": 0,
+            "max": 400,
+            "label": "mm³ above 1000 cm³",
+            "step": 100
+          },
+          "items": [
+            {
+              "curve": "30+7*(x-4)^2",
+              "c": 1,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  "=t",
+                  0
+                ],
+                [
+                  "=t",
+                  "=30+7*(t-4)^2"
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "dot": [
+                "=t",
+                "=30+7*(t-4)^2"
+              ],
+              "c": 2
+            },
+            {
+              "line": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  200
+                ]
+              ],
+              "c": 3,
+              "w": 1.4,
+              "dash": true
+            },
+            {
+              "text": "smallest at 4 °C",
+              "at": [
+                4,
+                230
+              ],
+              "c": 3
+            }
+          ],
+          "alt": "A graph of the volume of one kilogram of water against temperature from 0 to 10 degrees. It falls to its lowest value at 4 degrees and then rises.",
+          "w": 350,
+          "h": 210
+        },
+        "readout": [
+          {
+            "label": "Volume of 1 kg: 1000 cm³ and",
+            "expr": "30+7*(t-4)^2",
+            "unit": "mm³"
+          },
+          {
+            "label": "Density: 1000 kg/m³ less",
+            "expr": "0.03+0.007*(t-4)^2",
+            "unit": "kg/m³"
+          }
+        ],
+        "title": "A dip in the curve",
+        "text": "Slide from 10 °C down to 0 °C. Where does the volume turn round? What does the density do there?"
+      }
+    },
+    {
+      "heading": "Hope's experiment",
+      "text": "In 1805 Thomas Hope showed this with a tall jar of water, two thermometers and a ring of ice and salt round its middle. The water in the middle cools, gets denser and sinks, so the **lower** thermometer falls first. When it reaches 4 °C it stops and stays there. From now on the water in the middle is colder than 4 °C and *less* dense, so it rises. Now the **upper** thermometer falls, past 4 °C and down to 0 °C, and ice forms at the top. The densest water, at the bottom, is at 4 °C.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "label": "time (minutes)",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "label": "temperature (°C)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                11
+              ],
+              [
+                6,
+                8.6
+              ],
+              [
+                12,
+                5.8
+              ],
+              [
+                18,
+                4.3
+              ],
+              [
+                22,
+                4
+              ],
+              [
+                50,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                11
+              ],
+              [
+                8,
+                10.8
+              ],
+              [
+                16,
+                10.2
+              ],
+              [
+                22,
+                8.6
+              ],
+              [
+                28,
+                5
+              ],
+              [
+                33,
+                2.2
+              ],
+              [
+                40,
+                0.4
+              ],
+              [
+                44,
+                0
+              ],
+              [
+                50,
+                0
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                4
+              ],
+              [
+                22,
+                4
+              ]
+            ],
+            "c": 3,
+            "w": 1.4,
+            "dash": true
+          },
+          {
+            "text": "top",
+            "at": [
+              24,
+              9
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "bottom",
+            "at": [
+              49,
+              4.9
+            ],
+            "c": 1,
+            "anchor": "end"
+          },
+          {
+            "text": "4 °C",
+            "at": [
+              1,
+              3.1
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Hope's experiment as a graph of temperature against time. The bottom falls from 11 degrees to 4 degrees and stays there. The top hardly changes at first, then falls past 4 degrees to 0.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "heading": "The lake that freezes from the top",
+      "text": "A lake in winter is Hope's jar on a grand scale. Cold air cools the top water. It sinks, warmer water comes up, and the whole lake turns over until all of it is at 4 °C. Then the turning stops. Water cooled further is lighter, stays on top and freezes. Ice is 9% less dense than water, so it floats, and it conducts heat badly, so the water below cools only very slowly. The same swelling does damage too. Water that freezes in a pipe bursts it. Rain that freezes in the cracks of a rock splits it, a little more each winter, and turns mountains into soil.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              110,
+              300,
+              14
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "ice",
+            "at": [
+              170,
+              113
+            ],
+            "c": 4
+          },
+          {
+            "box": [
+              20,
+              14,
+              300,
+              96
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "0 °C",
+            "at": [
+              40,
+              96
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "1 °C",
+            "at": [
+              40,
+              78
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "2 °C",
+            "at": [
+              40,
+              60
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "3 °C",
+            "at": [
+              40,
+              42
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "4 °C: densest",
+            "at": [
+              40,
+              22
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "icon": "fish",
+            "at": [
+              220,
+              24
+            ],
+            "w": 60,
+            "c": 2
+          },
+          {
+            "icon": "fish",
+            "at": [
+              270,
+              58
+            ],
+            "w": 44,
+            "c": 3,
+            "flip": true
+          },
+          {
+            "text": "air: −8 °C",
+            "at": [
+              170,
+              134
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A frozen lake. Air at minus 8 degrees is above a layer of ice. Under the ice the water is at 0 degrees, and it gets warmer going down, to 4 degrees at the bottom, where a fish swims.",
+        "w": 360,
+        "h": 170
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "The bridge on rollers",
+      "situation": "A steel bridge is 200 m long. In a year its temperature goes from 5 °C to 45 °C. How much longer is it on the hottest day than on the coldest? Each metre of steel grows by 0.012 mm for each degree.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Growth = 0.012 mm × number of metres × number of degrees."
+        },
+        {
+          "kind": "choose",
+          "text": "$L = 200$ m, and the change of temperature is $45 - 5 = 40$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "$0.012 \\times 200 \\times 40 = 96$ mm."
+        },
+        {
+          "kind": "check",
+          "text": "Nearly 10 cm: about the width of your hand. No wonder one end stands on rollers and the road has a toothed gap."
+        }
+      ],
+      "answer": "96 mm, nearly 10 cm",
+      "commonSlip": "Using the highest temperature instead of the change."
+    },
+    {
+      "title": "Filled to the brim",
+      "situation": "A car's tank is filled with 45 litres of cool petrol at 15 °C. The car stands in the sun and the petrol warms to 35 °C. Each litre of petrol grows by 0.95 cm³ for each degree. How much would spill if the tank were full to the brim? (The tank hardly grows.)",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Growth for one litre and one degree, times the litres, times the degrees."
+        },
+        {
+          "kind": "choose",
+          "text": "45 litres and $35 - 15 = 20$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "$0.95 \\times 45 \\times 20 = 855$ cm³."
+        },
+        {
+          "kind": "check",
+          "text": "Almost a litre of petrol on the hot ground. That is why the pump stops before the tank is really full."
+        }
+      ],
+      "answer": "About 855 cm³",
+      "commonSlip": "Forgetting that liquids expand far more than the tank that holds them."
+    },
+    {
+      "title": "How much lighter is ice?",
+      "situation": "A 1.00 kg block of ice has a volume of 1091 cm³. Find its density, compare it with water's 1000 kg/m³, and say what happens to a full glass bottle of water in a freezer.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Density = mass ÷ volume, with the volume in m³. Then compare the volumes for the same mass."
+        },
+        {
+          "kind": "choose",
+          "text": "$1091$ cm³ $= 1.091 \\times 10^{-3}$ m³."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\rho = 1.00/(1.091 \\times 10^{-3}) = 917$ kg/m³."
+        },
+        {
+          "kind": "solve",
+          "text": "1 kg of water had 1000 cm³, and as ice it needs 1091 cm³: 9% more."
+        },
+        {
+          "kind": "check",
+          "text": "The ice is less dense, so it floats. In the bottle it has no room to grow, and nothing can hold it back: the glass cracks."
+        }
+      ],
+      "answer": "917 kg/m³; the bottle cracks",
+      "commonSlip": "Thinking that a frozen thing must be denser because it is solid."
+    },
+    {
+      "title": "Reading Hope's graph",
+      "situation": "In a Hope's experiment the lower thermometer reads 11 °C at the start and 4.0 °C after 22 minutes. The upper one then shows 8.6 °C, and it reaches 0 °C after 44 minutes. How fast did the bottom cool, on average? And the top, after the 22nd minute? Why did the bottom stop?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Average rate of cooling = fall in temperature ÷ time."
+        },
+        {
+          "kind": "draw",
+          "text": "Sketch the jar.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              170
+            ],
+            "items": [
+              {
+                "box": [
+                  120,
+                  14,
+                  80,
+                  140
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    120,
+                    162
+                  ],
+                  [
+                    120,
+                    14
+                  ],
+                  [
+                    200,
+                    14
+                  ],
+                  [
+                    200,
+                    162
+                  ]
+                ],
+                "c": 4,
+                "w": 3
+              },
+              {
+                "box": [
+                  88,
+                  66,
+                  32,
+                  36
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "box": [
+                  200,
+                  66,
+                  32,
+                  36
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "text": "ice and salt",
+                "at": [
+                  240,
+                  80
+                ],
+                "c": 4,
+                "anchor": "start"
+              },
+              {
+                "icon": "thermometer",
+                "at": [
+                  214,
+                  132
+                ],
+                "w": 12,
+                "c": 1,
+                "rot": 90,
+                "mid": true
+              },
+              {
+                "icon": "thermometer",
+                "at": [
+                  214,
+                  32
+                ],
+                "w": 12,
+                "c": 1,
+                "rot": 90,
+                "mid": true
+              },
+              {
+                "text": "top",
+                "at": [
+                  270,
+                  128
+                ],
+                "c": 2,
+                "anchor": "start"
+              },
+              {
+                "text": "bottom",
+                "at": [
+                  270,
+                  28
+                ],
+                "c": 1,
+                "anchor": "start"
+              },
+              {
+                "arrow": [
+                  [
+                    146,
+                    78
+                  ],
+                  [
+                    146,
+                    34
+                  ]
+                ],
+                "c": 1,
+                "w": 2.5
+              },
+              {
+                "text": "first",
+                "at": [
+                  146,
+                  22
+                ],
+                "c": 1
+              },
+              {
+                "arrow": [
+                  [
+                    176,
+                    90
+                  ],
+                  [
+                    176,
+                    132
+                  ]
+                ],
+                "c": 2,
+                "w": 2.5
+              },
+              {
+                "text": "later",
+                "at": [
+                  172,
+                  138
+                ],
+                "c": 2
+              }
+            ],
+            "alt": "A tall jar of water with a ring of ice and salt round its middle. One thermometer is near the top and one near the bottom. An arrow shows water sinking first, and another shows water rising later.",
+            "w": 360,
+            "h": 190
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "Bottom: $(11 - 4.0)/22 = 0.32$ °C each minute."
+        },
+        {
+          "kind": "solve",
+          "text": "Top: $8.6/(44 - 22) = 0.39$ °C each minute."
+        },
+        {
+          "kind": "check",
+          "text": "The bottom stopped at 4 °C because water there is as dense as water can be. Nothing colder sinks into it."
+        }
+      ],
+      "answer": "0.32 °C and 0.39 °C each minute; water at 4 °C is the densest",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-x9-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.expansion",
+          "outcome": "o4",
+          "prompt": "Now work out how fast the top cooled, on average, between 22 and 44 minutes: how many °C each minute?",
+          "answer": {
+            "value": 0.391,
+            "unit": "",
+            "tolerance": 0.03
+          },
+          "check": "8.6/22",
+          "hints": [
+            "It fell from 8.6 °C to 0 °C.",
+            "In $44 - 22 = 22$ minutes.",
+            "$8.6/22$.",
+            "0.39 °C each minute."
+          ],
+          "solution": "$8.6/22 = 0.39$ °C each minute."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x9-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A 25 m steel rail warms by 40 °C. Each metre grows by 0.012 mm for each degree. How much longer does it get, in mm?",
+      "answer": {
+        "value": 12,
+        "unit": "mm",
+        "tolerance": 0.02
+      },
+      "check": "0.012*25*40",
+      "hints": [
+        "Growth = 0.012 mm × metres × degrees.",
+        "$0.012 \\times 25 \\times 40$.",
+        "12.",
+        "12 mm."
+      ],
+      "solution": "$0.012 \\times 25 \\times 40 = 12$ mm.",
+      "day": 1
+    },
+    {
+      "id": "g9-x9-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o1",
+      "prompt": "A litre of air at a steady pressure grows by 3.4 cm³ for each degree. How much does 1 litre of air grow when it warms from 15 °C to 35 °C?",
+      "answer": {
+        "value": 68,
+        "unit": "cm^3",
+        "tolerance": 0.02
+      },
+      "check": "3.4*20",
+      "hints": [
+        "How many degrees does it warm?",
+        "20 °C.",
+        "$3.4 \\times 20$.",
+        "68 cm³, more than a quarter of a cup."
+      ],
+      "solution": "$3.4 \\times 20 = 68$ cm³.",
+      "day": 1
+    },
+    {
+      "id": "g9-x9-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o1",
+      "prompt": "An iron rod gets longer when it is heated. What happens to its particles?",
+      "options": [
+        {
+          "text": "They shake more, so they sit a little farther apart",
+          "correct": true,
+          "feedback": "Yes: the same particles, with slightly more room between them."
+        },
+        {
+          "text": "They get bigger, each by the same tiny amount",
+          "feedback": "The particles don't change their size. The space between them does.",
+          "misconception": "When a solid warms up, its particles get bigger."
+        },
+        {
+          "text": "New particles form between those already there",
+          "feedback": "The mass of the rod stays the same: no particles are added."
+        },
+        {
+          "text": "They let go of each other and begin to flow",
+          "feedback": "That is melting, and it needs a far higher temperature."
+        }
+      ],
+      "hints": [
+        "Is anything added to the rod?",
+        "No, its mass stays the same.",
+        "What does heating do to the motion of particles in a solid?",
+        "They shake more and need more room."
+      ],
+      "solution": "The particles shake more and sit slightly farther apart.",
+      "day": 1
+    },
+    {
+      "id": "g9-x9-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A thermometer's bulb holds 0.20 cm³ of alcohol. Alcohol grows by 0.0011 of its volume for each degree. How much does it grow, in mm³, when it warms by 10 °C?",
+      "answer": {
+        "value": 2.2,
+        "unit": "mm^3",
+        "tolerance": 0.02
+      },
+      "check": "0.2*1000*0.0011*10",
+      "hints": [
+        "0.20 cm³ = 200 mm³.",
+        "For one degree: $200 \\times 0.0011 = 0.22$ mm³.",
+        "For ten degrees, ten times as much.",
+        "2.2 mm³. In a very thin tube that is a long way."
+      ],
+      "solution": "$200 \\times 0.0011 \\times 10 = 2.2$ mm³.",
+      "day": 1
+    },
+    {
+      "id": "g9-x9-p5",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "Estimate how much longer 1 km of steel railway line would be on the hottest summer afternoon than on the coldest winter night in Delhi. (Steel: 0.012 mm for each metre and degree)",
+      "answer": {
+        "value": 0.6,
+        "unit": "m",
+        "factor": 2
+      },
+      "hints": [
+        "Guess the two temperatures of the rail. In the sun, steel gets hotter than the air.",
+        "About 5 °C and 55 °C: a change of 50 °C.",
+        "$0.012 \\times 1000 \\times 50 = 600$ mm.",
+        "About 0.6 m for every kilometre."
+      ],
+      "solution": "$0.012 \\times 1000 \\times 50 = 600$ mm $= 0.6$ m. Anything from 0.4 to 0.9 m is sensible.",
+      "day": 1
+    },
+    {
+      "id": "g9-x9-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "The metal lid of a glass jar of pickle is stuck. Your grandmother holds the lid under hot water for half a minute, and it opens easily. Explain why this works, and why she doesn't put the whole jar in hot water for an hour.",
+      "model": "The hot water warms the metal lid first. Metal expands more than glass for the same warming, and the glass under the lid is still cool, so the lid becomes slightly wider than the neck of the jar and lets go. If the whole jar stood in hot water for a long time, the glass would warm up and expand as well. The difference between the two would be smaller, so the lid would be less loose, and the pickle and the glass would get hot for nothing.",
+      "rubric": [
+        "Says that the lid warms up and expands.",
+        "Says that metal expands more than glass (or that the glass is still cool).",
+        "Says that the lid is then slightly too wide, so it is loose.",
+        "Says that after a long time the glass expands too, so the difference is smaller."
+      ],
+      "hints": [
+        "What does warming do to the lid?",
+        "It gets a little wider.",
+        "Does the glass do the same?",
+        "Less, and later. So for a short time the lid is loose."
+      ],
+      "solution": "The metal lid warms first and expands more than the glass neck.",
+      "day": 1
+    },
+    {
+      "id": "g9-x9-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "Steel rails 20 m long are laid with gaps of 9.6 mm on a day when they are at 15 °C. At what temperature will the gaps be closed? (0.012 mm for each metre and degree)",
+      "answer": {
+        "value": 55,
+        "unit": "°C",
+        "tolerance": 0.01
+      },
+      "check": "15+9.6/(0.012*20)",
+      "hints": [
+        "The gap closes when one rail has grown by 9.6 mm (half from each side).",
+        "For one degree a rail grows by $0.012 \\times 20 = 0.24$ mm.",
+        "$9.6/0.24 = 40$ degrees of warming.",
+        "$15 + 40 = 55$ °C. In the sun that is possible, so the gap is only just enough."
+      ],
+      "solution": "$9.6/(0.012 \\times 20) = 40$ °C of warming, so at $15 + 40 = 55$ °C.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x9-p8",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A strip of brass and steel, joined together, bends when it is heated. Brass grows more than steel. Which way does it bend?",
+      "options": [
+        {
+          "text": "Into a curve with the brass on the outside",
+          "correct": true,
+          "feedback": "Yes: the outside of a curve is longer, so the longer metal is there."
+        },
+        {
+          "text": "Into a curve with the steel on the outside",
+          "feedback": "The outside is the longer side, and steel grows less."
+        },
+        {
+          "text": "It stays straight, but both sides get longer",
+          "feedback": "They are joined. If one grows more, the strip has to bend."
+        },
+        {
+          "text": "It twists, because the metals push each other",
+          "feedback": "The two sides differ in length, which bends the strip into a curve."
+        }
+      ],
+      "hints": [
+        "Which metal is longer when it is hot?",
+        "The brass.",
+        "Which side of a curve is longer?",
+        "The outside, so the brass is there."
+      ],
+      "solution": "The metal that grows more, brass, is on the longer, outer side.",
+      "day": 2
+    },
+    {
+      "id": "g9-x9-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Water swells by 9.0% when it freezes. You freeze 500 cm³ of water. What is the volume of the ice?",
+      "answer": {
+        "value": 545,
+        "unit": "cm^3",
+        "tolerance": 0.02
+      },
+      "check": "500*1.09",
+      "hints": [
+        "9.0% of 500 cm³ is 45 cm³.",
+        "Add it.",
+        "$500 + 45$.",
+        "545 cm³."
+      ],
+      "solution": "$500 \\times 1.09 = 545$ cm³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x9-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "The graph shows by how much 1 kg of water is bigger than 1000 cm³. The water is cooled from 10 °C to 0 °C. What happens to its **density**?",
+      "options": [
+        {
+          "text": "It rises until 4 °C and then falls a little",
+          "correct": true,
+          "feedback": "Yes: the volume is smallest at 4 °C, so the density is greatest there."
+        },
+        {
+          "text": "It rises all the way, as in other liquids",
+          "feedback": "Other liquids do that. Water turns round at 4 °C.",
+          "misconception": "Water shrinks all the way down to 0 °C, like other liquids."
+        },
+        {
+          "text": "It falls all the way, because ice is so light",
+          "feedback": "Down to 4 °C water still contracts, so its density rises."
+        },
+        {
+          "text": "It stays the same until the water freezes",
+          "feedback": "The changes are small, but they are there, and they matter."
+        }
+      ],
+      "hints": [
+        "What does the volume do between 10 °C and 4 °C?",
+        "It gets smaller, so the density rises.",
+        "And between 4 °C and 0 °C?",
+        "The volume grows, so the density falls."
+      ],
+      "solution": "The volume is smallest at 4 °C, so the density rises until then and falls after.",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "label": "temperature (°C)",
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 400,
+          "label": "mm³ above 1000 cm³",
+          "step": 100
+        },
+        "items": [
+          {
+            "curve": "30+7*(x-4)^2",
+            "c": 1,
+            "w": 3
+          }
+        ],
+        "alt": "The volume of one kilogram of water against its temperature: a curve with its lowest point at 4 degrees.",
+        "w": 350,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-x9-p11",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "1 kg of water takes up 1000.03 cm³ at 4 °C and 1000.28 cm³ at 10 °C. A swimming pool holds 400 000 kg of water. By how many litres does it swell when it warms from 4 °C to 10 °C?",
+      "answer": {
+        "value": 100,
+        "unit": "L",
+        "tolerance": 0.02
+      },
+      "check": "0.25*400000/1000",
+      "hints": [
+        "Each kilogram swells by $1000.28 - 1000.03 = 0.25$ cm³.",
+        "$0.25 \\times 400\\,000 = 100\\,000$ cm³.",
+        "1 litre = 1000 cm³.",
+        "100 litres."
+      ],
+      "solution": "$0.25 \\times 400\\,000 = 100\\,000$ cm³ $= 100$ litres.",
+      "day": 2
+    },
+    {
+      "id": "g9-x9-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Zoya explains why a bottle of water burst in the freezer. Which line is wrong?",
+      "lines": [
+        "The water cooled from 25 °C to 4 °C and got a little smaller.",
+        "From 4 °C to 0 °C it got a little bigger again.",
+        "Then it froze and got 9% smaller, because solids are denser than liquids.",
+        "The glass could not hold it, so the bottle cracked."
+      ],
+      "wrong": 2,
+      "feedback": "Water gets 9% **bigger** when it freezes. Most solids are denser than their liquids, but ice is less dense than water, which is why it floats.",
+      "hints": [
+        "Would a shrinking thing crack a bottle?",
+        "No.",
+        "So which line can't be true?",
+        "Line 3: freezing water swells."
+      ],
+      "solution": "Line 3: water swells by 9% when it freezes.",
+      "day": 2
+    },
+    {
+      "id": "g9-x9-p13",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A bimetallic strip is 0.10 m long. For each metre and degree brass grows by 0.019 mm and steel by 0.012 mm. The strip warms by 100 °C. How much longer does the brass side want to be than the steel side, in mm?",
+      "answer": {
+        "value": 0.07,
+        "unit": "mm",
+        "tolerance": 0.02
+      },
+      "check": "(0.019-0.012)*0.1*100",
+      "hints": [
+        "The difference for each metre and degree is 0.007 mm.",
+        "$0.007 \\times 0.10 \\times 100$.",
+        "0.07.",
+        "0.07 mm. It is enough to bend a thin strip by several millimetres at its end."
+      ],
+      "solution": "$(0.019 - 0.012) \\times 0.10 \\times 100 = 0.070$ mm.",
+      "day": 2
+    },
+    {
+      "id": "g9-x9-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "What is the largest volume of water you may put in a 750 cm³ bottle, if it must still fit when it has frozen? Ice takes up 9.0% more room than the water it came from.",
+      "answer": {
+        "value": 688,
+        "unit": "cm^3",
+        "tolerance": 0.004
+      },
+      "check": "750/1.09",
+      "hints": [
+        "The ice may have at most 750 cm³.",
+        "Ice volume = 1.090 × water volume.",
+        "$750/1.090$.",
+        "688 cm³. Taking away 9% of 750 gives 683 cm³, which is not quite right: the 9% is of the water."
+      ],
+      "solution": "$750/1.090 = 688$ cm³.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x9-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "In the model, use 500 cm³ of water and the 3 mm tube. How far above its lowest level does the water stand at 8 °C, in mm?",
+      "answer": {
+        "value": 7.92,
+        "unit": "mm",
+        "tolerance": 0.03
+      },
+      "check": "500*0.007*16/(3.14159*9/4)",
+      "hints": [
+        "Read the label above the picture.",
+        "The level is measured from where it stands at 4 °C.",
+        "7.9 mm.",
+        "7.9 mm."
+      ],
+      "solution": "The model shows 7.9 mm at 8 °C.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x9-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Now set the water to 7 °C and note its level. At which **lower** temperature does the water stand at the same level, in °C?",
+      "answer": {
+        "value": 1,
+        "unit": "°C",
+        "tolerance": 0.1
+      },
+      "check": "4-3",
+      "hints": [
+        "At 7 °C the level is 4.5 mm.",
+        "Go below 4 °C and look for 4.5 mm again.",
+        "The curve is the same on both sides of 4 °C.",
+        "1 °C: as far below 4 °C as 7 °C is above it."
+      ],
+      "solution": "At 1 °C: 3 degrees below 4 °C, where 7 °C is 3 degrees above.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x9-p17",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Which graph shows the volume of 1 kg of water as its temperature goes from 0 °C to 10 °C?",
+      "axes": "volume (up) against temperature (across)",
+      "shapes": [
+        "valley",
+        "rising-line",
+        "hump",
+        "falling-line"
+      ],
+      "answer": "valley",
+      "feedback": "Correct. It falls to its smallest value at 4 °C and then rises.",
+      "shapeFeedback": {
+        "rising-line": "That is an ordinary liquid. Water first shrinks as it warms from 0 °C to 4 °C.",
+        "hump": "That is the shape of the **density**. The volume does the opposite.",
+        "falling-line": "Above 4 °C water expands as it warms."
+      },
+      "hints": [
+        "What happens to the volume from 0 °C to 4 °C?",
+        "It gets smaller.",
+        "And above 4 °C?",
+        "It gets bigger, so the graph is a valley."
+      ],
+      "solution": "The volume falls until 4 °C and then rises: a valley.",
+      "day": 3
+    },
+    {
+      "id": "g9-x9-p18",
+      "type": "multi",
+      "prompt": "The table shows a class's readings in Hope's experiment, with ice and salt round the middle of the jar.",
+      "table": {
+        "columns": [
+          [
+            "Time",
+            "min"
+          ],
+          [
+            "Top",
+            "°C"
+          ],
+          [
+            "Bottom",
+            "°C"
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            12,
+            12
+          ],
+          [
+            10,
+            11,
+            7
+          ],
+          [
+            20,
+            9,
+            4
+          ],
+          [
+            30,
+            3,
+            4
+          ],
+          [
+            40,
+            0,
+            4
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x9-p18a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "th.expansion",
+          "outcome": "o4",
+          "prompt": "At what temperature did the water at the bottom stop cooling?",
+          "answer": {
+            "value": 4,
+            "unit": "°C",
+            "tolerance": 0.02
+          },
+          "check": "4",
+          "hints": [
+            "Look down the column for the bottom.",
+            "It falls and then stays the same.",
+            "4 °C.",
+            "4 °C, where water is densest."
+          ],
+          "solution": "The bottom stays at 4 °C."
+        },
+        {
+          "id": "g9-x9-p18b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.expansion",
+          "outcome": "o4",
+          "prompt": "How many degrees did the **top** cool between 20 and 40 minutes?",
+          "answer": {
+            "value": 9,
+            "unit": "°C",
+            "tolerance": 0.02,
+            "delta": true
+          },
+          "check": "9-0",
+          "hints": [
+            "Read the top at both times.",
+            "9 °C and 0 °C.",
+            "Subtract.",
+            "9 degrees, while the bottom didn't change at all."
+          ],
+          "solution": "$9 - 0 = 9$ degrees."
+        }
+      ]
+    },
+    {
+      "id": "g9-x9-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o4",
+      "prompt": "In Hope's experiment the ice is round the **middle** of the jar. Why does the bottom cool first?",
+      "options": [
+        {
+          "text": "Water cooled towards 4 °C is denser, so it sinks to the bottom",
+          "correct": true,
+          "feedback": "Yes: until the bottom is at 4 °C, cooled water keeps sinking."
+        },
+        {
+          "text": "Cold always sinks, so the coldest water is always at the bottom",
+          "feedback": "Then the bottom would go on to 0 °C. It stops at 4 °C.",
+          "misconception": "The coldest water is always at the bottom of a lake."
+        },
+        {
+          "text": "The bottom of the jar is thinner, so the heat leaves it faster",
+          "feedback": "The glass is the same everywhere, and the ice is at the middle."
+        },
+        {
+          "text": "The upper thermometer is slower than the lower one to respond",
+          "feedback": "Both are alike. It is the water that behaves differently."
+        }
+      ],
+      "hints": [
+        "What happens to the density as water cools from 12 °C to 4 °C?",
+        "It rises.",
+        "Where does denser water go?",
+        "Down, so the bottom cools first."
+      ],
+      "solution": "As water cools to 4 °C it gets denser and sinks.",
+      "day": 3
+    },
+    {
+      "id": "g9-x9-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o4",
+      "prompt": "Explain, step by step, why a deep lake freezes from the top while its bottom stays at about 4 °C all winter. Start in autumn, with the whole lake at 10 °C.",
+      "model": "Cold air cools the water at the surface. As it cools from 10 °C it gets denser and sinks, and warmer water rises to take its place, so the whole lake mixes and cools. This goes on until all of it is at 4 °C, where water is densest. When the surface water cools below 4 °C it expands and becomes less dense, so it no longer sinks. It stays at the top, cools to 0 °C and freezes. Ice is less dense than water, so it floats. The ice conducts heat badly and shields the water below from the cold air, so the bottom stays at about 4 °C.",
+      "rubric": [
+        "Says that cooled surface water sinks, and the lake mixes, until it is all at 4 °C.",
+        "Says that water is densest at 4 °C.",
+        "Says that water colder than 4 °C is less dense and stays on top, where it freezes.",
+        "Says that ice floats and insulates the water below."
+      ],
+      "hints": [
+        "What does the surface water do while it is above 4 °C?",
+        "It cools, gets denser and sinks, and the lake mixes.",
+        "What changes below 4 °C?",
+        "It gets less dense and stays on top, so the ice forms there and keeps the rest warm."
+      ],
+      "solution": "Mixing stops at 4 °C; colder water floats, freezes and insulates the rest.",
+      "day": 3
+    },
+    {
+      "id": "g9-x9-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o1",
+      "prompt": "A thermometer has a bulb with 300 mm³ of alcohol, which grows by 0.0011 of its volume for each degree. The tube has an area of 0.060 mm². How far does the alcohol climb for each degree, in mm? (Leave out the growth of the glass.)",
+      "answer": {
+        "value": 5.5,
+        "unit": "mm",
+        "tolerance": 0.02
+      },
+      "check": "300*0.0011/0.06",
+      "hints": [
+        "Growth for one degree: $300 \\times 0.0011 = 0.33$ mm³.",
+        "Volume in the tube = area × length.",
+        "$0.33/0.060$.",
+        "5.5 mm for each degree: easy to read."
+      ],
+      "solution": "$0.33/0.060 = 5.5$ mm.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x9-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the increase in volume (up) against the volume of the water (across), and find the gradient of the best straight line through the origin.",
+      "answer": {
+        "value": 0.0902,
+        "unit": "",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the increase on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Both are in cm³, so the gradient has no unit.",
+        "The gradient is {value}. Times 100, it is the increase in percent."
+      ],
+      "solution": "From the data, the gradient is {value}. Water swells by about 9% when it freezes, so it should be close to 0.09.",
+      "day": 4
+    },
+    {
+      "id": "g9-x9-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "A class finds that 80 cm³ of water becomes 87 cm³ of ice. By how many percent did it swell?",
+      "answer": {
+        "value": 8.75,
+        "unit": "%",
+        "tolerance": 0.03
+      },
+      "check": "7/80*100",
+      "hints": [
+        "The increase is 7 cm³.",
+        "Compare it with the 80 cm³ of water.",
+        "$7/80 = 0.0875$.",
+        "8.75%, or about 9%."
+      ],
+      "solution": "$7/80 = 0.0875$, or 8.8%.",
+      "day": 4
+    },
+    {
+      "id": "g9-x9-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "The ice in the cylinder has a bump in the middle, 6 cm³ higher than its edge. How should you read its volume?",
+      "options": [
+        {
+          "text": "Estimate a level that would be reached if the bump were spread flat",
+          "correct": true,
+          "feedback": "Yes: the volume of the ice is what counts, so level it off in your mind, and say in your report that this reading is less certain."
+        },
+        {
+          "text": "Read the very top of the bump, since the ice reaches up to there",
+          "feedback": "Most of the ice is lower than that, so this reading would be too large."
+        },
+        {
+          "text": "Read the lowest point of the edge, as you would do for the water",
+          "feedback": "For water you read the bottom of its curve. Here most of the ice is higher than the edge."
+        },
+        {
+          "text": "Push the bump down flat with your thumb and then read the scale",
+          "feedback": "Ice doesn't flow like that. You would only melt some of it."
+        }
+      ],
+      "hints": [
+        "What do you want to know: a height or a volume?",
+        "A volume.",
+        "How can a bumpy surface give a volume?",
+        "Imagine it levelled off, about half-way up a gentle bump."
+      ],
+      "solution": "Level the bump off in your mind. The reading is less certain than for water, so repeat it with several volumes.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "g9-x9-p25",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "Water pipes in Shimla sometimes burst on a very cold night. Why?",
+      "options": [
+        {
+          "text": "The water in them freezes and needs more room than it had",
+          "correct": true,
+          "feedback": "Yes: 9% more, and it pushes with a huge force."
+        },
+        {
+          "text": "The pipes shrink so much in the cold that they are torn",
+          "feedback": "Metal shrinks by far less than a millimetre in a pipe's width."
+        },
+        {
+          "text": "The water shrinks and leaves an empty space, which pulls",
+          "feedback": "Water swells when it freezes, and an empty space can't pull.",
+          "misconception": "Water shrinks all the way down to 0 °C, like other liquids."
+        },
+        {
+          "text": "The cold makes the water flow too fast for the thin pipes",
+          "feedback": "It hardly flows at all at night, and cold doesn't speed it up."
+        }
+      ],
+      "hints": [
+        "What happens to water at 0 °C?",
+        "It freezes.",
+        "What does freezing do to its volume?",
+        "It grows by 9%, and a full pipe has no room for that."
+      ],
+      "solution": "Freezing water swells by 9%, and a full pipe has no room for it.",
+      "day": 4
+    },
+    {
+      "id": "g9-x9-p26",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o1",
+      "prompt": "One litre of each is warmed by 10 °C. Put them in order of how much they grow, from the least to the most.",
+      "items": [
+        "Steel",
+        "Water at 20 °C",
+        "Alcohol",
+        "Air at a steady pressure"
+      ],
+      "hints": [
+        "Which kind of matter expands least?",
+        "Solids.",
+        "And most?",
+        "Gases. Of the two liquids, alcohol grows more than water."
+      ],
+      "solution": "Solid, then liquids (water less than alcohol), then gas.",
+      "day": 4
+    },
+    {
+      "id": "g9-x9-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "An electric iron has a bimetallic strip that is part of its circuit. Explain how it keeps the iron at about the right temperature, and what turning the dial to “cotton” (hotter) must do to the strip.",
+      "model": "While the iron is cool, the strip is straight and touches a contact, so current flows and the iron heats up. The strip warms too. One of its metals expands more than the other, so it bends away from the contact and breaks the circuit. The iron cools, the strip straightens and touches the contact again, and the heating starts again. So the temperature goes up and down a little about one value. Turning the dial to “cotton” pushes the contact closer to the strip, so that the strip has to bend farther, at a higher temperature, before the circuit breaks.",
+      "rubric": [
+        "Says that current flows while the strip touches the contact.",
+        "Says that the strip bends when hot because one metal expands more.",
+        "Says that bending breaks the circuit, and cooling closes it again.",
+        "Says that for a hotter setting the strip must bend farther before it lets go."
+      ],
+      "hints": [
+        "What does the strip do when it warms?",
+        "It bends.",
+        "What does that do to the circuit?",
+        "It breaks it, and the iron cools until the strip is straight again."
+      ],
+      "solution": "Hot: it bends and breaks the circuit. Cool: it straightens and closes it.",
+      "day": 4
+    },
+    {
+      "id": "g9-x9-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "A floating slab of ice has a density of 917 kg/m³, and the lake water 1000 kg/m³. The slab is 20 cm thick. How many centimetres of it are above the water?",
+      "answer": {
+        "value": 1.66,
+        "unit": "cm",
+        "tolerance": 0.04
+      },
+      "check": "20*(1-0.917)",
+      "hints": [
+        "The share below the water is the density of the ice ÷ the density of the water.",
+        "0.917 of the thickness is below: 18.3 cm.",
+        "$20 - 18.34$.",
+        "1.7 cm. Swelling by 9% on freezing leaves about a twelfth above the water."
+      ],
+      "solution": "$20 \\times (1 - 0.917) = 1.7$ cm.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x9-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o1",
+      "prompt": "Why does a balloon left in the sun get bigger?",
+      "options": [
+        {
+          "text": "The air in it warms up, and its particles move faster and need more room",
+          "correct": true,
+          "feedback": "Yes: they push the rubber outwards."
+        },
+        {
+          "text": "The particles of the air in it swell up in the heat and fill more space",
+          "feedback": "The particles keep their size.",
+          "misconception": "When a solid warms up, its particles get bigger."
+        },
+        {
+          "text": "The sunlight pushes more air into the balloon through the thin rubber",
+          "feedback": "Nothing goes in. The same air takes up more room."
+        },
+        {
+          "text": "Heat is a kind of gas, and it collects inside the balloon as it warms",
+          "feedback": "Heat is energy, not a substance."
+        }
+      ],
+      "hints": [
+        "Does anything enter the balloon?",
+        "Only energy.",
+        "What does that do to the air's particles?",
+        "They get faster and push the rubber out."
+      ],
+      "solution": "Faster particles push the rubber out: the same air needs more room."
+    },
+    {
+      "id": "g9-x9-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o2",
+      "prompt": "A 50 m steel pipe carries hot water at 85 °C. It was laid at 25 °C. How much longer is it now, in mm? (0.012 mm for each metre and degree)",
+      "answer": {
+        "value": 36,
+        "unit": "mm",
+        "tolerance": 0.02
+      },
+      "check": "0.012*50*60",
+      "hints": [
+        "The change is $85 - 25 = 60$ °C.",
+        "$0.012 \\times 50 \\times 60$.",
+        "36.",
+        "36 mm. A loop in the pipe takes it up."
+      ],
+      "solution": "$0.012 \\times 50 \\times 60 = 36$ mm."
+    },
+    {
+      "id": "g9-x9-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.expansion",
+      "outcome": "o4",
+      "prompt": "A lake is covered with ice. Where is its warmest water, and how warm is it?",
+      "options": [
+        {
+          "text": "At the bottom, at about 4 °C",
+          "correct": true,
+          "feedback": "Yes: that is the densest water, so it lies lowest."
+        },
+        {
+          "text": "At the bottom, at about 0 °C",
+          "feedback": "The bottom has the densest water, and that is water at 4 °C.",
+          "misconception": "The coldest water is always at the bottom of a lake."
+        },
+        {
+          "text": "Just under the ice, at 4 °C",
+          "feedback": "Just under the ice it is at 0 °C, because the ice is melting or freezing there."
+        },
+        {
+          "text": "In the middle, at about 10 °C",
+          "feedback": "All of the lake had to cool to 4 °C before any ice could form."
+        }
+      ],
+      "hints": [
+        "At what temperature is water densest?",
+        "4 °C.",
+        "Where does the densest water lie?",
+        "At the bottom."
+      ],
+      "solution": "Water at 4 °C is the densest, so it lies at the bottom.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              96,
+              300,
+              14
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              20,
+              12,
+              300,
+              84
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "ice",
+            "at": [
+              170,
+              98
+            ],
+            "c": 4
+          },
+          {
+            "text": "? °C",
+            "at": [
+              170,
+              72
+            ],
+            "c": 1
+          },
+          {
+            "text": "? °C",
+            "at": [
+              170,
+              20
+            ],
+            "c": 1
+          },
+          {
+            "icon": "fish",
+            "at": [
+              80,
+              34
+            ],
+            "w": 52,
+            "c": 2
+          },
+          {
+            "text": "air: −10 °C",
+            "at": [
+              170,
+              124
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A frozen lake with ice on top. The temperatures just under the ice and at the bottom are asked for.",
+        "w": 360,
+        "h": 160
+      }
+    },
+    {
+      "id": "g9-x9-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.expansion",
+      "outcome": "o3",
+      "prompt": "At which of these temperatures does 1 kg of water have the smallest volume?",
+      "options": [
+        {
+          "text": "4 °C",
+          "correct": true,
+          "feedback": "Yes: warmer or colder, it takes up more room."
+        },
+        {
+          "text": "0 °C",
+          "feedback": "Between 4 °C and 0 °C water swells.",
+          "misconception": "Water shrinks all the way down to 0 °C, like other liquids."
+        },
+        {
+          "text": "10 °C",
+          "feedback": "From 10 °C it still shrinks when it is cooled."
+        },
+        {
+          "text": "100 °C",
+          "feedback": "Hot water takes up 4% more room than cold water."
+        }
+      ],
+      "hints": [
+        "Where does the curve of volume turn round?",
+        "At 4 °C.",
+        "Is that its lowest or its highest point?",
+        "The lowest."
+      ],
+      "solution": "At 4 °C the volume is smallest and the density greatest."
+    }
+  ],
+  "prediction": {
+    "control": "temp",
+    "setup": "A flask is filled with water at 4 °C, and the water stands a little way up a thin tube. You put the flask in ice and cool the water from 4 °C to 0 °C. It doesn't freeze.",
+    "explain": "The level goes **up**, by about 8 mm. Between 4 °C and 0 °C water does the opposite of other liquids: it swells as it cools. Its molecules begin to line up in the open pattern of ice, which takes more room. Water has its smallest volume, and its greatest density, at 4 °C.",
+    "look": "A flask of water stands in ice, and the water reaches up into a thin tube with a scale in millimetres. The picture cools the water from 12 °C to the temperature you set. The graph shows the level at each temperature; the dot is the water now.",
+    "caption": "From 4 °C down to 0 °C water swells as it cools.",
+    "from": 4,
+    "to": 0,
+    "more": [
+      {
+        "sim": "expansion",
+        "text": "A solid: rails that grow in the sun."
+      },
+      {
+        "sim": "buoyancy",
+        "text": "Why the lighter ice floats."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How much does water swell when it freezes?",
+    "independent": "Volume of water in a straight plastic cylinder or a clear straight-sided cup with a scale: 40, 60, 80, 100 and 120 cm³",
+    "dependent": "Increase in volume when it has frozen, read on the same scale",
+    "controlled": [
+      "The same kind of straight-sided plastic container",
+      "The containers standing level in the freezer",
+      "Frozen right through: leave them overnight"
+    ],
+    "method": [
+      "Take five straight-sided plastic cups. Stick a paper scale on each, and mark it in cm³ by pouring in measured water.",
+      "Pour in 40, 60, 80, 100 and 120 cm³ of water. Read each level at the bottom of its curve.",
+      "Stand the cups level in the freezer overnight.",
+      "Read the level of the ice. If it has a bump, imagine it levelled off.",
+      "Increase = volume of the ice − volume of the water."
+    ],
+    "safety": "Use plastic, never glass: glass cracks. Don't fill any cup more than three quarters full.",
+    "columns": [
+      {
+        "name": "Volume of the water",
+        "unit": "cm³"
+      },
+      {
+        "name": "Increase in volume",
+        "unit": "cm³"
+      }
+    ],
+    "analysis": "Plot the increase against the volume of the water. If water always swells by the same percentage, the points lie on a straight line through the origin. Its gradient times 100 is the percentage. Compare it with 9%.",
+    "sample": [
+      [
+        40,
+        3.5
+      ],
+      [
+        60,
+        5.5
+      ],
+      [
+        80,
+        7.0
+      ],
+      [
+        100,
+        9.0
+      ],
+      [
+        120,
+        11.0
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        150
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "box": [
+            36,
+            12,
+            54,
+            28
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            36,
+            12,
+            54,
+            30
+          ],
+          "c": 2,
+          "fill": false,
+          "dash": true
+        },
+        {
+          "line": [
+            [
+              36,
+              92
+            ],
+            [
+              36,
+              12
+            ],
+            [
+              90,
+              12
+            ],
+            [
+              90,
+              92
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "box": [
+            132,
+            12,
+            54,
+            42
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            132,
+            12,
+            54,
+            46
+          ],
+          "c": 2,
+          "fill": false,
+          "dash": true
+        },
+        {
+          "line": [
+            [
+              132,
+              92
+            ],
+            [
+              132,
+              12
+            ],
+            [
+              186,
+              12
+            ],
+            [
+              186,
+              92
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "box": [
+            228,
+            12,
+            54,
+            56
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "box": [
+            228,
+            12,
+            54,
+            61
+          ],
+          "c": 2,
+          "fill": false,
+          "dash": true
+        },
+        {
+          "line": [
+            [
+              228,
+              92
+            ],
+            [
+              228,
+              12
+            ],
+            [
+              282,
+              12
+            ],
+            [
+              282,
+              92
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "text": "water",
+          "at": [
+            63,
+            104
+          ],
+          "c": 1
+        },
+        {
+          "text": "ice next morning",
+          "at": [
+            176,
+            104
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              196,
+              100
+            ],
+            [
+              184,
+              60
+            ]
+          ],
+          "c": 2,
+          "w": 1.5
+        },
+        {
+          "icon": "icecube",
+          "at": [
+            300,
+            104
+          ],
+          "w": 30,
+          "c": 1
+        },
+        {
+          "text": "freezer overnight",
+          "at": [
+            270,
+            138
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "Three straight plastic cups with different amounts of water. Dashed boxes show how far the ice reaches the next morning: a little higher than the water.",
+      "w": 360,
+      "h": 170
+    }
+  },
+  "vocabulary": [
+    [
+      "Expansion",
+      "Growing in size when warmed."
+    ],
+    [
+      "Contraction",
+      "Getting smaller when cooled."
+    ],
+    [
+      "Bimetallic strip",
+      "Two metals joined back to back, which bend when they are heated."
+    ],
+    [
+      "Anomalous expansion",
+      "Water's odd behaviour: it expands when it is cooled from 4 °C to 0 °C."
+    ],
+    [
+      "Hope's experiment",
+      "A jar of water cooled at the middle, which shows that water is densest at 4 °C."
+    ],
+    [
+      "Density",
+      "Mass ÷ volume: greatest when the same mass has its smallest volume."
+    ]
+  ],
+  "judge": {
+    "situation": "Two friends talk about what would happen if water behaved like other liquids, and ice were denser than water.",
+    "a": "Dev: “Nothing much. Lakes would freeze at the bottom instead of the top, and the fish would live above the ice.”",
+    "b": "Lina: “It would be a disaster. Ice would form at the bottom, with no lid on top, so the lake would go on cooling until it was frozen solid.”",
+    "better": "b",
+    "why": "Lina is right. The floating ice is a lid that keeps the cold air away from the water. Without it, cooled water would keep sinking and the ice would grow from the bottom up. Shallow lakes would freeze solid, and in summer the ice at the bottom would hardly melt.",
+    "misconception": "The coldest water is always at the bottom of a lake."
+  },
+  "puzzle": {
+    "question": "A steel ring has a gap cut out of it, so that it looks like the letter C. You heat the whole ring evenly. Does the gap get wider, narrower, or stay the same? And a round hole in a hot metal plate: does it get bigger or smaller?",
+    "approach": "Everything grows in proportion, as if you looked at it through a magnifying glass: the ring, its thickness **and the gap**. So the gap gets wider. To see it, imagine the missing piece still in place, made of the same steel. It would grow, and the gap is exactly where it would be. The hole in the plate gets bigger for the same reason. That is how an iron rim is fitted on a wooden cartwheel: heated, it slips on; as it cools, it grips.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        140
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              136.1,
+              93.5
+            ],
+            [
+              132.5,
+              99.4
+            ],
+            [
+              128.0,
+              104.7
+            ],
+            [
+              122.8,
+              109.4
+            ],
+            [
+              117.0,
+              113.3
+            ],
+            [
+              110.7,
+              116.4
+            ],
+            [
+              104.1,
+              118.5
+            ],
+            [
+              97.2,
+              119.7
+            ],
+            [
+              90.3,
+              120.0
+            ],
+            [
+              83.3,
+              119.2
+            ],
+            [
+              76.5,
+              117.6
+            ],
+            [
+              70.1,
+              114.9
+            ],
+            [
+              64.0,
+              111.5
+            ],
+            [
+              58.5,
+              107.2
+            ],
+            [
+              53.7,
+              102.1
+            ],
+            [
+              49.6,
+              96.5
+            ],
+            [
+              46.3,
+              90.3
+            ],
+            [
+              43.9,
+              83.8
+            ],
+            [
+              42.5,
+              77.0
+            ],
+            [
+              42.0,
+              70.0
+            ],
+            [
+              42.5,
+              63.0
+            ],
+            [
+              43.9,
+              56.2
+            ],
+            [
+              46.3,
+              49.7
+            ],
+            [
+              49.6,
+              43.5
+            ],
+            [
+              53.7,
+              37.9
+            ],
+            [
+              58.5,
+              32.8
+            ],
+            [
+              64.0,
+              28.5
+            ],
+            [
+              70.1,
+              25.1
+            ],
+            [
+              76.5,
+              22.4
+            ],
+            [
+              83.3,
+              20.8
+            ],
+            [
+              90.3,
+              20.0
+            ],
+            [
+              97.2,
+              20.3
+            ],
+            [
+              104.1,
+              21.5
+            ],
+            [
+              110.7,
+              23.6
+            ],
+            [
+              117.0,
+              26.7
+            ],
+            [
+              122.8,
+              30.6
+            ],
+            [
+              128.0,
+              35.3
+            ],
+            [
+              132.5,
+              40.6
+            ],
+            [
+              136.1,
+              46.5
+            ]
+          ],
+          "c": 4,
+          "w": 12
+        },
+        {
+          "text": "gap?",
+          "at": [
+            158,
+            66
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "box": [
+            226,
+            20,
+            100,
+            100
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            276,
+            70,
+            22
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "hole?",
+          "at": [
+            276,
+            66
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A steel ring with a gap, like the letter C, and a metal plate with a round hole. Both are heated.",
+      "w": 360,
+      "h": 160
+    }
+  },
+  "talk": {
+    "ask": "Why does a lake freeze from the top?",
+    "listen": "Water is densest at 4 °C, so that water sinks. Colder water is lighter, stays on top and freezes there."
+  },
+  "toolkit": {
+    "skill": "Reading instruments",
+    "text": "Bring your eye level with the surface. For water, read the bottom of its curve. For ice with a bump, imagine the bump spread flat, and say that this reading is less certain. Work out first what one small mark on your scale is worth."
+  }
+}

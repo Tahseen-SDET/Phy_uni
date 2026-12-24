@@ -12,8 +12,9 @@ const BASE = {
   // fps units (A1): foot, inch, yard, mile, pound and miles per hour.
   ft: [0.3048, D(1)], foot: [0.3048, D(1)], feet: [0.3048, D(1)], inch: [0.0254, D(1)], inches: [0.0254, D(1)], yd: [0.9144, D(1)],
   mile: [1609.344, D(1)], miles: [1609.344, D(1)], lb: [0.45359237, D(0, 1)], lbs: [0.45359237, D(0, 1)], mph: [0.44704, D(1, 0, -1)],
-  '°': [Math.PI / 180, D()], deg: [Math.PI / 180, D()], rad: [1, D()], '%': [0.01, D()],
-  '°C': [1, D(0, 0, 0, 0, 1), 273.15], degC: [1, D(0, 0, 0, 0, 1), 273.15]
+  '°': [Math.PI / 180, D()], deg: [Math.PI / 180, D()], rad: [1, D()], '%': [0.01, D()], ppm: [1e-6, D()],
+  '°C': [1, D(0, 0, 0, 0, 1), 273.15], degC: [1, D(0, 0, 0, 0, 1), 273.15],
+  '°F': [5 / 9, D(0, 0, 0, 0, 1), 459.67], degF: [5 / 9, D(0, 0, 0, 0, 1), 459.67]   // a kelvin is 9/5 of a Fahrenheit degree (X8)
 };
 const PREFIX = { p: 1e-12, n: 1e-9, µ: 1e-6, u: 1e-6, μ: 1e-6, m: 1e-3, c: 1e-2, h: 1e2, k: 1e3, M: 1e6, G: 1e9 };
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
@@ -36,6 +37,7 @@ export function parseUnit(str) {
   s = s.trim();
   if (!s) return { factor: 1, dims: D(), offset: 0 };
   if (s === '°C' || s === 'degC') return { factor: 1, dims: D(0, 0, 0, 0, 1), offset: 273.15 };
+  if (s === '°F' || s === 'degF') return { factor: 5 / 9, dims: D(0, 0, 0, 0, 1), offset: 459.67 };
   let factor = 1, dims = D(), sign = 1;
   const parts = s.split(/(\/)/);
   for (const part of parts) {

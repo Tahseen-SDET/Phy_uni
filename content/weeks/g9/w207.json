@@ -1,0 +1,3096 @@
+{
+  "id": "g9-x7",
+  "year": "g9",
+  "week": 207,
+  "title": "Particles, temperature and gases",
+  "unit": "Thermal physics",
+  "code": "X7",
+  "sim": "piston",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a physics teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "th.gas"
+  ],
+  "prerequisites": [
+    "th.particles",
+    "th.temperature"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can use the particle model to explain solids, liquids and gases, and what Brownian motion shows."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain the pressure of a gas by its particles hitting the walls."
+    },
+    {
+      "id": "o3",
+      "text": "I can use $pV$ = constant for a fixed amount of gas at a steady temperature."
+    },
+    {
+      "id": "o4",
+      "text": "I can change between °C and kelvin, and say what temperature means for the particles."
+    }
+  ],
+  "hook": {
+    "question": "Pull the plunger of a syringe (no needle) half-way out, and close the hole tightly with your finger. Push the plunger in. It goes in a little, gets harder and harder, and springs back when you let go. What is pushing back?",
+    "reveal": "The air inside. It is made of tiny particles that fly about at around 500 m/s and hit the plunger billions of times every second. Each hit is a tiny push. When you squeeze the air, the particles have less room, so they hit the plunger more often and push harder. Nothing has touched the end of the syringe, and the particles haven't been squashed. There is just less empty space between them.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        350,
+        130
+      ],
+      "items": [
+        {
+          "box": [
+            70,
+            72,
+            104,
+            34
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              220,
+              70
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              70,
+              108
+            ],
+            [
+              220,
+              108
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              56,
+              89
+            ],
+            [
+              70,
+              89
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "box": [
+            174,
+            72,
+            8,
+            34
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              182,
+              89
+            ],
+            [
+              254,
+              89
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              254,
+              70
+            ],
+            [
+              254,
+              108
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "icon": "hand",
+          "at": [
+            34,
+            66
+          ],
+          "w": 44,
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              300,
+              89
+            ],
+            [
+              262,
+              89
+            ]
+          ],
+          "c": 2,
+          "w": 5
+        },
+        {
+          "text": "push",
+          "at": [
+            300,
+            104
+          ],
+          "c": 2
+        },
+        {
+          "text": "air",
+          "at": [
+            122,
+            84
+          ],
+          "c": 1
+        },
+        {
+          "box": [
+            70,
+            10,
+            42,
+            34
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              220,
+              8
+            ],
+            [
+              70,
+              8
+            ],
+            [
+              70,
+              46
+            ],
+            [
+              220,
+              46
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              56,
+              27
+            ],
+            [
+              70,
+              27
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "box": [
+            112,
+            10,
+            8,
+            34
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              120,
+              27
+            ],
+            [
+              254,
+              27
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              254,
+              8
+            ],
+            [
+              254,
+              46
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "text": "it springs back",
+          "at": [
+            296,
+            52
+          ],
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              262,
+              38
+            ],
+            [
+              306,
+              38
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        }
+      ],
+      "alt": "A syringe with a finger over its closed end. First the air fills most of it. Then the plunger is pushed in and the air has much less room; an arrow shows that the plunger springs back.",
+      "w": 370,
+      "h": 150
+    }
+  },
+  "coreIdea": "All matter is made of particles that never stop moving. In a gas they are far apart and fly about at random. Their **temperature** tells you how energetic they are: hotter means faster. A gas presses on its container because its particles keep hitting the walls. In half the space they hit twice as often, so the pressure doubles: $pV$ stays the same at a steady temperature. Cool a gas and its particles slow down. At **absolute zero**, −273 °C or 0 K, they have the least energy they can have.",
+  "explanation": [
+    "Particles in a solid shake in their places, in a liquid they slide past each other, and in a gas they fly about far apart.",
+    "Brownian motion: fast molecules, too small to see, knock a visible speck about at random.",
+    "Hotter means faster particles. Absolute zero is −273 °C, or 0 K. Kelvin = °C + 273.",
+    "Gas pressure comes from particles hitting the walls. Less room: more hits. Hotter: harder hits, and more of them.",
+    "For a fixed amount of gas at a steady temperature, $pV$ stays the same."
+  ],
+  "keyEquations": [
+    {
+      "tex": "p_1V_1 = p_2V_2",
+      "meaning": "A fixed amount of gas at a steady temperature: pressure × volume before = after."
+    },
+    {
+      "tex": "T = \\theta + 273",
+      "meaning": "Temperature in kelvin from the temperature $\\theta$ in °C."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Squeezing a gas makes its particles smaller, or pushes them against each other.",
+      "whyWrong": "The particles stay the same size, and even in a squeezed gas they are far apart. There is only less empty space between them, so they hit the walls more often."
+    },
+    {
+      "id": "m2",
+      "claim": "Squeezing a gas at a steady temperature makes its particles faster.",
+      "whyWrong": "Speed goes with temperature. At a steady temperature the particles are as fast as before. They hit the walls more often because the walls are nearer."
+    },
+    {
+      "id": "m3",
+      "claim": "20 °C is twice as hot as 10 °C.",
+      "whyWrong": "The Celsius scale has its zero at the melting point of ice, not at no energy. On the kelvin scale 10 °C is 283 K and 20 °C is 293 K: only 4% more."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Three ways to pack the same particles",
+      "text": "Ice, water and steam are made of exactly the same particles. In a **solid** they are packed in a regular pattern, held in their places, and can only shake. In a **liquid** they still touch, but they can slide past each other, so a liquid flows and takes the shape of its cup. In a **gas** they are far apart, about ten times their own size, and fly in straight lines until they hit something. So a gas fills any container, and it can be squeezed, because most of it is empty space. Solids and liquids can't: their particles already touch.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          128
+        ],
+        "items": [
+          {
+            "box": [
+              6,
+              30,
+              88,
+              88
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "box": [
+              126,
+              30,
+              88,
+              88
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "box": [
+              246,
+              30,
+              88,
+              88
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "circle": [
+              18,
+              42,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              18,
+              55,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              18,
+              68,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              18,
+              81,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              31,
+              42,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              31,
+              55,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              31,
+              68,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              31,
+              81,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              44,
+              42,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              44,
+              55,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              44,
+              68,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              44,
+              81,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              57,
+              42,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              57,
+              55,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              57,
+              68,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              57,
+              81,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              70,
+              42,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              70,
+              55,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              70,
+              68,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              70,
+              81,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              83,
+              42,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              83,
+              55,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              83,
+              68,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              83,
+              81,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              137,
+              41,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              150,
+              43,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              163,
+              40,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              175,
+              45,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              188,
+              41,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              201,
+              44,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              140,
+              55,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              155,
+              56,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              169,
+              57,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              183,
+              56,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              197,
+              58,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              136,
+              68,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              149,
+              70,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              164,
+              70,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              178,
+              71,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              191,
+              72,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              204,
+              70,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              262,
+              98,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              300,
+              106,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              324,
+              80,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              278,
+              72,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              310,
+              48,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              258,
+              44,
+              5
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "solid",
+            "at": [
+              50,
+              10
+            ],
+            "c": 4
+          },
+          {
+            "text": "liquid",
+            "at": [
+              170,
+              10
+            ],
+            "c": 4
+          },
+          {
+            "text": "gas",
+            "at": [
+              290,
+              10
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Three boxes of particles. In the solid they are packed in neat rows, in the liquid they touch but lie in disorder, and in the gas a few are scattered far apart.",
+        "w": 360,
+        "h": 148
+      }
+    },
+    {
+      "heading": "Smoke that dances",
+      "text": "Look at smoke in still air through a microscope. Each speck jerks about in a random zigzag and never comes to rest. This is **Brownian motion**. The speck is thousands of times bigger than an air molecule, so what could push it? Fast molecules hit it from every side. At any instant a few more hit one side than the other, and the speck is knocked that way. A moment later it is another side's turn. You see the speck, not the molecules, but its dance is the evidence that they are there and always moving.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "circle": [
+              170,
+              74,
+              13
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                60,
+                40
+              ],
+              [
+                96,
+                92
+              ],
+              [
+                120,
+                60
+              ],
+              [
+                146,
+                110
+              ],
+              [
+                158,
+                84
+              ]
+            ],
+            "c": 2,
+            "w": 2
+          },
+          {
+            "circle": [
+              40,
+              110,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                40,
+                110
+              ],
+              [
+                58,
+                102
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              110,
+              132,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                110,
+                132
+              ],
+              [
+                116,
+                114
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              214,
+              130,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                214,
+                130
+              ],
+              [
+                194,
+                110
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              250,
+              80,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                250,
+                80
+              ],
+              [
+                226,
+                78
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              226,
+              26,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                226,
+                26
+              ],
+              [
+                208,
+                44
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              150,
+              20,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                150,
+                20
+              ],
+              [
+                154,
+                42
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              290,
+              116,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                290,
+                116
+              ],
+              [
+                274,
+                126
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              300,
+              34,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                300,
+                34
+              ],
+              [
+                314,
+                46
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "circle": [
+              60,
+              6,
+              4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "arrow": [
+              [
+                60,
+                6
+              ],
+              [
+                74,
+                16
+              ]
+            ],
+            "c": 1,
+            "w": 1.8
+          },
+          {
+            "text": "smoke speck",
+            "at": [
+              196,
+              98
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "its path so far",
+            "at": [
+              6,
+              24
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "air molecules",
+            "at": [
+              250,
+              142
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "A large smoke speck with a zigzag line behind it. Small air molecules with arrows move in all directions around it, and some are about to hit it.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "heading": "What a temperature means",
+      "text": "Warm something up and its particles move faster: their average kinetic energy goes up. Cool it and they slow down. There is a limit. At **−273 °C** the particles have the least energy they can have, so nothing can be colder. This is **absolute zero**. The **kelvin** scale starts there: 0 K = −273 °C, and each kelvin is as big a step as a degree Celsius. So $T$ in kelvin = temperature in °C + 273. Ice melts at 273 K and water boils at 373 K. There are no negative kelvins.",
+      "explore": {
+        "params": [
+          {
+            "id": "t",
+            "label": "Temperature of the air",
+            "min": -273,
+            "max": 327,
+            "step": 25,
+            "value": 27,
+            "unit": "°C"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 600,
+            "label": "temperature (K)",
+            "step": 100
+          },
+          "y": {
+            "min": 0,
+            "max": 800,
+            "label": "typical speed (m/s)",
+            "step": 200
+          },
+          "items": [
+            {
+              "curve": "28.87*sqrt(x)",
+              "c": 1,
+              "w": 3
+            },
+            {
+              "line": [
+                [
+                  "=t+273",
+                  0
+                ],
+                [
+                  "=t+273",
+                  "=28.87*sqrt(t+273)"
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "dot": [
+                "=t+273",
+                "=28.87*sqrt(t+273)"
+              ],
+              "c": 2
+            },
+            {
+              "line": [
+                [
+                  273,
+                  0
+                ],
+                [
+                  273,
+                  477
+                ]
+              ],
+              "c": 3,
+              "w": 1.4,
+              "dash": true
+            },
+            {
+              "text": "ice melts",
+              "at": [
+                262,
+                60
+              ],
+              "c": 3,
+              "anchor": "end"
+            }
+          ],
+          "alt": "A graph of the typical speed of air molecules against the temperature in kelvin. It starts at zero at absolute zero, rises steeply and then more gently, to 500 metres per second at 300 kelvin and 707 at 600 kelvin.",
+          "w": 350,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Temperature",
+            "expr": "t+273",
+            "unit": "K"
+          },
+          {
+            "label": "Typical speed of an air molecule",
+            "expr": "28.87*sqrt(t+273)",
+            "unit": "m/s"
+          }
+        ],
+        "title": "How fast is the air?",
+        "text": "Find the speed of the air molecules in your room. How cold must it be for them to have half that speed?"
+      }
+    },
+    {
+      "heading": "A storm of tiny hits",
+      "text": "Your room holds about $10^{27}$ molecules, and they hit every surface all the time. One hit does nothing you could notice. But every square centimetre is hit about $10^{23}$ times a second, and together the hits make a steady push: the **pressure** of the gas. Two things make it bigger. Give the same particles less room and they hit the walls **more often**. Make the gas hotter and they hit **harder and more often**. That is why a sealed can must never be heated: its volume can't grow, so its pressure does."
+    },
+    {
+      "heading": "Squeeze it: pressure times volume",
+      "text": "Keep the temperature steady and squeeze a gas into half its volume. The particles are as fast as before, but twice as crowded, so they hit each square centimetre twice as often. The pressure doubles. In a third of the volume it is three times as big. Multiply the two and you always get the same number: $pV$ = constant, or $p_1V_1 = p_2V_2$. The graph of pressure against volume is a curve that never touches the axes. Take care to push slowly: a quick squeeze also warms the gas.",
+      "explore": {
+        "params": [
+          {
+            "id": "V",
+            "label": "Volume of the gas",
+            "min": 10,
+            "max": 60,
+            "step": 5,
+            "value": 40,
+            "unit": "cm³"
+          }
+        ],
+        "figure": {
+          "type": "plot",
+          "x": {
+            "min": 0,
+            "max": 60,
+            "label": "volume (cm³)",
+            "step": 10
+          },
+          "y": {
+            "min": 0,
+            "max": 600,
+            "label": "pressure (kPa)",
+            "step": 100
+          },
+          "items": [
+            {
+              "curve": "6000/x",
+              "c": 1,
+              "w": 3,
+              "from": 10
+            },
+            {
+              "line": [
+                [
+                  0,
+                  "=6000/V"
+                ],
+                [
+                  "=V",
+                  "=6000/V"
+                ],
+                [
+                  "=V",
+                  0
+                ]
+              ],
+              "c": 4,
+              "dash": true
+            },
+            {
+              "dot": [
+                "=V",
+                "=6000/V"
+              ],
+              "c": 2
+            }
+          ],
+          "alt": "A graph of pressure against volume for a fixed amount of gas at a steady temperature: a curve that falls steeply at first and then levels off. Pressure times volume is 6000 everywhere on it.",
+          "w": 350,
+          "h": 200
+        },
+        "readout": [
+          {
+            "label": "Pressure",
+            "expr": "6000/V",
+            "unit": "kPa"
+          },
+          {
+            "label": "Pressure × volume",
+            "expr": "6000/V*V"
+          }
+        ],
+        "title": "The curve of a squeezed gas",
+        "text": "Start at 60 cm³ and halve the volume. Then halve it again. What does the pressure do each time?"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Into kelvin and back",
+      "situation": "A winter night in Dras, in Ladakh, can reach −45 °C. Liquid nitrogen boils at 77 K. Write the first in kelvin and the second in °C. Which is colder, and by how much?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Kelvin = °C + 273, so °C = kelvin − 273."
+        },
+        {
+          "kind": "solve",
+          "text": "Dras: $-45 + 273 = 228$ K. Nitrogen: $77 - 273 = -196$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "Difference: $228 - 77 = 151$ K, which is the same as 151 °C."
+        },
+        {
+          "kind": "check",
+          "text": "On either scale the nitrogen is 151 degrees colder. A step of one kelvin is a step of one degree Celsius."
+        }
+      ],
+      "answer": "228 K and −196 °C; the nitrogen is 151 degrees colder",
+      "commonSlip": "Subtracting 273 when you should add it. A temperature in kelvin is always the bigger number, and never negative."
+    },
+    {
+      "title": "The bicycle pump",
+      "situation": "A pump holds 90 cm³ of air at 100 kPa. You close the valve with your thumb and slowly push the handle until the air has only 30 cm³. What is its pressure?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The same air at a steady temperature: $p_1V_1 = p_2V_2$."
+        },
+        {
+          "kind": "draw",
+          "text": "Sketch it before and after.",
+          "figure": {
+            "type": "diagram",
+            "view": [
+              0,
+              0,
+              340,
+              120
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    200,
+                    106
+                  ],
+                  [
+                    18,
+                    106
+                  ],
+                  [
+                    18,
+                    66
+                  ],
+                  [
+                    200,
+                    66
+                  ]
+                ],
+                "c": 4,
+                "w": 3
+              },
+              {
+                "box": [
+                  20,
+                  68,
+                  150,
+                  36
+                ],
+                "c": 1,
+                "fill": true
+              },
+              {
+                "box": [
+                  170,
+                  66,
+                  9,
+                  40
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    179,
+                    86
+                  ],
+                  [
+                    230,
+                    86
+                  ]
+                ],
+                "c": 4,
+                "w": 4
+              },
+              {
+                "text": "90 cm³ at 100 kPa",
+                "at": [
+                  96,
+                  80
+                ],
+                "c": 1
+              },
+              {
+                "line": [
+                  [
+                    200,
+                    50
+                  ],
+                  [
+                    18,
+                    50
+                  ],
+                  [
+                    18,
+                    10
+                  ],
+                  [
+                    200,
+                    10
+                  ]
+                ],
+                "c": 4,
+                "w": 3
+              },
+              {
+                "box": [
+                  20,
+                  12,
+                  50,
+                  36
+                ],
+                "c": 2,
+                "fill": true
+              },
+              {
+                "box": [
+                  70,
+                  10,
+                  9,
+                  40
+                ],
+                "c": 4,
+                "fill": true
+              },
+              {
+                "line": [
+                  [
+                    79,
+                    30
+                  ],
+                  [
+                    130,
+                    30
+                  ]
+                ],
+                "c": 4,
+                "w": 4
+              },
+              {
+                "text": "30 cm³ at ?",
+                "at": [
+                  246,
+                  24
+                ],
+                "c": 2
+              }
+            ],
+            "alt": "Before: a cylinder with 90 cubic centimetres of air at 100 kilopascals behind a piston. After: the piston is pushed in and only 30 cubic centimetres are left.",
+            "w": 360,
+            "h": 140
+          }
+        },
+        {
+          "kind": "solve",
+          "text": "$p_2 = \\dfrac{p_1V_1}{V_2} = \\dfrac{100 \\times 90}{30} = 300$ kPa."
+        },
+        {
+          "kind": "check",
+          "text": "A third of the volume, three times the pressure. Your thumb feels it: 200 kPa more than the air outside."
+        }
+      ],
+      "answer": "300 kPa",
+      "commonSlip": "Turning the fraction upside down. Less room must give more pressure."
+    },
+    {
+      "title": "The bubble that grows",
+      "situation": "A diver 30 m down, where the pressure is 400 kPa, lets out a bubble of 2.0 cm³. How big is it when it reaches the surface, where the pressure is 100 kPa? (The water is equally warm all the way.)",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The bubble's air is a fixed amount at a steady temperature, so $pV$ stays the same."
+        },
+        {
+          "kind": "choose",
+          "text": "$p_1 = 400$ kPa, $V_1 = 2.0$ cm³, $p_2 = 100$ kPa."
+        },
+        {
+          "kind": "solve",
+          "text": "$V_2 = \\dfrac{400 \\times 2.0}{100} = 8.0$ cm³."
+        },
+        {
+          "kind": "check",
+          "text": "A quarter of the pressure, four times the volume. A diver must never hold her breath on the way up, for the same reason."
+        }
+      ],
+      "answer": "8.0 cm³",
+      "commonSlip": "Expecting the bubble to shrink. The water presses on it less and less as it rises."
+    },
+    {
+      "title": "How many balloons?",
+      "situation": "A steel cylinder holds 10 litres of helium at 15 000 kPa. How many litres would this helium fill at 100 kPa? How many balloons of 5.0 litres is that? (10 litres always stay in the cylinder.)",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the volume of all the helium at 100 kPa. Then take away what stays in the cylinder, and divide."
+        },
+        {
+          "kind": "solve",
+          "text": "$V_2 = \\dfrac{15\\,000 \\times 10}{100} = 1500$ litres."
+        },
+        {
+          "kind": "solve",
+          "text": "The last 10 litres stay behind: $1500 - 10 = 1490$ litres can go into balloons."
+        },
+        {
+          "kind": "check",
+          "text": "$1490/5.0 = 298$ balloons. A real seller gets fewer, because a balloon's rubber squeezes the helium a little above 100 kPa."
+        }
+      ],
+      "answer": "1500 litres; 298 balloons",
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "g9-x7-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.gas",
+          "outcome": "o3",
+          "prompt": "Now work out how many balloons of 5.0 litres can be filled.",
+          "answer": {
+            "value": 298,
+            "unit": "",
+            "tolerance": 0.02
+          },
+          "check": "1490/5",
+          "hints": [
+            "1490 litres can go into balloons.",
+            "Each balloon takes 5.0 litres.",
+            "$1490/5.0$.",
+            "298 balloons."
+          ],
+          "solution": "$1490/5.0 = 298$ balloons."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "g9-x7-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "A summer afternoon in Jaisalmer reaches 47 °C. What is that in kelvin?",
+      "answer": {
+        "value": 320,
+        "unit": "K",
+        "tolerance": 0.002
+      },
+      "check": "47+273",
+      "hints": [
+        "The kelvin scale starts at −273 °C.",
+        "Kelvin = °C + 273.",
+        "$47 + 273$.",
+        "320 K."
+      ],
+      "solution": "$47 + 273 = 320$ K.",
+      "day": 1
+    },
+    {
+      "id": "g9-x7-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "Oxygen turns into a liquid at 90 K. What is that in °C?",
+      "answer": {
+        "value": -183,
+        "unit": "°C",
+        "tolerance": 0.003
+      },
+      "check": "90-273",
+      "hints": [
+        "°C = kelvin − 273.",
+        "$90 - 273$.",
+        "The answer is negative.",
+        "−183 °C."
+      ],
+      "solution": "$90 - 273 = -183$ °C.",
+      "day": 1
+    },
+    {
+      "id": "g9-x7-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o1",
+      "prompt": "You can squeeze the air in a syringe, but not water. Why?",
+      "options": [
+        {
+          "text": "The particles of air are far apart, and those of water touch",
+          "correct": true,
+          "feedback": "Yes: in a gas there is a lot of empty space to take away."
+        },
+        {
+          "text": "The particles of air are soft, and those of water are hard",
+          "feedback": "Particles don't squash. It is the space between them that changes.",
+          "misconception": "Squeezing a gas makes its particles smaller, or pushes them against each other."
+        },
+        {
+          "text": "The particles of water don't move, so they can't get closer",
+          "feedback": "They do move, sliding past one another, but they already touch."
+        },
+        {
+          "text": "Air has no particles in it, so there is nothing to stop you",
+          "feedback": "Air is made of particles. If it weren't, nothing would push back."
+        }
+      ],
+      "hints": [
+        "What is between the particles of a gas?",
+        "Empty space, a lot of it.",
+        "And in a liquid?",
+        "Hardly any: the particles touch, so they can't be pushed closer."
+      ],
+      "solution": "A gas is mostly empty space; in a liquid the particles already touch.",
+      "day": 1
+    },
+    {
+      "id": "g9-x7-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o1",
+      "prompt": "Water that boils away takes up about 1700 times more room as steam. Because $12 \\times 12 \\times 12 = 1728$, about how many times farther apart are the particles in steam than in water?",
+      "answer": {
+        "value": 12,
+        "unit": "",
+        "tolerance": 0.05
+      },
+      "check": "12",
+      "hints": [
+        "Spread particles 2 times farther apart in all three directions, and they need $2 \\times 2 \\times 2 = 8$ times the room.",
+        "Which number multiplied by itself three times gives about 1700?",
+        "The question gives it.",
+        "About 12 times."
+      ],
+      "solution": "$12^3 = 1728 \\approx 1700$, so about 12 times farther apart.",
+      "day": 1
+    },
+    {
+      "id": "g9-x7-p5",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "Air molecules move at about 500 m/s. If one hit nothing on the way, how long would it take to cross your classroom?",
+      "answer": {
+        "value": 0.016,
+        "unit": "s",
+        "factor": 2.5
+      },
+      "hints": [
+        "Guess the length of a classroom.",
+        "About 8 m.",
+        "Time = distance ÷ speed.",
+        "$8/500 \\approx 0.016$ s. In fact it hits others billions of times a second, so a smell takes minutes to spread."
+      ],
+      "solution": "$8/500 = 0.016$ s. Anything from 0.01 to 0.03 s is sensible.",
+      "day": 1
+    },
+    {
+      "id": "g9-x7-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o1",
+      "prompt": "Through a microscope you see specks of smoke in still air jerk about at random. Explain what this tells you about the air.",
+      "model": "The air is made of molecules that are too small to see and move fast in all directions. They hit each speck all the time from every side. At any moment slightly more hit one side than the other, so the speck is knocked that way, and a moment later another way. The random jerks of the speck show that the molecules are there and that they move at random and never stop.",
+      "rubric": [
+        "Says that air is made of particles too small to see.",
+        "Says that they move fast and at random.",
+        "Says that they hit the speck unevenly from different sides.",
+        "Links the uneven hits to the random change of direction."
+      ],
+      "hints": [
+        "The air is still, so is a draught pushing the specks?",
+        "No. What else could hit them?",
+        "Air molecules, from every side.",
+        "The hits don't balance exactly at each moment, so the speck jerks about."
+      ],
+      "solution": "Invisible fast molecules hit the specks unevenly from all sides.",
+      "day": 1
+    },
+    {
+      "id": "g9-x7-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "A gas is warmed from 27 °C to 87 °C. By how many percent does its temperature rise on the kelvin scale?",
+      "answer": {
+        "value": 20,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "60/300*100",
+      "hints": [
+        "Change both into kelvin first.",
+        "300 K and 360 K.",
+        "The rise is 60 K out of 300 K.",
+        "20%. On the Celsius scale the number more than triples, but that means nothing."
+      ],
+      "solution": "$(360 - 300)/300 = 0.20$, or 20%.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "g9-x7-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "A sealed syringe holds 40 cm³ of air at 100 kPa. You push the plunger slowly until 20 cm³ are left. What is the pressure?",
+      "answer": {
+        "value": 200,
+        "unit": "kPa",
+        "tolerance": 0.02
+      },
+      "check": "100*40/20",
+      "hints": [
+        "$p_1V_1 = p_2V_2$.",
+        "$100 \\times 40 = p_2 \\times 20$.",
+        "$4000/20$.",
+        "200 kPa: half the volume, twice the pressure."
+      ],
+      "solution": "$p_2 = 100 \\times 40/20 = 200$ kPa.",
+      "day": 2
+    },
+    {
+      "id": "g9-x7-p9",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o2",
+      "prompt": "You slowly halve the volume of a gas, and its temperature stays the same. Why does its pressure double?",
+      "options": [
+        {
+          "text": "The particles hit each part of the wall twice as often",
+          "correct": true,
+          "feedback": "Yes: they are as fast as before, but twice as crowded."
+        },
+        {
+          "text": "The particles move twice as fast in the smaller space",
+          "feedback": "Their speed depends on the temperature, which hasn't changed.",
+          "misconception": "Squeezing a gas at a steady temperature makes its particles faster."
+        },
+        {
+          "text": "The particles are squashed to half of their size",
+          "feedback": "Particles don't shrink. The empty space between them does.",
+          "misconception": "Squeezing a gas makes its particles smaller, or pushes them against each other."
+        },
+        {
+          "text": "There are twice as many particles in the container",
+          "feedback": "It is sealed: the number is the same. They are only closer together."
+        }
+      ],
+      "hints": [
+        "Did the temperature change?",
+        "No, so the speed didn't either.",
+        "How crowded are the particles now?",
+        "Twice as crowded, so the walls are hit twice as often."
+      ],
+      "solution": "Same speed, half the room: twice as many hits on each part of the wall.",
+      "day": 2
+    },
+    {
+      "id": "g9-x7-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "A weather balloon holds 3.0 m³ of helium on the ground, where the pressure is 100 kPa. It rises to where the pressure is 40 kPa. If the temperature stayed the same, what would its volume be?",
+      "answer": {
+        "value": 7.5,
+        "unit": "m^3",
+        "tolerance": 0.02
+      },
+      "check": "100*3/40",
+      "hints": [
+        "The amount of helium is fixed.",
+        "$p_1V_1 = p_2V_2$.",
+        "$V_2 = 100 \\times 3.0/40$.",
+        "7.5 m³. That is why weather balloons are launched only part full."
+      ],
+      "solution": "$V_2 = 100 \\times 3.0/40 = 7.5$ m³.",
+      "day": 2
+    },
+    {
+      "id": "g9-x7-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o2",
+      "prompt": "A sealed metal can of air stands in the sunshine and gets hot. Its volume can't change. Why does the pressure inside rise?",
+      "options": [
+        {
+          "text": "The particles hit the walls harder, and also more often",
+          "correct": true,
+          "feedback": "Yes: hotter means faster, and that does both."
+        },
+        {
+          "text": "The particles get bigger, so they press on the walls",
+          "feedback": "Particles don't grow when they are heated.",
+          "misconception": "Squeezing a gas makes its particles smaller, or pushes them against each other."
+        },
+        {
+          "text": "More particles form inside the can when it gets hot",
+          "feedback": "The can is sealed, so the number stays the same."
+        },
+        {
+          "text": "Hot air is lighter, so it pushes upwards on the lid",
+          "feedback": "The gas presses on all the walls equally, not only upwards."
+        }
+      ],
+      "hints": [
+        "What does a higher temperature do to the particles?",
+        "It makes them faster.",
+        "What does a faster particle do when it hits a wall?",
+        "It pushes harder, and it comes back sooner for the next hit."
+      ],
+      "solution": "Faster particles hit harder and more often.",
+      "day": 2
+    },
+    {
+      "id": "g9-x7-p12",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "Farah squeezes 80 cm³ of air at 100 kPa into 32 cm³ at a steady temperature. Which line is wrong?",
+      "lines": [
+        "The amount of air is fixed and the temperature is steady.",
+        "$p_1V_1 = p_2V_2$",
+        "$p_2 = \\dfrac{100 \\times 32}{80} = 40$ kPa",
+        "So the pressure has changed by 60 kPa."
+      ],
+      "wrong": 2,
+      "feedback": "The two volumes are swapped. $p_2 = 100 \\times 80/32 = 250$ kPa. A squeezed gas must have a higher pressure, so 40 kPa can't be right.",
+      "hints": [
+        "Should the pressure go up or down?",
+        "Up: the air has less room.",
+        "Look for the line where it goes down.",
+        "Line 3: the volumes are the wrong way round."
+      ],
+      "solution": "Line 3: it should be $100 \\times 80/32 = 250$ kPa.",
+      "day": 2
+    },
+    {
+      "id": "g9-x7-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "A diver's tank holds 12 litres of air at 20 000 kPa. She breathes 20 litres every minute, at the pressure of the water round her: 300 kPa. For how many minutes would the air last, if she could use all of it?",
+      "answer": {
+        "value": 40,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "20000*12/300/20",
+      "hints": [
+        "First find the volume of the air at 300 kPa.",
+        "$20\\,000 \\times 12/300 = 800$ litres.",
+        "She uses 20 litres every minute.",
+        "$800/20 = 40$ minutes. At the surface the same air would last two hours."
+      ],
+      "solution": "$V_2 = 20\\,000 \\times 12/300 = 800$ litres, and $800/20 = 40$ minutes.",
+      "day": 2
+    },
+    {
+      "id": "g9-x7-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "A bubble rises from the bottom of a lake and is three times bigger when it reaches the surface, where the pressure is 98 kPa. The temperature is the same all the way. How deep is the lake? (Water adds 9.8 kPa for each metre.)",
+      "answer": {
+        "value": 20,
+        "unit": "m",
+        "tolerance": 0.02
+      },
+      "check": "2*98/9.8",
+      "hints": [
+        "Three times the volume means a third of the pressure.",
+        "So the pressure at the bottom is $3 \\times 98 = 294$ kPa.",
+        "The air gives 98 kPa of that. The water gives the other 196 kPa.",
+        "$196/9.8 = 20$ m."
+      ],
+      "solution": "At the bottom $p = 3 \\times 98 = 294$ kPa. The water's share is $294 - 98 = 196$ kPa, so the depth is $196/9.8 = 20$ m.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "g9-x7-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "In the model, keep the gas at 27 °C and set the volume to 20 cm³. What is the pressure, in kPa?",
+      "answer": {
+        "value": 300,
+        "unit": "kPa",
+        "tolerance": 0.02
+      },
+      "check": "6000/20",
+      "hints": [
+        "Read the label above the picture.",
+        "At 60 cm³ it was 100 kPa.",
+        "20 cm³ is a third of that.",
+        "300 kPa."
+      ],
+      "solution": "$p = 100 \\times 60/20 = 300$ kPa.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x7-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "Go back to 60 cm³. Now raise only the temperature until the pressure is 200 kPa. What is the temperature then, in °C?",
+      "answer": {
+        "value": 327,
+        "unit": "°C",
+        "tolerance": 0.02
+      },
+      "check": "600-273",
+      "hints": [
+        "Move the temperature slider, one step at a time.",
+        "At 27 °C the pressure is 100 kPa.",
+        "Look at the kelvin temperature: it goes from 300 K to 600 K.",
+        "327 °C. Twice the kelvin temperature gives twice the pressure."
+      ],
+      "solution": "At 327 °C, which is 600 K, the pressure is 200 kPa. The kelvin temperature has doubled, and so has the pressure.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "g9-x7-p17",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "A gas is squeezed slowly at a steady temperature. Which graph shows its pressure against its volume?",
+      "axes": "pressure (up) against volume (across)",
+      "shapes": [
+        "falling-curve",
+        "falling-line",
+        "rising-line",
+        "flat"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Correct. Half the volume, twice the pressure: the curve gets steeper as the volume gets smaller.",
+      "shapeFeedback": {
+        "falling-line": "On a straight line the pressure would reach zero at some volume. A gas always has some pressure, however large its container.",
+        "rising-line": "More room means fewer hits, so the pressure falls.",
+        "flat": "The product $pV$ is constant, not the pressure."
+      },
+      "hints": [
+        "What happens to the pressure when the volume grows?",
+        "It falls.",
+        "What does doubling the volume do each time?",
+        "It halves the pressure, so the graph is a curve that levels off."
+      ],
+      "solution": "Pressure × volume is constant, so the graph is a falling curve that levels off.",
+      "day": 3
+    },
+    {
+      "id": "g9-x7-p18",
+      "type": "multi",
+      "prompt": "The table shows readings for some air trapped in a cylinder. The temperature is steady.",
+      "table": {
+        "columns": [
+          [
+            "Volume",
+            "cm³"
+          ],
+          [
+            "Pressure",
+            "kPa"
+          ]
+        ],
+        "rows": [
+          [
+            60,
+            100
+          ],
+          [
+            50,
+            120
+          ],
+          [
+            40,
+            150
+          ],
+          [
+            30,
+            200
+          ]
+        ]
+      },
+      "day": 3,
+      "parts": [
+        {
+          "id": "g9-x7-p18a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "th.gas",
+          "outcome": "o3",
+          "prompt": "What will the pressure be when the volume is 24 cm³?",
+          "answer": {
+            "value": 250,
+            "unit": "kPa",
+            "tolerance": 0.02
+          },
+          "check": "6000/24",
+          "hints": [
+            "Multiply pressure and volume in any row.",
+            "Always 6000.",
+            "$6000/24$.",
+            "250 kPa."
+          ],
+          "solution": "$pV = 6000$, so $p = 6000/24 = 250$ kPa."
+        },
+        {
+          "id": "g9-x7-p18b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "th.gas",
+          "outcome": "o3",
+          "prompt": "What volume would give a pressure of 80 kPa?",
+          "answer": {
+            "value": 75,
+            "unit": "cm^3",
+            "tolerance": 0.02
+          },
+          "check": "6000/80",
+          "hints": [
+            "$pV$ is always 6000.",
+            "$V = 6000/80$.",
+            "75.",
+            "75 cm³: bigger than any in the table, because the pressure is lower."
+          ],
+          "solution": "$V = 6000/80 = 75$ cm³."
+        }
+      ]
+    },
+    {
+      "id": "g9-x7-p19",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "Why can nothing be colder than −273 °C?",
+      "options": [
+        {
+          "text": "The particles then have the least energy they can have",
+          "correct": true,
+          "feedback": "Yes: there is no more energy to take away."
+        },
+        {
+          "text": "No thermometer can be made to show anything lower",
+          "feedback": "The limit is in nature, not in our instruments."
+        },
+        {
+          "text": "At that temperature the particles stop existing",
+          "feedback": "The particles are still there. They have only lost their energy of movement."
+        },
+        {
+          "text": "Even the coldest place in space is much warmer than this",
+          "feedback": "Space is at about 3 K, close to the limit. But that isn't the reason for the limit."
+        }
+      ],
+      "hints": [
+        "What does temperature measure?",
+        "How energetically the particles move.",
+        "What happens to them as a thing gets colder?",
+        "They slow down, until no more energy can be taken from them."
+      ],
+      "solution": "Temperature goes with the particles' energy of movement, and at −273 °C no more of it can be taken away.",
+      "day": 3
+    },
+    {
+      "id": "g9-x7-p20",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.gas",
+      "outcome": "o2",
+      "prompt": "Garages say: check the pressure of your tyres before a long drive, not after it. Explain, with particles, what the drive does to the pressure, and why a reading after it is misleading.",
+      "model": "On a long drive the tyres bend and rub on the road, so the air inside gets hotter. Its particles move faster. They hit the inside of the tyre harder and more often, and the volume of the tyre hardly changes, so the pressure rises. The right pressure is given for a cold tyre. A reading on a hot tyre is higher than that, so a tyre that needs air can look fine, or a driver might let air out and have too little when the tyre cools.",
+      "rubric": [
+        "Says that the air in the tyre warms up during the drive.",
+        "Says that its particles move faster.",
+        "Says that they hit harder and more often, so the pressure rises (the volume hardly changes).",
+        "Says why the hot reading misleads: it is higher than the cold pressure that the maker gives."
+      ],
+      "hints": [
+        "What happens to the temperature of a tyre on a drive?",
+        "It rises, so the particles are faster.",
+        "Can the tyre grow to make room?",
+        "Hardly, so the pressure goes up and the reading is too high."
+      ],
+      "solution": "Hotter air has faster particles, so the pressure is higher than the cold value the maker gives.",
+      "day": 3
+    },
+    {
+      "id": "g9-x7-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "A spray can holds gas at 300 kPa at 27 °C. Someone throws it on a fire and it reaches 627 °C. Its volume can't change, so the pressure goes up in proportion to the **kelvin** temperature. What does it reach?",
+      "answer": {
+        "value": 900,
+        "unit": "kPa",
+        "tolerance": 0.02
+      },
+      "check": "300*900/300",
+      "hints": [
+        "Change both temperatures into kelvin.",
+        "300 K and 900 K.",
+        "Three times the kelvin temperature.",
+        "900 kPa, enough to burst the can. Never throw one into a fire."
+      ],
+      "solution": "$300 \\times 900/300 = 900$ kPa.",
+      "day": 3,
+      "challenge": true
+    },
+    {
+      "id": "g9-x7-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "Use your own table: plot the pressure (up) against 1 ÷ volume (across), and find the gradient of the best straight line through the origin, in kPa cm³.",
+      "answer": {
+        "value": 2021,
+        "unit": "kPa cm^3",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Plot the pressure on the vertical axis.",
+        "Draw the best straight line through the origin, or use the data notebook's proportional fit.",
+        "Gradient = pressure ÷ (1 ÷ volume), which is pressure × volume.",
+        "The gradient is {value} kPa cm³."
+      ],
+      "solution": "From the data, the gradient is {value} kPa cm³. It is $pV$ for your trapped air.",
+      "day": 4
+    },
+    {
+      "id": "g9-x7-p23",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "A class finds $pV = 2000$ kPa cm³ for the air in their syringe. What is its volume when the pressure is 160 kPa?",
+      "answer": {
+        "value": 12.5,
+        "unit": "cm^3",
+        "tolerance": 0.02
+      },
+      "check": "2000/160",
+      "hints": [
+        "$pV = 2000$.",
+        "$V = 2000/160$.",
+        "12.5.",
+        "12.5 cm³."
+      ],
+      "solution": "$V = 2000/160 = 12.5$ cm³.",
+      "day": 4
+    },
+    {
+      "id": "g9-x7-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "Pressure against volume gives a curve. Why do scientists plot pressure against **1 ÷ volume** instead?",
+      "options": [
+        {
+          "text": "It makes a straight line, which is easy to test and measure",
+          "correct": true,
+          "feedback": "Yes: a ruler shows at once whether the points fit, and its gradient is $pV$."
+        },
+        {
+          "text": "It makes all of the numbers bigger and easier to plot",
+          "feedback": "1 ÷ volume is a small number. Size isn't the reason."
+        },
+        {
+          "text": "A curve is always a sign that the readings are wrong",
+          "feedback": "The curve is right. It is only hard to judge by eye which curve it is."
+        },
+        {
+          "text": "The rule for a gas is true only for straight-line graphs",
+          "feedback": "The rule doesn't depend on how you draw it. The straight line only makes it easy to see."
+        }
+      ],
+      "hints": [
+        "Which is easier to check by eye: a curve or a straight line?",
+        "A straight line.",
+        "If $p = \\text{constant} \\times (1/V)$, what does $p$ against $1/V$ look like?",
+        "A straight line through the origin, with a gradient equal to the constant."
+      ],
+      "solution": "Against 1 ÷ volume the points lie on a straight line through the origin, and its gradient is $pV$.",
+      "day": 4,
+      "toolkit": true,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 0.12,
+          "label": "1 ÷ volume (1/cm³)",
+          "step": 0.02
+        },
+        "y": {
+          "min": 0,
+          "max": 250,
+          "label": "pressure (kPa)",
+          "step": 50
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                0.12,
+                240
+              ]
+            ],
+            "c": 1,
+            "w": 2.5
+          },
+          {
+            "dot": [
+              0.05,
+              101
+            ],
+            "c": 2
+          },
+          {
+            "dot": [
+              0.065,
+              129
+            ],
+            "c": 2
+          },
+          {
+            "dot": [
+              0.08,
+              162
+            ],
+            "c": 2
+          },
+          {
+            "dot": [
+              0.095,
+              189
+            ],
+            "c": 2
+          },
+          {
+            "dot": [
+              0.11,
+              221
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A graph of pressure against one divided by the volume: five points on a straight line through the origin.",
+        "w": 350,
+        "h": 200
+      }
+    },
+    {
+      "id": "g9-x7-p25",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "In the syringe experiment you wait a few seconds after each push before you read the volume. Why?",
+      "options": [
+        {
+          "text": "So that the air can cool back to room temperature",
+          "correct": true,
+          "feedback": "Yes: a quick squeeze warms the air, and $pV$ is constant only at a steady temperature."
+        },
+        {
+          "text": "So that the particles can settle at the bottom",
+          "feedback": "The particles of a gas never settle. They keep filling the space."
+        },
+        {
+          "text": "So that some of the air can leak out of the syringe",
+          "feedback": "A leak would spoil the experiment. The amount of air must stay the same."
+        },
+        {
+          "text": "So that the plunger can stick firmly to the walls",
+          "feedback": "Friction is a nuisance here, not something to wait for."
+        }
+      ],
+      "hints": [
+        "What does squeezing a gas quickly do to it?",
+        "It warms it. Feel a bicycle pump.",
+        "What must stay steady for the rule?",
+        "The temperature, so wait until the air has cooled again."
+      ],
+      "solution": "Squeezing warms the air. The rule holds for a steady temperature, so let it cool.",
+      "day": 4
+    },
+    {
+      "id": "g9-x7-p26",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "Put these temperatures in order, from the coldest to the hottest.",
+      "items": [
+        "0 K",
+        "77 K",
+        "−100 °C",
+        "273 K",
+        "20 °C"
+      ],
+      "hints": [
+        "Change them all into kelvin.",
+        "−100 °C is 173 K, and 20 °C is 293 K.",
+        "0, 77, 173, 273 and 293 K.",
+        "0 K, 77 K, −100 °C, 273 K, 20 °C."
+      ],
+      "solution": "In kelvin: 0, 77, 173, 273 and 293.",
+      "day": 4
+    },
+    {
+      "id": "g9-x7-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "th.gas",
+      "outcome": "o2",
+      "prompt": "A sealed, half-empty plastic water bottle is closed on a hot afternoon and left in a fridge overnight. In the morning its sides are pulled in. Explain why. What would you see if you had closed it in the fridge and left it in the sun?",
+      "model": "In the fridge the air in the bottle cools, so its particles slow down. They hit the walls less hard and less often, and the pressure inside falls below the pressure of the air outside. The air outside pushes the soft walls in, until the smaller volume has brought the pressure inside up to match again. Closed in the fridge and left in the sun, the air inside would warm up, its particles would hit harder and more often, and the bottle would swell and feel hard.",
+      "rubric": [
+        "Says that cooling makes the particles slower.",
+        "Says that they hit the walls less hard or less often, so the pressure inside falls.",
+        "Says that the air outside pushes the walls in (nothing is sucked).",
+        "Predicts the opposite for warming, with a reason."
+      ],
+      "hints": [
+        "What does the cold do to the air in the bottle?",
+        "Its particles slow down.",
+        "Compare the pressure inside with the pressure outside.",
+        "It is lower inside, so the air outside pushes the walls in. Warming does the opposite."
+      ],
+      "solution": "Slower particles press less, so the air outside pushes the walls in.",
+      "day": 4
+    },
+    {
+      "id": "g9-x7-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "Each stroke of a pump pushes 100 cm³ of air at 100 kPa into a tyre of 1500 cm³. The tyre starts with air at 100 kPa. How many strokes bring it to 300 kPa? (The temperature and the tyre's volume stay the same.)",
+      "answer": {
+        "value": 30,
+        "unit": "",
+        "tolerance": 0.02
+      },
+      "check": "(300*1500-100*1500)/(100*100)",
+      "hints": [
+        "$pV$ tells you how much air there is.",
+        "At the end: $300 \\times 1500 = 450\\,000$. At the start: $100 \\times 1500 = 150\\,000$.",
+        "Each stroke adds $100 \\times 100 = 10\\,000$.",
+        "$300\\,000/10\\,000 = 30$ strokes."
+      ],
+      "solution": "$(450\\,000 - 150\\,000)/10\\,000 = 30$ strokes.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "g9-x7-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o1",
+      "prompt": "What does the jerky, random movement of smoke specks in still air show?",
+      "options": [
+        {
+          "text": "Fast, invisible molecules keep hitting them from all sides",
+          "correct": true,
+          "feedback": "Yes: the hits don't quite balance, so each speck is knocked about."
+        },
+        {
+          "text": "The specks are alive and can move about by themselves",
+          "feedback": "Smoke is only soot and ash. Pollen and dust do the same."
+        },
+        {
+          "text": "Warm air is rising and carries all of the specks with it",
+          "feedback": "Then they would all move the same way. They move at random."
+        },
+        {
+          "text": "The specks are as small as the molecules of the air",
+          "feedback": "They are thousands of times bigger, or you couldn't see them."
+        }
+      ],
+      "hints": [
+        "Do the specks all move together?",
+        "No, each jerks at random.",
+        "What could hit them from every side?",
+        "Molecules of the air, which are too small to see."
+      ],
+      "solution": "Fast, invisible air molecules hit the specks unevenly from all sides."
+    },
+    {
+      "id": "g9-x7-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o3",
+      "prompt": "A cylinder holds 50 cm³ of gas at 120 kPa. The piston moves slowly until the gas fills 75 cm³. What is the pressure now?",
+      "answer": {
+        "value": 80,
+        "unit": "kPa",
+        "tolerance": 0.02
+      },
+      "check": "120*50/75",
+      "hints": [
+        "$p_1V_1 = p_2V_2$.",
+        "$120 \\times 50 = 6000$.",
+        "$6000/75$.",
+        "80 kPa: more room, less pressure."
+      ],
+      "solution": "$p_2 = 120 \\times 50/75 = 80$ kPa.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          120
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                190,
+                108
+              ],
+              [
+                14,
+                108
+              ],
+              [
+                14,
+                70
+              ],
+              [
+                190,
+                70
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              16,
+              72,
+              90,
+              34
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              106,
+              70,
+              9,
+              38
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                115,
+                89
+              ],
+              [
+                220,
+                89
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "text": "50 cm³ at 120 kPa",
+            "at": [
+              280,
+              84
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                190,
+                48
+              ],
+              [
+                14,
+                48
+              ],
+              [
+                14,
+                10
+              ],
+              [
+                190,
+                10
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              16,
+              12,
+              135,
+              34
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              151,
+              10,
+              9,
+              38
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                160,
+                29
+              ],
+              [
+                220,
+                29
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "text": "75 cm³ at ?",
+            "at": [
+              280,
+              24
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A cylinder with 50 cubic centimetres of gas at 120 kilopascals, and below it the same cylinder when the piston has moved and the gas fills 75 cubic centimetres.",
+        "w": 360,
+        "h": 140
+      }
+    },
+    {
+      "id": "g9-x7-e3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "th.gas",
+      "outcome": "o4",
+      "prompt": "A freezer keeps food at −18 °C. What is that in kelvin?",
+      "answer": {
+        "value": 255,
+        "unit": "K",
+        "tolerance": 0.002
+      },
+      "check": "-18+273",
+      "hints": [
+        "Kelvin = °C + 273.",
+        "$-18 + 273$.",
+        "255.",
+        "255 K."
+      ],
+      "solution": "$-18 + 273 = 255$ K."
+    },
+    {
+      "id": "g9-x7-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "th.gas",
+      "outcome": "o2",
+      "prompt": "A sealed bottle of air is taken from a warm room into the cold. What happens to the pressure of the air in it, and why?",
+      "options": [
+        {
+          "text": "It falls: slower particles hit the walls less often and less hard",
+          "correct": true,
+          "feedback": "Yes: colder means slower."
+        },
+        {
+          "text": "It rises: cold particles are packed more tightly and press more",
+          "feedback": "The bottle is as big as before, so they aren't packed more tightly.",
+          "misconception": "Squeezing a gas makes its particles smaller, or pushes them against each other."
+        },
+        {
+          "text": "It stays the same: the bottle has the same number of particles",
+          "feedback": "The number is the same, but each hit is weaker and the hits are fewer."
+        },
+        {
+          "text": "It falls: some of the particles stop moving when they are cold",
+          "feedback": "All of them slow down a little. None of them stops."
+        }
+      ],
+      "hints": [
+        "What does cooling do to the speed of the particles?",
+        "They slow down.",
+        "What does that do to their hits on the walls?",
+        "Fewer and weaker hits, so less pressure."
+      ],
+      "solution": "The particles are slower, so they hit less often and less hard."
+    }
+  ],
+  "prediction": {
+    "control": "volume",
+    "setup": "A cylinder holds 60 cm³ of gas at 100 kPa and 27 °C. A piston is pushed in slowly until the gas has only 30 cm³. The temperature stays at 27 °C.",
+    "explain": "The pressure doubles, from 100 kPa to 200 kPa. The particles are as fast as before, because the temperature hasn't changed. But they have half the room, so they hit each part of the walls twice as often. Pressure × volume is 6000 both times.",
+    "look": "The dots are particles of a gas in a cylinder. The orange arrows show how hard they push on the piston. The graph shows the pressure for every volume; the dot on it is this gas now.",
+    "caption": "In half the space, the particles hit the walls twice as often.",
+    "from": 60,
+    "to": 30,
+    "more": [
+      {
+        "sim": "diffusion",
+        "text": "Watch particles spread out by themselves, at random."
+      },
+      {
+        "sim": "gas",
+        "text": "The same particles in a box: change their number and their temperature."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How does the volume of trapped air depend on its pressure?",
+    "independent": "Pressure of the trapped air: push harder on the plunger, to 1, 2, 3, 4 and 5 kg on a kitchen balance",
+    "dependent": "Volume of the trapped air, read on the syringe's scale",
+    "controlled": [
+      "The same air: no leaks at the closed end",
+      "The same temperature: push slowly and wait before each reading",
+      "The plunger upright, so that all of the push goes along it"
+    ],
+    "method": [
+      "Take a 20 ml syringe without a needle. Pull the plunger to 20 ml and seal the tip: press it hard into a lump of modelling clay on a coin.",
+      "Stand it, tip down, on a kitchen balance and set the balance to zero.",
+      "Read the volume with no push: that is 101 kPa.",
+      "Push the plunger slowly down until the balance shows 1 kg. Wait 5 seconds and let a friend read the volume.",
+      "Repeat for 2, 3, 4 and 5 kg. Then let go and check that the volume goes back to 20 ml. If it doesn't, air has leaked: start again.",
+      "The plunger's area is about 3.1 cm², so each kilogram adds 31 kPa. Work out the pressure, and 1 ÷ volume, for each reading."
+    ],
+    "safety": "Use a syringe that has never had a needle, from a chemist's or a craft shop. Push straight down, and keep your face to one side.",
+    "columns": [
+      {
+        "name": "1 ÷ volume",
+        "unit": "1/cm³"
+      },
+      {
+        "name": "Pressure",
+        "unit": "kPa"
+      }
+    ],
+    "analysis": "Plot the pressure against 1 ÷ volume. If $pV$ is constant, the points lie on a straight line through the origin, and its gradient is $pV$. Compare it with $101 \\times 20 = 2020$ kPa cm³. The plunger rubs on the walls: which way does that push your readings?",
+    "sample": [
+      [
+        0.05,
+        101
+      ],
+      [
+        0.065,
+        132
+      ],
+      [
+        0.081,
+        163
+      ],
+      [
+        0.097,
+        194
+      ],
+      [
+        0.11,
+        225
+      ],
+      [
+        0.127,
+        256
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        196
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "scale",
+          "at": [
+            170,
+            9
+          ],
+          "w": 96,
+          "c": 1
+        },
+        {
+          "box": [
+            157,
+            52,
+            26,
+            60
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              155,
+              128
+            ],
+            [
+              155,
+              50
+            ],
+            [
+              185,
+              50
+            ],
+            [
+              185,
+              128
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            157,
+            112,
+            26,
+            7
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              170,
+              119
+            ],
+            [
+              170,
+              152
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "line": [
+            [
+              152,
+              152
+            ],
+            [
+              188,
+              152
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "arrow": [
+            [
+              170,
+              190
+            ],
+            [
+              170,
+              158
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "text": "push slowly",
+          "at": [
+            184,
+            174
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "text": "read the volume",
+          "at": [
+            200,
+            84
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "line": [
+            [
+              196,
+              88
+            ],
+            [
+              186,
+              88
+            ]
+          ],
+          "c": 1,
+          "w": 1.6
+        },
+        {
+          "text": "read the push, in kg",
+          "at": [
+            226,
+            26
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "text": "clay",
+          "at": [
+            146,
+            50
+          ],
+          "c": 4,
+          "anchor": "end"
+        }
+      ],
+      "alt": "A syringe stands upright on a kitchen balance, its tip closed with clay. A hand pushes the plunger down. The volume is read on the syringe and the push on the balance.",
+      "w": 360,
+      "h": 216
+    }
+  },
+  "vocabulary": [
+    [
+      "Particle model",
+      "The idea that all matter is made of tiny particles that never stop moving."
+    ],
+    [
+      "Brownian motion",
+      "The random jerky motion of specks that are hit by fast molecules."
+    ],
+    [
+      "Gas pressure",
+      "The push of a gas on each square metre, from its particles hitting the walls."
+    ],
+    [
+      "Absolute zero",
+      "−273 °C or 0 K: the temperature at which particles have the least energy."
+    ],
+    [
+      "Kelvin (K)",
+      "The unit of temperature on a scale that starts at absolute zero: K = °C + 273."
+    ],
+    [
+      "Fixed amount of gas",
+      "A gas in a closed container: no particles get in or out."
+    ]
+  ],
+  "judge": {
+    "situation": "Two friends squeeze the air in a sealed syringe to half its volume, very slowly.",
+    "a": "Ishaan: “The pressure goes up because the particles are squashed. They are touching each other now and push back like springs.”",
+    "b": "Meera: “The particles are still far apart and no faster. They have less room, so they hit the plunger more often.”",
+    "better": "b",
+    "why": "Meera is right. Even at twice the pressure, most of the space in the syringe is empty. The particles don't touch or shrink. They hit each part of the walls twice as often, and that is what doubles the pressure.",
+    "misconception": "Squeezing a gas makes its particles smaller, or pushes them against each other."
+  },
+  "puzzle": {
+    "question": "With each breath you take in about half a litre of air, which holds about $1.3 \\times 10^{22}$ molecules. The whole atmosphere holds about $1.1 \\times 10^{44}$. Aryabhata breathed some 1500 years ago, and the winds have mixed the air since. How many molecules from one of his breaths are in your next one?",
+    "approach": "The fraction of all the air that was once in that breath is $1.3 \\times 10^{22}/(1.1 \\times 10^{44}) \\approx 1.2 \\times 10^{-22}$. Your breath holds $1.3 \\times 10^{22}$ molecules, so about $1.3 \\times 10^{22} \\times 1.2 \\times 10^{-22} \\approx 1.5$ of them. One or two molecules in every breath you take were once in one single breath of his. (This assumes that the molecules were mixed well and not swapped for others by plants and the sea.)",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        130
+      ],
+      "items": [
+        {
+          "icon": "person",
+          "at": [
+            50,
+            9
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "icon": "girl",
+          "at": [
+            290,
+            9
+          ],
+          "w": 44,
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              84,
+              58
+            ],
+            [
+              140,
+              108
+            ],
+            [
+              190,
+              96
+            ],
+            [
+              262,
+              88
+            ]
+          ],
+          "c": 1,
+          "w": 2,
+          "dash": true,
+          "smooth": true
+        },
+        {
+          "dot": [
+            100,
+            76
+          ],
+          "c": 1,
+          "r": 3
+        },
+        {
+          "dot": [
+            124,
+            96
+          ],
+          "c": 1,
+          "r": 3
+        },
+        {
+          "dot": [
+            150,
+            114
+          ],
+          "c": 1,
+          "r": 3
+        },
+        {
+          "dot": [
+            178,
+            100
+          ],
+          "c": 1,
+          "r": 3
+        },
+        {
+          "dot": [
+            208,
+            92
+          ],
+          "c": 1,
+          "r": 3
+        },
+        {
+          "dot": [
+            238,
+            92
+          ],
+          "c": 1,
+          "r": 3
+        },
+        {
+          "text": "1500 years ago",
+          "at": [
+            4,
+            107
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "text": "today",
+          "at": [
+            290,
+            106
+          ],
+          "c": 2
+        },
+        {
+          "text": "the winds mix the air",
+          "at": [
+            170,
+            40
+          ],
+          "c": 1
+        },
+        {
+          "line": [
+            [
+              0,
+              8
+            ],
+            [
+              340,
+              8
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        }
+      ],
+      "alt": "A person who lived 1500 years ago breathes out, and the winds carry the molecules around the world until a girl breathes some of them in today.",
+      "w": 360,
+      "h": 150
+    }
+  },
+  "talk": {
+    "ask": "Close the end of a syringe and push. What pushes back?",
+    "listen": "The air: its particles hit the plunger all the time, and more often when they have less room. They aren't squashed."
+  },
+  "toolkit": {
+    "skill": "Graphs and gradients",
+    "text": "A curve is hard to judge by eye. If you expect $p = \\text{constant} \\times (1/V)$, plot $p$ against $1/V$: the points should lie on a straight line through the origin. Its gradient is the constant, with the unit of pressure × volume."
+  }
+}

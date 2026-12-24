@@ -1,4 +1,4 @@
-// Locked-in predictions for the 58 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 65 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -21,6 +21,15 @@ const down = p => p.mass * g * sin(rad(p.angle)), grip = p => p.grip * p.mass * 
 // The air pressure (hPa) at a height in km, and the upthrust (N) on the 500 cm³ block; a block that floats stops where it floats.
 const air = p => p.sea * Math.pow(1 - 0.0225577 * p.height, 5.25588);
 const lift = p => 0.49 * p.fluid * Math.min(10, p.depth, p.rho < p.fluid ? 10 * p.rho / p.fluid : 10);
+// Heat (X7, X9 to X12). A gas in a cylinder (kPa); water above its lowest level in a thin tube (mm); a wet cloth's temperature
+// (Stull's wet-bulb formula) and the grams of water it loses in a minute; a can of hot water cooling (W, then °C after 20 min).
+const gas = p => 100 * p.amount * 60 / p.volume * (p.temp + 273) / 300;
+const swell = p => p.flask * 7e-3 * (p.temp - 4) ** 2;
+const wet = p => p.temp * Math.atan(0.151977 * sqrt(p.humid + 8.313659)) + Math.atan(p.temp + p.humid) - Math.atan(p.humid - 1.676331) + 0.00391838 * Math.pow(p.humid, 1.5) * Math.atan(0.023101 * p.humid) - 4.686035;
+const dries = p => (25 + 19 * p.wind) * p.area * 1006 / 2.45e6 * (p.temp - wet(p)) * 1000 / 60;
+const ir = (p, T) => p.emit / 100 * 5.67e-8 * 0.03 * ((T + 273) ** 4 - (p.room + 273) ** 4);
+const cooled = p => { let T = p.start; for (let i = 0; i < 120; i++) T -= (ir(p, T) + 0.15 * (T - p.room)) / 1260 * 10; return T; };
+const lit = p => 340 * p.sun / 100 * (1 - p.reflect / 100) / (1 - p.trap / 200);   // W from each square metre of ground, in balance
 // The top of an orbit that starts 200 km up, moving sideways at v km/s; no limit once it escapes.
 const cannonTop = v => { const GM = 398600, R = 6371, r = R + 200, e = v * v / 2 - GM / r; return e >= 0 ? Infinity : Math.max(r, -GM / e - r) - R; };
 
@@ -82,6 +91,15 @@ export const MODELS = {
   press: { control: 'large', output: 'Force on the load', unit: 'N', f: p => p.push * p.large / p.small },
   barometer: { control: 'height', output: 'Height of the mercury column', unit: 'cm', f: p => air(p) / 13.328 },
   dip: { control: 'depth', output: 'Reading of the balance', unit: 'N', f: p => Math.max(0, 4.9 * p.rho - lift(p)) },
+  // Heat (X7, X9 to X12): 60 cm³ of gas at 27 °C and 100 kPa; water near 4 °C in a flask with a thin tube; 200 g of water in a
+  // wet cloth; a rod with pins on wax that melts at 50 °C; water heated at the top or bottom; a can of hot water; the Earth.
+  piston: { control: 'volume', output: 'Pressure of the gas', unit: 'kPa', f: gas },
+  coldwater: { control: 'temp', output: 'Level of the water above its lowest', unit: 'mm', f: p => swell(p) / (PI * p.bore * p.bore / 4) },
+  drying: { control: 'wind', output: 'Time for the cloth to dry', unit: 'minutes', f: p => 200 / dries(p) },
+  rod: { control: 'k', output: 'Time until the last pin drops', unit: 'minutes', f: p => Math.log(4 / (PI * (1 - 30 / (p.hot - 20)))) * 4 * (p.length / 100) ** 2 / (PI * PI * p.k / 3.5e6) / 60 },
+  convection: { control: 'power', output: 'Temperature rise at the bottom in 2 minutes', unit: '°C', f: p => p.bottom ? p.power * 120 / (p.mass * 4200) : 0 },
+  greenhouse: { control: 'trap', output: 'Average temperature at the ground', unit: '°C', f: p => Math.pow(lit(p) / 5.67e-8, 0.25) - 273 },
+  cans: { control: 'emit', output: 'Temperature of the water after 20 minutes', unit: '°C', f: cooled },
   pendulum: { control: 'length', output: 'Period of one swing', unit: 's', f: p => periodOf(p) },
   circuit: { control: 'resistance', output: 'Current in the circuit', unit: 'A', f: p => p.closed ? p.voltage / p.resistance : 0 },
   wave: { control: 'freq', output: 'Wavelength', unit: 'm', f: p => p.speed / p.freq },
@@ -219,6 +237,12 @@ export const OUTPUTS = {
   press: { pres: O('pressure in the liquid', 'N/cm²', p => p.push / p.small), rise: O('distance the load rises', 'cm', p => 20 * p.small / p.large) },
   barometer: { air: O('air pressure', 'hPa', air) },
   dip: { up: O('upthrust on the block', 'N', lift), aside: O('volume of water pushed aside', 'cm³', p => lift(p) / (0.0098 * p.fluid)) },
+  piston: { speed: O('typical speed of the particles (air)', 'm/s', p => 500 * sqrt((p.temp + 273) / 300)), pv: O('pressure × volume', '', p => gas(p) * p.volume) },
+  coldwater: { extra: O('extra volume of the water, compared with 4 °C', 'mm³', swell) },
+  drying: { cloth: O('temperature of the wet cloth', '°C', wet), rate: O('water lost every minute', 'g', dries) },
+  convection: { top: O('temperature rise at the top in 2 minutes', '°C', p => p.power * 120 / (p.mass * 4200) * (p.bottom ? 1 : 5)) },
+  greenhouse: { back: O('infrared that the air sends back to each square metre', 'W', p => p.trap / 200 * lit(p)), kept: O('sunlight that each square metre of the Earth takes in', 'W', p => 340 * p.sun / 100 * (1 - p.reflect / 100)) },
+  cans: { ir: O('infrared energy the can loses each second at the start', 'J', p => ir(p, p.start)) },
   circuit: { power: O('power transferred in the resistor', 'W', p => p.closed ? p.voltage * p.voltage / p.resistance : 0) }
 };
 const lcFirst = s => s.charAt(0).toLowerCase() + s.slice(1);

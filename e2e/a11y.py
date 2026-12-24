@@ -32,8 +32,9 @@ VIEWS = [
     ('stopwatch', "(()=>{jump(26,3,'class'); const tap=t=>document.querySelector(`[data-tool=\"${t}\"]`).click(); if(!document.querySelector('.pu-watch')) tap('watch'); for(const n of [1,2,3]){tap('tap'); state.time+=1.6+n/20; tap('tap');}})()"),
     # Phase 7: the board switch with its order editor, another board's map and a week being written, and the momentum weeks.
     ('board', "navigate('board')"), ('board order', "(()=>{PU.store.update(d=>{d.settings.board='igcse'}); navigate('board'); const e=document.querySelector('[data-pb=edit]'); if (e) e.click(); document.querySelector('[data-code=X6] [data-pb=up]').click();})()"),
-    ('IGCSE map', "PU.mapOpen={g9:true}; navigate('year')"), ('week being written', "jump(207,1,'class')"), ('IGCSE unit', "PU.unit=4; navigate('unit')"),
+    ('IGCSE map', "PU.mapOpen={g9:true}; navigate('year')"), ('week being written', "jump(213,1,'class')"), ('IGCSE unit', "PU.unit=4; navigate('unit')"),
     ('back to CBSE', "PU.store.update(d=>{d.settings.board='cbse'}); navigate('year')"), ('X1 day 1', "jump(201,1,'class')"), ('X2 day 3', "jump(202,3,'class')"), ('X3 day 1', "jump(203,1,'class')"), ('X4 day 3', "jump(204,3,'class')"), ('X5 day 1', "jump(205,1,'class')"), ('X5 day 2', "jump(205,2,'class')"), ('X6 day 1', "jump(206,1,'class')"), ('X6 day 3', "jump(206,3,'class')"), ('X6 day 4', "jump(206,4,'class')"),
+    ('X7 day 1', "jump(207,1,'class')"), ('X8 day 2', "jump(208,2,'class')"), ('X9 day 3', "jump(209,3,'class')"), ('X10 day 4', "jump(210,4,'class')"), ('X11 day 5', "jump(211,5,'class')"), ('X12 day 1', "jump(212,1,'class')"), ('X12 day 3', "jump(212,3,'class')"),
     ('v2 chapter', "jump(3,1,'book')"), ('v2 examples', "state.bookTab='examples'; draw()"),
 ]
 # Folded steps and closed panels are opened, so everything a learner can reach is checked.

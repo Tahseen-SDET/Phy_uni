@@ -9,6 +9,7 @@ For every Grade 9 pack, by id:
   idea     the main picture of a version 1 pack (the Extra weeks), under "The idea".
 Coordinates are pixels, y up, in a drawing 340 wide unless W says otherwise: P(height, items, alt, caption).
 """
+import math
 from lib import PLOT
 from draw import *
 
@@ -530,3 +531,64 @@ OPEN = {
       "The year's nine units, each with a small drawing: how physics works, describing motion, measuring, vectors and circles, forces and the three laws, gravitation, work and energy, machines and turning forces, sound and the Sun's energy, and investigating.",
       "The whole year on one page. For each unit, say the one idea you would teach a friend.", W=350),
 }
+
+# ---------- heat (X7 to X12) ----------
+def syringe(x, y, L, fill, c=1):
+    """A syringe lying down: its closed tip at x, a barrel L long, air in it up to `fill`, then the plunger."""
+    return [box(x, y, fill, 34, c), ln([[x + L, y - 2], [x, y - 2], [x, y + 36], [x + L, y + 36]], 4, 3), ln([[x - 14, y + 17], [x, y + 17]], 4, 5), box(x + fill, y, 8, 34, 4), ln([[x + fill + 8, y + 17], [x + L + 34, y + 17]], 4, 4), ln([[x + L + 34, y - 2], [x + L + 34, y + 36]], 4, 5)]
+
+pic('g9-x7',
+  scene=P(130, [syringe(70, 72, 150, 104), ic('hand', 34, 66, 44, 2), ar(300, 89, 262, 89, 2, 5), tx('push', 300, 104, 2), tx('air', 122, 84, 1), syringe(70, 10, 150, 42, 2), tx('it springs back', 296, 52, 1), ar(262, 38, 306, 38, 1, 3)],
+    'A syringe with a finger over its closed end. First the air fills most of it. Then the plunger is pushed in and the air has much less room; an arrow shows that the plunger springs back.', W=350),
+  setup=P(196, [gl(0, 340, 8), ic('scale', 170, 9, 96), box(157, 52, 26, 60, 1), ln([[155, 128], [155, 50], [185, 50], [185, 128]], 4, 3), box(157, 112, 26, 7, 4), ln([[170, 119], [170, 152]], 4, 4), ln([[152, 152], [188, 152]], 4, 5), ar(170, 190, 170, 158, 2, 4), tx('push slowly', 184, 174, 2, 'start'), tx('read the volume', 200, 84, 1, 'start'), ln([[196, 88], [186, 88]], 1, 1.6), tx('read the push, in kg', 226, 26, 4, 'start'), tx('clay', 146, 50, 4, 'end')],
+    'A syringe stands upright on a kitchen balance, its tip closed with clay. A hand pushes the plunger down. The volume is read on the syringe and the push on the balance.'),
+  exit={'e2': P(120, [ln([[190, 108], [14, 108], [14, 70], [190, 70]], 4, 3), box(16, 72, 90, 34, 1), box(106, 70, 9, 38, 4), ln([[115, 89], [220, 89]], 4, 4), tx('50 cm³ at 120 kPa', 280, 84, 1), ln([[190, 48], [14, 48], [14, 10], [190, 10]], 4, 3), box(16, 12, 135, 34, 2), box(151, 10, 9, 38, 4), ln([[160, 29], [220, 29]], 4, 4), tx('75 cm³ at ?', 280, 24, 2)],
+      'A cylinder with 50 cubic centimetres of gas at 120 kilopascals, and below it the same cylinder when the piston has moved and the gas fills 75 cubic centimetres.')},
+  puzzle=P(130, [ic('person', 50, 9, 40), ic('girl', 290, 9, 44, 2), dict(line=[[84, 58], [140, 108], [190, 96], [262, 88]], c=1, w=2, dash=True, smooth=True), *[dot(x, y, 1, 3) for x, y in [(100, 76), (124, 96), (150, 114), (178, 100), (208, 92), (238, 92)]], tx('1500 years ago', 4, 107, 4, 'start'), tx('today', 290, 106, 2), tx('the winds mix the air', 170, 40, 1), gl()],
+    'A person who lived 1500 years ago breathes out, and the winds carry the molecules around the world until a girl breathes some of them in today.'))
+
+pic('g9-x8',
+  scene=P(130, [bench(0, 340, 8), ic('cup', 86, 9, 74), tx('tea, 80 °C', 72, 84, 2), ln([[252, 20], [284, 74]], 4, 3), *[ln([[284 + a * 7, 76 + b * 7], [284 + a * 24, 76 + b * 24]], 2, 2) for a, b in [(1, 0), (0.7, 0.7), (0, 1), (-0.7, 0.7), (-1, 0.1), (0.8, -0.5)]], tx('spark, 1000 °C', 280, 112, 2), tx('Which', 180, 60, 4), tx('burns you?', 180, 42, 4)],
+    'A cup of tea at 80 degrees and a sparkler whose sparks are at 1000 degrees.'),
+  setup=P(170, [bench(0, 340, 8), ic('kettle', 104, 9, 124), ic('thermometer', 196, 12, 15), tx('stir, then read', 208, 96, 2, 'start'), ic('stopwatch', 290, 12, 44), tx('10 s at a time', 290, 78, 4), tx('1.0 kg of water', 104, 124, 1), tx('switch off at the wall', 104, 152, 2)],
+    'An electric kettle with one kilogram of water, a thermometer and a stopwatch. The kettle is switched on for ten seconds at a time.'),
+  exit={'e4': P(120, [bench(0, 340, 8), ic('cup', 90, 9, 74), ic('ball', 250, 10, 40, 4), tx('tea, 80 °C', 90, 86, 1), tx('metal, 80 °C', 250, 86, 4), tx('equal masses', 170, 108, 3)],
+      'A cup of tea and a metal ball of the same mass, both at 80 degrees.')},
+  puzzle=P(170, [ln([[20, 150], [104, 150], [110, 14]], 4, 4), box(112, 12, 200, 12, 1), dict(line=[[60, 154], [100, 154], [116, 140], [124, 30]], c=1, w=8, smooth=True), dim(200, 24, 200, 150, '100 m', 12, -4, 3, 'start'), tx('? °C', 60, 166, 1), tx('? °C warmer', 268, 36, 2)],
+    'A waterfall 100 metres high. Is the water at the bottom warmer than at the top?'))
+
+pic('g9-x9',
+  scene=P(150, [box(0, 92, 340, 16, 4), box(0, 0, 340, 92, 1), ic('walker', 74, 108, 24), tx('ice', 200, 96, 4), ic('fish', 120, 40, 60, 2), ic('fish', 246, 22, 48, 3, flip=True), tx('How warm is it down here?', 190, 74, 2)],
+    'A person walks on the ice of a frozen lake while two fish swim in the water below.'),
+  setup=P(150, [bench(0, 340, 8), *[z for i, (h, f) in enumerate([(28, 30), (42, 46), (56, 61)]) for z in (box(36 + 96 * i, 12, 54, h, 1), dict(box=[36 + 96 * i, 12, 54, f], c=2, fill=False, dash=True), ln([[36 + 96 * i, 92], [36 + 96 * i, 12], [90 + 96 * i, 12], [90 + 96 * i, 92]], 4, 2.5))], tx('water', 63, 104, 1), tx('ice next morning', 176, 104, 2), ln([[196, 100], [184, 60]], 2, 1.5), ic('icecube', 300, 104, 30), tx('freezer overnight', 270, 138, 4)],
+    'Three straight plastic cups with different amounts of water. Dashed boxes show how far the ice reaches the next morning: a little higher than the water.'),
+  exit={'e3': P(140, [box(20, 96, 300, 14, 4), box(20, 12, 300, 84, 1), tx('ice', 170, 98, 4), tx('? °C', 170, 72, 1), tx('? °C', 170, 20, 1), ic('fish', 80, 34, 52, 2), tx('air: −10 °C', 170, 124, 3)],
+      'A frozen lake with ice on top. The temperatures just under the ice and at the bottom are asked for.')},
+  puzzle=P(140, [dict(line=[[round(92 + 50 * math.cos(math.radians(a)), 1), round(70 + 50 * math.sin(math.radians(a)), 1)] for a in range(28, 333, 8)], c=4, w=12), tx('gap?', 158, 66, 2, 'start'), box(226, 20, 100, 100, 4), circ(276, 70, 22, 1), tx('hole?', 276, 66, 1)],
+    'A steel ring with a gap, like the letter C, and a metal plate with a round hole. Both are heated.'))
+
+pic('g9-x10',
+  scene=P(140, [box(0, 0, 150, 26, 1), ln([[150, 0], [150, 30], [340, 30]], 4, 4), ic('girl', 206, 31, 46), *[ic('drop', x, y, 8) for x, y in [(186, 60), (226, 74), (190, 96), (228, 44)]], ic('sun', 300, 82, 50), tx('40 °C', 262, 118, 2), ar(60, 92, 160, 92, 1, 3), ar(60, 74, 150, 74, 1, 3), tx('breeze', 84, 104, 1), tx('Brr!', 206, 130, 1)],
+    'A wet girl stands beside a swimming pool in the hot sun. A breeze blows and she shivers.'),
+  setup=P(170, [gl(0, 340, 8), ln([[20, 150], [320, 150]], 4, 3), box(96, 78, 56, 66, 1), box(236, 78, 56, 66, 1), ln([[96, 148], [152, 148]], 4, 3), ln([[236, 148], [292, 148]], 4, 3), circ(34, 100, 24, 4, False), ln([[34, 76], [34, 10]], 4, 4), ln([[20, 88], [48, 112]], 4, 3), ln([[20, 112], [48, 88]], 4, 3), ar(62, 108, 90, 108, 1, 3), ar(62, 94, 90, 94, 1, 3), ln([[196, 10], [196, 144]], 2, 6), tx('fan', 34, 130, 4), tx('screen', 196, 154, 2), tx('weigh both', 124, 50, 3), tx('every 5 min', 124, 32, 3), tx('no wind', 264, 50, 3)],
+    'Two equal wet cloths hang from a line. A fan blows on the first. A screen keeps the wind away from the second.'),
+  puzzle=P(130, [box(0, 0, 340, 14, 4), *[ln([[x, 14], [x + 9, 26], [x + 18, 14]], 3, 2) for x in range(40, 300, 16)], ic('dishwater', 110, 26, 84), ic('dishwater', 224, 26, 84), tx('straw', 24, 26, 3), ic('moon', 300, 84, 34), tx('air: 5 °C, dry', 90, 104, 1), tx('ice by morning?', 190, 74, 2)],
+    'Two shallow dishes of water stand on straw under a clear night sky. The air is at 5 degrees and dry.'))
+
+pic('g9-x11',
+  scene=P(140, [box(30, 8, 90, 122, 2), dot(108, 66, 4, 5), tx('wood', 75, 90, 2), ln([[210, 8], [210, 84], [262, 84], [262, 66]], 4, 9), ln([[222, 96], [240, 96]], 4, 6), ln([[231, 84], [231, 96]], 4, 4), tx('metal', 290, 90, 4), tx('both: 15 °C', 168, 120, 1), ic('hand', 170, 44, 48), tx('Which feels', 290, 44, 2), tx('colder?', 290, 26, 2)],
+    'A wooden door and a metal tap in the same cold room, both at 15 degrees, and a hand that touches them.'),
+  setup=P(170, [bench(0, 340, 8), *tank(90, 11, 70, 62, 44), ln([[128, 22], [214, 150]], 4, 6), *[dot(128 + 86 * f, 22 + 128 * f + 7, 2, 5) for f in (0.46, 0.57, 0.68, 0.79, 0.9)], tx('butter and a mustard seed', 224, 82, 2, 'start'), tx('hot water', 84, 34, 1, 'end'), tx('6 cm', 196, 146, 2, 'end'), tx('2 cm', 152, 88, 2, 'end'), ic('stopwatch', 306, 12, 40)],
+    'A long steel spoon stands in hot water. Small dabs of butter, each with a mustard seed, are stuck along its handle at 2 to 6 centimetres.', W=400),
+  exit={'e4': P(120, [bench(0, 340, 8), ic('icecube', 90, 10, 56), box(200, 9, 84, 74, 2), ic('icecube', 242, 16, 56), tx('in the open', 90, 82, 1), tx('in a woollen blanket', 242, 98, 2), ic('sun', 24, 74, 36)],
+      'A block of ice in the open and another one wrapped in a woollen blanket on a hot day.')},
+  puzzle=P(130, [box(0, 0, 340, 24, 4), dict(box=[30, 24, 120, 12], c=2, fill=True), dict(ellipse=[90, 48, 54, 12], c=1, w=2.5, fill=True), tx('foam under', 90, 68, 2), dict(ellipse=[250, 36, 54, 12], c=1, w=2.5, fill=True), dict(box=[190, 49, 120, 12], c=2, fill=True), tx('foam over', 250, 70, 2), tx('cold ground', 170, 5, 4), tx('Which keeps you warmer?', 170, 104, 1)],
+    'A sleeper on a foam mat, and a sleeper on the bare ground with the foam on top.'))
+
+pic('g9-x12',
+  scene=P(150, [gl(0, 340, 8), ic('car', 70, 9, 100, 1), ic('car', 250, 9, 100, 2), ic('tree', 296, 9, 96), tx('frost', 70, 58, 1), tx('none', 226, 58, 2), ic('moon', 30, 112, 26), ar(70, 74, 70, 132, 2, 2.5), ar(236, 76, 252, 104, 2, 2.5), ar(266, 100, 252, 72, 2, 2.5), tx('open sky', 116, 128, 4)],
+    'Two cars on a clear winter night. The one under the open sky has frost on its roof. The one under a tree has none.', W=350),
+  setup=P(150, [gl(0, 340, 8), ic('sun', 40, 92, 52), *[z for i in range(3) for z in (box(110 + 82 * i, 10, 42, 62, 4, False), *([box(110 + 82 * i, 10, 42 * (i * 2) / 4, 62, 2)] if i else []), ln([[106 + 82 * i, 74], [156 + 82 * i, 74]], 4, 4), ic('thermometer', 131 + 82 * i, 66, 9))], tx('0 quarters', 131, 132, 4), tx('2 quarters', 213, 132, 4), tx('all 4', 295, 132, 4), ar(70, 90, 100, 70, 2, 2.5)],
+    'Cans covered in foil stand in the sun, each with a thermometer in its lid. None, two quarters or all of the side is covered in dull black paper.'),
+  puzzle=P(140, [circ(84, 70, 44, 1), circ(256, 70, 44, 2), circ(256, 70, 56, 2, False, dash=True), tx('no blanket', 84, 66, 1), tx('thick air', 256, 66, 2), ar(136, 96, 168, 112, 3, 2.5), ar(204, 96, 174, 112, 3, 2.5), tx('238 W out', 170, 122, 3), tx('?', 170, 60, 4, s=20)],
+    'Two planets that give out the same 238 watts from each square metre. One has no greenhouse gases, the other a thick air.'))

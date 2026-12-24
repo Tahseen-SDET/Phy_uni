@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { dayStages, finishCheck, words, dayProblems, flat } from '../src/app/engine/dayplan.js';
 import { speakable, texToWords } from '../src/app/engine/speech.js';
 import { turn } from '../src/late/dark.js';
+import * as heat from '../src/late/scenes10.js';
 import { MODELS, OUTPUTS, outputFor } from '../src/app/engine/predict.js';
 import fs from 'node:fs';
 
@@ -190,6 +191,32 @@ describe('prediction quantities', () => {
     const d = (depth, rho = 2.7, fluid = 1) => ({ depth, rho, fluid });
     expect(f('dip', null, d(0))).toBeCloseTo(13.23, 9); expect(f('dip', 'up', d(5))).toBeCloseTo(2.45, 9); expect(f('dip', null, d(10))).toBeCloseTo(8.33, 9); expect(f('dip', null, d(20))).toBe(f('dip', null, d(10)));
     expect(f('dip', 'aside', d(10, 2.7, 1.3))).toBeCloseTo(500, 9); expect(f('dip', null, d(20, 0.6))).toBeCloseTo(0, 9); expect(f('dip', 'up', d(20, 0.6))).toBeCloseTo(4.9 * 0.6, 9);
+  });
+  it('heat: a gas, water near freezing, drying, conduction, convection, cans and the Earth (X7, X9 to X12)', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    // A gas: pressure × volume stays the same at one temperature; the pressure is proportional to the kelvin temperature.
+    const g = { volume: 60, temp: 27, amount: 1 }; expect(f('piston', null, g)).toBeCloseTo(100, 9); expect(f('piston', null, { ...g, volume: 30 })).toBeCloseTo(200, 9);
+    for (const volume of [15, 35, 60]) expect(f('piston', 'pv', { ...g, volume })).toBeCloseTo(6000, 9); expect(f('piston', null, { ...g, temp: 327 })).toBeCloseTo(200, 9);
+    // Water is smallest at 4 °C, and just as much bigger one degree below as one degree above.
+    const c = { temp: 4, flask: 500, bore: 3 }; expect(f('coldwater', null, c)).toBe(0); expect(f('coldwater', null, { ...c, temp: 0 })).toBeCloseTo(f('coldwater', null, { ...c, temp: 8 }), 9); expect(f('coldwater', 'extra', { ...c, temp: 0 })).toBeCloseTo(56, 9);
+    // Drying: half the area takes twice as long; wind, warmth and dry air all help; the cloth is colder than the air.
+    const d = { wind: 0, temp: 25, humid: 50, area: 1 }, T = p => f('drying', null, { ...d, ...p }); expect(T({ area: 0.5 }) / T({})).toBeCloseTo(2, 9);
+    for (const p of [{ wind: 4 }, { temp: 40 }, { humid: 20 }]) expect(T(p)).toBeLessThan(T({})); expect(T({ humid: 90 })).toBeGreaterThan(T({})); expect(f('drying', 'cloth', d)).toBeCloseTo(17.9, 0);
+    // A rod: twice the length takes four times as long, eight times the conductivity an eighth of the time.
+    const r = { k: 50, length: 20, hot: 100 }; expect(f('rod', null, { ...r, length: 40 }) / f('rod', null, r)).toBeCloseTo(4, 9); expect(f('rod', null, r) / f('rod', null, { ...r, k: 400 })).toBeCloseTo(8, 9);
+    expect(f('convection', null, { power: 500, mass: 1, bottom: 0 })).toBe(0); expect(f('convection', null, { power: 500, mass: 1, bottom: 1 })).toBeCloseTo(14.29, 2);
+    const can = emit => f('cans', null, { emit, start: 90, room: 20 }); expect(can(95)).toBeLessThan(can(50)); expect(can(50)).toBeLessThan(can(5)); expect(f('cans', null, { emit: 95, start: 20, room: 20 })).toBeCloseTo(20, 9);
+    const e = trap => f('greenhouse', null, { trap, reflect: 30, sun: 100 }); expect(e(0)).toBeCloseTo(-18.5, 0); expect(e(78)).toBeCloseTo(15, 0); expect(e(84)).toBeCloseTo(18.7, 0);
+  });
+  it('the heat pictures and the heat predictions use the same numbers', () => {
+    const f = (sim, id, p) => outputFor(sim, id).f(p);
+    for (const p of [{ volume: 60, temp: 27, amount: 1 }, { volume: 15, temp: 327, amount: 2 }, { volume: 45, temp: -73, amount: 0.5 }]) expect(heat.gasP(p)).toBeCloseTo(f('piston', null, p), 6);
+    for (const p of [{ temp: 0, flask: 1000, bore: 2 }, { temp: 12, flask: 250, bore: 5 }]) expect(heat.waterUp(p)).toBeCloseTo(f('coldwater', null, p), 6);
+    for (const p of [{ wind: 0, temp: 10, humid: 90, area: 0.25 }, { wind: 6, temp: 40, humid: 20, area: 1 }]) { expect(heat.dryTime(p)).toBeCloseTo(f('drying', null, p), 6); expect(heat.wetTemp(p)).toBeCloseTo(f('drying', 'cloth', p), 6); }
+    for (const p of [{ k: 20, length: 40, hot: 60 }, { k: 400, length: 10, hot: 200 }]) expect(heat.dropTime(p)).toBeCloseTo(f('rod', null, p), 6);
+    for (const p of [{ power: 100, mass: 2, bottom: 1 }, { power: 500, mass: 1, bottom: 0 }]) { expect(heat.warmed(p, 120).low - 20).toBeCloseTo(f('convection', null, p), 6); }
+    for (const p of [{ emit: 95, start: 95, room: 10 }, { emit: 5, start: 50, room: 35 }]) { expect(heat.canT(p, 20)).toBeCloseTo(f('cans', null, p), 4); expect(heat.glow(p)).toBeCloseTo(f('cans', 'ir', p), 6); }
+    for (const p of [{ trap: 0, reflect: 60, sun: 80 }, { trap: 100, reflect: 10, sun: 120 }]) { const b = heat.balance(p); expect(b.T).toBeCloseTo(f('greenhouse', null, p), 2); expect(b.back).toBeCloseTo(f('greenhouse', 'back', p), 6); expect(b.pass + b.away).toBeCloseTo(b.inn - b.back, 6); }   // what comes in goes out
   });
   it('dark mode turns surfaces dark and ink light, and leaves strong colours and white words alone', () => {
     const light = c => Number(/,([\d.]+)%,[\d.]+\)$/.exec(c)[1]);
