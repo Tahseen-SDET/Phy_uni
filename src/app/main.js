@@ -6,7 +6,7 @@ import { tex, toast } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
 import { enhanceLab, applyLock, readoutFor, captionFor, presetFor, showsControl, packModel } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
-import { renderLabs } from './features/labsView.js';
+import { renderLabs, hasEquations } from './features/labsView.js';
 import { renderExams } from './features/exams.js';
 import { renderStudio, enhanceResearchClass, hydrateAudio } from './features/research.js';
 import { renderTranscript, applyElectives } from './features/credits.js';
@@ -142,7 +142,7 @@ window.addEventListener('resize', () => { if (state.view === 'class') setStickyT
 // The pages that share a section are tabs along its top (U6).
 function subnav() {
   const el = document.getElementById('subnav'); if (!el) return;
-  const s = sectionOf(state.view), when = { capstone: hasCapstone(state.year), studio: isResearchYear(state.year) || state.view === 'studio' };
+  const s = sectionOf(state.view), when = { equations: hasEquations(), capstone: hasCapstone(state.year), studio: isResearchYear(state.year) || state.view === 'studio' };
   const tabs = (s.tabs || []).filter(t => !t[2] || !t[2].when || when[t[2].when]);
   el.hidden = !tabs.length;
   el.setAttribute('aria-label', s.name + ' pages');
@@ -259,7 +259,7 @@ PU.ensureLate = () => {
   document.head.appendChild(lateTag);
 };
 // Called once src/late has run: a page drawn before it arrived gets its picture and tools.
-PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); } catch (e) { console.error(e); } };
+PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); if (state.view === 'labs' && PU.labsTab === 'equations') draw(); } catch (e) { console.error(e); } };
 
 const legacyDraw = window.draw;
 const WHOLE_YEAR = ['exams', 'grades', 'labs', 'parents', 'transcript'];

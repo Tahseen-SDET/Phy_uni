@@ -1,6 +1,8 @@
 // Content validator: schema + meaning checks for week packs, the prerequisite graph, placement bank and lab data.
 // Usage: node tools/validate.mjs   (exit code 1 on any error)
 import { checkRay, rayAnswer, rayImage, rayLines } from '../src/app/engine/raydiag.js';
+import { balance, checkEquation, parseFormula } from '../src/app/engine/equation.js';
+import { EQUATIONS } from '../src/late/eqdata.js';
 import { ICONS } from '../src/app/engine/icons.js';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -136,6 +138,19 @@ function checkProblem(where, p, outcomes, pk) {
     for (const l of rayLines(p)) if (Math.abs(l.y) > Math.min(v.up, v.down) * 0.9) err(where, `ray: ray "${l.ray}" misses the mirror (it arrives ${l.y.toFixed(1)} cm from the axis)`);
     if (!checkRay(p, a).correct) err(where, 'ray: the reference answer is not accepted');
   }
+  if (p.type === 'equation') {
+    // Equations: every formula reads, the numbers given are the smallest that balance, and a right answer passes.
+    if (p.ask === 'formula') { if (parseFormula(p.formula || '').error) err(where, `equation: "${p.formula}" is not a formula`); else if (!checkEquation(p, p.formula).correct) err(where, 'equation: the right formula is not accepted'); }
+    else {
+      const all = [...(p.left || []), ...(p.right || [])], bad = all.find(f => parseFormula(f).error), best = bad ? null : balance(p.left, p.right);
+      if (bad) err(where, `equation: "${bad}" is not a formula`);
+      else if (!best) err(where, 'equation: it has no single set of smallest numbers');
+      else if (best.join() !== (p.answer || []).join()) err(where, `equation: the smallest numbers are ${best.join(', ')}, not ${(p.answer || []).join(', ')}`);
+      else if (p.ask === 'balance' && best.every(n => n === 1)) err(where, 'equation: it is balanced before the learner starts');
+      else if (Math.max(...best) > 20) err(where, 'equation: a number is over 20, which the buttons do not reach');
+      else if (!checkEquation(p, p.ask === 'write' ? `${p.left.map((f, i) => best[i] + f).join(' + ')} -> ${p.right.map((f, i) => best[p.left.length + i] + f).join(' + ')}` : best).correct) err(where, 'equation: the right answer is not accepted');
+    }
+  }
   if (p.type === 'fbd') {
     // Free-body diagrams: unique forces, distractors that explain themselves, and reference sizes that satisfy the comparisons.
     const ids = [...p.forces, ...(p.distractors || [])].map(f => f.id);
@@ -156,6 +171,9 @@ function checkProblem(where, p, outcomes, pk) {
 
 // The open weeks have no pack; each shows the weeks before it on one page.
 for (const y of years) for (const sl of y.slots || []) if (sl.track === 'open') { if (!sl.figure) err(`${y.id} week ${sl.week}`, 'an open week needs its picture (OPEN in tools/packs/pictures.py)'); checkFigure(`${y.id} week ${sl.week}`, sl.figure); }
+
+// The equation practice of the Lab.
+{ const seen = new Set(); for (const s of EQUATIONS) for (const q of s.items) { const at = `equations ${q.id}`; checkProblem(at, q, null, { version: 2 }); if (seen.has(q.id)) err(at, 'duplicate id'); seen.add(q.id); if (!q.solution) err(at, 'needs a solution'); } }
 
 // ---------- packs ----------
 const ajv = new Ajv({ allErrors: true, strict: false });

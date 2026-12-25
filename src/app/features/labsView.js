@@ -4,9 +4,22 @@ import { content } from '../core/content.js';
 import * as store from '../core/store.js';
 import { notebookHtml, createDataset, openDataset } from './notebook.js';
 import { sensorsHtml, sensorState, stopAll } from './sensors.js';
+import { mySubjects } from './timetable.js';
+import { subjectOf } from '../core/subjects.js';
+import { problemList } from '../engine/problems.js';
 
 const TABS = [['notebook', '📈 Data notebook'], ['sensors', '📱 Phone-sensor labs'], ['history', '🏛️ Historic experiments']];
-let histOpen = null;
+let histOpen = null, eqStep = 'warm';
+
+// Balancing equations: practice in the Lab of a chemistry year. The questions come with the later file (src/late/eqdata.js).
+export const hasEquations = () => subjectOf(state.year) === 'chemistry' && mySubjects().some(s => s.id === 'chemistry');
+function equationsHtml() {
+  const steps = window.PU.equations;
+  if (!steps) { window.PU.ensureLate(); return '<div class="card pad" role="status"><p class="muted">Loading the equations…</p></div>'; }
+  const solved = new Set(store.get().attempts.filter(a => a.mode === 'try' && a.score > 0).map(a => a.pid)), cur = steps.find(s => s.id === eqStep) || steps[0];
+  const chips = steps.map(s => `<button type="button" class="btn sm ${s === cur ? '' : 'outline'}" aria-pressed="${s === cur}" data-eq-step="${s.id}">${esc(s.name)} · ${s.items.filter(q => solved.has(q.id)).length} of ${s.items.length}</button>`).join('');
+  return `<p>In a reaction, atoms only change partners: none is made and none is lost. So a balanced equation has the same atoms on both sides, in the smallest whole numbers.</p><p>Change only the number <strong>in front of</strong> a formula. The small numbers inside it say which substance it is: H₂O is water, and H₂O₂ is hydrogen peroxide.</p><p class="small muted">Where it is taught: CBSE Class 10, ICSE Class 9 and IGCSE topic 3.</p><div class="row pu-tabs" role="group" aria-label="Steps">${chips}</div><h2 class="pu-rx-h">${esc(cur.name)}</h2><p class="muted">${esc(cur.about)}</p>${problemList(cur.items, { mode: 'try' })}`;
+}
 
 function historyHtml() {
   const H = Object.values(content().historic || {}).sort((a, b) => a.year - b.year);
@@ -17,15 +30,18 @@ function historyHtml() {
 }
 
 export function renderLabs(v) {
+  const eq = hasEquations();
+  if (window.PU.labsTab === 'equations' && !eq) window.PU.labsTab = 'notebook';
   const tab = window.PU.labsTab || 'notebook';
   if (tab !== 'sensors') stopAll();
-  const body = tab === 'notebook' ? notebookHtml() : tab === 'sensors' ? sensorsHtml() : historyHtml();
-  v.innerHTML = `<div class="eyebrow">DATA &amp; LABS</div><h1>Measure, plot, fit, conclude.</h1><p class="muted">Real data teaches more than an animation. Record measurements, fit them, and compare with what famous experiments found.</p><div class="row pu-tabs" role="tablist">${TABS.map(([id, l]) => `<button class="btn sm ${tab === id ? '' : 'outline'}" role="tab" aria-selected="${tab === id}" data-labs-tab="${id}">${l}</button>`).join('')}</div><div class="section">${body}</div>`;
+  const body = tab === 'notebook' ? notebookHtml() : tab === 'sensors' ? sensorsHtml() : tab === 'equations' ? equationsHtml() : historyHtml();
+  v.innerHTML = `<div class="eyebrow">DATA &amp; LABS</div>${tab === 'equations' ? '<h1>Balance the atoms.</h1>' : '<h1>Measure, plot, fit, conclude.</h1><p class="muted">Real data teaches more than an animation. Record measurements, fit them, and compare with what famous experiments found.</p>'}<div class="row pu-tabs" role="tablist">${(eq ? [...TABS, ['equations', '⚖️ Equations']] : TABS).map(([id, l]) => `<button class="btn sm ${tab === id ? '' : 'outline'}" role="tab" aria-selected="${tab === id}" data-labs-tab="${id}">${l}</button>`).join('')}</div><div class="section">${body}</div>`;
 }
 
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button'); if (!b) return;
   if (b.dataset.labsTab) { window.PU.labsTab = b.dataset.labsTab; if (b.dataset.labsTab !== 'sensors') sensorState.lab = null; draw(); return; }
+  if (b.dataset.eqStep) { eqStep = b.dataset.eqStep; draw(); return; }
   if (b.dataset.hxOpen) { histOpen = b.dataset.hxOpen; draw(); window.scrollTo(0, 0); return; }
   if (b.hasAttribute('data-hx-back')) { histOpen = null; draw(); return; }
   if (b.dataset.hxAnalyse) {

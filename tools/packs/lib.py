@@ -223,6 +223,19 @@ def RAY(diff, out, prompt, mirror, d, h, rays, view, hints, solution, f=None, to
     if mis: q["misconception"] = mis
     return q
 
+def EQN(diff, out, prompt, left, right, answer, hints, solution, ask="balance", names=None, topic=None, right_say=None):
+    """Balance a chemical equation. left, right: formulas such as "Ca(OH)2", "SO4^2-"; answer: the smallest whole numbers, left then
+    right. ask="balance" gives the formulas; ask="write" has the learner type the whole equation (name the substances in the prompt,
+    and in names = {formula: name}, so that the feedback doesn't give a formula away)."""
+    q = dict(type="equation", ask=ask, difficulty=diff, outcome=out, prompt=prompt, left=list(left), right=list(right), answer=list(answer), hints=hints, solution=solution, _topic=topic)
+    if names: q["names"] = names
+    if right_say: q["feedbackRight"] = right_say
+    return q
+
+def FORMULA(diff, out, prompt, formula, hints, solution, topic=None):
+    """Type the formula of a named substance, such as "Al2(SO4)3"."""
+    return dict(type="equation", ask="formula", difficulty=diff, outcome=out, prompt=prompt, formula=formula, hints=hints, solution=solution, _topic=topic)
+
 def FBD(diff, out, prompt, obj, forces, distractors, hints, solution, sizes=(), surface=None, topic=None):
     """Draw a free-body diagram: the learner adds the forces that act on `obj`, with directions and sizes.
     forces: [(id, label, dir, size)], dir one of up, down, left, right, up-left, up-right, down-left, down-right;

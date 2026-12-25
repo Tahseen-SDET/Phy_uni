@@ -43,6 +43,7 @@ VIEWS = [
     # Phase 8: the day's classes with one done and one set aside, the subject bar, and chemistry's pages and lesson.
     ('today, a class done', "(()=>{state.done['g9:1:1']=true; PU.store.update(d=>{d.study.finished['g9:1:1']=Date.now(); d.aside={day:null,subjects:[]}}); navigate('home')})()"), ('today, not today', "document.querySelector('[data-pu-aside]')?.click()"),
     ('chemistry map', "setYear('chem-g9', true); navigate('year')"), ('chemistry topics', "navigate('atlas')"), ('chemistry exams', "navigate('exams')"), ('chemistry report', "navigate('grades')"), ('chemistry lab', "navigate('lab')"), ('chemistry resources', "navigate('resources')"),
+    ('equations', "PU.labsTab='equations'; navigate('labs'); document.querySelector('[data-pu-eqcount]').click(); document.querySelector('[data-pu-eqstep=\"0:1\"]').click()"), ('equations to write', "document.querySelector('[data-eq-step=\"write\"]').click()"),
     *[(f'chemistry day {d}', f"jump(1,{d},'class'); PU.store.update(x=>{{x.hooks['chem-g9-w01']={{text:'because the mud is heavier',at:1}}}}); draw()") for d in (1, 2, 3, 4, 5)],
     ('back to physics', "setYear('g9')"),
 ]

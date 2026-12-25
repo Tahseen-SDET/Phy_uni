@@ -4,7 +4,7 @@ export const SECTIONS = [
   { id: 'today', name: 'Today', icon: '🏠', home: 'home' },
   { id: 'course', name: 'Course', icon: '🗺️', home: 'year', also: ['unit', 'board'], tabs: [['year', 'Course map'], ['class', 'Class'], ['book', 'Textbook'], ['atlas', 'Topics'], ['resources', 'Resources'], ['catalog', 'All years']] },
   { id: 'practice', name: 'Practice & Exams', icon: '📝', home: 'exams' },
-  { id: 'lab', name: 'Lab', icon: '🔬', home: 'lab', tabs: [['lab', 'Animations'], ['labs', 'Data notebook', { tab: 'notebook' }], ['labs', 'Phone sensors', { tab: 'sensors' }], ['labs', 'Famous experiments', { tab: 'history' }], ['capstone', 'Capstone', { when: 'capstone' }], ['studio', 'Research and thesis', { when: 'studio' }]] },
+  { id: 'lab', name: 'Lab', icon: '🔬', home: 'lab', tabs: [['lab', 'Animations'], ['labs', 'Data notebook', { tab: 'notebook' }], ['labs', 'Phone sensors', { tab: 'sensors' }], ['labs', 'Famous experiments', { tab: 'history' }], ['labs', 'Equations', { tab: 'equations', when: 'equations' }], ['capstone', 'Capstone', { when: 'capstone' }], ['studio', 'Research and thesis', { when: 'studio' }]] },
   { id: 'progress', name: 'Progress', icon: '📊', home: 'grades', tabs: [['grades', 'Report card'], ['badges', 'Badges'], ['parents', 'For parents'], ['transcript', 'Transcript']] },
   { id: 'settings', name: 'Settings', icon: '⚙️', home: 'settings' }
 ];

@@ -5,6 +5,8 @@ import { esc, rich, toast } from '../core/dom.js';
 import * as store from '../core/store.js';
 import { check, expectedValue, fmt, FBD_DIRS } from './checkers.js';
 import { rayWords } from './raydiag.js';
+import { eqWords } from './equation.js';
+import { eqHtml, eqLabel, eqReady, eqResponse, eqShort, eqSolution, mountEquations } from './equationTool.js';
 import { mountRays, rayHtml, rayReady, rayResponse, raySolution } from './rayTool.js';
 import { attemptScore, scheduleReview, seededShuffle } from './mastery.js';
 import { SHAPES, SHAPE_NAME } from './shapes.js';
@@ -49,7 +51,7 @@ const HINT_WAIT = 60000;
 // Button text with maths: drawn for the eye, and said in words for screen readers, which can't always
 // read drawn maths inside a button.
 const btnText = t => /\$/.test(t || '') ? `<span aria-hidden="true">${rich(t)}</span><span class="sr-only">${esc(speakable(t))}</span>` : rich(t);
-const TYPE_LABEL = { ray: 'Ray diagram', fbd: 'Free-body diagram', numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
+const TYPE_LABEL = { equation: 'Equation', ray: 'Ray diagram', fbd: 'Free-body diagram', numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
 
 // A data table in a problem: { columns: [[name, unit], ...], rows: [[...], ...] }.
 export function tableHtml(t) {
@@ -188,7 +190,7 @@ export function renderProblem(problem, opts = {}) {
   }
   INST.set(iid, inst);
   const exam = mode === 'exam';
-  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${flagPills(problem)}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}${TAGS(inst)}</div>`;
+  const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(problem.type === 'equation' ? eqLabel(problem) : TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${flagPills(problem)}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}${TAGS(inst)}</div>`;
   const stem = `<div class="pu-prompt">${rich(problem.prompt)}</div>${problem.figure ? figureHtml(problem.figure) : ''}${problem.table ? tableHtml(problem.table) : ''}${dataNote(inst)}`;
   return `<div class="pu-prob ${inst.solved ? 'is-solved' : ''}" data-pu-prob="${esc(iid)}" data-type="${esc(problem.type)}" data-number="${esc(opts.number || '')}">${head}${stem}${inputHtml(inst)}${exam ? '' : actionsHtml(inst)}<div class="pu-feedback" aria-live="polite"></div>${exam ? '' : `<ol class="pu-hints">${(problem.hints || []).slice(0, inst.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol><div class="pu-solution" ${inst.solved || inst.solutionViewed ? '' : 'hidden'}>${solutionHtml(effective(problem, inst.ctx))}</div><div class="pu-bridge"></div>`}</div>`;
 }
@@ -218,6 +220,8 @@ function inputHtml(inst) {
       return fbdHtml(inst);
     case 'ray':
       return rayHtml(inst);
+    case 'equation':
+      return eqHtml(inst);
     case 'order':
       return `<ol class="pu-order">${inst.order.map((ix, pos) => `<li><span>${rich(p.items[ix])}</span><span class="pu-order-btns"><button type="button" class="pf-btn" data-pu-move="${pos}:-1" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>↑</button><button type="button" class="pf-btn" data-pu-move="${pos}:1" aria-label="Move down" ${pos === inst.order.length - 1 ? 'disabled' : ''}>↓</button></span></li>`).join('')}</ol>`;
     case 'spot':
@@ -243,6 +247,7 @@ function answered(inst) {
   if (p.type === 'vector') { const o = p.origin || [0, 0]; return !!inst.vec && (inst.vec[0] !== o[0] || inst.vec[1] !== o[1]); }
   if (p.type === 'fbd') return Object.values(inst.fbd || {}).some(f => f && f.dir);
   if (p.type === 'ray') return rayReady(inst);
+  if (p.type === 'equation') return eqReady(inst);
   return true;
 }
 
@@ -253,7 +258,7 @@ function actionsHtml(inst) {
     return `<div class="pu-actions">${inst.explainOpen ? '' : `<button type="button" class="btn sm" data-pu-compare>Compare with the model answer</button><span class="small muted">The model answer opens only after you have written at least two sentences.</span>`}${hintBtn(inst)}${hookHtml(inst)}</div>`;
   }
   const ready = answered(inst);
-  return `<div class="pu-actions"><div class="pu-confseg${ready ? '' : ' pu-wait'}" role="group" aria-label="Check your answer and say how sure you are"><span class="pu-sure"><span class="pu-sure-long">Check · how sure?</span><span class="pu-sure-short">How sure?</span></span><button type="button" class="pu-seg" data-pu-check="sure">Sure</button><button type="button" class="pu-seg" data-pu-check="unsure">Unsure</button><button type="button" class="pu-seg" data-pu-check="guess">Guessing</button></div>${ready ? '' : `<span class="small muted pu-typefirst">${p.type === 'ray' ? 'Turn both rays and place the image, then check it.' : 'Type or choose an answer, then check it.'}</span>`}${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
+  return `<div class="pu-actions"><div class="pu-confseg${ready ? '' : ' pu-wait'}" role="group" aria-label="Check your answer and say how sure you are"><span class="pu-sure"><span class="pu-sure-long">Check · how sure?</span><span class="pu-sure-short">How sure?</span></span><button type="button" class="pu-seg" data-pu-check="sure">Sure</button><button type="button" class="pu-seg" data-pu-check="unsure">Unsure</button><button type="button" class="pu-seg" data-pu-check="guess">Guessing</button></div>${ready ? '' : `<span class="small muted pu-typefirst">${p.type === 'ray' ? 'Turn both rays and place the image, then check it.' : p.type === 'equation' && p.ask === 'balance' ? 'Set the number in front of each formula, then check it.' : 'Type or choose an answer, then check it.'}</span>`}${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
 }
 
 function hintState(inst) {
@@ -281,6 +286,7 @@ export function answerFacts(p) {
   if (p.type === 'vector') { const o = p.origin || [0, 0]; return 'Correct arrow: ' + vecWords(p, [o[0] + p.answer.x, o[1] + p.answer.y]); }
   if (p.type === 'fbd') return 'Forces: ' + fbdWords(p);
   if (p.type === 'ray') return 'Ray diagram: ' + rayWords(p);
+  if (p.type === 'equation') return 'Correct answer: ' + eqWords(p);
   return '';
 }
 
@@ -309,6 +315,7 @@ function solutionHtml(p) {
   if (p.type === 'sketch') ans = `<p><strong>Shape:</strong> ${esc(SHAPE_NAME[p.answer] || p.answer)}</p>`;
   if (p.type === 'vector') { const o = p.origin || [0, 0]; ans = `<p><strong>Answer:</strong> an arrow ${esc(vecWords(p, [o[0] + p.answer.x, o[1] + p.answer.y]))}</p>`; }
   if (p.type === 'fbd') ans = `<div class="pu-fbd-answer">${fbdSvg(p, Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])))}</div><p><strong>Forces:</strong> ${esc(fbdWords(p))}</p>`;
+  if (p.type === 'equation') ans = `<p><strong>Answer:</strong> ${esc(eqWords(p))}</p>${eqSolution(p)}`;
   if (p.type === 'ray') ans = `${raySolution(p)}<p><strong>Answer:</strong> ${esc(rayWords(p))}</p>`;
   if (p.type === 'explain') return `<div class="callout green"><strong>Model answer</strong>${rich(p.model)}</div>`;
   return `<div class="callout green"><strong>Worked solution</strong>${ans}${p.solution ? `<div>${rich(p.solution)}</div>` : ''}</div>`;
@@ -352,6 +359,7 @@ export function responseOf(inst) {
   if (p.type === 'vector') { const o = p.origin || [0, 0], v = inst.vec || o; return [v[0] - o[0], v[1] - o[1]]; }
   if (p.type === 'fbd') return JSON.parse(JSON.stringify(inst.fbd || {}));
   if (p.type === 'ray') return rayResponse(inst);
+  if (p.type === 'equation') return eqResponse(inst);
   return inst.selected;
 }
 export const instance = iid => INST.get(iid);
@@ -384,7 +392,7 @@ function doCheck(inst, confidence) {
   refresh(inst, '❌ ' + fb, 'bad');
   if (inst.wrong >= 2) document.dispatchEvent(new CustomEvent('pu:struggling', { detail: { iid: inst.iid, problem: p } }));
 }
-function shortResp(p, r) { if (p.type === 'choice') return 'option ' + r; if (p.type === 'ray') return r && r.img ? `image ${r.img.map(v => Math.round(v * 10) / 10).join(', ')}` : ''; if (p.type === 'fbd') return Object.entries(r || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${id} ${f.dir} ${f.size}`).join(', '); if (Array.isArray(r)) return r.join(','); return String(r ?? '').slice(0, 60); }
+function shortResp(p, r) { if (p.type === 'equation') return eqShort(p, r); if (p.type === 'choice') return 'option ' + r; if (p.type === 'ray') return r && r.img ? `image ${r.img.map(v => Math.round(v * 10) / 10).join(', ')}` : ''; if (p.type === 'fbd') return Object.entries(r || {}).filter(([, f]) => f && f.dir).map(([id, f]) => `${id} ${f.dir} ${f.size}`).join(', '); if (Array.isArray(r)) return r.join(','); return String(r ?? '').slice(0, 60); }
 
 // ---------- events ----------
 document.addEventListener('click', e => {
@@ -440,6 +448,7 @@ document.addEventListener('keydown', e => {
   const inst = INST.get(e.target.dataset.puInput); if (inst && !inst.solved) { e.preventDefault(); doCheck(inst, 'unsure'); }
 });
 mountRays(INST, inst => refresh(inst));
+mountEquations(INST, inst => refresh(inst));
 // ---------- vector problems: drag the arrow tip, or move it with the arrow keys ----------
 function vecSet(inst, tip) {
   const g = vecGrid(inst.problem), st = g.step || 1, snap = v => Math.round(v / st) * st;

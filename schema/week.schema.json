@@ -707,7 +707,8 @@
             "vector",
             "multi",
             "fbd",
-            "ray"
+            "ray",
+            "equation"
           ]
         },
         "difficulty": {
@@ -739,8 +740,36 @@
         "answer": {
           "type": [
             "object",
-            "string"
+            "string",
+            "array"
           ]
+        },
+        "ask": {
+          "enum": [
+            "balance",
+            "write",
+            "formula"
+          ]
+        },
+        "left": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "right": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "formula": {
+          "type": "string"
+        },
+        "names": {
+          "type": "object"
         },
         "check": {
           "type": "string"
@@ -1300,6 +1329,20 @@
               "object",
               "rays",
               "view"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "equation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ask"
             ]
           }
         }

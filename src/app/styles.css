@@ -670,3 +670,21 @@ body.study-focus .pu-subjects { display: none; }
 @media (max-width: 620px) { .pu-classes > section:not(:first-child) .pu-nextpic, .pu-classes .hero.pu-next:not(.begun) .pu-nsteps { display: none; } }
 :root[data-theme="dark"] .hero .btn.pu-ghost { background: #ffffff1f; border: 1px solid #ffffff59; box-shadow: none; }
 @media (max-width: 620px) { .pu-subj { padding: 9px 13px; } }
+
+/* ---------- balanced equations ---------- */
+.pu-rx { margin: 10px 0; }
+.pu-rx-row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 10px; }
+.pu-rx-sp { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--stroke, #d9e1ec); border-radius: 12px; background: var(--surface-tint, #f3f5ff); }
+.pu-rx-step { display: inline-flex; align-items: center; gap: 2px; }
+.pu-rx-step button { min-width: 34px; min-height: 38px; border-radius: 9px; border: 1px solid var(--stroke, #d9e1ec); background: var(--card, #fff); color: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.pu-rx-step button:disabled { opacity: .45; cursor: default; }
+.pu-rx-step output { min-width: 28px; text-align: center; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pu-rx-f { font-size: 19px; font-weight: 700; white-space: nowrap; }
+.pu-rx-op { font-size: 20px; font-weight: 700; color: var(--muted, #5b6b86); }
+.pu-rx-count { max-width: 460px; }
+.pu-rx-h { margin: 22px 0 4px; }
+/* No joined letters here: the page's font would show a typed -> as an arrow. */
+.pu-rx-type { margin: 10px 0; font-variant-ligatures: none; font-feature-settings: 'calt' 0; }
+.pu-rx-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pu-rx-in.wide { width: auto; min-width: 0; max-width: 420px; flex: 1 1 200px; }
+.pu-rx-read { min-height: 1.4em; margin: 6px 0; font-weight: 700; }
