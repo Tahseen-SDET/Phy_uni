@@ -1,5 +1,5 @@
 """The pictures of the chemistry lessons: openings, equipment, exit questions, puzzles (see pictures.py)."""
-from draw import P, ar, box, circ, dim, dot, gl, ic, ln, sw, tx
+from draw import P, ar, big, box, circ, dim, dot, gl, ic, ln, sw, tx
 from pictures import pic
 
 MILK, MUD, CLEAR_, CHALK = '#f3ead2', '#b08256', '#cfe6f7', '#e3e6ec'
@@ -65,3 +65,17 @@ pic('chem-g9-c5',
       'A cricket stadium 200 metres wide stands for an atom, with a dot in the middle for its nucleus.')},
   puzzle=P(134, [box(20, 40, 300, 16, 2), ln([[44, 40], [44, 4]], 2, 6), ln([[296, 40], [296, 4]], 2, 6), dict(icon='hand', at=[170, 57], w=60, c=4), ar(118, 104, 118, 62, 1, 3), ar(228, 40, 228, 100, 2, 3), tx('you push down', 110, 84, 1, 'end'), tx('the table pushes up', 336, 104, 2, 'end')],
     'A hand rests on a table. An arrow shows the push of the hand downwards, and another the push of the table upwards.'))
+
+# ---------- C12 Writing chemical formulae ----------
+def packet(x, y, line, w=88, h=74, c=1): return [box(x, y, w, h, c), ln([[x, y + h - 16], [x + w, y + h - 16]], c, 1.5), tx(line, x + w / 2, y + h - 12, 4), big('CaCO₃', x + w / 2, y + 22, 19)]
+def purse(x, y): return [dict(ellipse=[x, y, 24, 14], c=4, fill=True), ln([[x - 14, y + 4], [x - 4, y - 5], [x + 6, y + 5], [x + 15, y - 4]], 4, 1.2)]
+pic('chem-g9-c12',
+  scene=P(124, [gl(0, 340, 14), *packet(16, 16, 'एंटासिड', c=1), *packet(126, 16, '制酸剤', c=2), *packet(236, 16, 'antiácido', c=3), tx('Delhi', 60, 104), tx('Tokyo', 170, 104), tx('São Paulo', 280, 104)],
+    'Three packets of antacid tablets from Delhi, Tokyo and Sao Paulo, printed in three languages. On each of them is the same formula, CaCO3.'),
+  setup=P(170, [gl(0, 340, 14), ic('scale', 82, 15, 104), *purse(58, 66), *purse(106, 66), *purse(82, 86), tx('packets that are all alike', 82, 126), tx('weigh 1, 2, 3, 4, 5', 82, 108, 4),
+                *[dict(icon='coin', at=[212 + 34 * i, 58], w=30, c=2) for i in range(2)], *[dict(icon='coin', at=[206 + 27 * i, 24], w=22, c=1) for i in range(3)], tx('large: L', 282, 68, 2, 'start'), tx('small: S', 292, 30, 1, 'start'), tx('the secret formula: L₂S₃?', 252, 126), ],
+    'Packets of folded paper stand on a kitchen scale. Beside it are two large coins, called L, and three small ones, called S. The secret formula might be L2S3.'),
+  exit={'e5': P(142, [gl(0, 340, 10), box(116, 12, 108, 96, 1), box(146, 108, 48, 16, 4), box(119, 28, 102, 58, 4, False), tx('milk of', 170, 73, 4), tx('magnesia', 170, 58, 4), big('MgOH₂', 170, 36, 18, 2), tx('misprinted!', 240, 40, 2, 'start')],
+      'A bottle of milk of magnesia. The formula on its label is misprinted as MgOH2.')},
+  puzzle=P(128, [tx('Dalton, 1808', 78, 108), circ(62, 66, 17, 1), dot(62, 66, 1, 3), circ(97, 66, 17, 2), big('HO', 78, 18, 18), tx('today', 258, 108), circ(258, 74, 19, 2), circ(235, 52, 12, 1), circ(281, 52, 12, 1), big('H₂O', 258, 18, 18), tx('or', 168, 60, 4)],
+    'Two drawings of a water molecule. Dalton drew one hydrogen and one oxygen atom side by side, HO. Today it is one oxygen atom with two hydrogen atoms, H2O.'))

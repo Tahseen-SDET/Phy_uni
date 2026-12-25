@@ -58,7 +58,7 @@ export const crystals = twoPanels('crystals', {
     line(g, x, y0, x, Y(dissolved(p)), BLUE, 5);
     if (m > 0.05) { line(g, x, Y(S), x, Y(p.mass), ORANGE, 5); if (m > 24) { const w = `${fmt(m)} g of crystals`, yy = Y((S + p.mass) / 2), wide = w.length * 6.9; rect(g, on ? x + 8 : x - 8 - wide, yy - 9, wide, 18, '#ffffffe6', 4); say(g, w, x + (on ? 10 : -10), yy, '#b5562a', on ? 'left' : 'right', 13, '850'); } }
     circ(g, x, Y(p.mass), 7, '#ffffff', m > 0.05 ? ORANGE : BLUE); circ(g, x, Y(p.mass), 3.5, m > 0.05 ? ORANGE : BLUE);
-    say(g, `${fmt(p.mass)} g added`, x + (on ? 13 : -13), Y(p.mass) - 11, ink, on ? 'left' : 'right', 12.5, '800');
+    { const w = `${fmt(p.mass)} g added`, wide = w.length * 6.9; rect(g, on ? x + 11 : x - 11 - wide, Y(p.mass) - 20, wide, 17, '#ffffffe6', 4); say(g, w, x + (on ? 13 : -13), Y(p.mass) - 11, ink, on ? 'left' : 'right', 12.5, '800'); }
   },
   msg: p => left(p) > 0.05 ? `Water at ${fmt(p.temp)} °C holds ${fmt(canHold(p))} g. The other ${fmt(left(p))} g can’t stay dissolved.` : `The dot is below the curve: water at ${fmt(p.temp)} °C can hold ${fmt(canHold(p))} g.`
 });

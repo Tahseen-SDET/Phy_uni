@@ -37,6 +37,7 @@ def ic(name, x, y, w, c=1, **k): return dict(icon=name, at=[x, y], w=w, c=c, **k
 def gl(x0=0, x1=340, y=8, c=4, w=3): return dict(line=[[x0, y], [x1, y]], c=c, w=w)
 def ln(pts, c=4, w=2, **k): return dict(line=[list(p) for p in pts], c=c, w=w, **k)
 def tx(t, x, y, c=None, a=None, s=None): return dict(text=t, at=[x, y], **({'c': c} if c else {}), **({'anchor': a} if a else {}), **({'size': s} if s else {}))
+def big(t, x, y, s=20, c=None, a=None): return dict(tx(t, x, y, c, a), big=s)   # larger letters, for a formula
 def ar(x1, y1, x2, y2, c=2, w=3, **k): return dict(arrow=[[x1, y1], [x2, y2]], c=c, w=w, **k)
 def dim(x1, y1, x2, y2, t, tx_=0, ty=-14, c=3, a=None):
     """A measured length: a two-headed arrow with its label beside it."""

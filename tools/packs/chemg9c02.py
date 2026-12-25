@@ -33,7 +33,7 @@ def pot(x, w=64, h=70, y=30, level=0.8, salt=0):
     out += [dict(box=[x + 5 + (i % 5) * 11.4 + (i // 5 % 2) * 4, y + 2.5 + (i // 5) * 8, 7, 7], c=4, fill=True) for i in range(n)]
     return out + [ln([[x, y + h], [x, y], [x + w, y], [x + w, y + h]], 4, 3)]
 three = P(142, [gl(0, 340, 27), *pot(18), *pot(138), *pot(258, salt=14), tx('20 g of salt', 50, 122), tx('36 g of salt', 170, 122), tx('50 g of salt', 290, 122),
-                tx('16 g more', 50, 13, 4), tx('would dissolve', 50, 0, 4), tx('just saturated', 170, 13, 2), tx('14 g stays', 290, 13, 2), tx('at the bottom', 290, 0, 2)],
+                tx('16 g more', 50, 13, 4), tx('would dissolve', 50, -3, 4), tx('just saturated', 170, 13, 2), tx('14 g stays', 290, 13, 2), tx('at the bottom', 290, -3, 2)],
           "Three glasses, each with 100 grams of water at 20 degrees Celsius. With 20 grams of salt it all dissolves. With 36 grams it is just saturated. With 50 grams, 14 grams of salt lie at the bottom.")
 def beak(x, y, w, h, fill, level=0.6): return [sw(x + 1.5, y + 1.5, w - 3, h * level, fill), ln([[x, y + h], [x, y], [x + w, y], [x + w, y + h]], 4, 2.5)]
 def xtal(x, y, s=9): return dict(area=[[x - s, y - s * .5], [x - s * .45, y + s * .55], [x + s, y + s * .5], [x + s * .5, y - s * .6]], color='#2f7fe0')
@@ -80,8 +80,8 @@ C2 = pack2("C2", year="chem-g9", sim="crystals", covers=["chem.solubility", "che
           "For most solids the solubility rises with temperature, for some steeply and for others hardly at all.",
           "Crystals from cooling = what the water could hold hot − what it can hold cold.",
           "To purify a solid: dissolve in a little hot water, filter hot, cool slowly, collect and dry the crystals."],
-  eqs=[("\\text{mass that dissolves} = \\text{solubility} \\times \\frac{\\text{mass of water}}{100\\text{ g}}", "The solubility is for 100 g of water; scale it to the water you have."),
-       ("\\text{mass of crystals} = (S_{\\text{hot}} - S_{\\text{cold}}) \\times \\frac{\\text{mass of water}}{100\\text{ g}}", "For a solution that is saturated when hot and then cools. S is the solubility at each temperature.")],
+  eqs=[("\\text{dissolves} = S \\times \\frac{\\text{mass of water}}{100\\text{ g}}", "S is the solubility, for 100 g of water. Scale it to the water you have."),
+       ("\\text{crystals} = (S_{\\text{hot}} - S_{\\text{cold}}) \\times \\frac{\\text{water}}{100\\text{ g}}", "For a solution that is saturated when hot and then cools: the two solubilities, scaled to the mass of water.")],
   mis=[(STIR, "Stirring brings fresh water to the grains, so they dissolve faster. But the water still fills up. In 100 g of water at 20 °C no more than 36 g of salt will dissolve, whether you stir for a minute or a day."),
        (STRONG, "It is only as strong as the solid lets it be. A saturated solution of chalk has about a thousandth of a gram in 100 g of water. A solution with 100 g of sugar in 100 g of water isn't even saturated."),
        (DRY, "Drying is one way. Cooling is another, and no water has to leave: cool water simply holds less than hot water, and what is left over crystallises.")],
@@ -299,7 +299,7 @@ C2 = pack2("C2", year="chem-g9", sim="crystals", covers=["chem.solubility", "che
   toolkit=("Graphs and gradients", "Plot the salt that dissolved (up) against the water (across), and start both axes at zero: no water dissolves no salt. Draw one **straight line** as close as you can to all the points. For the gradient use a **large triangle**, at least half the length of the line. It tells you how much salt one gram of water holds. Times 100, it is the solubility, and it is a better value than any single reading, because every point has a say in it."),
   additional=[ADD("Supersaturated solutions, and curves that turn back", "ICSE 9 Water",
       "Cool a clean saturated solution without touching it, and sometimes nothing happens. It holds more than its solubility allows: it is **supersaturated**. Drop in one tiny crystal, or scratch the glass, and crystals shoot through the whole of it. Some hand warmers work like this, and the crystals give out heat as they form.\n\nNot every curve rises. The solubility of **calcium sulfate** (gypsum) grows a little up to about 40 °C and then falls. That is one reason why a hard white layer grows in boilers. It is also tiny, about 0.26 g in 100 g of water. Remember three kinds of curve: steep (potassium nitrate), flat (common salt), and one that turns back (calcium sulfate).",
-      figure=PLOT((0, 100, "temperature (°C)", 20), (0, 0.4, "dissolves in 100 g of water (g)", 0.1), [dict(line=[[0, .223], [10, .244], [20, .255], [30, .264], [40, .265], [50, .256], [60, .244], [70, .24], [80, .234], [90, .22], [100, .205]], c=2, w=3), dict(text='calcium sulfate', at=[50, 0.29], c=2, anchor='middle')],
+      figure=PLOT((0, 100, "temperature (°C)", 20), (0, 0.4, "grams in 100 g of water", 0.1), [dict(line=[[0, .223], [10, .244], [20, .255], [30, .264], [40, .265], [50, .256], [60, .244], [70, .24], [80, .234], [90, .22], [100, .205]], c=2, w=3), dict(text='calcium sulfate', at=[50, 0.29], c=2, anchor='middle')],
           "The solubility of calcium sulfate against temperature. It rises from 0.22 grams at 0 degrees to 0.27 at 40 degrees, and then falls to 0.21 at 100 degrees.", w=350, h=210),
       problems=[
         C(1, "o1", "A clear solution holds 60 g of a salt in 100 g of water at 20 °C. The salt's solubility at 20 °C is 45 g. What kind of solution is it?",

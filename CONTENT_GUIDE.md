@@ -78,10 +78,10 @@ A unit's mixed set doubles as its test: a learner who gets 80% passes over the u
 
 Physics years have plain names (`g9`). Another subject's year has its prefix in front: `chem-g9`, `bio-g9`, `math-g9`, and `sci-g3` for the one Science subject of Classes 1 to 5 (`src/app/core/subjects.js`). Its packs are `chem-g9-w01`, its questions `chem-g9-w01-p1`, and everything a learner does is saved under those names, so no subject can touch another's progress. To add a year of a subject:
 
-1. **Order**: `content/years/chem-g9-order.json`, like `g9-order.json`, with `subject`, `grade`, `minutes` and a `sim` for each unit. `build_packs.py` writes it into `content/legacy/SUBJECT_YEARS.json`; the subject then appears in that grade by itself. The path may be shorter than 36 weeks: terms and exams follow its length (`termRanges`). `"trial": true` marks a taste of a subject: it stays out of the weekly goal, and needs no mixed set, exams or terms.
+1. **Order**: `content/years/chem-g9-order.json`, like `g9-order.json`, with `subject`, `grade`, `minutes` and a `sim` for each unit. `build_packs.py` writes it into `content/legacy/SUBJECT_YEARS.json`; the subject then appears in that grade by itself. The path may be shorter than 36 weeks: terms and exams follow its length (`termRanges`). `"trial": true` marks a subject whose path is only partly written: it stays out of the weekly goal, needs no mixed sets, exams or terms, and its open weeks wait with the lessons that are still to come. The next class passes over all of them. Grade 9 Chemistry has its 24-week path in place, with C1, C2, C5 and C12 written.
 2. **Unit pages**: `chem-g9-units.json`. **Which class teaches it, on each board**: `chem-g9-syllabus.json`, read like `content/syllabus.json`. **Board paths**, when it has them: `chem-g9-paths.json`.
 3. **Topics**: nodes in `content/graph.json` with `"subject": "chemistry"` and ids that start `chem.`, with their tags in `content/boards.json`. A link may cross subjects: solutions build on the particle model from physics.
-4. **Lessons**: `tools/packs/chem_g9_u1.py` lists them; pass `year="chem-g9"` to `pack2(...)`. The standard is the same as for Grade 9 physics, and the validator checks it the same way. Pictures go in `tools/packs/pictures_chem.py`, the prompt for parents in `parents.py`.
+4. **Lessons**: `tools/packs/chem_g9_u1.py` lists them; pass `year="chem-g9"` to `pack2(...)`. A new lesson takes its slot's code as its id: `pack2("C5", year="chem-g9", …)` makes `chem-g9-c5` (only C1 has an older id, `chem-g9-w01`). The standard is the same as for Grade 9 physics, and the validator checks it the same way. Pictures go in `tools/packs/pictures_chem.py`, the prompt for parents in `parents.py`.
 5. **Animations**: as below, and add the animation to `content/legacy/SIM_SUBJECTS.json` with the subjects whose lab shows it. A slider that chooses between named stops ends in `"steps"` and the list of names, like the size slider of `solution`.
 
 ## Writing a new year
@@ -197,7 +197,7 @@ To preview a figure while writing, open the app, press F12 and run `document.bod
 | `area` | a shaded polygon, such as the area under a graph |
 | `arrow` | a vector or force arrow |
 | `rise` | a gradient triangle with `run` and `riseLabel` |
-| `text`, `box`, `circle`, `ellipse`, `arc` | labels, objects, angle marks (`head` gives an arc an arrowhead; `dash` dashes an outline) |
+| `text`, `box`, `circle`, `ellipse`, `arc` | labels (`big` sets a larger size, for a formula), objects, angle marks (`head` gives an arc an arrowhead; `dash` dashes an outline) |
 | `icon` | a drawing of a real thing, by name, standing on `at` and `w` wide: `dict(icon="car", at=[80, 10], w=60)`. The names are in `src/app/engine/icons.js` (car, horse, girl, shoe, rocket, ball, thermometer…); `flip` turns it to face left, `rot` tilts it |
 | `gear`, `coil`, `swatch` | a gear with a true number of teeth (`[x, y, radius, teeth, angle]`), a spring between two points, a patch of a given colour (`area` takes a `color` too: use it only where the colour means something, such as the lit side of the Moon) |
 

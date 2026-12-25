@@ -45,6 +45,7 @@ VIEWS = [
     ('chemistry map', "setYear('chem-g9', true); navigate('year')"), ('chemistry topics', "navigate('atlas')"), ('chemistry exams', "navigate('exams')"), ('chemistry report', "navigate('grades')"), ('chemistry lab', "navigate('lab')"), ('chemistry resources', "navigate('resources')"),
     ('equations', "PU.labsTab='equations'; navigate('labs'); document.querySelector('[data-eq-step=\"warm\"]').click(); document.querySelector('[data-pu-eqcount]').click(); document.querySelector('[data-pu-eqstep=\"0:1\"]').click()"), ('equations to write', "document.querySelector('[data-eq-step=\"write\"]').click()"),
     *[(f'chemistry day {d}', f"jump(1,{d},'class'); PU.store.update(x=>{{x.hooks['chem-g9-w01']={{text:'because the mud is heavier',at:1}}}}); draw()") for d in (1, 2, 3, 4, 5)],
+    *[(f'chemistry {c} day {d}', f"jump({w},{d},'class')") for c, w, d in (('C2', 3, 1), ('C2', 3, 3), ('C5', 7, 1), ('C5', 7, 4), ('C12', 18, 1), ('C12', 18, 2), ('C12', 18, 3))], ('a week to come', "jump(2,1,'class')"),
     ('back to physics', "setYear('g9')"),
 ]
 # Folded steps and closed panels are opened, so everything a learner can reach is checked.

@@ -22,14 +22,14 @@ def thomson(x, y, r, n=9, seed=3):
     while len(pts) < n:
         a, b = R.uniform(-r, r) * .82, R.uniform(-r, r) * .82
         if a * a + b * b < (r * .8) ** 2 and all((a - c) ** 2 + (b - d) ** 2 > (r * .36) ** 2 for c, d in pts): pts.append((a, b))
-    for a, b in pts: out += [dot(x + a, y + b, 1, 6), tx('−', x + a, y + b - 5, 4, s=13)]
+    for a, b in pts: out += [dot(x + a, y + b, 1, 6), tx('−', x + a, y + b - 5, 4)]
     return out
-MODELS_ = P(176, [*thomson(86, 88, 62), tx('Thomson, 1904', 86, 160), tx('positive all through,', 86, 12, 2), tx('electrons stuck in it', 86, -3, 1),
+MODELS_ = P(176, [*thomson(86, 88, 62), tx('Thomson, 1904', 86, 160), tx('positive all through,', 86, 12, 2), tx('electrons stuck in it', 86, -5, 1),
                  dict(circle=[254, 88, 62], c=4, fill=False, dash=True), dot(254, 88, 2, 3.5), *[dot(254 + a, 88 + b, 1, 4.5) for a, b in [(40, 20), (-30, 38), (12, -48), (-46, -14), (28, -26), (-8, 56)]],
-                 tx('Rutherford, 1911', 254, 160), tx('a tiny positive nucleus,', 254, 12, 2), tx('electrons far around it', 254, -3, 1)],
+                 tx('Rutherford, 1911', 254, 160), tx('a tiny positive nucleus,', 254, 12, 2), tx('electrons far around it', 254, -5, 1)],
     "Two pictures of an atom. Thomson's is a ball of positive charge with electrons stuck in it. Rutherford's is nearly empty, with a tiny positive nucleus in the middle and electrons far around it.")
 SETUP = P(190, [
-    box(8, 78, 42, 34, 4), box(50, 92, 8, 6, 4, False), tx('alpha source', 6, 60, 4, 'start'), tx('in a lead box', 6, 45, 4, 'start'),
+    box(8, 78, 42, 34, 4), box(50, 92, 8, 6, 4, False), tx('alpha source', 6, 60, 4, 'start'), tx('in a lead box', 6, 43, 4, 'start'),
     ar(58, 95, 172, 95, 2, 3), ln([[176, 72], [176, 118]], 3, 5), tx('gold foil', 176, 54, 3),
     ln([[176 + 88 * cos(a * pi / 180), 95 + 88 * sin(a * pi / 180)] for a in range(-150, 157, 6)], 1, 4), tx('flashing screen', 336, 6, 1, 'end'),
     ar(176, 95, 260, 95, 2, 2.5), ar(176, 95, 259, 104, 2, 2), ar(176, 95, 259, 86, 2, 2), ar(176, 95, 226, 160, 2, 1.8, dash=True), ar(176, 95, 118, 152, 2, 1.8, dash=True),
@@ -77,7 +77,7 @@ C5 = pack2("C5", year="chem-g9", sim="foil", covers=["chem.atom-models", "chem.n
           "So an atom is nearly empty, with its positive charge and nearly all its mass in a tiny nucleus.",
           "An atom is about 100 000 times as wide as its nucleus.",
           "Rutherford's model could not explain why the electrons don't fall into the nucleus."],
-  eqs=[("\\frac{\\text{width of an atom}}{\\text{width of its nucleus}} \\approx \\frac{10^{-10}\\text{ m}}{10^{-15}\\text{ m}} = 10^5", "An atom is about 100 000 times as wide as its nucleus.")],
+  eqs=[("\\frac{\\text{atom}}{\\text{nucleus}} \\approx \\frac{10^{-10}\\text{ m}}{10^{-15}\\text{ m}} = 10^5", "Comparing widths: an atom is about 100 000 times as wide as its nucleus.")],
   mis=[(FULL, "Then no alpha particle could have gone through the foil, which is over a thousand atoms thick. Nearly all of them did. An atom is mostly empty space, with its mass in a tiny middle."),
        (HIT, "An electron is over 7000 times lighter than an alpha particle. That is like a cricket ball meeting a grain of rice: the ball doesn't come back. Only something heavier than the alpha particle can send it back."),
        (MOST, "Most of them went almost straight on. Only about one in many thousands came back. It is because they are so few that the nucleus must be so small.")],

@@ -11,7 +11,8 @@ import { applySaved, codesOf } from '../src/app/engine/boardpath.js';
 import { mergeLegacy } from '../src/app/engine/syncmerge.js';
 import { parseUnit } from '../src/app/engine/units.js';
 import { MODELS, OUTPUTS, sayValue } from '../src/app/engine/predict.js';
-import { SIZES, kindOf, percent, beam, sinks } from '../src/app/engine/chem.js';
+import { SIZES, SALTS, PLUS, MINUS, kindOf, percent, beam, sinks, canHold, turned, closest, cameBack, beyond, NEAR, fewest, formulaOf, compound, isBuilt } from '../src/app/engine/chem.js';
+import { parseFormula } from '../src/app/engine/equation.js';
 
 describe('subjects', () => {
   it('reads the subject, the grade and the year from a name', () => {
@@ -107,6 +108,42 @@ describe('chemistry', () => {
     SIZES.forEach((s, i) => expect(sayValue(row, i)).toBe(`${s.say} (${s.of})`));
     expect(sayValue(['a', 'A', 0, 9, 1, 1, ' g'], 4)).toBe('4 g');
   });
+  it('has the NCERT solubilities, and crystals for whatever is above them', () => {
+    const p = { salt: 0, mass: 100, temp: 20, slow: 1 };
+    for (const s of SALTS) for (const [t, g] of s.at) expect(s.curve(t), s.name + t).toBeCloseTo(g, 9);
+    for (const s of SALTS) for (let t = 11; t <= 80; t++) expect(s.curve(t), s.name + t).toBeGreaterThanOrEqual(s.curve(t - 1) - 1e-9);   // none of these falls as it warms
+    expect(MODELS.crystals.f(p)).toBeCloseTo(68, 9); expect(MODELS.crystals.f({ ...p, temp: 80 })).toBe(0);
+    expect(OUTPUTS.crystals.dissolved.f(p) + MODELS.crystals.f(p)).toBeCloseTo(100, 9);
+    expect(canHold({ salt: 3, temp: 20 })).toBeCloseTo(36, 9); expect(OUTPUTS.crystals.percent.f(p)).toBeCloseTo(3200 / 132, 6);
+    expect(J('content/legacy/SIM_CONTROLS.json').crystals[0][8]).toEqual(SALTS.map(s => s.name));
+  });
+  it('turns alpha particles as Rutherford’s formula says', () => {
+    const p = { nucleus: 1, miss: 100, thick: 0.4 };
+    expect(NEAR).toBeCloseTo(29.5, 1); expect(turned({ ...p, miss: 0 })).toBeCloseTo(180, 9); expect(turned({ ...p, miss: NEAR / 2 })).toBeCloseTo(90, 9);
+    expect(MODELS.foil.f(p)).toBeCloseTo(16.8, 1); expect(MODELS.foil.f({ ...p, miss: 10 })).toBeCloseTo(111.8, 1);
+    expect(closest({ ...p, miss: 0 })).toBeCloseTo(NEAR, 9);
+    expect(cameBack(p)).toBeCloseTo(16.2, 1); expect(cameBack({ ...p, thick: 0.8 })).toBeCloseTo(2 * cameBack(p), 9); expect(beyond(p, 10)).toBeCloseTo(2114, -1);
+    expect([turned({ ...p, nucleus: 0, miss: 0 }), cameBack({ ...p, nucleus: 0 })]).toEqual([0, 0]);   // Thomson's atom turns none back
+  });
+  it('builds the formula of every pair of ions', () => {
+    const P = (plus, minus) => ({ plus, minus });
+    expect([P(5, 3), P(1, 4), P(3, 5), P(2, 3), P(2, 1), P(4, 5)].map(formulaOf)).toEqual(['Al2O3', '(NH4)2SO4', 'Ca3(PO4)2', 'MgO', 'Mg(OH)2', 'FePO4']);
+    expect(compound(P(4, 4))).toBe('iron(III) sulfate');
+    PLUS.forEach((a, i) => MINUS.forEach((b, j) => {
+      const [nplus, nminus] = fewest(P(i, j)), p = { ...P(i, j), nplus, nminus };
+      expect(parseFormula(formulaOf(p)).error, formulaOf(p)).toBeUndefined(); expect(MODELS.formula.f(p)).toBe(0); expect(isBuilt(p)).toBe(true);
+    }));
+    expect(MODELS.formula.f({ ...P(5, 3), nplus: 2, nminus: 1 })).toBe(4); expect(isBuilt({ ...P(2, 3), nplus: 2, nminus: 2 })).toBe(false);
+    const c = J('content/legacy/SIM_CONTROLS.json').formula; expect([c[0][8].length, c[1][8].length]).toEqual([PLUS.length, MINUS.length]);
+    c[0][8].forEach((s, i) => expect(s.startsWith(PLUS[i].name + ','))); c[1][8].forEach((s, i) => expect(s.startsWith(MINUS[i].name + ',')).toBe(true));
+  });
+  it('is on trial: its whole path stands, with the written lessons in their places', () => {
+    const y = yearInfo('chem-g9'), written = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).sort();
+    expect(y.units.map(u => u.weeks.length)).toEqual([6, 7, 7, 4]); expect(y.slots.length).toBe(24); expect(y.extras).toEqual([]);
+    expect(y.slots.filter(s => s.track === 'open').map(s => s.week)).toEqual([13, 22, 23, 24]);
+    expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-c12', 18, 'C12']]);
+  });
+  it('reads femtometres', () => { expect(parseUnit('fm').factor).toBeCloseTo(1e-15, 25); expect(parseUnit('ft').factor).toBeCloseTo(0.3048, 9); });
   it('reads grams per cubic decimetre', () => {
     expect(parseUnit('g/dm³').factor).toBeCloseTo(1, 9);          // 1 g/dm³ is 1 kg/m³
     expect(parseUnit('g/dm^3').dims).toEqual(parseUnit('kg/m³').dims);
