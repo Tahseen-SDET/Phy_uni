@@ -170,7 +170,7 @@ function checkProblem(where, p, outcomes, pk) {
 }
 
 // The open weeks have no pack; each shows the weeks before it on one page.
-for (const y of years) for (const sl of y.slots || []) if (sl.track === 'open') { if (!sl.figure) err(`${y.id} week ${sl.week}`, 'an open week needs its picture (OPEN in tools/packs/pictures.py)'); checkFigure(`${y.id} week ${sl.week}`, sl.figure); }
+for (const y of years) for (const sl of y.slots || []) if (sl.track === 'open' && !y.trial) { if (!sl.figure) err(`${y.id} week ${sl.week}`, 'an open week needs its picture (OPEN in tools/packs/pictures.py)'); checkFigure(`${y.id} week ${sl.week}`, sl.figure); }
 
 // The equation practice of the Lab.
 { const seen = new Set(); for (const s of EQUATIONS) for (const q of s.items) { const at = `equations ${q.id}`; checkProblem(at, q, null, { version: 2 }); if (seen.has(q.id)) err(at, 'duplicate id'); seen.add(q.id); if (!q.solution) err(at, 'needs a solution'); } }
@@ -384,7 +384,7 @@ for (const order of Object.values(orders)) {
     }
   });
   const openWeeks = order.slots.filter(s => s.track === 'open').map(s => String(s.week));
-  for (const w of openWeeks) if (!o.open[w]) err(where, `open week ${w} has no plan`);
+  if (!order.trial) for (const w of openWeeks) if (!o.open[w]) err(where, `open week ${w} has no plan`);   // a trial's open weeks wait
   for (const [w, p] of Object.entries(o.open)) {
     const at = `${where} week ${w}`;
     if (!openWeeks.includes(w)) err(at, 'is not an open week');

@@ -1,8 +1,8 @@
-// Locked-in predictions for the 84 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 87 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
-import { percent, beam } from './chem.js';
+import { percent, beam, canHold, dissolved, crystals, turned, closest, beyond, cameBack, charge } from './chem.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
 // Two forces A and B at an angle: the size of their resultant.
@@ -38,6 +38,9 @@ const cannonTop = v => { const GM = 398600, R = 6371, r = R + 200, e = v * v / 2
 export const MODELS = {
   // Chemistry (chem.js): a substance stirred into water, lit by a torch.
   solution: { control: 'solute', output: 'Concentration by mass', unit: '%', f: percent },
+  crystals: { control: 'temp', output: 'Mass of the crystals', unit: 'g', f: crystals },
+  foil: { control: 'miss', output: 'Angle by which it is turned', unit: '°', f: turned },
+  formula: { control: 'nminus', output: 'Total charge', unit: '', f: charge },
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
   graphs: { control: 'a', output: 'Displacement of the cart after 4 s', unit: 'm', f: sEnd },
   shadow: { control: 'distance', output: 'Shadow height on the screen', unit: 'cm', f: p => p.height * 67.5 / p.distance },
@@ -148,6 +151,8 @@ export const MODELS = {
 const O = (name, unit, f) => ({ name, unit, f });
 export const OUTPUTS = {
   solution: { beam: O('light that the pieces throw to the side', 'relative', beam), total: O('mass of the whole mixture', 'g', p => p.solute + p.water), ratio: O('substance for every 100 g of water', 'g', p => 100 * p.solute / p.water) },
+  crystals: { hold: O('most that the water can hold', 'g', canHold), dissolved: O('mass that is dissolved', 'g', dissolved), percent: O('concentration of the solution', '%', p => 100 * dissolved(p) / (100 + dissolved(p))) },
+  foil: { back: O('number that come back, of a million', '', cameBack), aside: O('number turned by more than 10°, of a million', '', p => beyond(p, 10)), near: O('closest distance to the centre', 'fm', closest) },
   motion: {
     net: O('resultant force on the cart', 'N', p => p.push - Math.min(p.friction, p.push)),
     speed4: O("cart's speed 4 s after it starts from rest", 'm/s', p => 4 * accel(p)),

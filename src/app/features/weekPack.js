@@ -1,7 +1,7 @@
 // The class and textbook pages for weeks that have a written week pack.
 import { esc, rich, para, tex, toast } from '../core/dom.js';
 import { pack, packById, indexed, visibleIndexed, unwrittenSlot, yearReady, yearLoading, ensureYear } from '../core/content.js';
-import { slotOf, isExtraWeek, isAdditional, unitsOf, optionalOf, higherOf, additionalOf, slotLine, trackName, posOf, onPath, stepClass, goFurther, weekLabel, boardOf, retiredOf, pathLength } from '../core/yearplan.js';
+import { slotOf, isOpenWeek, isExtraWeek, isAdditional, unitsOf, optionalOf, higherOf, additionalOf, slotLine, trackName, posOf, onPath, stepClass, goFurther, weekLabel, boardOf, retiredOf, pathLength } from '../core/yearplan.js';
 import { chipsHtml } from './optional.js';
 import * as store from '../core/store.js';
 import { subject, yearName } from '../core/subjects.js';
@@ -190,7 +190,7 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 // Learners can still move on: the page links to the weeks around it, revision and the optional lessons.
 function slotPageHtml() {
   if (state.view === 'class' && openPlan(state.year, state.week)) return openWeekHtml(eyebrowFor(null));
-  const y = state.year, w = state.week, s = slotOf(y, w), open = s.track === 'open', n = posOf(y, w), unit = unitOfWeek(y, w);
+  const y = state.year, w = state.week, s = slotOf(y, w), open = isOpenWeek(y, w), n = posOf(y, w), unit = unitOfWeek(y, w);
   const written = (unit ? unit.weeks : []).filter(x => x.week !== w && visibleIndexed(state.year, x.week));
   const weekBtn = x => `<button class="btn sm outline" data-jump="${x.week}:1">${esc(weekLabel({ year: y, week: x.week }))}: ${esc(x.title)}</button>`;
   const back = n && stepClass(y, w, 1, -1), on = n && stepClass(y, w, 5, 1);

@@ -11,6 +11,8 @@ import { hourAt, gridNow } from './scenes11.js';
 import { rubAt, compassNow } from './scenes13.js';
 import { moonAt, planetAt, lifeAt, flyAt } from './scenes14.js';
 import { play } from './scenes9.js';
+import { grownAt, flownAt } from './scenes16.js';
+import { crystals as crystalsOf } from '../app/engine/chem.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
 import { sunkAt } from './scenes15.js';
 
@@ -75,7 +77,9 @@ export const TRACES = {
   starlife: { name: 'Part of the star’s life that is over', unit: '%', f: (p, t) => { const s = lifeAt(t || 0.001); return [100 * s.q, s.run]; } },
   redshift: { name: 'Distance of the galaxy', unit: 'million ly', f: (p, t) => { const s = flyAt(t || 0.001); return [p.dist * (0.55 + 0.45 * s.q), s.run]; } },
   solution: { name: 'Part of the way down that the pieces have sunk', unit: '%', f: (p, t) => { const s = sunkAt(p, t || 0.001); return [100 * s.q, s.run]; } },
+  crystals: { name: 'Crystals grown so far', unit: 'g', f: (p, t) => { const s = grownAt(t || 0.001); return [crystalsOf(p) * s.q, s.run]; } },
+  foil: { name: 'Angle turned so far', unit: '°', f: (p, t) => { const s = flownAt(p, t || 0.001); return [Math.abs(s.at[3]), s.run]; } },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign'];
+export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula'];

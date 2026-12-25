@@ -8,7 +8,7 @@ import { content, indexed, visibleIndexed } from './content.js';
 import * as store from './store.js';
 import { applySaved, isOpenCode } from '../engine/boardpath.js';
 import { termRanges } from '../engine/path.js';
-import { yearInfo, subjectOf } from './subjects.js';
+import { yearInfo, subjectOf, isTrial } from './subjects.js';
 
 const yearOf = yearInfo;
 
@@ -90,7 +90,8 @@ export const posOf = (year, week) => pathOf(year).pos.get(Number(week)) || 0;   
 export const pathLength = year => pathOf(year).weeks.length;   // 36, or fewer in a subject that needs fewer
 export const weekAtPos = (year, n) => pathOf(year).weeks[Math.max(1, Math.min(pathLength(year), n)) - 1] || n;
 // The terms of the learner's path as [first, last] places: four in a full year, two in a short one, none in a few lessons.
-export const termsOf = year => termRanges(pathLength(year));
+// A subject on trial has only some of its lessons, so no exams either.
+export const termsOf = year => isTrial(year) ? [] : termRanges(pathLength(year));
 export const onPath = (year, week) => posOf(year, week) > 0;
 
 export function slotOf(year, week) {
@@ -118,7 +119,8 @@ export function optionalOf(year) {
 }
 export const higherOf = year => extrasOf(year).filter(e => visibleIndexed(year, e.week)).map(e => ({ week: e.week, title: e.title, theme: e.unit }));
 export const isAdditional = (year, week) => week > 200 && week < 300 && additionalOf(year).some(e => e.week === week);
-export const isOpenWeek = (year, week) => { const s = slotOf(year, week); return !!s && s.track === 'open'; };
+// In a subject on trial the open weeks wait with the lessons that are not written yet: there is nothing to catch up on.
+export const isOpenWeek = (year, week) => { const s = slotOf(year, week); return !!s && s.track === 'open' && !isTrial(year); };
 // A week of the path with no lessons yet: its place is kept, and the next class passes over it.
 export const isWaiting = (year, week) => !isOpenWeek(year, week) && !!slotOf(year, week) && !indexed(year, week);
 // Written lessons that follow on from a week and are not on the learner's path: X5 after C6, then X6 after X5. A week can
