@@ -51,9 +51,12 @@ with sync_playwright() as pw:
 
     # ---- every animation ----
     pg.evaluate("setYear('g9');navigate('lab')"); pg.wait_for_timeout(300)
-    sims = pg.evaluate('SIM_IDS'); bad = {}; still = []; silent = []; norow = []
+    sims = pg.evaluate('SIM_IDS'); bad = {}; still = []; silent = []; norow = []; lost = []
     for sim in sims:
+        # Each subject's lab lists its own animations: go to the one that has this.
+        pg.evaluate("s=>{if(!PU.labSims().includes(s)){setYear(state.year==='g9'?'chem-g9':'g9',true);navigate('lab')}}", sim)
         pg.evaluate("s=>{state.selectedLab=s;state.params={};state.time=0;state.playing=true;draw()}", sim); pg.wait_for_timeout(60)
+        if pg.evaluate("[document.querySelector('#labSelect').value, state.view]") != [sim, 'lab']: lost.append(sim)
         r = pg.evaluate(SWEEP, sim)
         if r: bad[sim] = r[:3]
         if sim == 'slope': put('angle', 35)   # on its starting settings the block doesn't slide
@@ -64,7 +67,8 @@ with sync_playwright() as pw:
         except Exception: silent.append(sim)
         pg.click('[data-tool="record"]'); pg.wait_for_timeout(30)
         if pg.locator('.pu-modeltable tbody tr').count() != 1: norow.append(sim)
-    check(len(sims) >= 83, f'{len(sims)} animations in the lab')
+    pg.evaluate("setYear('g9',true);navigate('lab')"); pg.wait_for_timeout(200)
+    check(len(sims) >= 87 and not lost, f'{len(sims)} animations, each in the lab of its subject {lost}')
     check(not bad, f'every description, reading and trace holds at the ends of every slider {bad}')
     check(not still, f'slow motion and single steps are offered exactly where the picture moves {still}')
     check(not silent, f'every animation is described in words on the page {silent}')

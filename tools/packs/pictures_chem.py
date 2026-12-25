@@ -75,7 +75,7 @@ pic('chem-g9-c12',
   setup=P(170, [gl(0, 340, 14), ic('scale', 82, 15, 104), *purse(58, 66), *purse(106, 66), *purse(82, 86), tx('packets that are all alike', 82, 126), tx('weigh 1, 2, 3, 4, 5', 82, 108, 4),
                 *[dict(icon='coin', at=[212 + 34 * i, 58], w=30, c=2) for i in range(2)], *[dict(icon='coin', at=[206 + 27 * i, 24], w=22, c=1) for i in range(3)], tx('large: L', 282, 68, 2, 'start'), tx('small: S', 292, 30, 1, 'start'), tx('the secret formula: L₂S₃?', 252, 126), ],
     'Packets of folded paper stand on a kitchen scale. Beside it are two large coins, called L, and three small ones, called S. The secret formula might be L2S3.'),
-  exit={'e5': P(142, [gl(0, 340, 10), box(116, 12, 108, 96, 1), box(146, 108, 48, 16, 4), box(119, 28, 102, 58, 4, False), tx('milk of', 170, 73, 4), tx('magnesia', 170, 58, 4), big('MgOH₂', 170, 36, 18, 2), tx('misprinted!', 240, 40, 2, 'start')],
+  exit={'e5': P(142, [gl(0, 340, 10), box(116, 12, 108, 96, 1), box(146, 108, 48, 16, 4), box(119, 28, 102, 58, 4, False), tx('milk of', 170, 75, 4), tx('magnesia', 170, 57, 4), big('MgOH₂', 170, 36, 18, 2), tx('misprinted!', 240, 40, 2, 'start')],
       'A bottle of milk of magnesia. The formula on its label is misprinted as MgOH2.')},
   puzzle=P(128, [tx('Dalton, 1808', 78, 108), circ(62, 66, 17, 1), dot(62, 66, 1, 3), circ(97, 66, 17, 2), big('HO', 78, 18, 18), tx('today', 258, 108), circ(258, 74, 19, 2), circ(235, 52, 12, 1), circ(281, 52, 12, 1), big('H₂O', 258, 18, 18), tx('or', 168, 60, 4)],
     'Two drawings of a water molecule. Dalton drew one hydrogen and one oxygen atom side by side, HO. Today it is one oxygen atom with two hydrogen atoms, H2O.'))
