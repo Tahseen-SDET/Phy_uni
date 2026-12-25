@@ -39,6 +39,7 @@ export function mergeLegacy(local, remote, localIsNewer) {
   out.g9Order = G9_ORDER;
   out.done = mergeFlags(older.done, newer.done);
   out.attendance = mergeFlags(older.attendance, newer.attendance);
+  if (older.places || newer.places) out.places = mergeMap(older.places, newer.places);   // where the learner is in each subject
   for (const k of ['notes', 'ratings', 'quiz', 'lab']) {
     out[k] = mergeMap(older[k], newer[k]);
     // An empty note on the newer side does not wipe a written one.

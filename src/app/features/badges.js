@@ -30,7 +30,7 @@ export function renderBadges(v) {
   checkBadges({ quiet: true });
   const { got, count, total } = badgeState(), s = currentStreak(), w = weekMinutes(store.get().study || {}, Date.now());
   const card = b => `<li class="card pad pu-badge ${got[b.id] ? 'got' : ''}"><span class="pu-badge-icon" aria-hidden="true">${b.icon}</span><div><h3>${esc(b.name)}</h3><p class="small">${esc(b.how)}</p><p class="small muted">${got[b.id] ? 'Earned ' + new Date(got[b.id]).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not yet'}</p></div></li>`;
-  v.innerHTML = `<div class="eyebrow">PROGRESS · ${esc(currentProfile().name)}</div><h1>Badges</h1><p class="muted">Each one marks something that matters in physics: explaining, measuring, changing your mind. None can be clicked for.</p>
+  v.innerHTML = `<div class="eyebrow">PROGRESS · ${esc(currentProfile().name)}</div><h1>Badges</h1><p class="muted">Each one marks something that matters in learning: explaining, measuring, changing your mind. None can be clicked for.</p>
   <div class="pu-facts"><div class="card stat"><b>${count} of ${total}</b><small>Badges earned</small></div><div class="card stat"><b>${s.days}</b><small>Study days in a row</small></div><div class="card stat"><b>${s.best}</b><small>Longest streak</small></div><div class="card stat"><b>${hoursText(w.total)}</b><small>Studied this week</small></div></div>
   <ul class="pu-badges">${[...BADGES].sort((a, b) => !!got[b.id] - !!got[a.id]).map(card).join('')}</ul><p class="small muted section">Weekends and holidays never break a streak. Holidays come from the school calendar in Settings.</p>`;
 }

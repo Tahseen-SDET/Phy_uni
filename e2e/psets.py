@@ -1,6 +1,6 @@
 import pathlib
 # Weekly problem sets (BSc and above): uses two stand-in BSc Year 1 weeks built from Grade 9 packs.
-# Usage: python3 e2e/psets.py dist/Pocket_Uni.html
+# Usage: python3 e2e/psets.py dist/LampLite.html
 import sys
 from playwright.sync_api import sync_playwright
 

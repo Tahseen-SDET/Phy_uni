@@ -1,6 +1,6 @@
 # Accessibility check (plans P5 and P6): axe-core on the main views and every step of a Grade 9 class day,
 # in the light and dark themes, so contrast, headings, labels and button names can't quietly get worse.
-# Usage: python3 e2e/a11y.py dist/Pocket_Uni.html
+# Usage: python3 e2e/a11y.py dist/LampLite.html
 import sys, pathlib, json
 from playwright.sync_api import sync_playwright
 

@@ -1,6 +1,6 @@
 # Phase 2 "one clean day": a Grade 9 class day is built from the week pack only, in four steps
 # (Hook, Learn, Practise, Reflect), with one prediction, one Save, and "Mark class complete" only when the work is done.
-# Usage: python3 e2e/day.py dist/Pocket_Uni.html
+# Usage: python3 e2e/day.py dist/LampLite.html
 import pathlib, sys, json
 from g9order import NEW, PACKED, UNWRITTEN, CODE   # Grade 9's week order (stage 4b)
 from playwright.sync_api import sync_playwright

@@ -67,14 +67,14 @@ export function renderCapstone(v) {
   const c = mine(), pr = progress();
   if (!step) step = (STEPS.find(([id]) => !pr[id]) || STEPS[0])[0];
   const body = step === 'plan' ? planHtml(c) : step === 'data' ? dataHtml(c, pr) : step === 'report' ? reportHtml(c) : step === 'mark' ? markHtml(c) : vivaHtml(c, pr);
-  v.innerHTML = `<div class="eyebrow">CAPSTONE · ${esc(currentYear().name)}</div><h1>${esc(c.plan.question || 'Your own investigation')}</h1><p class="muted">The last piece of the year: a question of your own, answered with your own measurements. Weeks 34 and 35 are set aside for it, and you can start whenever you like.</p>
+  v.innerHTML = `<div class="eyebrow">CAPSTONE · ${esc(yearName(state.year))}</div><h1>${esc(c.plan.question || 'Your own investigation')}</h1><p class="muted">The last piece of the year: a question of your own, answered with your own measurements. Weeks 34 and 35 are set aside for it, and you can start whenever you like.</p>
   <ol class="pu-capsteps">${STEPS.map(([id, n]) => `<li><button type="button" class="${step === id ? 'now' : ''} ${pr[id] ? 'done' : ''}" data-cap-step="${id}" ${step === id ? 'aria-current="step"' : ''}>${pr[id] ? '✓ ' : ''}${n}</button></li>`).join('')}</ol>${body}${finishHtml(c, pr)}<div class="pu-capprint">${printHtml(c)}</div>`;
   if (step === 'viva') hydrateAudio();
 }
 // The finished report on one page, shown only when printing.
 function printHtml(c) {
   const d = dataset(), f = d && fitFor(d), p = (t, x) => x ? `<h2>${esc(t)}</h2><p>${esc(x).replace(/\n/g, '<br>')}</p>` : '';
-  return `<h1>${esc(c.plan.question || 'My investigation')}</h1><p>${esc(currentProfile().name)} · ${esc(currentYear().name)} physics · ${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</p>${C().plan.slice(1).map(x => p(x.label, c.plan[x.id])).join('')}${d ? `<h2>Results</h2><table class="pu-table pu-static"><thead><tr>${d.columns.map(x => `<th>${esc(x.name)}${x.unit ? ` (${esc(x.unit)})` : ''}</th>`).join('')}</tr></thead><tbody>${d.rows.filter(r => r.some(x => String(x || '').trim())).map(r => `<tr>${d.columns.map((_, i) => `<td>${esc(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table>${plotSvg(d, f)}${fitText(d, f)}` : ''}${C().report.map(x => p(x.label, c.report[x.id])).join('')}`;
+  return `<h1>${esc(c.plan.question || 'My investigation')}</h1><p>${esc(currentProfile().name)} · ${esc(currentYear().name)} · ${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</p>${C().plan.slice(1).map(x => p(x.label, c.plan[x.id])).join('')}${d ? `<h2>Results</h2><table class="pu-table pu-static"><thead><tr>${d.columns.map(x => `<th>${esc(x.name)}${x.unit ? ` (${esc(x.unit)})` : ''}</th>`).join('')}</tr></thead><tbody>${d.rows.filter(r => r.some(x => String(x || '').trim())).map(r => `<tr>${d.columns.map((_, i) => `<td>${esc(r[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table>${plotSvg(d, f)}${fitText(d, f)}` : ''}${C().report.map(x => p(x.label, c.report[x.id])).join('')}`;
 }
 
 export function openCapstone(s) { if (s) step = s; navigate('capstone'); }

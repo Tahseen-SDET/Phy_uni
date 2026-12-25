@@ -1,9 +1,10 @@
 // The class and textbook pages for weeks that have a written week pack.
 import { esc, rich, para, tex, toast } from '../core/dom.js';
 import { pack, packById, indexed, visibleIndexed, unwrittenSlot, yearReady, yearLoading, ensureYear } from '../core/content.js';
-import { slotOf, isExtraWeek, isAdditional, unitsOf, optionalOf, higherOf, additionalOf, slotLine, trackName, posOf, onPath, stepClass, goFurther, weekLabel, boardOf, retiredOf } from '../core/yearplan.js';
+import { slotOf, isExtraWeek, isAdditional, unitsOf, optionalOf, higherOf, additionalOf, slotLine, trackName, posOf, onPath, stepClass, goFurther, weekLabel, boardOf, retiredOf, pathLength } from '../core/yearplan.js';
 import { chipsHtml } from './optional.js';
 import * as store from '../core/store.js';
+import { subject, yearName } from '../core/subjects.js';
 import { problemList, renderProblem, setDataProvider, tableHtml } from '../engine/problems.js';
 import { exitResult, topicMastery } from '../engine/mastery.js';
 import { predictionCard, predictionLocked, predictionTested, classKey, predictionInfo } from './predictLab.js';
@@ -40,7 +41,7 @@ const DAY_PLAN = {
 
 export const currentPack = () => pack(state.year, state.week);
 export const isDraft = p => !p.review || p.review.status !== 'published';
-export const draftBadge = p => isDraft(p) ? '<span class="pill warn" title="Written with AI help; a physics teacher has not reviewed it yet.">Draft · awaiting teacher review</span>' : '<span class="pill good">Teacher-reviewed</span>';
+export const draftBadge = p => isDraft(p) ? `<span class="pill warn" title="Written with AI help; a ${subject(p.id).study} teacher has not reviewed it yet.">Draft · awaiting teacher review</span>` : '<span class="pill good">Teacher-reviewed</span>';
 
 export function exitStatus(p) {
   return exitResult(store.get().attempts, p.id, p.exit.map(e => e.id));
@@ -76,7 +77,7 @@ function outcomesHtml(p) {
 
 function hookHtml(p) {
   const saved = store.get().hooks[p.id];
-  return `<div class="card pad section pu-hook"><div class="eyebrow">START WITH YOUR OWN IDEA</div><p class="question">${rich(p.hook.question)}</p>${p.hook.scene ? figureHtml(p.hook.scene) : ''}${saved ? `<div class="note-box"><strong>Your first idea</strong><p>${esc(saved.text)}</p></div>${p.hook.reveal ? `<div class="callout green"><strong>What physics says</strong>${para(p.hook.reveal)}${p.hook.figure ? figureHtml(p.hook.figure) : ''}</div>` : ''}` : `<textarea class="pu-text" id="puHookText" placeholder="I think… because…" aria-label="Your first idea"></textarea><div class="row"><button class="btn" data-pu-hook="${esc(p.id)}">Lock in my idea</button><span class="small muted">The explanation opens once you have written your guess. A wrong first idea is fine: it is how physicists start.</span></div>`}</div>`;
+  return `<div class="card pad section pu-hook"><div class="eyebrow">START WITH YOUR OWN IDEA</div><p class="question">${rich(p.hook.question)}</p>${p.hook.scene ? figureHtml(p.hook.scene) : ''}${saved ? `<div class="note-box"><strong>Your first idea</strong><p>${esc(saved.text)}</p></div>${p.hook.reveal ? `<div class="callout green"><strong>What ${subject(p.id).study} says</strong>${para(p.hook.reveal)}${p.hook.figure ? figureHtml(p.hook.figure) : ''}</div>` : ''}` : `<textarea class="pu-text" id="puHookText" placeholder="I think… because…" aria-label="Your first idea"></textarea><div class="row"><button class="btn" data-pu-hook="${esc(p.id)}">Lock in my idea</button><span class="small muted">The explanation opens once you have written your guess. A wrong first idea is fine: it is how physicists start.</span></div>`}</div>`;
 }
 
 const eqsHtml = p => (p.keyEquations || []).length ? `<h3>Key equations</h3><div class="pu-eqs">${p.keyEquations.map(e => `<div class="pu-eq"><div>${tex(e.tex, true)}</div><p class="small">${rich(e.meaning)}</p></div>`).join('')}</div>` : '';
@@ -163,7 +164,7 @@ function investigationHtml(p) {
 
 function judgeHtml(p) {
   const j = p.judge, pick = store.get().judges[p.id];
-  return `<div class="card pad section"><div class="eyebrow">JUDGE THE EXPLANATION</div><h3>${rich(j.situation)}</h3><div class="pu-judge"><div class="note-box ${pick ? (j.better === 'a' ? 'pu-better' : '') : ''}">${rich(j.a)}</div><div class="note-box ${pick ? (j.better === 'b' ? 'pu-better' : '') : ''}">${rich(j.b)}</div></div>${pick ? `<p>You chose <strong>${pick.choice === 'a' ? 'the first' : 'the second'}</strong> explanation${pick.choice === j.better ? ' <span class="pill good">agreed</span>' : ' <span class="pill warn">look again</span>'}.</p>${pick.reason ? `<p class="small">Your reason: ${esc(pick.reason)}</p>` : ''}<div class="callout green">${para(j.why)}</div>` : `<textarea class="pu-text" id="puJudgeReason" placeholder="Which is better, and why? Name the physics." aria-label="Your reason"></textarea><div class="row"><button class="btn sm" data-pu-judge="${esc(p.id)}:a">The first is better</button><button class="btn sm" data-pu-judge="${esc(p.id)}:b">The second is better</button></div>`}</div>`;
+  return `<div class="card pad section"><div class="eyebrow">JUDGE THE EXPLANATION</div><h3>${rich(j.situation)}</h3><div class="pu-judge"><div class="note-box ${pick ? (j.better === 'a' ? 'pu-better' : '') : ''}">${rich(j.a)}</div><div class="note-box ${pick ? (j.better === 'b' ? 'pu-better' : '') : ''}">${rich(j.b)}</div></div>${pick ? `<p>You chose <strong>${pick.choice === 'a' ? 'the first' : 'the second'}</strong> explanation${pick.choice === j.better ? ' <span class="pill good">agreed</span>' : ' <span class="pill warn">look again</span>'}.</p>${pick.reason ? `<p class="small">Your reason: ${esc(pick.reason)}</p>` : ''}<div class="callout green">${para(j.why)}</div>` : `<textarea class="pu-text" id="puJudgeReason" placeholder="Which is better, and why? Name the ${subject(p.id).study}." aria-label="Your reason"></textarea><div class="row"><button class="btn sm" data-pu-judge="${esc(p.id)}:a">The first is better</button><button class="btn sm" data-pu-judge="${esc(p.id)}:b">The second is better</button></div>`}</div>`;
 }
 
 function exitHtml(p) {
@@ -173,7 +174,7 @@ function exitHtml(p) {
 
 function puzzleHtml(p) {
   const saved = store.get().puzzles[p.id];
-  return `<div class="card pad section"><div class="eyebrow">OPEN PUZZLE OF THE WEEK</div><p class="question">${rich(p.puzzle.question)}</p>${p.puzzle.figure ? figureHtml(p.puzzle.figure) : ''}<p class="small muted">There is no single right answer. Write how you would attack it.</p><textarea class="pu-text" id="puPuzzleText" aria-label="Your approach">${esc(saved ? saved.text : '')}</textarea><div class="row"><button class="btn sm" data-pu-puzzle="${esc(p.id)}">Lock in my approach</button></div>${saved && saved.text && saved.text.length > 20 ? `<div class="callout green"><strong>One way a physicist might approach it</strong>${para(p.puzzle.approach)}</div>` : '<p class="small muted">A physicist\'s approach appears after you lock in at least a sentence of your own.</p>'}</div>`;
+  return `<div class="card pad section"><div class="eyebrow">OPEN PUZZLE OF THE WEEK</div><p class="question">${rich(p.puzzle.question)}</p>${p.puzzle.figure ? figureHtml(p.puzzle.figure) : ''}<p class="small muted">There is no single right answer. Write how you would attack it.</p><textarea class="pu-text" id="puPuzzleText" aria-label="Your approach">${esc(saved ? saved.text : '')}</textarea><div class="row"><button class="btn sm" data-pu-puzzle="${esc(p.id)}">Lock in my approach</button></div>${saved && saved.text && saved.text.length > 20 ? `<div class="callout green"><strong>One way a ${subject(p.id).person} might approach it</strong>${para(p.puzzle.approach)}</div>` : `<p class="small muted">A ${subject(p.id).person}'s approach appears after you lock in at least a sentence of your own.</p>`}</div>`;
 }
 
 // While a year's packs are still downloading (hosted site), show a short holding card instead of the template.
@@ -221,7 +222,7 @@ function recallHtml(p, day) {
 const REFLECT = {
   1: p => `In your own words, what is the key idea of “${p.title}”? Which of the three claims surprised you most?`,
   2: () => 'Which step in the worked examples are you most likely to get wrong, and how will you remember it?',
-  3: () => "Was your prediction right? Explain what the model showed, using this week's physics.",
+  3: p => `Was your prediction right? Explain what the model showed, using this week's ${subject(p.id).study}.`,
   4: () => 'What would you change to make the investigation fairer or more accurate, and why?',
   5: () => 'Which of this week’s goals are you least sure about? Write one question you would ask a teacher.'
 };
@@ -416,6 +417,7 @@ function readHtml(p) {
   return `${hookHtml(p)}${conceptHtml(p)}${hooked ? `<div class="card pad section"><h3>Common misconceptions</h3>${p.misconceptions.map(m => `<div class="pu-claim"><p><strong>“${rich(m.claim)}”</strong></p><div class="callout gold">${para(m.whyWrong)}</div></div>`).join('')}</div>${workedHtml(p)}` : ''}${vocabHtml(p)}<div class="card pad section"><h3>This week's practice</h3><p class="small muted">The problems are spread across the five class days. Open the class to work through them in order.</p><button class="btn secondary" data-jump="${state.week}:2">Go to Day 2 problems →</button></div>`;
 }
 
+const lessonCount = year => { const n = pathLength(year); return n === 1 ? '1 week' : `${n} weeks`; };
 // Textbook view for a pack week: the chapter plus five study tabs, all from the pack.
 export function renderPackBook() {
   const p = currentPack();
@@ -428,13 +430,13 @@ export function renderPackBook() {
   const contents = unitsOf(state.year).map(u => `<h4>UNIT ${u.number}: ${esc(u.title)}</h4>${u.weeks.map(x => chapter(x.week, x.title, x.slot)).join('')}`).join('')
     + (more.length ? `<h4>OPTIONAL LESSONS</h4>${more.map(a => chapter(a.week, a.title, { code: a.code })).join('')}` : '') + (high.length ? `<h4>FOR HIGHER CLASSES</h4>${high.map(e => chapter(e.week, e.title, null)).join('')}` : '');
   if (slotOnly) {
-    $('#view-book').innerHTML = `<div class="eyebrow">THE PHYSICS TEXTBOOK · ${esc(y.name)}</div><div class="reader"><aside class="chapters card"><div class="between"><h3>📚 Contents</h3><span class="pill">36 weeks</span></div>${contents}</aside><div>${slotPageHtml()}</div></div>`;
+    $('#view-book').innerHTML = `<div class="eyebrow">THE ${subject(y.id).name.toUpperCase()} TEXTBOOK · ${esc(yearName(y.id))}</div><div class="reader"><aside class="chapters card"><div class="between"><h3>📚 Contents</h3><span class="pill">${lessonCount(state.year)}</span></div>${contents}</aside><div>${slotPageHtml()}</div></div>`;
     return true;
   }
   const tabs = [['read', '📖 Chapter'], ['listen', '🔊 Audio lesson'], ['animate', '🎬 Visual animation'], ['examples', '✏️ Worked examples'], ['study', '🧠 Study companion'], ['present', '🖥️ Presentation']];
   const tab = tabs.some(t => t[0] === state.bookTab) ? state.bookTab : 'read';
   const body = tab === 'listen' ? audioHtml(p) : tab === 'animate' ? bookAnimHtml(p) : tab === 'examples' ? workedHtml(p) + `<div class="card pad section"><h3>Now practise</h3><p class="small muted">The Day 2 problems use the same ideas as these examples.</p><button class="btn secondary" data-jump="${state.week}:2">Go to Day 2 problems →</button></div>` : tab === 'study' ? studyHtml(p) : tab === 'present' ? slidesHtml(p) : readHtml(p);
-  $('#view-book').innerHTML = `<div class="eyebrow">THE PHYSICS TEXTBOOK · ${esc(y.name)}</div><h1>${esc(p.title)}</h1><div class="pu-status">${draftBadge(p)}</div><div class="reader"><aside class="chapters card"><div class="between"><h3>📚 Contents</h3><span class="pill">36 weeks</span></div>${contents}</aside><div><div class="booktabs row" style="margin-bottom:12px">${tabs.map(([id, lab]) => `<button class="btn sm ${tab === id ? '' : 'outline'}" data-booktab="${id}" aria-pressed="${tab === id}">${lab}</button>`).join('')}</div>${body}</div></div>`;
+  $('#view-book').innerHTML = `<div class="eyebrow">THE ${subject(y.id).name.toUpperCase()} TEXTBOOK · ${esc(yearName(y.id))}</div><h1>${esc(p.title)}</h1><div class="pu-status">${draftBadge(p)}</div><div class="reader"><aside class="chapters card"><div class="between"><h3>📚 Contents</h3><span class="pill">${lessonCount(state.year)}</span></div>${contents}</aside><div><div class="booktabs row" style="margin-bottom:12px">${tabs.map(([id, lab]) => `<button class="btn sm ${tab === id ? '' : 'outline'}" data-booktab="${id}" aria-pressed="${tab === id}">${lab}</button>`).join('')}</div>${body}</div></div>`;
   return true;
 }
 

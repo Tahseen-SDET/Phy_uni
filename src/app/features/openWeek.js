@@ -3,6 +3,7 @@
 import { esc, toast } from '../core/dom.js';
 import { allPacks, visibleIndexed, graphNode, yearReady, ensureYear, flatParts } from '../core/content.js';
 import * as store from '../core/store.js';
+import { subjectOf } from '../core/subjects.js';
 import { slotOf, optionalOf, pathOf, posOf, weekRef, isWaiting, boardInfo, boardOf } from '../core/yearplan.js';
 import { chipsHtml } from './optional.js';
 import { allMastery } from '../engine/mastery.js';
@@ -20,7 +21,7 @@ function catchup() {
   return `<p>${left.length} class${left.length > 1 ? 'es' : ''} before this week ${left.length > 1 ? 'are' : 'is'} unfinished. Start with the earliest.</p><div class="row">${left.slice(0, 6).map(([w, d]) => `<button class="btn sm outline" data-jump="${w}:${d}">Week ${posOf(y, w)}, day ${d}</button>`).join('')}</div>${left.length > 6 ? `<p class="small muted">And ${left.length - 6} more on the course map.</p>` : ''}`;
 }
 function weak() {
-  const m = Object.entries(allMastery(store.get().attempts)).filter(([t, x]) => x.value !== null && !x.mastered && graphNode(t)).sort((a, b) => a[1].value - b[1].value).slice(0, 3);
+  const m = Object.entries(allMastery(store.get().attempts)).filter(([t, x]) => x.value !== null && !x.mastered && graphNode(t) && (graphNode(t).subject || 'physics') === subjectOf(state.year)).sort((a, b) => a[1].value - b[1].value).slice(0, 3);
   if (!m.length) return '<p>No weak topic shows up in your answers yet. Pick any unit set and see how it goes.</p><button class="btn sm outline" data-nav="exams">Practice and exams</button>';
   if (!yearReady(state.year)) { ensureYear(state.year).then(ok => { if (ok && state.view === 'class') draw(); }); return '<p class="muted">Finding questions…</p>'; }
   const solved = new Set(store.get().attempts.filter(a => a.score >= 0.6).map(a => a.pid));

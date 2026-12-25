@@ -21,7 +21,7 @@ const unitOf = u => (u === 'relative' ? '(relative)' : u || '');
 let T = null;   // the state of the tools under the animation on the page
 const simNow = () => (state.view === 'lab' ? state.labSim : currentWeek().sim);
 const shown = sim => (SIM_CONTROLS[sim] || []).filter(r => PU.simShows(sim, r[0]));
-const sliders = sim => shown(sim).filter(r => r[7] !== 'switch');
+const sliders = sim => shown(sim).filter(r => !['switch', 'steps'].includes(r[7]));   // a slider with named stops has no scale to plot on
 const results = sim => {
   const main = P().outputFor(sim, null), more = Object.keys(P().OUTPUTS[sim] || {}).filter(id => { const need = (NEEDS[sim] || {})[id]; return !need || PU.simShows(sim, need); });
   return [{ ...main, id: '' }, ...more.map(id => P().outputFor(sim, id))];
@@ -39,7 +39,7 @@ export function mountTools() {
   const pr = PU.simPrediction ? PU.simPrediction(sim) : null, where = `${state.view}:${state.view === 'lab' ? '' : state.year + ':' + state.week}:${sim}`;
   if (!T || T.where !== where) {
     T = { where, sim, rate: 1, open: null, mode: 'slider', x: (pr && pr.control) || P().MODELS[sim].control, y: (pr && pr.output) || '', trail: {}, buf: [], last: null, key: '', said: '', saidAt: 0, warn: null, picked: false };
-    if (row(T.x)[7] === 'switch') T.x = sliders(sim)[0][0];
+    if (!sliders(sim).some(r => r[0] === T.x)) T.x = sliders(sim)[0][0];
     watchReset();
   }
   state.simRate = T.rate;
@@ -132,7 +132,7 @@ function timeGraph(t) {
 // ---------- recording ----------
 const fixedNow = () => Object.fromEntries(shown(T.sim).filter(r => r[0] !== T.x).map(r => [r[0], Number(param(T.sim, r[0]))]));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const saidFixed = f => Object.entries(f).map(([k, v]) => { const r = row(k); return r[7] === 'switch' ? `${r[1].toLowerCase()} ${(v ? r[8] || 'closed' : r[9] || 'open').toLowerCase()}` : `${label(r).toLowerCase()} ${withUnit(v, r[6])}`; }).join(', ');
+const saidFixed = f => Object.entries(f).map(([k, v]) => { const r = row(k); return r[7] === 'switch' ? `${r[1].toLowerCase()} ${(v ? r[8] || 'closed' : r[9] || 'open').toLowerCase()}` : r[7] === 'steps' ? `${label(r).toLowerCase()} ${r[8][v]}` : `${label(r).toLowerCase()} ${withUnit(v, r[6])}`; }).join(', ');
 const tables = () => Object.values(PU.store.get().notebook.datasets).filter(d => d.source && d.source.kind === 'model' && d.source.sim === T.sim && d.source.x === T.x && d.source.y === T.y);
 // The table this setting belongs to: same slider, same result, everything else the same.
 const table = () => tables().find(d => same(d.source.fixed, fixedNow())) || null;

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://pocket-uni.local/schema/week.schema.json",
-  "title": "Pocket Uni week pack",
+  "title": "LampLite week pack",
   "type": "object",
   "required": [
     "id",
@@ -30,7 +30,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9]+-(w[0-9]{2}|[tacx][0-9]{1,2})$"
+      "pattern": "^(?:(?:chem|bio|math|sci)-)?[a-z0-9]+-(w[0-9]{2}|[tacx][0-9]{1,2})$"
     },
     "year": {
       "type": "string"
@@ -693,7 +693,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z0-9]+-(w[0-9]{2}|[tacx][0-9]{1,2})-[pesuya][0-9]{1,2}[a-d]?$"
+          "pattern": "^(?:(?:chem|bio|math|sci)-)?[a-z0-9]+-(w[0-9]{2}|[tacx][0-9]{1,2})-[pesuya][0-9]{1,2}[a-d]?$"
         },
         "type": {
           "enum": [

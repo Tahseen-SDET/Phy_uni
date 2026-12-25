@@ -2,7 +2,7 @@
 # can change the order, and one list holds every lesson that is not on the path, with labels that say which class teaches it
 # on each board (content/syllabus.json). Everything is written now, so the pages for a week that is still being written are
 # tested by taking some lessons away in the test page (WITHOUT).
-# Usage: python3 e2e/boards.py dist/Pocket_Uni.html
+# Usage: python3 e2e/boards.py dist/LampLite.html
 import sys, pathlib, json
 from playwright.sync_api import sync_playwright
 

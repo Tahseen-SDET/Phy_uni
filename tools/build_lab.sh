@@ -7,7 +7,7 @@ rm -rf dist/site/python .jupyterlite.doit.db
 jupyter lite build --lite-dir tools/jupyterlite --contents files --output-dir dist/site/python
 find dist/site/python -name '*.map' -delete
 # JupyterLite removes every service worker on the site the first time it runs (and after each update), which
-# would switch off Pocket Uni's own offline support. Re-register Pocket Uni's worker once the lab has set up.
+# would switch off LampLite's own offline support. Re-register LampLite's worker once the lab has set up.
 # Also fetch the lab's own files again once its worker is running, so they are kept for offline use
 # (the first page load happens before that worker exists).
 node -e '
@@ -19,7 +19,7 @@ for (const f of ["dist/site/python/lab/index.html", "dist/site/python/index.html
   if (!html.includes("data-pu-root")) html = html.replace("</body>", `<script data-pu-root src="${f.includes("/lab/") ? "../" : "./"}pu-root.js"></script>${tag}</body>`);
   fs.writeFileSync(f, html);
 }
-fs.writeFileSync("dist/site/python/pu-root.js", "/* marks the Python lab folder, so the page can find Pocket Uni next to it */\n");
+fs.writeFileSync("dist/site/python/pu-root.js", "/* marks the Python lab folder, so the page can find LampLite next to it */\n");
 '
 
 rm -f dist/site/python/rspack.config*.js dist/site/python/package.json
@@ -39,7 +39,7 @@ for (const f of ["dist/site/python/service-worker.js", "dist/site/python/build/s
 if (!n) { console.error("Could not patch the JupyterLite service worker (did its version change?)"); process.exit(1); }
 '
 # JupyterLite also unregisters every service worker on the site each time it starts. Limit that to its own
-# folder, so Pocket Uni's offline worker survives a visit to the lab (even an offline one).
+# folder, so LampLite's offline worker survives a visit to the lab (even an offline one).
 node -e '
 const fs = require("fs"), path = require("path");
 // It also treats whatever worker controls the page as its own; only one in its folder counts.

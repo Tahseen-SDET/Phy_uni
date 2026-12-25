@@ -13,6 +13,7 @@ import { sankey, grid, slinky, spectrum } from './scenes11.js';
 import { mirror, twomirrors, bench } from './scenes12.js';
 import { rubbing, efield, kit, wire, electro, bfield } from './scenes13.js';
 import { seasons, moon, planets, starlife, redshift } from './scenes14.js';
+import { solution } from './scenes15.js';
 import { mountTools, simFrame } from './tools.js';
 import { SAY } from './describe.js';
 import { TRACES } from './traces.js';
@@ -20,6 +21,6 @@ import { TRACES } from './traces.js';
 const { slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple } = five;
 const { shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat } = six;
 const { units, readings, coaster, gears, timing, heating, melting, expansion, mixing } = seven;
-const scenes = { graphs, slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple, shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat, units, readings, coaster, gears, timing, heating, melting, expansion, mixing, impulse, collide, recoil, pressure, press, barometer, dip, piston, coldwater, drying, rod, convection, greenhouse, cans, sankey, grid, slinky, spectrum, mirror, twomirrors, bench, rubbing, efield, kit, wire, electro, bfield, seasons, moon, planets, starlife, redshift };
+const scenes = { graphs, slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple, shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat, units, readings, coaster, gears, timing, heating, melting, expansion, mixing, impulse, collide, recoil, pressure, press, barometer, dip, piston, coldwater, drying, rod, convection, greenhouse, cans, sankey, grid, slinky, spectrum, mirror, twomirrors, bench, rubbing, efield, kit, wire, electro, bfield, seasons, moon, planets, starlife, redshift, solution };
 window.PU_SCENES = scenes;
 if (window.PU) { Object.assign(PU, { mountTools, simFrame, simSay: SAY, simTraces: TRACES }); if (PU.lateReady) PU.lateReady(); }

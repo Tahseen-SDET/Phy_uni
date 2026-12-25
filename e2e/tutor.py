@@ -1,7 +1,7 @@
 import pathlib
 # AI tutor test with a stand-in for Anthropic's API: parent PIN and key, what the tutor is told,
 # the answer-leak guard, daily limit, errors, offline, parent view, and that the key never leaves the device.
-# Usage: python3 e2e/tutor.py dist/Pocket_Uni.html
+# Usage: python3 e2e/tutor.py dist/LampLite.html
 import sys, json
 from playwright.sync_api import sync_playwright
 

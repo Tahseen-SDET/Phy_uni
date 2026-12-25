@@ -33,6 +33,9 @@ export function hoursText(min) {
   return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
 }
 
+// The classes of one year finished on a day: ['chem-g9:1:2'].
+export const finishedOn = (finished, year, iso) => Object.entries(finished || {}).filter(([k, at]) => at && k.startsWith(year + ':') && isoDay(at) === iso).sort((a, b) => a[1] - b[1]).map(([k]) => k);
+
 // The days that count as study days. Answers count too, so work done before minutes were kept is not lost.
 export function activeDays(study, attempts = []) {
   const out = new Set(), answers = {};

@@ -3,12 +3,13 @@
 import { esc, toast } from '../core/dom.js';
 import { allPacks, pack, packById, flatParts, problemIndex, ensureYear } from '../core/content.js';
 import * as store from '../core/store.js';
+import { yearName } from '../core/subjects.js';
 import { renderProblem, instance, grade, logExamAnswer, resetInstances } from '../engine/problems.js';
 import { seededShuffle, DAY } from '../engine/mastery.js';
 import { warmupHtml, dueCount, resetWarmupSeed } from './review.js';
 import { graphName } from './atlasMap.js';
 import { units, hasUnitPages, setWeek, setPackId, unitTest, canTestOut, unitTestProblems, unitSetReady, recordTest, nextFor, PASS_UNIT } from './course.js';
-import { posOf } from '../core/yearplan.js';
+import { posOf, pathLength, termsOf } from '../core/yearplan.js';
 import { testWait } from './courseMap.js';
 import { dailyState } from './daily.js';
 import { checkBadges } from './badges.js';
@@ -16,7 +17,7 @@ import { checkBadges } from './badges.js';
 const RESIT_DAYS = 3;
 let sitting = null; // { id, year, term, problems, startedAt, timed, endsAt }
 
-const termWeeks = t => t === 5 ? [1, 36] : [(t - 1) * 9 + 1, t * 9];
+const termWeeks = (year, t) => t === 5 ? [1, pathLength(year)] : termsOf(year)[t - 1] || [0, 0];
 const termLabel = t => t === 5 ? 'Year-end final' : `Term ${t} exam`;
 function packsIn(year, [a, b]) { return allPacks().filter(p => { const n = p.year === year ? posOf(year, p.week) : 0; return n >= a && n <= b && pack(p.year, p.week); }); }   // places on the learner's path
 // What an exam may ask: practice and exit problems, multi-part ones split into parts that carry their shared
@@ -27,7 +28,7 @@ const examPool = packs => flatParts(packs.flatMap(p => [...p.problems.filter(x =
 const nameOf = s => s.unit ? `Unit ${s.unit} test` : termLabel(s.term);
 
 export function composeExam(year, term, n) {
-  const range = termWeeks(term);
+  const range = termWeeks(year, term);
   const inTerm = examPool(packsIn(year, range));
   const earlier = term > 1 && term < 5 ? examPool(packsIn(year, [1, range[0] - 1])) : [];
   const size = term === 5 ? 30 : 24;
@@ -62,18 +63,19 @@ function unitsHtml(y) {
 
 function listHtml() {
   const y = currentYear();
-  const terms = [1, 2, 3, 4, 5].map(t => {
-    const n = packsIn(y.id, termWeeks(t)).length, h = history(y.id, t), can = canSit(y.id, t);
+  const ts = termsOf(y.id), exams = !ts.length ? [] : [...ts.map((_, i) => i + 1), 5], words = { 2: 'Both', 4: 'All four' }[ts.length] || 'All';
+  const terms = exams.map(t => {
+    const n = packsIn(y.id, termWeeks(y.id, t)).length, h = history(y.id, t), can = canSit(y.id, t);
     const best = h.reduce((m, x) => Math.max(m, x.pct), 0);
-    return `<div class="card pad"><div class="between"><h3>${termLabel(t)}</h3>${h.length ? `<span class="pill ${best >= 0.6 ? 'good' : 'warn'}">Best ${Math.round(best * 100)}%</span>` : ''}</div><p class="small muted">${t === 5 ? 'All four terms · 30 questions' : `Weeks ${termWeeks(t).join('–')} · 24 questions, 80% from this term and 20% from earlier`}</p>${n ? `<p class="small">${n} week pack${n > 1 ? 's' : ''} in range.</p>${can.ok ? `<div class="row"><button class="btn sm" data-ex-start="${t}">Start</button><button class="btn sm outline" data-ex-start="${t}" data-ex-timed="1">Start timed (${t === 5 ? 60 : 45} min)</button></div>` : `<p class="small">${esc(can.why)}</p>`}` : '<p class="small muted">No week packs in this range yet, so there is nothing to examine.</p>'}${h.length ? `<details class="small"><summary>${h.length} sitting${h.length > 1 ? 's' : ''}</summary><ul>${h.map(x => `<li>${new Date(x.at).toLocaleDateString()} · ${x.correct}/${x.total} (${Math.round(x.pct * 100)}%)${x.timed ? ' · timed' : ''}</li>`).join('')}</ul></details>` : ''}</div>`;
+    return `<div class="card pad"><div class="between"><h3>${termLabel(t)}</h3>${h.length ? `<span class="pill ${best >= 0.6 ? 'good' : 'warn'}">Best ${Math.round(best * 100)}%</span>` : ''}</div><p class="small muted">${t === 5 ? `${words} terms · 30 questions` : `Weeks ${termWeeks(y.id, t).join('–')} · 24 questions, 80% from this term and 20% from earlier`}</p>${n ? `<p class="small">${n} week pack${n > 1 ? 's' : ''} in range.</p>${can.ok ? `<div class="row"><button class="btn sm" data-ex-start="${t}">Start</button><button class="btn sm outline" data-ex-start="${t}" data-ex-timed="1">Start timed (${t === 5 ? 60 : 45} min)</button></div>` : `<p class="small">${esc(can.why)}</p>`}` : '<p class="small muted">No week packs in this range yet, so there is nothing to examine.</p>'}${h.length ? `<details class="small"><summary>${h.length} sitting${h.length > 1 ? 's' : ''}</summary><ul>${h.map(x => `<li>${new Date(x.at).toLocaleDateString()} · ${x.correct}/${x.total} (${Math.round(x.pct * 100)}%)${x.timed ? ' · timed' : ''}</li>`).join('')}</ul></details>` : ''}</div>`;
   }).join('');
-  return `<div class="eyebrow">PRACTICE &amp; EXAMS · ${esc(y.name)}</div><h1>Review, then prove it.</h1><p class="muted">Review brings back questions you solved before. Unit sets mix the topics of a unit. Exams mix a whole term, with no hints; their results feed your mastery and transcript.</p>${reviewHtml()}${unitsHtml(y)}<h2 class="section">Term exams</h2><div class="grid2">${terms}</div><p class="small muted section">A resit opens ${RESIT_DAYS} days after a sitting, as at a real university, so there is time to review first.</p>`;
+  return `<div class="eyebrow">PRACTICE &amp; EXAMS · ${esc(yearName(y.id))}</div><h1>Review, then prove it.</h1><p class="muted">Review brings back questions you solved before. Unit sets mix the topics of a unit. Exams mix a whole term, with no hints; their results feed your mastery and transcript.</p>${reviewHtml()}${unitsHtml(y)}<h2 class="section">Term exams</h2>${exams.length ? `<div class="grid2">${terms}</div><p class="small muted section">A resit opens ${RESIT_DAYS} days after a sitting, as at a real university, so there is time to review first.</p>` : '<p class="muted">Exams come once this subject has more lessons. Until then, each lesson ends with its own exit check.</p>'}`;
 }
 
 function sittingHtml() {
   const s = sitting;
   const left = s.timed ? Math.max(0, Math.round((s.endsAt - Date.now()) / 1000)) : null;
-  return `<div class="eyebrow">${esc(nameOf(s).toUpperCase())} · ${esc(YEAR_BY_ID[s.year].name)}</div><div class="between"><h1>${esc(nameOf(s))}</h1>${s.timed ? `<span class="pill warn" id="exClock">${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left</span>` : ''}</div><p class="muted">${s.problems.length} questions. No hints and no checking until you submit. Answer every question you can; blanks count as wrong.</p><div class="pu-problems">${s.problems.map((p, i) => renderProblem(p, { mode: 'exam', iidPrefix: s.id, number: i + 1 })).join('')}</div><div class="row section"><button class="btn" data-ex-submit>Submit ${s.unit ? 'test' : 'exam'}</button><button class="btn outline" data-ex-abandon>Leave without submitting</button></div>`;
+  return `<div class="eyebrow">${esc(nameOf(s).toUpperCase())} · ${esc(yearName(s.year))}</div><div class="between"><h1>${esc(nameOf(s))}</h1>${s.timed ? `<span class="pill warn" id="exClock">${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left</span>` : ''}</div><p class="muted">${s.problems.length} questions. No hints and no checking until you submit. Answer every question you can; blanks count as wrong.</p><div class="pu-problems">${s.problems.map((p, i) => renderProblem(p, { mode: 'exam', iidPrefix: s.id, number: i + 1 })).join('')}</div><div class="row section"><button class="btn" data-ex-submit>Submit ${s.unit ? 'test' : 'exam'}</button><button class="btn outline" data-ex-abandon>Leave without submitting</button></div>`;
 }
 
 function resultHtml(r) {

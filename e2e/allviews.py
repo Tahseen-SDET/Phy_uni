@@ -1,6 +1,6 @@
 import pathlib
 # Every view in every one of the 22 years renders without a page error.
-# Usage: python3 e2e/allviews.py dist/Pocket_Uni.html | dist/site
+# Usage: python3 e2e/allviews.py dist/LampLite.html | dist/site
 #   With the hosted build (a folder), it is served over http, and the first page that needs the template
 #   tables (a separate file there) must show its waiting card and then open.
 import sys, os, threading, functools

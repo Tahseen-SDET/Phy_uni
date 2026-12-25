@@ -1,7 +1,7 @@
 // Board tags (Syllabus plan): where a week or a question sits in CBSE, ICSE and IGCSE. Topics carry the tags
 // (content/boards.json); a week adds its CBSE chapter from the year's order file. The learner's own board comes first.
 import { content, indexed, packById } from './content.js';
-import { slotOf, cbseTag, boardOf } from './yearplan.js';
+import { slotOf, cbseTag, learnerBoard } from './yearplan.js';
 import { esc } from './dom.js';
 
 const B = () => content().boards || { topics: {}, packs: {} };
@@ -13,17 +13,17 @@ const join = list => {
 };
 const pretty = t => [t.cbse && { board: 'cbse', text: CBSE(t.cbse) }, t.icse && { board: 'icse', text: 'ICSE ' + t.icse }, t.igcse && { board: 'igcse', text: 'IGCSE ' + t.igcse }].filter(Boolean);
 
-const mine = (tags, year) => { const b = boardOf(year); return b === 'cbse' ? tags : [...tags.filter(t => t.board === b), ...tags.filter(t => t.board !== b)]; };
+const mine = tags => { const b = learnerBoard(); return b === 'cbse' ? tags : [...tags.filter(t => t.board === b), ...tags.filter(t => t.board !== b)]; };
 
 export function weekTags(year, week) {
   const e = indexed(year, week); if (!e) return [];
   const list = (e.covers || []).map(t => tagsOf(t, e.id)), slot = slotOf(year, week), own = cbseTag(slot);
   const out = pretty({ icse: join(list.map(x => x.icse)), igcse: join(list.map(x => x.igcse)) });
   const cbse = slot && slot.track !== 'additional' ? own : join(list.map(x => x.cbse)).replace(/\b(Advanced|Class)\b/, 'CBSE $1');
-  return mine(cbse ? [{ board: 'cbse', text: cbse }, ...out] : out, year);
+  return mine(cbse ? [{ board: 'cbse', text: cbse }, ...out] : out);
 }
 // A question's tags. One from an Additional section belongs to the boards that ask for that section.
-export const problemTags = (p, packId) => mine(tagsFor(p, packId), (/^[a-z0-9]+/.exec(packId || p.id || '') || [''])[0]);
+export const problemTags = (p, packId) => mine(tagsFor(p, packId));
 function tagsFor(p, packId) {
   const topic = p.topic, t = topic ? tagsOf(topic, packId) : {};
   const pk = /-a\d+[a-z]?$/.test(p.id || '') ? packById(packId || p.id.replace(/-a\d+[a-z]?$/, '')) : null;

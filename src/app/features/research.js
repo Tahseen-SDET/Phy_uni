@@ -96,7 +96,7 @@ function thesisHtml() {
 
 export function renderStudio(v) {
   if (!isResearchYear(state.year)) {
-    v.innerHTML = `<div class="eyebrow">RESEARCH &amp; THESIS</div><h1>Your research studio opens in BSc Year 3.</h1><p class="muted">From BSc Year 3 onwards, physics becomes your own questions: reading papers, writing a proposal, designing methods, and defending your thesis in a viva. Choose BSc Year 3, an MSc or a PhD year at the top to open the studio.</p><div class="card pad section"><h3>Start the habits now</h3><ul><li>Keep a lab notebook in the Data &amp; Labs section.</li><li>Do the open puzzle at the end of each week.</li><li>Analyse a historic experiment before reading its conclusion.</li></ul></div>`;
+    v.innerHTML = `<div class="eyebrow">RESEARCH &amp; THESIS</div><h1>Your research studio opens in BSc Year 3.</h1><p class="muted">From BSc Year 3 onwards, your subject becomes your own questions: reading papers, writing a proposal, designing methods, and defending your thesis in a viva. Choose BSc Year 3, an MSc or a PhD year at the top to open the studio.</p><div class="card pad section"><h3>Start the habits now</h3><ul><li>Keep a lab notebook in the Data &amp; Labs section.</li><li>Do the open puzzle at the end of each week.</li><li>Analyse a historic experiment before reading its conclusion.</li></ul></div>`;
     return;
   }
   const tabs = [['thesis', 'Thesis milestones'], ['lit', 'Literature map'], ['proposal', 'Proposal'], ['methods', 'Methods checklist'], ['viva', 'Mock viva']];

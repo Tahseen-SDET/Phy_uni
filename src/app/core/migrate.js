@@ -33,6 +33,7 @@ export function reorderLegacy(s) {
   if (!isObj(s) || orderOf(s) >= G9_ORDER) return s;
   const from = orderOf(s);
   for (const k of ['done', 'notes', 'ratings', 'attendance', 'quiz', 'lab']) if (isObj(s[k])) s[k] = reorderKeys(s[k], from);
+  if (isObj(s.places) && isObj(s.places.g9) && Number.isFinite(Number(s.places.g9.week))) s.places.g9.week = newG9Week(Number(s.places.g9.week), from);
   if (s.year === 'g9' && Number.isFinite(Number(s.week))) s.week = newG9Week(Number(s.week), from);
   s.g9Order = G9_ORDER;
   return s;
@@ -95,11 +96,35 @@ export function migrateV4(obj) {
   return o;
 }
 
+// The app's names, oldest first. Backups go on saying the first one, so that every version of the app can read them.
+export const APPS = ['Physics Universe Academy', 'Pocket Uni', 'LampLite'];
 // Backups: v2 (v3.6 export) and v3 (v4 export with a "v4" block) are both accepted.
 export function validateBackup(data, yearIds) {
-  if (!data || data.app !== 'Physics Universe Academy') return 'Not a Physics Universe Academy backup';
+  if (!data || !APPS.includes(data.app)) return 'Not a LampLite backup';
   if (![2, 3].includes(data.version)) return 'Unsupported backup version ' + data.version;
   if (!yearIds.includes(data.year)) return 'Backup has an unknown school year';
   for (const k of ['done', 'notes', 'ratings']) if (typeof data[k] !== 'object' || data[k] === null) return 'Backup is missing ' + k;
   return null;
+}
+
+// What a backup may put back: only records of years, weeks and days that exist, of the right kind and size. A week is
+// 1 to 36 on the main path, or 101 up off it: lessons for higher classes (101), optional ones (201) and open weeks (301).
+const isWeek = w => /^\d{1,3}$/.test(w) && ((w >= 1 && w <= 36) || (w >= 101 && w <= 336));
+export function cleanBackup(data, yearIds, start) {
+  const years = new Set(yearIds), num = v => Number(v) || 1, day = v => Math.max(1, Math.min(5, num(v)));
+  const forWeek = k => { const [y, w, ...rest] = k.split(':'); return !rest.length && years.has(y) && isWeek(w); };
+  const forDay = k => { const [y, w, d, ...rest] = k.split(':'); return !rest.length && years.has(y) && isWeek(w) && /^[1-5]$/.test(d); };
+  const pick = (o, ok, to = v => v) => Object.fromEntries(Object.entries(isObj(o) ? o : {}).filter(([k, v]) => ok(k, v)).map(([k, v]) => [k, to(v)]));
+  const week = w => isWeek(String(w)) ? Number(w) : Math.max(1, Math.min(36, num(w)));
+  return {
+    year: data.year, week: week(data.week), day: day(data.day), start: /^\d{4}-\d{2}-\d{2}$/.test(data.start) ? data.start : start,
+    done: pick(data.done, forDay, v => !!v),
+    notes: pick(data.notes, (k, v) => typeof v === 'string' && v.length < 10000),
+    ratings: pick(data.ratings, (k, v) => ['retry', 'growing', 'confident'].includes(v)),
+    attendance: Object.fromEntries(Object.entries(pick(data.attendance, (k, v) => k.length < 40 && ['boolean', 'number', 'string'].includes(typeof v))).slice(0, 5000)),
+    places: pick(data.places, (y, p) => years.has(y) && isObj(p), p => ({ week: week(p.week), day: day(p.day) })),
+    skip: typeof data.skip === 'string' ? data.skip.slice(0, 500) : '',
+    quiz: pick(data.quiz, (k, v) => forWeek(k) && v && Number.isFinite(v.score) && Number.isFinite(v.total)),
+    lab: pick(data.lab, (k, v) => forWeek(k) && Array.isArray(v), v => v.filter(r => r && Number.isFinite(r.v) && ['up', 'down', 'same'].includes(r.o)).slice(0, 10))
+  };
 }

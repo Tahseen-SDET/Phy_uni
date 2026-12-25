@@ -46,3 +46,12 @@ export function finderResult(st, after) {
   const miss = st.log.find(x => x.unit === stopped.number && !x.correct);
   return { week: miss ? miss.week : stopped.first, passed: st.passed, all: false };
 }
+
+// ---------- terms ----------
+// A path's terms as [first, last] places. A full year (36 weeks) has four of nine; a shorter subject has two halves; a
+// few lessons have none, and so no term exams.
+export function termRanges(n) {
+  const k = n >= 24 ? 4 : n >= 8 ? 2 : 0, out = [];
+  for (let i = 0, from = 1; i < k; i++) { const to = Math.round(n * (i + 1) / k); out.push([from, to]); from = to + 1; }
+  return out;
+}

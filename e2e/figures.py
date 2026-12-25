@@ -2,7 +2,7 @@
 # class day (hook, chapter, worked examples, problems, set-up, exit questions, unit set), labels and drawings must stay
 # inside the picture, labels must not sit on top of each other, and must not sit on a drawn line. Explorable figures are checked with
 # each slider at both ends, then with all sliders at their minimum and at their maximum.
-# Usage: python3 e2e/figures.py dist/Pocket_Uni.html
+# Usage: python3 e2e/figures.py dist/LampLite.html
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 

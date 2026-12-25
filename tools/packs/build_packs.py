@@ -6,8 +6,10 @@ import importlib.util, json, os, sys, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 YEARS_FILE = os.path.join(ROOT, 'content/legacy/SCHOOL_YEARS.json')
+SUBJECT_FILE = os.path.join(ROOT, 'content/legacy/SUBJECT_YEARS.json')   # the other subjects' years (chem-g9), written below
+SUBJECT_NAMES = dict(chemistry='Chemistry', biology='Biology', maths='Maths', science='Science')
 YEARS = {y['id']: y for y in json.load(open(YEARS_FILE, encoding='utf-8'))}
-NOTE = "AI-drafted; needs a physics teacher's review before publishing."
+def note(year): return f"AI-drafted; needs a {ORDERS.get(year, {}).get('subject', 'physics')} teacher's review before publishing."
 
 # A year with its own order file (content/years/<year>-order.json) has a main path of variable-length units
 # and lessons for higher classes ('extras'). Its unit files keep the week numbers the packs were first written with; the
@@ -24,15 +26,31 @@ UNIT_SIMS = {'g9': ['motion', 'motion', 'motion', 'motion', 'orbit', 'energy', '
 
 def year_outline(o):
     """The year's entry in SCHOOL_YEARS.json, written from its order file."""
-    units = [dict(title=u['title'], weeks=[s['title'] for s in o['slots'] if u['from'] <= s['week'] <= u['to']], sim=UNIT_SIMS[o['year']][i])
+    units = [dict(title=u['title'], weeks=[s['title'] for s in o['slots'] if u['from'] <= s['week'] <= u['to']], sim=u.get('sim') or UNIT_SIMS[o['year']][i])
              for i, u in enumerate(o['units'])]
     slots = [dict(week=s['week'], code=s['code'], track=s['track'], **({'source': s['source']} if s.get('source') else {}), **({'covers': s['covers']} if s.get('covers') else {})) for s in o['slots']]
     return units, slots, [dict(week=e['week'], title=e['title'], unit=e['unit']) for e in o['extras']]
 
+def with_outline(y):
+    """A year's entry with everything that its order and path files say."""
+    o = ORDERS[y['id']]
+    y['units'], y['slots'], y['extras'] = year_outline(o)
+    y['slots'] = add_open_weeks(y['id'], y['slots'])
+    y['retired'] = [{k: e[k] for k in ('week', 'title', 'unit', 'to', 'counts') if k in e} for e in o.get('retired', [])]
+    y['more'] = [dict(week=a['week'], code=a['code'], title=a['title'], unit=a['theme']) for a in additional(y['id'])]
+    return y
+
+def subject_year(o):
+    """The entry of another subject's year, in the same form as the grade's own (physics) entry."""
+    g = YEARS[o['grade']]
+    return with_outline(dict(id=o['year'], subject=o['subject'], grade=o['grade'], name=f"{g['name']} {SUBJECT_NAMES[o['subject']]}", age=g['age'],
+                             description=o.get('description', ''), minutes=o.get('minutes', g['minutes']), advanced=g['advanced'], **({'trial': True} if o.get('trial') else {})))
+
 def place(p):
     """(week, title, unit title, slot) for a pack in its year's current order."""
-    y = YEARS[p['year']]; o = ORDERS.get(p['year'])
+    o = ORDERS.get(p['year'])
     if not o:
+        y = YEARS[p['year']]
         u = y['units'][(p['week'] - 1) // 4]
         return p['week'], u['weeks'][(p['week'] - 1) % 4], u['title'], None
     # Off the main path.
@@ -55,7 +73,7 @@ def finish(p):
     if slot: out['code'] = slot['code']
     elif week > 100: out['extra'] = True
     if p.get('sim'): out['sim'] = p['sim']
-    out['review'] = dict(status='draft', reviewer=None, date=None, note=NOTE)
+    out['review'] = dict(status='draft', reviewer=None, date=None, note=note(p['year']))
     v2 = p.get('version') == 2
     if v2: out['version'] = 2
     for k in ['covers', 'prerequisites', 'outcomes', 'hook', 'coreIdea', 'explanation', 'keyEquations', 'misconceptions']:
@@ -120,6 +138,7 @@ def finish(p):
 def add_pictures(out):
     """The pictures kept in pictures.py: openings, equipment, exit questions, puzzles, worked examples."""
     if HERE not in sys.path: sys.path.insert(0, HERE)
+    import pictures_chem   # adds chemistry's pictures to the same list
     from pictures import PICS
     k = PICS.get(out['id'])
     if not k: return
@@ -137,11 +156,11 @@ def add_talk(out):
     from parents import TALK
     if out['id'] in TALK: out['talk'] = dict(ask=TALK[out['id']][0], listen=TALK[out['id']][1])
 
-def add_open_weeks(slots):
+def add_open_weeks(year, slots):
     """The open weeks have no pack, so their revision pictures (pictures.py, OPEN) go with the year's outline."""
     if HERE not in sys.path: sys.path.insert(0, HERE)
     from pictures import OPEN
-    return [dict(s, figure=OPEN[s['week']]) if s['track'] == 'open' else s for s in slots]
+    return [dict(s, figure=OPEN[s['week'] if year == 'g9' else (year, s['week'])]) if s['track'] == 'open' else s for s in slots]
 
 def main():
     files = sorted(glob.glob(os.path.join(HERE, '*_u*.py')))
@@ -149,13 +168,11 @@ def main():
     # The outline of each ordered year, then a clean folder (pack files are named by their current week).
     years = json.load(open(YEARS_FILE, encoding='utf-8'))
     for y in years:
-        if y['id'] in ORDERS:
-            y['units'], y['slots'], y['extras'] = year_outline(ORDERS[y['id']])
-            y['slots'] = add_open_weeks(y['slots'])
-            y['retired'] = [{k: e[k] for k in ('week', 'title', 'unit', 'to', 'counts') if k in e} for e in ORDERS[y['id']].get('retired', [])]
-            y['more'] = [dict(week=a['week'], code=a['code'], title=a['title'], unit=a['theme']) for a in additional(y['id'])]
+        if y['id'] in ORDERS: with_outline(y)
     YEARS.update({y['id']: y for y in years})
     with open(YEARS_FILE, 'w', encoding='utf-8', newline='\n') as fh: json.dump(years, fh, ensure_ascii=False, separators=(',', ':'))
+    subjects = [subject_year(o) for _, o in sorted(ORDERS.items()) if o.get('subject')]
+    with open(SUBJECT_FILE, 'w', encoding='utf-8', newline='\n') as fh: json.dump(subjects, fh, ensure_ascii=False, separators=(',', ':'))
     for year in ORDERS:
         for old in glob.glob(os.path.join(ROOT, 'content/weeks', year, 'w*.json')): os.remove(old)
     for f in files:

@@ -1,6 +1,6 @@
 # The ray-diagram tool (Phase 7, X17 and X18): turn two reflected rays and put the image in place, with a mouse, a finger or
 # the keyboard; the feedback names the ray that is wrong, and all ray problems in the packs can be drawn on the page.
-# Usage: python3 e2e/rays.py dist/Pocket_Uni.html
+# Usage: python3 e2e/rays.py dist/LampLite.html
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 

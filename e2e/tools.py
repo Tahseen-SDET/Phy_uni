@@ -2,7 +2,7 @@
 # Every animation is opened in the Animation Lab, its sliders are taken to both ends, and its description, readings
 # and traces are checked; then recording, the fair-test warning, the live graph, the stopwatch and the links are used
 # the way a learner would, on Day 3 of a week.
-# Usage: python3 e2e/tools.py dist/Pocket_Uni.html
+# Usage: python3 e2e/tools.py dist/LampLite.html
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 

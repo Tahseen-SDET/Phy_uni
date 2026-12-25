@@ -2,11 +2,12 @@
 import { esc } from '../core/dom.js';
 import { problemIndex, yearReady, ensureYears } from '../core/content.js';
 import * as store from '../core/store.js';
+import { yearOfId } from '../core/subjects.js';
 import { pickDaily } from '../engine/mastery.js';
 import { isoDay, dayStart } from '../engine/study.js';
 import { problemList } from '../engine/problems.js';
 
-const yearsOf = () => { const d = store.get(); return [...new Set([...Object.keys(d.reviewQueue || {}), ...(d.attempts || []).slice(-400).map(a => a.pid)].map(pid => String(pid).split('-')[0]))].filter(y => YEAR_BY_ID[y]); };
+const yearsOf = () => { const d = store.get(); return [...new Set([...Object.keys(d.reviewQueue || {}), ...(d.attempts || []).slice(-400).map(a => a.pid)].map(yearOfId))].filter(y => YEAR_BY_ID[y]); };
 export const reviewReady = () => store.isReady() && yearsOf().every(y => yearReady(y));
 export const loadReviewYears = () => ensureYears(yearsOf());
 // Questions that need something else on the page (the week's own measurements, or its animation) are left out.

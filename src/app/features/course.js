@@ -5,6 +5,7 @@
 import * as store from '../core/store.js';
 import { content, indexed, pack, packById, flatParts, yearReady } from '../core/content.js';
 import { unitsOf, slotOf, isOpenWeek, isWaiting, pathOf, boardOf, boardList, posOf, weekAtPos, isExtraWeek, goFurther, optionalOf, retiredOf, weekOfCode } from '../core/yearplan.js';
+import { yearInfo, subject, isTrial } from '../core/subjects.js';
 import { nextClass, unitProgress } from '../engine/path.js';
 import { dayStages } from '../engine/dayplan.js';
 import { exitResult, seededShuffle } from '../engine/mastery.js';
@@ -29,7 +30,7 @@ export const hasUnitPages = year => !!outlineOf(year);
 // ---------- open weeks ----------
 // CBSE's open weeks have their own day plans (g9-units.json). On another board's path the last three keep theirs, with
 // that path's units; the others get a plan built from their place in the year.
-const LOOK = { ask: 'Which week of physics has been the hardest so far? What made it make sense in the end, or what would help?', listen: 'They name one topic, not "all of it", and one thing they will do about it.' };
+const lookBack = year => ({ ask: `Which week of ${subject(year).study} has been the hardest so far? What made it make sense in the end, or what would help?`, listen: 'They name one topic, not "all of it", and one thing they will do about it.' });
 export function openPlan(year, week) {
   const o = (outlineOf(year) || {}).open; if (!o) return null;
   if (!isOpenWeek(year, week)) return null;
@@ -46,13 +47,14 @@ export function openPlan(year, week) {
     purpose: `Catch up, then${names}${term ? `, and sit the Term ${term} exam` : next < 4 ? ` before the Term ${next} exam, which comes after week ${next * 9}` : ''}.`,
     days: [{ title: 'Catch up', kind: 'catchup' }, { title: 'Fix your weakest topics', kind: 'weak' }, { title: 'Mixed practice', kind: 'sets', units: last }, { title: 'Go beyond your path', kind: 'extras', weeks: [...new Set(more)].slice(0, 5) },
       term ? { title: `Term ${term} exam`, kind: 'exam', term } : { title: 'Look back', kind: 'look', ask: 'Which idea from these units could you teach to someone else? Which one still feels shaky, and what will you do about it?' }],
-    talk: LOOK
+    talk: lookBack(year)
   };
 }
 
 // ---------- a unit's mixed set and test ----------
 // The week that holds a unit's mixed set: its last week that is not Toolkit, open or still being written (as tools/validate.mjs checks).
 export function setWeek(year, unit) {
+  if (isTrial(year)) return null;   // a trial lesson has no mixed set, and so no unit test
   const ws = unit.weeks.filter(x => { const s = slotOf(year, x.week); return s && !['toolkit', 'open'].includes(s.track) && !isWaiting(year, x.week) && !isExtraWeek(year, x.week); });
   return ws.length ? ws[ws.length - 1].week : null;
 }
@@ -68,7 +70,7 @@ export function unitSet(year, unit) {
   if (onMain(year)) return holder.unitSet || null;
   const p = pathOf(year), here = unit.weeks.map(x => pack(year, x.week)).filter(Boolean), last = Math.max(...unit.weeks.map(x => posOf(year, x.week)));
   const taught = new Set(p.weeks.filter((w, i) => i < last).flatMap(w => (indexed(year, w) || {}).covers || [])), mine = new Set(here.flatMap(q => q.covers));
-  const main = (SCHOOL_YEARS.find(y => y.id === year).units), codes = new Set(unit.weeks.map(x => x.week)); let w = 0;
+  const main = yearInfo(year).units, codes = new Set(unit.weeks.map(x => x.week)); let w = 0;
   const written = main.flatMap(u => { const ws = u.weeks.map(() => ++w); return ws.some(x => codes.has(x)) ? ws : []; }).map(x => pack(year, x)).filter(q => q && q.unitSet)
     .flatMap(q => q.unitSet.problems).filter(q => (q.type === 'multi' ? q.parts.map(r => r.topic || q.topic) : [q.topic]).every(t => taught.has(t)) && (q.type === 'multi' ? q.parts.map(r => r.topic || q.topic) : [q.topic]).some(t => mine.has(t)));
   const out = written.slice(0, 7), pools = here.filter(q => (slotOf(year, q.week) || {}).track !== 'toolkit').map(q => seededShuffle(q.problems.filter(x => ['numeric', 'choice', 'multi'].includes(x.type) && x.difficulty === 2 && !x.challenge && !x.usesModel && machineMarked(x)), q.id));
@@ -89,12 +91,12 @@ export function recordTest(year, number, r) {
 }
 // A CBSE unit, by its number: its weeks on the main path, whichever board is chosen now.
 function mainWeeks(year, number) {
-  const y = SCHOOL_YEARS.find(x => x.id === year); let w = 0;
+  const y = yearInfo(year); let w = 0;
   return y ? (y.units.map(u => u.weeks.map(() => ++w))[number - 1] || []) : [];
 }
 // Weeks a passed test stands for. Tests from before the board switch carry no list: they are CBSE units.
 function testedWeeks(year) {
-  const out = new Set(), y = SCHOOL_YEARS.find(x => x.id === year);
+  const out = new Set(), y = yearInfo(year);
   for (const [id, t] of Object.entries(tests(year))) {
     if (!t || !t.passedAt) continue;
     if (Array.isArray(t.weeks)) { t.weeks.forEach(w => out.add(w)); continue; }
@@ -153,8 +155,9 @@ export function classSteps(p, day) {
 }
 // The class to offer on the Today page: the one the learner has begun, or else the next on their path.
 export function currentClass(year) {
-  const nx = nextFor(year), here = { week: state.week, day: state.day }, p = pack(year, here.week);
-  if (year === state.year && p && !isDone(year)(here.week, here.day) && !(nx && nx.week === here.week && nx.day === here.day)) {
+  // Another subject is where the learner left it.
+  const nx = nextFor(year), left = (state.places || {})[year], here = year === state.year ? { week: state.week, day: state.day } : left ? { week: left.week, day: left.day } : null, p = here && pack(year, here.week);
+  if (p && !isDone(year)(here.week, here.day) && !(nx && nx.week === here.week && nx.day === here.day)) {
     const st = classSteps(p, here.day);
     if (st && st.some(s => s.done)) return { ...here, n: posOf(year, here.week), begun: true, path: nx };
   }

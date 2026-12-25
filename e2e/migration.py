@@ -1,7 +1,7 @@
 import pathlib
 # Upgrade test: a save written by the real v3.6 app is kept as a safety copy before v4 converts it,
 # and that copy downloads as a backup that Import restores.
-# Usage: python3 e2e/migration.py dist/Pocket_Uni.html [tools/v3.6-original.html]
+# Usage: python3 e2e/migration.py dist/LampLite.html [tools/v3.6-original.html]
 import sys, os, json
 from playwright.sync_api import sync_playwright
 from g9order import NEW, ORDER   # Grade 9's week order: the v3.6 save's week 1 is now week NEW[1]
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     v36 = pg.evaluate("localStorage.getItem('pu-academy-v2')")
     check(v36 and 'schemaVersion' not in json.loads(v36), 'the v3.6 app wrote a save without a schema version')
 
-    # 2. Open Pocket Uni v4 on the same save (copy it across, since file pages may not share storage).
+    # 2. Open LampLite v4 on the same save (copy it across, since file pages may not share storage).
     pg.goto(app); pg.wait_for_timeout(300)
     pg.evaluate("s => { localStorage.clear(); localStorage.setItem('pu-academy-v2', s); }", v36)
     pg.reload(); pg.wait_for_timeout(900)

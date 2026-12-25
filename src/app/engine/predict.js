@@ -1,7 +1,8 @@
-// Locked-in predictions for the 83 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 84 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
+import { percent, beam } from './chem.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
 // Two forces A and B at an angle: the size of their resultant.
@@ -35,6 +36,8 @@ const lit = p => 340 * p.sun / 100 * (1 - p.reflect / 100) / (1 - p.trap / 200);
 const cannonTop = v => { const GM = 398600, R = 6371, r = R + 200, e = v * v / 2 - GM / r; return e >= 0 ? Infinity : Math.max(r, -GM / e - r) - R; };
 
 export const MODELS = {
+  // Chemistry (chem.js): a substance stirred into water, lit by a torch.
+  solution: { control: 'solute', output: 'Concentration by mass', unit: '%', f: percent },
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
   graphs: { control: 'a', output: 'Displacement of the cart after 4 s', unit: 'm', f: sEnd },
   shadow: { control: 'distance', output: 'Shadow height on the screen', unit: 'cm', f: p => p.height * 67.5 / p.distance },
@@ -144,6 +147,7 @@ export const MODELS = {
 // Names are written to follow "what happens to the …".
 const O = (name, unit, f) => ({ name, unit, f });
 export const OUTPUTS = {
+  solution: { beam: O('light that the pieces throw to the side', 'relative', beam), total: O('mass of the whole mixture', 'g', p => p.solute + p.water), ratio: O('substance for every 100 g of water', 'g', p => 100 * p.solute / p.water) },
   motion: {
     net: O('resultant force on the cart', 'N', p => p.push - Math.min(p.friction, p.push)),
     speed4: O("cart's speed 4 s after it starts from rest", 'm/s', p => 4 * accel(p)),
@@ -294,6 +298,8 @@ export function params(sim) {
   for (const r of rows) out[r[0]] = typeof param === 'function' ? Number(param(sim, r[0])) : r[4];
   return out;
 }
+// A slider's value as the learner reads it: "20 g", or the name of its stop ("500 nm: milk fat").
+export const sayValue = (row, v, fmt = String) => row && row[7] === 'steps' ? row[8][v] : fmt(v) + (row && row[6] || '');
 export function controlRow(sim, id) {
   const rows = (typeof SIM_CONTROLS !== 'undefined' && SIM_CONTROLS[sim]) || [];
   return rows.find(r => r[0] === id) || rows[0];

@@ -2,13 +2,12 @@
 // to higher classes. Every lesson says which class teaches it on each board, the learner's own board first; a tap on a
 // board opens the chapter or unit behind it.
 import { esc } from '../core/dom.js';
-import { content } from '../core/content.js';
-import { boardOf, boardInfo, boardList, optionalOf, higherOf, syllabusKey } from '../core/yearplan.js';
+import { boardOf, boardInfo, boardList, optionalOf, higherOf, syllabusKey, syllabusOf } from '../core/yearplan.js';
 import { labelsOf, placesOf } from '../engine/syllabus.js';
 import { firstOpenDay } from '../engine/path.js';
 import { isDone } from './course.js';
 
-const lessonOf = (year, week) => ((content().syllabus || {}).lessons || {})[syllabusKey(year, week)] || null;
+const lessonOf = (year, week) => (syllabusOf(year).lessons || {})[syllabusKey(year, week)] || null;
 const nameOf = (year, id) => (boardList(year).find(b => b.id === id) || {}).name || id.toUpperCase();
 
 // The three labels. Buttons, so they are never put inside another button.

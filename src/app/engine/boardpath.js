@@ -26,9 +26,9 @@ export function applySaved(base, saved, known) {
     if (weeks.length) out.push({ key: u.key, weeks });
   }
   if (!out.some(u => u.weeks.some(c => !isOpenCode(c)))) return copy(base);
-  const last = out[out.length - 1];
-  while (codesOf(out).length < PATH_WEEKS) last.weeks.push(spareOpen(out, base));
-  for (let extra = codesOf(out).length - PATH_WEEKS; extra > 0; extra--) {
+  const last = out[out.length - 1], size = codesOf(base).length || PATH_WEEKS;   // as long as the board's own path
+  while (codesOf(out).length < size) last.weeks.push(spareOpen(out, base));
+  for (let extra = codesOf(out).length - size; extra > 0; extra--) {
     const u = [...out].reverse().find(x => x.weeks.some(isOpenCode)) || out[out.length - 1], i = u.weeks.map(isOpenCode).lastIndexOf(true);
     u.weeks.splice(i < 0 ? u.weeks.length - 1 : i, 1);
   }

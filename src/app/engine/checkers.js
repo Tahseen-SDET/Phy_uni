@@ -83,7 +83,7 @@ export function checkNumeric(problem, input) {
     }
   }
   if (r.missingUnit) {
-    return ok ? { correct: false, status: 'nounit', feedback: `Right number, but a physics answer needs its unit. Add the unit (${unit}).` }
+    return ok ? { correct: false, status: 'nounit', feedback: `Right number, but an answer needs its unit. Add the unit (${unit}).` }
       : { correct: false, status: 'wrong', feedback: 'Not yet. Also remember to include a unit.' };
   }
   if (ok) return { correct: true, status: 'right', feedback: 'Correct.' };

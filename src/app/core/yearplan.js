@@ -6,9 +6,11 @@
 // the week's place on the learner's path.
 import { content, indexed, visibleIndexed } from './content.js';
 import * as store from './store.js';
-import { applySaved, isOpenCode, PATH_WEEKS } from '../engine/boardpath.js';
+import { applySaved, isOpenCode } from '../engine/boardpath.js';
+import { termRanges } from '../engine/path.js';
+import { yearInfo, subjectOf } from './subjects.js';
 
-const yearOf = id => (typeof SCHOOL_YEARS !== 'undefined' ? SCHOOL_YEARS : []).find(y => y.id === id) || null;
+const yearOf = yearInfo;
 
 // ---------- the board ----------
 export const pathData = year => (content().paths || {})[year] || null;
@@ -19,9 +21,12 @@ let early = null;
 export const setEarlyPath = p => { early = p && typeof p === 'object' ? p : null; };
 export function boardOf(year) {
   const d = pathData(year); if (!d) return 'cbse';
-  const b = store.isReady() ? store.get().settings.board : early && early.board;
+  const b = chosen();
   return d.boards[b] ? b : 'cbse';
 }
+const chosen = () => store.isReady() ? store.get().settings.board : early && early.board;
+// The learner's board, for labels, also in a year that has no board paths yet (a subject's trial lesson).
+export const learnerBoard = () => ['cbse', 'icse', 'igcse'].includes(chosen()) ? chosen() : 'cbse';
 export const boardInfo = year => ((pathData(year) || { boards: {} }).boards[boardOf(year)]) || { name: 'CBSE', title: 'CBSE' };
 export const savedOrder = (year, board) => {
   const o = store.isReady() ? ((((store.get().course || {})[year] || {}).orders || {})[board] || null) : early && early.board === board ? early.order : null;
@@ -82,7 +87,10 @@ function mainTitle(y, w) { let n = w; for (const u of y.units) { if (n <= u.week
 // The weeks of the learner's path, grouped by unit.
 export const unitsOf = year => pathOf(year).units;
 export const posOf = (year, week) => pathOf(year).pos.get(Number(week)) || 0;      // 1–36, or 0 off the path
-export const weekAtPos = (year, n) => pathOf(year).weeks[Math.max(1, Math.min(PATH_WEEKS, n)) - 1] || n;
+export const pathLength = year => pathOf(year).weeks.length;   // 36, or fewer in a subject that needs fewer
+export const weekAtPos = (year, n) => pathOf(year).weeks[Math.max(1, Math.min(pathLength(year), n)) - 1] || n;
+// The terms of the learner's path as [first, last] places: four in a full year, two in a short one, none in a few lessons.
+export const termsOf = year => termRanges(pathLength(year));
 export const onPath = (year, week) => posOf(year, week) > 0;
 
 export function slotOf(year, week) {
@@ -99,12 +107,14 @@ export const retiredOf = year => (yearOf(year) || {}).retired || [];
 export const retired = (year, week) => retiredOf(year).find(e => e.week === Number(week)) || null;
 // A lesson's name in content/syllabus.json: its code, or its week number if it is for a higher class.
 export const syllabusKey = (year, week) => { const s = slotOf(year, week); return s && s.code ? s.code : String(week); };
-const themeOf = key => { const m = content().syllabus || {}, l = (m.lessons || {})[key]; return l ? { theme: m.themes[l.theme], order: l.theme } : { theme: 'More', order: 99 }; };
+// The syllabus map of a year: physics has the main one, every other subject its own.
+export const syllabusOf = year => (content().syllabi || {})[year] || (subjectOf(year) === 'physics' ? content().syllabus : null) || {};
+const themeOf = (year, key) => { const m = syllabusOf(year), l = (m.lessons || {})[key]; return l ? { theme: m.themes[l.theme], order: l.theme } : { theme: 'More', order: 99 }; };
 // Every written lesson that is not on the learner's path, by subject. Within a subject they keep the order they build on each other.
 export function optionalOf(year) {
   if (!hasPaths(year)) return [];
   const y = yearOf(year), all = [...(y.slots || []).filter(s => s.code).map(s => ({ week: s.week, code: s.code, title: mainTitle(y, s.week) })), ...additionalOf(year).map(a => ({ week: a.week, code: a.code, title: a.title }))];
-  return all.filter(x => !onPath(year, x.week) && visibleIndexed(year, x.week)).map(x => ({ ...x, ...themeOf(x.code) })).sort((a, b) => a.order - b.order || a.week - b.week);
+  return all.filter(x => !onPath(year, x.week) && visibleIndexed(year, x.week)).map(x => ({ ...x, ...themeOf(year, x.code) })).sort((a, b) => a.order - b.order || a.week - b.week);
 }
 export const higherOf = year => extrasOf(year).filter(e => visibleIndexed(year, e.week)).map(e => ({ week: e.week, title: e.title, theme: e.unit }));
 export const isAdditional = (year, week) => week > 200 && week < 300 && additionalOf(year).some(e => e.week === week);

@@ -10,6 +10,7 @@ import { waveSize, sizeLike } from './scenes11.js';
 import { benchName, benchWords } from './scenes12.js';
 import { partName, metalName, coreName, setupName } from './scenes13.js';
 import { MONTHS, hours, lifeText } from './scenes14.js';
+import { sizeOf, kindOf, percent, beamWord, sinks } from '../app/engine/chem.js';
 import { gasP, kelvin, waterUp, wetTemp, dryTime, dropTime, balance, canT, glow } from './scenes10.js';
 
 const n = v => fmt(v), RAD = Math.PI / 180, G = 9.8;
@@ -17,6 +18,7 @@ const n = v => fmt(v), RAD = Math.PI / 180, G = 9.8;
 const withEnergy = () => !(window.PU && PU.simShows) || PU.simShows('collide', 'bounce');
 const side = (a, b, more, less, same) => a > b ? more : a < b ? less : same;
 export const SAY = {
+  solution: p => `${n(p.solute)} g of a substance is stirred into ${n(p.water)} g of water in pieces of ${sizeOf(p).say}, like ${sizeOf(p).of}: ${kindOf(p) === 'solution' ? 'a solution' : 'a ' + kindOf(p)} of ${n(percent(p))}% by mass. A torch shines through the glass, with ${beamWord(p)} from the side. ${sinks(p) ? `Left to stand, the pieces sink ${sinks(p)}.` : 'The pieces don’t sink.'}`,
   motion: p => { const net = Math.max(0, p.push - p.friction); return `A cart of ${n(p.mass)} kg. Push ${n(p.push)} N forwards, friction ${n(Math.min(p.push, p.friction))} N backwards. ${net ? `The resultant is ${n(net)} N, so it speeds up at ${n(net / p.mass)} m/s².` : 'The forces balance, so it stays at rest.'}`; },
   graphs: p => { const v = p.u + 4 * p.a, s = 4 * p.u + 8 * p.a; return `A cart starts at ${n(p.u)} m/s with an acceleration of ${n(p.a)} m/s². After 4 seconds its velocity is ${n(v)} m/s and its displacement ${n(s)} m. Its position graph is ${p.a ? 'a curve' : 'a straight line'} and its velocity graph ${p.a ? `a straight line sloping ${p.a > 0 ? 'up' : 'down'}` : 'flat'}.${p.u * v < 0 ? ' It turns round part-way.' : ''}${p.obs ? ` A jogger runs at ${n(p.obs)} m/s, and the graphs are the ones the jogger would draw.` : ''}`; },
   shadow: p => `An object ${n(p.height)} cm tall stands ${n(p.distance)} cm from a lamp. Its shadow on the screen is ${n(p.height * 67.5 / p.distance)} cm tall.`,

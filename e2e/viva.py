@@ -1,6 +1,6 @@
 import pathlib
 # Recorded viva (research studio): record with a fake microphone, play back, self-mark, mark as reviewed,
-# delete, and a refused microphone. Usage: python3 e2e/viva.py dist/Pocket_Uni.html
+# delete, and a refused microphone. Usage: python3 e2e/viva.py dist/LampLite.html
 import sys
 from playwright.sync_api import sync_playwright
 

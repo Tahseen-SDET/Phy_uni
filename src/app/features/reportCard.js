@@ -4,6 +4,7 @@ import { weekLabel } from '../core/yearplan.js';
 import { esc, rich, pct } from '../core/dom.js';
 import { allPacks, pack, packProblems } from '../core/content.js';
 import * as store from '../core/store.js';
+import { subjectOf } from '../core/subjects.js';
 import { allMastery, exitResult } from '../engine/mastery.js';
 import { graphName } from './atlasMap.js';
 import { predictionStats } from './predictLab.js';
@@ -34,7 +35,8 @@ function summaryLine(p, stats, attempts) {
 
 export function enhanceGrades(v) {
   if (v.querySelector('.pu-report')) return;
-  const at = store.get().attempts;
+  // One subject at a time: the answers to its own questions, whatever the grade.
+  const own = subjectOf(state.year), at = store.get().attempts.filter(a => subjectOf(a.pid) === own);
   const packs = allPacks().filter(p => p.year === state.year && pack(p.year, p.week));
   const touched = packs.filter(p => at.some(a => a.packId === p.id || packProblems(p).some(x => x.id === a.pid)));
   const mastery = allMastery(at);

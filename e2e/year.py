@@ -1,6 +1,6 @@
 # The year around the lessons (Phase 6): the starting-week check, the six-item menu, the Today page and its daily
 # review, study time, streak and badges, unit pages and testing out, open weeks, the capstone and the parent summary.
-# Usage: python3 e2e/year.py dist/Pocket_Uni.html
+# Usage: python3 e2e/year.py dist/LampLite.html
 import sys, pathlib, json
 from playwright.sync_api import sync_playwright
 

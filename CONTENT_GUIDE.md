@@ -109,7 +109,7 @@ New animations live in `src/late/`, which loads after start-up. For an animation
 4. **Words** in `src/late/describe.js`: one or two sentences saying what the animation shows for the sliders' settings, with the numbers. Screen readers read it.
 5. **Time** in `src/late/traces.js`: one quantity to plot against time, worked out as the drawing does it. If the picture doesn't move, add its name to `STILL` instead.
 
-`python3 e2e/tools.py dist/Pocket_Uni.html` then checks its words, readings and trace with every slider at both ends, on a computer and a phone.
+`python3 e2e/tools.py dist/LampLite.html` then checks its words, readings and trace with every slider at both ends, on a computer and a phone.
 
 **Dark theme.** Draw in light colours; `src/late/dark.js` turns them round when the dark theme is on (pale surfaces become dark blue, dark ink becomes light, strong colours stay). Two cases need a hand: use `tone('#light', '#dark')` for something whose brightness means something, such as a shadow or a lit screen, and start a colour with `!` to leave it alone. Look at a new animation in both themes, and at the lowest and highest setting of each slider.
 
@@ -178,7 +178,7 @@ A diagram along a road, a track or a row of bars is not to scale up the page: gi
 
 A label near the edge of a figure widens the view so it is not cut off, which makes the whole drawing a little smaller; better to put the label inside (`at=[x, y]` with `anchor="start"` or `"end"`). Explorable figures and arrow grids keep a fixed view, so that they don't change size under the learner's hand: their labels must stay inside at every slider setting.
 
-To preview a figure while writing, open the app, press F12 and run `document.body.insertAdjacentHTML('beforeend', PU.figure(spec))` with the figure's JSON from the built pack. `python3 e2e/figures.py dist/Pocket_Uni.html` checks every figure in every Grade 9 week (nothing cut off, no label on another or on a line) with explorable sliders at both ends; CI runs it.
+To preview a figure while writing, open the app, press F12 and run `document.body.insertAdjacentHTML('beforeend', PU.figure(spec))` with the figure's JSON from the built pack. `python3 e2e/figures.py dist/LampLite.html` checks every figure in every Grade 9 week (nothing cut off, no label on another or on a line) with explorable sliders at both ends; CI runs it.
 
 | Item | Draws |
 | --- | --- |

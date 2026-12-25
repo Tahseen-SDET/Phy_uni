@@ -1,4 +1,4 @@
-// Pocket Uni v4 entry point. Runs after the legacy v3.6 app code and before the first draw().
+// LampLite's entry point (version 4). Runs after the legacy v3.6 app code and before the first draw().
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
 import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templatesReady, ensureTemplates, visibleIndexed, unwrittenSlot } from './core/content.js';
 import * as store from './core/store.js';
@@ -23,10 +23,12 @@ import { renderCapstone, hasCapstone } from './features/capstone.js';
 import { isResearchYear } from './features/research.js';
 import { startClock, noteMark } from './features/studyClock.js';
 import { SECTIONS, sectionOf, crumb } from './core/sections.js';
+import { subject, subjectOf, subjectsIn, yearIn, gradeOf, yearInfo, yearName, yearOfId, manySubjects } from './core/subjects.js';
+import { gradeLines, myYears, dayPlan } from './features/timetable.js';
 import { problemTags, tagsHtml } from './core/boards.js';
 import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
-import { migrateLegacySave, validateBackup, reorderLegacy, G9_ORDER } from './core/migrate.js';
+import { migrateLegacySave, validateBackup, cleanBackup, reorderLegacy, G9_ORDER } from './core/migrate.js';
 import { instance as problemInstance, setTagger } from './engine/problems.js';
 import { rayAnswer } from './engine/raydiag.js';
 import { esc } from './core/dom.js';
@@ -61,13 +63,19 @@ const PU = window.PU = {
   crumb: () => crumb(state.view, PU.labsTab),
   renderClass: () => renderPackClass(),
   renderBook: () => renderPackBook(),
-  migrateLegacySave, validateBackup,
+  migrateLegacySave, validateBackup, cleanBackup,
+  // Subjects, for the older code: this page's subject, the year's full name, a grade's year in the same subject (or its
+  // physics), and what has been done in each subject of a grade.
+  subject: () => subject(state.year), yearLabel: () => yearName(state.year), gradeLines,
+  yearInGrade: grade => { const same = yearIn(subjectOf(state.year), grade); return yearInfo(same) ? same : grade; },
+  // The Animation Lab: each subject has its own animations. Chemistry also shows the ones about particles and heat.
+  labSims: () => { const own = subjectOf(state.year), of = id => SIM_SUBJECTS[id] || ['physics']; return SIM_IDS.filter(id => of(id).includes(own)).sort((a, b) => (of(b)[0] === own) - (of(a)[0] === own)); },
   reorderBackup: data => reorderLegacy(data),   // a backup made in an earlier week order (its v4 part moves on import)
   // The learner's path (the board switch), for the older code: a week's place, the week at a place, moving by a day,
   // the path's units and classes done. savedPath goes into the quick save, so the first page is right before the records open.
   path: {
     pos: (y, w) => plan.posOf(y, w), at: (y, n) => plan.weekAtPos(y, n), step: (y, w, d, by) => plan.stepClass(y, w, d, by), units: y => plan.unitsOf(y),
-    count: y => classCount(y), label: (y, w) => plan.weekLabel({ year: y, week: w }), additional: y => plan.additionalOf(y)
+    count: y => classCount(y), label: (y, w) => plan.weekLabel({ year: y, week: w }), additional: y => plan.additionalOf(y), length: y => plan.pathLength(y), terms: y => plan.termsOf(y)
   },
   savedPath: () => { const b = plan.boardOf(state.year), o = plan.savedOrder(state.year, b); return b === 'cbse' ? undefined : { board: b, order: o || undefined }; },
   g9Order: G9_ORDER,   // the order every save is now written in (legacy persist() and export use it)
@@ -138,6 +146,27 @@ function subnav() {
   if (el.innerHTML !== html) el.innerHTML = html;
   const cur = el.querySelector('.on'); if (cur && el.scrollWidth > el.clientWidth) el.scrollLeft = cur.offsetLeft - (el.clientWidth - cur.offsetWidth) / 2;
 }
+// Moving between subjects. A button that belongs to another subject names its year (data-pu-year): the learner is moved
+// there first, to where they left off, and then the button does its own work.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pu-year]'), id = b && b.dataset.puYear;
+  if (id && id !== state.year && yearInfo(id)) setYear(id, true);
+}, true);
+// The subject bar: on every page about one subject, in a grade that has more than one.
+const ALL_SUBJECTS = ['home', 'settings', 'badges', 'parents', 'transcript', 'catalog', 'studio'];
+const HERE = { unit: 'year', board: 'year', capstone: 'lab' };   // pages that another subject may not have
+function subjectBar() {
+  const el = document.getElementById('subjectbar'); if (!el) return;
+  const list = subjectsIn(gradeOf(state.year)), show = list.length > 1 && !ALL_SUBJECTS.includes(state.view);
+  el.hidden = !show; document.body.dataset.subject = subjectOf(state.year);
+  const html = show ? list.map(s => { const on = s.id === subjectOf(state.year); return `<button type="button" class="pu-subj pu-s-${s.prefix || 'phys'} ${on ? 'on' : ''}" data-pu-subject="${s.id}"${on ? ' aria-current="true"' : ''}><span aria-hidden="true">${s.icon}</span> ${esc(s.name)}</button>`; }).join('') : '';
+  if (el.innerHTML !== html) el.innerHTML = html;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pu-subject]'); if (!b) return;
+  const id = yearIn(b.dataset.puSubject, state.year); if (id === state.year || !yearInfo(id)) return;
+  setYear(id, true); navigate(HERE[state.view] || state.view);
+});
 // The lab's tabs are one page; the tab is chosen before the page opens.
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-labs-go]'); if (b) PU.labsTab = b.dataset.labsGo; }, true);
 
@@ -151,8 +180,10 @@ document.addEventListener('click', e => {
 document.addEventListener('pu:resolved', () => setTimeout(() => checkBadges(), 50));
 // Board tags on every question. Where working out the topic is part of the question (unit sets, review, exams), they wait until it is solved.
 setTagger(inst => {
-  const hide = inst.mode === 'exam' || (!inst.solved && (inst.mode === 'review' || /-u\d+[a-z]?$/.test(inst.problem.id)));
-  return hide ? '' : tagsHtml(problemTags(inst.problem, inst.ctx.packId), 'sm');
+  const hide = inst.mode === 'exam' || (!inst.solved && (inst.mode === 'review' || /-u\d+[a-z]?$/.test(inst.problem.id))), s = subject(inst.problem.id);
+  // A review mixes the subjects, so there each question says which one it comes from.
+  const from = inst.mode === 'review' && manySubjects(state.year) ? `<span class="pu-boards sm"><span class="pu-board subj"><span aria-hidden="true">${s.icon}</span> ${esc(s.name)}</span></span>` : '';
+  return from + (hide ? '' : tagsHtml(problemTags(inst.problem, inst.ctx.packId), 'sm'));
 });
 
 function after(view) {
@@ -182,7 +213,7 @@ function after(view) {
     fixHeadingOrder(v, view);
     setTimeout(() => fixHeadingOrder(document.getElementById('view-' + view), view), 450);
     setTimeout(() => fixHeadingOrder(document.getElementById('view-' + view), view), 1500);
-  } catch (e) { console.error('Pocket Uni enhancement failed on', view, e); }
+  } catch (e) { console.error('LampLite enhancement failed on', view, e); }
 }
 
 // Pages built from the template tables (hosted site: a separate file, see core/content.js).
@@ -230,7 +261,7 @@ const legacyDraw = window.draw;
 const WHOLE_YEAR = ['exams', 'grades', 'labs', 'parents', 'transcript'];
 window.draw = function () {
   if (WHOLE_YEAR.includes(state.view) && !yearReady(state.year)) ensureYear(state.year).then(ok => { if (ok && WHOLE_YEAR.includes(state.view)) draw(); });
-  subnav();
+  subjectBar(); subnav();
   if (!templatesReady() && needsTemplates(state.view)) { waitForTemplates(); return; }
   if (PU.views[state.view]) {
     progressHeader();
@@ -250,8 +281,8 @@ applyElectives();
 backupHooks();
 // The learner's year and the year before (gap-repair bridges reach back one year).
 function startupYears() {
-  const ids = SCHOOL_YEARS.map(y => y.id), i = ids.indexOf(state.year);
-  return [state.year, i > 0 ? ids[i - 1] : null];
+  const ids = SCHOOL_YEARS.map(y => y.id), i = ids.indexOf(gradeOf(state.year)), before = i > 0 ? yearIn(subjectOf(state.year), ids[i - 1]) : null;
+  return [state.year, before && yearInfo(before) ? before : null];
 }
 // Start-up waits only for the part of the learner's year that holds this week (a term, in Grade 9).
 const [thisYear, yearBefore] = startupYears();
@@ -266,7 +297,7 @@ Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week),
   sync.installSyncHooks();
   startClock();
   // Problems due for spaced review may come from other years: load those years too (hosted site only).
-  ensureYears(Object.keys(store.get().reviewQueue || {}).map(pid => pid.split('-')[0])).then(r => { if (r.length && state.view === 'class') draw(); });
+  ensureYears(Object.keys(store.get().reviewQueue || {}).map(yearOfId)).then(r => { if (r.length && state.view === 'class') draw(); });
   if (document.readyState !== 'loading') draw();
   maybeFirstRun();
   // Fetch the template tables once the start is over, so other years, the Lab and the Atlas open at once
@@ -282,6 +313,12 @@ Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week),
   }
   setTimeout(() => later(() => PU.ensureLate(), { timeout: 3000 }), 900);
   if (!templatesReady()) setTimeout(() => later(() => ensureTemplates(), { timeout: 4000 }), 1200);
+  // The other subjects' next classes, so that their cards on the Today page are complete.
+  const others = dayPlan().filter(p => p.year !== state.year && p.next && !yearReady(p.year, p.next.week));
+  if (others.length) Promise.all(others.map(p => ensureYear(p.year, p.next.week))).then(r => { if (r.some(Boolean) && state.view === 'home') draw(); });
   // Then the rest of the year: exams, the report card and review use every week, and offline use needs them.
   if (!yearReady(state.year)) setTimeout(() => later(() => ensureYear(state.year).then(() => { if (WHOLE_YEAR.includes(state.view)) draw(); }), { timeout: 3000 }), 600);
+  // And the rest of the learner's other subjects, last. A subject switched off in Settings is not downloaded.
+  const more = myYears().filter(y => y !== state.year && !yearReady(y));
+  if (more.length) setTimeout(() => later(() => ensureYears(more), { timeout: 6000 }), 4000);
 });

@@ -1,9 +1,10 @@
 // Google Drive sync (plan 4.5, family version). Each learner's progress is kept in a private file in the
-// family's own Google Drive (the hidden app-data folder that only Pocket Uni can see). Every device signed in
+// family's own Google Drive (the hidden app-data folder that only LampLite can see). Every device signed in
 // to the same Google account stays in step, and a parent can view any learner's progress read-only.
 // No server: the browser talks to Google directly with a short-lived token.
 import { esc, rich, toast, pct } from '../core/dom.js';
 import * as store from '../core/store.js';
+import { yearInfo, yearName } from '../core/subjects.js';
 import { weekSummary } from '../engine/parent.js';
 import { hoursText } from '../engine/study.js';
 import { graphName } from './atlasMap.js';
@@ -102,15 +103,17 @@ export function localDoc() {
   return {
     format: 'pocket-uni-sync', version: 1, profile: { id: PROFILES.active, name: p.name },
     updatedAt: store.get().updatedAt || 0,
-    legacy: { g9Order: G9_ORDER, year: state.year, week: state.week, day: state.day, start: state.start, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, skip: XS.skip, quiz: XS.quiz, lab: XS.lab },
+    legacy: { g9Order: G9_ORDER, year: state.year, week: state.week, day: state.day, start: state.start, done: state.done, notes: state.notes, ratings: state.ratings, attendance: state.attendance, places: state.places, skip: XS.skip, quiz: XS.quiz, lab: XS.lab },
     v4: store.exportData()
   };
 }
 async function applyDoc(doc) {
   const L = doc.legacy || {};
-  if (L.year && (typeof SCHOOL_YEARS !== 'undefined' ? SCHOOL_YEARS : []).some(y => y.id === L.year)) state.year = L.year;
-  for (const k of ['week', 'day', 'start']) if (L[k] !== undefined) state[k] = L[k];
-  for (const k of ['done', 'notes', 'ratings', 'attendance']) if (L[k] && typeof L[k] === 'object') state[k] = L[k];
+  // A year this version doesn't know (a subject added later) leaves this device where it is.
+  const known = !L.year || !!yearInfo(L.year);
+  if (L.year && known) state.year = L.year;
+  for (const k of ['week', 'day', 'start']) if (L[k] !== undefined && (known || k === 'start')) state[k] = L[k];
+  for (const k of ['done', 'notes', 'ratings', 'attendance', 'places']) if (L[k] && typeof L[k] === 'object') state[k] = L[k];
   if (typeof L.skip === 'string') XS.skip = L.skip;
   if (L.quiz && typeof L.quiz === 'object') XS.quiz = L.quiz;
   if (L.lab && typeof L.lab === 'object') XS.lab = L.lab;
@@ -190,12 +193,11 @@ export function startAutoSync() {
 function summarise(doc) {
   const L = doc.legacy || {}, V = doc.v4 || {};
   const days = Object.values(L.done || {}).filter(Boolean).length;
-  const year = (typeof SCHOOL_YEARS !== 'undefined' ? SCHOOL_YEARS : []).find(y => y.id === L.year) || {};
   const atts = (V.attempts || []).filter(a => a.mode !== 'exam');
   const last = Math.max(0, ...atts.map(a => a.resolvedAt || a.at || 0), doc.updatedAt || 0);
   const exams = Object.entries(V.exams || {}).map(([k, r]) => ({ k, score: r && (r.score ?? (r.total ? r.correct / r.total : null)), at: r && r.at }));
   const sessions = ((V.tutor && V.tutor.sessions) || []).slice(-5).reverse();
-  return { year: year.name || L.year || '—', week: L.week, day: L.day, days, last, exams, sessions, tutorTotal: ((V.tutor && V.tutor.sessions) || []).length };
+  return { year: L.year ? yearName(L.year) : '—', week: L.week, day: L.day, days, last, exams, sessions, tutorTotal: ((V.tutor && V.tutor.sessions) || []).length };
 }
 // The week so far, from the synced copy: the same figures as the learner's own "For parents" page.
 function weekBlock(doc) {
@@ -242,7 +244,7 @@ function syncCardHtml() {
   const last = s.lastSyncAt ? new Date(s.lastSyncAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'never';
   if (!supported()) return `<div class="eyebrow">SYNC</div><h2>Sync with Google Drive</h2><p class="small muted">Sync works in the installed web app at <strong>tahseen-sdet.github.io/Phy_uni</strong>, not in a downloaded file. Use Export and Import to move progress from here.</p>`;
   const setup = unlocked ? `<details class="pu-convo" ${clientId() ? '' : 'open'}><summary>Parent setup</summary>
-      <p class="small muted">Progress is saved to a private Pocket Uni folder in your own Google Drive, which only this app can see. Sign in with the same Google account on every device. You need a Google client ID once; see FAMILY_SETUP.md in the project.</p>
+      <p class="small muted">Progress is saved to a private LampLite folder in your own Google Drive, which only this app can see. Sign in with the same Google account on every device. You need a Google client ID once; see FAMILY_SETUP.md in the project.</p>
       <label class="small">Google client ID <input data-sync-client value="${esc(s.clientId || '')}" placeholder="${esc(clientId() || '…apps.googleusercontent.com')}" style="width:100%"></label>
       <div class="row section"><button class="btn sm" data-sync-saveclient>Save client ID</button>${s.connected ? '<button class="btn sm outline" data-sync-disconnect>Disconnect Google Drive</button>' : ''}<button class="btn sm outline" data-sync-parent ${s.connected || hasToken() ? '' : 'disabled'}>Parent view: all learners</button></div>
       <div id="puParentView">${parentViewHtml()}</div></details>` : '<p class="small muted">Unlock the parent controls above to set up sync or open the parent view.</p>';

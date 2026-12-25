@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { orderProblems } from '../src/app/engine/boardpath.js';
 import { readPlace } from '../src/app/engine/syllabus.js';
+import { subjectOf, gradeOf } from '../src/app/core/subjects.js';
 import Ajv from 'ajv';
 import { tryEvaluate } from '../src/app/engine/expr.js';
 import { parseUnit } from '../src/app/engine/units.js';
@@ -21,7 +22,8 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const years = J('content/legacy/SCHOOL_YEARS.json');
+// The grades (with physics), and the other subjects' years, such as chem-g9.
+const school = J('content/legacy/SCHOOL_YEARS.json'), years = [...school, ...J('content/legacy/SUBJECT_YEARS.json')];
 const simControls = J('content/legacy/SIM_CONTROLS.json');
 const weekSim = J('content/legacy/WEEK_SIM.json');
 const toolkitSeen = [];
@@ -173,7 +175,7 @@ if (has('content/weeks')) {
       const order = orders[pk.year], firstWeek = Number((/-w(\d+)$/.exec(pk.id) || [])[1]);
       const codeId = /-([tacx]\d{1,2})$/.exec(pk.id), slotOfCode = codeId && order ? [...order.slots, ...((paths[pk.year] || {}).additional || [])].find(s => s.code.toLowerCase() === codeId[1]) : null;
       const expectWeek = codeId ? (slotOfCode ? slotOfCode.week : null) : order ? order.map[String(firstWeek)] : firstWeek;
-      if (!/^[a-z0-9]+-(w\d{2}|[tacx]\d{1,2})$/.test(pk.id) || !pk.id.startsWith(pk.year + '-')) err(where, `id should be ${pk.year}-wNN, or a new slot's code such as ${pk.year}-c12`);
+      if (!/^(?:(?:chem|bio|math|sci)-)?[a-z0-9]+-(w\d{2}|[tacx]\d{1,2})$/.test(pk.id) || !pk.id.startsWith(pk.year + '-')) err(where, `id should be ${pk.year}-wNN, or a new slot's code such as ${pk.year}-c12`);
       else if (codeId && !slotOfCode) err(where, `no slot has the code ${codeId[1].toUpperCase()}`);
       else if (codeId && slotOfCode.reuses) err(where, `slot ${slotOfCode.code} reuses week ${slotOfCode.reuses}'s pack, so it can't have a new one`);
       else if (pk.week !== expectWeek) err(where, `week ${pk.week} should be ${expectWeek} (the ${codeId ? 'slot with its code' : order ? "year's order map" : 'week in its id'})`);
@@ -189,7 +191,7 @@ if (has('content/weeks')) {
       if (order && at.slot && at.slot.track === 'open') err(where, 'an open week has no pack');
       // Each unit ends in a mixed set, in its last week that is neither Toolkit nor open (CONTENT_GUIDE.md).
       if (order && pk.version === 2 && !at.extra && at.slot.track === 'additional') { if (pk.unitSet) err(where, 'a lesson off the main path has no mixed set: it ends no unit'); }
-      else if (order && pk.version === 2 && !at.extra) {
+      else if (order && pk.version === 2 && !at.extra && !order.trial) {   // a trial lesson ends no unit yet
         const setWeek = unitSetWeek(order, pk.week);
         if (setWeek === pk.week && !pk.unitSet) err(where, 'this week ends its unit, so it needs the unit\'s mixed set (unitSet)');
         if (setWeek !== pk.week && pk.unitSet) err(where, `only week ${setWeek} carries this unit's mixed set`);
@@ -239,7 +241,7 @@ if (has('content/weeks')) {
       }
       checkFigure(where + ' hook', pk.hook.figure); checkFigure(where + ' hook', pk.hook.scene); checkFigure(where + ' idea', pk.picture);
       checkFigure(where + ' investigation', pk.investigation.figure); checkFigure(where + ' puzzle', pk.puzzle.figure);
-      if (yr === 'g9') {
+      if (order) {
         // Every class day has something to look at (review of 23 December 2026). Day 3 always has its animation.
         const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'ray' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
         for (const [day, ok] of [["Day 1's opening question", pk.hook.scene], ['Day 1', (pk.chapter || []).some(c => c.figure || c.explore) || pk.picture], ['Day 2', wx], ['Day 4', pk.investigation.figure], ['Day 5', pk.puzzle.figure || pk.exit.some(drawn)]]) if (!ok) err(where, `${day} has no picture (tools/packs/pictures.py)`);
@@ -318,10 +320,32 @@ function checkV2(where, pk) {
   for (const o of pk.outcomes) if (!flat(pk.exit).some(p => p.outcome === o.id)) err(where, `outcome ${o.id} has no exit question`);
   if (pk.unitSet) { const u = pk.unitSet.problems; if (u.length < 6 || u.length > 8) warn(where, `the unit set has ${u.length} problems (6–8)`); if (!u.every(p => /-u\d+$/.test(p.id))) err(where, 'unit set ids should end -uN'); }
   // No trigonometry in Grade 9 and below: NCERT's maths teaches it in Class 10.
-  const yi = years.findIndex(x => x.id === pk.year), g9 = years.findIndex(x => x.id === 'g9');
+  const yi = school.findIndex(x => x.id === gradeOf(pk.year)), g9 = school.findIndex(x => x.id === 'g9');
   if (yi >= 0 && yi <= g9) {
     const hits = []; (function walk(x, at) { if (typeof x === 'string') { if (!x.startsWith('=') && /\\(sin|cos|tan)\b|\b(sin|cos|tan)\s*[(θ]|\b(sine|cosine)\b/i.test(x)) hits.push(at); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (k !== 'figure' && k !== 'explore') walk(v, at ? at + '.' + k : k); })(pk, '');
     if (hits.length) err(where, 'trigonometry before Class 10 in ' + hits.slice(0, 3).join(', '));
+  }
+}
+
+// ---------- the syllabus map of one subject's year: which class teaches each lesson, on each board ----------
+function checkSyllabus(S, where, keys, boards = { cbse: {}, icse: {}, igcse: {} }) {
+  for (const k of keys) if (!S.lessons[k]) err(where, `${k} has no entry`);
+  for (const [k, l] of Object.entries(S.lessons)) {
+    if (!keys.includes(k)) err(where, `${k} is not a lesson`);
+    if (!S.themes[l.theme]) err(where, `${k} has no theme`);
+    for (const id of Object.keys(boards)) {
+      if (!Array.isArray(l[id])) { err(where, `${k} says nothing about ${id}; an empty list means not covered`); continue; }
+      const ps = l[id].map(t => readPlace(t, id)); let last = -1;
+      ps.forEach((p, i) => {
+        if (!p) { err(where, `${k} ${id}: can't read "${l[id][i]}"`); return; }
+        if ((id === 'igcse') === /^\d/.test(p.at)) err(where, `${k} ${id}: "${p.at}" is not one of its classes`);
+        const n = id === 'igcse' ? ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'Y1', 'Y2', 'AS', 'AL'].indexOf(p.at) : Number(p.at);
+        if (n <= last) err(where, `${k} ${id}: classes go up`); last = n;
+      });
+      // A lesson on a board's Grade 9 path is one that the board teaches in that year.
+      const b = boards[id], own = id === 'igcse' ? 'Y1' : '9';
+      if (b.units && b.units.some(u => u.weeks.includes(k)) && !ps.some(p => p && p.at === own && !p.basics)) err(where, `${k} is on the ${b.name} path, but the map does not place it in that year`);
+    }
   }
 }
 
@@ -366,6 +390,15 @@ for (const order of Object.values(orders)) {
     for (const a of p.additional || []) if (!/^(ICSE|IGCSE|CBSE)/.test(a.from || '')) err(`weeks/${order.year} ${p.id}`, 'an Additional section needs the boards it comes from');
   }
   for (const t of Object.keys(tags)) if (!nodeIds.has(t)) err('boards', 'unknown topic ' + t);
+  // Another subject's year names the grade it belongs to, and its files agree with its name.
+  if (order.subject) {
+    const at = `years/${order.year}-order`;
+    if (subjectOf(order.year) !== order.subject) err(at, `the name of a ${order.subject} year starts with that subject's prefix (src/app/core/subjects.js)`);
+    if (gradeOf(order.year) !== order.grade || !school.some(y => y.id === order.grade)) err(at, `its grade should be ${gradeOf(order.year)}`);
+    if (!has(`content/years/${order.year}-syllabus.json`)) err(at, 'needs its syllabus map (<year>-syllabus.json)');
+    else checkSyllabus(J(`content/years/${order.year}-syllabus.json`), `years/${order.year}-syllabus`, [...order.slots.filter(s => s.code).map(s => s.code), ...order.extras.map(e => String(e.week))]);
+    for (const p of packs) for (const t of p.covers) { const n = graph.nodes.find(x => x.id === t); if (n && (n.subject || 'physics') !== order.subject) err(`weeks/${order.year} ${p.id}`, `covers ${t}, a topic of another subject`); }
+  }
 }
 // ---------- board paths and the lessons written for ICSE and IGCSE (Phase 7) ----------
 for (const d of Object.values(paths)) {
@@ -409,24 +442,7 @@ for (const d of Object.values(paths)) {
   }
   // ---------- the syllabus map: which class teaches each lesson, on each board ----------
   const S = J('content/syllabus.json'), keys = [...slots.map(s => s.code), ...order.extras.map(e => String(e.week))];
-  for (const k of keys) if (!S.lessons[k]) err('syllabus', `${k} has no entry`);
-  for (const [k, l] of Object.entries(S.lessons)) {
-    if (!keys.includes(k)) err('syllabus', `${k} is not a lesson`);
-    if (!S.themes[l.theme]) err('syllabus', `${k} has no theme`);
-    for (const id of Object.keys(d.boards)) {
-      if (!Array.isArray(l[id])) { err('syllabus', `${k} says nothing about ${id}; an empty list means not covered`); continue; }
-      const ps = l[id].map(t => readPlace(t, id)); let last = -1;
-      ps.forEach((p, i) => {
-        if (!p) { err('syllabus', `${k} ${id}: can't read "${l[id][i]}"`); return; }
-        if ((id === 'igcse') === /^\d/.test(p.at)) err('syllabus', `${k} ${id}: "${p.at}" is not one of its classes`);
-        const n = id === 'igcse' ? ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'Y1', 'Y2', 'AS', 'AL'].indexOf(p.at) : Number(p.at);
-        if (n <= last) err('syllabus', `${k} ${id}: classes go up`); last = n;
-      });
-      // A lesson on a board's Grade 9 path is one that the board teaches in that year.
-      const b = d.boards[id], own = id === 'igcse' ? 'Y1' : '9';
-      if (b.units && b.units.some(u => u.weeks.includes(k)) && !ps.some(p => p && p.at === own && !p.basics)) err('syllabus', `${k} is on the ${b.name} path, but the map does not place it in that year`);
-    }
-  }
+  checkSyllabus(S, 'syllabus', keys, d.boards);
   for (let c = 1; c <= 12; c++) for (const id of Object.keys(d.boards)) if (!((S.classes[c] || {})[id])) err('syllabus', `class ${c} says nothing about ${id}`);
 }
 if (has('content/capstone.json')) {

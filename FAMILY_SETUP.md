@@ -13,7 +13,7 @@ If you forget the PIN, **Forgot the PIN?** removes the PIN *and* the tutor key f
 
 1. Sign in at **console.anthropic.com**, add some credit, and **set a monthly spending limit** there.
 2. Create an API key (it starts with `sk-ant-`).
-3. In Pocket Uni, unlock the parent controls, paste the key, press **Save key**, then **Test the key**.
+3. In LampLite, unlock the parent controls, paste the key, press **Save key**, then **Test the key**.
 4. Tick **Turn on the AI tutor**. Choose the model (Haiku is fast and cheapest; Sonnet reasons better and costs more) and the number of questions per learner per day (default 20).
 
 What the tutor does
@@ -28,16 +28,16 @@ Notes
 
 ## 3. Google Drive sync and the parent view
 
-Each learner's progress is saved to a **private, hidden Pocket Uni folder in your own Google Drive** (Google's app-data folder, which only this app can see). Sign in with the **same Google account on every device**. The app only asks for access to that one folder, never your other Drive files.
+Each learner's progress is saved to a **private, hidden LampLite folder in your own Google Drive** (Google's app-data folder, which only this app can see). Sign in with the **same Google account on every device**. The app only asks for access to that one folder, never your other Drive files.
 
 Sync works in the installed web app at **https://tahseen-sdet.github.io/Phy_uni/**, not in the downloaded single-file version.
 
 ### One-time Google setup (about 10 minutes)
 
-1. Go to **console.cloud.google.com** and create a project, e.g. "Pocket Uni".
+1. Go to **console.cloud.google.com** and create a project, e.g. "LampLite".
 2. **APIs & Services → Library**: find **Google Drive API** and press **Enable**.
 3. **Google Auth Platform** (OAuth consent screen):
-   - **Branding**: app name "Pocket Uni" and your email.
+   - **Branding**: app name "LampLite" and your email.
    - **Audience**: choose **External**. While it is in **Testing**, add every Google account the family will sign in with as a **test user** (only those accounts can sign in, which is what you want).
    - **Data access**: add the scope `https://www.googleapis.com/auth/drive.appdata`. It is a non-sensitive scope, so Google app verification is not required.
 4. **Clients → Create client** → type **Web application**:

@@ -4,7 +4,8 @@
 // with the week's own question, starting values and explanation.
 import { esc, rich, para, toast } from '../core/dom.js';
 import * as store from '../core/store.js';
-import { MODELS, CHOICES, params, controlRow, actualDirection, outputFor } from '../engine/predict.js';
+import { subject, subjectOf } from '../core/subjects.js';
+import { MODELS, CHOICES, params, controlRow, actualDirection, outputFor, sayValue } from '../engine/predict.js';
 import { fmt } from '../engine/checkers.js';
 
 // In-memory state for the visible prediction (per page key).
@@ -58,7 +59,7 @@ export function predictionCard(where, pk) {
   const P = pk && pk.prediction;
   const guided = st.pack && P;
   const row = controlRow(sim, st.control);
-  const unit = row[6] || '';
+  const val = v => esc(sayValue(row, v, fmt));
   const label = esc(row[1]);
   const out = outputFor(sim, st.output);
   const outName = esc(out.name);
@@ -66,15 +67,15 @@ export function predictionCard(where, pk) {
   if (st.phase === 'predict') {
     const prev = guided && !st.free ? [...store.get().predictions].reverse().find(x => x.key === k && x.sim === sim && x.control === st.control && (x.output || null) === st.output) : null;   // only a test of this same question
     const prevNote = prev ? `<p class="small muted">You tested this on ${esc(new Date(prev.at).toLocaleDateString([], { day: 'numeric', month: 'short' }))}: you predicted it would ${esc(DIR[prev.choice])}, and it ${esc(DID[prev.actual])}. You can try it again.</p>` : '';
-    const question = guided && P.question && !st.free ? rich(P.question) : `If you change <strong>${label}</strong> from <strong>${fmt(st.from)}${esc(unit)}</strong> to <strong>${fmt(st.to)}${esc(unit)}</strong>, what happens to the <strong>${outName}</strong>?`;
+    const question = guided && P.question && !st.free ? rich(P.question) : `If you change <strong>${label}</strong> from <strong>${val(st.from)}</strong> to <strong>${val(st.to)}</strong>, what happens to the <strong>${outName}</strong>?`;
     return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">${guided ? 'PREDICT, THEN TEST · ' : ''}THE SLIDERS UNLOCK AFTER YOU COMMIT</div>${head}${guided && P.look && !st.free ? `<div class="pu-look"><strong>Look first.</strong> ${rich(P.look)}</div>` : ''}${prevNote}${guided && !st.free ? `<p>${rich(P.setup)}</p>` : ''}<p class="question">${question}</p><div class="row" role="group" aria-label="Your prediction">${CHOICES.map(([id, txt]) => `<button type="button" class="btn sm ${st.choice === id ? '' : 'outline'}" data-pu-pchoice="${id}" aria-pressed="${st.choice === id}">${txt}</button>`).join('')}</div><textarea class="pu-text" data-pu-preason placeholder="Because… (optional, but it helps you learn)" aria-label="Your reason">${esc(st.reason || '')}</textarea><div class="row"><button type="button" class="btn" data-pu-plock ${st.choice ? '' : 'disabled'}>Lock in my prediction</button></div></div>`;
   }
   if (st.phase === 'test') {
-    return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">NOW TEST IT</div>${head}<p>You predicted the ${outName} will <strong>${esc(DIR[st.choice])}</strong>. Set <strong>${label}</strong> to <strong>${fmt(st.to)}${esc(unit)}</strong> with its slider ${where === 'lab' ? 'below' : 'in the model below'}, watch what happens, then check.</p><div class="row"><button type="button" class="btn" data-pu-pcheck>Check my prediction</button></div></div>`;
+    return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">NOW TEST IT</div>${head}<p>You predicted the ${outName} will <strong>${esc(DIR[st.choice])}</strong>. Set <strong>${label}</strong> to <strong>${val(st.to)}</strong> with its slider ${where === 'lab' ? 'below' : 'in the model below'}, watch what happens, then check.</p><div class="row"><button type="button" class="btn" data-pu-pcheck>Check my prediction</button></div></div>`;
   }
   const r = st.result;
   const right = r.dir === st.choice;
-  return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">PREDICTION VS RESULT</div>${head}<p>${right ? '✅' : '❌'} You predicted the ${outName} would <strong>${esc(DIR[st.choice])}</strong>. When the ${label.toLowerCase()} went from ${fmt(r.a)}${esc(unit)} to ${fmt(r.b)}${esc(unit)}, the ${outName} in the model went from <strong>${nice(r.from)}</strong> to <strong>${nice(r.to)}</strong>${Number.isFinite(r.to) ? unitText(out.unit) : ''}: it <strong>${esc(DID[r.dir])}</strong>.</p>${guided && !st.free ? `<div class="callout green"><strong>What the physics says</strong>${para(P.explain)}</div>` : ''}<label for="puSurprise"><strong>${right ? 'Explain why it happened, in one or two sentences.' : 'What surprised you? What would you now say instead?'}</strong></label><textarea class="pu-text" id="puSurprise" data-pu-psurprise>${esc(st.note || '')}</textarea><p class="small muted" data-pu-psaved>${st.note ? 'Saved to your prediction log.' : 'What you write here is saved to your prediction log as you type.'}</p><div class="row"><button type="button" class="btn sm outline" data-pu-pagain>Predict another change</button></div></div>`;
+  return `<div class="card pad pu-predict" data-pu-predict="${esc(k)}"><div class="eyebrow">PREDICTION VS RESULT</div>${head}<p>${right ? '✅' : '❌'} You predicted the ${outName} would <strong>${esc(DIR[st.choice])}</strong>. When the ${label.toLowerCase()} went from ${val(r.a)} to ${val(r.b)}, the ${outName} in the model went from <strong>${nice(r.from)}</strong> to <strong>${nice(r.to)}</strong>${Number.isFinite(r.to) ? unitText(out.unit) : ''}: it <strong>${esc(DID[r.dir])}</strong>.</p>${guided && !st.free ? `<div class="callout green"><strong>What the ${subject(state.year).study} says</strong>${para(P.explain)}</div>` : ''}<label for="puSurprise"><strong>${right ? 'Explain why it happened, in one or two sentences.' : 'What surprised you? What would you now say instead?'}</strong></label><textarea class="pu-text" id="puSurprise" data-pu-psurprise>${esc(st.note || '')}</textarea><p class="small muted" data-pu-psaved>${st.note ? 'Saved to your prediction log.' : 'What you write here is saved to your prediction log as you type.'}</p><div class="row"><button type="button" class="btn sm outline" data-pu-pagain>Predict another change</button></div></div>`;
 }
 
 // Lock or unlock the animation controls according to the prediction state.
@@ -120,7 +121,7 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-pu-pcheck')) {
     const now = Number(params(st.sim)[st.control]);
     if (Math.abs(now - st.from) < 1e-9) { toast('Move the slider first, then check.'); return; }
-    if (Math.sign(now - st.from) !== Math.sign(st.to - st.from)) { toast(`Move the slider the other way, towards ${fmt(st.to)}, to test your prediction.`); return; }
+    if (Math.sign(now - st.from) !== Math.sign(st.to - st.from)) { toast(`Move the slider the other way, towards ${sayValue(controlRow(st.sim, st.control), st.to, fmt)}, to test your prediction.`); return; }
     const r = actualDirection(st.sim, st.control, st.from, now, st.output);
     st.result = { ...r, a: st.from, b: now };
     st.phase = 'result';
@@ -188,8 +189,9 @@ export function captionFor() {
   return (pk && pk.prediction && pk.prediction.caption) || '';
 }
 
-export function predictionStats() {
-  const ps = store.get().predictions;
+// The predictions of one subject; those made in the Animation Lab belong to none, and count with physics as they always have.
+export function predictionStats(own = subjectOf(state.year)) {
+  const ps = store.get().predictions.filter(p => subjectOf(p.key) === own);
   const byMonth = {};
   for (const p of ps) { const m = new Date(p.at).toISOString().slice(0, 7); (byMonth[m] = byMonth[m] || []).push(p.correct); }
   return { total: ps.length, correct: ps.filter(p => p.correct).length, byMonth };

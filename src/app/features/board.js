@@ -3,6 +3,7 @@
 import { esc, toast } from '../core/dom.js';
 import { content, indexed } from '../core/content.js';
 import * as store from '../core/store.js';
+import { yearInfo, yearName, subject } from '../core/subjects.js';
 import { hasPaths, boardList, boardOf, boardInfo, pathOf, posOf, isOpenWeek, isWaiting, weekOfCode, additionalOf, knownCodes, savedOrder } from '../core/yearplan.js';
 import { moveWeek, moveUnit, takeOut, putIn, orderProblems, isOpenCode, codesOf } from '../engine/boardpath.js';
 import { classCount, updateCourse, nextFor } from './course.js';
@@ -21,7 +22,7 @@ export const boardPickHtml = year => !hasPaths(year) ? '' : `<label class="pu-fi
 
 // ---------- what a board's path holds ----------
 function facts(year, b) {
-  const y = SCHOOL_YEARS.find(x => x.id === year), codes = b.id === 'cbse' ? null : codesOf(b.units);
+  const y = yearInfo(year), codes = b.id === 'cbse' ? null : codesOf(b.units);
   if (!codes) return { taught: y.slots.filter(s => s.track !== 'open').length, open: y.slots.filter(s => s.track === 'open').length, waiting: 0 };
   const open = codes.filter(isOpenCode).length, rest = codes.filter(c => !isOpenCode(c));
   return { taught: rest.length, open, waiting: rest.filter(c => !indexed(year, weekOfCode(year, c))).length };
@@ -39,7 +40,7 @@ function save(year, units, say) {
   updateCourse(year, c => { c.orders = c.orders || {}; c.orders[b] = { units, at: Date.now() }; });
   persist(); draw(); if (say) toast(say);
 }
-const titleOf = (year, code) => { const w = weekOfCode(year, code), a = additionalOf(year).find(x => x.code === code); return a ? a.title : (getWeek(SCHOOL_YEARS.find(y => y.id === year), w) || {}).weekTitle || code; };
+const titleOf = (year, code) => { const w = weekOfCode(year, code), a = additionalOf(year).find(x => x.code === code); return a ? a.title : (getWeek(yearInfo(year), w) || {}).weekTitle || code; };
 // Topics a week needs, from the topic map: what its own topics build on.
 function needsOf(year) {
   const covers = c => (indexed(year, weekOfCode(year, c)) || {}).covers || [], edges = (content().graph || { edges: [] }).edges, by = {};
@@ -61,9 +62,9 @@ function editor(year) {
 
 export function renderBoard(v) {
   const y = currentYear();
-  if (!hasPaths(y.id)) { v.innerHTML = `<div class="eyebrow">YOUR PATH · ${esc(y.name)}</div><h1>One path for this year</h1><p class="muted">${esc(y.name)} follows one order. The choice of board is for Grade 9.</p><button class="btn" data-nav="year">Open the course map</button>`; return; }
+  if (!hasPaths(y.id)) { v.innerHTML = `<div class="eyebrow">YOUR PATH · ${esc(yearName(y.id))}</div><h1>One path for this year</h1><p class="muted">${esc(y.name)} follows one order. The choice of board is for Grade 9.</p><button class="btn" data-nav="year">Open the course map</button>`; return; }
   const b = boardInfo(y.id), bid = boardOf(y.id), count = classCount(y.id), nx = nextFor(y.id);
-  v.innerHTML = `<div class="eyebrow">YOUR PATH · ${esc(y.name)}</div><h1>Which board do you follow?</h1><p class="muted">The physics is the same. Boards teach it in a different order, and leave different topics for the next year. Choose yours, and the weeks, dates, exams and tags follow it. You can change it at any time: everything you have done stays done.</p>
+  v.innerHTML = `<div class="eyebrow">YOUR PATH · ${esc(yearName(y.id))}</div><h1>Which board do you follow?</h1><p class="muted">The ${subject(y.id).study} is the same. Boards teach it in a different order, and leave different topics for the next year. Choose yours, and the weeks, dates, exams and tags follow it. You can change it at any time: everything you have done stays done.</p>
   <fieldset class="pu-boards-pick"><legend class="sr-only">Your board</legend>${boardList(y.id).map(x => card(y.id, x)).join('')}</fieldset>
   <section class="card pad section pu-pathcard"><div class="between"><div><h2>Your path: ${esc(b.title)}</h2><p class="small muted">${pathOf(y.id).units.length} units. ${count.done} of ${count.total} classes done.${nx ? ` Next class: week ${nx.n}, day ${nx.day}.` : ''}</p></div><div class="row"><button class="btn" data-nav="year">Open the course map</button>${b.rearrange && !editing ? '<button type="button" class="btn outline" data-pb="edit">Change the order</button>' : ''}</div></div>${bid === 'cbse' ? '' : `<p class="small">The ${esc(b.name)} order here is a starting point, and no teacher has checked it yet. Compare it with your school's plan.</p>`}</section>
   ${b.rearrange && editing ? editor(y.id) : ''}`;

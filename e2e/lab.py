@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     lab.wait_for_function("navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.includes('/python/service-worker.js')", timeout=30000)
     check(True, 'the lab runs its own offline worker (needed for Python to read uploaded files)')
     try:
-        lab.wait_for_selector('.jp-RenderedMarkdown h1:has-text("Pocket Uni Python lab")', timeout=90000); ok = True
+        lab.wait_for_selector('.jp-RenderedMarkdown h1:has-text("LampLite Python lab")', timeout=90000); ok = True
     except Exception: ok = False
     check(ok, 'the Python lab opens the starter notebook')
     check(lab.locator('text=Fit a straight line').count() >= 1, 'the starter notebook explains fitting your own data')
@@ -65,10 +65,10 @@ with sync_playwright() as pw:
         except Exception: ok = False
         check(ok, 'after the first visit, the lab page itself opens offline')
         regs = lab.evaluate("navigator.serviceWorker.getRegistrations().then(rs => rs.map(r => new URL(r.scope).pathname))")
-        check('/' in regs, f'opening the lab offline leaves Pocket Uni\'s offline worker in place ({regs})')
+        check('/' in regs, f'opening the lab offline leaves LampLite\'s offline worker in place ({regs})')
         ctx.set_offline(False)
     regs = lab.evaluate("navigator.serviceWorker.getRegistrations().then(rs => rs.map(r => new URL(r.scope).pathname))")
-    check('/' in regs and '/python/' in regs, f'after the lab sets up, Pocket Uni\'s offline worker is back alongside the lab\'s ({regs})')
+    check('/' in regs and '/python/' in regs, f'after the lab sets up, LampLite\'s offline worker is back alongside the lab\'s ({regs})')
     lab.close()
 
     # The app's offline start page must still be the app, not the lab.

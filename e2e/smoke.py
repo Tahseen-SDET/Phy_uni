@@ -1,7 +1,7 @@
 import tempfile
 import pathlib
-# End-to-end smoke test of Pocket Uni: every v4 feature, desktop and phone sizes.
-# Usage: python3 e2e/smoke.py dist/Pocket_Uni.html [screenshot-dir]
+# End-to-end smoke test of LampLite: every v4 feature, desktop and phone sizes.
+# Usage: python3 e2e/smoke.py dist/LampLite.html [screenshot-dir]
 import sys, os, json
 from playwright.sync_api import sync_playwright
 

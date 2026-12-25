@@ -154,7 +154,7 @@ with sync_playwright() as pw:
     B.set_offline(False)
 
     # ---- the downloaded single file explains that sync needs the web app ----
-    F = b.new_context(); pf = F.new_page(); pf.goto(pathlib.Path(site).parent.joinpath('Pocket_Uni.html').resolve().as_uri()); pf.wait_for_timeout(800)
+    F = b.new_context(); pf = F.new_page(); pf.goto(pathlib.Path(site).parent.joinpath('LampLite.html').resolve().as_uri()); pf.wait_for_timeout(800)
     pf.evaluate("navigate('settings')"); pf.wait_for_timeout(300)
     check('installed web app' in pf.inner_text('.pu-sync'), 'the downloaded file explains that sync works in the web app')
 

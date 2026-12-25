@@ -1,4 +1,4 @@
-// Build Pocket Uni into one self-contained HTML file (dist/Pocket_Uni.html)
+// Build LampLite into one self-contained HTML file (dist/LampLite.html)
 // and a hostable folder with offline support (dist/site/).
 // Usage: node tools/build.mjs
 import { fileURLToPath } from 'node:url';
@@ -68,6 +68,8 @@ function collectContent() {
     electives: one('content/electives.json'),
     boards: slim(one('content/boards.json')),
     syllabus: (s => s && { themes: s.themes, lessons: s.lessons })(one('content/syllabus.json')),
+    // The other subjects' maps, by year.
+    syllabi: Object.fromEntries(Object.entries(readJsonDir('content/years')).filter(([f]) => f.endsWith('-syllabus')).map(([, s]) => [s.year, { themes: s.themes, lessons: s.lessons }])),
     capstone: slim(one('content/capstone.json')),
     paths: Object.fromEntries(Object.entries(readJsonDir('content/years')).filter(([f]) => f.endsWith('-paths')).map(([, o]) => [o.year, { additional: o.additional, boards: o.boards }])),
     outlines: Object.fromEntries(Object.entries(readJsonDir('content/years')).filter(([f]) => f.endsWith('-units')).map(([, o]) => [o.year, { units: o.units, open: o.open }])),
@@ -115,7 +117,7 @@ async function lateBundle() {
 const late = await lateBundle();
 
 const head = r('src/legacy/head.html')
-  .replace(/<title>[^<]*<\/title>/, `<title>Pocket Uni · Physics Universe Academy v${pkg.version}</title>`);
+  .replace(/<title>[^<]*<\/title>/, `<title>LampLite: light up every why</title>`);
 const body = r('src/legacy/body.html');
 const baseCss = r('src/legacy/legacy.css') + '\n' + r('src/app/styles.css');
 const css = baseCss + '\n' + katexCss('inline');
@@ -187,7 +189,7 @@ async function siteContent() {
 }
 
 fs.mkdirSync(path.join(ROOT, 'dist/site'), { recursive: true });
-const outName = 'dist/Pocket_Uni.html';
+const outName = 'dist/LampLite.html';
 fs.writeFileSync(path.join(ROOT, outName), html);
 {
   const site = await siteContent();

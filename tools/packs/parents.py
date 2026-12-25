@@ -63,5 +63,6 @@ TALK = {
  'g9-w24': ("How can you push a swing very high with only small pushes?", "Push in time with the swing, so each push adds a little. That is resonance."),
  'g9-w28': ("If I mix equal amounts of hot and cold water, what temperature do I get?", "About halfway between. The hot water loses as much energy as the cold water gains, if none escapes."),
  'g9-w29': ("Why does a spoon look bent in a glass of water?", "Light changes direction as it leaves the water. The spoon is straight."),
+ 'chem-g9-w01': ("Milk and muddy water both have bits floating in them. Why does the mud sink overnight, but not the milk?", "The bits in milk are far smaller. The water keeps knocking them about, so they never settle. Grains of mud are big enough to sink."),
  'g9-w32': ("How much does it cost to run our water heater for an hour?", "Power in kilowatts times hours gives the units on the bill. Multiply by the price of one unit."),
 }
