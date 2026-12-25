@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     # The app's offline start page must still be the app, not the lab.
     ctx.set_offline(True)
     pg.goto(URL); pg.wait_for_timeout(1200)
-    check('POCKET UNI' in pg.inner_text('body').upper(), 'after visiting the lab, the app still starts offline')
+    check('LAMPLITE' in pg.inner_text('body').upper(), 'after visiting the lab, the app still starts offline')
     ctx.set_offline(False)
     check(not errs, f'no page errors in the app ({errs[:3]})')
     b.close()
