@@ -11,7 +11,7 @@ import { graphName } from './atlasMap.js';
 import { talkFor } from './parents.js';
 import { G9_ORDER } from '../core/migrate.js';
 import * as family from '../core/family.js';
-import { content } from '../core/content.js';
+import { content, ensureYear } from '../core/content.js';
 import { placeOn, weekRef } from '../core/yearplan.js';
 import { mergeDocs, sameContent } from '../engine/syncmerge.js';
 
@@ -200,8 +200,13 @@ function summarise(doc) {
   return { year: L.year ? yearName(L.year) : '—', week: L.week, day: L.day, days, last, exams, sessions, tutorTotal: ((V.tutor && V.tutor.sessions) || []).length };
 }
 // The week so far, from the synced copy: the same figures as the learner's own "For parents" page.
+// The lesson whose question a parent can ask: the last class finished this week, in any subject, or else where they are.
+function talkAt(doc) {
+  const s = weekSummary(doc.v4 || {}), L = doc.legacy || {}, k = s.finished[s.finished.length - 1];
+  return k ? { year: k.split(':')[0], week: Number(k.split(':')[1]) } : { year: L.year, week: Number(L.week) };
+}
 function weekBlock(doc) {
-  const s = weekSummary(doc.v4 || {}), L = doc.legacy || {}, talk = talkFor({ year: L.year, week: s.finished.length && s.finished[s.finished.length - 1].startsWith(L.year + ':') ? Number(s.finished[s.finished.length - 1].split(':')[1]) : L.week });
+  const s = weekSummary(doc.v4 || {}), talk = talkFor(talkAt(doc));
   const names = l => l.map(graphName).join(', ');
   return `<p class="small"><strong>This week:</strong> ${hoursText(s.minutes.total)} studied, ${s.finished.length} class${s.finished.length === 1 ? '' : 'es'} finished, ${s.right} of ${s.answered} problems solved.${s.mastered.length ? ` Mastered: ${esc(names(s.mastered))}.` : ''}${s.struggled.length ? ` Found hard: ${esc(names(s.struggled.map(x => x.topic)))}.` : ''}</p>${talk ? `<p class="small"><strong>Ask this week:</strong> “${esc(talk.ask)}” <span class="muted">Listen for: ${esc(talk.listen)}</span></p>` : ''}`;
 }
@@ -210,6 +215,8 @@ export async function loadParentView() {
   const files = await listFiles();
   parentList = [];
   for (const f of files) { try { const doc = await download(f.id); parentList.push({ file: f, doc, sum: summarise(doc) }); } catch (e) { /* skip unreadable */ } }
+  // Their lessons first, so that nothing redraws the list while a parent is reading it.
+  await Promise.all(parentList.map(({ doc }) => { const at = talkAt(doc); return at.year ? ensureYear(at.year, at.week) : null; }));
   return parentList;
 }
 // Where that learner is, on their own board's path.
