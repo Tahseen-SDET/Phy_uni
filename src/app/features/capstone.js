@@ -4,6 +4,7 @@
 import { esc, toast } from '../core/dom.js';
 import { content } from '../core/content.js';
 import * as store from '../core/store.js';
+import { yearName } from '../core/subjects.js';
 import { words } from '../engine/dayplan.js';
 import { createDataset, openDataset, plotSvg, fitFor, fitText } from './notebook.js';
 import { recorderHtml, hydrateAudio, recordings } from './research.js';

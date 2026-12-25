@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     board('igcse')
     check(ev("[1,2,3,4].every(w => state.done['g9:' + w + ':5'])") and '20 of 180 classes done' in view(), 'after the switch the same classes are done, and all 180 are written')
     ev("navigate('home')"); wait(120)
-    check('WEEK 3 · T2' in view() and '180' in pg.inner_text('#progressTop'), 'the next class is the first one left on the new path: week 3, T2')
+    check('WEEK 3 · T2' in view() and '185' in pg.inner_text('#progressTop'), 'the next class is the first one left on the new path: week 3, T2')
     igcse = ev(ORDER); check(igcse[11:13] == ['X5', 'X6'] and igcse[27:33] == ['X7', 'X8', 'X9', 'X10', 'X11', 'X12'] and igcse[35] == 'O', f'the IGCSE path has the plan\'s order {igcse}')
     ev("jump(PU.path.at('g9', 9), 1)"); wait(150)
     check('TERM 1 · WEEK 9 / 36 · UNIT 3 · C6' in view() and pg.inner_text('.pu-tagrow .pu-board >> nth=0') == 'IGCSE 1.5.1', "a class shows its place on the path, and the learner's own board first")
@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     # ---------- 3. Weeks still being written ----------
     ev("navigate('year')"); wait(150); check('being written' not in view(), 'no week of the IGCSE path is still being written')
     def without(*codes): ev(WITHOUT, list(codes)); ev("PU.store.update(d => { d.settings.board = 'cbse' }); PU.path.at('g9', 1)"); return lambda x: board(x)   # another board in between, so that the path is worked out anew
-    without('X13', 'X14')('igcse'); ev("navigate('home')"); wait(120); check('170' in pg.inner_text('#progressTop'), 'two unwritten weeks: 170 classes')
+    without('X13', 'X14')('igcse'); ev("navigate('home')"); wait(120); check('175' in pg.inner_text('#progressTop'), 'two unwritten weeks: 170 physics classes, and 5 of chemistry')
     ev("jump(PU.path.at('g9', 20), 5)"); wait(120); ev("moveDay(1)"); wait(150)
     check(ev("PU.path.pos('g9', state.week)") == 22 and '· C11 ·' in view(), 'moving on passes over X13, which is being written, to C11')
     ev("jump(213, 1)"); wait(120); t = view()

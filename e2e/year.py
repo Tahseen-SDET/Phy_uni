@@ -84,9 +84,9 @@ with sync_playwright() as pw:
     check('g9:6:1' in st['finished'] and 'class' in st['badges'], 'finishing a class notes the time and earns the first badge')
     ev("navigate('home')"); wait(150)
     t = view()
-    check('DAY 2' in t and '1 study day in a row' in t and 'First class' in t, 'Today moves to day 2 and shows the streak and the badge')
-    pg.click('.pu-start'); wait(200)
-    check(ev("[state.view, state.week, state.day].join()") == 'class,6,2', 'Start opens the next class')
+    check('1 of 2 done' in t and 'day 2.' in pg.inner_text('.pu-classdone') and '1 study day in a row' in t and 'First class' in t, 'Today shows physics done, with day 2 next, the streak and the badge')
+    pg.click('.pu-classdone [data-jump]'); wait(200)
+    check(ev("[state.year, state.view, state.week, state.day].join()") == 'g9,class,6,2', 'and the next class can be taken now')
     pg.click('#view-class [data-mark]'); wait(150); pg.click('#view-class [data-mark]'); wait(150)
     check('g9:6:2' not in ev("PU.store.get().study.finished"), 'marking a class unfinished takes its time back')
 
@@ -100,7 +100,7 @@ with sync_playwright() as pw:
     ids = ev("[...document.querySelectorAll('#puDaily [data-pu-prob]')].map(c => c.dataset.puProb.split(':')[1])")
     first = ev("PU.pack('g9', 3).problems.filter(x => x.type === 'choice' && !x.usesModel)[0].id")
     check(len(ids) == 3 and ids[0] == first, 'it opens the questions on the Today page, the "sure but wrong" one first')
-    check(pg.locator('#puDaily .pu-boards').count() == 0, 'board tags wait until a review question is solved')
+    check(pg.locator('#puDaily .pu-board:not(.subj)').count() == 0 and pg.locator('#puDaily .pu-board.subj').count() == 3, 'each question names its subject; board tags wait until a review question is solved')
     for i in range(3):
         sel = f'#puDaily [data-pu-prob]:nth-of-type({i + 1})'
         sel = f'[data-pu-prob$=":{ids[i]}"]'
@@ -133,7 +133,7 @@ with sync_playwright() as pw:
     ev("navigate('year')"); wait(120)
     check('Tested out' in pg.inner_text('[data-pu-udet="4"] > summary') and 'unit' in ev("PU.store.get().study.badges"), 'the map marks it and the milestone badge is earned')
     ev("for (const w of [6, 7, 8]) for (let d = 1; d <= 5; d++) state.done['g9:' + w + ':' + d] = true; persist(); navigate('home')"); wait(150)
-    check('WEEK 14' in view(), 'the next class passes over the unit, from week 8 to week 14')
+    check('is week 14, day 1' in pg.inner_text('.pu-classdone'), 'the next class passes over the unit, from week 8 to week 14')
 
     # ---------- 6. Open weeks ----------
     ev("jump(16, 1)"); wait(150)
@@ -148,7 +148,7 @@ with sync_playwright() as pw:
     check(ev("state.notes['g9:16:5']") == 'I could teach circular motion.', 'marking the look-back day done saves what was written')
     ev("for (const w of [14, 15]) for (let d = 1; d <= 5; d++) state.done['g9:' + w + ':' + d] = true; persist(); jump(16, 2)"); wait(100)
     pg.click('[data-pu-skipweek="16"]'); wait(120); ev("navigate('home')"); wait(120)
-    check('WEEK 17' in view(), 'passing over an open week moves the next class on')
+    check('is week 17, day 1' in pg.inner_text('.pu-classdone'), 'passing over an open week moves the next class on')
     ev("jump(35, 1)"); wait(120); pg.click('[data-pu-capstone="report"]'); wait(150)
     check(ev("state.view") == 'capstone' and 'Write the report' in view(), "a capstone day opens that step of the capstone")
 
@@ -193,7 +193,7 @@ with sync_playwright() as pw:
     ev("PU.store.flush()"); wait(300); pg.reload(); wait(1200)
     got = ev("(() => { const d = PU.store.get(); return { b: Object.keys(d.study.badges).length, c: !!d.capstone.g9.doneAt, t: Object.values(d.course.g9.tests).some(x => x.passedAt), s: d.course.g9.start }; })()")
     check(got['b'] >= 4 and got['c'] and got['t'] and got['s'] == 6, f'badges, capstone, unit test and start week are still there after a reload {got}')
-    check(ev("state.view") == 'home' and pg.locator('.pu-next').count() == 1, 'the app opens on the Today page')
+    check(ev("state.view") == 'home' and pg.locator('.pu-classes > section').count() == 2, 'the app opens on the Today page')
     # A backup carries all of it.
     check(ev("(() => { const d = PU.store.exportData(); return !!(d.study && d.course.g9 && d.capstone.g9); })()"), 'a backup includes it all')
     ctx.close()

@@ -23,20 +23,20 @@ function installScrollAndHelp(){
  if('ResizeObserver' in window){const ro=new ResizeObserver(requestUpdate);ro.observe(document.querySelector('.main'));ro.observe(document.body)}
  // Explanations are deliberately tied to actions rather than decorative UI.
  const sectionHelp={
- home:'Your next class, this week\'s study time, today\'s review and your latest badge.',year:'Your year as units and weeks. Open a unit to see its weeks, its goals and its milestone.',
+ home:'Today\'s classes, this week\'s study time, today\'s review and your latest badge.',year:'Your year as units and weeks. Open a unit to see its weeks, its goals and its milestone.',
  unit:'What a unit is about, what to know first, its weeks, and a test to pass over it.',badges:'Badges mark things that matter, such as a clear explanation or a first investigation.',
  parents:'One week at a glance for a parent, with one question to ask.',capstone:'Your own investigation: plan it, measure, report, mark it and defend it.',
  exams:'Review, each unit\'s mixed problem set, and the term exams.',labs:'Your own measurements, phone sensors and famous experiments.',
  class:'Open the five daily lessons for your selected chapter.',book:'Read detailed chapters, examples, diagrams and narrated explanations.',
- lab:'Experiment with adjustable physics models. Predict first, then change one variable.',
- atlas:'Find related topics across physics and locate their place in the curriculum.',
+ lab:'Experiment with adjustable models. Predict first, then change one variable.',
+ atlas:'Find a topic, what it needs first and where it is taught.',
  grades:'Review self-assessed progress, completion and revision needs.',catalog:'Switch between Nursery, school, university and research learning years.',
  resources:'Explore external videos and learning references; these may require internet access.',
  settings:'Configure your school year and back up or restore your progress.'
  };
  const bookHelp={read:'Read the detailed chapter with definitions and examples.',listen:'Hear the chapter spoken aloud through your browser.',animate:'Watch the six-stage concept demonstration and control variables.',examples:'Explore the worked reasoning and numerical examples.',present:'See a slide-style explanation for revision.'};
  const actionHelp={
-  toggle:'Pause or resume the animated physics model.',restart:'Replay the model from the beginning, retaining your chosen values.',
+  toggle:'Pause or resume the animated model.',restart:'Replay the model from the beginning, retaining your chosen values.',
   reset:'Restore the default variable values and restart the model.'
  };
  const speechHelp={lesson:'Listen to the current lesson and explanations.',step:'Listen to the current animation scene explanation.',
@@ -60,7 +60,7 @@ function installScrollAndHelp(){
   if(el.hasAttribute('data-clear'))return 'Permanently clear locally stored progress after confirmation. Back up first.';
   if(el.hasAttribute('data-setstart'))return 'Update the timetable using the chosen academic start date.';
   if(el.dataset.coach==='hint')return 'Receive a clue that helps you think without giving away the answer immediately.';
-  if(el.dataset.animation==='reset')return 'Restore default physics parameters and restart the model.';
+  if(el.dataset.animation==='reset')return 'Put every slider back to its starting value and restart the model.';
   switch(el.id){
    case 'menuToggle':return 'Open the navigation drawer on a smaller screen.';
    case 'themeToggle':return 'Open appearance settings to choose light, dark, or system theme and an accent color.';

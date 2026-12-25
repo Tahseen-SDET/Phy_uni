@@ -74,6 +74,16 @@ You can also edit the JSON files directly; if you do, stop using `build_packs.py
 
 A unit's mixed set doubles as its test: a learner who gets 80% passes over the unit. The test leaves out written explanations, so a set needs at least five questions that can be marked automatically. The validator checks all of the above, and that every topic a question uses has its tags.
 
+## Another subject
+
+Physics years have plain names (`g9`). Another subject's year has its prefix in front: `chem-g9`, `bio-g9`, `math-g9`, and `sci-g3` for the one Science subject of Classes 1 to 5 (`src/app/core/subjects.js`). Its packs are `chem-g9-w01`, its questions `chem-g9-w01-p1`, and everything a learner does is saved under those names, so no subject can touch another's progress. To add a year of a subject:
+
+1. **Order**: `content/years/chem-g9-order.json`, like `g9-order.json`, with `subject`, `grade`, `minutes` and a `sim` for each unit. `build_packs.py` writes it into `content/legacy/SUBJECT_YEARS.json`; the subject then appears in that grade by itself. The path may be shorter than 36 weeks: terms and exams follow its length (`termRanges`). `"trial": true` marks a taste of a subject: it stays out of the weekly goal, and needs no mixed set, exams or terms.
+2. **Unit pages**: `chem-g9-units.json`. **Which class teaches it, on each board**: `chem-g9-syllabus.json`, read like `content/syllabus.json`. **Board paths**, when it has them: `chem-g9-paths.json`.
+3. **Topics**: nodes in `content/graph.json` with `"subject": "chemistry"` and ids that start `chem.`, with their tags in `content/boards.json`. A link may cross subjects: solutions build on the particle model from physics.
+4. **Lessons**: `tools/packs/chem_g9_u1.py` lists them; pass `year="chem-g9"` to `pack2(...)`. The standard is the same as for Grade 9 physics, and the validator checks it the same way. Pictures go in `tools/packs/pictures_chem.py`, the prompt for parents in `parents.py`.
+5. **Animations**: as below, and add the animation to `content/legacy/SIM_SUBJECTS.json` with the subjects whose lab shows it. A slider that chooses between named stops ends in `"steps"` and the list of names, like the size slider of `solution`.
+
 ## Writing a new year
 
 1. Copy the pattern of `tools/packs/g9_u1.py` into a new file such as `g10_u1.py`, and pass `year="g10"` to `pack(...)`.

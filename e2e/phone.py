@@ -43,7 +43,7 @@ with sync_playwright() as pw:
         # Load and layout
         pg.goto(URL); pg.wait_for_timeout(1200)
         if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
-        check('POCKET UNI' in pg.inner_text('body').upper(), f'{tag} the app loads')
+        check('LAMPLITE' in pg.inner_text('body').upper(), f'{tag} the app loads')
         over = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(over <= 1, f'{tag} the page fits the screen width (overflow {over}px)')
         pg.evaluate("setYear('g9'); jump(3,2,'class')"); pg.wait_for_timeout(300)
@@ -69,7 +69,7 @@ with sync_playwright() as pw:
         pg.reload(); pg.wait_for_timeout(1200)
         if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
         body = pg.inner_text('body').upper()
-        check('POCKET UNI' in body, f'{tag} the app starts in airplane mode')
+        check('LAMPLITE' in body, f'{tag} the app starts in airplane mode')
         pg.evaluate("setYear('g9'); jump(9,2,'class')"); pg.wait_for_timeout(300)
         check(pg.locator('[data-pu-prob]').count() > 0, f'{tag} Grade 9 problems work offline')
         ctx.set_offline(False)

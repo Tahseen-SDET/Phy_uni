@@ -657,7 +657,7 @@ body.study-focus .pu-subjects { display: none; }
 .pu-classes:not(.n1) .hero.pu-next > div:first-child { display: flex; flex-direction: column; height: 100%; }
 .pu-classes:not(.n1) .hero.pu-next .row { margin-top: auto; }
 .pu-classes:not(.n1) .pu-nextpic { order: 0; padding: 8px 10px; }
-.pu-classdone { display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; border-left: 6px solid var(--subj, #4a3fa3); }
+.pu-classdone { align-self: start; display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; border-left: 6px solid var(--subj, #4a3fa3); }
 .pu-classdone h2 { font-size: 19px; margin: 4px 0; }
 .pu-classdone p { margin: 0; }
 .pu-classdone.aside h2 { color: var(--ink-soft); }
@@ -666,4 +666,7 @@ body.study-focus .pu-subjects { display: none; }
 .pu-subjectset .pu-tick { font-size: 15px; }
 .pu-bysubject { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; }
 @media (max-width: 1050px) { .pu-classes { grid-template-columns: 1fr; } }
+/* On a phone the cards are short, so that all the day's subjects fit on a screen or two. */
+@media (max-width: 620px) { .pu-classes > section:not(:first-child) .pu-nextpic, .pu-classes .hero.pu-next:not(.begun) .pu-nsteps { display: none; } }
+:root[data-theme="dark"] .hero .btn.pu-ghost { background: #ffffff1f; border: 1px solid #ffffff59; box-shadow: none; }
 @media (max-width: 620px) { .pu-subj { padding: 9px 13px; } }
