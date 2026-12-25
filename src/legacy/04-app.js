@@ -89,7 +89,7 @@ if(retiredWeek(yearFor(state.year),state.week)){state.week=newerWeek(yearFor(sta
 let raf=0,lastFrame=0,voiceActive=false,voiceParts=[],voiceIndex=0,currentUtterance=null;
 // Where the learner is in each year of each subject, so that coming back to one opens it where they left it.
 function notePlace(){state.places[state.year]={week:state.week,day:state.day}}
-function persist(){notePlace();try{localStorage.setItem(dataKey(),JSON.stringify({schemaVersion:3,g9Order:(window.PU&&PU.g9Order)||3,year:state.year,week:state.week,day:state.day,start:state.start,done:state.done,notes:state.notes,ratings:state.ratings,attendance:state.attendance,places:state.places,skip:XS.skip,quiz:XS.quiz,lab:XS.lab,path:window.PU&&PU.savedPath?PU.savedPath():STORED.path}))}catch(e){$('#pageMessage')?.replaceChildren(document.createTextNode('Browser storage is full; export your progress from Settings.'))}}
+function persist(){notePlace();try{localStorage.setItem(dataKey(),JSON.stringify({schemaVersion:3,g9Order:(window.PU&&PU.g9Order)||3,year:state.year,week:state.week,day:state.day,start:state.start,done:state.done,notes:state.notes,ratings:state.ratings,attendance:state.attendance,places:state.places,skip:XS.skip,quiz:XS.quiz,lab:XS.lab,path:window.PU&&PU.savedPath?PU.savedPath():STORED.path,subjectsOff:window.PU&&PU.savedOff?PU.savedOff():STORED.subjectsOff}))}catch(e){$('#pageMessage')?.replaceChildren(document.createTextNode('Browser storage is full; export your progress from Settings.'))}}
 function currentYear(){return yearFor(state.year)}
 function currentWeek(){return getWeek(currentYear(),state.week)}
 function getLesson(){return {sim:currentWeek().sim}}
@@ -139,7 +139,7 @@ function actionFor(day,young,advanced){const youngs=[
  'Write a research log with deliverables, unresolved problems, risk and next-week decisions.'];
  return (advanced?research:stageBand()==="early"?youngs:others)[day-1]
 }
-function progressHeader(){let {done,total}=pathCount(),pct=done/(total||180)*100;$('#progressTop').textContent=`${done} / ${total||180} days · ${Math.round(pct)}%`;
+function progressHeader(){let {done,total}=PU.headCount(),pct=done/(total||180)*100;$('#progressTop').textContent=`${done} / ${total||180} days · ${Math.round(pct)}%`;
  $('#yearSelect').innerHTML=SCHOOL_YEARS.map(y=>`<option value="${y.id}" ${y.id===gradeId(state.year)?'selected':''}>${esc(y.name)}</option>`).join('');
  $('#breadcrumb').textContent=`${PU.yearLabel()} / ${PU.crumb()}`;
  $$('.view').forEach(v=>{const active=v.id==='view-'+state.view;v.classList.toggle('active',active);if(!active)v.innerHTML='';});

@@ -2,12 +2,12 @@
 from draw import P, ar, box, circ, dim, dot, gl, ic, ln, sw, tx
 from pictures import pic
 
-MILK, MUD, CLEAR_, CHALK = '#f3ead2', '#b08256', '#cfe6f7', '#f2f4f8'
+MILK, MUD, CLEAR_, CHALK = '#f3ead2', '#b08256', '#cfe6f7', '#e3e6ec'
 
 def glass(x, y, w, h, fill, level=0.8, layer=None, depth=0.14):
     """A glass w wide and h tall standing at y, filled with a colour; `layer` is the colour of what lies at the bottom."""
     out = [sw(x + 1, y + 1, w - 2, h * level, fill)]
-    if layer: out.append(sw(x + 1, y + 1, w - 2, h * depth, layer))
+    if layer: out += [sw(x + 1, y + 1, w - 2, h * depth, layer), ln([[x + 1, y + 1 + h * depth], [x + w - 1, y + 1 + h * depth]], 4, 1.2)]
     return out + [ln([[x, y + h], [x, y], [x + w, y], [x + w, y + h]], 4, 3), ln([[x, y + 1 + h * level], [x + w, y + 1 + h * level]], 4, 1.4)]
 
 pic('chem-g9-w01',

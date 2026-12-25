@@ -53,7 +53,7 @@ PAGE = "() => {" + BOXES + r"""
 }"""
 EXPLORE = "(box) => {" + BOXES + "return issuesOf(box.querySelector('.pu-xfig svg'), false); }"
 SET = """([box, vals]) => { for (const [id, v] of Object.entries(vals)) { const s = box.querySelector(`[data-pu-xparam="${id}"]`); s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); } }"""
-WORKED = """(w) => { const p = PU.pack('g9', w); if (!p) return; PU.store.update(x => { x.worked[p.id] = x.worked[p.id] || {}; p.workedExamples.forEach((e, i) => { x.worked[p.id][i] = e.steps.length; }); }); draw(); }"""
+WORKED = """(w) => { const p = PU.pack(state.year, w); if (!p) return; PU.store.update(x => { x.worked[p.id] = x.worked[p.id] || {}; p.workedExamples.forEach((e, i) => { x.worked[p.id][i] = e.steps.length; }); }); draw(); }"""
 
 # Learners' devices draw text in their own fonts (Roboto, Segoe UI, San Francisco), not the font this machine
 # has, so the check runs twice: in the page's own font, then in a wide one (DejaVu Sans, as on Linux).
@@ -69,8 +69,9 @@ with sync_playwright() as pw:
       pg.evaluate("setYear('g9')")
       if font: pg.add_style_tag(content=f".pu-fig-svg {{ font-family: {font} !important; }}")
       tag = ' (wide font)' if font else ''
-      weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).concat([...Array(36).keys()].map(i => i + 101), [...Array(24).keys()].map(i => i + 201)).filter(w => w <= 36 || PU.pack('g9', w))")
-      for w in weeks:
+      weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).concat([...Array(36).keys()].map(i => i + 101), [...Array(24).keys()].map(i => i + 201)).filter(w => w <= 36 || PU.pack('g9', w)).map(w => ['g9', w]).concat(PU.content().weekIndex.filter(e => e.year.includes('-')).map(e => [e.year, e.week]))")
+      for y, w in weeks:
+          pg.evaluate("y => { if (state.year !== y) setYear(y, true); }", y)
           for d in (1, 2, 3, 4, 5):
               pg.evaluate(f"jump({w},{d},'class')"); pg.wait_for_timeout(200)
               if d == 1 and pg.locator('#puHookText').count():
@@ -79,7 +80,7 @@ with sync_playwright() as pw:
               pg.evaluate("document.querySelectorAll('details').forEach(x => x.open = true)"); pg.wait_for_timeout(120)
               figs += pg.locator('#view-class .pu-fig-svg').count()
               for r in pg.evaluate(PAGE):
-                  fails.append(f"week {w} day {d}{tag}, {r['where']} [{r['alt']}]: " + '; '.join(r['issues']))
+                  fails.append(f"{y} week {w} day {d}{tag}, {r['where']} [{r['alt']}]: " + '; '.join(r['issues']))
               for k in range(pg.locator('#view-class [data-pu-explore]').count()):
                   box = pg.locator('#view-class [data-pu-explore]').nth(k).element_handle()
                   params = pg.evaluate("b => [...b.querySelectorAll('[data-pu-xparam]')].map(s => [s.dataset.puXparam, +s.min, +s.max, +s.value])", box)
@@ -87,7 +88,7 @@ with sync_playwright() as pw:
                   for c in combos:
                       vals = {p[0]: p[3] for p in params}; vals.update(c)
                       pg.evaluate(SET, [box, vals]); pg.wait_for_timeout(30); states += 1
-                      for i in pg.evaluate(EXPLORE, box): fails.append(f"week {w} day {d}{tag}, explorable {k + 1} at {vals}: {i}")
+                      for i in pg.evaluate(EXPLORE, box): fails.append(f"{y} week {w} day {d}{tag}, explorable {k + 1} at {vals}: {i}")
                   pg.evaluate(SET, [box, {p[0]: p[3] for p in params}])
       pg.close()
     b.close()

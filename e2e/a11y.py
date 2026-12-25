@@ -40,6 +40,11 @@ VIEWS = [
     ('ray diagrams answered', "(()=>{jump(218,1,'class'); document.querySelectorAll('[data-pu-ray]').forEach((b,k)=>{const id=b.dataset.puRay, i=PU.problems.instance(id), a=PU.problems.ray(i.problem); i.ray={...a, img:k?a.img:[-2,1], moved:[0,1,'img']}; document.querySelector(`[data-pu-prob=\"${CSS.escape(id)}\"] [data-pu-check=sure]`)?.click();});})()"),
     ('X18 day 3', "jump(218,3,'class')"), ('X19 day 1', "jump(219,1,'class')"), ('X20 day 3', "jump(220,3,'class')"), ('X21 day 1', "jump(221,1,'class')"), ('X22 day 4', "jump(222,4,'class')"), ('X23 day 3', "jump(223,3,'class')"), ('X24 day 5', "jump(224,5,'class')"),
     ('v2 chapter', "jump(3,1,'book')"), ('v2 examples', "state.bookTab='examples'; draw()"),
+    # Phase 8: the day's classes with one done and one set aside, the subject bar, and chemistry's pages and lesson.
+    ('today, a class done', "(()=>{state.done['g9:1:1']=true; PU.store.update(d=>{d.study.finished['g9:1:1']=Date.now(); d.aside={day:null,subjects:[]}}); navigate('home')})()"), ('today, not today', "document.querySelector('[data-pu-aside]')?.click()"),
+    ('chemistry map', "setYear('chem-g9', true); navigate('year')"), ('chemistry topics', "navigate('atlas')"), ('chemistry exams', "navigate('exams')"), ('chemistry report', "navigate('grades')"), ('chemistry lab', "navigate('lab')"), ('chemistry resources', "navigate('resources')"),
+    *[(f'chemistry day {d}', f"jump(1,{d},'class'); PU.store.update(x=>{{x.hooks['chem-g9-w01']={{text:'because the mud is heavier',at:1}}}}); draw()") for d in (1, 2, 3, 4, 5)],
+    ('back to physics', "setYear('g9')"),
 ]
 # Folded steps and closed panels are opened, so everything a learner can reach is checked.
 OPEN = "document.querySelectorAll('details').forEach(d => d.open = true)"

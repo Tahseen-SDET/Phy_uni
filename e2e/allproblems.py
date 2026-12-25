@@ -28,7 +28,10 @@ with sync_playwright() as pw:
     if pg.locator('[data-pl-pick]').count(): pg.click('[data-pl-pick]')
     pg.evaluate("setYear('g9')")
     total = 0; bad = []; seen = set()
-    for w in PACKED:
+    # Grade 9's weeks, then every written week of the other subjects.
+    others = pg.evaluate("PU.content().weekIndex.filter(e => e.year.includes('-')).map(e => [e.year, e.week])")
+    for y, w in [('g9', w) for w in PACKED] + others:
+        pg.evaluate("y => { if (state.year !== y) setYear(y, true); }", y)
         for d in [1, 2, 3, 4, 5]:
             pg.evaluate(f"jump({w},{d},'class')"); pg.wait_for_timeout(30)
             if d == 1 and pg.locator('#puHookText').count():
@@ -38,13 +41,13 @@ with sync_playwright() as pw:
             iids = pg.evaluate("[...document.querySelectorAll('#view-class [data-pu-prob]')].map(e=>e.dataset.puProb).filter(i=>!i.startsWith('review'))")
             for iid in iids:
                 r = pg.evaluate(JS_SOLVE, iid); total += 1; seen.add(iid.split(':')[-1])
-                if not r['ok']: bad.append((w, d, iid, r['type'], r['fb'][:90]))
+                if not r['ok']: bad.append((y, w, d, iid, r['type'], r['fb'][:90]))
     print('problems answered:', total, '| not accepted:', len(bad))
     for x in bad[:20]: print('  ', x)
     st = pg.evaluate("(()=>{const at=PU.store.get().attempts;return {attempts:at.length, exitsPassed:PU.content().weeks && Object.values(PU.content().weeks).filter(p=>{const ids=p.exit.map(e=>e.id);const last={};at.filter(a=>a.mode==='exit').forEach(a=>{if(ids.includes(a.pid))last[a.pid]=a});return Object.values(last).filter(a=>a.score>=0.6).length/ids.length>=0.8}).length, review:Object.keys(PU.store.get().reviewQueue).length}})()")
     print('state:', st)
     # Every problem in every pack must have been answered: a page that redraws itself or loses the learner's first idea would hide some.
-    want = pg.evaluate("""(()=>{const out=[],add=p=>p.parts?p.parts.forEach(add):out.push(p.id);Object.values(PU.content().weeks).filter(p=>p.year==='g9').map(p=>PU.pack('g9',p.week)).forEach(p=>{[...p.problems,...p.exit,...((p.unitSet||{}).problems||[]),...(p.additional||[]).flatMap(a=>a.problems||[]),...p.workedExamples.filter(w=>w.yourTurn).map(w=>w.yourTurn.problem)].forEach(add)});return out})()""")
+    want = pg.evaluate("""(()=>{const out=[],add=p=>p.parts?p.parts.forEach(add):out.push(p.id);Object.values(PU.content().weeks).filter(p=>p.year==='g9'||p.year.includes('-')).map(p=>PU.pack(p.year,p.week)).forEach(p=>{[...p.problems,...p.exit,...((p.unitSet||{}).problems||[]),...(p.additional||[]).flatMap(a=>a.problems||[]),...p.workedExamples.filter(w=>w.yourTurn).map(w=>w.yourTurn.problem)].forEach(add)});return out})()""")
     missed = [i for i in want if i not in seen]
     print('problems in the packs:', len(want), '| never shown to the test:', len(missed), missed[:10])
     print('page errors:', errs[:5])

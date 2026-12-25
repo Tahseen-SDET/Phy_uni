@@ -14,7 +14,9 @@ export function checkBadges({ quiet = false } = {}) {
   const d = store.get(), had = (d.study || {}).badges || {};
   if (BADGES.every(b => had[b.id])) return [];
   const weeksPassed = [];
-  if (!had.week) for (const e of packIndex()) { const p = pack(e.year, e.week); if (!p) continue; const ex = exitResult(d.attempts, p.id, p.exit.map(x => x.id)); if (ex.passed) weeksPassed.push(Math.max(...d.attempts.filter(a => a.mode === 'exit' && p.exit.some(x => x.id === a.pid)).map(a => a.at))); }
+  // Only weeks with exit answers: asking for any other pack would download its whole term.
+  const tried = new Set(d.attempts.filter(a => a.mode === 'exit').map(a => String(a.pid).replace(/-e\d+[a-d]?$/, '')));
+  if (!had.week) for (const e of packIndex().filter(x => tried.has(x.id))) { const p = pack(e.year, e.week); if (!p) continue; const ex = exitResult(d.attempts, p.id, p.exit.map(x => x.id)); if (ex.passed) weeksPassed.push(Math.max(...d.attempts.filter(a => a.mode === 'exit' && p.exit.some(x => x.id === a.pid)).map(a => a.at))); }
   const doneUnits = had.unit || !hasUnitPages(state.year) ? [] : units(state.year).filter(u => u.finished && (u.state === 'tested' || u.done)).map(() => Date.now());
   const got = earned({ attempts: d.attempts, finished: (d.study || {}).finished, datasets: (d.notebook || {}).datasets, predictions: d.predictions, exams: d.exams, capstones: d.capstone, units: doneUnits, weeksPassed, best: currentStreak().best, anyDone: Object.values(state.done).some(Boolean) });
   const fresh = Object.keys(got).filter(id => !had[id]);

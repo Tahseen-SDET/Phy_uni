@@ -22,8 +22,8 @@ function outcomeStats(p, attempts) {
 }
 
 function summaryLine(p, stats, attempts) {
-  const strong = stats.filter(s => s.avg !== null && s.avg >= 0.8).map(s => s.o.text.replace(/^I can /, ''));
-  const weak = stats.filter(s => s.avg !== null && s.avg < 0.6).map(s => s.o.text.replace(/^I can /, ''));
+  const strong = stats.filter(s => s.avg !== null && s.avg >= 0.8).map(s => s.o.text.replace(/^I can |\.$/g, ''));
+  const weak = stats.filter(s => s.avg !== null && s.avg < 0.6).map(s => s.o.text.replace(/^I can |\.$/g, ''));
   const ids = new Set(packProblems(p).map(x => x.id));
   const mis = attempts.filter(a => ids.has(a.pid) && a.misconception).map(a => a.misconception);
   const parts = [];

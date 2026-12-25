@@ -23,8 +23,8 @@ import { renderCapstone, hasCapstone } from './features/capstone.js';
 import { isResearchYear } from './features/research.js';
 import { startClock, noteMark } from './features/studyClock.js';
 import { SECTIONS, sectionOf, crumb } from './core/sections.js';
-import { subject, subjectOf, subjectsIn, yearIn, gradeOf, yearInfo, yearName, yearOfId, manySubjects } from './core/subjects.js';
-import { gradeLines, myYears, dayPlan } from './features/timetable.js';
+import { subject, subjectOf, subjectsIn, yearIn, gradeOf, yearInfo, yearName, yearOfId, manySubjects, gradeName } from './core/subjects.js';
+import { gradeLines, myYears, dayPlan, savedOff } from './features/timetable.js';
 import { problemTags, tagsHtml } from './core/boards.js';
 import { enhanceSettings, backupHooks } from './features/settingsExtra.js';
 import { maybeFirstRun } from './features/placement.js';
@@ -66,7 +66,10 @@ const PU = window.PU = {
   migrateLegacySave, validateBackup, cleanBackup,
   // Subjects, for the older code: this page's subject, the year's full name, a grade's year in the same subject (or its
   // physics), and what has been done in each subject of a grade.
-  subject: () => subject(state.year), yearLabel: () => yearName(state.year), gradeLines,
+  subject: () => subject(state.year), yearLabel: () => ALL_SUBJECTS.includes(state.view) ? gradeName(state.year) : yearName(state.year), gradeLines,
+  // The days done, in the top bar: of this subject, or of all the learner's subjects on a page about all of them.
+  headCount: () => ALL_SUBJECTS.includes(state.view) ? myYears().map(classCount).reduce((a, b) => ({ done: a.done + b.done, total: a.total + b.total })) : classCount(state.year),
+  gradeAbout: y => manySubjects(y.id) ? subjectsIn(y.id).map(s => s.name + (yearInfo(yearIn(s.id, y.id)).trial ? ' (trial)' : '')).join(' and ') : y.description,
   yearInGrade: grade => { const same = yearIn(subjectOf(state.year), grade); return yearInfo(same) ? same : grade; },
   // The Animation Lab: each subject has its own animations. Chemistry also shows the ones about particles and heat.
   labSims: () => { const own = subjectOf(state.year), of = id => SIM_SUBJECTS[id] || ['physics']; return SIM_IDS.filter(id => of(id).includes(own)).sort((a, b) => (of(b)[0] === own) - (of(a)[0] === own)); },
@@ -78,6 +81,7 @@ const PU = window.PU = {
     count: y => classCount(y), label: (y, w) => plan.weekLabel({ year: y, week: w }), additional: y => plan.additionalOf(y), length: y => plan.pathLength(y), terms: y => plan.termsOf(y)
   },
   savedPath: () => { const b = plan.boardOf(state.year), o = plan.savedOrder(state.year, b); return b === 'cbse' ? undefined : { board: b, order: o || undefined }; },
+  savedOff: () => savedOff(),   // the subjects switched off, for the same reason
   g9Order: G9_ORDER,   // the order every save is now written in (legacy persist() and export use it)
   problems: { instance: problemInstance, ray: rayAnswer },
   figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack

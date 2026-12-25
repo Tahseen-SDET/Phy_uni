@@ -13,17 +13,18 @@ CLEAR = "A liquid that is perfectly clear must be pure."
 TEN = "10 g of salt in 100 g of water makes a 10% solution."
 
 # ---------- pictures ----------
-lx = lambda nm: 24 + 48 * log10(nm / 0.1)   # a scale of sizes: every step to the right is ten times wider
+lx = lambda nm: 16 + 48 * log10(nm / 0.05)   # a scale of sizes: every step to the right is ten times wider
 def sizes():
-    out = [box(24, 58, lx(1) - 24, 22, 3), box(lx(1), 58, lx(1000) - lx(1), 22, 1), box(lx(1000), 58, 316 - lx(1000), 22, 2)]
-    out += [tx('solution', (24 + lx(1)) / 2, 69), tx('colloid', (lx(1) + lx(1000)) / 2, 69), tx('suspension', (lx(1000) + 316) / 2, 69)]
+    end = lx(100000) + 6
+    out = [box(16, 58, lx(1) - 16, 22, 3), box(lx(1), 58, lx(1000) - lx(1), 22, 1), box(lx(1000), 58, end - lx(1000), 22, 2)]
+    out += [tx('solution', (16 + lx(1)) / 2, 69), tx('colloid', (lx(1) + lx(1000)) / 2, 69), tx('suspension', (lx(1000) + end) / 2, 69)]
     for nm, t in [(1, '1 nm'), (1000, '1000 nm')]: out += [ln([[lx(nm), 50], [lx(nm), 88]], 4, 2.5), tx(t, lx(nm), 38, 4)]
-    for nm, t, y in [(0.7, 'sugar', 118), (10, 'egg white', 118), (500, 'milk fat', 118), (5000, 'clay', 142), (70000, 'a hair', 118)]:
+    for nm, t, y in [(0.5, 'salt', 116), (5, 'egg white', 140), (500, 'milk fat', 116), (5000, 'clay', 140), (70000, 'a hair', 116)]:
         out += [ln([[lx(nm), 86], [lx(nm), y - 10]], 4, 1.4, dash=True), dot(lx(nm), 84, 2, 3.5), tx(t, lx(nm), y)]
-    return P(152, out + [tx('each step along the line is ten times wider', 170, 12, 4)],
-             "A line of sizes. Below 1 nanometre is a solution, with sugar; from 1 to 1000 nanometres a colloid, with egg white and milk fat; above 1000 nanometres a suspension, with clay, and a hair for comparison.")
+    return P(150, out + [tx('each step along the line is ten times wider', 170, 12, 4)],
+             "A line of sizes. Below 1 nanometre is a solution, such as salt water; from 1 to 1000 nanometres a colloid, with egg white and milk fat; above 1000 nanometres a suspension, with clay, and a hair for comparison.")
 
-def tumbler(x, kind, w=62, h=74, y=20):
+def tumbler(x, kind, w=62, h=74, y=38):
     """One glass of the three, with the torch's beam as it is seen from the side."""
     out = [box(x, y, w, h - 12, 1)]
     if kind != 'solution': out += [sw(x + 1.5, y + 27, w - 3, 13, '#ffd24a')]
@@ -31,16 +32,16 @@ def tumbler(x, kind, w=62, h=74, y=20):
     if kind == 'colloid': out += [dot(x + 7 + (i * 13) % (w - 12), y + 7 + (i * 23) % (h - 24), 4, 1.3) for i in range(16)]
     return out + [ln([[x, y + h], [x, y], [x + w, y], [x + w, y + h]], 4, 3)]
 def beams():
-    out = [ic('torch', 24, 42, 40), ln([[46, 54], [70, 54]], 2, 3)]
-    for i, (k, a, b) in enumerate([('solution', 'salt water', 'no beam'), ('colloid', 'milky water', 'beam shows'), ('suspension', 'muddy water', 'beam, and mud sinks')]):
-        x = 72 + i * 92; out += tumbler(x, k) + [tx(a, x + 31, 112), tx(b, x + 31, 7, 2, s=11)]
-    return P(124, out + [gl(0, 350, 18, 4, 2)],
+    out = [ic('torch', 24, 60, 40)]
+    for i, (k, a, b, c) in enumerate([('solution', 'salt water', 'no beam', 'clear'), ('colloid', 'milky water', 'beam shows', 'cloudy'), ('suspension', 'muddy water', 'beam shows', 'mud sinks')]):
+        x = 72 + i * 96; out += tumbler(x, k) + [tx(a, x + 31, 128), tx(b, x + 31, 22, 2), tx(c, x + 31, 6, 4)]
+    return P(138, out + [gl(0, 350, 36, 4, 2)],
              "A torch shines through three glasses in a dark room. In salt water no beam can be seen from the side. In milky water the beam shows. In muddy water it shows too, and mud lies at the bottom.", W=350)
 
 def cylinder100():
-    return P(150, [gl(0, 340, 10), box(66, 12, 46, 112, 1), ln([[66, 134], [66, 12], [112, 12], [112, 134]], 4, 3), *[ln([[66, 12 + 11.2 * i], [76, 12 + 11.2 * i]], 4, 1.6) for i in range(1, 11)],
-                   tx('100 mL', 58, 124, 4, 'end'), tx('0.9 g of salt', 89, 58), tx('is in it', 89, 42), tx('A drip bag holds five of these:', 232, 104), tx('500 mL of solution', 232, 84, 1), tx('5 × 0.9 g = 4.5 g of salt', 232, 60, 2)],
-             "A measuring cylinder with 100 millilitres of saline, which contains 0.9 grams of salt. A drip bag of 500 millilitres holds five times as much, 4.5 grams.")
+    return P(150, [gl(0, 340, 10), box(24, 12, 46, 112, 1), ln([[24, 134], [24, 12], [70, 12], [70, 134]], 4, 3), *[ln([[24, 12 + 11.2 * i], [34, 12 + 11.2 * i]], 4, 1.6) for i in range(1, 11)],
+                   tx('100 mL', 80, 124, 4, 'start'), tx('0.9 g of salt is dissolved in it', 80, 98, 2, 'start'), tx('A drip bag holds five of these:', 80, 66, None, 'start'), tx('500 mL of solution', 80, 46, 1, 'start'), tx('5 × 0.9 g = 4.5 g of salt', 80, 26, 2, 'start')],
+             "A measuring cylinder with 100 millilitres of saline, in which 0.9 grams of salt is dissolved. A drip bag of 500 millilitres holds five times as much, 4.5 grams.")
 
 mixbar = DIAG([-4, -2, 304, 60], [
     dict(box=[0, 34, "=s", 14], c=2, fill=True), dict(box=["=s", 34, "=w", 14], c=1, fill=True),
@@ -262,7 +263,7 @@ C1 = pack2(1, year="chem-g9", sim="solution", covers=["chem.mixtures", "chem.sol
   prediction=PRED("size", "The glass holds 10 g of a substance in 100 g of water. Keep both the same, and change only the size of the pieces: from single ions of **salt** to droplets like those of **milk fat**.",
       "It goes from nothing to a bright beam, although not one gram was added. Ions of 0.5 nm are a thousand times smaller than a wave of light, so the light goes straight on. Droplets of 500 nm are as wide as the wave, and throw it in all directions. Look at the squares on the right as well: they didn't change. The **size** of the pieces decides what kind of mixture it is. The **masses** alone decide how strong it is.",
       "On the left a torch shines through a glass in a dark room, and you look from the side. The pieces are drawn far too big. On the right every small square is 1 g out of 100 g of the mixture, and the orange ones are the substance.",
-      output="beam", frm=0, to=3, caption="Same mass, bigger pieces. Watch the beam, and watch the squares."),
+      output="beam", frm=0, to=3, question="Move the size of the pieces from **0.5 nm (salt)** to **500 nm (milk fat)**. What happens to the light that you see from the side?", caption="Same mass, bigger pieces. Watch the beam, and watch the squares."),
   inv=INV("How deep can you see through cloudy water?",
       "Drops of milk in 200 mL of water: 5, 8, 10, 15 and 20", "Depth of the water when a cross under the glass vanishes",
       ["The same glass with straight sides, and the same cross", "The same lamp, and your eye at the same height", "200 mL of water each time, stirred well"],

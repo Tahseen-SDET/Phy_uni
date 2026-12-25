@@ -7,14 +7,16 @@ import { SUBJECTS, subjectsIn, gradeOf, yearIn, subjectOf, isTrial, yearInfo } f
 import { isoDay, finishedOn } from '../engine/study.js';
 import { currentClass, classCount } from './course.js';
 
-const settings = () => store.isReady() ? store.get().settings : {};
+// Before the learner's records are open, the copy in the quick save decides, so that the first page is already right.
+export const savedOff = () => { const off = store.isReady() ? store.get().settings.subjectsOff : STORED.subjectsOff; return Array.isArray(off) && off.length ? off : undefined; };
 export const gradeSubjects = () => subjectsIn(gradeOf(state.year));
-const isOff = id => (settings().subjectsOff || []).includes(id);
+const isOff = id => (savedOff() || []).includes(id);
 // The subjects this learner takes in this grade: all it has, less any switched off (at least one always stays).
 export function mySubjects() { const all = gradeSubjects(), on = all.filter(s => !isOff(s.id)); return on.length ? on : all.slice(0, 1); }
 export const myYears = () => mySubjects().map(s => yearIn(s.id, state.year));
 export function setSubjectOn(id, on) {
   store.update(d => { const off = new Set(d.settings.subjectsOff || []); if (on) off.delete(id); else off.add(id); d.settings.subjectsOff = [...off]; });
+  persist();
 }
 // The four subjects of Classes 6 and up that this grade doesn't have yet.
 export const comingSubjects = () => gradeSubjects().length < 2 ? [] : SUBJECTS.filter(s => s.id !== 'science' && !gradeSubjects().includes(s));
@@ -30,7 +32,7 @@ export function dayPlan() {
   return mySubjects().map(subject => { const year = yearIn(subject.id, state.year); return { subject, year, next: currentClass(year), done: finishedOn(fin, year, today()), aside: aside.includes(subject.id) }; });
 }
 // Study time to aim for in a week: five classes in every subject the learner takes (a trial lesson adds nothing).
-export const weekGoal = () => Number(settings().weekGoal) || myYears().filter(y => !isTrial(y)).reduce((n, y) => n + yearInfo(y).minutes * 5, 0) || currentYear().minutes * 5;
+export const weekGoal = () => Number((store.isReady() ? store.get().settings : {}).weekGoal) || myYears().filter(y => !isTrial(y)).reduce((n, y) => n + yearInfo(y).minutes * 5, 0) || currentYear().minutes * 5;
 // "Physics: 12 of 180 classes", for each subject of a grade.
 export const gradeLines = grade => subjectsIn(grade).map(s => { const y = yearIn(s.id, grade), c = classCount(y); return `${subjectsIn(grade).length > 1 ? s.name + ': ' : ''}${c.done} of ${c.total} classes done`; });
 export { subjectOf };

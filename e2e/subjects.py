@@ -1,0 +1,131 @@
+# Phase 8 through the page: a grade with two subjects. A saved physics year opens unchanged; Today has a class for each
+# subject, in any order; a class not taken stays next; progress, places, exams, topics and the lab keep apart by subject;
+# a backup brings everything back; and each subject's lessons are a download of their own on the hosted site.
+# Usage: python3 e2e/subjects.py dist   (the folder with LampLite.html and site/)
+import sys, pathlib, json, threading, http.server, functools
+from playwright.sync_api import sync_playwright
+
+DIST = pathlib.Path(sys.argv[1]).resolve()
+if DIST.is_file(): DIST = DIST.parent
+APP = (DIST / 'LampLite.html').as_uri()
+fails = []
+def check(ok, msg):
+    print(('PASS ' if ok else 'FAIL ') + msg)
+    if not ok: fails.append(msg)
+
+# A learner in the middle of Grade 9 physics, saved by the version before subjects: it has no "places" and no subject anywhere.
+OLD = {'schemaVersion': 3, 'g9Order': 3, 'year': 'g9', 'week': 5, 'day': 3, 'start': '2026-11-16', 'skip': '', 'quiz': {'g9:2': {'score': 2, 'total': 3, 'at': 1}}, 'lab': {},
+       'done': {f'g9:{w}:{d}': True for w in (1, 2, 3, 4) for d in range(1, 6)} | {'g9:5:1': True, 'g9:5:2': True, 'g9:201:1': True, 'g9:201:2': True, 'g9:224:1': True},
+       'notes': {'g9:3:1': 'Distance is the length of the path that I walked.'}, 'ratings': {'g9:3:1': 'confident'}, 'attendance': {}}
+WHO = {'active': 'main', 'list': [{'id': 'main', 'name': 'Tara', 'avatar': '🦊', 'noName': True}]}
+SOLVE = """(day) => { const p = PU.pack(state.year, state.week), out = [];
+  for (const card of document.querySelectorAll('#view-class [data-pu-prob]')) { const iid = card.dataset.puProb; if (/^review/.test(iid)) continue; const inst = PU.problems.instance(iid), q = inst.problem, c = () => document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"]`);
+    if (q.type === 'numeric' || q.type === 'estimate') { const i = c().querySelector('.pu-num'); i.value = q.answer.value + ' ' + (q.answer.unit || ''); i.dispatchEvent(new Event('input', { bubbles: true })); c().querySelector('[data-pu-check="sure"]').click(); }
+    else if (q.type === 'choice') { c().querySelector(`[data-pu-opt="${q.options.findIndex(o => o.correct)}"]`).click(); c().querySelector('[data-pu-check="sure"]').click(); }
+    else if (q.type === 'spot') { c().querySelector(`[data-pu-line="${q.wrong}"]`).click(); c().querySelector('[data-pu-check="sure"]').click(); }
+    else if (q.type === 'order') { inst.order = q.items.map((_, i) => i); c().querySelector('[data-pu-check="sure"]').click(); }
+    else if (q.type === 'explain') { const t = c().querySelector('.pu-text'); t.value = 'The droplets scatter the light to the side. The molecules of clean air are far too small to do that.'; t.dispatchEvent(new Event('input', { bubbles: true })); c().querySelector('[data-pu-compare]').click(); c().querySelectorAll('[data-pu-tick]').forEach(x => x.click()); c().querySelector('[data-pu-selfmark]').click(); }
+    out.push([iid, c().classList.contains('is-solved')]); }
+  return out; }"""
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); errs = []
+    def open_app(save=OLD, url=APP, **k):
+        ctx = b.new_context(**({'viewport': {'width': 1280, 'height': 900}, 'accept_downloads': True} | k)); pg = ctx.new_page()
+        pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('console', lambda m: errs.append(m.text[:200]) if m.type == 'error' else None); pg.on('dialog', lambda d: d.accept())
+        pg.goto(url); pg.evaluate("([s, p]) => { localStorage.setItem('pu-academy-v2', JSON.stringify(s)); localStorage.setItem('pu-profiles-v1', JSON.stringify(p)); }", [save, WHO])
+        pg.reload(); pg.wait_for_timeout(900); return ctx, pg
+    ctx, pg = open_app(); ev = pg.evaluate; wait = pg.wait_for_timeout
+    text = lambda s='.view.active': pg.inner_text(s)
+    cards = lambda: pg.locator('.pu-classes > section')
+
+    # ---------- 1. The name, and a physics year from before ----------
+    check(pg.title() == 'LampLite: light up every why' and 'LampLite' in text('#brand') and 'Light up every why' in text('#brand'), 'the app is called LampLite, with its line under the name')
+    check(ev("[state.year, state.week, state.day, Object.keys(state.done).length]") == ['g9', 5, 3, 25] and ev("state.notes['g9:3:1']").startswith('Distance'), 'an older physics save opens where it was, with all 25 finished days')
+    check(ev("PU.path.count('g9').done") == 22, 'the physics path counts the same classes as before')
+
+    # ---------- 2. Today: a class in each subject ----------
+    t = text()
+    check(cards().count() == 2 and "Today's classes" in t and '0 of 2 done' in t, 'Today has a class card for each subject')
+    a, c = cards().nth(0).inner_text(), cards().nth(1).inner_text()
+    check('PHYSICS' in a and 'WEEK 5' in a and 'DAY 3' in a and 'CHEMISTRY' in c and 'TRIAL' in c and 'Solutions, suspensions and colloids' in c, 'physics goes on from week 5, day 3, and chemistry begins with its trial lesson')
+    check('Biology and Maths will join' in t and 'Grade 9' in text('#breadcrumb').title(), 'the subjects still to come are named')
+    pg.locator('.pu-classes [data-pu-aside]').nth(0).click(); wait(100)
+    check('NOT TODAY' in cards().nth(0).inner_text() and 'stays your next physics class' in cards().nth(0).inner_text(), '"Not today" folds the physics card, and the class stays next')
+    pg.reload(); wait(900); check('NOT TODAY' in cards().nth(0).inner_text(), 'that choice lasts for the day')
+
+    # ---------- 3. A chemistry class, done through the page ----------
+    pg.locator('.pu-s-chem .pu-start').click(); wait(300)
+    check(ev("[state.year, state.week, state.day, state.view]") == ['chem-g9', 1, 1, 'class'] and 'NCERT Ch 5' in text() and 'ICSE 9 Water' in text() and 'IGCSE' in text(), 'Start opens the chemistry class, with its place on all three boards')
+    pg.fill('#puHookText', 'The mud is much heavier than the milk, so it sinks.'); pg.click('[data-pu-hook]'); wait(150)
+    check('What chemistry says' in text() and 'physicist' not in text().lower() and 'physics' not in text('#view-class').lower().replace('physics x', ''), 'the lesson speaks of chemistry')
+    for _ in range(3): pg.locator('[data-pu-vote$=":disagree"]').first.click(); wait(80)
+    solved = ev(SOLVE, 1); check(len(solved) >= 6 and all(x[1] for x in solved), f'all {len(solved)} questions of Day 1 take their right answers')
+    pg.fill('#puReflect', 'The size of the pieces decides what a mixture does.'); pg.click('[data-pu-reflect]'); wait(150)
+    pg.click('#puFinish [data-mark]'); wait(300)
+    check(ev("[!!state.done['chem-g9:1:1'], Object.keys(state.done).filter(k => k.startsWith('g9:')).length]") == [True, 25], 'the class is finished, and no physics record moved')
+    ev("navigate('home')"); wait(200); t = text()
+    check('1 of 2 done' in t and 'DONE FOR TODAY' in cards().nth(1).inner_text() and 'day 2' in cards().nth(1).inner_text(), 'Today shows chemistry done for today, and its next class')
+    pg.locator('[data-pu-aside$=":off"]').click(); wait(100)
+    check('WEEK 5' in cards().nth(0).inner_text() and 'DAY 3' in cards().nth(0).inner_text(), 'the physics class that was not taken is still next')
+
+    # ---------- 4. The subject bar: every page keeps to one subject ----------
+    ev("navigate('year')"); wait(150)
+    check(pg.locator('#subjectbar button').count() == 2 and pg.locator('#subjectbar .on').inner_text().strip().endswith('Chemistry') and 'A first taste of chemistry' in text(), 'the course map shows chemistry, with the subjects above it')
+    pg.click('#subjectbar [data-pu-subject="physics"]'); wait(200)
+    check(ev("[state.year, state.week, state.day]") == ['g9', 5, 3] and '9 units, 36 weeks' in text(), 'one tap goes back to physics, at the place left there')
+    ev("navigate('atlas')"); wait(400); phys = pg.locator('#puTopicMap .pu-node').count(); check('Pure substances' not in text('#puTopicMap'), "physics' topic map has no chemistry in it")
+    pg.click('#subjectbar [data-pu-subject="chemistry"]'); wait(400); check('Pure substances and mixtures' in text('#puTopicMap') and pg.locator('#puTopicMap .pu-chips .pu-node').count() == 3 and phys > 100, "chemistry's topic map has its own")
+    ev("navigate('exams')"); wait(150); check('Exams come once this subject has more lessons' in text() and 'Unit sets' not in text(), 'a trial lesson has no exams or unit sets')
+    ev("navigate('grades')"); wait(200); g = text('.pu-report'); check('Solutions, suspensions and colloids' in g and 'How scientists' not in g, "chemistry's report card has chemistry's answers only")
+    ev("navigate('lab')"); wait(400); check(pg.locator('#labSelect option').first.inner_text() == 'Solutions and colloids' and 3 < pg.locator('#labSelect option').count() < 10, "the lab opens on chemistry's own animation")
+    pg.click('#subjectbar [data-pu-subject="physics"]'); wait(400); check(ev("[...document.querySelectorAll('#labSelect option')].map(o => o.value).includes('solution')") is False, 'and the physics lab does not list it')
+    ev("navigate('home')"); wait(150); check(pg.locator('#subjectbar').is_hidden(), 'Today has no subject bar: it shows them all')
+    check('0 / 185' not in text('#progressTop') and '/ 185 days' in text('#progressTop'), 'the top bar counts the days of all subjects there')
+
+    # ---------- 5. The parent's page, review and settings ----------
+    ev("PU.store.update(d => { const now = Date.now(); d.study.log = { [new Date(now).toLocaleDateString('en-CA')]: { d1: { physics: 1500, chemistry: 2400 } } }; d.study.finished['g9:5:2'] = now; })")
+    ev("navigate('parents')"); wait(200); t = text()
+    check('By subject:' in t and 'Physics: 25 min, 1 class' in t and 'Chemistry: 40 min, 1 class' in t, "the parent's page adds up both subjects and tells them apart")
+    ev("PU.store.update(d => { const p = PU.pack('chem-g9', 1), q = PU.pack('g9', 3), t = Date.now() - 4 * 864e5; for (const x of [p.problems.find(x => x.day === 2 && x.type === 'numeric'), q.problems.find(x => x.type === 'choice')]) { d.reviewQueue[x.id] = { due: Date.now() - 864e5, stage: 0 }; d.attempts.push({ id: 'z' + x.id, pid: x.id, topic: x.topic, mode: 'practice', score: 1, at: t, resolvedAt: t, tries: 1, hints: 0 }); } d.daily = null; }); navigate('home')"); wait(300)
+    if pg.locator('[data-pu-daily]').count(): pg.click('[data-pu-daily]'); wait(300)
+    r = text('#puDaily') if pg.locator('#puDaily').is_visible() else ''
+    check('Chemistry' in r and 'Physics' in r, 'the daily review mixes the subjects, and each question names its own')
+    ev("navigate('settings')"); wait(200); pg.uncheck('[data-pu-subject-on="chemistry"]'); wait(100); ev("navigate('home')"); wait(200)
+    check(cards().count() == 1 and 'CHEMISTRY' not in text() and ev("!!state.done['chem-g9:1:1']"), 'a subject switched off in Settings leaves Today, and keeps its progress')
+    ev("navigate('settings')"); wait(200); pg.locator('[data-pu-subject-on="physics"]').click(); wait(150); check(pg.locator('[data-pu-subject-on="physics"]').is_checked(), 'one subject always stays')
+    pg.check('[data-pu-subject-on="chemistry"]'); wait(100)
+
+    # ---------- 6. A backup, and what it brings back ----------
+    ev("setYear('chem-g9', true); jump(1, 4)"); wait(150)
+    with pg.expect_download() as dl: ev("downloadExport()")
+    f = DIST / 'backup-test.json'; dl.value.save_as(f); data = json.loads(f.read_text())
+    check(dl.value.suggested_filename.startswith('LampLite_Tara') and data['places']['g9'] == {'week': 5, 'day': 3}, 'the backup carries the new name and the place in each subject')
+    ctx2, p2 = open_app(save={**OLD, 'done': {}, 'week': 1, 'day': 1}); p2.evaluate("navigate('settings')"); p2.wait_for_timeout(200); p2.set_input_files('#importFile', str(f)); p2.wait_for_timeout(900)
+    got = p2.evaluate("[state.year, state.week, state.day, Object.keys(state.done).length, !!state.done['g9:201:2'], !!state.done['g9:224:1'], !!state.done['chem-g9:1:1'], state.places.g9.week, PU.store.get().attempts.length > 5]")
+    check(got == ['chem-g9', 1, 4, 26, True, True, True, 5, True], f'restored on another device: every finished day is back, optional lessons and chemistry too ({got})')
+    f.unlink(); ctx2.close()
+
+    # ---------- 7. Other grades, and moving between them ----------
+    ev("navigate('home')"); pg.select_option('#yearSelect', 'g10'); wait(300)
+    check(ev('state.year') == 'g10' and pg.locator('.pu-classes').count() == 0 and pg.locator('.pu-next').count() == 1, 'a grade with one subject looks as it did')
+    pg.select_option('#yearSelect', 'g9'); wait(300); check(ev("[state.year, state.week, state.day]") == ['g9', 5, 3], 'and Grade 9 opens where it was left')
+    ctx.close()
+
+    # ---------- 8. The hosted site: each subject is its own download ----------
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(DIST / 'site'))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    URL = f'http://127.0.0.1:{srv.server_address[1]}/'
+    ctx, pg = open_app(url=URL, service_workers='block'); got = []
+    pg.on('request', lambda r: got.append(r.url.split('/')[-1]))
+    pg.reload(); pg.wait_for_timeout(2500)
+    chem = [u for u in got if 'weeks-chem-g9' in u]
+    check(len(chem) == 1 and pg.locator('.pu-s-chem.has-pic').count() == 1, "chemistry's lessons are one small file of their own, and its card has its picture")
+    pg.evaluate("navigate('settings'); document.querySelector('[data-pu-subject-on=\"chemistry\"]').click()"); pg.wait_for_timeout(600); got.clear(); pg.reload(); pg.wait_for_timeout(6500)
+    check(not [u for u in got if 'weeks-chem' in u], 'a subject that is switched off is not downloaded')
+    m = json.loads((DIST / 'site/manifest.webmanifest').read_text()); check(m['short_name'] == 'LampLite', 'on a phone it installs as LampLite')
+    srv.shutdown(); b.close()
+
+print(f'{len(fails)} failed; page errors: {errs[:4]}')
+sys.exit(1 if fails or errs else 0)

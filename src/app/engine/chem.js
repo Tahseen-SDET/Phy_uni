@@ -14,7 +14,7 @@ export const percent = p => 100 * p.solute / (p.solute + p.water);
 // grows with the cube of their size); much larger ones hide each other (it falls as their size grows). It is greatest
 // near 400 nm. 100 stands for 10 g of 500 nm pieces in 100 g of water.
 const scatter = nm => { const x = nm / 300; return x ** 3 / (1 + x ** 4); };
-export const beam = p => 100 * (scatter(sizeOf(p).nm) / scatter(500)) * (p.solute / p.water) / 0.1;
+export const beam = p => { const b = 100 * (scatter(sizeOf(p).nm) / scatter(500)) * (p.solute / p.water) / 0.1; return b < 0.01 ? 0 : b; };
 export const beamWord = p => { const b = beam(p); return b < 0.05 ? 'no beam to be seen' : b < 5 ? 'a faint beam' : 'a clear beam'; };
 // How long the pieces take to sink 10 cm: none for the small ones, which the moving water keeps up.
 export const sinks = p => { const nm = sizeOf(p).nm; return nm >= 50000 ? 'in about a minute' : nm >= 5000 ? 'in about an hour' : ''; };
