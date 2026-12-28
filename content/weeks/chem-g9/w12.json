@@ -1,0 +1,3377 @@
+{
+  "id": "chem-g9-c8",
+  "year": "chem-g9",
+  "week": 12,
+  "title": "Isotopes and isobars",
+  "unit": "Inside the atom",
+  "code": "C8",
+  "sim": "isotopes",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a chemistry teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "chem.isotopes",
+    "chem.average-mass"
+  ],
+  "prerequisites": [
+    "chem.atomic-number",
+    "chem.shells"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can say what isotopes and isobars are, and find them in a list of atoms."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain why isotopes of an element react in the same way."
+    },
+    {
+      "id": "o3",
+      "text": "I can work out an element's average atomic mass from the shares of its isotopes."
+    },
+    {
+      "id": "o4",
+      "text": "I can work back from the average to the shares, and give uses of isotopes."
+    }
+  ],
+  "hook": {
+    "question": "Look up chlorine in any table of the elements: atomic number 17, atomic mass 35.5. A proton counts 1, a neutron counts 1, and an electron next to nothing. So a chlorine atom has 17 protons and … eighteen and a half neutrons? Nobody has ever seen half a neutron. Where does the .5 come from?",
+    "reveal": "No chlorine atom has the mass 35.5. About three out of four have 18 neutrons and the mass 35. The fourth has 20 neutrons and the mass 37. Both are chlorine, because both have 17 protons, and in every gram of salt they are mixed. The table gives the **average**. It is like a class with 2.3 children in each family: true for the class, and true for no family at all.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "box": [
+            20,
+            40,
+            96,
+            110
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "17",
+          "at": [
+            34,
+            126
+          ],
+          "c": 1
+        },
+        {
+          "text": "Cl",
+          "at": [
+            68,
+            84
+          ],
+          "c": 1,
+          "big": 38
+        },
+        {
+          "text": "35.5",
+          "at": [
+            68,
+            56
+          ],
+          "c": 2
+        },
+        {
+          "text": "chlorine in the table",
+          "at": [
+            68,
+            16
+          ],
+          "c": 4
+        },
+        {
+          "arrow": [
+            [
+              124,
+              96
+            ],
+            [
+              166,
+              96
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "circle": [
+            228,
+            94,
+            54
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "17 protons",
+          "at": [
+            228,
+            98
+          ],
+          "c": 2
+        },
+        {
+          "text": "18.5 neutrons?",
+          "at": [
+            228,
+            80
+          ],
+          "c": 1
+        },
+        {
+          "text": "half a neutron?",
+          "at": [
+            228,
+            16
+          ],
+          "c": 2
+        },
+        {
+          "text": "?",
+          "at": [
+            310,
+            84
+          ],
+          "c": 2,
+          "big": 38
+        }
+      ],
+      "alt": "The box of chlorine from a table of the elements, with 17 and 35.5. Beside it a nucleus with 17 protons and 18.5 neutrons, and a question mark.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "coreIdea": "**Isotopes** are atoms of the same element with different numbers of neutrons: the same atomic number, but different mass numbers. They have the same electrons, so they react in the same way. **Isobars** are atoms of different elements with the same mass number. The atomic mass in a table is the **average** over an element's isotopes, and the more common isotope counts more.",
+  "explanation": [
+    "Isotopes: same atomic number, different mass number. Same protons, different neutrons.",
+    "Isobars: different atomic number, same mass number.",
+    "Isotopes have the same electrons, so they react in the same way.",
+    "Average atomic mass: add up mass × share for all isotopes.",
+    "The average lies nearer to the isotope that is more common.",
+    "Uses: carbon-14 for dating, cobalt-60 and iodine-131 in medicine, uranium-235 as fuel."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\bar{A} = \\frac{A_1 \\times p_1 + A_2 \\times p_2}{100}",
+      "meaning": "The average atomic mass of an element with two isotopes. p₁ and p₂ are their shares in per cent."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Isotopes are different elements, because their masses are different.",
+      "whyWrong": "The protons decide which element it is, not the mass. Chlorine-35 and chlorine-37 both have 17 protons, so both are chlorine."
+    },
+    {
+      "id": "m2",
+      "claim": "Every chlorine atom has a mass of 35.5 u.",
+      "whyWrong": "No chlorine atom does. They have 35 or 37. The 35.5 is the average over very many atoms."
+    },
+    {
+      "id": "m3",
+      "claim": "The average mass lies in the middle between the lightest and the heaviest isotope.",
+      "whyWrong": "Only if both are equally common. Copper has the isotopes 63 and 65, but the average is 63.6 and not 64, because there is more copper-63."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "The same element, a different mass",
+      "text": "The number of protons decides which element an atom belongs to. The number of neutrons doesn't. So atoms of one element can differ in mass. Such atoms are called **isotopes**.\n\nHydrogen has three. Nearly all its atoms have a single proton as nucleus. One in several thousand has a neutron as well, and is called deuterium. Tritium has two neutrons and is very rare. In 1913 J. J. Thomson sent neon ions past a magnet and found two kinds, with the masses 20 and 22. They were the first isotopes to be sorted. Today such an instrument, the **mass spectrometer**, counts the isotopes in a speck of dust.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "circle": [
+              58,
+              92,
+              46
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "dot": [
+              58,
+              138
+            ],
+            "c": 1,
+            "r": 4.6
+          },
+          {
+            "circle": [
+              58.0,
+              92.0,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "+",
+            "at": [
+              58.0,
+              88.0
+            ]
+          },
+          {
+            "text": "hydrogen",
+            "at": [
+              58,
+              26
+            ]
+          },
+          {
+            "text": "1 particle",
+            "at": [
+              58,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "circle": [
+              170,
+              92,
+              46
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "dot": [
+              170,
+              138
+            ],
+            "c": 1,
+            "r": 4.6
+          },
+          {
+            "circle": [
+              162.5,
+              89.5,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "+",
+            "at": [
+              162.5,
+              85.5
+            ]
+          },
+          {
+            "circle": [
+              177.5,
+              94.5,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "n",
+            "at": [
+              177.5,
+              90.5
+            ]
+          },
+          {
+            "text": "deuterium",
+            "at": [
+              170,
+              26
+            ]
+          },
+          {
+            "text": "2 particles",
+            "at": [
+              170,
+              8
+            ],
+            "c": 4
+          },
+          {
+            "circle": [
+              282,
+              92,
+              46
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "dot": [
+              282,
+              138
+            ],
+            "c": 1,
+            "r": 4.6
+          },
+          {
+            "circle": [
+              275.3333333333333,
+              85.33333333333333,
+              9
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "+",
+            "at": [
+              275.3333333333333,
+              81.33333333333333
+            ]
+          },
+          {
+            "circle": [
+              290.3333333333333,
+              90.33333333333333,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "n",
+            "at": [
+              290.3333333333333,
+              86.33333333333333
+            ]
+          },
+          {
+            "circle": [
+              280.3333333333333,
+              100.33333333333333,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "n",
+            "at": [
+              280.3333333333333,
+              96.33333333333333
+            ]
+          },
+          {
+            "text": "tritium",
+            "at": [
+              282,
+              26
+            ]
+          },
+          {
+            "text": "3 particles",
+            "at": [
+              282,
+              8
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Three hydrogen atoms. Each has one proton and one electron. The first has no neutron, the second, deuterium, has one, and the third, tritium, has two.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "heading": "Alike, and yet not alike",
+      "text": "In a reaction only the electrons take part. Isotopes have the same number of them, in the same shells. So their **chemical** behaviour is the same: chlorine-35 and chlorine-37 make the same salt with the same taste. What differs is what depends on the mass. A gas of the heavier isotope is denser and spreads a little more slowly.\n\n**Isobars** are the other way round. Argon-40 and calcium-40 both have 40 particles in the nucleus, but 18 and 20 protons. They are different elements: a gas that does nothing and a metal that fizzes in water.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          176
+        ],
+        "items": [
+          {
+            "text": "isotopes",
+            "at": [
+              85,
+              158
+            ],
+            "c": 1
+          },
+          {
+            "text": "isobars",
+            "at": [
+              255,
+              158
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              7,
+              74,
+              156,
+              54
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "Cl",
+            "at": [
+              45,
+              92
+            ],
+            "anchor": "start",
+            "big": 24
+          },
+          {
+            "text": "35",
+            "at": [
+              39,
+              108
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "17",
+            "at": [
+              39,
+              86
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "17 protons",
+            "at": [
+              86,
+              107
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "18 neutrons",
+            "at": [
+              86,
+              87
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              7,
+              8,
+              156,
+              54
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "Cl",
+            "at": [
+              45,
+              26
+            ],
+            "anchor": "start",
+            "big": 24
+          },
+          {
+            "text": "37",
+            "at": [
+              39,
+              42
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "17",
+            "at": [
+              39,
+              20
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "17 protons",
+            "at": [
+              86,
+              41
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "20 neutrons",
+            "at": [
+              86,
+              21
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              177,
+              74,
+              156,
+              54
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "Ar",
+            "at": [
+              215,
+              92
+            ],
+            "anchor": "start",
+            "big": 24
+          },
+          {
+            "text": "40",
+            "at": [
+              209,
+              108
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "18",
+            "at": [
+              209,
+              86
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "18 protons",
+            "at": [
+              256,
+              107
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "22 neutrons",
+            "at": [
+              256,
+              87
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "box": [
+              177,
+              8,
+              156,
+              54
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "Ca",
+            "at": [
+              215,
+              26
+            ],
+            "anchor": "start",
+            "big": 24
+          },
+          {
+            "text": "40",
+            "at": [
+              209,
+              42
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "20",
+            "at": [
+              209,
+              20
+            ],
+            "anchor": "end"
+          },
+          {
+            "text": "20 protons",
+            "at": [
+              256,
+              41
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "20 neutrons",
+            "at": [
+              256,
+              21
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Two pairs of atoms. Isotopes: chlorine-35 and chlorine-37 both have 17 protons, with 18 and 20 neutrons. Isobars: argon-40 and calcium-40 both have 40 particles in the nucleus, but 18 and 20 protons.",
+        "w": 360,
+        "h": 196
+      }
+    },
+    {
+      "heading": "The average",
+      "text": "Of 100 chlorine atoms, about 76 have the mass 35 and 24 the mass 37. Together they weigh $76 \\times 35 + 24 \\times 37 = 3548$ u, so on average 35.5 u each. The average isn't in the middle, at 36. It lies nearer to the isotope that there is more of, like the point where a loaded beam balances.\n\nThis is how the atomic masses in every table are made. Where one isotope makes up nearly everything, as in carbon or sodium, the average is close to a whole number. Where two are common, as in chlorine or copper, it isn't.",
+      "explore": {
+        "params": [
+          {
+            "id": "s",
+            "label": "Share of chlorine-37",
+            "min": 4,
+            "max": 96,
+            "step": 4,
+            "value": 24,
+            "unit": "%"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            33.2,
+            -3.4,
+            38.8,
+            9.2
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  33.6,
+                  1
+                ],
+                [
+                  38.4,
+                  1
+                ]
+              ],
+              "c": 4,
+              "w": 2.4
+            },
+            {
+              "box": [
+                34.65,
+                1,
+                0.7,
+                "=(100-s)*0.066"
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "box": [
+                36.65,
+                1,
+                0.7,
+                "=s*0.066"
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "text": "{100-s} atoms",
+              "at": [
+                35,
+                "=1.5+(100-s)*0.066"
+              ],
+              "c": 1
+            },
+            {
+              "text": "{s} atoms",
+              "at": [
+                37,
+                "=1.5+s*0.066"
+              ],
+              "c": 2
+            },
+            {
+              "text": "34",
+              "at": [
+                34,
+                -0.4
+              ],
+              "c": 4
+            },
+            {
+              "text": "35",
+              "at": [
+                35,
+                -0.4
+              ],
+              "c": 4
+            },
+            {
+              "text": "36",
+              "at": [
+                36,
+                -0.4
+              ],
+              "c": 4
+            },
+            {
+              "text": "37",
+              "at": [
+                37,
+                -0.4
+              ],
+              "c": 4
+            },
+            {
+              "text": "38",
+              "at": [
+                38,
+                -0.4
+              ],
+              "c": 4
+            },
+            {
+              "arrow": [
+                [
+                  "=35+s/50",
+                  -2.2
+                ],
+                [
+                  "=35+s/50",
+                  0.9
+                ]
+              ],
+              "c": 3,
+              "w": 3.4
+            },
+            {
+              "text": "average {35+s/50} u",
+              "at": [
+                "=35+s/50",
+                -3.2
+              ],
+              "c": 3
+            }
+          ],
+          "alt": "One hundred chlorine atoms as two bars, at the masses 35 and 37. An arrow under the scale marks the average mass, and moves towards the taller bar.",
+          "stretch": true,
+          "w": 350,
+          "h": 200
+        },
+        "title": "Shift the mixture",
+        "text": "With which share is the average exactly 36? And where is it when nine out of ten atoms are heavy?"
+      }
+    },
+    {
+      "heading": "Isotopes at work",
+      "text": "Some isotopes have a nucleus that doesn't last. Sooner or later it changes, and sends out radiation. They are **radioactive**, and useful. Living things take in a little carbon-14 all their lives. After death it fades away, half of it in 5730 years. That is how a piece of charcoal from Keeladi, near Madurai, was dated to about 580 BCE. Doctors use cobalt-60 against cancer and iodine-131 for the thyroid gland. And nuclear power stations run on uranium-235, which is less than 1% of the uranium in the ground.\n\nMost atoms around you belong to isotopes that are perfectly stable. Being an isotope has nothing to do with being radioactive: every atom is one isotope or another of its element.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          176
+        ],
+        "items": [
+          {
+            "box": [
+              4,
+              94,
+              162,
+              76
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "carbon-14",
+            "at": [
+              85,
+              148
+            ],
+            "c": 1
+          },
+          {
+            "text": "finds the age of",
+            "at": [
+              85,
+              126
+            ]
+          },
+          {
+            "text": "wood, bone and cloth",
+            "at": [
+              85,
+              108
+            ]
+          },
+          {
+            "box": [
+              174,
+              94,
+              162,
+              76
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "cobalt-60",
+            "at": [
+              255,
+              148
+            ],
+            "c": 2
+          },
+          {
+            "text": "its rays destroy",
+            "at": [
+              255,
+              126
+            ]
+          },
+          {
+            "text": "cancer cells",
+            "at": [
+              255,
+              108
+            ]
+          },
+          {
+            "box": [
+              4,
+              6,
+              162,
+              76
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "iodine-131",
+            "at": [
+              85,
+              60
+            ],
+            "c": 3
+          },
+          {
+            "text": "finds and treats an",
+            "at": [
+              85,
+              38
+            ]
+          },
+          {
+            "text": "ill thyroid gland",
+            "at": [
+              85,
+              20
+            ]
+          },
+          {
+            "box": [
+              174,
+              6,
+              162,
+              76
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "uranium-235",
+            "at": [
+              255,
+              60
+            ],
+            "c": 4
+          },
+          {
+            "text": "fuel of nuclear",
+            "at": [
+              255,
+              38
+            ]
+          },
+          {
+            "text": "power stations",
+            "at": [
+              255,
+              20
+            ]
+          }
+        ],
+        "alt": "Four isotopes and their uses. Carbon-14 finds the age of wood, bone and cloth. Cobalt-60 gives rays that destroy cancer cells. Iodine-131 finds and treats an ill thyroid gland. Uranium-235 is the fuel of nuclear power stations.",
+        "w": 360,
+        "h": 196
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Isotopes or isobars?",
+      "situation": "Four atoms: P has 19 protons and 20 neutrons, Q 18 protons and 22 neutrons, R 19 protons and 21 neutrons, S 20 protons and 20 neutrons. Which are isotopes of each other? Which are isobars?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Write down the atomic number and the mass number of each. Then look for equal ones."
+        },
+        {
+          "kind": "solve",
+          "text": "P: 19 and 39. Q: 18 and 40."
+        },
+        {
+          "kind": "solve",
+          "text": "R: 19 and 40. S: 20 and 40."
+        },
+        {
+          "kind": "solve",
+          "text": "P and R have the same atomic number, 19: isotopes, of potassium. Q, R and S have the same mass number, 40: isobars."
+        },
+        {
+          "kind": "check",
+          "text": "R is in both groups. That's fine: it is an isotope of P and an isobar of Q and S."
+        }
+      ],
+      "answer": "P and R are isotopes; Q, R and S are isobars",
+      "commonSlip": "Comparing the neutrons. P and S both have 20 neutrons, but that makes them neither isotopes nor isobars."
+    },
+    {
+      "title": "The average of copper",
+      "situation": "Of 100 copper atoms 69 have the mass 63 u and 31 the mass 65 u. What is the average atomic mass of copper?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Add up the masses of all 100 atoms, and then divide by 100."
+        },
+        {
+          "kind": "solve",
+          "text": "$69 \\times 63 = 4347$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "$31 \\times 65 = 2015$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "$(4347 + 2015)/100 = 63.6$ u."
+        },
+        {
+          "kind": "check",
+          "text": "Between 63 and 65, and nearer to 63, because there is more of it. The tables say 63.5: the exact masses of the atoms are a little below 63 and 65."
+        }
+      ],
+      "answer": "63.6 u",
+      "commonSlip": "Adding 63 and 65 and dividing by 2.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          186
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                40,
+                50
+              ],
+              [
+                310,
+                50
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "box": [
+              76,
+              50,
+              46,
+              104
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              228,
+              50,
+              46,
+              46.5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "69 atoms",
+            "at": [
+              99,
+              162
+            ],
+            "c": 1
+          },
+          {
+            "text": "31 atoms",
+            "at": [
+              251,
+              105
+            ],
+            "c": 2
+          },
+          {
+            "text": "63",
+            "at": [
+              99,
+              32
+            ]
+          },
+          {
+            "text": "64",
+            "at": [
+              175,
+              32
+            ],
+            "c": 4
+          },
+          {
+            "text": "65",
+            "at": [
+              251,
+              32
+            ]
+          },
+          {
+            "arrow": [
+              [
+                146,
+                8
+              ],
+              [
+                146,
+                47
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "average?",
+            "at": [
+              156,
+              10
+            ],
+            "c": 3,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Two bars on a scale of mass: 69 atoms at 63 and 31 atoms at 65. An arrow between 63 and 64 asks for the average.",
+        "w": 360,
+        "h": 206
+      },
+      "yourTurn": {
+        "after": 3,
+        "problem": {
+          "id": "chem-g9-c8-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.average-mass",
+          "outcome": "o3",
+          "prompt": "Add up both kinds: what do all 100 atoms weigh together, in u?",
+          "answer": {
+            "value": 6362,
+            "unit": "u",
+            "tolerance": 0.02
+          },
+          "check": "69*63+31*65",
+          "hints": [
+            "The light ones: $69 \\times 63 = 4347$.",
+            "The heavy ones: $31 \\times 65 = 2015$.",
+            "$4347 + 2015$.",
+            "6362 u."
+          ],
+          "solution": "$4347 + 2015 = 6362$ u."
+        }
+      }
+    },
+    {
+      "title": "From the average to the share",
+      "situation": "Gallium has two isotopes, with the masses 69 u and 71 u. Its average atomic mass is 69.8 u. What share of its atoms is gallium-71?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "See how far the average has moved from the light isotope towards the heavy one, compared with the whole way."
+        },
+        {
+          "kind": "solve",
+          "text": "The whole way is $71 - 69 = 2$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "The average has moved $69.8 - 69 = 0.8$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "$0.8/2 = 0.40$, so 40%."
+        },
+        {
+          "kind": "check",
+          "text": "$60 \\times 69 + 40 \\times 71 = 6980$, and divided by 100 that is 69.8."
+        }
+      ],
+      "answer": "40% are gallium-71",
+      "commonSlip": "Taking 0.8 itself as the share."
+    },
+    {
+      "title": "How old is the wood?",
+      "situation": "A wooden beam holds 25% of the carbon-14 of living wood. Half of the carbon-14 is gone after 5730 years. How old is the beam?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Count how many times the carbon-14 has been halved."
+        },
+        {
+          "kind": "solve",
+          "text": "After 5730 years 50% is left."
+        },
+        {
+          "kind": "solve",
+          "text": "After another 5730 years half of that is left: 25%."
+        },
+        {
+          "kind": "solve",
+          "text": "$2 \\times 5730 = 11\\,460$ years."
+        },
+        {
+          "kind": "check",
+          "text": "On the graph of carbon-14 against age, 25% lies between 10 000 and 15 000 years."
+        }
+      ],
+      "answer": "About 11 500 years",
+      "commonSlip": "Thinking that the other half would go in the second 5730 years, so that nothing is left."
+    }
+  ],
+  "problems": [
+    {
+      "id": "chem-g9-c8-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.isotopes",
+      "outcome": "o1",
+      "prompt": "Which two atoms are isotopes of each other?",
+      "options": [
+        {
+          "text": "Carbon-14 and nitrogen-14",
+          "feedback": "The same mass number, but different elements: isobars."
+        },
+        {
+          "text": "Carbon-12 and carbon-14",
+          "correct": true,
+          "feedback": "Yes: both have 6 protons."
+        },
+        {
+          "text": "Carbon-12 and boron-11",
+          "feedback": "Different elements, and different masses."
+        },
+        {
+          "text": "Oxygen-16 and the ion O²⁻ of it",
+          "feedback": "The same nucleus. Only the electrons differ: it's an ion."
+        }
+      ],
+      "hints": [
+        "What must be the same in isotopes?",
+        "The number of protons, so the element.",
+        "What must be different?",
+        "The mass number: 12 and 14."
+      ],
+      "solution": "Same element, different mass number: carbon-12 and carbon-14.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c8-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.isotopes",
+      "outcome": "o1",
+      "prompt": "How many neutrons are in the nucleus of uranium-235? Uranium has the atomic number 92.",
+      "answer": {
+        "value": 143,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "235-92",
+      "hints": [
+        "What does 235 count?",
+        "Protons and neutrons together.",
+        "$235 - 92$.",
+        "143."
+      ],
+      "solution": "$235 - 92 = 143$.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c8-p3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.isotopes",
+      "outcome": "o1",
+      "prompt": "The table shows four atoms. Which two are isobars?",
+      "options": [
+        {
+          "text": "1 and 2",
+          "feedback": "Both have 6 protons: they are isotopes."
+        },
+        {
+          "text": "2 and 3",
+          "correct": true,
+          "feedback": "Yes: $6 + 8 = 14$ and $7 + 7 = 14$."
+        },
+        {
+          "text": "3 and 4",
+          "feedback": "Both have 7 protons: they are isotopes."
+        },
+        {
+          "text": "2 and 4",
+          "feedback": "They have the same number of neutrons, but the mass numbers are 14 and 15."
+        }
+      ],
+      "hints": [
+        "What is the same in isobars?",
+        "The mass number.",
+        "Add protons and neutrons for each atom.",
+        "12, 14, 14 and 15. So atoms 2 and 3."
+      ],
+      "solution": "Mass numbers 12, 14, 14, 15: atoms 2 and 3 are isobars.",
+      "day": 1,
+      "table": {
+        "columns": [
+          "Atom",
+          "Protons",
+          "Neutrons"
+        ],
+        "rows": [
+          [
+            "1",
+            "6",
+            "6"
+          ],
+          [
+            "2",
+            "6",
+            "8"
+          ],
+          [
+            "3",
+            "7",
+            "7"
+          ],
+          [
+            "4",
+            "7",
+            "8"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chem-g9-c8-p4",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "chem.isotopes",
+      "outcome": "o2",
+      "prompt": "Four statements about chlorine-35 and chlorine-37. Which one is wrong?",
+      "lines": [
+        "Both have 17 electrons, arranged 2, 8, 7.",
+        "Both have the valency 1.",
+        "Chlorine-37 reacts more strongly with sodium, because it is heavier.",
+        "A litre of pure chlorine-37 gas weighs more than a litre of pure chlorine-35 gas."
+      ],
+      "wrong": 2,
+      "feedback": "Reactions depend on the outer electrons, and those are the same. Only what depends on the mass differs.",
+      "hints": [
+        "What takes part in a reaction?",
+        "The outer electrons.",
+        "Do they differ?",
+        "No. So line 3 can't be right."
+      ],
+      "solution": "Line 3: isotopes have the same electrons and react in the same way.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c8-p5",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.isotopes",
+      "outcome": "o1",
+      "prompt": "The nucleus of tritium, hydrogen-3, has how many times the mass of the nucleus of ordinary hydrogen? Count protons and neutrons as 1 u each.",
+      "answer": {
+        "value": 3,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "3/1",
+      "hints": [
+        "What is in the tritium nucleus?",
+        "One proton and two neutrons: 3 u.",
+        "And in ordinary hydrogen?",
+        "One proton: 1 u. So 3 times."
+      ],
+      "solution": "$3/1 = 3$. In no other element do the isotopes differ so much.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c8-p6",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.isotopes",
+      "outcome": "o1",
+      "prompt": "An atom X is an isobar of calcium-40 and has 22 neutrons. What is the atomic number of X?",
+      "answer": {
+        "value": 18,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "40-22",
+      "hints": [
+        "What does X share with calcium-40?",
+        "The mass number, 40.",
+        "Take away the neutrons.",
+        "$40 - 22 = 18$: argon."
+      ],
+      "solution": "$40 - 22 = 18$: argon.",
+      "day": 1,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c8-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.isotopes",
+      "outcome": "o1",
+      "prompt": "Magnesium has three stable isotopes: 24, 25 and 26. You have one atom of each. How many neutrons do the three have together? Magnesium is number 12.",
+      "answer": {
+        "value": 39,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "24+25+26-3*12",
+      "hints": [
+        "Add up the mass numbers.",
+        "$24 + 25 + 26 = 75$.",
+        "How many of these are protons? $3 \\times 12 = 36$.",
+        "$75 - 36 = 39$."
+      ],
+      "solution": "$75 - 36 = 39$.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c8-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "Of 100 boron atoms 20 have the mass 10 u and 80 the mass 11 u. What is the average atomic mass, in u?",
+      "answer": {
+        "value": 10.8,
+        "unit": "u",
+        "tolerance": 0.02
+      },
+      "check": "(20*10+80*11)/100",
+      "hints": [
+        "Add up the masses of all 100 atoms.",
+        "$20 \\times 10 = 200$ and $80 \\times 11 = 880$.",
+        "$1080/100$.",
+        "10.8 u."
+      ],
+      "solution": "$(200 + 880)/100 = 10.8$ u.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c8-p9",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "A pinch of salt holds more than $10^{20}$ chlorine atoms. How many of them have the mass 35.5 u?",
+      "options": [
+        {
+          "text": "None",
+          "correct": true,
+          "feedback": "Yes: each has 35 or 37. The 35.5 is only their average."
+        },
+        {
+          "text": "Half of them",
+          "feedback": "Half of the atoms would have to have half a neutron.",
+          "misconception": "Every chlorine atom has a mass of 35.5 u."
+        },
+        {
+          "text": "Three quarters",
+          "feedback": "Three quarters have the mass 35."
+        },
+        {
+          "text": "All of them",
+          "feedback": "Then each would have 18.5 neutrons.",
+          "misconception": "Every chlorine atom has a mass of 35.5 u."
+        }
+      ],
+      "hints": [
+        "How many neutrons would such an atom have?",
+        "$35.5 - 17 = 18.5$.",
+        "Is there half a neutron?",
+        "No. So no atom has this mass."
+      ],
+      "solution": "Single atoms have 35 or 37; the 35.5 is an average.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c8-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "Lithium: 8% of the atoms have the mass 6 u, and the rest 7 u. What is the average atomic mass, in u?",
+      "answer": {
+        "value": 6.92,
+        "unit": "u",
+        "tolerance": 0.003
+      },
+      "check": "(8*6+92*7)/100",
+      "hints": [
+        "How many of 100 atoms have the mass 7?",
+        "$100 - 8 = 92$.",
+        "$8 \\times 6 + 92 \\times 7 = 48 + 644$.",
+        "$692/100 = 6.92$ u."
+      ],
+      "solution": "$(48 + 644)/100 = 6.92$ u.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c8-p11",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "Put these mixtures of chlorine in order of their average mass, the lightest first.",
+      "items": [
+        "pure chlorine-35",
+        "3 atoms of chlorine-35 for every atom of chlorine-37",
+        "as many atoms of one as of the other",
+        "1 atom of chlorine-35 for every 3 atoms of chlorine-37",
+        "pure chlorine-37"
+      ],
+      "hints": [
+        "The more heavy atoms, the higher the average.",
+        "Work them out: 35, then?",
+        "35.5, and then 36.",
+        "36.5, and at the end 37."
+      ],
+      "solution": "35, 35.5, 36, 36.5, 37 u.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c8-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "Magnesium has three isotopes. Work out its average atomic mass from the table, in u.",
+      "answer": {
+        "value": 24.32,
+        "unit": "u",
+        "tolerance": 0.002
+      },
+      "check": "(79*24+10*25+11*26)/100",
+      "hints": [
+        "The rule works for three isotopes too.",
+        "$79 \\times 24 = 1896$, $10 \\times 25 = 250$, $11 \\times 26 = 286$.",
+        "Add up: 2432.",
+        "$2432/100 = 24.32$ u."
+      ],
+      "solution": "$(1896 + 250 + 286)/100 = 24.32$ u.",
+      "day": 2,
+      "table": {
+        "columns": [
+          [
+            "Mass",
+            "u"
+          ],
+          [
+            "Share",
+            "%"
+          ]
+        ],
+        "rows": [
+          [
+            "24",
+            "79"
+          ],
+          [
+            "25",
+            "10"
+          ],
+          [
+            "26",
+            "11"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chem-g9-c8-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "Silver has two isotopes, with the masses 107 u and 109 u. Its average atomic mass is 107.96 u. What per cent of the atoms is silver-109?",
+      "answer": {
+        "value": 48,
+        "unit": "%",
+        "tolerance": 0.01
+      },
+      "check": "(107.96-107)/(109-107)*100",
+      "hints": [
+        "How far is it from 107 to 109?",
+        "2 u. And how far has the average moved?",
+        "$107.96 - 107 = 0.96$ u.",
+        "$0.96/2 = 0.48$, so 48%."
+      ],
+      "solution": "$0.96/2 = 48\\%$.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c8-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "Two chlorine atoms make one molecule Cl₂. Three out of four atoms are chlorine-35. What per cent of the molecules have the smallest possible mass, 70 u?",
+      "answer": {
+        "value": 56,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "0.75*0.75*100",
+      "hints": [
+        "Which atoms make 70 u?",
+        "Two of the light kind.",
+        "The first is light in 75% of the cases. And in 75% of these the second is light too.",
+        "$0.75 \\times 0.75 = 0.5625$: about 56%."
+      ],
+      "solution": "$0.75 \\times 0.75 = 0.56$, so 56%.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c8-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "In the model choose copper, and set the share of copper-65 to the one found in nature, 31%. What is the average mass, in u?",
+      "answer": {
+        "value": 63.62,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "(69*63+31*65)/100",
+      "hints": [
+        "Choose copper on the first slider.",
+        "Move the share to 31%.",
+        "Read the third label along the top.",
+        "63.62 u."
+      ],
+      "solution": "63.62 u.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c8-p16",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "Choose bromine. With which share of bromine-81 is the average exactly 80 u?",
+      "answer": {
+        "value": 50,
+        "unit": "%",
+        "tolerance": 0.001
+      },
+      "check": "(80-79)/(81-79)*100",
+      "hints": [
+        "The isotopes are 79 and 81.",
+        "Where is 80?",
+        "Exactly in the middle.",
+        "50%. In nature it is 49%, so bromine's average is very close to 80."
+      ],
+      "solution": "In the middle: 50%.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c8-p17",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "With chlorine, by how much does the average mass grow when the share of chlorine-37 grows by 10%?",
+      "answer": {
+        "value": 0.2,
+        "unit": "u",
+        "tolerance": 0.02
+      },
+      "check": "2*0.10",
+      "hints": [
+        "Read the average at 20% and at 30%.",
+        "35.4 u and 35.6 u.",
+        "Try another place, such as 60% and 70%.",
+        "0.2 u each time: a tenth of the 2 u between the isotopes."
+      ],
+      "solution": "$0.10 \\times 2 = 0.2$ u.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c8-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "Which graph shows the average mass of chlorine against the share of chlorine-37?",
+      "axes": "average mass from 35 to 37 u (up) against share from 0 to 100% (across)",
+      "shapes": [
+        "rising-line",
+        "falling-curve",
+        "flat",
+        "hump"
+      ],
+      "answer": "rising-line",
+      "feedback": "Yes: every per cent more adds the same 0.02 u.",
+      "shapeFeedback": {
+        "falling-curve": "More heavy atoms can't make the average smaller.",
+        "flat": "With heavy atoms only it is 37, and with light ones only 35.",
+        "hump": "The highest value comes at the end, with chlorine-37 alone."
+      },
+      "hints": [
+        "What is the average at 0%? At 100%?",
+        "35 and 37.",
+        "And at 50%?",
+        "36, halfway. So it is a straight line."
+      ],
+      "solution": "Equal steps in the share give equal steps in the average: a straight line.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c8-p19",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "Your body holds about 140 g of potassium. Of this, 0.012% is potassium-40, which is radioactive. Estimate its mass, in grams.",
+      "answer": {
+        "value": 0.0168,
+        "unit": "g",
+        "factor": 1.4
+      },
+      "hints": [
+        "0.012% means 0.012 out of 100.",
+        "$140 \\times 0.012/100$.",
+        "$1.4 \\times 0.012$.",
+        "About 0.017 g. Everybody is a little radioactive, and always has been."
+      ],
+      "solution": "$140 \\times 0.012/100 = 0.017$ g. Anything from 0.012 to 0.024 g is a sensible estimate.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c8-p20",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.isotopes",
+      "outcome": "o2",
+      "prompt": "In the model a magnet bends the path of the ions. Why do the heavy ions end up further out?",
+      "options": [
+        {
+          "text": "Their charge is larger, so they are pulled more",
+          "feedback": "Both kinds have lost one electron. The charge is the same."
+        },
+        {
+          "text": "The same force bends a larger mass less",
+          "correct": true,
+          "feedback": "Yes: that is how a mass spectrometer sorts isotopes."
+        },
+        {
+          "text": "They react with the walls, and are slowed down",
+          "feedback": "Ions of both kinds behave alike in reactions."
+        },
+        {
+          "text": "They have more electrons than the light ones",
+          "feedback": "The number of electrons is the same."
+        }
+      ],
+      "hints": [
+        "Do the two kinds differ in charge?",
+        "No. In what do they differ?",
+        "In their mass.",
+        "The same force turns a heavier thing less."
+      ],
+      "solution": "The force is the same, but the mass is larger, so the path bends less.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c8-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "A factory makes boron with more boron-10 than nature has, for use in nuclear reactors. Its average mass is 10.3 u. Find the share of boron-10, in per cent.",
+      "answer": {
+        "value": 70,
+        "unit": "%",
+        "tolerance": 0.01
+      },
+      "check": "(11-10.3)*100",
+      "hints": [
+        "Choose boron, and move the share until the average is 10.3 u.",
+        "The slider shows the share of the heavy kind, boron-11.",
+        "It stands at 30%.",
+        "So boron-10 is $100 - 30 = 70\\%$."
+      ],
+      "solution": "Boron-11 is 30%, so boron-10 is 70%.",
+      "day": 3,
+      "usesModel": true,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c8-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "Use your own table. Draw the average mass of one chickpea against the share of large ones. By how many milligrams does the average grow for each per cent more?",
+      "answer": {
+        "value": 2.56,
+        "unit": "",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 2
+        }
+      },
+      "hints": [
+        "Draw the best straight line through your points.",
+        "Choose two places far apart on it, such as 0% and 100%.",
+        "Divide the rise by the distance across.",
+        "The slope is {value}. Times 100, it is the difference between a large and a small chickpea, in milligrams."
+      ],
+      "solution": "The slope is {value} mg for each per cent. A straight line: the same rule as for isotopes.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c8-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "A class weighs 100 mixed chickpeas five times, and mixes them anew each time: 25, 26, 25, 24 and 52 g. One reading is a slip. What is the average of the others, in grams?",
+      "answer": {
+        "value": 25,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "(25+26+25+24)/4",
+      "hints": [
+        "Which reading doesn't belong?",
+        "52 g: twice as much as the rest. Perhaps two handfuls.",
+        "Leave it out, and say so. Add the other four.",
+        "$100/4 = 25$ g."
+      ],
+      "solution": "$(25 + 26 + 25 + 24)/4 = 25$ g, without the 52.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "chem-g9-c8-p24",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "Which isotope would a scientist use to find the age of an old wooden boat?",
+      "options": [
+        {
+          "text": "Cobalt-60",
+          "feedback": "It is used against cancer. There is none in wood."
+        },
+        {
+          "text": "Carbon-14",
+          "correct": true,
+          "feedback": "Yes: the tree took it in while it was alive."
+        },
+        {
+          "text": "Uranium-235",
+          "feedback": "That is reactor fuel."
+        },
+        {
+          "text": "Iodine-131",
+          "feedback": "Half of it is gone after 8 days. And wood holds none."
+        }
+      ],
+      "hints": [
+        "What is wood made of?",
+        "Mostly of carbon compounds.",
+        "Which isotope of carbon is radioactive?",
+        "Carbon-14."
+      ],
+      "solution": "Wood holds carbon, and its carbon-14 fades at a known rate.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c8-p25",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "The graph shows how much carbon-14 is left in a dead plant. A piece of charcoal from an old hearth has 73% left. About how old is it, in years?",
+      "answer": {
+        "value": 2600,
+        "unit": "years",
+        "tolerance": 0.12
+      },
+      "check": "5730*0.4540",
+      "hints": [
+        "Find 73% on the upward scale.",
+        "Go across to the curve, and then down.",
+        "It is about halfway between 0 and 5000 years.",
+        "About 2600 years. The charcoal from Keeladi is of this age."
+      ],
+      "solution": "About 2600 years.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 20000,
+          "label": "age (years)",
+          "step": 5000
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "label": "carbon-14 left (%)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                100.0
+              ],
+              [
+                400,
+                95.27647691616833
+              ],
+              [
+                800,
+                90.77607053557156
+              ],
+              [
+                1200,
+                86.48824188922852
+              ],
+              [
+                1600,
+                82.40294981879063
+              ],
+              [
+                2000,
+                78.51062746234183
+              ],
+              [
+                2400,
+                74.80215985089703
+              ],
+              [
+                2800,
+                71.26886256313524
+              ],
+              [
+                3200,
+                67.90246138838128
+              ],
+              [
+                3600,
+                64.69507295021121
+              ],
+              [
+                4000,
+                61.63918624530624
+              ],
+              [
+                4400,
+                58.727645054323204
+              ],
+              [
+                4800,
+                55.953631183591526
+              ],
+              [
+                5200,
+                53.31064849839253
+              ],
+              [
+                5600,
+                50.7925077104306
+              ],
+              [
+                6000,
+                48.393311883871434
+              ],
+              [
+                6400,
+                46.10744262600611
+              ],
+              [
+                6800,
+                43.92954693020227
+              ],
+              [
+                7200,
+                41.8545246403315
+              ],
+              [
+                7600,
+                39.877516507317424
+              ],
+              [
+                8000,
+                37.9938928098355
+              ],
+              [
+                8400,
+                36.19924251251666
+              ],
+              [
+                8800,
+                34.48936293626573
+              ],
+              [
+                9200,
+                32.86024991650473
+              ],
+              [
+                9600,
+                31.30808842629385
+              ],
+              [
+                10000,
+                29.829243642371427
+              ],
+              [
+                10400,
+                28.420252433191624
+              ],
+              [
+                10800,
+                27.07781524902659
+              ],
+              [
+                11200,
+                25.798788395141525
+              ],
+              [
+                11600,
+                24.580176669948123
+              ],
+              [
+                12000,
+                23.419126350896523
+              ],
+              [
+                12400,
+                22.312918511680213
+              ],
+              [
+                12800,
+                21.25896265510445
+              ],
+              [
+                13200,
+                20.254790646707434
+              ],
+              [
+                13600,
+                19.298050934928433
+              ],
+              [
+                14000,
+                18.386503044287494
+              ],
+              [
+                14400,
+                17.518012328681166
+              ],
+              [
+                14800,
+                16.69054497250743
+              ],
+              [
+                15200,
+                15.902163227913737
+              ],
+              [
+                15600,
+                15.151020877014638
+              ],
+              [
+                16000,
+                14.435358908452697
+              ],
+              [
+                16400,
+                13.753501398177981
+              ],
+              [
+                16800,
+                13.103851584799934
+              ],
+              [
+                17200,
+                12.484888130320865
+              ],
+              [
+                17600,
+                11.8951615574946
+              ],
+              [
+                18000,
+                11.33329085546727
+              ],
+              [
+                18400,
+                10.797960245751492
+              ],
+              [
+                18800,
+                10.287916100960452
+              ],
+              [
+                19200,
+                9.801964009086351
+              ],
+              [
+                19600,
+                9.338965976448284
+              ],
+              [
+                20000,
+                8.897837762759565
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          }
+        ],
+        "alt": "The carbon-14 that is left in a dead piece of wood falls with its age: 50 per cent after 5700 years, 25 per cent after 11 500, and about 9 per cent after 20 000.",
+        "w": 350,
+        "h": 230
+      }
+    },
+    {
+      "id": "chem-g9-c8-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.isotopes",
+      "outcome": "o2",
+      "prompt": "The thyroid gland in the neck takes iodine out of the blood. Doctors give a patient a tiny amount of radioactive iodine-131 to see how well the gland works. Why does this work, although ordinary iodine is iodine-127?",
+      "model": "Iodine-131 and iodine-127 are isotopes. Both have 53 protons and 53 electrons, arranged in the same way. So they behave alike in every chemical reaction, and the body can't tell them apart. The gland takes up iodine-131 just as it takes up ordinary iodine. But the nucleus of iodine-131 isn't stable, and sends out radiation. A detector outside the body can measure it, and so it shows how much iodine the gland has taken up. As half of it is gone after about 8 days, it doesn't stay for long.",
+      "rubric": [
+        "Says that both are iodine, with the same number of protons or electrons.",
+        "Says that they behave alike chemically, so the gland takes up both.",
+        "Says that iodine-131 sends out radiation.",
+        "Says that the radiation can be measured from outside."
+      ],
+      "hints": [
+        "In what are the two isotopes the same?",
+        "In their electrons, so in their chemistry.",
+        "In what do they differ?",
+        "The nucleus of iodine-131 sends out radiation, and that can be measured from outside."
+      ],
+      "solution": "The gland treats both alike, but iodine-131 gives itself away by its radiation.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c8-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "Uranium in the ground holds 0.72% uranium-235. How many kilograms of it do you need to get 1 kg of pure uranium-235, if nothing is lost?",
+      "answer": {
+        "value": 139,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "1/0.0072",
+      "hints": [
+        "0.72 kg are in 100 kg.",
+        "So how much holds 1 kg?",
+        "$100/0.72$.",
+        "139 kg. And as isotopes react alike, no chemical method can part them. That is why it is so hard."
+      ],
+      "solution": "$100/0.72 = 139$ kg.",
+      "day": 4,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c8-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "A bone has 12.5% of its carbon-14 left. How old is it, in years? Half of the carbon-14 is gone after 5730 years.",
+      "answer": {
+        "value": 17190,
+        "unit": "years",
+        "tolerance": 0.02
+      },
+      "check": "3*5730",
+      "hints": [
+        "How often must you halve 100% to reach 12.5%?",
+        "50, 25, 12.5.",
+        "Three times.",
+        "$3 \\times 5730 = 17\\,190$ years."
+      ],
+      "solution": "Three halvings: $3 \\times 5730 = 17\\,190$ years.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "chem-g9-c8-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.isotopes",
+      "outcome": "o1",
+      "prompt": "Cobalt has the atomic number 27. How many neutrons are in cobalt-60?",
+      "answer": {
+        "value": 33,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "60-27",
+      "hints": [
+        "The mass number is 60.",
+        "Take away the protons.",
+        "$60 - 27$.",
+        "33."
+      ],
+      "solution": "$60 - 27 = 33$."
+    },
+    {
+      "id": "chem-g9-c8-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.isotopes",
+      "outcome": "o2",
+      "prompt": "Why do the isotopes of an element react in the same way?",
+      "options": [
+        {
+          "text": "They have the same mass",
+          "feedback": "The mass is just what differs."
+        },
+        {
+          "text": "They have the same number of neutrons",
+          "feedback": "The neutrons differ. And they take no part in reactions."
+        },
+        {
+          "text": "They have the same electrons in the same shells",
+          "correct": true,
+          "feedback": "Yes: the outer electrons decide how an atom reacts."
+        },
+        {
+          "text": "They are always mixed in nature",
+          "feedback": "They are, but each of them by itself reacts like the others too."
+        }
+      ],
+      "hints": [
+        "What takes part in a reaction?",
+        "The outer electrons.",
+        "How many electrons has an atom of each isotope?",
+        "As many as protons, so the same number."
+      ],
+      "solution": "The same protons, so the same electrons, and the same chemistry."
+    },
+    {
+      "id": "chem-g9-c8-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "The picture shows 100 atoms of an element. What is its average atomic mass, in u?",
+      "answer": {
+        "value": 20.2,
+        "unit": "u",
+        "tolerance": 0.002
+      },
+      "check": "(90*20+10*22)/100",
+      "hints": [
+        "Read the two bars.",
+        "90 atoms with the mass 20, and 10 with 22.",
+        "$90 \\times 20 + 10 \\times 22 = 1800 + 220$.",
+        "$2020/100 = 20.2$ u. It is neon."
+      ],
+      "solution": "$(1800 + 220)/100 = 20.2$ u.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                40,
+                34
+              ],
+              [
+                310,
+                34
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "box": [
+              90,
+              34,
+              50,
+              108
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              210,
+              34,
+              50,
+              12
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "90 atoms",
+            "at": [
+              115,
+              150
+            ],
+            "c": 1
+          },
+          {
+            "text": "10 atoms",
+            "at": [
+              235,
+              54
+            ],
+            "c": 2
+          },
+          {
+            "text": "mass 20",
+            "at": [
+              115,
+              14
+            ]
+          },
+          {
+            "text": "mass 22",
+            "at": [
+              235,
+              14
+            ]
+          }
+        ],
+        "alt": "Two bars: 90 atoms with the mass 20 and 10 atoms with the mass 22.",
+        "w": 360,
+        "h": 190
+      }
+    },
+    {
+      "id": "chem-g9-c8-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o4",
+      "prompt": "An element has two isotopes, with the masses 113 u and 115 u. Its average mass is 114.9 u. What follows?",
+      "options": [
+        {
+          "text": "Both are equally common",
+          "feedback": "Then the average would be 114.",
+          "misconception": "The average mass lies in the middle between the lightest and the heaviest isotope."
+        },
+        {
+          "text": "Most atoms have the mass 113 u",
+          "feedback": "Then the average would be near 113."
+        },
+        {
+          "text": "Most atoms have the mass 115 u",
+          "correct": true,
+          "feedback": "Yes: the average is very close to 115. The element is indium."
+        },
+        {
+          "text": "Every atom has the mass 114.9 u",
+          "feedback": "Single atoms have 113 or 115.",
+          "misconception": "Every chlorine atom has a mass of 35.5 u."
+        }
+      ],
+      "hints": [
+        "Where between 113 and 115 is 114.9?",
+        "Nearly at 115.",
+        "What pulls the average there?",
+        "Many atoms with 115."
+      ],
+      "solution": "The average lies near the more common isotope."
+    },
+    {
+      "id": "chem-g9-c8-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.average-mass",
+      "outcome": "o3",
+      "prompt": "Why is the atomic mass of chlorine in the table 35.5, although no chlorine atom has this mass?",
+      "model": "Chlorine has two isotopes. Their atoms have 18 or 20 neutrons, so the mass 35 u or 37 u. In nature they are mixed, about three of the light ones for every heavy one. The number in the table is the average over very many atoms, and it comes to 35.5 u. It is nearer to 35 because there are more light atoms.",
+      "rubric": [
+        "Says that chlorine has two isotopes, or two kinds of atoms.",
+        "Gives their masses, 35 and 37.",
+        "Says that they are mixed, with more of the light kind.",
+        "Says that 35.5 is the average."
+      ],
+      "hints": [
+        "Are all chlorine atoms the same?",
+        "No: 35 and 37.",
+        "How are they mixed?",
+        "About three to one. The average of 35, 35, 35 and 37 is 35.5."
+      ],
+      "solution": "Three light atoms for every heavy one: the average of 35, 35, 35 and 37 is 35.5."
+    }
+  ],
+  "prediction": {
+    "control": "share",
+    "setup": "In natural chlorine 24 of 100 atoms are chlorine-37. Somebody sorts chlorine, and makes a mixture with more and more of the heavy kind, up to **74 of 100**.",
+    "explain": "It rises, from 35.48 u to 36.48 u. Each per cent more replaces an atom of 35 u by one of 37 u, so 100 atoms gain 2 u, and the average gains 0.02 u. The arrow moves towards the taller bar, but no single atom changes its mass.",
+    "look": "On the left, ions of both kinds fly past a magnet. The heavy ones are bent less and end up further out, so they can be counted apart. On the right are 100 atoms, sorted by mass, with the average below.",
+    "question": "Raise the share of chlorine-37 from **24%** to **74%**. What happens to the average atomic mass?",
+    "caption": "The average lies nearer to the kind that is more common.",
+    "from": 24,
+    "to": 74,
+    "set": {
+      "pair": 0
+    }
+  },
+  "investigation": {
+    "question": "How does the average mass depend on the mixture?",
+    "independent": "The share of large chickpeas among 100: 0, 25, 50, 75 and 100",
+    "dependent": "The average mass of one chickpea",
+    "controlled": [
+      "Always 100 chickpeas",
+      "The same two bags, one small brown kind (kala chana) and one large white kind (kabuli chana)",
+      "The same scale, set to zero with the empty bowl on it"
+    ],
+    "method": [
+      "Both kinds are chickpeas, as both isotopes of chlorine are chlorine. Count out 100 small ones, and weigh them on a kitchen scale.",
+      "Take out 25, any 25, and put in 25 large ones. Weigh again.",
+      "Go on with 50, 75 and 100 large ones.",
+      "Each time, mix them, weigh three times, and write down the average of the three.",
+      "Work out the average mass of one chickpea in milligrams: the mass of all in grams, times 1000, divided by 100."
+    ],
+    "safety": "Keep dry chickpeas away from small children, who can choke on them, and pick up any that fall: they roll under feet. Wash them before you cook them.",
+    "columns": [
+      {
+        "name": "Share of large ones",
+        "unit": "%"
+      },
+      {
+        "name": "Mass of 100 chickpeas",
+        "unit": "g"
+      },
+      {
+        "name": "Average mass of one",
+        "unit": "mg"
+      }
+    ],
+    "analysis": "Draw the average mass against the share. Is it a straight line? Where does it begin, and where does it end? Is there one chickpea in the half-and-half mixture that has the average mass? Then ask somebody to make a secret mixture. Weigh it, and read from your line how many large ones are in it. That is how chemists find the shares of isotopes from an average.",
+    "sample": [
+      [
+        0,
+        17,
+        170
+      ],
+      [
+        25,
+        24,
+        240
+      ],
+      [
+        50,
+        30,
+        300
+      ],
+      [
+        75,
+        36,
+        360
+      ],
+      [
+        100,
+        43,
+        430
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        176
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              24,
+              80
+            ],
+            [
+              40,
+              36
+            ],
+            [
+              160,
+              36
+            ],
+            [
+              176,
+              80
+            ]
+          ],
+          "c": 4,
+          "w": 4
+        },
+        {
+          "circle": [
+            71.00280472382953,
+            69.78166232384777,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            67.20470312572586,
+            69.01967093169395,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            124.25744982692346,
+            68.6999930347619,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            63.26247973579864,
+            68.59715244448279,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            48.5704998446602,
+            67.48373638298193,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            88.91966355531486,
+            67.45367181070233,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            82.80360864553413,
+            66.82998911350309,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            63.06770106912186,
+            65.59355311445726,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            56.197087906270994,
+            63.871677783385735,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            109.4754142668216,
+            62.952477955769936,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            55.159707838103145,
+            62.32523999466181,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            100.89006773805463,
+            62.23366418606291,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            80.61263045765685,
+            61.97381486175528,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            51.7139788256359,
+            61.944712699640185,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            85.2646161088904,
+            61.18192246190765,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            99.70966419880864,
+            60.892755504228845,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            47.57064168426622,
+            60.124367010353794,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            148.1649952005592,
+            59.11995016797044,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            103.44642336757882,
+            57.254561328019655,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            141.21915593263378,
+            57.094156505343534,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            94.37589173657713,
+            56.86955004111862,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            153.52617207538918,
+            56.705337585861336,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            117.02421220865284,
+            55.937477832082315,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            72.02107581524871,
+            55.00844827759336,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            41.42994132254125,
+            52.9240132101966,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            145.71516225797257,
+            51.42698398597778,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            42.39895674690169,
+            50.93595398608314,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            50.22223216609032,
+            50.43346560815621,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            66.39460356015184,
+            50.34104337994388,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            50.74787481287075,
+            50.08875694673234,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            159.89542469950948,
+            49.44433842911173,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            63.717778601161804,
+            47.904156574973584,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            85.48905050099069,
+            46.9570041093008,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            57.05655748252557,
+            45.67371092761019,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "box": [
+            66,
+            14,
+            68,
+            20
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "30 g",
+          "at": [
+            100,
+            20
+          ],
+          "c": 1
+        },
+        {
+          "text": "100 chickpeas",
+          "at": [
+            100,
+            96
+          ],
+          "c": 4
+        },
+        {
+          "circle": [
+            216,
+            130,
+            8
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "large: kabuli chana",
+          "at": [
+            232,
+            126
+          ],
+          "anchor": "start"
+        },
+        {
+          "circle": [
+            216,
+            104,
+            5
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "small: kala chana",
+          "at": [
+            232,
+            100
+          ],
+          "anchor": "start"
+        },
+        {
+          "text": "always 100 in all",
+          "at": [
+            212,
+            66
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "text": "change the share",
+          "at": [
+            212,
+            46
+          ],
+          "c": 4,
+          "anchor": "start"
+        }
+      ],
+      "alt": "A bowl with large pale and small brown chickpeas on a kitchen scale that shows 30 grams.",
+      "w": 360,
+      "h": 196
+    }
+  },
+  "vocabulary": [
+    [
+      "Isotopes",
+      "Atoms of one element with different numbers of neutrons."
+    ],
+    [
+      "Isobars",
+      "Atoms of different elements with the same mass number."
+    ],
+    [
+      "Average atomic mass",
+      "The mean mass of an element's atoms, as its isotopes are mixed in nature."
+    ],
+    [
+      "Radioactive",
+      "With a nucleus that changes by itself and sends out radiation."
+    ],
+    [
+      "Half-life",
+      "The time after which half of a radioactive isotope is gone."
+    ],
+    [
+      "Deuterium",
+      "Hydrogen with one neutron, also called heavy hydrogen."
+    ]
+  ],
+  "judge": {
+    "situation": "Copper has two isotopes, with the masses 63 u and 65 u. What is its average atomic mass?",
+    "a": "Meera: “64 u. That's the average of 63 and 65.”",
+    "b": "Imran: “Less than 64 u, if there is more copper-63.”",
+    "better": "b",
+    "why": "Imran is right. Meera's rule holds only if both kinds are equally common. In nature 69 of 100 copper atoms are copper-63, so the average lies nearer to 63: 63.6 u. First ask how many of each kind there are, and only then take the average.",
+    "misconception": "The average mass lies in the middle between the lightest and the heaviest isotope."
+  },
+  "puzzle": {
+    "question": "Two glasses of water stand on a table, both cold. You put an ice cube into each. In the first glass the ice floats, as ice always does. In the second it sinks to the bottom like a stone. Nobody has put anything into the water or into the ice. Both ice cubes are pure H₂O: a chemist finds hydrogen and oxygen in both, two to one. What is different about the second ice cube?",
+    "approach": "Its hydrogen is deuterium, with a neutron in every nucleus. This is **heavy water**. A molecule of ordinary water has the mass $2 \\times 1 + 16 = 18$ u, and one of heavy water $2 \\times 2 + 16 = 20$ u. The molecules sit in the ice at the same distances, so the ice is 20/18 times as dense: $0.917 \\times 20/18 = 1.02$ g/cm³. Water has 1.00. So it sinks. The chemistry is the same, and the mass isn't. India makes heavy water in large plants, because many of its nuclear power stations use it to slow down neutrons. There is a little in every glass that you drink: about one hydrogen atom in 6400.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        160
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              12
+            ],
+            [
+              340,
+              12
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "swatch": [
+            62,
+            16,
+            76,
+            92
+          ],
+          "color": "#cfe6f7"
+        },
+        {
+          "line": [
+            [
+              60,
+              134
+            ],
+            [
+              60,
+              14
+            ],
+            [
+              140,
+              14
+            ],
+            [
+              140,
+              134
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "swatch": [
+            212,
+            16,
+            76,
+            92
+          ],
+          "color": "#cfe6f7"
+        },
+        {
+          "line": [
+            [
+              210,
+              134
+            ],
+            [
+              210,
+              14
+            ],
+            [
+              290,
+              14
+            ],
+            [
+              290,
+              134
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "swatch": [
+            85,
+            86,
+            30,
+            26
+          ],
+          "color": "#f4faff"
+        },
+        {
+          "line": [
+            [
+              85,
+              86
+            ],
+            [
+              115,
+              86
+            ],
+            [
+              115,
+              112
+            ],
+            [
+              85,
+              112
+            ],
+            [
+              85,
+              86
+            ]
+          ],
+          "c": 1,
+          "w": 2.4
+        },
+        {
+          "swatch": [
+            235,
+            17,
+            30,
+            26
+          ],
+          "color": "#f4faff"
+        },
+        {
+          "line": [
+            [
+              235,
+              17
+            ],
+            [
+              265,
+              17
+            ],
+            [
+              265,
+              43
+            ],
+            [
+              235,
+              43
+            ],
+            [
+              235,
+              17
+            ]
+          ],
+          "c": 2,
+          "w": 2.4
+        },
+        {
+          "text": "floats",
+          "at": [
+            100,
+            142
+          ],
+          "c": 1
+        },
+        {
+          "text": "sinks",
+          "at": [
+            250,
+            142
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "Two glasses of water, each with an ice cube. In the first the ice floats, in the second it lies on the bottom.",
+      "w": 360,
+      "h": 180
+    }
+  },
+  "talk": {
+    "ask": "How can scientists tell how old a piece of wood from an old house or boat is?",
+    "listen": "Living trees take in a little carbon-14, which is radioactive. After the tree is cut, it fades: half is gone after 5730 years. So the less carbon-14 is left, the older the wood."
+  },
+  "unitSet": {
+    "title": "Unit 2 review: inside the atom",
+    "intro": "Mixed problems from the whole unit: how the parts of the atom were found, shells and valency, light from atoms, and isotopes. Several need ideas from more than one lesson.",
+    "problems": [
+      {
+        "id": "chem-g9-c8-u1",
+        "type": "numeric",
+        "difficulty": 1,
+        "topic": "chem.atomic-number",
+        "outcome": "unit",
+        "prompt": "How many electrons has the ion Al³⁺? Aluminium has the atomic number 13.",
+        "answer": {
+          "value": 10,
+          "unit": "",
+          "tolerance": 0.001
+        },
+        "check": "13-3",
+        "hints": [
+          "The atom has 13 electrons.",
+          "3+ means that three are gone.",
+          "$13 - 3$.",
+          "10, as many as neon."
+        ],
+        "solution": "$13 - 3 = 10$."
+      },
+      {
+        "id": "chem-g9-c8-u2",
+        "type": "choice",
+        "difficulty": 1,
+        "topic": "chem.nucleus",
+        "outcome": "unit",
+        "prompt": "In the gold foil experiment a few alpha particles bounced back. What did that show?",
+        "options": [
+          {
+            "text": "Gold atoms are packed without gaps",
+            "feedback": "Then nearly all would have bounced back."
+          },
+          {
+            "text": "An atom has a tiny, heavy centre with a positive charge",
+            "correct": true,
+            "feedback": "Yes: only a hit on something small and heavy turns them round."
+          },
+          {
+            "text": "Electrons are heavier than alpha particles",
+            "feedback": "An alpha particle is more than 7000 times as heavy as an electron."
+          },
+          {
+            "text": "Atoms are spread-out balls of positive charge",
+            "feedback": "Then none would have bounced back. That was Thomson's idea."
+          }
+        ],
+        "hints": [
+          "What can turn a fast, heavy particle round?",
+          "Something heavier, with a strong charge.",
+          "Why only a few of them?",
+          "It must be tiny. That is the nucleus."
+        ],
+        "solution": "Only a tiny, heavy, positive nucleus explains it."
+      },
+      {
+        "id": "chem-g9-c8-u3",
+        "type": "shells",
+        "difficulty": 2,
+        "topic": "chem.shells",
+        "outcome": "unit",
+        "prompt": "Draw the shell diagram of the sulfide ion, S²⁻. Sulfur is number 16.",
+        "z": 16,
+        "hints": [
+          "The atom has 16 electrons.",
+          "2− means two more.",
+          "18: fill from the inside.",
+          "2, 8, 8."
+        ],
+        "solution": "18 electrons: 2, 8, 8, as in argon.",
+        "charge": -2
+      },
+      {
+        "id": "chem-g9-c8-u4",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "chem.valency",
+        "outcome": "unit",
+        "prompt": "An atom has the mass number 31 and 16 neutrons. What is the valency of the element?",
+        "answer": {
+          "value": 3,
+          "unit": "",
+          "tolerance": 0.001
+        },
+        "check": "8-(31-16-10)",
+        "hints": [
+          "First the protons: $31 - 16 = 15$.",
+          "Arrange 15 electrons: 2, 8, 5.",
+          "Five outer electrons is more than four.",
+          "$8 - 5 = 3$: phosphorus."
+        ],
+        "solution": "15 electrons, 2, 8, 5: valency $8 - 5 = 3$."
+      },
+      {
+        "id": "chem-g9-c8-u5",
+        "type": "order",
+        "difficulty": 2,
+        "topic": "chem.atom-models",
+        "outcome": "unit",
+        "prompt": "Put these steps in the story of the atom in order, the earliest first.",
+        "items": [
+          "Atoms are solid balls that can't be divided (Dalton)",
+          "There are electrons in every atom (Thomson)",
+          "There is a tiny nucleus in the middle (Rutherford)",
+          "The electrons move only on certain shells (Bohr)",
+          "There are neutrons in the nucleus (Chadwick)"
+        ],
+        "hints": [
+          "Which idea needs no parts at all?",
+          "Dalton's, around 1808. Then the first part was found.",
+          "The electron in 1897, the nucleus in 1911, the shells in 1913.",
+          "The neutron has no charge, and was found last, in 1932."
+        ],
+        "solution": "Dalton, Thomson, Rutherford, Bohr, Chadwick."
+      },
+      {
+        "id": "chem-g9-c8-u6",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "chem.levels",
+        "outcome": "unit",
+        "prompt": "In a mercury lamp an electron falls to a level that is 4.88 eV lower. What is the wavelength of the light, in nanometres? Is it visible?",
+        "answer": {
+          "value": 254,
+          "unit": "nm",
+          "tolerance": 0.02
+        },
+        "check": "1240/4.88",
+        "hints": [
+          "Use $\\lambda = 1240/E$.",
+          "$1240/4.88$.",
+          "254 nm. Where does visible light begin?",
+          "At about 380 nm. So it is ultraviolet. Tube lights turn it into white light with a coating inside the glass."
+        ],
+        "solution": "$1240/4.88 = 254$ nm: ultraviolet, not visible."
+      },
+      {
+        "id": "chem-g9-c8-u7",
+        "type": "numeric",
+        "difficulty": 3,
+        "topic": "chem.average-mass",
+        "outcome": "unit",
+        "prompt": "Element number 5 has two kinds of atoms. One in five has 5 neutrons, and the others have 6. What is its average atomic mass, in u?",
+        "answer": {
+          "value": 10.8,
+          "unit": "u",
+          "tolerance": 0.02
+        },
+        "check": "(1*10+4*11)/5",
+        "hints": [
+          "Find the two masses first.",
+          "$5 + 5 = 10$ and $5 + 6 = 11$.",
+          "One of the light kind for every four of the heavy kind: $10 + 4 \\times 11 = 54$.",
+          "$54/5 = 10.8$ u: boron."
+        ],
+        "solution": "$(10 + 4 \\times 11)/5 = 10.8$ u."
+      },
+      {
+        "id": "chem-g9-c8-u8",
+        "type": "explain",
+        "difficulty": 3,
+        "topic": "chem.bohr",
+        "outcome": "unit",
+        "prompt": "Rutherford's model of 1911 had the nucleus right, but two things were still wrong or missing. Name them, and say who put them right and how.",
+        "model": "First, in Rutherford's model an electron could circle at any distance. An electron that circles should lose energy and fall into the nucleus, and glowing gases should show all colours. In fact atoms are stable, and gases show only certain lines. In 1913 Bohr said that electrons can be only on certain shells with fixed energies, where they lose nothing. The lines are jumps between them. Second, the protons alone gave only about half the mass of most atoms. In 1932 Chadwick found the neutron, which has nearly the same mass as the proton but no charge. That explained the missing mass, and also why there are isotopes.",
+        "rubric": [
+          "Names one problem: electrons should fall into the nucleus, or the lines of glowing gases.",
+          "Says that Bohr put it right with fixed shells or energy levels.",
+          "Names a second one: the missing mass.",
+          "Says that Chadwick found the neutron."
+        ],
+        "hints": [
+          "What should happen to an electron that circles?",
+          "It should lose energy. Who solved that?",
+          "Bohr, with fixed shells. And what about the mass?",
+          "Protons gave only half of it. Chadwick found the rest: neutrons."
+        ],
+        "solution": "Bohr's fixed shells explained why atoms last; Chadwick's neutrons explained the missing mass."
+      }
+    ]
+  },
+  "toolkit": {
+    "skill": "Repeat readings and averages",
+    "text": "Take a reading several times, and use the average: small errors up and down cancel out. Before you do, look at the readings. If one is far from all the others, look for the reason, repeat it, and leave it out only if you say so. And remember what an average hides. Two very different mixtures can have the same one, and no single thing has to have it: no chlorine atom weighs 35.5 u, and no family has 2.3 children."
+  },
+  "additional": [
+    {
+      "title": "Relative atomic mass, said exactly",
+      "from": "IGCSE 2.3",
+      "body": "Cambridge calls the average the **relative atomic mass**, $A_r$: the average mass of the isotopes of an element compared to 1/12 of the mass of an atom of carbon-12.\n\n**Compared to** means that you divide one mass by another, so $A_r$ has no unit. For chlorine it is 35.5, and not 35.5 u or 35.5 g. Carbon-12 was chosen as the measure because it is common and easy to weigh against others. By this rule carbon-12 has exactly 12. But the table says 12.01 for carbon, because about 1% of its atoms are carbon-13.",
+      "problems": [
+        {
+          "id": "chem-g9-c8-a1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "chem.average-mass",
+          "outcome": "o3",
+          "prompt": "Of 1000 carbon atoms 989 are carbon-12 and 11 carbon-13. Work out the relative atomic mass of carbon, to two decimal places.",
+          "answer": {
+            "value": 12.01,
+            "unit": "",
+            "tolerance": 0.0005
+          },
+          "check": "(989*12+11*13)/1000",
+          "hints": [
+            "Add up all 1000 atoms.",
+            "$989 \\times 12 = 11\\,868$ and $11 \\times 13 = 143$.",
+            "$12\\,011/1000$.",
+            "12.01."
+          ],
+          "solution": "$12\\,011/1000 = 12.01$."
+        },
+        {
+          "id": "chem-g9-c8-a2",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "chem.average-mass",
+          "outcome": "o3",
+          "prompt": "Why has a relative atomic mass no unit?",
+          "options": [
+            {
+              "text": "Because atoms are too small to weigh",
+              "feedback": "They can be weighed, with a mass spectrometer."
+            },
+            {
+              "text": "Because it is one mass divided by another",
+              "correct": true,
+              "feedback": "Yes: the unit cancels."
+            },
+            {
+              "text": "Because it is always a whole number",
+              "feedback": "Chlorine's is 35.5."
+            },
+            {
+              "text": "Because it is the number of protons",
+              "feedback": "That is the atomic number."
+            }
+          ],
+          "hints": [
+            "What is it compared to?",
+            "1/12 of the mass of a carbon-12 atom.",
+            "What happens when you divide kilograms by kilograms?",
+            "The unit cancels."
+          ],
+          "solution": "A mass divided by a mass has no unit."
+        }
+      ]
+    }
+  ]
+}

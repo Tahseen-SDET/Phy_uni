@@ -192,3 +192,16 @@ pic('chem-g9-a3',
   puzzle=P(140, [gl(0, 340, 16), dict(area=[[0, 16], [0, 140], [340, 140], [340, 16]], color='#4a3d18'), dict(area=[[40, 120], [4, 16], [336, 16], [300, 120]], color='#e2ab2c'), *[z for i, c in enumerate(('#241c10', '#241c10', '#ffd65c')) for z in (dict(area=[[26 + 106 * i, 24], [26 + 106 * i, 40], [44 + 106 * i, 42], [54 + 106 * i, 56], [84 + 106 * i, 56], [96 + 106 * i, 42], [108 + 106 * i, 38], [108 + 106 * i, 24]], color=c), dict(area=[[40 + 106 * i + 9 * math.cos(k * .5), 23 + 9 * math.sin(k * .5)] for k in range(13)], color='#15110a'), dict(area=[[92 + 106 * i + 9 * math.cos(k * .5), 23 + 9 * math.sin(k * .5)] for k in range(13)], color='#15110a'))], *[big(t, 66 + 106 * i, 70, 15) for i, t in enumerate(('red?', 'blue?', 'white?'))]],
       'Three cars under a yellow street lamp. The first two, which are red and blue by day, look black. The third, which is white, looks yellow.'))
 
+# ---------- C8 Isotopes and isobars ----------
+import random as _r
+_r.seed(8)
+_peas = [(40 + 120 * _r.random(), 44 + 26 * _r.random(), i % 3 == 0) for i in range(34)]
+pic('chem-g9-c8',
+  scene=P(170, [box(20, 40, 96, 110, 1), tx('17', 34, 126, 1), big('Cl', 68, 84, 38, 1), tx('35.5', 68, 56, 2), tx('chlorine in the table', 68, 16, 4), ar(124, 96, 166, 96, 4, 2.6), circ(228, 94, 54, 4), tx('17 protons', 228, 98, 2), tx('18.5 neutrons?', 228, 80, 1), tx('half a neutron?', 228, 16, 2), big('?', 310, 84, 38, 2)],
+      'The box of chlorine from a table of the elements, with 17 and 35.5. Beside it a nucleus with 17 protons and 18.5 neutrons, and a question mark.'),
+  setup=P(176, [gl(0, 340, 14), ln([[24, 80], [40, 36], [160, 36], [176, 80]], 4, 4), *[circ(x, y, 8 if b else 5, 4 if b else 2) for x, y, b in sorted(_peas, key=lambda p: -p[1])], box(66, 14, 68, 20, 4), tx('30 g', 100, 20, 1), tx('100 chickpeas', 100, 96, 4), circ(216, 130, 8, 4), tx('large: kabuli chana', 232, 126, None, 'start'), circ(216, 104, 5, 2), tx('small: kala chana', 232, 100, None, 'start'), tx('always 100 in all', 212, 66, 4, 'start'), tx('change the share', 212, 46, 4, 'start')],
+      'A bowl with large pale and small brown chickpeas on a kitchen scale that shows 30 grams.'),
+  exit={'e3': P(170, [ln([[40, 34], [310, 34]], 4, 2.6), box(90, 34, 50, 108, 1), box(210, 34, 50, 12, 2), tx('90 atoms', 115, 150, 1), tx('10 atoms', 235, 54, 2), tx('mass 20', 115, 14), tx('mass 22', 235, 14)], 'Two bars: 90 atoms with the mass 20 and 10 atoms with the mass 22.')},
+  puzzle=P(160, [gl(0, 340, 12), *[z for x in (60, 210) for z in (sw(x + 2, 16, 76, 92, '#cfe6f7'), ln([[x, 134], [x, 14], [x + 80, 14], [x + 80, 134]], 4, 3))], sw(85, 86, 30, 26, '#f4faff'), ln([[85, 86], [115, 86], [115, 112], [85, 112], [85, 86]], 1, 2.4), sw(235, 17, 30, 26, '#f4faff'), ln([[235, 17], [265, 17], [265, 43], [235, 43], [235, 17]], 2, 2.4), tx('floats', 100, 142, 1), tx('sinks', 250, 142, 2)],
+      'Two glasses of water, each with an ice cube. In the first the ice floats, in the second it lies on the bottom.'))
+
