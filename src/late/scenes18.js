@@ -127,7 +127,7 @@ export const jumps = twoPanels('jumps', {
     say(g, 'ENERGY LEVELS OF HYDROGEN', 20, 18, ink, 'left', 14, '900');
     for (let n = 1; n <= 7; n++) { const on = n === j.high || n === j.low; line(g, 90, Y(n), 300, Y(n), on ? ink : '#9fb0ca', on ? 3 : 1.6); say(g, `level ${n}`, 82, Y(n), on ? ink : muted, 'right', 12, on ? '850' : '700'); say(g, `${fmt(levelE(n), n === 1 ? 1 : 2)} eV`, 308, Y(n), on ? ink : muted, 'left', 12, on ? '850' : '700'); }
     line(g, x, Y(from), x, e, c, 5);
-    const mid = (Y(j.low) + Y(j.high)) / 2; if (!p.take && u > 0) wash(g, 0.95, () => wiggle(g, 214 + 90 * clamp((q - 0.5) / 0.5), mid, 74, c)); if (p.take && u < 1) wiggle(g, 110 + 14 * clamp(q / 0.3), mid, 74, c);
+    const mid = (Y(j.low) + Y(j.high)) / 2; if (!p.take && u > 0) wash(g, 0.95, () => wiggle(g, 214 + 8 * clamp((q - 0.5) / 0.5), mid, 74, c)); if (p.take && u < 1) wiggle(g, 110 + 14 * clamp(q / 0.3), mid, 74, c);
     if (u >= 1 || u <= 0) circ(g, x, u >= 1 ? Y(to) : Y(from), 9, EC, '#ffffff'); else circ(g, x, e, 9, EC, '#ffffff');
   },
   b(g, p) {
