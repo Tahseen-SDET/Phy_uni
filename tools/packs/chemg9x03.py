@@ -172,9 +172,9 @@ X3 = pack2("X3", year="chem-g9", sim="partners", covers=["chem.changes", "chem.r
     D(3, E(2, "o4", "To paint a room, a bucket with 10 kg of slaked lime is spread on the walls. It slowly combines with carbon dioxide: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. 74 g of lime take up 44 g of the gas. Estimate how many kilograms of carbon dioxide the walls take from the air.", 6, "kg", 1.35,
       ["What part of 74 is 44?", "A bit more than a half.", "0.6 of 10 kg.", "About 6 kg."],
       "$10 \\times 44/74 \\approx 6$ kg.")),
-    MODEL(N(3, "o3", "Choose decomposition. With how many compounds must you start, and how far must it go, so that there are 9 separate pieces? Give the number of compounds at the start.", 6, "", "6",
-      ["Each compound that breaks up makes one piece more.", "Start with 6 and go to 50%.", "3 have broken up: $3 + 6$.", "9 pieces, from 6 compounds."],
-      "6 compounds, half of them broken up: $3 + 2 \\times 3 = 9$.", tol=0.001), challenge=True),
+    MODEL(N(3, "o3", "Put 6 of each at the start, once in combination and once in decomposition. At one setting of “How far it has gone” both have the same number of separate pieces. How many percent is that?", 50, "%", "3/6*100",
+      ["Combination starts with 12 pieces, and loses one each time.", "Decomposition starts with 6, and gains one each time.", "After three times: $12 - 3 = 9$ and $6 + 3 = 9$.", "3 of 6 have reacted: 50%."],
+      "$12 - 3 = 6 + 3 = 9$ pieces, when 3 of 6 have reacted: 50%.", tol=0.001), challenge=True),
     # ---- Day 4: the investigation ----
     D(4, DATA(2, "o4", "Use your own table. Plot the mass of powder that is left against the mass of baking soda. What share is left? Give a decimal number.", "slope0", 0, 1, 0.634, "",
       ["Draw the best straight line through zero.", "Pick a point far out on it.", "Divide the mass left by the mass at the start.", "The slope is {value}. The equation says $106/168 = 0.63$."],

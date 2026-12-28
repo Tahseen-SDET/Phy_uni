@@ -2872,20 +2872,20 @@
       "difficulty": 3,
       "topic": "chem.reaction-kinds",
       "outcome": "o3",
-      "prompt": "Choose decomposition. With how many compounds must you start, and how far must it go, so that there are 9 separate pieces? Give the number of compounds at the start.",
+      "prompt": "Put 6 of each at the start, once in combination and once in decomposition. At one setting of “How far it has gone” both have the same number of separate pieces. How many percent is that?",
       "answer": {
-        "value": 6,
-        "unit": "",
+        "value": 50,
+        "unit": "%",
         "tolerance": 0.001
       },
-      "check": "6",
+      "check": "3/6*100",
       "hints": [
-        "Each compound that breaks up makes one piece more.",
-        "Start with 6 and go to 50%.",
-        "3 have broken up: $3 + 6$.",
-        "9 pieces, from 6 compounds."
+        "Combination starts with 12 pieces, and loses one each time.",
+        "Decomposition starts with 6, and gains one each time.",
+        "After three times: $12 - 3 = 9$ and $6 + 3 = 9$.",
+        "3 of 6 have reacted: 50%."
       ],
-      "solution": "6 compounds, half of them broken up: $3 + 2 \\times 3 = 9$.",
+      "solution": "$12 - 3 = 6 + 3 = 9$ pieces, when 3 of 6 have reacted: 50%.",
       "day": 3,
       "usesModel": true,
       "challenge": true

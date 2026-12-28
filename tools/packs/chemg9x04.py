@@ -173,7 +173,7 @@ X4 = pack2("X4", year="chem-g9", sim="cupheat", covers=["chem.heat", "chem.energ
       ["Draw the best straight line through zero.", "Pick a point far out on it.", "Divide the degrees by the grams.", "The slope is {value} °C for each gram."],
       "{value} °C for each gram. From tables you would expect about 0.9 in 100 g of water, if no heat came in from outside.", tol=0.08)),
     TOOL(C(2, "o2", "Your cup gets less cold than the tables say. Which is the most likely reason?",
-      [("Baking soda gives out heat after all", "Then it would get warmer."), ("*Heat came in from the room and from the glass", "Yes: a cold cup is warmed by everything around it."), ("The thermometer shows every temperature too high by 2 °C", "Then the start would be too high as well, and the difference would be right."), ("Some of the water has evaporated during the fizzing", "That would cool it even more.")],
+      [("Baking soda gives out heat after all", "Then it would get warmer."), ("*Heat came in from the room and from the cup", "Yes: a cold cup is warmed by everything around it."), ("The thermometer shows every temperature too high by 2 °C", "Then the start would be too high as well, and the difference would be right."), ("Some of the water has evaporated during the fizzing", "That would cool it even more.")],
       ["The cup is colder than the room. What does heat do then?", "It flows in.", "What does that do to the lowest temperature?", "It is reached too early, and is too high."],
       "Heat from outside: the fall looks smaller than it is.")),
     D(4, N(1, "o2", "A reaction in 100 g of water makes it 8.0 °C colder. How many kilojoules has it taken in?", 3.36, "kJ", "4.2*100*8/1000",
