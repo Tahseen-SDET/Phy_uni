@@ -34,6 +34,7 @@ ANSWER = """([sel, right]) => {
   const inst = PU.problems.instance(card.dataset.puProb), p = inst.problem;
   if (p.type === 'numeric' || p.type === 'estimate') { const i = card.querySelector('.pu-num'); let v = p.answer && p.answer.value; if (v === undefined) v = PU.expected(p); i.value = right ? `${v} ${(p.answer && p.answer.unit) || ''}` : '987654 ' + ((p.answer && p.answer.unit) || ''); i.dispatchEvent(new Event('input', { bubbles: true })); }
   else if (p.type === 'choice') { const k = p.options.findIndex(o => right ? o.correct : !o.correct); card.querySelector(`[data-pu-opt="${k}"]`).click(); }
+  else if (p.type === 'shells') { inst.shells = right ? [...PU.problems.shells(p)] : [1]; }
   else if (p.type === 'fbd') { inst.fbd = right ? Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])) : {}; }
   else if (p.type === 'ray') { const a = PU.problems.ray(p); inst.ray = { ...a, img: right ? a.img : [-p.view.left / 2, 0], moved: [0, 1, 'img'] }; }
   else if (p.type === 'vector') { const o = p.origin || [0, 0]; inst.vec = right ? [o[0] + p.answer.x, o[1] + p.answer.y] : [o[0], o[1]]; }
@@ -86,18 +87,18 @@ with sync_playwright() as pw:
 
     # ---------- 4. The subject bar: every page keeps to one subject ----------
     ev("navigate('year')"); wait(150)
-    check(pg.locator('#subjectbar button').count() == 2 and pg.locator('#subjectbar .on').inner_text().strip().endswith('Chemistry') and 'A first taste of chemistry' in text() and '8 lessons of five days each' in text() and 'The other 16 weeks show what will come' in text(), 'the course map shows chemistry, with the subjects above it, and says that it is a trial')
-    check(pg.locator('.pu-unit').count() == 4 and '1 of 40 classes done' in text(), 'its four units are there, and only the written lessons count')
+    check(pg.locator('#subjectbar button').count() == 2 and pg.locator('#subjectbar .on').inner_text().strip().endswith('Chemistry') and 'A first taste of chemistry' in text() and '13 lessons of five days each' in text() and 'The other 11 weeks show what will come' in text(), 'the course map shows chemistry, with the subjects above it, and says that it is a trial')
+    check(pg.locator('.pu-unit').count() == 4 and '1 of 65 classes done' in text(), 'its four units are there, and only the written lessons count')
     pg.click('#subjectbar [data-pu-subject="physics"]'); wait(200)
     check(ev("[state.year, state.week, state.day]") == ['g9', 5, 3] and '9 units, 36 weeks' in text(), 'one tap goes back to physics, at the place left there')
     ev("navigate('atlas')"); wait(400); phys = pg.locator('#puTopicMap .pu-node').count(); check('Pure substances' not in text('#puTopicMap'), "physics' topic map has no chemistry in it")
-    pg.click('#subjectbar [data-pu-subject="chemistry"]'); wait(400); check('Pure substances and mixtures' in text('#puTopicMap') and pg.locator('#puTopicMap .pu-chips .pu-node').count() == 17 and phys > 100, "chemistry's topic map has its own")
-    ev("navigate('exams')"); wait(150); check('Exams come once this subject has more lessons' in text() and 'Unit sets' in text() and pg.locator('[data-pu-testout]').count() == 1 and 'Unit 1: Mixtures and solutions' in text(), 'a trial has no exams yet, and a mixed set only for the unit that is all written')
+    pg.click('#subjectbar [data-pu-subject="chemistry"]'); wait(400); check('Pure substances and mixtures' in text('#puTopicMap') and pg.locator('#puTopicMap .pu-chips .pu-node').count() == 27 and phys > 100, "chemistry's topic map has its own")
+    ev("navigate('exams')"); wait(150); check('Exams come once this subject has more lessons' in text() and 'Unit sets' in text() and pg.locator('[data-pu-testout]').count() == 2 and 'Unit 1: Mixtures and solutions' in text(), 'a trial has no exams yet, and mixed sets only for the units that are all written')
     ev("navigate('grades')"); wait(200); g = text('.pu-report'); check('Solutions, suspensions and colloids' in g and 'How scientists' not in g, "chemistry's report card has chemistry's answers only")
-    ev("navigate('lab')"); wait(400); check(pg.locator('#labSelect option').first.inner_text() == 'Solutions and colloids' and pg.locator('#labSelect option').count() == 12, "the lab opens on chemistry's own animation")
+    ev("navigate('lab')"); wait(400); check(pg.locator('#labSelect option').first.inner_text() == 'Solutions and colloids' and pg.locator('#labSelect option').count() == 18, "the lab opens on chemistry's own animation")
     pg.click('#subjectbar [data-pu-subject="physics"]'); wait(400); check(ev("[...document.querySelectorAll('#labSelect option')].map(o => o.value).includes('solution')") is False, 'and the physics lab does not list it')
     ev("navigate('home')"); wait(150); check(pg.locator('#subjectbar').is_hidden(), 'Today has no subject bar: it shows them all')
-    check('0 / 220' not in text('#progressTop') and '/ 220 days' in text('#progressTop'), 'the top bar counts the days of all subjects there')
+    check('0 / 245' not in text('#progressTop') and '/ 245 days' in text('#progressTop'), 'the top bar counts the days of all subjects there')
 
     # ---------- 5. The parent's page, review and settings ----------
     ev("PU.store.update(d => { const now = Date.now(); d.study.log = { [new Date(now).toLocaleDateString('en-CA')]: { d1: { physics: 1500, chemistry: 2400 } } }; d.study.finished['g9:5:2'] = now; })")
@@ -129,22 +130,23 @@ with sync_playwright() as pw:
     # From one written lesson to the next, past the weeks that are still to come, and to the end of the trial.
     ev("setYear('chem-g9', true); for (let d = 1; d <= 5; d++) state.done['chem-g9:1:' + d] = true; navigate('home')"); wait(250)
     check('Working safely and measuring' in cards().nth(1).inner_text() and 'week 2' in cards().nth(1).inner_text().lower(), 'after C1 the next chemistry class is T1')
-    ev("for (const w of [2, 3, 4, 5, 6, 7]) for (let d = 1; d <= 5; d++) state.done['chem-g9:' + w + ':' + d] = true; navigate('home')"); wait(250)
-    check('Writing chemical formulae' in cards().nth(1).inner_text() and 'week 18' in cards().nth(1).inner_text().lower(), 'after week 7 it is C12, although the weeks between them are not written yet')
-    ev("jump(8, 1, 'class')"); wait(200); check('This week is being written' in text('#view-class') and 'cathode rays' in text('#view-class'), 'a week still to come says what it will cover')
+    ev("for (let w = 2; w <= 12; w++) for (let d = 1; d <= 5; d++) state.done['chem-g9:' + w + ':' + d] = true; navigate('home')"); wait(250)
+    check('Writing chemical formulae' in cards().nth(1).inner_text() and 'week 18' in cards().nth(1).inner_text().lower(), 'after week 12 it is C12, although the weeks between them are not written yet')
+    ev("jump(14, 1, 'class')"); wait(200); check('This week is being written' in text('#view-class') and 'Dalton' in text('#view-class'), 'a week still to come says what it will cover')
     ev("jump(13, 1, 'class')"); wait(200); check('This week is being written' in text('#view-class') and 'left open on purpose' not in text('#view-class'), 'and so does an open week, while the subject is on trial')
     ev("for (let d = 1; d <= 5; d++) state.done['chem-g9:18:' + d] = true; navigate('home')"); wait(250)
-    check("You've finished the trial lessons." in cards().nth(1).inner_text(), 'after the eighth lesson the card says that the trial is finished')
-    # Unit 1 is all written, so its last lesson has the unit's mixed set. Unit 2 isn't, so C5 has none.
+    check("You've finished the trial lessons." in cards().nth(1).inner_text(), 'after the last written lesson the card says that the trial is finished')
+    # Units 1 and 2 are all written, so their last lessons have a mixed set. Unit 3 isn't, so C12 has none.
     ev("jump(6, 5, 'class')"); wait(300); check('Unit 1 review: mixtures and how to part them' in text('#view-class') and pg.locator('.pu-unitset .pu-prob').count() == 8, 'the last lesson of a finished unit has the mixed set')
-    ev("jump(7, 5, 'class')"); wait(200); check(pg.locator('.pu-unitset').count() == 0, 'a unit that is still being written has none')
+    ev("jump(12, 5, 'class')"); wait(300); check('Unit 2 review: inside the atom' in text('#view-class') and pg.locator('.pu-unitset .pu-prob').count() == 8 and pg.locator('.pu-unitset .pu-shells').count() >= 1, 'and so has Unit 2, with a shell diagram in it')
+    ev("jump(18, 5, 'class')"); wait(200); check(pg.locator('.pu-unitset').count() == 0, 'a unit that is still being written has none')
     ev("navigate('exams')"); wait(200); pg.click('[data-pu-testout="1"]'); wait(400)
     n = pg.locator('#view-exams [data-pu-prob]').count(); check('Unit 1 test' in text() and n >= 5 and pg.locator('#view-exams [data-pu-hint]').count() == 0, 'the set can be taken as a test, without hints')
     for i in range(n):
         ev(ANSWER, [ev(f"'[data-pu-prob=\"' + document.querySelectorAll('#view-exams [data-pu-prob]')[{i}].dataset.puProb + '\"]'"), True])
     pg.click('[data-ex-submit]'); wait(300); check("You've tested out of Unit 1" in text() and ev("Object.keys(PU.store.get().course['chem-g9'].tests).length") == 1, 'passing it counts the unit as done, for chemistry only')
     ev("PU.store.update(d => { delete d.course['chem-g9'].tests })"); wait(100)
-    ev("for (const w of [1, 2, 3, 4, 5, 6, 7, 18]) for (let d = 1; d <= 5; d++) delete state.done['chem-g9:' + w + ':' + d]"); wait(100)
+    ev("for (const w of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18]) for (let d = 1; d <= 5; d++) delete state.done['chem-g9:' + w + ':' + d]"); wait(100)
     ctx.close()
 
     # ---------- 8. The hosted site: each subject is its own download ----------

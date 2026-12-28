@@ -53,15 +53,17 @@ export function openPlan(year, week) {
 
 // ---------- a unit's mixed set and test ----------
 // The week that holds a unit's mixed set: its last week that is not Toolkit, open or still being written (as tools/validate.mjs checks).
+// A lesson still to be written. In a trial the open weeks wait too, but they hold no lesson.
+const unwritten = (year, week) => isWaiting(year, week) && (slotOf(year, week) || {}).track !== 'open';
 export function setWeek(year, unit) {
-  if (isTrial(year) && unit.weeks.some(x => isWaiting(year, x.week))) return null;   // in a trial, a unit gets its mixed set and its test once all of it is written
+  if (isTrial(year) && unit.weeks.some(x => unwritten(year, x.week))) return null;   // in a trial, a unit gets its mixed set and its test once all of it is written
   const ws = unit.weeks.filter(x => { const s = slotOf(year, x.week); return s && !['toolkit', 'open'].includes(s.track) && !isWaiting(year, x.week) && !isExtraWeek(year, x.week); });
   return ws.length ? ws[ws.length - 1].week : null;
 }
 export const setPackId = (year, unit) => { const w = setWeek(year, unit), e = w && indexed(year, w); return e ? e.id : null; };
 const testKey = (year, unit) => { const id = setPackId(year, unit); return id && !onMain(year) ? `${boardOf(year)}:${unit.key}` : id; };
 // Everything in the unit is written, so its test can stand for all of it.
-export const canTestOut = (year, unit) => !!setWeek(year, unit) && !unit.weeks.some(x => isWaiting(year, x.week));
+export const canTestOut = (year, unit) => !!setWeek(year, unit) && !unit.weeks.some(x => unwritten(year, x.week));
 const machineMarked = x => x.type !== 'explain' && !(x.answer && x.answer.fromData);
 // The unit's mixed set. CBSE units have one written for them. On another board's path the unit may hold other weeks,
 // so the set keeps the written problems on topics this path has taught, and is made up from the unit's own practice.

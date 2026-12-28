@@ -176,7 +176,7 @@ describe('chemistry', () => {
     const y = yearInfo('chem-g9'), written = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).sort();
     expect(y.units.map(u => u.weeks.length)).toEqual([6, 7, 7, 4]); expect(y.slots.length).toBe(24); expect(y.extras).toEqual([]);
     expect(y.slots.filter(s => s.track === 'open').map(s => s.week)).toEqual([13, 22, 23, 24]);
-    expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-t1', 2, 'T1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c3', 4, 'C3'], ['chem-g9-c4', 5, 'C4'], ['chem-g9-a1', 6, 'A1'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-c12', 18, 'C12']]);
+    expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-t1', 2, 'T1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c3', 4, 'C3'], ['chem-g9-c4', 5, 'C4'], ['chem-g9-a1', 6, 'A1'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-a2', 8, 'A2'], ['chem-g9-c6', 9, 'C6'], ['chem-g9-c7', 10, 'C7'], ['chem-g9-a3', 11, 'A3'], ['chem-g9-c8', 12, 'C8'], ['chem-g9-c12', 18, 'C12']]);
   });
   it('reads femtometres', () => { expect(parseUnit('fm').factor).toBeCloseTo(1e-15, 25); expect(parseUnit('ft').factor).toBeCloseTo(0.3048, 9); });
   it('reads grams per cubic decimetre', () => {

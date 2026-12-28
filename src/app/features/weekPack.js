@@ -275,7 +275,7 @@ function foldBefore(stageEl, anchor) {
   const before = anchor.getBoundingClientRect().top;
   fold.forEach(d => { visit.folded.add(d.dataset.puStage); d.open = false; });
   const shift = anchor.getBoundingClientRect().top - before;
-  if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+  if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });   // the page scrolls smoothly elsewhere; here it must not glide
 }
 function onStageWork(e) {
   if (state.view !== 'class' || !e.target || !e.target.closest) return;

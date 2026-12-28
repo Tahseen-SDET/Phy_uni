@@ -68,7 +68,7 @@ with sync_playwright() as pw:
         pg.click('[data-tool="record"]'); pg.wait_for_timeout(30)
         if pg.locator('.pu-modeltable tbody tr').count() != 1: norow.append(sim)
     pg.evaluate("setYear('g9',true);navigate('lab')"); pg.wait_for_timeout(200)
-    check(len(sims) >= 92 and not lost, f'{len(sims)} animations, each in the lab of its subject {lost}')
+    check(len(sims) >= 98 and not lost, f'{len(sims)} animations, each in the lab of its subject {lost}')
     check(not bad, f'every description, reading and trace holds at the ends of every slider {bad}')
     check(not still, f'slow motion and single steps are offered exactly where the picture moves {still}')
     check(not silent, f'every animation is described in words on the page {silent}')
