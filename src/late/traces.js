@@ -15,6 +15,7 @@ import { grownAt, flownAt } from './scenes16.js';
 import { wickAt, pouredAt, workedAt } from './scenes17.js';
 import { jumpAt } from './scenes18.js';
 import { jumpOf, levelE } from '../app/engine/chem3.js';
+import { cellCurrent, swap, tryTime, wireI } from '../app/engine/chem4.js';
 import { farthest, apart } from '../app/engine/chem2.js';
 import { crystals as crystalsOf } from '../app/engine/chem.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
@@ -91,8 +92,13 @@ export const TRACES = {
   atom: { name: 'Angle that the first shell has turned', unit: '°', f: (p, t) => [22 * t % 360, Math.floor(22 * t / 360)] },
   shells: { name: 'Angle that the first shell has turned', unit: '°', f: (p, t) => [14 * t % 360, Math.floor(14 * t / 360)] },
   jumps: { name: 'Energy of the electron', unit: 'eV', f: (p, t) => { const s = jumpAt(t || 0.001), j = jumpOf(p), up = s.q >= 0.65; return [levelE(p.take === (up ? 1 : 0) ? j.high : j.low), s.run]; }, jumps: true },
+  vessel: { name: 'Bubbles that have risen', unit: 'bubbles', f: (p, t) => [Math.floor(t * 0.5 * 16), 0], jumps: true },
+  saltcell: { name: 'Trips of one charge round the circuit', unit: 'trips', f: (p, t) => [t * (cellCurrent(p) ? 0.05 + Math.min(1, cellCurrent(p) / 200) * 0.25 : 0), 0] },
+  metal: { name: 'Charge that has passed', unit: 'C', f: (p, t) => [wireI(p) * t, 0] },
+  tablet: { name: 'Time on the stopwatch', unit: 's', f: (p, t) => { const u = t / 9, r = Math.floor(u); return [Math.min(1, (u - r) * 1.25) * tryTime(p, Math.round(p.trial)), r]; } },
+  transfer: { name: 'Electrons that have crossed', unit: '', f: (p, t) => { const r = Math.floor(t / 5); return [Math.max(0, Math.min(1, (t / 5 - r) * 2.2 - 0.3)) * swap(p).moved, r]; } },
   isotopes: { name: 'Ions that have reached the end', unit: 'ions', f: (p, t) => [Math.floor(t * 0.22 * 14), 0], jumps: true },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps'];
+export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass'];

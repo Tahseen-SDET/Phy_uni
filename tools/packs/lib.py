@@ -245,6 +245,13 @@ def SHELLS(diff, out, prompt, z, hints, solution, charge=0, shells=None, topic=N
     if right_say: q["feedbackRight"] = right_say
     return q
 
+def DOTS(diff, out, prompt, mol, hints, solution, topic=None, right_say=None):
+    """Dot structure: the learner places the shared pairs and lone pairs of a molecule, given by its formula ("CO2").
+    The molecules it knows are in src/app/engine/lewis.js."""
+    q = dict(type="dots", difficulty=diff, outcome=out, prompt=prompt, mol=mol, hints=hints, solution=solution, _topic=topic)
+    if right_say: q["feedbackRight"] = right_say
+    return q
+
 def FBD(diff, out, prompt, obj, forces, distractors, hints, solution, sizes=(), surface=None, topic=None):
     """Draw a free-body diagram: the learner adds the forces that act on `obj`, with directions and sizes.
     forces: [(id, label, dir, size)], dir one of up, down, left, right, up-left, up-right, down-left, down-right;

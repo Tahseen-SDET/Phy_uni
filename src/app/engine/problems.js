@@ -9,6 +9,7 @@ import { eqWords } from './equation.js';
 import { eqHtml, eqLabel, eqReady, eqResponse, eqShort, eqSolution, mountEquations } from './equationTool.js';
 import { mountRays, rayHtml, rayReady, rayResponse, raySolution } from './rayTool.js';
 import { mountShells, shellAnswerWords, shellHtml, shellReady, shellSolution, shellState } from './shellTool.js';
+import { dotsAnswerWords, dotsHtml, dotsReady, dotsSolution, dotsState, mountDots } from './lewisTool.js';
 import { attemptScore, scheduleReview, seededShuffle } from './mastery.js';
 import { SHAPES, SHAPE_NAME } from './shapes.js';
 import { figureHtml, figureSvg, frame, sig3 } from './figure.js';
@@ -52,7 +53,7 @@ const HINT_WAIT = 60000;
 // Button text with maths: drawn for the eye, and said in words for screen readers, which can't always
 // read drawn maths inside a button.
 const btnText = t => /\$/.test(t || '') ? `<span aria-hidden="true">${rich(t)}</span><span class="sr-only">${esc(speakable(t))}</span>` : rich(t);
-const TYPE_LABEL = { equation: 'Equation', ray: 'Ray diagram', shells: 'Shell diagram', fbd: 'Free-body diagram', numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
+const TYPE_LABEL = { equation: 'Equation', ray: 'Ray diagram', shells: 'Shell diagram', dots: 'Dot structure', fbd: 'Free-body diagram', numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
 
 // A data table in a problem: { columns: [[name, unit], ...], rows: [[...], ...] }.
 export function tableHtml(t) {
@@ -225,6 +226,8 @@ function inputHtml(inst) {
       return eqHtml(inst);
     case 'shells':
       return shellHtml(inst);
+    case 'dots':
+      return dotsHtml(inst);
     case 'order':
       return `<ol class="pu-order">${inst.order.map((ix, pos) => `<li><span>${rich(p.items[ix])}</span><span class="pu-order-btns"><button type="button" class="pf-btn" data-pu-move="${pos}:-1" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>↑</button><button type="button" class="pf-btn" data-pu-move="${pos}:1" aria-label="Move down" ${pos === inst.order.length - 1 ? 'disabled' : ''}>↓</button></span></li>`).join('')}</ol>`;
     case 'spot':
@@ -251,6 +254,7 @@ function answered(inst) {
   if (p.type === 'fbd') return Object.values(inst.fbd || {}).some(f => f && f.dir);
   if (p.type === 'ray') return rayReady(inst);
   if (p.type === 'shells') return shellReady(inst);
+  if (p.type === 'dots') return dotsReady(inst);
   if (p.type === 'equation') return eqReady(inst);
   return true;
 }
@@ -291,6 +295,7 @@ export function answerFacts(p) {
   if (p.type === 'fbd') return 'Forces: ' + fbdWords(p);
   if (p.type === 'ray') return 'Ray diagram: ' + rayWords(p);
   if (p.type === 'shells') return 'Electrons in the shells: ' + shellAnswerWords(p);
+  if (p.type === 'dots') return 'Dot structure: ' + dotsAnswerWords(p);
   if (p.type === 'equation') return 'Correct answer: ' + eqWords(p);
   return '';
 }
@@ -321,6 +326,7 @@ function solutionHtml(p) {
   if (p.type === 'vector') { const o = p.origin || [0, 0]; ans = `<p><strong>Answer:</strong> an arrow ${esc(vecWords(p, [o[0] + p.answer.x, o[1] + p.answer.y]))}</p>`; }
   if (p.type === 'fbd') ans = `<div class="pu-fbd-answer">${fbdSvg(p, Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])))}</div><p><strong>Forces:</strong> ${esc(fbdWords(p))}</p>`;
   if (p.type === 'equation') ans = `<p><strong>Answer:</strong> ${esc(eqWords(p))}</p>${eqSolution(p)}`;
+  if (p.type === 'dots') ans = `${dotsSolution(p)}<p><strong>Answer:</strong> ${esc(dotsAnswerWords(p))}</p>`;
   if (p.type === 'shells') ans = `${shellSolution(p)}<p><strong>Answer:</strong> ${esc(shellAnswerWords(p))}</p>`;
   if (p.type === 'ray') ans = `${raySolution(p)}<p><strong>Answer:</strong> ${esc(rayWords(p))}</p>`;
   if (p.type === 'explain') return `<div class="callout green"><strong>Model answer</strong>${rich(p.model)}</div>`;
@@ -366,6 +372,7 @@ export function responseOf(inst) {
   if (p.type === 'fbd') return JSON.parse(JSON.stringify(inst.fbd || {}));
   if (p.type === 'ray') return rayResponse(inst);
   if (p.type === 'shells') return [...shellState(inst)];
+  if (p.type === 'dots') return JSON.parse(JSON.stringify(dotsState(inst)));
   if (p.type === 'equation') return eqResponse(inst);
   return inst.selected;
 }
@@ -456,6 +463,7 @@ document.addEventListener('keydown', e => {
 });
 mountRays(INST, inst => refresh(inst));
 mountShells(INST, inst => refresh(inst));
+mountDots(INST, inst => refresh(inst));
 mountEquations(INST, inst => refresh(inst));
 // ---------- vector problems: drag the arrow tip, or move it with the arrow keys ----------
 function vecSet(inst, tip) {

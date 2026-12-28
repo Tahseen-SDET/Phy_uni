@@ -3,6 +3,7 @@
 import { checkRay } from './raydiag.js';
 import { checkEquation } from './equation.js';
 import { checkShells } from './shells.js';
+import { checkDots } from './lewis.js';
 import { splitQuantity, parseUnit, sameDims, convert } from './units.js';
 import { tryEvaluate } from './expr.js';
 
@@ -195,6 +196,7 @@ export function check(problem, response) {
     case 'ray': return checkRay(problem, response);
     case 'equation': return checkEquation(problem, response);
     case 'shells': return checkShells(problem, response);
+    case 'dots': return checkDots(problem, response);
     case 'vector': return checkVector(problem, response);
     case 'numeric': return checkNumeric(problem, response);
     case 'estimate': return checkEstimate(problem, response);

@@ -32,6 +32,7 @@ import { migrateLegacySave, validateBackup, cleanBackup, reorderLegacy, G9_ORDER
 import { instance as problemInstance, setTagger } from './engine/problems.js';
 import { rayAnswer } from './engine/raydiag.js';
 import { shellAnswer } from './engine/shells.js';
+import { dotsAnswer } from './engine/lewis.js';
 import { esc } from './core/dom.js';
 import { currentStreak } from './features/badges.js';
 import { figureHtml } from './engine/figure.js';
@@ -85,7 +86,7 @@ const PU = window.PU = {
   savedPath: () => { const b = plan.boardOf(state.year), o = plan.savedOrder(state.year, b); return b === 'cbse' ? undefined : { board: b, order: o || undefined }; },
   savedOff: () => savedOff(),   // the subjects switched off, for the same reason
   g9Order: G9_ORDER,   // the order every save is now written in (legacy persist() and export use it)
-  problems: { instance: problemInstance, ray: rayAnswer, shells: shellAnswer },
+  problems: { instance: problemInstance, ray: rayAnswer, shells: shellAnswer, dots: p => dotsAnswer(p.mol) },
   parts: { esc, rich, toast, content, addReading, openDataset, sig },   // for src/late, which must not carry its own copies
   figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack
   tutor, family, sync, problemSets,

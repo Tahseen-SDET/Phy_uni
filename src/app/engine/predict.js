@@ -1,4 +1,4 @@
-// Locked-in predictions for the 98 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 107 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -6,6 +6,7 @@ import { percent, beam, canHold, dissolved, crystals, turned, closest, beyond, c
 import { trueOf, reading, misread, farthest, patches, rfs, headT, purity, lastOut, gapOf, apart } from './chem2.js';
 import { spotAt, raySpeed, massNumber, netCharge, zValency, zOuter, jumpNm, jumpE, seenLines, averageMass } from './chem3.js';
 import { fillShells } from './shells.js';
+import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, moved, roundCentre, wireI } from './chem4.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
 // Two forces A and B at an angle: the size of their resultant.
@@ -55,6 +56,15 @@ export const MODELS = {
   jumps: { control: 'high', output: 'Wavelength of the light', unit: 'nm', f: jumpNm },
   lamps: { control: 'slit', output: 'Lines that you can tell apart', unit: '', f: seenLines },
   isotopes: { control: 'share', output: 'Average atomic mass', unit: 'u', f: averageMass },
+  vessel: { control: 'done', output: 'Reading of the balance', unit: 'g', f: balance },
+  ratio: { control: 'b', output: 'Mass of the compound', unit: 'g', f: made },
+  share: { control: 'pairs', output: 'Outer electrons round the atom', unit: '', f: around },
+  octet: { control: 'bonds', output: 'Electrons round the middle atom', unit: '', f: roundCentre },
+  saltcell: { control: 'state', output: 'Current', unit: 'mA', f: cellCurrent },
+  transfer: { control: 'taker', output: 'Electrons that change hands', unit: '', f: moved },
+  fmass: { control: 'o', output: 'Mass of the molecule', unit: 'u', f: fmassOf },
+  metal: { control: 'temp', output: 'Current in the wire', unit: 'A', f: wireI },
+  tablet: { control: 'temp', output: 'Average time until the tablet has dissolved', unit: 's', f: meanTime },
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
   graphs: { control: 'a', output: 'Displacement of the cart after 4 s', unit: 'm', f: sEnd },
   shadow: { control: 'distance', output: 'Shadow height on the screen', unit: 'cm', f: p => p.height * 67.5 / p.distance },
@@ -172,6 +182,7 @@ export const OUTPUTS = {
   tube: { speed: O('speed of the rays', 'km/s', p => raySpeed(p) / 1000) },
   atom: { charge: O('charge of the atom', '', netCharge), shells: O('number of shells with electrons', '', p => fillShells(Math.round(p.electrons)).length) },
   shells: { outer: O('electrons in the outer shell', '', zOuter) },
+  fmass: { share: O('share of carbon in the mass', '%', carbonShare) },
   jumps: { energy: O('energy of the jump', 'eV', jumpE) },
   column: { gap: O('clear solvent between green and yellow', 'mL', p => Math.max(0, gapOf(p))) },
   foil: { back: O('number that come back, of a million', '', cameBack), aside: O('number turned by more than 10°, of a million', '', p => beyond(p, 10)), near: O('closest distance to the centre', 'fm', closest) },

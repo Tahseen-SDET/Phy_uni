@@ -709,7 +709,8 @@
             "fbd",
             "ray",
             "equation",
-            "shells"
+            "shells",
+            "dots"
           ]
         },
         "difficulty": {
@@ -1070,6 +1071,10 @@
           "type": "integer",
           "description": "Shell diagram: how many shells are drawn (default 3, or as many as the answer needs)."
         },
+        "mol": {
+          "type": "string",
+          "description": "Dot structure: the molecule, by its formula, such as CO2 (src/app/engine/lewis.js has the list)."
+        },
         "mirror": {
           "enum": [
             "plane",
@@ -1356,6 +1361,20 @@
           "then": {
             "required": [
               "z"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dots"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mol"
             ]
           }
         },

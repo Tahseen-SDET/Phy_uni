@@ -70,6 +70,39 @@ def shells(x, y, counts, label=None, r0=20, dr=12, e=1, c=4, core=2, r=3.6):
     if label: out.append(tx(label, x, y - 5, core))
     return out
 
+# Dot structures for figures: the same molecules and rules as in src/app/engine/lewis.js. Atoms as (symbol, x, y up), links as
+# (atom, atom, shared pairs); each atom's lone pairs follow from its outer electrons.
+OUTER = dict(H=1, Li=1, Be=2, B=3, C=4, N=5, O=6, F=7, Na=1, Mg=2, Al=3, Si=4, P=5, S=6, Cl=7, Ne=8, Ar=8, Xe=8)
+DOTS = {
+    'H2': ([('H', 0, 0), ('H', 1, 0)], [(0, 1, 1)]), 'F2': ([('F', 0, 0), ('F', 1, 0)], [(0, 1, 1)]), 'Cl2': ([('Cl', 0, 0), ('Cl', 1, 0)], [(0, 1, 1)]), 'O2': ([('O', 0, 0), ('O', 1, 0)], [(0, 1, 2)]), 'N2': ([('N', 0, 0), ('N', 1, 0)], [(0, 1, 3)]),
+    'HF': ([('H', 0, 0), ('F', 1, 0)], [(0, 1, 1)]), 'HCl': ([('H', 0, 0), ('Cl', 1, 0)], [(0, 1, 1)]), 'H2O': ([('O', 0, 0), ('H', -.8, -.62), ('H', .8, -.62)], [(0, 1, 1), (0, 2, 1)]), 'NH3': ([('N', 0, 0), ('H', -1, 0), ('H', 1, 0), ('H', 0, -1)], [(0, 1, 1), (0, 2, 1), (0, 3, 1)]),
+    'CH4': ([('C', 0, 0), ('H', 0, 1), ('H', 1, 0), ('H', 0, -1), ('H', -1, 0)], [(0, 1, 1), (0, 2, 1), (0, 3, 1), (0, 4, 1)]), 'CO2': ([('O', -1, 0), ('C', 0, 0), ('O', 1, 0)], [(0, 1, 2), (1, 2, 2)]), 'BF3': ([('B', 0, 0), ('F', 0, 1), ('F', .87, -.5), ('F', -.87, -.5)], [(0, 1, 1), (0, 2, 1), (0, 3, 1)]),
+    'PCl5': ([('P', 0, 0)] + [('Cl', math.cos(math.pi * (.5 + .4 * i)), math.sin(math.pi * (.5 + .4 * i))) for i in range(5)], [(0, i, 1) for i in range(1, 6)]), 'SF6': ([('S', 0, 0)] + [('F', math.cos(math.pi * (.5 + i / 3)), math.sin(math.pi * (.5 + i / 3))) for i in range(6)], [(0, i, 1) for i in range(1, 7)]),
+}
+def lone_dirs(atoms, links, i, n):
+    """n directions (degrees) round atom i, as far as possible from its bonds and from each other."""
+    used = [math.degrees(math.atan2(atoms[o][2] - atoms[i][2], atoms[o][1] - atoms[i][1])) for a, b, _ in links for o in ([b] if a == i else [a] if b == i else [])]
+    gap = lambda a, b: abs((a - b + 540) % 360 - 180); out = []
+    for _ in range(n): out.append(max((90, -90, 180, 0, 45, -45, -135, 135), key=lambda s: (round(min([gap(s, u) for u in used + out] or [180])), 0)))
+    return out
+def dots(x, y, mol, D=52, big_=20, lines=False, lone=True, ends=True, r=3.1):
+    """A molecule as a dot structure, its first atom (or the C of CO2) near (x, y). lines: bonds as lines. ends=False leaves out the
+    lone pairs of the outer atoms, for crowded ones."""
+    atoms, links = DOTS[mol] if isinstance(mol, str) else mol; out = []; at = [(x + a[1] * D, y + a[2] * D) for a in atoms]
+    def pair(px, py, ang): s, c = math.sin(ang) * 4.6, math.cos(ang) * 4.6; return [dot(px - s, py + c, 1, r), dot(px + s, py - c, 1, r)]
+    for a, b, n in links:
+        (ax, ay), (bx, by) = at[a], at[b]; ang = math.atan2(by - ay, bx - ax); mx, my = (ax + bx) / 2, (ay + by) / 2
+        for k in range(n):
+            d = (k - (n - 1) / 2)
+            if lines: o = d * 7; q = D * .2; out.append(ln([[mx - math.cos(ang) * q - math.sin(ang) * o, my - math.sin(ang) * q + math.cos(ang) * o], [mx + math.cos(ang) * q - math.sin(ang) * o, my + math.sin(ang) * q + math.cos(ang) * o]], 1, 2.4))
+            else: out += pair(mx + math.cos(ang) * d * 8.6, my + math.sin(ang) * d * 8.6, ang)
+    for i, (s, _, _) in enumerate(atoms):
+        px, py = at[i]; out.append(big(s, px, py - big_ * .36, big_, None if s != 'H' else None))
+        n = (OUTER[s] - sum(q for a, b, q in links if i in (a, b))) // 2
+        if lone and (ends or i == 0 or sum(i in (a, b) for a, b, _ in links) > 1):
+            for d in lone_dirs(atoms, links, i, n): a = math.radians(d); out += pair(px + math.cos(a) * big_ * .95, py + math.sin(a) * big_ * .95, a)
+    return out
+
 def cap(x0, x1, top, r, c=1, base=0):
     """The curved ground of a round Earth (or a lens-shaped cap): its highest point is `top`, its radius r, and it is cut off at `base`."""
     m = (x0 + x1) / 2; pts = [[x0 + (x1 - x0) * i / 24, top - r + max(0, r * r - (x0 + (x1 - x0) * i / 24 - m) ** 2) ** 0.5] for i in range(25)]
