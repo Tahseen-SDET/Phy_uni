@@ -94,4 +94,4 @@ export const swaps = p => pick(STRIPS, p.strip) < pick(SALTS, p.salt);
 export const gone = p => swaps(p) ? 1 - Math.exp(-p.time / 3) : 0;
 export const lostMg = p => gone(p) * stripOf(p)[3];
 export const newMg = p => gone(p) * stripOf(p)[2] / saltOf(p)[2] * saltOf(p)[3];
-export const swapped = p => gone(p) * stripOf(p)[2];                      // millimoles of electrons
+export const swapped = p => gone(p) * stripOf(p)[2] * 6.022;              // electrons, in units of 10²⁰ (gone is in millimoles, a word for Class 10)

@@ -33,7 +33,7 @@ describe('the animations of reactions and the periodic table', () => {
     for (let strip = 0; strip < 4; strip++) for (let salt = 0; salt < 4; salt++) {
       const p = { strip, salt, time: 6 }; expect(swaps(p)).toBe(RANK.indexOf(stripOf(p)) < RANK.indexOf(saltOf(p)));
       if (!swaps(p)) { expect(newMg(p)).toBe(0); continue; }
-      expect(lostMg(p) / stripOf(p)[3] * stripOf(p)[2]).toBeCloseTo(newMg(p) / saltOf(p)[3] * saltOf(p)[2], 9); expect(swapped(p)).toBeCloseTo(gone(p) * 2, 9);
+      expect(lostMg(p) / stripOf(p)[3] * stripOf(p)[2]).toBeCloseTo(newMg(p) / saltOf(p)[3] * saltOf(p)[2], 9); expect(swapped(p)).toBeCloseTo(gone(p) * 2 * 6.022, 9);
     }
     expect(newMg({ strip: 1, salt: 2, time: 10 })).toBeLessThan(63.5);
   });

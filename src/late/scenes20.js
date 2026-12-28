@@ -171,7 +171,7 @@ export const redox = twoPanels('redox', {
     if (on) {
       rect(g, 14, 36, 260, 72, '#fdeeee', 9); say(g, `${cap1(a[1])} loses electrons:`, 26, 54, RUST, 'left', 13.5, '900'); say(g, `${a[0]} → ${ionOf(a)} + ${a[2]} e⁻`, 26, 76, ink, 'left', 17, '900'); say(g, 'it is oxidised', 26, 97, RUST, 'left', 13, '850');
       rect(g, 14, 118, 260, 72, '#e9f7f0', 9); say(g, `${cap1(b[1])} ions gain electrons:`, 26, 136, GREEN, 'left', 13.5, '900'); say(g, `${ionOf(b)} + ${b[2] > 1 ? b[2] + ' ' : ''}e⁻ → ${b[0]}`, 26, 158, ink, 'left', 17, '900'); say(g, 'they are reduced', 26, 179, GREEN, 'left', 13, '850');
-      say(g, `${fmt(swapped(p), 2)} millimoles of electrons`, 26, 212, ink, 'left', 13, '850'); say(g, 'have changed hands', 26, 230, ink, 'left', 13, '850');
+      say(g, `${fmt(swapped(p), 1)} × 10²⁰ electrons`, 26, 212, ink, 'left', 13, '850'); say(g, 'have changed hands', 26, 230, ink, 'left', 13, '850');
     } else { rect(g, 14, 36, 260, 154, '#f0f3f8', 9); say(g, 'No reaction', 26, 62, ink, 'left', 18, '900'); say(g, `${cap1(b[1])} gives its electrons`, 26, 96, ink, 'left', 13.5, '850'); say(g, a[0] === b[0] ? 'as readily as the strip:' : `more readily than ${a[1]}.`, 26, 116, ink, 'left', 13.5, '850'); say(g, a[0] === b[0] ? 'it is the same metal.' : 'So its ions keep their charge.', 26, 136, ink, 'left', 13.5, '850'); }
     say(g, 'gives electrons', 358, 40, muted, 'center', 12.5, '800'); say(g, 'most readily', 358, 56, muted, 'center', 12.5, '800');
     RANK.forEach((m, i) => { const y = 70 + i * 40, isA = m === a, isB = m === b; rect(g, 306, y, 104, 32, isA && isB ? '#e6e0f7' : isA ? '#f7c9c9' : isB ? '#bfe6d2' : '#edf1f8', 7); say(g, m[1], 358, y + 16, ink, 'center', 14, isA || isB ? '900' : '750'); });

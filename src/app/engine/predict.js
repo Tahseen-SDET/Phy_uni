@@ -192,7 +192,7 @@ export const OUTPUTS = {
   cupheat: { rise: O('change of the temperature', '°C', rise), heat: O('heat that is given out', 'kJ', heatOut) },
   ptable: { outer: O('number of outer electrons', '', p => outer(Math.round(p.z))) },
   family: { boil: O('boiling point', '°C', boilsAt) },
-  redox: { lost: O('mass that the strip has lost', 'mg', lostMg), electrons: O('electrons that have changed hands', 'mmol', swapped) },
+  redox: { lost: O('mass that the strip has lost', 'mg', lostMg), electrons: O('electrons that have changed hands', '× 10²⁰', swapped) },
   fmass: { share: O('share of carbon in the mass', '%', carbonShare) },
   jumps: { energy: O('energy of the jump', 'eV', jumpE) },
   column: { gap: O('clear solvent between green and yellow', 'mL', p => Math.max(0, gapOf(p))) },
