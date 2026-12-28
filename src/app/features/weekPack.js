@@ -110,7 +110,7 @@ function misconceptionsHtml(p) {
 }
 
 function vocabHtml(p) {
-  return `<details class="card pad section study-depth"><summary><strong>Vocabulary: six terms</strong></summary><div class="pu-vocab">${p.vocabulary.map(([t, d]) => `<div class="pu-vcard"><strong>${rich(t)}</strong><p class="small">${rich(d)}</p></div>`).join('')}</div></details>`;
+  return `<details class="card pad section study-depth"><summary><strong>Vocabulary: ${['', 'one term', 'two terms', 'three terms', 'four terms', 'five terms', 'six terms', 'seven terms', 'eight terms'][p.vocabulary.length] || p.vocabulary.length + ' terms'}</strong></summary><div class="pu-vocab">${p.vocabulary.map(([t, d]) => `<div class="pu-vcard"><strong>${rich(t)}</strong><p class="small">${rich(d)}</p></div>`).join('')}</div></details>`;
 }
 
 // Worked examples. Version 2 steps think aloud: each is marked plan, draw, choose, solve or check, and may
