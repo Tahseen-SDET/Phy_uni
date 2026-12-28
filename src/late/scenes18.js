@@ -75,8 +75,8 @@ export const atom = twoPanels('atom', {
     const { P, N, E } = whole(p), A = P + N, q = P - E, share = (NATURAL[P] || {})[A];
     rect(g, 20, 14, 150, 128, tone('#fffbe9', '#2b2a1c'), 12); g.strokeStyle = '#d8c98e'; g.lineWidth = 2; g.strokeRect(20, 14, 150, 128);
     say(g, symbolOf(P), 100, 74, ink, 'center', 52, '900'); g.textAlign = 'right'; say(g, String(A), 66, 42, '#7a5a00', 'right', 20, '900'); say(g, String(P), 66, 104, '#b23a4c', 'right', 20, '900'); if (q) say(g, `${Math.abs(q) > 1 ? Math.abs(q) : ''}${q > 0 ? '+' : '−'}`, 134, 42, '#2a55bd', 'left', 20, '900'); say(g, nameOf(P), 95, 126, ink, 'center', 14, '800');
-    [['Protons', P, 'the atomic number', PC], ['Neutrons', N, '', NC], ['Electrons', E, q ? '' : 'as many as protons', EC]].forEach(([s, v, note, c], i) => { const y = 32 + i * 36; circ(g, 194, y, 7, c, '#ffffff'); say(g, s, 208, y, ink, 'left', 14, '800'); say(g, String(v), 302, y, ink, 'right', 17, '900'); if (note) say(g, note, 312, y, muted, 'left', 12, '750'); });
-    line(g, 184, 124, 420, 124, SLATE, 2); say(g, 'Mass number', 208, 142, ink, 'left', 14, '850'); say(g, `${P} + ${N} = ${A}`, 420, 142, '#7a5a00', 'right', 17, '900');
+    [['Protons', P, 'the atomic number', PC], ['Neutrons', N, '', NC], ['Electrons', E, q ? '' : 'as many as protons', EC]].forEach(([s, v, note, c], i) => { const y = 32 + i * 36; circ(g, 194, y, 7, c, '#ffffff'); say(g, s, 208, y, ink, 'left', 14, '800'); say(g, String(v), 310, y, ink, 'right', 17, '900'); if (note) say(g, note, 318, y, muted, 'left', 12, '750'); });
+    line(g, 184, 124, 420, 124, SLATE, 2); say(g, 'Mass number', 186, 142, ink, 'left', 14, '850'); say(g, `${P} + ${N} = ${A}`, 420, 142, '#7a5a00', 'right', 17, '900');
     say(g, 'Shells:', 20, 178, ink, 'left', 14, '800'); say(g, E ? shellWords(fillShells(E)) : 'no electrons', 80, 178, ink, 'left', 17, '900');
     say(g, 'Charge:', 230, 178, ink, 'left', 14, '800'); say(g, q ? `${q > 0 ? '+' : '−'}${Math.abs(q)}` : '0', 296, 178, q ? '#2a55bd' : '#0b6b52', 'left', 17, '900');
     line(g, 20, 200, 420, 200, '#dfe8f5', 1.5);
