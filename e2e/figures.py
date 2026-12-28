@@ -69,7 +69,7 @@ with sync_playwright() as pw:
       pg.evaluate("setYear('g9')")
       if font: pg.add_style_tag(content=f".pu-fig-svg {{ font-family: {font} !important; }}")
       tag = ' (wide font)' if font else ''
-      weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).concat([...Array(36).keys()].map(i => i + 101), [...Array(24).keys()].map(i => i + 201)).filter(w => w <= 36 || PU.pack('g9', w)).map(w => ['g9', w]).concat(PU.content().weekIndex.filter(e => e.year.includes('-')).map(e => [e.year, e.week]))")
+      weeks = pg.evaluate("[...Array(36).keys()].map(i => i + 1).concat([...Array(36).keys()].map(i => i + 101), [...Array(24).keys()].map(i => i + 201)).filter(w => w <= 36 || PU.pack('g9', w)).map(w => ['g9', w]).concat(SUBJECT_YEARS.flatMap(y => y.slots.filter(s => s.track === 'open').map(s => [y.id, s.week]))).concat(PU.content().weekIndex.filter(e => e.year.includes('-')).map(e => [e.year, e.week]))")
       for y, w in weeks:
           pg.evaluate("y => { if (state.year !== y) setYear(y, true); }", y)
           for d in (1, 2, 3, 4, 5):

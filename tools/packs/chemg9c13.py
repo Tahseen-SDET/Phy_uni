@@ -56,7 +56,7 @@ C13 = pack2("C13", year="chem-g9", sim="fmass", covers=["chem.molecular-mass", "
           "Ionic compounds: the same sum, called formula unit mass.",
           "Brackets multiply everything inside. The dot in a formula means: together with.",
           "Share of an element = its mass in the formula ÷ the whole mass × 100%."],
-  eqs=[("M = \\sum (\\text{number of atoms} \\times \\text{atomic mass})", "Add this up for all elements in the formula. The answer is in u."), ("\\text{share} = \\frac{\\text{mass of the element in the formula}}{M} \\times 100\\%", "The shares of all elements in a compound add up to 100%.")],
+  eqs=[("M = n_1 m_1 + n_2 m_2 + \\dots", "For each element: the number of its atoms, $n$, times its atomic mass, $m$. Add up all of them. The answer is in u."), ("\\text{share} = \\frac{n \\times m}{M} \\times 100\\%", "The mass of the element in the formula, divided by the whole mass. The shares of all elements in a compound add up to 100%.")],
   mis=[(HALF, "A magnesium atom has 24 u and an oxygen atom 16 u. So magnesium has 24 of 40, or 60%."),
        (MOST, "In sugar, C₁₂H₂₂O₁₁, hydrogen has the most atoms and only 6% of the mass, because each one is so light."),
        (MOLNA, "The number is right, but salt has no molecules. It is the formula unit mass.")],
@@ -107,7 +107,7 @@ C13 = pack2("C13", year="chem-g9", sim="fmass", covers=["chem.molecular-mass", "
     ADV(1, N(3, "o1", "Chlorine has two isotopes, with 35 u and 37 u. How many different masses can a molecule Cl₂ have?", 3, "", "3",
       ["Which pairs of atoms are possible?", "35 with 35, 35 with 37, 37 with 37.", "Add each pair.", "70, 72, 74 u: 3 masses."],
       "70, 72 and 74 u: 3.", tol=0.001)),
-    D(1, N(3, "o1", "Cooking gas contains a molecule C$_n$H$_{2n+2}$ with the molecular mass 44 u. What is $n$?", 3, "", "(44-2)/14",
+    D(1, N(3, "o1", "Cooking gas contains a molecule $\\text{C}_n\\text{H}_{2n+2}$ with the molecular mass 44 u. What is $n$?", 3, "", "(44-2)/14",
       ["Write the mass with $n$: $12n + 2n + 2$.", "$14n + 2 = 44$.", "$14n = 42$.", "$n = 3$: propane, C₃H₈."],
       "$14n + 2 = 44$, so $n = 3$.", tol=0.001), ch=True),
     # ---- Day 2: formula unit mass ----

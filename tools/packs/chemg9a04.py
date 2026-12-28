@@ -51,7 +51,7 @@ A4 = pack2("A4", year="chem-g9", sim="octet", covers=["chem.lewis", "chem.octet"
           "Fewer than eight in the middle: turn a neighbour's lone pair into a shared one.",
           "Second row: never more than eight. Be and B: often fewer. Third row and below: 10 or 12 are possible.",
           "An odd number of electrons: one stays single, as in NO and NO₂."],
-  eqs=[("\\text{round an atom} = 2 \\times \\text{shared pairs} + 2 \\times \\text{lone pairs}", "Both electrons of a shared pair count, for each of the two atoms."), ("\\text{pairs} = \\frac{\\text{outer electrons of all atoms}}{2}", "The number of pairs that you have to place. A half left over means a single electron.")],
+  eqs=[("e = 2s + 2p", "The electrons round an atom, $e$, from its shared pairs $s$ and its lone pairs $p$. Both electrons of a shared pair count, for each of the two atoms."), ("\\text{pairs} = \\frac{\\text{outer electrons}}{2}", "Count the outer electrons of all atoms: this is the number of pairs that you have to place. A half left over means a single electron.")],
   mis=[(LAW, "Hydrogen has two, boron in BF₃ six, sulfur in SF₆ twelve, and in NO there is even an odd number. For C, N, O and F the rule is good."),
        (ADDUP, "Only the dots that touch the atom count: its lone pairs, and the pairs it shares. A shared pair counts for both atoms, so the numbers add up to more than the total."),
        (HMID, "It makes one bond only. So it always sits at the edge.")],
