@@ -284,7 +284,7 @@ function checkExtras(where, pk, slot) {
   if (!pk.toolkit) err(where, 'a deeper main-path week needs a Day 4 Toolkit skill (toolkit)');
   else {
     if (!toolkitSkills.includes(pk.toolkit.skill)) err(where, `toolkit skill "${pk.toolkit.skill}" is not one of the skills in content/toolkit.json`);
-    toolkitSeen.push([pk.week, pk.toolkit.skill, where]);
+    toolkitSeen.push([pk.week, pk.toolkit.skill, where, pk.year]);
   }
   const tools = pk.problems.filter(q => q.toolkit);
   if (pk.toolkit && !tools.length) err(where, 'mark at least one Day 4 problem as practising the Toolkit skill (toolkit: true)');
@@ -484,9 +484,9 @@ if (has('content/historic')) {
   }
 }
 
+// The Toolkit skill rotates: the next deeper week practises a different one, in each subject.
+toolkitSeen.sort((a, b) => a[3].localeCompare(b[3]) || a[0] - b[0]).forEach((x, i, all) => { if (i && all[i - 1][3] === x[3] && all[i - 1][1] === x[1] && all[i - 1][0] === x[0] - 1) warn(x[2], `practises the same Toolkit skill as week ${all[i - 1][0]}`); });
 for (const w of warnings) console.log('warning ·', w);
 for (const e of errors) console.log('ERROR   ·', e);
-// The Toolkit skill rotates: the next deeper week practises a different one.
-toolkitSeen.sort((a, b) => a[0] - b[0]).forEach((x, i, all) => { if (i && all[i - 1][1] === x[1] && all[i - 1][0] === x[0] - 1) warn(x[2], `practises the same Toolkit skill as week ${all[i - 1][0]}`); });
 console.log(`Checked ${packCount} week packs, ${allIds.size} problems, ${nodeIds.size} graph nodes: ${errors.length} errors, ${warnings.length} warnings.`);
 process.exit(errors.length ? 1 : 0);

@@ -96,3 +96,37 @@ pic('chem-g9-t1',
   exit={'e3': P(170, scale_up(130, 12, 66, 144, 4, 24, 10, 5, 17), 'Part of a measuring cylinder with the numbers 10 and 20 and five spaces between them. The bottom of the curve is half-way between the third and the fourth mark above 10.')},
   puzzle=P(128, [gl(0, 340, 14), ic('book', 110, 58, 96, 4), ln([[44, 104], [44, 16], [176, 16], [176, 104]], 4, 8), tx('a box lined with lead', 110, 112), tx('notebooks, 1890s', 110, 38, 1), big('130 years', 258, 78, 18, 1), tx('of the 1600 that', 258, 52), tx('take away half', 258, 36)],
     'Old notebooks lie in a box lined with lead. They are 130 years old. Half of the radium on them would be gone after 1600 years.'))
+
+# ---------- C3 Distillation and paper chromatography ----------
+from chemg9c03 import strip, BLUE as B_, PINK as P_, YELLOW as Y_, GREEN as G_
+pic('chem-g9-c3',
+  scene=P(140, [box(10, 30, 188, 96, 4, False), tx('Pay', 22, 104, 4, 'start'), ln([[46, 104], [186, 104]], 4, 1.2), tx('CHEQUE', 104, 40, 4), big('₹1000', 62, 66, 20, 4), ar(100, 74, 122, 74, 2, 2.5), big('₹7000', 158, 66, 20, 2),
+                ic('glasswater', 272, 14, 60), sw(262, 46, 20, 84, '#fffdf4'), ln([[262, 46], [282, 46], [282, 130], [262, 130], [262, 46]], 4, 1.6), dict(circle=[272, 94, 3.6], c=4, fill=True), gl(214, 336, 12), tx('both inks are black', 104, 8), tx('one strip, one glass', 274, -4)],
+    'A cheque on which 1000 rupees has been changed to 7000 with a second black pen. Beside it a strip of paper with a black dot hangs in a glass of water.'),
+  setup=P(176, [gl(0, 340, 14), *[z for i in range(3) for z in (sw(22 + 62 * i, 17, 42, 14, CLEAR_), *strip(34 + 62 * i, 24, 18, 124, [('', [((.86, B_), (.5, P_))[k] for k in range(2)] if i else [])], front=(0, .45, .85)[i], base=.16), ln([[21 + 62 * i, 100], [21 + 62 * i, 16], [65 + 62 * i, 16], [65 + 62 * i, 100]], 4, 2.6), ln([[14 + 62 * i, 150], [72 + 62 * i, 150]], 2, 4))], dict(circle=[43, 44, 3.4], c=4, fill=True),
+                tx('dot 2 cm up,', 270, 142), tx('water 1 cm deep', 270, 126), tx('mark the front', 270, 100, 1), tx('at once', 270, 84, 1), tx('measure to the', 270, 58, 2), tx('middle of a patch', 270, 42, 2)],
+    'Three strips hang in glasses with a little water. On the first is only the dot, above the water. On the second the water has climbed half-way, on the third nearly to the top, and two colours have come apart.'),
+  exit={'e3': P(176, [*strip(60, 24, 60, 144, [('7.5 cm', [(.6, '#cf3b3b')])], front=.75, base=.1), *strip(220, 24, 60, 144, [('11.0 cm', [])], front=.97, base=.1), tx('4.5 cm', 54, 90, 2, 'end'), tx('?', 250, 92, 2)],
+      'Two strips. On the first the water has climbed 7.5 centimetres and a red patch 4.5. On the second the water has climbed 11 centimetres, and the place of the red patch is asked for.')},
+  puzzle=P(138, [ic('sun', 34, 92, 44), dict(area=[[90, 16], [90, 52], [270, 52], [270, 16]], color='#a9d3f3'), ln([[90, 84], [90, 14], [270, 14], [270, 84]], 4, 4), ln([[84, 86], [180, 70], [276, 86]], 2, 4), dict(circle=[180, 80, 7], c=4, fill=True), box(166, 20, 28, 26, 4), sw(168, 21, 24, 12, CLEAR_), dot(180, 60, 1, 3), dot(180, 50, 1, 3), *[ar(116 + 32 * i, 56, 116 + 32 * i, 70, 1, 1.8) for i in (0, 4)], tx('sea water', 124, 30, 1), tx('a sheet, a pebble, a cup', 180, 112)],
+    'A pot of sea water stands in the sun. A sheet is stretched over it with a pebble in the middle. Under the pebble stands an empty cup, into which drops fall.'))
+
+# ---------- C4 Separating what does not dissolve ----------
+from chemg9c04 import funnel, OIL, WATER as W_
+def tube_(x, y, h, w, layers):
+    """A test tube standing at (x, y): layers from the bottom, (part of the height, colour)."""
+    out, at = [], y + 1
+    for part, c in layers: out.append(sw(x - w / 2 + 1, at, w - 2, h * part, c)); at += h * part
+    return out + [ln([[x - w / 2, y + h], [x - w / 2, y + 6], [x - w / 4, y], [x + w / 4, y], [x + w / 2, y + 6], [x + w / 2, y + h]], 4, 2.6)]
+pic('chem-g9-c4',
+  scene=P(150, [dict(ellipse=[150, 78, 30, 52], c=3, fill=False), dict(area=[[150 + 26 * c, 78 + 50 * d] for c, d in ((1, 0), (.87, .5), (.5, .87), (0, 1), (-.5, .87), (-.87, .5), (-1, 0), (-.87, -.5), (-.5, -.87), (0, -1), (.5, -.87), (.87, -.5))], color='#fdfaf0'), dot(150, 84, 4, 3), dot(150, 72, 4, 3),
+                ln([[28, 92], [70, 80], [150, 84], [230, 76], [272, 92]], 4, 1.8), ln([[28, 64], [70, 76], [150, 72], [230, 80], [272, 64]], 4, 1.8), ln([[28, 100], [28, 56]], 2, 8), ln([[272, 100], [272, 56]], 2, 8), ar(18, 78, 0, 78, 1, 3), ar(282, 78, 300, 78, 1, 3), ln([[150, 98], [150, 122]], 2, 6), tx('pull', 14, 112, 1), tx('a disc of paper', 196, 126, 4, 'start'), tx('blood', 158, 106, 2, 'start'), tx('two bits of wood and a string', 150, 6)],
+    'A disc of paper hangs on a string between two bits of wood. When the string is pulled, the disc spins. A thin tube of blood is fixed to it.'),
+  setup=P(170, [gl(0, 340, 24), *[z for i in (0, 1) for z in (sw(41 + 88 * i, 25, 48, 104, ('#c4a283', W_)[i]), *([sw(41 + 88 * i, 25, 48, 52, '#a9784c')] if i else []), ln([[52 + 88 * i, 160], [52 + 88 * i, 150], [40 + 88 * i, 138], [40 + 88 * i, 24], [90 + 88 * i, 24], [90 + 88 * i, 138], [78 + 88 * i, 150], [78 + 88 * i, 160]], 4, 3), sw(80 + 88 * i, 40, 7, 92, '#ffffff'), *[ln([[80 + 88 * i, 126 - 12 * k], [87 + 88 * i, 126 - 12 * k]], 4, 1.3) for k in range(7)])],
+                ar(190, 77, 190, 129, 1, 2), ar(190, 129, 190, 77, 1, 2), tx('clear depth', 198, 98, 1, 'start'), tx('without alum', 65, 6), tx('with alum', 153, 6), ic('clock', 292, 116, 30), tx('every 5 minutes', 280, 148), tx('stir for a minute,', 270, 62), tx('then leave it alone', 270, 46)],
+    'Two bottles of muddy water, each with a strip of marks. Without alum the water is brown all through. With alum the upper part is clear, and its depth is measured every five minutes.'),
+  exit={'e2': P(150, [gl(0, 340, 18), *tube_(110, 20, 112, 36, [(.84, '#d6706c')]), *tube_(230, 20, 112, 36, [(.38, '#b3322f'), (.46, '#f4dc8e')]), tx('standing: 4 hours', 110, 2), tx('spinning: 3 minutes', 230, 2), tx('plasma', 256, 92, 4, 'start'), tx('red cells', 256, 40, 2, 'start'), ar(142, 74, 200, 74, 4, 2.5)],
+      'Two tubes of blood. In the first it is red all through. In the second, after spinning, the red cells lie at the bottom and clear yellow plasma above them.')},
+  puzzle=P(146, [gl(0, 340, 12), sw(49, 14, 62, 74, '#f7f3e6'), ln([[66, 124], [66, 112], [48, 98], [48, 13], [112, 13], [112, 98], [94, 112], [94, 124]], 4, 3), big('?', 80, 42, 30, 2), tx('litres of milk', 80, -4),
+                ar(136, 54, 196, 54, 4, 3), sw(222, 14, 96, 40, '#f6dd7a'), ln([[222, 14], [318, 14], [318, 54], [222, 54], [222, 14]], 4, 2.6), tx('butter', 270, 28), tx('500 g, 82% fat', 270, 66), tx('4% fat', 80, 98, 4)],
+    'A bottle of milk with 4 per cent fat, with a question mark on it, beside a pack of 500 grams of butter with 82 per cent fat.'))
