@@ -4,6 +4,7 @@
 import { twoPanels, axes, fmt } from './frame.js';
 import { say, thermo, C1, C2, C3, C4, C5, BLUE, ORANGE, TEAL, SLATE, PURPLE } from './kit.js';
 import { eqOf, terms, countUp, wrong, smallest, kindOf, reacted, pieces, cupOf, START_T, heatOut, rise, endT, TABLE, elOf, period, columnOf, groupOf, SHOWS, shown, familyOf, memberOf, stateOf, RANK, stripOf, saltOf, swaps, gone, lostMg, newMg, swapped } from '../app/engine/chem5.js';
+import { play } from './scenes9.js';
 import { sub } from '../app/engine/lewis.js';
 import { superscript } from '../app/engine/shells.js';
 
@@ -55,9 +56,9 @@ export const partners = twoPanels('partners', {
   a(g, p, t) {
     head(g, 'IN THE FLASK'); const i0 = Math.round(p.kind), n = Math.round(p.n), r = reacted(p); rect(g, 14, 36, 412, 250, '#f2f7ff', 12);
     for (let i = 0; i < n; i++) {
-      const cx = 14 + 412 * (i % 2 + 0.5) / 2, cy = 78 + 82 * Math.floor(i / 2), list = LOOK[i0][i < r ? 1 : 0], q = 3 * Math.sin(t * 1.3 + i * 2);
+      const cx = 14 + 412 * (i % 2 + 0.5) / 2, cy = 78 + 82 * Math.floor(i / 2), list = LOOK[i0][i < r ? 1 : 0];
       if (i < r) rect(g, cx - 92, cy - 32, 184, 64, '#e2f6ea', 10);
-      list.forEach((s, k) => group(g, s, cx + (list.length > 1 ? (k ? 44 : -44) : 0) + q * (k ? -1 : 1), cy + 3 * Math.cos(t * 1.1 + i + k * 2), 15));
+      list.forEach((s, k) => group(g, s, cx + (list.length > 1 ? (k ? 44 : -44) : 0), cy, 15));
     }
     say(g, r ? 'green: has reacted' : 'nothing has reacted yet', 420, 18, r ? GREEN : muted, 'right', 12.5, '800');
   },
@@ -73,23 +74,26 @@ export const partners = twoPanels('partners', {
 });
 
 // ---------- X4: heat in a cup ----------
+// The heat in the cup: five seconds from the first stir to the end, then a pause.
+export const cupAt = t => play(t || 0.001, 5, 5);
 export const cupheat = twoPanels('cupheat', {
   chips: p => { const d = rise(p); return [[cap1(cupOf(p).name), cupOf(p).short, C1], [`${fmt(p.mass)} g in ${fmt(p.water)} g of water`, `${fmt(p.mass)} g, ${fmt(p.water)} g`, C3], [`From ${START_T} °C to ${fmt(endT(p), 1)} °C`, `${fmt(endT(p), 1)} °C`, d > 0 ? C2 : C1]]; },
   a(g, p, t) {
-    head(g, 'THE CUP'); const d = rise(p), T = endT(p), out = d > 0, lvl = 250 - 130 * p.water / 300, warm = Math.min(1, Math.abs(d) / 40), x0 = 60, x1 = 236;
+    head(g, 'THE CUP'); const d = rise(p), { q } = cupAt(t), T = START_T + d * q, out = d > 0, lvl = 250 - 130 * p.water / 300, warm = q * Math.min(1, Math.abs(d) / 40), x0 = 60, x1 = 236;
     rect(g, x0 + 3, lvl, x1 - x0 - 6, 254 - lvl, out ? `rgb(${Math.round(207 + 40 * warm)},${Math.round(226 - 40 * warm)},${Math.round(245 - 90 * warm)})` : '#bfe0f7', 6);
     path(g, [[x0 - 6, 86], [x0 + 4, 256], [x1 - 4, 256], [x1 + 6, 86]], GLASS, 5); say(g, 'foam cup', 148, 276, muted, 'center', 13, '800');
     for (let i = 0; i < Math.round(p.mass * 6); i++) circ(g, x0 + 14 + rnd(i, 2) * (x1 - x0 - 28), 250 - rnd(i, 5) * Math.min(40, 6 + p.mass * 5), 2.6, Math.round(p.cup) === 0 ? '#b8603a' : '#ffffff', '#8b98ad');
     thermo(g, 200, 226, 170, T, 0, 80); say(g, `${fmt(T, 1)} °C`, 200, 44, ink, 'center', 17, '900');
-    const u = frac(t * 0.5);
+    const u = q < 1 ? frac(t * 0.5) : 0.5;
     for (let i = 0; i < 3; i++) { const y = 130 + i * 44, a = out ? 250 + u * 24 : 296 - u * 24, b = a + (out ? 40 : -40); line(g, a, y, b, y, out ? '#d9572f' : '#2f7fd0', 4); shape(g, b, y, out ? 1 : -1, out ? '#d9572f' : '#2f7fd0'); }
-    say(g, out ? 'heat goes out' : 'heat comes in', 340, 96, out ? '#b8431f' : '#1f5fa8', 'center', 14, '900'); say(g, out ? 'the cup gets hot' : 'the cup gets cold', 360, 262, muted, 'center', 13, '800');
+    say(g, out ? 'heat goes out' : 'heat comes in', 340, 96, out ? '#b8431f' : '#1f5fa8', 'center', 14, '900'); say(g, q < 1 ? (out ? 'the cup gets hot' : 'the cup gets cold') : 'the reaction is over', 360, 262, muted, 'center', 13, '800');
   },
-  b(g, p) {
+  b(g, p, t) {
     const c = cupOf(p), Q = heatOut(p), out = Q > 0, y1 = out ? 118 : 196, dy = 24 + 70 * Math.sqrt(Math.min(1, Math.abs(Q) / 16.5)), y2 = out ? y1 + dy : y1 - dy, top = Math.min(y1, y2) - 100 * c.hump - 14; head(g, 'THE ENERGY OF THE SUBSTANCES');
     line(g, 34, 266, 34, 40, SLATE, 2.5); shapeUp(g, 34, 40); say(g, 'energy', 42, 44, ink, 'left', 13, '850'); line(g, 34, 266, 424, 266, SLATE, 2.5); say(g, 'the reaction goes on →', 420, 282, muted, 'right', 12.5, '800');
     const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40, s = u * u * (3 - 2 * u), h = Math.sin(Math.PI * u); pts.push([150 + 130 * u, y1 + (y2 - y1) * s - (Math.min(y1, y2) - top) * h * h]); }
     line(g, 50, y1, 150, y1, BLUE, 4); path(g, pts, SLATE, 3); line(g, 280, y2, 416, y2, out ? ORANGE : PURPLE, 4);
+    const { q } = cupAt(t), at = [[110, y1], ...pts, [296, y2]], [bx, by] = at[Math.round(q * (at.length - 1))]; circ(g, bx, by - 8, 7, '#f2b33d', SLATE);
     say(g, c.from, 50, y1 + 18, ink, 'left', 12.5, '850'); say(g, c.to, 418, y2 + (out ? 18 : -14), ink, 'right', 12.5, '850');
     line(g, 300, y1, 400, y1, '#9aabc4', 1.5); line(g, 316, y1, 316, y2, out ? '#d9572f' : '#2f7fd0', 4); tip(g, 316, y2, out ? 1 : -1, out ? '#d9572f' : '#2f7fd0');
     say(g, `${fmt(Math.abs(Q), 3 - Math.max(1, String(Math.floor(Math.abs(Q))).length))} kJ ${out ? 'given out' : 'taken in'}`, 328, (y1 + y2) / 2 - (out ? 0 : 2), out ? '#b8431f' : '#1f5fa8', 'left', 13.5, '900');

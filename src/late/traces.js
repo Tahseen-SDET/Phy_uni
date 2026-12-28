@@ -16,7 +16,8 @@ import { wickAt, pouredAt, workedAt } from './scenes17.js';
 import { jumpAt } from './scenes18.js';
 import { jumpOf, levelE } from '../app/engine/chem3.js';
 import { cellCurrent, swap, tryTime, wireI } from '../app/engine/chem4.js';
-import { gone, swaps } from '../app/engine/chem5.js';
+import { gone, swaps, rise, START_T } from '../app/engine/chem5.js';
+import { cupAt } from './scenes20.js';
 import { farthest, apart } from '../app/engine/chem2.js';
 import { crystals as crystalsOf } from '../app/engine/chem.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
@@ -99,8 +100,9 @@ export const TRACES = {
   redox: { name: 'Electrons that have crossed', unit: '', f: (p, t) => [swaps(p) && gone(p) < 0.97 ? Math.floor(t * 0.45 * 4) : 0, 0], jumps: true },
   tablet: { name: 'Time on the stopwatch', unit: 's', f: (p, t) => { const u = t / 9, r = Math.floor(u); return [Math.min(1, (u - r) * 1.25) * tryTime(p, Math.round(p.trial)), r]; } },
   transfer: { name: 'Electrons that have crossed', unit: '', f: (p, t) => { const r = Math.floor(t / 5); return [Math.max(0, Math.min(1, (t / 5 - r) * 2.2 - 0.3)) * swap(p).moved, r]; } },
+  cupheat: { name: 'Temperature in the cup', unit: '°C', f: (p, t) => { const s = cupAt(t); return [START_T + rise(p) * s.q, s.run]; } },
   isotopes: { name: 'Ions that have reached the end', unit: 'ions', f: (p, t) => [Math.floor(t * 0.22 * 14), 0], jumps: true },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'cupheat', 'ptable', 'family'];
+export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
