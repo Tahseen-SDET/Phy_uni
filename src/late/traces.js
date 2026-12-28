@@ -13,6 +13,8 @@ import { moonAt, planetAt, lifeAt, flyAt } from './scenes14.js';
 import { play } from './scenes9.js';
 import { grownAt, flownAt } from './scenes16.js';
 import { wickAt, pouredAt, workedAt } from './scenes17.js';
+import { jumpAt } from './scenes18.js';
+import { jumpOf, levelE } from '../app/engine/chem3.js';
 import { farthest, apart } from '../app/engine/chem2.js';
 import { crystals as crystalsOf } from '../app/engine/chem.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
@@ -85,7 +87,12 @@ export const TRACES = {
   still: { name: 'Drops that have fallen', unit: 'drops', f: (p, t) => [Math.floor(t * 0.9), 0], jumps: true },
   column: { name: 'Solvent poured so far', unit: 'mL', f: (p, t) => { const s = pouredAt(t || 0.001); return [p.poured * s.q, s.run]; } },
   separate: { name: 'Part separated so far', unit: '%', f: (p, t) => { const s = workedAt(t || 0.001); return [apart({ ...p, time: p.time * s.q }), s.run]; } },
+  tube: { name: 'Flights of one particle', unit: 'flights', f: (p, t) => [Math.floor(t * 0.45), 0], jumps: true },
+  atom: { name: 'Angle that the first shell has turned', unit: '°', f: (p, t) => [22 * t % 360, Math.floor(22 * t / 360)] },
+  shells: { name: 'Angle that the first shell has turned', unit: '°', f: (p, t) => [14 * t % 360, Math.floor(14 * t / 360)] },
+  jumps: { name: 'Energy of the electron', unit: 'eV', f: (p, t) => { const s = jumpAt(t || 0.001), j = jumpOf(p), up = s.q >= 0.65; return [levelE(p.take === (up ? 1 : 0) ? j.high : j.low), s.run]; }, jumps: true },
+  isotopes: { name: 'Ions that have reached the end', unit: 'ions', f: (p, t) => [Math.floor(t * 0.22 * 14), 0], jumps: true },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments'];
+export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps'];

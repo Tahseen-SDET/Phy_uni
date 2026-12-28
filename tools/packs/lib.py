@@ -236,6 +236,15 @@ def FORMULA(diff, out, prompt, formula, hints, solution, topic=None):
     """Type the formula of a named substance, such as "Al2(SO4)3"."""
     return dict(type="equation", ask="formula", difficulty=diff, outcome=out, prompt=prompt, formula=formula, hints=hints, solution=solution, _topic=topic)
 
+def SHELLS(diff, out, prompt, z, hints, solution, charge=0, shells=None, topic=None, right_say=None):
+    """Shell diagram: the learner puts the electrons of element z (1 to 20), or of its ion with the given charge, into the shells.
+    shells: how many shells are drawn (default 3, or as many as the answer needs)."""
+    q = dict(type="shells", difficulty=diff, outcome=out, prompt=prompt, z=z, hints=hints, solution=solution, _topic=topic)
+    if charge: q["charge"] = charge
+    if shells: q["shells"] = shells
+    if right_say: q["feedbackRight"] = right_say
+    return q
+
 def FBD(diff, out, prompt, obj, forces, distractors, hints, solution, sizes=(), surface=None, topic=None):
     """Draw a free-body diagram: the learner adds the forces that act on `obj`, with directions and sizes.
     forces: [(id, label, dir, size)], dir one of up, down, left, right, up-left, up-right, down-left, down-right;

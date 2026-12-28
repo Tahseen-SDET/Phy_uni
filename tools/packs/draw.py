@@ -59,6 +59,17 @@ def tick(x, y, t, c=4, h=7): return [ln([[x, y - h], [x, y + h]], c, 2), tx(t, x
 def sw(x, y, w, h, color): return dict(swatch=[x, y, w, h], color=color)
 def wheel(x, y, r=14, c=4): return [circ(x, y, r, c), dot(x, y, c, 3)]
 
+def shells(x, y, counts, label=None, r0=20, dr=12, e=1, c=4, core=2, r=3.6):
+    """An atom as a shell diagram: circles for the shells, dots for the electrons (top, right, bottom, left, then pairs)."""
+    from math import cos, pi, sin
+    out = []
+    for i, n in enumerate(counts):
+        R = r0 + dr * i; out.append(circ(x, y, R, c, False))
+        base = [90, -90][:n] if i == 0 else [a for k, a in enumerate((90, 0, -90, 180)) for a in ([a - 11, a + 11] if n > k + 4 else [a] if n > k else [])]
+        out += [dot(x + R * cos(a * pi / 180), y + R * sin(a * pi / 180), e, r) for a in base]
+    if label: out.append(tx(label, x, y - 5, core))
+    return out
+
 def cap(x0, x1, top, r, c=1, base=0):
     """The curved ground of a round Earth (or a lens-shaped cap): its highest point is `top`, its radius r, and it is cut off at `base`."""
     m = (x0 + x1) / 2; pts = [[x0 + (x1 - x0) * i / 24, top - r + max(0, r * r - (x0 + (x1 - x0) * i / 24 - m) ** 2) ** 0.5] for i in range(25)]

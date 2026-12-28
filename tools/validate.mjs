@@ -1,5 +1,6 @@
 // Content validator: schema + meaning checks for week packs, the prerequisite graph, placement bank and lab data.
 // Usage: node tools/validate.mjs   (exit code 1 on any error)
+import { checkShells, electronsOf, fillShells, shellAnswer, shellCount } from '../src/app/engine/shells.js';
 import { checkRay, rayAnswer, rayImage, rayLines } from '../src/app/engine/raydiag.js';
 import { balance, checkEquation, parseFormula } from '../src/app/engine/equation.js';
 import { EQUATIONS } from '../src/late/eqdata.js';
@@ -143,6 +144,13 @@ function checkProblem(where, p, outcomes, pk) {
     for (const l of rayLines(p)) if (Math.abs(l.y) > Math.min(v.up, v.down) * 0.9) err(where, `ray: ray "${l.ray}" misses the mirror (it arrives ${l.y.toFixed(1)} cm from the axis)`);
     if (!checkRay(p, a).correct) err(where, 'ray: the reference answer is not accepted');
   }
+  if (p.type === 'shells') {
+    // Shell diagrams: an element that the tool knows, an ion with a sensible charge, and a right answer that passes.
+    const e = electronsOf(p);
+    if (!(p.z >= 1 && p.z <= 20) || e < 1 || e > 20) err(where, 'shells: the element has to be one of the first twenty, with 1 to 20 electrons');
+    else if (shellCount(p) < fillShells(e).length || shellCount(p) > 4) err(where, 'shells: too few shells are drawn, or more than four');
+    else if (!checkShells(p, shellAnswer(p)).correct) err(where, 'shells: the reference answer is not accepted');
+  }
   if (p.type === 'equation') {
     // Equations: every formula reads, the numbers given are the smallest that balance, and a right answer passes.
     if (p.ask === 'formula') { if (parseFormula(p.formula || '').error) err(where, `equation: "${p.formula}" is not a formula`); else if (!checkEquation(p, p.formula).correct) err(where, 'equation: the right formula is not accepted'); }
@@ -266,7 +274,7 @@ if (has('content/weeks')) {
       checkFigure(where + ' investigation', pk.investigation.figure); checkFigure(where + ' puzzle', pk.puzzle.figure);
       if (order) {
         // Every class day has something to look at (review of 23 December 2026). Day 3 always has its animation.
-        const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'ray' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
+        const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'ray' || q.type === 'shells' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
         for (const [day, ok] of [["Day 1's opening question", pk.hook.scene], ['Day 1', (pk.chapter || []).some(c => c.figure || c.explore) || pk.picture], ['Day 2', wx], ['Day 4', pk.investigation.figure], ['Day 5', pk.puzzle.figure || pk.exit.some(drawn)]]) if (!ok) err(where, `${day} has no picture (tools/packs/pictures.py)`);
       }
       for (const [i, w] of pk.workedExamples.entries()) { checkFigure(`${where} worked ${i + 1}`, w.figure); for (const st of w.steps) if (typeof st !== 'string') checkFigure(`${where} worked ${i + 1}`, st.figure); }
@@ -333,7 +341,7 @@ function checkV2(where, pk) {
   // The mix (C4): reported against the targets, warned when far off.
   const flat = l => l.flatMap(p => p.type === 'multi' ? p.parts.map(q => ({ ...q, figure: q.figure || p.figure, table: q.table || p.table })) : [p]);
   const all = flat(main), n = all.length;
-  const cat = p => p.type === 'ray' || (p.figure && p.figure.type === 'plot') || p.table || (p.answer && p.answer.fromData) ? 'graphs and data' : p.type === 'numeric' ? (p.difficulty >= 2 ? 'multi-step' : 'one-step') : p.type === 'explain' ? 'explanations' : ['estimate', 'spot', 'order'].includes(p.type) ? 'estimates, spot, order' : 'concept';
+  const cat = p => p.type === 'ray' || p.type === 'shells' || (p.figure && p.figure.type === 'plot') || p.table || (p.answer && p.answer.fromData) ? 'graphs and data' : p.type === 'numeric' ? (p.difficulty >= 2 ? 'multi-step' : 'one-step') : p.type === 'explain' ? 'explanations' : ['estimate', 'spot', 'order'].includes(p.type) ? 'estimates, spot, order' : 'concept';
   const target = { 'one-step': 30, 'multi-step': 20, 'graphs and data': 15, concept: 15, explanations: 10, 'estimates, spot, order': 10 };
   const got = {}; for (const p of all) got[cat(p)] = (got[cat(p)] || 0) + 1;
   if (!pk.focus) for (const [k, t] of Object.entries(target)) { const pc = Math.round(100 * (got[k] || 0) / n); if (Math.abs(pc - t) > 12) warn(where, `mix: ${k} is ${pc}% (target about ${t}%)`); }
