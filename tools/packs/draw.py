@@ -1,5 +1,6 @@
 """Small figure helpers shared by the packs. The first two work in a figure's own units; the rest draw in pixels
 (P: a drawing W wide and H high, y up), which is easiest when a picture is made of drawings of real things (ic)."""
+import math
 from lib import DIAG
 
 def arrow(a, b, label=None, c=1, at=None, dx=None, dy=None, dash=False, side=None, w=None):

@@ -1,0 +1,2983 @@
+{
+  "id": "chem-g9-c13",
+  "year": "chem-g9",
+  "week": 19,
+  "title": "Molecular mass and formula unit mass",
+  "unit": "How atoms join",
+  "code": "C13",
+  "sim": "fmass",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a chemistry teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "chem.molecular-mass",
+    "chem.mass-share"
+  ],
+  "prerequisites": [
+    "chem.formulae",
+    "chem.average-mass",
+    "math.ratio"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can work out the molecular mass of a substance from its formula."
+    },
+    {
+      "id": "o2",
+      "text": "I can work out a formula unit mass, with brackets and crystal water."
+    },
+    {
+      "id": "o3",
+      "text": "I can work out the share of an element in the mass of a compound."
+    },
+    {
+      "id": "o4",
+      "text": "I can use masses and shares to compare substances, or to find an unknown element or number."
+    }
+  ],
+  "hook": {
+    "question": "A farmer buys a 50 kg sack of urea. Her rice wants only one thing in it: nitrogen. On the sack stands a large number, 46. Nobody opened the sack and picked out the nitrogen. And the number is the same on every sack, from every factory in the world. How can they know it so exactly?",
+    "reveal": "From the formula. Urea is CO(NH₂)₂. Give each atom its mass and add up: 12 for carbon, 16 for oxygen, 28 for two nitrogen atoms, 4 for four hydrogen atoms. That makes 60, and 28 of 60 is nitrogen: nearly 47 in a hundred. So 50 kg of urea holds 23 kg of nitrogen, in Pune, in Nairobi and in Lima. The rest is a carrier that the plant hardly needs.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              16
+            ],
+            [
+              340,
+              16
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              46,
+              18
+            ],
+            [
+              38,
+              122
+            ],
+            [
+              52,
+              134
+            ],
+            [
+              128,
+              134
+            ],
+            [
+              142,
+              122
+            ],
+            [
+              134,
+              18
+            ]
+          ],
+          "color": "#eef3fb"
+        },
+        {
+          "line": [
+            [
+              46,
+              18
+            ],
+            [
+              38,
+              122
+            ],
+            [
+              52,
+              134
+            ],
+            [
+              128,
+              134
+            ],
+            [
+              142,
+              122
+            ],
+            [
+              134,
+              18
+            ],
+            [
+              46,
+              18
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "text": "UREA",
+          "at": [
+            90,
+            112
+          ],
+          "c": 1
+        },
+        {
+          "text": "46",
+          "at": [
+            90,
+            68
+          ],
+          "c": 2,
+          "big": 38
+        },
+        {
+          "text": "% nitrogen",
+          "at": [
+            90,
+            50
+          ],
+          "c": 2
+        },
+        {
+          "text": "50 kg",
+          "at": [
+            90,
+            28
+          ],
+          "c": 4
+        },
+        {
+          "icon": "plant",
+          "at": [
+            188,
+            18
+          ],
+          "w": 44,
+          "c": 1
+        },
+        {
+          "icon": "plant",
+          "at": [
+            224,
+            18
+          ],
+          "w": 44,
+          "c": 2
+        },
+        {
+          "icon": "plant",
+          "at": [
+            260,
+            18
+          ],
+          "w": 44,
+          "c": 1
+        },
+        {
+          "icon": "plant",
+          "at": [
+            296,
+            18
+          ],
+          "w": 44,
+          "c": 2
+        },
+        {
+          "text": "how can they know?",
+          "at": [
+            240,
+            126
+          ],
+          "c": 4
+        },
+        {
+          "text": "?",
+          "at": [
+            240,
+            88
+          ],
+          "c": 2,
+          "big": 30
+        }
+      ],
+      "alt": "A sack of urea, 50 kg, with a large 46 per cent nitrogen printed on it. Beside it stand rice plants and a question mark.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "coreIdea": "Atoms are weighed in **u**, one twelfth of the mass of a carbon-12 atom. The **molecular mass** is the sum of the masses of all atoms in a molecule. For ionic compounds the same sum is called the **formula unit mass**, because there are no molecules. Divide the mass of one element by the whole sum, and you get its **share by mass**. The share depends on two things: how many atoms of the element there are, and how heavy each of them is.",
+  "explanation": [
+    "1 u is 1/12 of the mass of a carbon-12 atom.",
+    "Molecular mass: count each kind of atom, multiply by its atomic mass, add.",
+    "Ionic compounds: the same sum, called formula unit mass.",
+    "Brackets multiply everything inside. The dot in a formula means: together with.",
+    "Share of an element = its mass in the formula ÷ the whole mass × 100%."
+  ],
+  "keyEquations": [
+    {
+      "tex": "M = \\sum (\\text{number of atoms} \\times \\text{atomic mass})",
+      "meaning": "Add this up for all elements in the formula. The answer is in u."
+    },
+    {
+      "tex": "\\text{share} = \\frac{\\text{mass of the element in the formula}}{M} \\times 100\\%",
+      "meaning": "The shares of all elements in a compound add up to 100%."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Magnesium oxide, MgO, has one atom of each, so half of its mass is magnesium.",
+      "whyWrong": "A magnesium atom has 24 u and an oxygen atom 16 u. So magnesium has 24 of 40, or 60%."
+    },
+    {
+      "id": "m2",
+      "claim": "The element with the most atoms has the largest share of the mass.",
+      "whyWrong": "In sugar, C₁₂H₂₂O₁₁, hydrogen has the most atoms and only 6% of the mass, because each one is so light."
+    },
+    {
+      "id": "m3",
+      "claim": "The molecular mass of table salt is 58.5 u.",
+      "whyWrong": "The number is right, but salt has no molecules. It is the formula unit mass."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "A small unit for small things",
+      "text": "A hydrogen atom has a mass of $1.7 \\times 10^{-24}$ g. Nobody wants to add up such numbers. So chemists use a unit that fits: the **unified mass**, u. It is 1/12 of the mass of a carbon-12 atom. In this unit hydrogen has 1, carbon 12, oxygen 16. You don't have to learn them. They stand in every periodic table, and most are close to whole numbers. Chlorine, with its two isotopes, has 35.5.\n\nWhy carbon-12, and not hydrogen? It is common, solid, and easy to weigh against others. So all countries agreed on it in 1961. Before that chemists and physicists had used two slightly different units, and got into each other's way.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          178
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                40,
+                92
+              ],
+              [
+                300,
+                92
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                170,
+                92
+              ],
+              [
+                170,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "line": [
+              [
+                120,
+                24
+              ],
+              [
+                220,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "circle": [
+              170,
+              92,
+              5
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                84,
+                92
+              ],
+              [
+                84,
+                104
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                256,
+                92
+              ],
+              [
+                256,
+                104
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                48,
+                104
+              ],
+              [
+                120,
+                104
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                216,
+                104
+              ],
+              [
+                296,
+                104
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "circle": [
+              84,
+              130,
+              24
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "C-12",
+            "at": [
+              84,
+              126
+            ]
+          },
+          {
+            "box": [
+              222,
+              106,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              234,
+              106,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              246,
+              106,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              258,
+              106,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              270,
+              106,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              282,
+              106,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              222,
+              119,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              234,
+              119,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              246,
+              119,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              258,
+              119,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              270,
+              119,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              282,
+              119,
+              10,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "one carbon-12 atom",
+            "at": [
+              84,
+              164
+            ],
+            "c": 1
+          },
+          {
+            "text": "12 units of 1 u",
+            "at": [
+              256,
+              150
+            ],
+            "c": 2
+          },
+          {
+            "text": "the balance is level",
+            "at": [
+              170,
+              4
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "A beam balance. On the left one carbon-12 atom, on the right twelve small blocks of 1 u. The beam is level.",
+        "w": 360,
+        "h": 198
+      }
+    },
+    {
+      "heading": "Add up the atoms",
+      "text": "A molecule weighs as much as its atoms together. Water, H₂O: $2 \\times 1 + 16 = 18$ u. Sulfuric acid, H₂SO₄: $2 \\times 1 + 32 + 4 \\times 16 = 98$ u. This is the **molecular mass**. Do it in three steps: count each kind of atom, multiply by its mass, add.\n\nA long formula often names an element twice. In CH₃COOH there are two carbon atoms, two oxygen atoms and four hydrogen atoms. So collect first, and then multiply.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              40,
+              72,
+              72
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "O 16",
+            "at": [
+              56.0,
+              72.0
+            ]
+          },
+          {
+            "box": [
+              100,
+              40,
+              20,
+              20
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              110.0,
+              46.0
+            ]
+          },
+          {
+            "box": [
+              126,
+              40,
+              20,
+              20
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              136.0,
+              46.0
+            ]
+          },
+          {
+            "text": "1",
+            "at": [
+              110,
+              26
+            ],
+            "c": 2
+          },
+          {
+            "text": "1",
+            "at": [
+              136,
+              26
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                160,
+                66
+              ],
+              [
+                196,
+                66
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "text": "18 u",
+            "at": [
+              246,
+              56
+            ],
+            "c": 3,
+            "big": 26
+          },
+          {
+            "text": "H₂O",
+            "at": [
+              74,
+              126
+            ]
+          },
+          {
+            "text": "16 + 1 + 1",
+            "at": [
+              246,
+              30
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Blocks for the atoms of water: one large block for oxygen with 16, two small ones for hydrogen with 1 each. Together 18 u.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "heading": "When there are no molecules",
+      "text": "Salt has no molecules, only ions in a lattice. So we add up one **formula unit**: NaCl, $23 + 35.5 = 58.5$ u. The sum is done in the same way. Only the name is different: **formula unit mass**.\n\nTake care with brackets. In Ca(OH)₂ the 2 counts both O and H: $40 + 2 \\times (16 + 1) = 74$ u. And some crystals hold water between their ions. Blue copper sulfate is CuSO₄·5H₂O. The dot means **together with**: five water molecules for each formula unit, so add $5 \\times 18$. If you heat the blue crystals, this water leaves as steam, and a white powder is left. A drop of water makes it blue again."
+    },
+    {
+      "heading": "Whose mass is it?",
+      "text": "The **share** of an element is its part of the whole mass. In urea nitrogen has 28 of 60 u, so $28/60 = 47\\%$. Because every formula unit is the same, the share is the same in a grain and in a shipload. Now you see why proportions are constant, as Proust found more than two hundred years ago.\n\nDon't count atoms only. In water two of three atoms are hydrogen, but they have only 2 of 18 u, or 11% of the mass.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          168
+        ],
+        "items": [
+          {
+            "text": "CO(NH₂)₂",
+            "at": [
+              170,
+              136
+            ],
+            "big": 24
+          },
+          {
+            "box": [
+              20,
+              78,
+              60.0,
+              34
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "C 12",
+            "at": [
+              50.0,
+              91.0
+            ]
+          },
+          {
+            "box": [
+              80.0,
+              78,
+              80.0,
+              34
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "O 16",
+            "at": [
+              120.0,
+              91.0
+            ]
+          },
+          {
+            "box": [
+              160.0,
+              78,
+              140.0,
+              34
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "N 28",
+            "at": [
+              230.0,
+              91.0
+            ]
+          },
+          {
+            "box": [
+              300.0,
+              78,
+              20.0,
+              34
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "H 4",
+            "at": [
+              310,
+              62
+            ],
+            "c": 3
+          },
+          {
+            "text": "urea: 60 u in all",
+            "at": [
+              170,
+              40
+            ],
+            "c": 4
+          },
+          {
+            "text": "nitrogen: 28 of 60",
+            "at": [
+              210,
+              16
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "The formula of urea and a bar of its mass: carbon 12, oxygen 16, nitrogen 28 and hydrogen 4 of 60 u. Nitrogen has nearly half.",
+        "w": 360,
+        "h": 188
+      }
+    },
+    {
+      "heading": "Which ore is richer?",
+      "text": "Iron and oxygen form more than one compound. A mine that digs up the wrong one pays for carrying oxygen. Ships bring millions of tonnes of ore across the sea, so a few percent more iron in each tonne are worth a lot of money.",
+      "explore": {
+        "params": [
+          {
+            "id": "a",
+            "label": "Iron atoms",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1
+          },
+          {
+            "id": "b",
+            "label": "Oxygen atoms",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "value": 1
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -0.5,
+            -1.8,
+            10.5,
+            5.6
+          ],
+          "items": [
+            {
+              "box": [
+                0,
+                0,
+                "=10*56*a/(56*a+16*b)",
+                2
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "box": [
+                "=10*56*a/(56*a+16*b)",
+                0,
+                "=10*16*b/(56*a+16*b)",
+                2
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "text": "iron {100*56*a/(56*a+16*b)}%",
+              "at": [
+                0,
+                -1.1
+              ],
+              "anchor": "start",
+              "c": 2
+            },
+            {
+              "text": "oxygen",
+              "at": [
+                10,
+                -1.1
+              ],
+              "anchor": "end",
+              "c": 1
+            },
+            {
+              "text": "formula unit: {a}×56 + {b}×16 = {56*a+16*b} u",
+              "at": [
+                0,
+                4.2
+              ],
+              "anchor": "start",
+              "c": 4
+            }
+          ],
+          "alt": "A bar divided into the share of iron and the share of oxygen in the mass of an iron oxide.",
+          "stretch": true,
+          "w": 350,
+          "h": 160
+        },
+        "title": "Iron in its ores",
+        "text": "Set haematite, Fe₂O₃, and then magnetite, Fe₃O₄. From which one do you get more iron for each tonne?"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Vinegar",
+      "situation": "Acetic acid, the sour part of vinegar, is CH₃COOH. Find its molecular mass.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Collect the atoms first. The formula names some elements twice."
+        },
+        {
+          "kind": "solve",
+          "text": "Carbon: 2. Hydrogen: $3 + 1 = 4$. Oxygen: 2."
+        },
+        {
+          "kind": "solve",
+          "text": "$2 \\times 12 = 24$, $4 \\times 1 = 4$, $2 \\times 16 = 32$."
+        },
+        {
+          "kind": "solve",
+          "text": "$24 + 4 + 32 = 60$ u."
+        },
+        {
+          "kind": "check",
+          "text": "Written C₂H₄O₂ it gives the same sum."
+        }
+      ],
+      "answer": "60 u",
+      "commonSlip": "Overlooking the last H and answering 59."
+    },
+    {
+      "title": "Blue crystals",
+      "situation": "Copper sulfate crystals are CuSO₄·5H₂O. Find the formula unit mass, with 63.5 u for copper.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Add up the salt and the water separately."
+        },
+        {
+          "kind": "solve",
+          "text": "CuSO₄: $63.5 + 32 + 4 \\times 16 = 159.5$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "Water: $5 \\times 18 = 90$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "$159.5 + 90 = 249.5$ u."
+        },
+        {
+          "kind": "check",
+          "text": "More than a third of these dry crystals is water!"
+        }
+      ],
+      "answer": "249.5 u",
+      "commonSlip": "Multiplying instead of adding at the dot. The dot isn't a times sign.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          116
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              50,
+              76.35270541082164,
+              34
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "Cu",
+            "at": [
+              58.17635270541082,
+              63.0
+            ]
+          },
+          {
+            "box": [
+              96.35270541082164,
+              50,
+              38.476953907815634,
+              34
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "S",
+            "at": [
+              115.59118236472946,
+              63.0
+            ]
+          },
+          {
+            "box": [
+              134.82965931863728,
+              50,
+              76.95390781563127,
+              34
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "4 O",
+            "at": [
+              173.30661322645292,
+              63.0
+            ]
+          },
+          {
+            "box": [
+              211.78356713426854,
+              50,
+              108.21643286573146,
+              34
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "5 H₂O",
+            "at": [
+              265.89178356713427,
+              63.0
+            ]
+          },
+          {
+            "text": "the salt: 159.5 u",
+            "at": [
+              116,
+              28
+            ],
+            "c": 2
+          },
+          {
+            "text": "the water: ? u",
+            "at": [
+              266,
+              28
+            ],
+            "c": 4
+          },
+          {
+            "text": "CuSO₄·5H₂O",
+            "at": [
+              170,
+              98
+            ]
+          }
+        ],
+        "alt": "A bar for the mass of blue copper sulfate: copper, sulfur, four oxygen atoms, and five water molecules at the end.",
+        "w": 360,
+        "h": 136
+      }
+    },
+    {
+      "title": "How much calcium is in chalk?",
+      "situation": "Tablets against weak bones contain calcium carbonate, CaCO₃. How many milligrams of calcium are in a tablet with 1250 mg of it?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the share of calcium, and take that share of 1250 mg."
+        },
+        {
+          "kind": "solve",
+          "text": "Formula unit: $40 + 12 + 3 \\times 16 = 100$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "Calcium: $40/100 = 40\\%$."
+        },
+        {
+          "kind": "solve",
+          "text": "$0.40 \\times 1250 = 500$ mg."
+        },
+        {
+          "kind": "check",
+          "text": "On the box you find both numbers: calcium carbonate 1250 mg, equal to calcium 500 mg."
+        }
+      ],
+      "answer": "500 mg",
+      "commonSlip": "Taking 1250 mg for calcium alone.",
+      "yourTurn": {
+        "after": 1,
+        "problem": {
+          "id": "chem-g9-c13-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.molecular-mass",
+          "outcome": "o2",
+          "prompt": "Work out the formula unit mass of calcium carbonate, CaCO₃. (Ca 40, C 12, O 16)",
+          "answer": {
+            "value": 100,
+            "unit": "u",
+            "tolerance": 0.001
+          },
+          "check": "40+12+3*16",
+          "hints": [
+            "One calcium: 40.",
+            "One carbon: 12.",
+            "Three oxygen: 48.",
+            "100 u."
+          ],
+          "solution": "$40 + 12 + 48 = 100$ u."
+        }
+      }
+    },
+    {
+      "title": "Which metal is it?",
+      "situation": "The chloride of a metal M has the formula MCl₂ and the formula unit mass 111 u. Which metal is M?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Take the chlorine away. What is left is M."
+        },
+        {
+          "kind": "solve",
+          "text": "$2 \\times 35.5 = 71$ u."
+        },
+        {
+          "kind": "solve",
+          "text": "$111 - 71 = 40$ u."
+        },
+        {
+          "kind": "check",
+          "text": "40 u is calcium, and calcium makes 2+ ions. It fits."
+        }
+      ],
+      "answer": "Calcium",
+      "commonSlip": "Taking away only one chlorine atom."
+    }
+  ],
+  "problems": [
+    {
+      "id": "chem-g9-c13-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "Methane, CH₄, burns in a biogas stove. What is its molecular mass, in u? (C 12, H 1)",
+      "answer": {
+        "value": 16,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "12+4*1",
+      "hints": [
+        "One carbon atom: 12.",
+        "Four hydrogen atoms: 4.",
+        "Add.",
+        "16 u."
+      ],
+      "solution": "$12 + 4 = 16$ u.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c13-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "What is the molecular mass of nitric acid, HNO₃, in u? (H 1, N 14, O 16)",
+      "answer": {
+        "value": 63,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "1+14+3*16",
+      "hints": [
+        "Hydrogen 1, nitrogen 14.",
+        "Three oxygen atoms: 48.",
+        "Add.",
+        "$1 + 14 + 48 = 63$ u."
+      ],
+      "solution": "$1 + 14 + 3 \\times 16 = 63$ u.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c13-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "The molecular mass of oxygen gas is 32 u. What does that tell you?",
+      "options": [
+        {
+          "text": "An oxygen molecule weighs 32 g",
+          "feedback": "32 g would be a huge number of molecules."
+        },
+        {
+          "text": "A molecule of it is 32 times as heavy as 1/12 of a carbon-12 atom",
+          "correct": true,
+          "feedback": "Yes: that is what u means."
+        },
+        {
+          "text": "Oxygen gas has 32 atoms in each of its molecules, and each has 1 u",
+          "feedback": "It has two, with 16 u each."
+        },
+        {
+          "text": "A molecule of it is 32 times as heavy as a molecule of water",
+          "feedback": "The unit isn't the mass of a water molecule."
+        }
+      ],
+      "hints": [
+        "What is 1 u?",
+        "1/12 of the mass of a carbon-12 atom.",
+        "So what is 32 u?",
+        "32 times that."
+      ],
+      "solution": "u compares with 1/12 of a carbon-12 atom.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c13-p4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "The table has all you need. What is the molecular mass of citric acid, C₆H₈O₇, in u?",
+      "answer": {
+        "value": 192,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "6*12+8+7*16",
+      "hints": [
+        "Carbon: $6 \\times 12 = 72$.",
+        "Hydrogen: 8. Oxygen: $7 \\times 16 = 112$.",
+        "Add.",
+        "$72 + 8 + 112 = 192$ u."
+      ],
+      "solution": "$72 + 8 + 112 = 192$ u.",
+      "day": 1,
+      "table": {
+        "columns": [
+          "Element",
+          [
+            "Atomic mass",
+            "u"
+          ],
+          "Atoms in citric acid"
+        ],
+        "rows": [
+          [
+            "C",
+            "12",
+            "6"
+          ],
+          [
+            "H",
+            "1",
+            "8"
+          ],
+          [
+            "O",
+            "16",
+            "7"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chem-g9-c13-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "Dev works out the molecular mass of alcohol, C₂H₅OH. Which line is wrong?",
+      "lines": [
+        "There are 2 carbon atoms: 24 u.",
+        "There are 5 hydrogen atoms: 5 u.",
+        "There is 1 oxygen atom: 16 u.",
+        "I add up all the masses at the end."
+      ],
+      "wrong": 1,
+      "feedback": "There are 6 hydrogen atoms: five in C₂H₅ and one in OH. So the sum is 46 u.",
+      "hints": [
+        "Read the formula from left to right.",
+        "Which element stands there twice?",
+        "Hydrogen: H₅ and H.",
+        "So line 2 is wrong: it is 6."
+      ],
+      "solution": "Line 2: there is one more hydrogen in OH.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c13-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "Chlorine has two isotopes, with 35 u and 37 u. How many different masses can a molecule Cl₂ have?",
+      "answer": {
+        "value": 3,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "3",
+      "hints": [
+        "Which pairs of atoms are possible?",
+        "35 with 35, 35 with 37, 37 with 37.",
+        "Add each pair.",
+        "70, 72, 74 u: 3 masses."
+      ],
+      "solution": "70, 72 and 74 u: 3.",
+      "day": 1,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c13-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "Cooking gas contains a molecule C$_n$H$_{2n+2}$ with the molecular mass 44 u. What is $n$?",
+      "answer": {
+        "value": 3,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "(44-2)/14",
+      "hints": [
+        "Write the mass with $n$: $12n + 2n + 2$.",
+        "$14n + 2 = 44$.",
+        "$14n = 42$.",
+        "$n = 3$: propane, C₃H₈."
+      ],
+      "solution": "$14n + 2 = 44$, so $n = 3$.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c13-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o2",
+      "prompt": "What is the formula unit mass of potassium chloride, KCl, in u? (K 39, Cl 35.5)",
+      "answer": {
+        "value": 74.5,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "39+35.5",
+      "hints": [
+        "One of each.",
+        "Add.",
+        "$39 + 35.5$.",
+        "74.5 u."
+      ],
+      "solution": "$39 + 35.5 = 74.5$ u.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c13-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o2",
+      "prompt": "Milk of magnesia, for a sour stomach, is Mg(OH)₂. What is its formula unit mass, in u? (Mg 24, O 16, H 1)",
+      "answer": {
+        "value": 58,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "24+2*(16+1)",
+      "hints": [
+        "What does the 2 count?",
+        "The whole bracket.",
+        "$2 \\times 17 = 34$.",
+        "$24 + 34 = 58$ u."
+      ],
+      "solution": "$24 + 2 \\times 17 = 58$ u.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c13-p10",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o2",
+      "prompt": "Why do we say formula unit mass, and not molecular mass, for magnesium oxide?",
+      "options": [
+        {
+          "text": "Because its atoms are heavier than those of any molecule",
+          "feedback": "Many molecules are far heavier."
+        },
+        {
+          "text": "Because it consists of ions in a lattice, without molecules",
+          "correct": true,
+          "feedback": "Yes: MgO is only the ratio of the ions."
+        },
+        {
+          "text": "Because it is a solid, and only gases have molecules",
+          "feedback": "Sugar is a solid too, and has molecules."
+        },
+        {
+          "text": "Because it isn't an element, but contains two of them",
+          "feedback": "Water isn't one either, and has molecules."
+        }
+      ],
+      "hints": [
+        "What is magnesium oxide made of?",
+        "Mg²⁺ and O²⁻ in a lattice.",
+        "Is there a molecule in it?",
+        "No. The formula gives the smallest unit."
+      ],
+      "solution": "It has no molecules, only ions in a lattice.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c13-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.molecular-mass",
+      "outcome": "o2",
+      "prompt": "Plaster for broken arms is made from gypsum, CaSO₄·2H₂O. What is its formula unit mass, in u? (Ca 40, S 32, O 16, H 1)",
+      "answer": {
+        "value": 172,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "40+32+64+2*18",
+      "hints": [
+        "The salt: $40 + 32 + 64$.",
+        "136 u.",
+        "The water: $2 \\times 18 = 36$.",
+        "$136 + 36 = 172$ u."
+      ],
+      "solution": "$136 + 36 = 172$ u.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c13-p12",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "chem.molecular-mass",
+      "outcome": "o2",
+      "prompt": "Order these by their formula unit mass, the smallest first. (Li 7, F 19, Na 23, O 16, Mg 24, Cl 35.5, Ca 40)",
+      "items": [
+        "LiF",
+        "MgO",
+        "NaF",
+        "NaCl",
+        "CaCl₂"
+      ],
+      "hints": [
+        "LiF: $7 + 19$. MgO: $24 + 16$.",
+        "NaF: $23 + 19$. NaCl: $23 + 35.5$.",
+        "CaCl₂ has two chloride ions.",
+        "26, 40, 42, 58.5, 111."
+      ],
+      "solution": "26, 40, 42, 58.5, 111 u.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c13-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.molecular-mass",
+      "outcome": "o2",
+      "prompt": "Alum, which clears muddy water, is KAl(SO₄)₂·12H₂O. What is its formula unit mass, in u? (K 39, Al 27, S 32, O 16, H 1)",
+      "answer": {
+        "value": 474,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "39+27+2*96+12*18",
+      "hints": [
+        "The metals: $39 + 27 = 66$.",
+        "Two sulfate groups: $2 \\times 96 = 192$.",
+        "Twelve water molecules: $12 \\times 18 = 216$.",
+        "$66 + 192 + 216 = 474$ u."
+      ],
+      "solution": "$66 + 192 + 216 = 474$ u.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c13-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "The carbonate of a metal has the formula M₂CO₃ and the formula unit mass 138 u. What is the atomic mass of M, in u?",
+      "answer": {
+        "value": 39,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "(138-60)/2",
+      "hints": [
+        "The carbonate group: $12 + 48 = 60$ u.",
+        "$138 - 60 = 78$ u for two atoms of M.",
+        "Halve it.",
+        "39 u: potassium. It is in the ash of wood."
+      ],
+      "solution": "$(138 - 60)/2 = 39$ u: potassium.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c13-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "Build alcohol, C₂H₆O, in the model. What is its molecular mass, in u?",
+      "answer": {
+        "value": 46,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "24+6+16",
+      "hints": [
+        "Set 2 carbon, 6 hydrogen and 1 oxygen.",
+        "Read the sum in the lower panel.",
+        "$24 + 6 + 16$.",
+        "46 u."
+      ],
+      "solution": "46 u.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c13-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "Now build methane, CH₄. What share of its mass is carbon, in percent?",
+      "answer": {
+        "value": 75,
+        "unit": "%",
+        "tolerance": 0.005
+      },
+      "check": "1200/16",
+      "hints": [
+        "Set 1 carbon, 4 hydrogen and no oxygen.",
+        "Read the percentage beside C.",
+        "12 of 16 u.",
+        "75%, although only one atom in five is carbon."
+      ],
+      "solution": "$12/16 = 75\\%$.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c13-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "You take one carbon atom, and add hydrogen or oxygen atoms. Which of these gives carbon the **smallest** share of the mass?",
+      "options": [
+        {
+          "text": "one oxygen atom",
+          "feedback": "12 of 28: 43%."
+        },
+        {
+          "text": "four hydrogen atoms",
+          "feedback": "12 of 16: 75%."
+        },
+        {
+          "text": "two oxygen atoms",
+          "correct": true,
+          "feedback": "Yes: 12 of 44, or 27%."
+        },
+        {
+          "text": "two hydrogen atoms and one oxygen atom",
+          "feedback": "12 of 30: 40%."
+        }
+      ],
+      "hints": [
+        "Try all four in the model.",
+        "What counts is the mass that you add.",
+        "Which adds the most mass?",
+        "Two oxygen atoms: 32 u."
+      ],
+      "solution": "Two oxygen atoms add the most mass, 32 u.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c13-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "One carbon atom joins with more and more oxygen atoms, in thought from 0 to 6. Which graph shows the share of carbon in the mass?",
+      "axes": "share of carbon (up) against oxygen atoms (across)",
+      "shapes": [
+        "falling-line",
+        "falling-curve",
+        "flat",
+        "rising-line"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Yes: 100%, 43%, 27%, 20% … it falls fast at first, and then more and more slowly.",
+      "shapeFeedback": {
+        "falling-line": "Work out the first three: 100%, 43%, 27%. Are the steps equal?",
+        "flat": "The carbon stays, but the whole gets heavier.",
+        "rising-line": "Whose share grows when you add oxygen?"
+      },
+      "hints": [
+        "What happens to the whole mass?",
+        "It grows.",
+        "So what does carbon's part of it do?",
+        "It falls: 100, 43, 27, 20%. Less with each step."
+      ],
+      "solution": "It falls, quickly at first and then more slowly.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c13-p19",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "Ammonium nitrate, NH₄NO₃, is a fertiliser. What share of its mass is nitrogen, in percent? (N 14, H 1, O 16)",
+      "answer": {
+        "value": 35,
+        "unit": "%",
+        "tolerance": 0.005
+      },
+      "check": "2800/80",
+      "hints": [
+        "The sum: $2 \\times 14 + 4 + 3 \\times 16 = 80$ u.",
+        "Nitrogen: 28 u.",
+        "$28/80$.",
+        "35%."
+      ],
+      "solution": "$28/80 = 35\\%$.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c13-p20",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "A teaspoon of sugar is about 4 g. Its formula is C₁₂H₂₂O₁₁, 342 u. Estimate how many grams of carbon you stir into your tea with it.",
+      "answer": {
+        "value": 1.7,
+        "unit": "g",
+        "factor": 1.35
+      },
+      "hints": [
+        "What is the mass of the carbon in the formula?",
+        "$12 \\times 12 = 144$ u.",
+        "144 of 342 is a bit more than 40%.",
+        "40% of 4 g is about 1.7 g: a heap of black powder, invisible in white sugar."
+      ],
+      "solution": "$4 \\times 144/342 \\approx 1.7$ g.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c13-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "A sugar has the molecular mass 150 u, and 40% of it is carbon. It has twice as many hydrogen as oxygen atoms. Build it. How many oxygen atoms does it have?",
+      "answer": {
+        "value": 5,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "(150-60)/18",
+      "hints": [
+        "40% of 150 u is 60 u: how many carbon atoms?",
+        "5. That leaves 90 u for hydrogen and oxygen.",
+        "Two hydrogen and one oxygen make 18 u.",
+        "$90/18 = 5$: C₅H₁₀O₅."
+      ],
+      "solution": "$60/12 = 5$ C, and $90/18 = 5$ times H₂O: 5 oxygen atoms.",
+      "day": 3,
+      "usesModel": true,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c13-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "Use your own table. Plot the mass that is left against the mass of crystals. What share of the crystals is left when they have dried? Give a decimal number.",
+      "answer": {
+        "value": 0.437,
+        "unit": "",
+        "tolerance": 0.06,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Draw the best straight line through zero.",
+        "Pick a point far out on it.",
+        "Divide the mass left by the mass at the start.",
+        "The slope is {value}. From the formulae you expect $124/286 = 0.43$."
+      ],
+      "solution": "The slope is {value}. The rest was water, and it has gone into the air.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c13-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "Haematite, Fe₂O₃, is 70% iron by mass. How many kilograms of iron can you get from 3.5 tonnes of it at most?",
+      "answer": {
+        "value": 2450,
+        "unit": "kg",
+        "tolerance": 0.005
+      },
+      "check": "3500*0.7",
+      "hints": [
+        "Change tonnes into kilograms first.",
+        "3500 kg.",
+        "70% of it.",
+        "$3500 \\times 0.70 = 2450$ kg."
+      ],
+      "solution": "$3500 \\times 0.70 = 2450$ kg.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "chem-g9-c13-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "Farmers in four villages each spread 100 kg of fertiliser. Whose field gets the most nitrogen?",
+      "options": [
+        {
+          "text": "ammonium sulfate, 21% nitrogen",
+          "feedback": "21 kg."
+        },
+        {
+          "text": "ammonium nitrate, 35% nitrogen",
+          "feedback": "35 kg."
+        },
+        {
+          "text": "urea, 46% nitrogen",
+          "correct": true,
+          "feedback": "Yes: 46 kg."
+        },
+        {
+          "text": "compost, 2% nitrogen",
+          "feedback": "2 kg, though compost is good for the soil in other ways."
+        }
+      ],
+      "hints": [
+        "How much nitrogen is in 100 kg of each?",
+        "21, 35, 46 and 2 kg.",
+        "Which is the most?",
+        "Urea."
+      ],
+      "solution": "Urea, with 46 kg.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c13-p25",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "A dealer sells ammonium sulfate at half the price of urea for a sack of the same size. He says it is a bargain. Urea is 47% nitrogen, ammonium sulfate 21%. Is he right? Explain.",
+      "model": "What the plants need is nitrogen, so I compare the price for each kilogram of nitrogen. A 50 kg sack of urea has about 23 kg of nitrogen, a sack of ammonium sulfate only about 10.5 kg. That is less than half. If the sack costs half as much, a kilogram of nitrogen in it costs a little more than in urea. So it isn't a bargain. I also have to carry more than twice as many sacks. It could still be worth it if my soil needs sulfur.",
+      "rubric": [
+        "Compares the nitrogen and not the sacks.",
+        "Works out about 23 kg and 10.5 kg, or says that 21% is less than half of 47%.",
+        "Concludes that nitrogen from the cheaper sack costs slightly more.",
+        "Mentions something else that matters, such as carrying or sulfur."
+      ],
+      "hints": [
+        "What does the farmer really want to buy?",
+        "Nitrogen.",
+        "How much is in each sack?",
+        "About 23 kg and 10.5 kg: less than half, for half the price."
+      ],
+      "solution": "Half the price for less than half the nitrogen: no bargain.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c13-p26",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "The graph shows how much oxygen joins with magnesium. What is the share of magnesium in the mass of magnesium oxide, in percent?",
+      "answer": {
+        "value": 60,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "600/10",
+      "hints": [
+        "Read a point on the line, far out.",
+        "6 g of magnesium with 4 g of oxygen.",
+        "The oxide is $6 + 4 = 10$ g.",
+        "$6/10 = 60\\%$: 24 of 40 u gives the same."
+      ],
+      "solution": "$6/(6 + 4) = 60\\%$.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 6,
+          "label": "magnesium (g)",
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 5,
+          "label": "oxygen (g)",
+          "step": 1
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "c": 1,
+            "w": 2.4
+          },
+          {
+            "points": [
+              [
+                1.5,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4.5,
+                3
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Oxygen against magnesium in magnesium oxide: a straight line through zero and through 6 grams of magnesium with 4 grams of oxygen.",
+        "w": 340,
+        "h": 200
+      }
+    },
+    {
+      "id": "chem-g9-c13-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "Washing soda crystals are Na₂CO₃·10H₂O. What share of their mass is water, in percent? (Na 23, C 12, O 16, H 1)",
+      "answer": {
+        "value": 62.9,
+        "unit": "%",
+        "tolerance": 0.01
+      },
+      "check": "18000/286",
+      "hints": [
+        "The salt: $46 + 12 + 48 = 106$ u.",
+        "The water: 180 u.",
+        "All together: 286 u.",
+        "$180/286 = 63\\%$. A sack of crystals is mostly water!"
+      ],
+      "solution": "$180/286 = 62.9\\%$.",
+      "day": 4,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c13-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "An oxide of a metal has the formula MO, and the metal has 80% of the mass. What is the atomic mass of M, in u?",
+      "answer": {
+        "value": 64,
+        "unit": "u",
+        "tolerance": 0.005
+      },
+      "check": "16*80/20",
+      "hints": [
+        "Whose mass do you know?",
+        "Oxygen: 16 u, and that is 20%.",
+        "So 1% is 0.8 u.",
+        "80% is 64 u: copper."
+      ],
+      "solution": "16 u is 20%, so 80% is 64 u: copper.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "chem-g9-c13-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.molecular-mass",
+      "outcome": "o1",
+      "prompt": "What is the molecular mass of phosphoric acid, H₃PO₄, in u? (H 1, P 31, O 16)",
+      "answer": {
+        "value": 98,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "3+31+64",
+      "hints": [
+        "Hydrogen: 3.",
+        "Phosphorus: 31.",
+        "Oxygen: 64.",
+        "98 u."
+      ],
+      "solution": "$3 + 31 + 64 = 98$ u."
+    },
+    {
+      "id": "chem-g9-c13-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.molecular-mass",
+      "outcome": "o2",
+      "prompt": "What is the formula unit mass of aluminium nitrate, Al(NO₃)₃, in u? (Al 27, N 14, O 16)",
+      "answer": {
+        "value": 213,
+        "unit": "u",
+        "tolerance": 0.001
+      },
+      "check": "27+3*62",
+      "hints": [
+        "One nitrate group: $14 + 48 = 62$ u.",
+        "Three of them: 186 u.",
+        "Aluminium: 27 u.",
+        "213 u."
+      ],
+      "solution": "$27 + 3 \\times 62 = 213$ u."
+    },
+    {
+      "id": "chem-g9-c13-e3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "In iron sulfide, FeS, there is one sulfur atom for each iron atom. Iron has 56 u, sulfur 32 u. Which is true?",
+      "options": [
+        {
+          "text": "Each has half of the mass",
+          "feedback": "The atoms aren't equally heavy.",
+          "misconception": "Magnesium oxide, MgO, has one atom of each, so half of its mass is magnesium."
+        },
+        {
+          "text": "Sulfur has the larger share",
+          "feedback": "Compare 32 with 56."
+        },
+        {
+          "text": "Iron has the larger share, about 64%",
+          "correct": true,
+          "feedback": "Yes: 56 of 88."
+        },
+        {
+          "text": "The shares depend on the size of the piece",
+          "feedback": "The proportions in a compound are constant."
+        }
+      ],
+      "hints": [
+        "What is the whole mass?",
+        "$56 + 32 = 88$ u.",
+        "What part is iron?",
+        "$56/88 = 64\\%$."
+      ],
+      "solution": "$56/88 = 64\\%$ iron."
+    },
+    {
+      "id": "chem-g9-c13-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o3",
+      "prompt": "What share of the mass of water is oxygen, in percent? (H 1, O 16)",
+      "answer": {
+        "value": 88.9,
+        "unit": "%",
+        "tolerance": 0.005
+      },
+      "check": "1600/18",
+      "hints": [
+        "The whole: 18 u.",
+        "Oxygen: 16 u.",
+        "$16/18$.",
+        "88.9%."
+      ],
+      "solution": "$16/18 = 88.9\\%$.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          124
+        ],
+        "items": [
+          {
+            "circle": [
+              110,
+              66,
+              34
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              66,
+              40,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              154,
+              40,
+              14
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "O 16",
+            "at": [
+              110,
+              62
+            ]
+          },
+          {
+            "text": "H 1",
+            "at": [
+              66,
+              36
+            ]
+          },
+          {
+            "text": "H 1",
+            "at": [
+              154,
+              36
+            ]
+          },
+          {
+            "text": "two of three atoms",
+            "at": [
+              206,
+              84
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "are hydrogen",
+            "at": [
+              206,
+              66
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "and by mass?",
+            "at": [
+              206,
+              40
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A water molecule: a large oxygen atom with 16 and two small hydrogen atoms with 1 each. Two of three atoms are hydrogen. And by mass?",
+        "w": 360,
+        "h": 144
+      }
+    },
+    {
+      "id": "chem-g9-c13-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.mass-share",
+      "outcome": "o4",
+      "prompt": "Two tablets each contain 500 mg of an iron compound. One is FeSO₄, 152 u, the other FeCO₃, 116 u. Which one gives you more iron? Explain.",
+      "model": "Each formula unit has one iron atom of 56 u. In FeCO₃ the iron has 56 of 116 u, about 48%. In FeSO₄ it has 56 of 152 u, about 37%. So in 500 mg there are about 240 mg of iron in the FeCO₃ tablet, and about 180 mg in the other. The FeCO₃ tablet has more iron, because its other part is lighter.",
+      "rubric": [
+        "Says that both have one iron atom in the formula.",
+        "Compares 56 of 116 with 56 of 152, or gives the shares.",
+        "Concludes that FeCO₃ has more iron.",
+        "Says that its other part is lighter."
+      ],
+      "hints": [
+        "How many iron atoms are in each formula?",
+        "One in each.",
+        "So where is iron a larger part of the whole?",
+        "Where the rest is lighter: FeCO₃."
+      ],
+      "solution": "FeCO₃: 56 of 116 u is more than 56 of 152 u."
+    }
+  ],
+  "prediction": {
+    "control": "o",
+    "setup": "Carbon monoxide, **CO**, has one oxygen atom for each carbon atom. Now a second oxygen atom joins, and it becomes carbon dioxide, **CO₂**.",
+    "explain": "It falls from 43% to 27%. The carbon is still there, 12 u as before. But the whole molecule has grown from 28 to 44 u, so carbon is a smaller part of it. That is why 1 kg of charcoal gives as much as 3.7 kg of carbon dioxide.",
+    "look": "Above are the atoms of the molecule. Below, each element's mass is added up, with its share in percent, and a bar shows the shares.",
+    "output": "share",
+    "question": "Go from **1** oxygen atom to **2**. What happens to the share of carbon in the mass?",
+    "caption": "The share depends on everything else in the molecule.",
+    "from": 1,
+    "to": 2,
+    "set": {
+      "c": 1,
+      "h": 0
+    }
+  },
+  "investigation": {
+    "question": "How much water is hidden in washing soda crystals?",
+    "independent": "The mass of crystals at the start: 20, 40, 60, 80 and 100 g",
+    "dependent": "The mass that is left when they have dried, in grams",
+    "controlled": [
+      "The same kind of clear crystals",
+      "All in the same warm, dry place",
+      "All for the same number of days"
+    ],
+    "method": [
+      "Weigh 20, 40, 60, 80 and 100 g of clear washing soda crystals on five plates. Weigh each plate first, and write it down. (Only powder in the shop? Dissolve it in a little warm water, and let crystals grow as it cools.)",
+      "Spread each lot out in a thin layer. Put the plates in a warm, dry, airy place, but not above 30 °C, or the crystals melt in their own water.",
+      "Turn them with a spoon once a day. They become white and crumble.",
+      "Weigh them after 3 days, and then every day until the mass doesn't change any more. Take the mass of the plate away.",
+      "Plot the mass left against the mass at the start."
+    ],
+    "safety": "Washing soda stings in the eyes and on wet skin: use a spoon, not your fingers, and wash your hands. Keep it away from small children and pets.",
+    "columns": [
+      {
+        "name": "Crystals",
+        "unit": "g"
+      },
+      {
+        "name": "Left",
+        "unit": "g"
+      }
+    ],
+    "analysis": "Where has the rest gone? The crystals are Na₂CO₃·10H₂O, 286 u. In warm air they lose nine of their ten water molecules, and Na₂CO₃·H₂O is left, 124 u. Compare the slope of your line with $124/286$. If more is left than expected, what might have happened?",
+    "sample": [
+      [
+        20,
+        9
+      ],
+      [
+        40,
+        17
+      ],
+      [
+        60,
+        26
+      ],
+      [
+        80,
+        35
+      ],
+      [
+        100,
+        44
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "ellipse": [
+            56,
+            26,
+            40,
+            6
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "area": [
+            [
+              28,
+              30
+            ],
+            [
+              33,
+              44.0
+            ],
+            [
+              39,
+              30
+            ]
+          ],
+          "color": "#e6f1fb"
+        },
+        {
+          "area": [
+            [
+              39,
+              30
+            ],
+            [
+              44,
+              50.0
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "color": "#e6f1fb"
+        },
+        {
+          "area": [
+            [
+              50,
+              30
+            ],
+            [
+              55,
+              44.0
+            ],
+            [
+              61,
+              30
+            ]
+          ],
+          "color": "#e6f1fb"
+        },
+        {
+          "area": [
+            [
+              61,
+              30
+            ],
+            [
+              66,
+              50.0
+            ],
+            [
+              72,
+              30
+            ]
+          ],
+          "color": "#e6f1fb"
+        },
+        {
+          "area": [
+            [
+              72,
+              30
+            ],
+            [
+              77,
+              44.0
+            ],
+            [
+              83,
+              30
+            ]
+          ],
+          "color": "#e6f1fb"
+        },
+        {
+          "line": [
+            [
+              28,
+              30
+            ],
+            [
+              33,
+              44.0
+            ],
+            [
+              39,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              39,
+              30
+            ],
+            [
+              44,
+              50.0
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              50,
+              30
+            ],
+            [
+              55,
+              44.0
+            ],
+            [
+              61,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              61,
+              30
+            ],
+            [
+              66,
+              50.0
+            ],
+            [
+              72,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              72,
+              30
+            ],
+            [
+              77,
+              44.0
+            ],
+            [
+              83,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "ellipse": [
+            150,
+            26,
+            40,
+            6
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "area": [
+            [
+              122,
+              30
+            ],
+            [
+              127,
+              39.8
+            ],
+            [
+              133,
+              30
+            ]
+          ],
+          "color": "#f4f4f4"
+        },
+        {
+          "area": [
+            [
+              133,
+              30
+            ],
+            [
+              138,
+              44.0
+            ],
+            [
+              144,
+              30
+            ]
+          ],
+          "color": "#f4f4f4"
+        },
+        {
+          "area": [
+            [
+              144,
+              30
+            ],
+            [
+              149,
+              39.8
+            ],
+            [
+              155,
+              30
+            ]
+          ],
+          "color": "#f4f4f4"
+        },
+        {
+          "area": [
+            [
+              155,
+              30
+            ],
+            [
+              160,
+              44.0
+            ],
+            [
+              166,
+              30
+            ]
+          ],
+          "color": "#f4f4f4"
+        },
+        {
+          "area": [
+            [
+              166,
+              30
+            ],
+            [
+              171,
+              39.8
+            ],
+            [
+              177,
+              30
+            ]
+          ],
+          "color": "#f4f4f4"
+        },
+        {
+          "line": [
+            [
+              122,
+              30
+            ],
+            [
+              127,
+              39.8
+            ],
+            [
+              133,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              133,
+              30
+            ],
+            [
+              138,
+              44.0
+            ],
+            [
+              144,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              144,
+              30
+            ],
+            [
+              149,
+              39.8
+            ],
+            [
+              155,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              155,
+              30
+            ],
+            [
+              160,
+              44.0
+            ],
+            [
+              166,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "line": [
+            [
+              166,
+              30
+            ],
+            [
+              171,
+              39.8
+            ],
+            [
+              177,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "arrow": [
+            [
+              100,
+              60
+            ],
+            [
+              112,
+              60
+            ]
+          ],
+          "c": 4,
+          "w": 2.4
+        },
+        {
+          "text": "clear crystals",
+          "at": [
+            56,
+            66
+          ],
+          "c": 1
+        },
+        {
+          "text": "white, crumbly",
+          "at": [
+            156,
+            66
+          ],
+          "c": 4
+        },
+        {
+          "icon": "sun",
+          "at": [
+            106,
+            118
+          ],
+          "w": 34,
+          "c": 1
+        },
+        {
+          "text": "warm and dry,",
+          "at": [
+            200,
+            146
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "text": "below 30 °C",
+          "at": [
+            200,
+            128
+          ],
+          "c": 2,
+          "anchor": "start"
+        },
+        {
+          "icon": "scale",
+          "at": [
+            276,
+            15
+          ],
+          "w": 84,
+          "c": 1
+        },
+        {
+          "text": "weigh every day",
+          "at": [
+            276,
+            78
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "Clear washing soda crystals on a plate. After some days in a warm, dry place they are white and crumbly. A kitchen scale stands beside them.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Unified mass, u",
+      "1/12 of the mass of a carbon-12 atom."
+    ],
+    [
+      "Molecular mass",
+      "The sum of the masses of all atoms in a molecule, in u."
+    ],
+    [
+      "Formula unit mass",
+      "The same sum for one formula unit of an ionic compound."
+    ],
+    [
+      "Share by mass",
+      "The part of the mass that belongs to one element, in percent. Also called percentage composition."
+    ],
+    [
+      "Crystal water",
+      "Water molecules that are built into a crystal in a fixed number."
+    ],
+    [
+      "Ore",
+      "A rock from which a metal can be won."
+    ]
+  ],
+  "judge": {
+    "situation": "Magnesium oxide is MgO. How much magnesium is in 100 g of it?",
+    "a": "Pedro: “50 g. One atom of magnesium for each atom of oxygen, so half and half.”",
+    "b": "Aisha: “60 g. A magnesium atom is heavier than an oxygen atom.”",
+    "better": "b",
+    "why": "Aisha is right. One formula unit has $24 + 16 = 40$ u, and 24 of them are magnesium: 60%. Pedro counted atoms, but the question is about grams. Ten cricket balls and ten table-tennis balls are half and half too, if you count them, and not at all if you weigh them.",
+    "misconception": "Magnesium oxide, MgO, has one atom of each, so half of its mass is magnesium."
+  },
+  "puzzle": {
+    "question": "A chemist has three unlabelled cylinders of gas. She puts a little of each into a machine that weighs molecules. For each of them it shows the same number: 28. One is harmless and makes up most of the air. One is a poison that kills without a smell. One makes bananas ripe. Which three gases could they be? Work out some formulae. And what would you do to tell them apart?",
+    "approach": "Nitrogen, N₂: $2 \\times 14$. Carbon monoxide, CO: $12 + 16$. Ethene, C₂H₄: $2 \\times 12 + 4$. All have 28 u, as long as you use rounded masses. A better machine shows 28.006, 27.995 and 28.031, because the atomic masses aren't exactly whole numbers. Then the three are easy to tell apart. Without the machine you could try to burn them: nitrogen goes out, and the other two burn. So the mass alone doesn't tell you what a substance is. Chemists always ask for a second piece of evidence.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              16
+            ],
+            [
+              340,
+              16
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              42,
+              18
+            ],
+            [
+              42,
+              104
+            ],
+            [
+              54,
+              118
+            ],
+            [
+              78,
+              118
+            ],
+            [
+              90,
+              104
+            ],
+            [
+              90,
+              18
+            ]
+          ],
+          "color": "#dfe7f5"
+        },
+        {
+          "line": [
+            [
+              42,
+              18
+            ],
+            [
+              42,
+              104
+            ],
+            [
+              54,
+              118
+            ],
+            [
+              78,
+              118
+            ],
+            [
+              90,
+              104
+            ],
+            [
+              90,
+              18
+            ],
+            [
+              42,
+              18
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "box": [
+            59,
+            118,
+            14,
+            12
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "28",
+          "at": [
+            66,
+            56
+          ],
+          "c": 2,
+          "big": 24
+        },
+        {
+          "text": "harmless",
+          "at": [
+            66,
+            144
+          ],
+          "c": 4
+        },
+        {
+          "area": [
+            [
+              146,
+              18
+            ],
+            [
+              146,
+              104
+            ],
+            [
+              158,
+              118
+            ],
+            [
+              182,
+              118
+            ],
+            [
+              194,
+              104
+            ],
+            [
+              194,
+              18
+            ]
+          ],
+          "color": "#dfe7f5"
+        },
+        {
+          "line": [
+            [
+              146,
+              18
+            ],
+            [
+              146,
+              104
+            ],
+            [
+              158,
+              118
+            ],
+            [
+              182,
+              118
+            ],
+            [
+              194,
+              104
+            ],
+            [
+              194,
+              18
+            ],
+            [
+              146,
+              18
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "box": [
+            163,
+            118,
+            14,
+            12
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "28",
+          "at": [
+            170,
+            56
+          ],
+          "c": 2,
+          "big": 24
+        },
+        {
+          "text": "poison",
+          "at": [
+            170,
+            144
+          ],
+          "c": 4
+        },
+        {
+          "area": [
+            [
+              250,
+              18
+            ],
+            [
+              250,
+              104
+            ],
+            [
+              262,
+              118
+            ],
+            [
+              286,
+              118
+            ],
+            [
+              298,
+              104
+            ],
+            [
+              298,
+              18
+            ]
+          ],
+          "color": "#dfe7f5"
+        },
+        {
+          "line": [
+            [
+              250,
+              18
+            ],
+            [
+              250,
+              104
+            ],
+            [
+              262,
+              118
+            ],
+            [
+              286,
+              118
+            ],
+            [
+              298,
+              104
+            ],
+            [
+              298,
+              18
+            ],
+            [
+              250,
+              18
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "box": [
+            267,
+            118,
+            14,
+            12
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "28",
+          "at": [
+            274,
+            56
+          ],
+          "c": 2,
+          "big": 24
+        },
+        {
+          "text": "ripens bananas",
+          "at": [
+            274,
+            144
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "Three gas cylinders, and on each the number 28. One gas is harmless, one is a poison, and one ripens bananas.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "talk": {
+    "ask": "What does the 46 on a sack of urea mean, and how do they know?",
+    "listen": "46 in every 100 kg is nitrogen. You can work it out from the formula: add up the masses of all the atoms, and see what part of it is nitrogen."
+  },
+  "toolkit": {
+    "skill": "Units and conversions",
+    "text": "A share has no unit: u divided by u, grams by grams, tonnes by tonnes. So you may work it out in u, from the formula, and then use it for any amount. But stay with one unit inside each sum. 1 tonne is 1000 kg, 1 kg is 1000 g, 1 g is 1000 mg. Change the units before you start, write the unit behind every number, and check at the end: can there be more iron than ore?"
+  }
+}

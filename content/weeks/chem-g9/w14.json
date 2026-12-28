@@ -1,0 +1,2800 @@
+{
+  "id": "chem-g9-c9",
+  "year": "chem-g9",
+  "week": 14,
+  "title": "The laws of chemical combination",
+  "unit": "How atoms join",
+  "code": "C9",
+  "sim": "vessel",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a chemistry teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "chem.conservation",
+    "chem.proportions"
+  ],
+  "prerequisites": [
+    "math.ratio",
+    "chem.mixtures"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can say what happens to the mass in a reaction, and why an open vessel can hide it."
+    },
+    {
+      "id": "o2",
+      "text": "I can work out an unknown mass in a reaction from the others."
+    },
+    {
+      "id": "o3",
+      "text": "I can use the fixed ratio of a compound to find how much forms and what is left over."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain both laws with Dalton's atoms."
+    }
+  ],
+  "hook": {
+    "question": "A birthday candle weighs one gram. You light it, sing, and wait. Ten minutes later there is a puddle of wax on the cake, and nothing else. A whole gram has gone. Has it stopped existing? And if not, where is it now? You couldn't see it leave.",
+    "reveal": "It is in the air of the room, and most of you have breathed some of it in. The wax joined with oxygen and became carbon dioxide and water vapour, two gases that nobody can see. If you caught them all in a bag, they would weigh more than the candle did, over four grams, because the oxygen is in there too. Atoms don't disappear. They only find new partners.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        160
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              20
+            ],
+            [
+              340,
+              20
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "candle",
+          "at": [
+            60,
+            22
+          ],
+          "w": 14,
+          "c": 1
+        },
+        {
+          "text": "1 gram",
+          "at": [
+            60,
+            122
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              110,
+              66
+            ],
+            [
+              160,
+              66
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "text": "10 minutes",
+          "at": [
+            135,
+            82
+          ],
+          "c": 4
+        },
+        {
+          "ellipse": [
+            220,
+            25,
+            24,
+            5
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "a little wax",
+          "at": [
+            220,
+            4
+          ],
+          "c": 4
+        },
+        {
+          "text": "?",
+          "at": [
+            220,
+            74
+          ],
+          "c": 2,
+          "big": 40
+        },
+        {
+          "text": "where is the rest?",
+          "at": [
+            278,
+            120
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A birthday candle of one gram burns. Ten minutes later only a flat puddle of wax is left, and a question mark stands above it.",
+      "w": 360,
+      "h": 180
+    }
+  },
+  "coreIdea": "In a chemical reaction atoms are only rearranged: none is made and none is destroyed. So **mass is conserved**: everything that takes part weighs as much after the reaction as before. If an open vessel gets lighter, a gas has left; if it gets heavier, a gas has come in. And because atoms join in whole numbers, a compound always has its elements in the **same proportion by mass**, wherever it comes from.",
+  "explanation": [
+    "Mass is conserved: everything before = everything after, gases included.",
+    "Open vessel lighter: a gas has left. Heavier: a gas, usually oxygen, has come in.",
+    "A compound always has its elements in the same ratio by mass. A mixture doesn't.",
+    "If one element runs out, the rest of the other is left over.",
+    "Dalton: atoms of an element are alike, join in small whole numbers, and are only rearranged."
+  ],
+  "keyEquations": [
+    {
+      "tex": "m_{\\text{before}} = m_{\\text{after}}",
+      "meaning": "The masses of all substances that take part, added up."
+    },
+    {
+      "tex": "\\frac{m_A}{m_B} = \\text{constant}",
+      "meaning": "The ratio of the masses of two elements in one compound. For water, hydrogen to oxygen, it is 1/8."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "When a candle burns down, its mass is destroyed.",
+      "whyWrong": "It is all still there, as carbon dioxide and water vapour. If you catch the gases, they weigh even more than the wax, because oxygen has joined in."
+    },
+    {
+      "id": "m2",
+      "claim": "A nail gets lighter when it rusts, because the iron is eaten away.",
+      "whyWrong": "It gets heavier. Every iron atom is still there, and oxygen and water have been added. Only when flakes of rust fall off does the nail lose mass."
+    },
+    {
+      "id": "m3",
+      "claim": "If you take more oxygen, you get more water.",
+      "whyWrong": "Only as long as there is hydrogen for it, 1 g for every 8 g. After that the extra oxygen stays what it was."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Nothing gets lost",
+      "text": "Drop baking soda into vinegar, on a balance. It fizzes, and the reading falls. Has mass disappeared? Do it again in a closed bottle: it fizzes as before, and the reading stays exactly the same.\n\nIn the 1770s Antoine Lavoisier weighed everything, gases included, in sealed vessels. It was slow work with the finest balance in France. Again and again the mass before and after came out equal. This is the **law of conservation of mass**. A gas that escapes from an open vessel takes its mass with it, and oxygen that joins in from the air brings its own.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          190
+        ],
+        "items": [
+          {
+            "box": [
+              24,
+              50,
+              110,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              32,
+              20,
+              94,
+              30
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "244.0 g",
+            "at": [
+              79.0,
+              30
+            ],
+            "c": 1
+          },
+          {
+            "swatch": [
+              55,
+              62,
+              48,
+              26
+            ],
+            "color": "#f2e6b8"
+          },
+          {
+            "line": [
+              [
+                70,
+                134
+              ],
+              [
+                70,
+                114
+              ],
+              [
+                53,
+                90
+              ],
+              [
+                53,
+                60
+              ],
+              [
+                105,
+                60
+              ],
+              [
+                105,
+                90
+              ],
+              [
+                88,
+                114
+              ],
+              [
+                88,
+                134
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "dot": [
+              74,
+              126
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              83,
+              140
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              76,
+              154
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              87,
+              166
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              69,
+              174
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "text": "open: 4.4 g gone",
+            "at": [
+              79,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              206,
+              50,
+              110,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "box": [
+              214,
+              20,
+              94,
+              30
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "248.4 g",
+            "at": [
+              261.0,
+              30
+            ],
+            "c": 1
+          },
+          {
+            "swatch": [
+              237,
+              62,
+              48,
+              26
+            ],
+            "color": "#f2e6b8"
+          },
+          {
+            "line": [
+              [
+                252,
+                134
+              ],
+              [
+                252,
+                114
+              ],
+              [
+                235,
+                90
+              ],
+              [
+                235,
+                60
+              ],
+              [
+                287,
+                60
+              ],
+              [
+                287,
+                90
+              ],
+              [
+                270,
+                114
+              ],
+              [
+                270,
+                134
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "box": [
+              249,
+              132,
+              24,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "dot": [
+              256,
+              102
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              266,
+              112
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              260,
+              122
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "dot": [
+              267,
+              96
+            ],
+            "c": 4,
+            "r": 3.4
+          },
+          {
+            "text": "closed: no change",
+            "at": [
+              261,
+              0
+            ],
+            "c": 3
+          },
+          {
+            "text": "gas",
+            "at": [
+              104,
+              158
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Two flasks with baking soda and vinegar on balances. The open one shows 244.0 grams, because 4.4 grams of gas have left. The closed one still shows 248.4 grams.",
+        "w": 360,
+        "h": 210
+      }
+    },
+    {
+      "heading": "The same recipe everywhere",
+      "text": "Water from a well, rain, melted snow, and water made in a laboratory from hydrogen and oxygen: each has 1 g of hydrogen for every 8 g of oxygen. Never 1 to 7, never 1 to 9. In 1799 Joseph Proust showed this for many substances. It is the **law of constant proportions**: a compound always has the same elements in the same ratio by mass.\n\nA **mixture** has no such rule. You can sweeten tea as much as you like. The fixed ratio is the mark of a compound.\n\nSo you can calculate. If a sample of water has 5 g of hydrogen, it has 40 g of oxygen, and there is no need to measure. Chemists also use the law the other way round: if two black powders have the same ratio of copper to oxygen, they may well be the same substance.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 32,
+          "label": "oxygen (g)",
+          "step": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "label": "hydrogen (g)",
+          "step": 0.5
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                32,
+                4
+              ]
+            ],
+            "c": 3,
+            "w": 2.4
+          },
+          {
+            "points": [
+              [
+                4,
+                0.5
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                3
+              ],
+              [
+                28,
+                3.5
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "water: always 1 to 8",
+            "at": [
+              3,
+              3.4
+            ],
+            "anchor": "start",
+            "c": 3
+          }
+        ],
+        "alt": "The hydrogen in different samples of water against the oxygen in them. All points lie on one straight line through zero, with 1 gram of hydrogen for every 8 grams of oxygen.",
+        "w": 350,
+        "h": 220
+      }
+    },
+    {
+      "heading": "Too much of one",
+      "text": "What if you mix the elements in the wrong ratio? Then they join in the right one all the same, and the rest is left over. With 16 g of oxygen you can use just 2 g of hydrogen. A third gram finds no partner. So the amount of water depends on what runs out first.\n\nThe masses still add up. What was left over simply hasn't taken part.",
+      "explore": {
+        "params": [
+          {
+            "id": "h",
+            "label": "Hydrogen",
+            "min": 0,
+            "max": 4,
+            "step": 0.5,
+            "value": 1,
+            "unit": "g"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -3,
+            -1.6,
+            27,
+            14.6
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "box": [
+                2,
+                0,
+                5,
+                "=h*0.9"
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "box": [
+                9,
+                0,
+                5,
+                "=min(16,8*h)*0.42"
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "box": [
+                9,
+                "=min(16,8*h)*0.42",
+                5,
+                "=(16-min(16,8*h))*0.42"
+              ],
+              "c": 4,
+              "fill": false
+            },
+            {
+              "box": [
+                17,
+                0,
+                6,
+                "=min(h,2)*9*0.42"
+              ],
+              "c": 3,
+              "fill": true
+            },
+            {
+              "text": "{h} g",
+              "at": [
+                4.5,
+                "=h*0.9+0.4"
+              ],
+              "c": 1
+            },
+            {
+              "text": "hydrogen",
+              "at": [
+                4.5,
+                -1.3
+              ],
+              "c": 1
+            },
+            {
+              "text": "16 g",
+              "at": [
+                11.5,
+                7.2
+              ],
+              "c": 2
+            },
+            {
+              "text": "oxygen",
+              "at": [
+                11.5,
+                -1.3
+              ],
+              "c": 2
+            },
+            {
+              "text": "{min(h,2)*9} g",
+              "at": [
+                20,
+                "=min(h,2)*9*0.42+0.4"
+              ],
+              "c": 3
+            },
+            {
+              "text": "water",
+              "at": [
+                20,
+                -1.3
+              ],
+              "c": 3
+            },
+            {
+              "text": "left over: {max(0,h-2)} g hydrogen, {16-min(16,8*h)} g oxygen",
+              "at": [
+                0,
+                13
+              ],
+              "anchor": "start",
+              "c": 4
+            }
+          ],
+          "alt": "Bars for hydrogen, 16 grams of oxygen, and the water that forms. Up to 2 grams of hydrogen the water grows; beyond that hydrogen is left over.",
+          "stretch": true,
+          "w": 350,
+          "h": 210
+        },
+        "title": "What runs out first?",
+        "text": "There are always 16 g of oxygen. From where on does more hydrogen no longer give more water?"
+      }
+    },
+    {
+      "heading": "Dalton's explanation",
+      "text": "In 1808 John Dalton, a teacher in Manchester, explained both laws with one idea. All matter is made of **atoms**. The atoms of one element are alike, and have the same mass. In a compound, atoms join in small whole numbers. And in a reaction they are neither made nor destroyed, only rearranged.\n\nThen mass has to be conserved, because the atoms stay the same. And the proportions have to be constant, because every molecule of water has the same atoms. Later we learned that atoms can be split, and that isotopes differ in mass. But for chemistry Dalton's picture still holds.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "circle": [
+              27,
+              104,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              27,
+              100
+            ]
+          },
+          {
+            "circle": [
+              41,
+              104,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              41,
+              100
+            ]
+          },
+          {
+            "circle": [
+              27,
+              64,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              27,
+              60
+            ]
+          },
+          {
+            "circle": [
+              41,
+              64,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              41,
+              60
+            ]
+          },
+          {
+            "text": "+",
+            "at": [
+              72,
+              80
+            ]
+          },
+          {
+            "circle": [
+              102,
+              84,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "O",
+            "at": [
+              102,
+              80
+            ]
+          },
+          {
+            "circle": [
+              122,
+              84,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "O",
+            "at": [
+              122,
+              80
+            ]
+          },
+          {
+            "arrow": [
+              [
+                146,
+                84
+              ],
+              [
+                188,
+                84
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "circle": [
+              222,
+              92,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "O",
+            "at": [
+              222,
+              88
+            ]
+          },
+          {
+            "circle": [
+              209,
+              81,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              209,
+              77
+            ]
+          },
+          {
+            "circle": [
+              235,
+              81,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              235,
+              77
+            ]
+          },
+          {
+            "circle": [
+              290,
+              92,
+              11
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "O",
+            "at": [
+              290,
+              88
+            ]
+          },
+          {
+            "circle": [
+              277,
+              81,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              277,
+              77
+            ]
+          },
+          {
+            "circle": [
+              303,
+              81,
+              7.92
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "H",
+            "at": [
+              303,
+              77
+            ]
+          },
+          {
+            "text": "4 H and 2 O",
+            "at": [
+              72,
+              24
+            ],
+            "c": 4
+          },
+          {
+            "text": "4 H and 2 O",
+            "at": [
+              256,
+              24
+            ],
+            "c": 4
+          },
+          {
+            "text": "before",
+            "at": [
+              72,
+              134
+            ],
+            "c": 1
+          },
+          {
+            "text": "after",
+            "at": [
+              256,
+              134
+            ],
+            "c": 1
+          },
+          {
+            "text": "no atom made, none lost",
+            "at": [
+              170,
+              4
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two hydrogen molecules and one oxygen molecule turn into two water molecules. Before and after there are four hydrogen atoms and two oxygen atoms.",
+        "w": 360,
+        "h": 170
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "How much gas?",
+      "situation": "5.3 g of washing soda reacts with 6.0 g of acetic acid. 8.2 g of a salt, 0.9 g of water and carbon dioxide form. How much carbon dioxide is it?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Add up everything before. Everything after must weigh the same."
+        },
+        {
+          "kind": "solve",
+          "text": "Before: $5.3 + 6.0 = 11.3$ g."
+        },
+        {
+          "kind": "solve",
+          "text": "Known after: $8.2 + 0.9 = 9.1$ g."
+        },
+        {
+          "kind": "solve",
+          "text": "$11.3 - 9.1 = 2.2$ g."
+        },
+        {
+          "kind": "check",
+          "text": "$8.2 + 0.9 + 2.2 = 11.3$. In an open beaker the balance would fall by just this much."
+        }
+      ],
+      "answer": "2.2 g of carbon dioxide",
+      "commonSlip": "Leaving the gas out, because you can't see it."
+    },
+    {
+      "title": "Is it the same compound?",
+      "situation": "One black powder has 4.0 g of copper and 1.0 g of oxygen. Another has 9.6 g of copper and 2.4 g of oxygen. A third, a red one, has 8.0 g of copper and 1.0 g of oxygen. Which could be the same compound?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Work out copper divided by oxygen for each. The same compound has the same ratio."
+        },
+        {
+          "kind": "solve",
+          "text": "First: $4.0/1.0 = 4$."
+        },
+        {
+          "kind": "solve",
+          "text": "Second: $9.6/2.4 = 4$."
+        },
+        {
+          "kind": "solve",
+          "text": "Third: $8.0/1.0 = 8$."
+        },
+        {
+          "kind": "check",
+          "text": "The third has twice as much copper for the same oxygen. It is copper(I) oxide, Cu₂O. The black ones are CuO."
+        }
+      ],
+      "answer": "The first and the second",
+      "commonSlip": "Comparing the grams, 4.0 and 9.6, instead of the ratios.",
+      "yourTurn": {
+        "after": 2,
+        "problem": {
+          "id": "chem-g9-c9-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.proportions",
+          "outcome": "o3",
+          "prompt": "Copper divided by oxygen, for the second powder: what is it?",
+          "answer": {
+            "value": 4,
+            "unit": "",
+            "tolerance": 0.005
+          },
+          "check": "9.6/2.4",
+          "hints": [
+            "Take the two masses of the second powder.",
+            "$9.6/2.4$.",
+            "$2.4 \\times 4 = 9.6$.",
+            "4."
+          ],
+          "solution": "$9.6/2.4 = 4$."
+        }
+      }
+    },
+    {
+      "title": "What runs out first?",
+      "situation": "3.0 g of hydrogen and 40 g of oxygen are made to react. How much water forms, and what is left over? (Hydrogen to oxygen is 1 to 8.)",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find out how much oxygen the hydrogen would need. If there is less, oxygen runs out; if there is more, hydrogen does."
+        },
+        {
+          "kind": "solve",
+          "text": "3.0 g of hydrogen needs $3.0 \\times 8 = 24$ g of oxygen. There is more than enough."
+        },
+        {
+          "kind": "solve",
+          "text": "Water: $3.0 + 24 = 27$ g."
+        },
+        {
+          "kind": "solve",
+          "text": "Left over: $40 - 24 = 16$ g of oxygen."
+        },
+        {
+          "kind": "check",
+          "text": "Before: $3 + 40 = 43$ g. After: $27 + 16 = 43$ g."
+        }
+      ],
+      "answer": "27 g of water, and 16 g of oxygen left over",
+      "commonSlip": "Adding both masses and answering 43 g of water.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                26
+              ],
+              [
+                340,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              40,
+              26,
+              50,
+              9
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "hydrogen 3 g",
+            "at": [
+              65,
+              8
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              150,
+              26,
+              50,
+              72
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              150,
+              98,
+              50,
+              48
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "text": "oxygen 40 g",
+            "at": [
+              175,
+              8
+            ],
+            "c": 2
+          },
+          {
+            "text": "needs partners",
+            "at": [
+              210,
+              58
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "finds none?",
+            "at": [
+              210,
+              118
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A short bar for 3 grams of hydrogen and a long one for 40 grams of oxygen. Part of the oxygen finds partners, and part may not.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "title": "Burning a litre of petrol",
+      "situation": "A litre of petrol has a mass of 740 g, of which 640 g is carbon. In carbon dioxide 3 g of carbon goes with 8 g of oxygen. How much carbon dioxide comes out of the exhaust?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Use the fixed ratio to find the oxygen, and then add."
+        },
+        {
+          "kind": "solve",
+          "text": "Oxygen: $640 \\times 8/3 = 1707$ g."
+        },
+        {
+          "kind": "solve",
+          "text": "Carbon dioxide: $640 + 1707 = 2347$ g."
+        },
+        {
+          "kind": "solve",
+          "text": "About 2.3 kg."
+        },
+        {
+          "kind": "check",
+          "text": "More than the petrol weighed. That's right: most of the mass of the gas is oxygen from the air."
+        }
+      ],
+      "answer": "About 2.3 kg",
+      "commonSlip": "Answering that less than 740 g can come out."
+    }
+  ],
+  "problems": [
+    {
+      "id": "chem-g9-c9-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "4.0 g of hydrogen reacts completely with 32 g of oxygen. How many grams of water form?",
+      "answer": {
+        "value": 36,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "4+32",
+      "hints": [
+        "What happens to the mass?",
+        "It stays the same.",
+        "Add the two.",
+        "$4.0 + 32 = 36$ g."
+      ],
+      "solution": "$4.0 + 32 = 36$ g.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c9-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "A glow stick is sealed. You bend it, and it glows all night. In the morning it weighs…",
+      "options": [
+        {
+          "text": "less, because it has given off light",
+          "feedback": "Light has no mass that a balance could notice."
+        },
+        {
+          "text": "more, because new substances have formed",
+          "feedback": "They formed from what was already inside."
+        },
+        {
+          "text": "exactly as much as before",
+          "correct": true,
+          "feedback": "Yes: nothing got in or out."
+        },
+        {
+          "text": "less, because the reaction has used something up",
+          "feedback": "What is used up has turned into something else, inside the stick."
+        }
+      ],
+      "hints": [
+        "Could any substance leave the stick?",
+        "No: it is sealed.",
+        "What does that mean for the mass?",
+        "It stays the same."
+      ],
+      "solution": "It is closed, so its mass doesn't change.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c9-p3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "The table shows the masses in a reaction, in a closed vessel. How many grams of substance C are there at the end?",
+      "answer": {
+        "value": 6.6,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "3.0+8.0-4.4",
+      "hints": [
+        "Add up the start.",
+        "$3.0 + 8.0 + 0 = 11.0$ g.",
+        "The end must also give 11.0 g.",
+        "$11.0 - 4.4 = 6.6$ g."
+      ],
+      "solution": "$11.0 - 4.4 = 6.6$ g.",
+      "day": 1,
+      "table": {
+        "columns": [
+          "Substance",
+          [
+            "Start",
+            "g"
+          ],
+          [
+            "End",
+            "g"
+          ]
+        ],
+        "rows": [
+          [
+            "A",
+            "3.0",
+            "0"
+          ],
+          [
+            "B",
+            "8.0",
+            "4.4"
+          ],
+          [
+            "C",
+            "0",
+            "?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chem-g9-c9-p4",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "Meena burns steel wool on an open balance. The reading goes up. Which line of her notes is wrong?",
+      "lines": [
+        "The iron joins with oxygen from the air.",
+        "The new substance contains both iron and oxygen.",
+        "So the reaction has made new mass.",
+        "In a closed jar the reading would have stayed the same."
+      ],
+      "wrong": 2,
+      "feedback": "No mass was made. The oxygen had its mass before, but it was in the air and not on the balance.",
+      "hints": [
+        "Where was the oxygen before?",
+        "In the air around.",
+        "Did it have a mass there?",
+        "Yes. It has only changed places, so line 3 is wrong."
+      ],
+      "solution": "Line 3: the extra mass is oxygen that was in the air before.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c9-p5",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "10 g of chalk is heated strongly. 5.6 g of quicklime is left. How many grams of carbon dioxide have escaped?",
+      "answer": {
+        "value": 4.4,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "10-5.6",
+      "hints": [
+        "What was there at the start?",
+        "10 g.",
+        "What isn't in the dish any more has gone as gas.",
+        "$10 - 5.6 = 4.4$ g."
+      ],
+      "solution": "$10 - 5.6 = 4.4$ g.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-c9-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "10 g of alcohol burns in an open dish, and at the end the dish is empty. A friend says that this breaks the law of conservation of mass. Answer the friend.",
+      "model": "The law is about everything that takes part, and gases count too. The alcohol joined with oxygen from the air and became carbon dioxide and water vapour. Both are gases, and they left the open dish. If you caught them and weighed them, you would find the 10 g of the alcohol, and the mass of the oxygen as well. In a closed vessel the balance would show no change.",
+      "rubric": [
+        "Says that gases have formed.",
+        "Says that they left the dish.",
+        "Says that oxygen from the air also took part.",
+        "Says that in a closed vessel the mass would stay the same."
+      ],
+      "hints": [
+        "What does alcohol turn into when it burns?",
+        "Carbon dioxide and water vapour.",
+        "Where are they now?",
+        "In the air. They still have their mass."
+      ],
+      "solution": "The products are gases, and they left the open dish with their mass.",
+      "day": 1,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c9-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "A tree makes sugar from carbon dioxide and water, and gives off oxygen. In a day 44 kg of carbon dioxide and 18 kg of water give 32 kg of oxygen. A dry tree is mostly made of such sugar units. How many kilograms does the tree gain, and where does most of it come from?",
+      "answer": {
+        "value": 30,
+        "unit": "kg",
+        "tolerance": 0.005
+      },
+      "check": "44+18-32",
+      "hints": [
+        "Add up what goes in.",
+        "$44 + 18 = 62$ kg.",
+        "Take away what goes out.",
+        "30 kg, and most of it comes out of the air, not out of the soil."
+      ],
+      "solution": "$44 + 18 - 32 = 30$ kg, mostly from the air.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c9-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "In water the ratio of hydrogen to oxygen is 1 to 8 by mass. How many grams of oxygen go with 5.0 g of hydrogen?",
+      "answer": {
+        "value": 40,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "5*8",
+      "hints": [
+        "For each gram of hydrogen there are 8 g of oxygen.",
+        "$5.0 \\times 8$.",
+        "40.",
+        "40 g."
+      ],
+      "solution": "$5.0 \\times 8 = 40$ g.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c9-p9",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "In carbon monoxide the ratio of carbon to oxygen is 3 to 4 by mass. How many grams of oxygen go with 9.0 g of carbon?",
+      "answer": {
+        "value": 12,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "9/3*4",
+      "hints": [
+        "How many times 3 g is 9.0 g?",
+        "3 times.",
+        "So take 3 times 4 g.",
+        "12 g."
+      ],
+      "solution": "$9.0/3 \\times 4 = 12$ g.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c9-p10",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "Which of these does **not** follow the law of constant proportions?",
+      "options": [
+        {
+          "text": "Water from a glacier",
+          "feedback": "Water is a compound: always 1 to 8."
+        },
+        {
+          "text": "Sugar from sugar beet",
+          "feedback": "It has the same make-up as sugar from cane."
+        },
+        {
+          "text": "Lemonade",
+          "correct": true,
+          "feedback": "Yes: a mixture. You can make it as sweet as you like."
+        },
+        {
+          "text": "Rust from an old ship",
+          "feedback": "Iron oxide is a compound with a fixed ratio."
+        }
+      ],
+      "hints": [
+        "For which kind of substance does the law hold?",
+        "For compounds.",
+        "Which of the four is a mixture?",
+        "Lemonade."
+      ],
+      "solution": "Lemonade is a mixture, and has no fixed ratio.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c9-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "A gas of sulfur and oxygen has 40% sulfur and 60% oxygen by mass. How many grams of oxygen go with 20 g of sulfur?",
+      "answer": {
+        "value": 30,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "20*60/40",
+      "hints": [
+        "What is oxygen divided by sulfur?",
+        "$60/40 = 1.5$.",
+        "$20 \\times 1.5$.",
+        "30 g."
+      ],
+      "solution": "$20 \\times 60/40 = 30$ g.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c9-p12",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "In each case hydrogen and oxygen react as 1 to 8. Order the mixtures by the mass of water they give, the smallest first.",
+      "items": [
+        "1 g of hydrogen with 80 g of oxygen",
+        "10 g of hydrogen with 16 g of oxygen",
+        "3 g of hydrogen with 24 g of oxygen",
+        "5 g of hydrogen with 32 g of oxygen",
+        "5 g of hydrogen with 40 g of oxygen"
+      ],
+      "hints": [
+        "Find what runs out first in each.",
+        "1 g with 8 g: 9 g. With 16 g of oxygen only 2 g of hydrogen: 18 g.",
+        "$3 + 24 = 27$ g. With 32 g of oxygen: 4 g, so 36 g.",
+        "$5 + 40 = 45$ g."
+      ],
+      "solution": "9, 18, 27, 36, 45 g.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-c9-p13",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "7.0 g of iron and 6.0 g of sulfur are heated together. They join as 7 to 4 by mass. How many grams of sulfur are left over?",
+      "answer": {
+        "value": 2,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "6-4",
+      "hints": [
+        "How much sulfur does 7.0 g of iron need?",
+        "4.0 g.",
+        "How much is there?",
+        "6.0 g, so 2.0 g is left over."
+      ],
+      "solution": "$6.0 - 4.0 = 2.0$ g.",
+      "day": 2,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c9-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "Carbon forms two gases with oxygen. In one, 12 g of carbon holds 16 g of oxygen; in the other, 32 g. How many times as many oxygen atoms does a carbon atom hold in the second as in the first? Dalton saw in such whole numbers the best proof of atoms.",
+      "answer": {
+        "value": 2,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "32/16",
+      "hints": [
+        "The carbon is the same in both.",
+        "So compare the oxygen.",
+        "$32/16$.",
+        "2: CO and CO₂. A whole number, never 1.7 or 2.3."
+      ],
+      "solution": "$32/16 = 2$: CO and CO₂.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c9-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "In the model choose soda in vinegar, in an open jar, and let the reaction finish. What does the balance show, in grams?",
+      "answer": {
+        "value": 244,
+        "unit": "g",
+        "tolerance": 0.0005
+      },
+      "check": "120+128.4-4.4",
+      "hints": [
+        "Set the jar to Open.",
+        "Move the last slider to 100%.",
+        "Read the balance.",
+        "244.0 g."
+      ],
+      "solution": "244.0 g: 4.4 g less than at the start.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c9-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "Now take steel wool, in an open jar. By how many grams does the reading rise until the reaction is finished?",
+      "answer": {
+        "value": 2.4,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "128-125.6",
+      "hints": [
+        "Read the balance at 0% and at 100%.",
+        "125.6 g and 128.0 g.",
+        "Subtract.",
+        "2.4 g: the oxygen that has come in."
+      ],
+      "solution": "$128.0 - 125.6 = 2.4$ g of oxygen.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c9-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "For which of the four reactions does it make no difference whether the jar is open or closed?",
+      "options": [
+        {
+          "text": "Baking soda dropped into vinegar",
+          "feedback": "A gas forms, and leaves the open jar."
+        },
+        {
+          "text": "Two solutions that turn milky",
+          "correct": true,
+          "feedback": "Yes: no gas takes part, neither in nor out."
+        },
+        {
+          "text": "Steel wool that glows and turns grey",
+          "feedback": "It takes oxygen from the air."
+        },
+        {
+          "text": "A candle that burns down slowly",
+          "feedback": "It takes oxygen in and gives gases off."
+        }
+      ],
+      "hints": [
+        "When does an open jar change its mass?",
+        "When a gas gets in or out.",
+        "Try each reaction with the jar open.",
+        "Only with the two solutions does the reading stay the same."
+      ],
+      "solution": "No gas takes part when the two solutions react.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-c9-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "An open jar with fizzing soda and vinegar stands on a balance. Which graph shows its reading against time?",
+      "axes": "reading (up) against time (across)",
+      "shapes": [
+        "falling-line",
+        "falling-curve",
+        "flat",
+        "rising-line"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Yes: it fizzes fast at first and slowly at the end, and stops when the soda is used up.",
+      "shapeFeedback": {
+        "falling-line": "Does it fizz equally fast all the time?",
+        "flat": "That would be a closed jar.",
+        "rising-line": "Nothing comes in. Something goes out."
+      },
+      "hints": [
+        "Does the mass on the balance rise or fall?",
+        "It falls: a gas leaves.",
+        "Is the fizzing always equally strong?",
+        "No, it slows down. So the curve levels off."
+      ],
+      "solution": "It falls quickly at first and then levels off.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c9-p19",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "You breathe out about 1 kg of carbon dioxide a day. In it 12 g of carbon goes with 32 g of oxygen. Estimate how much carbon leaves your body with your breath in a day, in grams.",
+      "answer": {
+        "value": 273,
+        "unit": "g",
+        "factor": 1.4
+      },
+      "hints": [
+        "What part of carbon dioxide is carbon?",
+        "$12/44$, a little over a quarter.",
+        "$1000 \\times 12/44$.",
+        "About 270 g. That is where your body puts the food it has burnt."
+      ],
+      "solution": "$1000 \\times 12/44 = 273$ g. Anything from 200 to 380 g is a sensible estimate.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c9-p20",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.proportions",
+      "outcome": "o4",
+      "prompt": "Which of Dalton's ideas explains why mass is conserved?",
+      "options": [
+        {
+          "text": "The atoms of one element are alike",
+          "feedback": "That explains why the proportions are constant."
+        },
+        {
+          "text": "Atoms of different elements join in small whole numbers",
+          "feedback": "That too explains the proportions."
+        },
+        {
+          "text": "Atoms are neither made nor destroyed",
+          "correct": true,
+          "feedback": "Yes: the same atoms, so the same mass."
+        },
+        {
+          "text": "Different elements have atoms of different mass",
+          "feedback": "True, but it doesn't say that none get lost."
+        }
+      ],
+      "hints": [
+        "What would have to happen for mass to disappear?",
+        "Atoms would have to disappear.",
+        "Which idea rules that out?",
+        "That they are neither made nor destroyed."
+      ],
+      "solution": "The same atoms are there before and after.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-c9-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "Set the candle in an open jar. How many grams of gas have left the jar when it has burnt down? Count what formed, not what the balance lost.",
+      "answer": {
+        "value": 6.2,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "4.4+1.8",
+      "hints": [
+        "Look at the right-hand panel.",
+        "Carbon dioxide and water vapour have formed.",
+        "$4.4 + 1.8$.",
+        "6.2 g, from a candle of 1.4 g. The rest was oxygen."
+      ],
+      "solution": "$4.4 + 1.8 = 6.2$ g.",
+      "day": 3,
+      "usesModel": true,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-c9-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "Use your own table. Plot the mass that was lost against the mass of baking soda. How many grams of gas come from each gram of soda?",
+      "answer": {
+        "value": 0.51,
+        "unit": "",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Draw the best straight line through zero.",
+        "Pick a point far out on it.",
+        "Divide the mass lost by the mass of soda.",
+        "The slope is {value}. In theory it is $4.4/8.4 = 0.52$."
+      ],
+      "solution": "The slope is {value}. It is the same for every amount: a constant proportion.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c9-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "A graph shows the oxygen that magnesium takes up when it burns: a straight line through zero and the point (6.0 g of magnesium, 4.0 g of oxygen). How many grams of oxygen does 15 g of magnesium take up?",
+      "answer": {
+        "value": 10,
+        "unit": "g",
+        "tolerance": 0.01
+      },
+      "check": "15*4/6",
+      "hints": [
+        "What is the gradient of the line?",
+        "$4.0/6.0 = 0.67$ g of oxygen for each gram.",
+        "$15 \\times 0.667$.",
+        "10 g."
+      ],
+      "solution": "$15 \\times 4.0/6.0 = 10$ g.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "chem-g9-c9-p24",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "The graph shows hydrogen and oxygen in samples of water. How many grams of oxygen go with 2.5 g of hydrogen?",
+      "answer": {
+        "value": 20,
+        "unit": "g",
+        "tolerance": 0.05
+      },
+      "check": "2.5*8",
+      "hints": [
+        "Find 2.5 on the upward scale.",
+        "Go across to the line, and down.",
+        "Or multiply by 8.",
+        "20 g."
+      ],
+      "solution": "$2.5 \\times 8 = 20$ g.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 32,
+          "label": "oxygen (g)",
+          "step": 4
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "label": "hydrogen (g)",
+          "step": 0.5
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                32,
+                4
+              ]
+            ],
+            "c": 3,
+            "w": 2.4
+          },
+          {
+            "points": [
+              [
+                4,
+                0.5
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                3
+              ],
+              [
+                28,
+                3.5
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "water: always 1 to 8",
+            "at": [
+              3,
+              3.4
+            ],
+            "anchor": "start",
+            "c": 3
+          }
+        ],
+        "alt": "The hydrogen in different samples of water against the oxygen in them. All points lie on one straight line through zero, with 1 gram of hydrogen for every 8 grams of oxygen.",
+        "w": 350,
+        "h": 220
+      }
+    },
+    {
+      "id": "chem-g9-c9-p25",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.proportions",
+      "outcome": "o4",
+      "prompt": "Use Dalton's atoms to explain why water from a river and water made in a laboratory have the same ratio of hydrogen to oxygen.",
+      "model": "Every molecule of water has two hydrogen atoms and one oxygen atom, wherever it comes from. All hydrogen atoms have practically the same mass, and so do all oxygen atoms. So in each molecule the hydrogen and the oxygen have the same masses, and the ratio is always 1 to 8. A glass of water is just a very large number of such molecules, so the ratio in the glass is the same as in one molecule.",
+      "rubric": [
+        "Says that every water molecule has the same atoms, two H and one O.",
+        "Says that the atoms of one element have the same mass.",
+        "Says that so the ratio is the same in each molecule.",
+        "Says that a larger amount is only more of the same molecules."
+      ],
+      "hints": [
+        "What is the smallest piece of water?",
+        "A molecule with two hydrogen atoms and one oxygen atom.",
+        "Can it have other atoms?",
+        "No, or it would not be water. So the ratio is always the same."
+      ],
+      "solution": "Every water molecule has the same atoms with the same masses, so the ratio is fixed.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c9-p26",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "32 g of methane burns with 128 g of oxygen. 88 g of carbon dioxide forms, and water. How many grams of water?",
+      "answer": {
+        "value": 72,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "32+128-88",
+      "hints": [
+        "Before: $32 + 128$.",
+        "160 g.",
+        "After: 88 g and the water.",
+        "$160 - 88 = 72$ g."
+      ],
+      "solution": "$160 - 88 = 72$ g.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-c9-p27",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "An oxide of iron has 7.0 g of iron and 3.0 g of oxygen. Another sample of the same oxide has a mass of 25 g. How many grams of iron are in it?",
+      "answer": {
+        "value": 17.5,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "25*7/10",
+      "hints": [
+        "What part of the first sample is iron?",
+        "$7.0/10$.",
+        "The same part of 25 g.",
+        "$25 \\times 0.70 = 17.5$ g."
+      ],
+      "solution": "$25 \\times 7.0/10 = 17.5$ g.",
+      "day": 4,
+      "tier": "advanced"
+    },
+    {
+      "id": "chem-g9-c9-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "In water 1 g of hydrogen holds 8 g of oxygen, in hydrogen peroxide 16 g. Water is H₂O. How many oxygen atoms does a molecule of hydrogen peroxide have, if it also has two hydrogen atoms?",
+      "answer": {
+        "value": 2,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "16/8",
+      "hints": [
+        "Compare the oxygen for the same hydrogen.",
+        "16 g instead of 8 g.",
+        "Twice as much.",
+        "2 atoms: H₂O₂."
+      ],
+      "solution": "Twice the oxygen for the same hydrogen: H₂O₂, two atoms.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "chem-g9-c9-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.conservation",
+      "outcome": "o2",
+      "prompt": "12 g of magnesium burns with 8.0 g of oxygen, and both are used up. How many grams of magnesium oxide form?",
+      "answer": {
+        "value": 20,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "12+8",
+      "hints": [
+        "The mass stays the same.",
+        "Add.",
+        "$12 + 8.0$.",
+        "20 g."
+      ],
+      "solution": "$12 + 8.0 = 20$ g."
+    },
+    {
+      "id": "chem-g9-c9-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "A nail lies in the rain and rusts. All the rust stays on it. Its mass…",
+      "options": [
+        {
+          "text": "falls, because the iron is eaten away",
+          "feedback": "The iron atoms are all still there, in the rust.",
+          "misconception": "A nail gets lighter when it rusts, because the iron is eaten away."
+        },
+        {
+          "text": "stays the same, because mass is conserved",
+          "feedback": "The nail isn't closed off: oxygen and water have joined."
+        },
+        {
+          "text": "rises, because oxygen has joined the iron",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "rises, because rust makes new mass",
+          "feedback": "The oxygen had its mass before, in the air."
+        }
+      ],
+      "hints": [
+        "What joins the iron?",
+        "Oxygen, and water.",
+        "Where was their mass before?",
+        "Not in the nail. So the nail gets heavier."
+      ],
+      "solution": "Oxygen from the air is added to the iron.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          130
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                18
+              ],
+              [
+                340,
+                18
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "nail",
+            "at": [
+              80,
+              66
+            ],
+            "w": 14,
+            "c": 1,
+            "rot": 90,
+            "mid": true
+          },
+          {
+            "text": "new",
+            "at": [
+              80,
+              26
+            ],
+            "c": 4
+          },
+          {
+            "icon": "nail",
+            "at": [
+              250,
+              66
+            ],
+            "w": 14,
+            "c": 1,
+            "rot": 90,
+            "mid": true
+          },
+          {
+            "ellipse": [
+              205,
+              66.0,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "ellipse": [
+              218,
+              70.31604683324437,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "ellipse": [
+              231,
+              61.64212113793206,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "ellipse": [
+              244,
+              66.08406950242176,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "ellipse": [
+              257,
+              70.2729945404414,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "ellipse": [
+              270,
+              61.60152120014165,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "ellipse": [
+              283,
+              66.16811523610569,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "ellipse": [
+              296,
+              70.22873415571466,
+              7,
+              5
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "a month in the rain",
+            "at": [
+              250,
+              26
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                144,
+                66
+              ],
+              [
+                184,
+                66
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          }
+        ],
+        "alt": "A new nail, and the same nail after a month in the rain, covered with rust.",
+        "w": 360,
+        "h": 150
+      }
+    },
+    {
+      "id": "chem-g9-c9-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.proportions",
+      "outcome": "o3",
+      "prompt": "Copper and oxygen join as 4 to 1 by mass. 10 g of copper is heated with 5.0 g of oxygen. How many grams of copper oxide form?",
+      "answer": {
+        "value": 12.5,
+        "unit": "g",
+        "tolerance": 0.005
+      },
+      "check": "10+10/4",
+      "hints": [
+        "How much oxygen does 10 g of copper need?",
+        "$10/4 = 2.5$ g. There is enough.",
+        "Add.",
+        "$10 + 2.5 = 12.5$ g."
+      ],
+      "solution": "$10 + 2.5 = 12.5$ g."
+    },
+    {
+      "id": "chem-g9-c9-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.proportions",
+      "outcome": "o4",
+      "prompt": "Why does a compound always have the same ratio of masses?",
+      "options": [
+        {
+          "text": "Because chemists mix it carefully",
+          "feedback": "Nobody mixes the water in a cloud."
+        },
+        {
+          "text": "Because its atoms join in fixed whole numbers",
+          "correct": true,
+          "feedback": "Yes: and each kind of atom has its own mass."
+        },
+        {
+          "text": "Because all atoms have the same mass",
+          "feedback": "Atoms of different elements have different masses."
+        },
+        {
+          "text": "Because its atoms can't be moved apart",
+          "feedback": "They can, in a reaction."
+        }
+      ],
+      "hints": [
+        "What is the same in every molecule of a compound?",
+        "The numbers of its atoms.",
+        "And the mass of each atom?",
+        "It is fixed too. So the ratio is fixed."
+      ],
+      "solution": "Fixed numbers of atoms with fixed masses give a fixed ratio."
+    },
+    {
+      "id": "chem-g9-c9-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.conservation",
+      "outcome": "o1",
+      "prompt": "Ash weighs much less than the wood that was burnt. Explain where the rest of the mass is.",
+      "model": "Most of the wood has turned into gases, carbon dioxide and water vapour. They went up into the air with the smoke. The ash is only the small part that can't burn. If you could collect all the gases, the smoke and the ash, they would weigh as much as the wood and the oxygen that it used, so more than the wood alone.",
+      "rubric": [
+        "Says that gases have formed.",
+        "Says that they left into the air.",
+        "Says that ash is only what doesn't burn.",
+        "Says that everything together weighs as much as the wood and the oxygen."
+      ],
+      "hints": [
+        "What does wood turn into when it burns?",
+        "Carbon dioxide, water vapour and a little ash.",
+        "Which of these stay in the fireplace?",
+        "Only the ash. The gases have the rest of the mass."
+      ],
+      "solution": "It left as carbon dioxide and water vapour."
+    }
+  ],
+  "prediction": {
+    "control": "done",
+    "setup": "Baking soda is about to fizz in vinegar, and the jar has a tight **lid**. The balance shows 248.4 g before the reaction. A lot of gas is going to form.",
+    "explain": "It stays at 248.4 g. The soda and the vinegar turn into other substances, one of them a gas, but the lid keeps them all in. The same atoms are there before and after. Now open the jar and try again: the reading falls by 4.4 g, the mass of the gas that leaves.",
+    "look": "On the left is the jar on its balance, with the gas in grey. On the right all substances that take part are stacked by mass, before and after. The two columns are always equally high.",
+    "question": "Let the reaction go from **0%** to **100%**, with the lid on. What does the reading of the balance do?",
+    "caption": "A gas has mass, and the lid keeps it in.",
+    "from": 0,
+    "to": 100,
+    "set": {
+      "react": 0,
+      "lid": 1
+    },
+    "more": [
+      {
+        "sim": "ratio",
+        "text": "Mix two elements in any ratio you like, and see what is left over."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How much gas does baking soda give?",
+    "independent": "The mass of baking soda: 4, 8, 12, 16 and 20 g",
+    "dependent": "The mass that is lost, in grams",
+    "controlled": [
+      "Always 300 mL of the same vinegar, more than enough",
+      "The same wide glass or bowl",
+      "Wait until it has stopped fizzing, and stir each time"
+    ],
+    "method": [
+      "Pour 300 mL of vinegar into a large bowl on a kitchen scale. Weigh 4 g of baking soda on a small piece of paper. Lay the paper with the soda beside the bowl on the scale, and write down the reading.",
+      "Tip the soda into the vinegar, a little at a time, so that nothing splashes over. Put the paper back on the scale.",
+      "Wait until the fizzing has stopped. Stir gently. Read the scale again: the difference is the gas that has left.",
+      "Rinse the bowl, take fresh vinegar, and go on with 8, 12, 16 and 20 g.",
+      "Plot the mass lost against the mass of soda."
+    ],
+    "safety": "Do it near an open window. **Never** do it in a closed bottle or jar: the gas can burst it. Vinegar stings in the eyes; rinse with water if some gets in.",
+    "columns": [
+      {
+        "name": "Baking soda",
+        "unit": "g"
+      },
+      {
+        "name": "Mass lost",
+        "unit": "g"
+      }
+    ],
+    "analysis": "Do your points lie on a straight line through zero? What does that say about the proportions? Some of the gas stays dissolved in the vinegar, and some lies in the bowl, because it is heavier than air. Which way does that push your results?",
+    "sample": [
+      [
+        4,
+        1.9
+      ],
+      [
+        8,
+        4.1
+      ],
+      [
+        12,
+        6.0
+      ],
+      [
+        16,
+        8.3
+      ],
+      [
+        20,
+        10.2
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        176
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              12
+            ],
+            [
+              340,
+              12
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "scale",
+          "at": [
+            128,
+            13
+          ],
+          "w": 150,
+          "c": 1
+        },
+        {
+          "area": [
+            [
+              74,
+              76
+            ],
+            [
+              58,
+              122
+            ],
+            [
+              150,
+              122
+            ],
+            [
+              134,
+              76
+            ]
+          ],
+          "color": "#f7f0cf"
+        },
+        {
+          "line": [
+            [
+              58,
+              128
+            ],
+            [
+              74,
+              74
+            ],
+            [
+              134,
+              74
+            ],
+            [
+              150,
+              128
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "swatch": [
+            160,
+            74,
+            40,
+            4
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "line": [
+            [
+              158,
+              73
+            ],
+            [
+              202,
+              73
+            ]
+          ],
+          "c": 4,
+          "w": 1.6
+        },
+        {
+          "area": [
+            [
+              164,
+              77
+            ],
+            [
+              180,
+              92
+            ],
+            [
+              196,
+              77
+            ]
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "line": [
+            [
+              164,
+              77
+            ],
+            [
+              180,
+              92
+            ],
+            [
+              196,
+              77
+            ]
+          ],
+          "c": 4,
+          "w": 1.4
+        },
+        {
+          "text": "300 mL of vinegar",
+          "at": [
+            104,
+            142
+          ],
+          "c": 2
+        },
+        {
+          "text": "soda on paper",
+          "at": [
+            212,
+            86
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "text": "both on the scale,",
+          "at": [
+            212,
+            52
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "text": "before and after",
+          "at": [
+            212,
+            34
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "circle": [
+            84,
+            112,
+            2.4
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            96,
+            106,
+            2.4
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            108,
+            112,
+            2.4
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            120,
+            106,
+            2.4
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            132,
+            112,
+            2.4
+          ],
+          "c": 4,
+          "fill": false
+        }
+      ],
+      "alt": "A kitchen scale carries a wide bowl of vinegar and beside it a small heap of baking soda on a piece of paper.",
+      "w": 360,
+      "h": 196
+    }
+  },
+  "vocabulary": [
+    [
+      "Conservation of mass",
+      "The total mass doesn't change in a reaction."
+    ],
+    [
+      "Closed vessel",
+      "One that no substance can get into or out of."
+    ],
+    [
+      "Reactants and products",
+      "What you start with, and what you get."
+    ],
+    [
+      "Constant proportions",
+      "A compound has its elements in one fixed ratio by mass."
+    ],
+    [
+      "Compound",
+      "A substance made of two or more elements that are joined."
+    ],
+    [
+      "Rearranged",
+      "Put together in a new way, without adding or losing any."
+    ]
+  ],
+  "judge": {
+    "situation": "20 g of hydrogen and 200 g of oxygen are made to react. How much water forms?",
+    "a": "Joseph: “220 g. Mass is conserved, so I add the two.”",
+    "b": "Amina: “180 g. The hydrogen can use only 160 g of the oxygen.”",
+    "better": "b",
+    "why": "Amina is right. Hydrogen and oxygen join as 1 to 8, so 20 g of hydrogen takes 160 g of oxygen. That gives 180 g of water, and 40 g of oxygen is left over. Mass is conserved in her answer as well: $180 + 40 = 220$ g. Joseph has forgotten that not everything has to react.",
+    "misconception": "If you take more oxygen, you get more water."
+  },
+  "puzzle": {
+    "question": "Around 1640 Jan van Helmont planted a small willow, 2.3 kg, in a pot with 90.7 kg of dry soil. For five years he gave it nothing but rain water. Then he weighed the tree: nearly 77 kg. He dried the soil and weighed it: only about 60 g was missing. He concluded that the 74 kg of wood, bark and roots had come from the water alone. Was he right? What had he forgotten?",
+    "approach": "He was right that it didn't come from the soil, and that was a great discovery. But he had forgotten the air. Nobody knew then that air has several gases with a mass, or that leaves take one of them in. A tree makes its wood from carbon dioxide and water. Of the dry mass nearly half is carbon, and all of that carbon was once in the air. It was a careful experiment with an open vessel: he weighed everything he could think of, except what he couldn't see.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        180
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              12
+            ],
+            [
+              340,
+              12
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "tree",
+          "at": [
+            74,
+            58
+          ],
+          "w": 60,
+          "c": 1
+        },
+        {
+          "area": [
+            [
+              40,
+              56
+            ],
+            [
+              48,
+              15
+            ],
+            [
+              100,
+              15
+            ],
+            [
+              108,
+              56
+            ]
+          ],
+          "color": "#8a6440"
+        },
+        {
+          "line": [
+            [
+              38,
+              58
+            ],
+            [
+              47,
+              14
+            ],
+            [
+              101,
+              14
+            ],
+            [
+              110,
+              58
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "text": "2.3 kg",
+          "at": [
+            24.0,
+            95.2
+          ],
+          "c": 3,
+          "anchor": "end"
+        },
+        {
+          "text": "90.7 kg of soil",
+          "at": [
+            74,
+            -4
+          ],
+          "c": 4
+        },
+        {
+          "icon": "tree",
+          "at": [
+            252,
+            58
+          ],
+          "w": 128,
+          "c": 1
+        },
+        {
+          "area": [
+            [
+              218,
+              56
+            ],
+            [
+              226,
+              15
+            ],
+            [
+              278,
+              15
+            ],
+            [
+              286,
+              56
+            ]
+          ],
+          "color": "#8a6440"
+        },
+        {
+          "line": [
+            [
+              216,
+              58
+            ],
+            [
+              225,
+              14
+            ],
+            [
+              279,
+              14
+            ],
+            [
+              288,
+              58
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "text": "77 kg",
+          "at": [
+            188.4,
+            137.36
+          ],
+          "c": 3,
+          "anchor": "end"
+        },
+        {
+          "text": "60 g less soil",
+          "at": [
+            252,
+            -4
+          ],
+          "c": 4
+        },
+        {
+          "arrow": [
+            [
+              128,
+              40
+            ],
+            [
+              196,
+              40
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "text": "5 years",
+          "at": [
+            162,
+            50
+          ],
+          "c": 4
+        },
+        {
+          "text": "only rain water",
+          "at": [
+            162,
+            20
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "A small willow in a pot of soil. Five years later it is a large tree in the same pot, and almost no soil is missing.",
+      "w": 360,
+      "h": 200
+    }
+  },
+  "talk": {
+    "ask": "When we burn wood, only a handful of ash is left. Where has the rest gone?",
+    "listen": "Into the air, as carbon dioxide and water vapour. If you could catch it all and weigh it, it would be heavier than the wood, because oxygen has joined in."
+  },
+  "toolkit": {
+    "skill": "Graphs and gradients",
+    "text": "When two quantities stand in a fixed ratio, their graph is a straight line through zero, and the ratio is its gradient. So plot your readings before you calculate. The line uses all of them at once, and shows you a slip at a glance: one point far off it. If the line is straight but misses zero, look for something that adds the same amount every time, such as a paper that you forgot to weigh."
+  }
+}
