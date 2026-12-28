@@ -12,7 +12,7 @@ BIGGER = "An atom with more electrons is always larger."
 SAME = "Elements in the same period behave alike."
 
 # ---------- pictures ----------
-def card(x, y, s, m, c, w=48): return [box(x, y, w, 44, c, False), big(s, x + w / 2, y + 20, 18, c), tx(m, x + w / 2, y + 5)]
+def card(x, y, s, m, c, w=48): return [box(x, y, w, 44, c, False), big(s, x + w / 2, y + 25, 17, c), tx(m, x + w / 2, y + 5)]
 TRIADS = P(188, [*[z for i, (c, L) in enumerate(((1, (('Li', '7'), ('Na', '23'), ('K', '39'))), (2, (('Ca', '40'), ('Sr', '88'), ('Ba', '137'))), (3, (('Cl', '35.5'), ('Br', '80'), ('I', '127'))))) for j, (s, m) in enumerate(L) for z in card(16 + 60 * j, 134 - 58 * i, s, m, c)],
                  tx('(7 + 39) ÷ 2 = 23', 206, 152, 1, 'start'), tx('(40 + 137) ÷ 2 = 88.5', 206, 94, 2, 'start'), tx('(35.5 + 127) ÷ 2 = 81', 206, 36, 3, 'start')],
            "Three triads of similar elements with their masses. Lithium 7, sodium 23, potassium 39. Calcium 40, strontium 88, barium 137. Chlorine 35.5, bromine 80, iodine 127. The middle mass is about the average of the other two.")
@@ -30,7 +30,7 @@ def table_():
             out.append(cell(p, g, c))
     for g in (1, 2, 13, 14, 15, 16, 17, 18): out.append(tx(str(g), x0 + (g - .5) * W, y0 - (20 if g in (1, 18) else 40) + 24, None, s=11))
     for p in range(1, 8): out.append(tx(str(p), 6, y0 - p * H + 5, None, s=11))
-    return P(188, out + [tx('groups 1, 2: metals', 14, 2, 1, 'start'), tx('17: halogens', 176, 2, 2), tx('18: noble gases', 336, 2, 3, 'end'), tx('3 to 12: transition metals', 125, 106, 4, s=12)],
+    return P(188, out + [tx('groups 1, 2: metals', 14, 2, 1, 'start'), tx('17: halogens', 176, 2, 2), tx('18: noble gases', 336, 2, 3, 'end'), tx('3–12: transition metals', 125, 106, 4, s=12)],
              "The outline of the modern table: seven rows, the periods, and eighteen columns, the groups. Groups 1 and 2 are metals, 3 to 12 the transition metals, 17 the halogens, 18 the noble gases.")
 WHOLE = table_()
 SIZES = P(170, [*[z for i, (s, r) in enumerate((('Na', 166), ('Mg', 141), ('Al', 121), ('Si', 111), ('P', 107), ('S', 105), ('Cl', 102))) for z in (circ(34 + 45 * i, 118, r * .135, 1), tx(s, 34 + 45 * i, 114, 1))], ar(30, 84, 310, 84, 4, 2.4), tx('the same shells, more protons: smaller', 170, 66, 4),
