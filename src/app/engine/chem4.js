@@ -59,9 +59,9 @@ const CONDUCTS = [[0, 20, 60], [0, 0, 0]];
 export const cellCurrent = p => pick(pick(CONDUCTS, p.stuff), p.state) * p.volts;
 
 // "Electrons that change hands".
-export const GIVERS = [['Li', 1, 'lithium'], ['Na', 1, 'sodium'], ['K', 1, 'potassium'], ['Mg', 2, 'magnesium'], ['Ca', 2, 'calcium'], ['Al', 3, 'aluminium']];
+export const GIVERS = [['Na', 1, 'sodium'], ['Mg', 2, 'magnesium'], ['Al', 3, 'aluminium']];   // the slider says how many electrons the metal gives
 export const TAKERS = [['F', 1, 'fluorine', 'fluoride'], ['Cl', 1, 'chlorine', 'chloride'], ['O', 2, 'oxygen', 'oxide'], ['S', 2, 'sulfur', 'sulfide'], ['N', 3, 'nitrogen', 'nitride']];
-export const swap = p => { const m = pick(GIVERS, p.metal), n = pick(TAKERS, p.taker), g = gcd(m[1], n[1]); return { m, n, metals: n[1] / g, takers: m[1] / g, moved: m[1] * n[1] / g }; };
+export const swap = p => { const m = pick(GIVERS, p.metal - 1), n = pick(TAKERS, p.taker), g = gcd(m[1], n[1]); return { m, n, metals: n[1] / g, takers: m[1] / g, moved: m[1] * n[1] / g }; };
 export const moved = p => swap(p).moved;
 
 // "Inside a metal wire": copper resists more as it gets hotter (0.39% for each degree).

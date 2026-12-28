@@ -61,7 +61,7 @@ export const MODELS = {
   share: { control: 'pairs', output: 'Outer electrons round the atom', unit: '', f: around },
   octet: { control: 'bonds', output: 'Electrons round the middle atom', unit: '', f: roundCentre },
   saltcell: { control: 'state', output: 'Current', unit: 'mA', f: cellCurrent },
-  transfer: { control: 'taker', output: 'Electrons that change hands', unit: '', f: moved },
+  transfer: { control: 'metal', output: 'Electrons that change hands', unit: '', f: moved },
   fmass: { control: 'o', output: 'Mass of the molecule', unit: 'u', f: fmassOf },
   metal: { control: 'temp', output: 'Current in the wire', unit: 'A', f: wireI },
   tablet: { control: 'temp', output: 'Average time until the tablet has dissolved', unit: 's', f: meanTime },

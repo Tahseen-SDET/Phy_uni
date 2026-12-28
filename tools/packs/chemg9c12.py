@@ -1,6 +1,6 @@
 """Grade 9 Chemistry, C12 Writing chemical formulae (NCERT Class 9 Ch 9; ICSE 9 The language of chemistry; IGCSE 3.1).
 Three concepts: reading a formula and counting its atoms; ions whose charges cancel, with brackets; names and valencies.
-C11 (ions) comes just before it on the path but is written later, so the lesson opens with a short reminder about ions.
+C11 (ions) comes just before it on the path, so the lesson opens with only a short reminder about ions.
 Facts used: the ions and names are those of the NCERT table (iron(II) = ferrous, iron(III) = ferric, copper(I) = cuprous, copper(II) =
 cupric); potash alum is KAl(SO4)2·12H2O; DAP fertiliser is (NH4)2HPO4; Dalton wrote water as one atom of hydrogen and one of oxygen
 (1808), before the masses were well known; bone mineral is Ca5(PO4)3OH."""

@@ -52,13 +52,16 @@ describe('the animations of how atoms join', () => {
   });
   it('moves electrons until the charges cancel', () => {
     const f = (metal, taker) => { const s = swap({ metal, taker }); return [s.m[0], s.metals, s.n[0], s.takers, s.moved]; };
-    expect(f(1, 1)).toEqual(['Na', 1, 'Cl', 1, 1]); expect(f(3, 4)).toEqual(['Mg', 3, 'N', 2, 6]); expect(f(5, 2)).toEqual(['Al', 2, 'O', 3, 6]); expect(f(4, 3)).toEqual(['Ca', 1, 'S', 1, 2]);
+    expect(f(1, 1)).toEqual(['Na', 1, 'Cl', 1, 1]); expect(f(2, 4)).toEqual(['Mg', 3, 'N', 2, 6]); expect(f(3, 2)).toEqual(['Al', 2, 'O', 3, 6]); expect(f(2, 3)).toEqual(['Mg', 1, 'S', 1, 2]);
   });
   it('adds up masses and shares, and times tablets', () => {
     expect(fmassOf({ c: 12, h: 22, o: 11 })).toBe(342); expect(compound({ c: 6, h: 12, o: 6 })).toBe('glucose'); expect(carbonShare({ c: 1, h: 0, o: 1 })).toBeCloseTo(42.86, 2); expect(carbonShare({ c: 1, h: 0, o: 2 })).toBeCloseTo(27.27, 2);
     expect(MODELS.fmass.f({ c: 2, h: 6, o: 1 })).toBe(46); expect(OUTPUTS.fmass.share.f({ c: 1, h: 4, o: 0 })).toBeCloseTo(75, 9);
     const t = { temp: 20, pieces: 0, trial: 1 }; expect(meanTime(t)).toBeCloseTo(64.4, 1); expect(meanTime({ ...t, temp: 60 }) / meanTime(t)).toBeCloseTo(0.25, 9); expect(meanTime({ ...t, pieces: 3 }) / meanTime(t)).toBeCloseTo(0.25, 9);
     const l = tablets(t); expect(new Set(l.map(x => x.toFixed(1))).size).toBeGreaterThan(3); expect((Math.max(...l) - Math.min(...l)) / meanTime(t)).toBeGreaterThan(0.1);
+  });
+  it('gives every animation a slider with a scale, for the graph and the table under it', () => {
+    for (const [sim, rows] of Object.entries(J('content/legacy/SIM_CONTROLS.json'))) expect([sim, rows.some(r => !['switch', 'steps'].includes(r[7]))]).toEqual([sim, true]);
   });
   it('has the same lists on its sliders', () => {
     const c = J('content/legacy/SIM_CONTROLS.json'); expect(c.vessel[0][8].length).toBe(CHANGES.length); expect(c.ratio[0][8]).toEqual(JOINS.map(j => j.name)); expect(c.share[0][8].length).toBe(SHARERS.length); expect(c.octet[0][8]).toEqual(CENTRES.map(x => x.name));
