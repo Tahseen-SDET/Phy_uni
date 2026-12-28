@@ -12,8 +12,8 @@ MANY = "An atom can make as many bonds as it likes."
 
 # ---------- pictures ----------
 def ring(x, y, r, c): return circ(x, y, r, c, False)
-PAIRS = P(170, [ring(58, 100, 30, 1), ring(98, 100, 30, 1), big('H', 46, 93, 20), big('H', 110, 93, 20), dot(78, 106, 1, 4), dot(78, 94, 1, 4), tx('2 round each', 78, 48, 1), tx('H₂', 78, 22),
-                ring(214, 100, 42, 3), ring(276, 100, 42, 3), *dots(214, 100, ([('Cl', 0, 0), ('Cl', 1, 0)], [(0, 1, 1)]), D=62, big_=20), tx('8 round each', 245, 48, 3), tx('Cl₂', 245, 22), tx('the shared pair counts for both', 170, 154, 2)],
+PAIRS = P(170, [ring(58, 100, 30, 1), ring(98, 100, 30, 1), big('H', 46, 93, 20), big('H', 110, 93, 20), dot(78, 106, 1, 4), dot(78, 94, 1, 4), tx('2 round each', 78, 40, 1), tx('H₂', 78, 18),
+                ring(214, 100, 42, 3), ring(276, 100, 42, 3), *dots(214, 100, ([('Cl', 0, 0), ('Cl', 1, 0)], [(0, 1, 1)]), D=62, big_=20), tx('8 round each', 245, 40, 3), tx('Cl₂', 245, 18), tx('the shared pair counts for both', 170, 154, 2)],
           "Two hydrogen atoms whose shells overlap, with one shared pair in the middle: two electrons round each. Two chlorine atoms with one shared pair, and three more pairs on each: eight electrons round each.")
 OXY = P(130, [*dots(66, 74, 'O2', D=66, big_=26), tx('two shared pairs', 100, 16, 1), ar(168, 74, 206, 74, 4, 2.6), *dots(244, 74, 'O2', D=52, big_=26, lines=True), tx('written O=O', 270, 16, 3)],
         "An oxygen molecule as a dot structure, with two shared pairs between the atoms and two lone pairs on each. Beside it the same molecule with two lines for the double bond.")
@@ -23,7 +23,7 @@ WEAK = P(176, [*water_(70, 128), *water_(170, 108), *water_(270, 128), *water_(1
         "Five water molecules. Inside each, two hydrogen atoms are held tightly to the oxygen atom. Between the molecules only weak forces act, drawn as dashed lines.")
 G = lambda k: f"min(1,max(0,n-{k}))"
 BOND = DIAG([-30, -52, 330, 118], [dict(circle=[40, 70, 22], c=1, fill=True), dict(circle=["=40+154-23*(n-1)+3*(n-1)*(n-1)", 70, 22], c=1, fill=True), dict(text="C", at=[40, 65]), dict(text="C", at=["=40+154-23*(n-1)+3*(n-1)*(n-1)", 65]),
-    dict(line=[[62, 70], ["=18+154-23*(n-1)+3*(n-1)*(n-1)", 70]], c=2, w=3), dict(line=[[62, 80], [f"=62+{G(1)}*(92-23*(n-1)+3*(n-1)*(n-1)+18)", 80]], c=2, w=3), dict(line=[[62, 60], [f"=62+{G(2)}*(92-23*(n-1)+3*(n-1)*(n-1)+18)", 60]], c=2, w=3),
+    *[dict(line=[[62, y], ["=18+154-23*(n-1)+3*(n-1)*(n-1)", y]], c=2, w=3) for y in (f"=70+5*{G(1)}+5*{G(2)}", f"=70-5*{G(1)}-5*{G(2)}", f"=70+5*{G(1)}-5*{G(2)}")],
     dict(text="{154-23*(n-1)+3*(n-1)*(n-1)} pm apart", at=[40, 104], anchor="start", c=1), dict(line=[[0, -30], [300, -30]], c=4, w=1.5), dict(box=[0, -20, "=(347+288*(n-1)-21*(n-1)*(n-1))/3", 24], c=3, fill=True), dict(text="energy to break it: {347+288*(n-1)-21*(n-1)*(n-1)} kJ", at=[0, 14], anchor="start", c=3), dict(text="0", at=[0, -46], c=4), dict(text="900", at=[300, -46], c=4)],
     "Two carbon atoms with one, two or three bonds between them. With more bonds the atoms come closer, and the bar for the energy needed to break them grows.", w=350, h=190, stretch=True)
 
