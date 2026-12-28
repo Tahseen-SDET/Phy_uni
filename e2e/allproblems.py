@@ -15,6 +15,7 @@ async (iid) => {
   else if (p.type === 'order') { inst.order = p.items.map((_, i) => i); card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'vector') { const o = p.origin || [0, 0]; inst.vec = [o[0] + p.answer.x, o[1] + p.answer.y]; card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'shells') { inst.shells = [...PU.problems.shells(p)]; card.querySelector('[data-pu-check="sure"]').click(); }
+  else if (p.type === 'dots') { inst.dots = PU.problems.dots(p); card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'fbd') { inst.fbd = Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])); card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'equation') { if (p.ask === 'balance') inst.eq = { n: [...p.answer], touched: true, count: false }; else inst.text = p.formula || `${p.left.map((f, i) => p.answer[i] + f).join(' + ')} -> ${p.right.map((f, i) => p.answer[p.left.length + i] + f).join(' + ')}`; card.querySelector('[data-pu-check="sure"]').click(); }
   else if (p.type === 'ray') { inst.ray = { ...PU.problems.ray(p), moved: [0, 1, 'img'] }; card.querySelector('[data-pu-check="sure"]').click(); }
