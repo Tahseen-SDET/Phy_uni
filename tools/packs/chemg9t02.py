@@ -15,7 +15,7 @@ CURVE = PLOT((0, 60, "temperature (°C)", 10), (0, 120, "time until dissolved (s
              "The time a tablet takes against the temperature of the water. Five points lie close to a smooth curve that falls steeply at first and then more gently: 91 seconds at 10 degrees, 23 seconds at 50 degrees.", w=340, h=210)
 ODD = PLOT((0, 60, "temperature (°C)", 10), (0, 120, "time (s)", 20), [dict(points=[[10, 90], [20, 63], [30, 66], [40, 33], [50, 23]], c=2)],
            "Five points: 90 seconds at 10 degrees, 63 at 20, 66 at 30, 33 at 40 and 23 at 50. The third lies far above the line of the others.", w=340, h=200)
-FIT = PLOT((0, 60, "temperature (°C)", 10), (0, 120, "time (s)", 20), [dict(points=AVG, c=2), dict(curve="A*exp(-0.693*(x-20)/h)", c=1, **{"from": 5, "to": 58})],
+FIT = PLOT((0, 60, "temperature (°C)", 10), (0, 150, "time (s)", 25), [dict(points=AVG, c=2), dict(curve="A*exp(-0.693*(x-20)/h)", c=1, **{"from": 10, "to": 58})],
            "Five points and a falling curve that follows two sliders.", w=340, h=210)
 MISS = "+".join(f"abs({y}-A*exp(-0.693*({x}-20)/h))" for x, y in AVG)
 def tag(x, y, w, t, c): return [box(x, y, w, 26, c), tx(t, x + w / 2, y + 9)]
@@ -40,7 +40,7 @@ T2 = pack2("T2", year="chem-g9", sim="tablet", covers=["chem.planning", "chem.re
         "Two tablets are never quite the same, and nor are your thumbs. So take three tries at each temperature, and work out the average. Draw the table before you begin, with units in the headings.\n\nSometimes one reading lies far from the others. Don't rub it out. Look for the reason: did the tablet break? Repeat it. If you leave the odd one out of the average, say so. Such a reading is called an **anomaly**."),
     SEC("A line that isn't straight",
         "Plot the average time against the temperature. Don't join the points like beads. Draw one smooth line that passes close to all of them. Here it is a curve: steep at first, then flatter. From a curve you can read what you never measured, such as the time at 35 °C. And you can look for a pattern: how many degrees does it take until the time has halved?",
-        explore=EXPLORE([("A", "Time at 20 °C", 40, 90, 2, 80, "s"), ("h", "Degrees for half the time", 10, 40, 2, 34, "°C")], FIT, readout=[("Total miss (smaller is better)", MISS, "s")], title="Fit the curve", text="Move the two sliders until the curve passes close to all five points. How many degrees halve the time?")),
+        explore=EXPLORE([("A", "Time at 20 °C", 40, 90, 2, 80, "s"), ("h", "Degrees for half the time", 14, 34, 2, 34, "°C")], FIT, readout=[("Total miss (smaller is better)", MISS, "s")], title="Fit the curve", text="Move the two sliders until the curve passes close to all five points. How many degrees halve the time?")),
     SEC("What you may say, and how sure you are",
         "A **conclusion** answers the question from the results: “From 10 to 50 °C the time fell from 91 s to 23 s. It halved for about every 20 °C.” You may add **why**, from what you know: in warm water the particles are faster and hit the tablet more often. But keep the two apart. The graph shows the first, and not the second.\n\nIn the **evaluation** be honest. How far apart were your tries? Did something go wrong **every** time, in the same direction? Hot water cools while you wait, for example. Then your times for hot water are a little too long. And what would you change next time?",
         figure=CURVE)],
