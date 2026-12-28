@@ -3,7 +3,8 @@ IGCSE 2.2). Two concepts: how electrons fill the shells; outer electrons and val
 Facts used: the arrangements of the first twenty elements; the energy to pull one electron off an atom (first ionisation energies in
 eV, NIST: H 13.6, He 24.6, Li 5.4, Be 9.3, B 8.3, C 11.3, N 14.5, O 13.6, F 17.4, Ne 21.6, Na 5.1, Mg 7.6, Al 6.0, Si 8.2, P 10.5,
 S 10.4, Cl 13.0, Ar 15.8, K 4.3, Ca 6.1; Na's second 47.3). Cavendish, 1785: a bubble of at most 1/120 of the nitrogen was left over;
-Rayleigh and Ramsay, 1894: argon, 0.93% of the air. Coins whose middles lie on a circle of n coin widths: pi/arcsin(1/2n)."""
+Rayleigh and Ramsay, 1894: argon, 0.93% of the air. Coins whose middles lie on a circle of n coin widths: pi/arcsin(1/2n).
+Read against NCERT Class 9 (2026-27), chapter 8, on 28 December 2026."""
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, shells, sw, tx, big, set_topics
 
@@ -49,7 +50,7 @@ C7 = pack2("C7", year="chem-g9", sim="shells", covers=["chem.shells", "chem.vale
         figure=GRID,
         explore=EXPLORE([("z", "Number of electrons", 1, 18, 1, 6, "")], FILL, title="Fill them up", text="With which numbers is there no gap in the last shell that has been started?")),
     SEC("The outer shell decides",
-        "When two atoms meet, only their outsides touch. So the electrons in the outer shell, the **valence electrons**, decide what happens. Look down the columns of the picture. Lithium and sodium each have one outer electron, and both are soft metals that react with water. Fluorine and chlorine each have seven, and both are poisonous gases that attack nearly everything. With the same outside, elements behave alike.\n\nYou can even measure the shells. It takes energy to pull an electron off an atom. For the elements in one row it takes more and more, because the nucleus gets more protons and holds on harder. Then, at the first element of a new shell, the energy drops steeply: that electron is further out, and the full shells inside keep the pull of the nucleus from it."),
+        "When two atoms meet, only their outsides touch. So the electrons in the outer shell, or **valence shell**, decide what happens. They are the **valence electrons**. Look down the columns of the picture. Lithium and sodium each have one outer electron, and both are soft metals that react with water. Fluorine and chlorine each have seven, and both are poisonous gases that attack nearly everything. With the same outside, elements behave alike.\n\nYou can even measure the shells. It takes energy to pull an electron off an atom. For the elements in one row it takes more and more, because the nucleus gets more protons and holds on harder. Then, at the first element of a new shell, the energy drops steeply: that electron is further out, and the full shells inside keep the pull of the nucleus from it."),
     SEC("Eight is enough",
         "Helium, neon and argon have full outer shells. They are called **noble gases**: they give nothing, take nothing, and are found as single atoms. For all other atoms a full outer shell is the goal, eight electrons as a rule, or two for the smallest atoms.\n\nThere are three ways to get there. An atom with few outer electrons **gives** them away, and the full shell below becomes its outside. Metals do that. An atom that is nearly full **takes** what is missing, as chlorine does. And two atoms that both want electrons can **share** some, so that both count them. Carbon, right in the middle with four, always shares.",
         figure=GIVE),

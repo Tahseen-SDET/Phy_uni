@@ -4,7 +4,8 @@ Facts used: J. J. Thomson, 1897: rays balanced between an electric and a magneti
 drops (from 1909): charge 1.60e-19 C, so mass 9.11e-31 kg, 1/1836 of a proton (1/1840 in school books). Goldstein, 1886: canal rays
 behind a cathode with holes; Rutherford, 1919: protons knocked out of nitrogen. Chadwick, 1932 (Proc. R. Soc. A 136, 692): alpha
 particles on beryllium; the fastest protons out of paraffin wax had 3.3e7 m/s, and nitrogen nuclei 4.7e6 m/s, from which he found a
-mass of 1.15 protons with an error of a tenth; today 1.001. A head-on hit gives the target 2m/(m + M) of the speed."""
+mass of 1.15 protons with an error of a tenth; today 1.001. A head-on hit gives the target 2m/(m + M) of the speed.
+Read against CBSE's Science at Advanced Level (2026-27), chapter 6, on 28 December 2026. Nothing was missing."""
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, sw, tx, set_topics
 

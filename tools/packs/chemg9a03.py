@@ -4,7 +4,8 @@ Facts used: 18 August 1868, a total eclipse of the Sun over Guntur: Jules Jansse
 the flames at the Sun's edge, a yellow one at 587.5 nm; Lockyer named the element helium; Ramsay found it on the Earth in 1895
 (Shaastra, IIT Madras; APS News; Physics Today). Lines of the elements: NIST. Hydrogen: levels -13.6/n^2 eV; Rydberg, 1888:
 1/wavelength = R(1/n1^2 - 1/n2^2), R = 1.097e7 per metre; 1240 eV nm. Sodium's first level is 2.10 eV above its lowest. A CD's
-tracks are 1.6 micrometres apart; light that falls straight on it leaves at an angle whose sine is wavelength/track distance."""
+tracks are 1.6 micrometres apart; light that falls straight on it leaves at an angle whose sine is wavelength/track distance.
+Read against CBSE's Science at Advanced Level (2026-27), chapter 6, on 28 December 2026. Sodium's yellow lines: 589.0 and 589.6 nm."""
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, sw, tx, big, set_topics
 
@@ -50,7 +51,7 @@ A3 = pack2("A3", year="chem-g9", sim="jumps", covers=["chem.spectra", "chem.leve
         "Send the light of a glowing wire through a narrow slit and a prism, and you get a rainbow: every colour, without a gap. All hot solids give the same **continuous spectrum**, whatever they are made of.\n\nNow take a glass tube with a little hydrogen in it, and make the gas glow with a high voltage. To your eye it is pink. Behind the prism there is no rainbow, just four sharp lines on black: a **line spectrum**. Helium gives others, and neon others again. No two elements have the same lines. So a chemist who sees the lines knows which atoms are there, in a flame, in a street lamp, or in a star.",
         figure=STRIPS),
     SEC("Why only certain colours?",
-        "In Rutherford's atom an electron could have any energy, and glowing gases would show rainbows. The lines were the riddle that Bohr solved in 1913. His electrons stand on a ladder of **energy levels**. In hydrogen level $n$ lies at $-13.6/n^2$ electron volts (eV). An electron volt is a tiny amount of energy that suits atoms, and the minus sign says that the electron is bound: it would need that much to get away.\n\nA high voltage throws electrons up the ladder. They fall back within a moment, and each jump sends out **one packet of light** with the energy $E = E_{\\text{high}} - E_{\\text{low}}$. No electron stops between two rungs, so there is nothing between two lines.",
+        "In Rutherford's atom an electron could have any energy, and glowing gases would show rainbows. The lines were the riddle that Bohr solved in 1913. His electrons stand on a ladder of **energy levels**. In hydrogen level $n$ lies at $-13.6/n^2$ electron volts (eV). An electron volt is a tiny amount of energy that suits atoms, and the minus sign says that the electron is bound: it would need that much to get away.\n\nA high voltage throws electrons up the ladder. They fall back within a moment, and each jump sends out **one packet of light** with the energy $E = E_{\\text{high}} - E_{\\text{low}}$. No electron stops between two rungs, so there is nothing between two lines. The idea of such packets, or **quanta**, came from Max Planck in 1900.",
         figure=LADDER),
     SEC("From energy to colour",
         "The energy of a packet fixes its wavelength: $\\lambda = 1240/E$, with $E$ in electron volts and $\\lambda$ in nanometres. More energy means a shorter wavelength. The jump from level 3 to level 2 sets free $3.40 - 1.51 = 1.89$ eV. That gives $1240/1.89 = 656$ nm, the red line.",
@@ -59,7 +60,7 @@ A3 = pack2("A3", year="chem-g9", sim="jumps", covers=["chem.spectra", "chem.leve
         "Jumps that end on the same level form a **series**. Those down to level 2, the **Balmer** series, are the ones you can see. Those down to level 1, the **Lyman** series, are larger, and lie in the ultraviolet. The **Paschen** series ends on level 3, in the infrared. Brackett and Pfund found the next two.\n\nIn 1888 Johannes Rydberg had put all of them into one formula, without knowing why it worked: $\\frac{1}{\\lambda} = R\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$, with $R = 1.097 \\times 10^7$ per metre. Bohr's ladder gives exactly this formula.",
         figure=SERIES),
     SEC("Where Bohr's atom ends",
-        "Bohr's model gets hydrogen right, and every ion with a single electron. For helium, with two, it already fails, and it can't explain why some lines, seen with a very good instrument, are really several lines close together. Electrons don't run on tracks like little balls. But the energy levels stayed, and today's theory builds on them.")],
+        "Bohr's model gets hydrogen right, and every ion with a single electron. For helium, with two, it already fails, and it can't explain why many lines, seen with a very good instrument, are really two or more close together. Sodium's yellow is two lines, 589.0 and 589.6 nm. Nor does it say why lines split in a strong magnet (the **Zeeman effect**) or between charged plates (the **Stark effect**). Electrons don't run on tracks like little balls: today they are drawn as clouds. But the energy levels stayed, and today's theory builds on them.")],
   points=["Hot solids give a continuous spectrum, glowing gases a line spectrum.",
           "Every element has its own set of lines.",
           "An electron that falls to a lower level gives out one packet of light with exactly the difference in energy.",

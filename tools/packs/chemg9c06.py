@@ -3,7 +3,8 @@ Two concepts: Bohr's atom and its shells; atomic number, mass number and symbols
 Facts used: Bohr, 1913 (Philosophical Magazine): electrons on certain orbits only, without giving off light; hydrogen's levels
 -13.6/n^2 eV, orbit radius 0.053 n^2 nm; a shell holds at most 2n^2 electrons. Moseley, 1913: X-rays give the number of protons,
 and show gaps at 43, 61, 72 and 75. An electron has 1/1840 of a proton's mass. A 5-rupee coin of the 2019 series weighs 6.74 g, and
-6.74 g/1840 = 3.7 mg is about one sesame seed. A muon has the charge of an electron and 207 times its mass."""
+6.74 g/1840 = 3.7 mg is about one sesame seed. A muon has the charge of an electron and 207 times its mass.
+Read against NCERT Class 9 (2026-27), chapter 8, on 28 December 2026. Iron-56 has 30 neutrons and uranium-238 has 146."""
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, shells, sw, tx, big, set_topics
 
@@ -26,6 +27,18 @@ ROOM = DIAG([-1, -1.4, 36, 5.2], [dict(box=[0, 1.6, 32, 1.6], c=4, fill=False), 
 CHART = PLOT((0, 60, "protons", 10), (0, 90, "neutrons", 10), [dict(line=[[0, 0], [60, 60]], c=4, dash=True), dict(points=[[2, 2], [6, 6], [8, 8], [14, 14], [20, 20], [26, 30], [29, 34], [38, 50], [47, 61], [50, 70], [56, 82]], c=2), dict(text="equal numbers", at=[43, 36], c=4, anchor="start"), dict(text="stable atoms", at=[30, 66], c=2, anchor="end")],
     "Neutrons against protons for some stable atoms. Up to 20 protons the points lie on the line of equal numbers. Then they rise above it: 26 protons with 30 neutrons, 50 protons with 70 neutrons.", w=350, h=230)
 
+EL = [('H', 'hydrogen'), ('He', 'helium'), ('Li', 'lithium'), ('B', 'boron'), ('C', 'carbon'), ('N', 'nitrogen'), ('O', 'oxygen'), ('F', 'fluorine'), ('Ne', 'neon'), ('Na', 'sodium'),
+      ('Mg', 'magnesium'), ('Al', 'aluminium'), ('Si', 'silicon'), ('P', 'phosphorus'), ('S', 'sulfur'), ('Cl', 'chlorine'), ('Ar', 'argon'), ('K', 'potassium'), ('Ca', 'calcium'), ('Fe', 'iron'),
+      ('Co', 'cobalt'), ('Cu', 'copper'), ('Zn', 'zinc'), ('Br', 'bromine'), ('Ag', 'silver'), ('Sn', 'tin'), ('I', 'iodine'), ('Ba', 'barium'), ('W', 'tungsten'), ('Au', 'gold'), ('Hg', 'mercury'), ('Pb', 'lead'), ('U', 'uranium')]
+OLD_ = {'Na', 'K', 'Fe', 'Cu', 'Ag', 'Sn', 'W', 'Au', 'Hg', 'Pb'}
+def symbols():
+    out = []
+    for i, (q, name) in enumerate(EL):
+        x, w, y = (1, 116, 239)[i % 3], (112, 120, 112)[i % 3], 330 - 30 * (i // 3)
+        out += [box(x, y - 8, w, 26, 2 if q in OLD_ else 4, False), big(q, x + 19, y - 1, 16, 2 if q in OLD_ else 1), tx(name, x + 37, y, None, 'start')]
+    return P(352, out, "The symbols of 33 elements with their names, from hydrogen, H, to uranium, U. Ten are marked because their symbol comes from an older name: sodium Na, potassium K, iron Fe, copper Cu, silver Ag, tin Sn, tungsten W, gold Au, mercury Hg and lead Pb.", W=352)
+SYMS = symbols()
+
 C6 = pack2("C6", year="chem-g9", sim="atom", covers=["chem.bohr", "chem.atomic-number"], prereq=["chem.nucleus", "math.arith"],
   outcomes=["I can describe Bohr's atom, and say which problem of Rutherford's atom it solves.",
             "I can find the protons, neutrons and electrons of an atom from its atomic number and its mass number.",
@@ -37,13 +50,16 @@ C6 = pack2("C6", year="chem-g9", sim="atom", covers=["chem.bohr", "chem.atomic-n
   chapter=[
     SEC("Bohr's rule",
         "Rutherford's electrons should spiral into the nucleus. Bohr's answer was a new rule. An electron can't be just anywhere. It moves on one of a few **shells**, and each shell has its own **fixed energy**. As long as it stays on its shell, it gives off nothing and loses nothing. So the atom is stable.\n\nAn electron can change its shell, but only in one jump. To go outwards it has to take in exactly the difference in energy. When it falls back, it gives exactly that difference out again, usually as light. Think of a staircase: you can stand on the second step or on the third, and never in between.",
-        figure=RUNGS),
+        figure=RUNGS, after="Bohr called these paths **orbits** or stationary states. Today's theory has no paths. It says only where an electron is likely to be, and draws that as an **electron cloud**. The fixed energies stayed."),
     SEC("Room for so many",
         "The shells are numbered 1, 2, 3, 4 from the inside, or called K, L, M, N. The further out, the more energy. And each has only so much room: shell number $n$ holds at most $2n^2$ electrons. So the first shell is full with 2 electrons, and the second with 8. An atom with more electrons needs more shells. How they fill up, one element after another, is next week's story.",
         explore=EXPLORE([("n", "Shell number", 1, 4, 1, 2, "")], ROOM, title="How much room?", text="Which shell is the first that could hold all the electrons of an argon atom, 18 of them?")),
+    SEC("A letter or two for each element",
+        "We know 118 elements. John Dalton drew a little picture for each of his: a circle with a dot, a black circle, a circle with a cross. In 1813 the Swede Jacob Berzelius had a better idea: letters, which anyone can write and print. Today an international body, **IUPAC**, approves every name and symbol. The first letter is a capital, and the second, if there is one, is small: Co is cobalt, and CO is carbon monoxide.",
+        figure=SYMS, after="Ten of these come from older names, most of them Latin: natrium, kalium, ferrum, cuprum, argentum, stannum, aurum, hydrargyrum, plumbum, and Wolfram, the German name of tungsten."),
     SEC("The number that names an element",
-        "What makes gold gold? Not its mass, and not its electrons, which come and go. It is the number of **protons** in the nucleus: the **atomic number**, Z. Every atom with 79 protons is gold. With 78 it is platinum, with 80 mercury.\n\nThe neutrons add mass. Protons and neutrons together make the **mass number**, A. The electrons are so light that they aren't counted. So the number of neutrons is $A - Z$. A sodium atom has $Z = 11$ and $A = 23$: 11 protons, 12 neutrons and, being neutral, 11 electrons.",
-        figure=SYMBOL, after="The first letter of a symbol is a capital, and the second, if there is one, is small: Co is cobalt, and CO is carbon monoxide. Some symbols come from Latin names: Na from natrium, K from kalium, Fe from ferrum, Au from aurum."),
+        "What makes gold gold? Not its mass, and not its electrons, which come and go. It is the number of **protons** in the nucleus: the **atomic number**, Z. Every atom with 79 protons is gold. With 78 it is platinum, with 80 mercury.\n\nThe neutrons add mass. Protons and neutrons together make the **mass number**, A. The electrons are so light that they aren't counted. So the number of neutrons is $A - Z$. A sodium atom has $Z = 11$ and $A = 23$: 11 protons, 12 neutrons and, being neutral, 11 electrons.\n\nWhat are neutrons good for? Protons push each other apart. Neutrons don't, and they help to hold the nucleus together. Ordinary hydrogen, with its single proton, needs none. Iron has 30 for its 26 protons, and uranium 146 for its 92.",
+        figure=SYMBOL),
     SEC("When the electrons don't match",
         "An atom can lose electrons, or pick some up. Then the charges no longer cancel, and it is an **ion**. A sodium atom that loses one electron has 11 protons and 10 electrons, so its charge is +1. We write Na⁺. A sulfur atom that takes up two electrons becomes S²⁻: the charge stands at the top right, with the number before the sign.\n\nThe nucleus doesn't notice. Z and A stay the same, and sodium stays sodium. To change one element into another you would have to change the number of protons. No fire and no acid can do that. It takes a nuclear reaction, as in the Sun.",
         figure=ION)],
@@ -111,10 +127,10 @@ C6 = pack2("C6", year="chem-g9", sim="atom", covers=["chem.bohr", "chem.atomic-n
       ["Work out $2n^2$ for each of the four.", "2, 8, 18, 32.", "Add them up.", "60. Real atoms begin a new shell before the old one is quite full, so no neutral atom with 60 electrons looks like this."],
       "$2 + 8 + 18 + 32 = 60$.", tol=0.001), ch=True),
     # ---- Day 2: Z, A and symbols ----
-    D(2, C(1, "o3", "Which of these stands for the metal cobalt?",
-      [("CO", "Two capitals are two elements: this is carbon monoxide, a poisonous gas."), ("co", "The first letter is always a capital."), ("*Co", "Yes: a capital and a small letter, one element."), ("cO", "The other way round: the first is the capital.")],
-      ["How is the first letter written?", "As a capital.", "And the second?", "Small. Two capitals would be two elements."],
-      "Co: first letter a capital, second one small.")),
+    D(2, C(1, "o3", "A class has made cards with symbols and names. Which card is wrong?",
+      [("K, potassium", "Right: K comes from its Latin name, kalium."), ("Pb, lead", "Right: from the Latin plumbum, which also gave us the word plumber."), ("*CO, cobalt", "Yes, this one is wrong: two capitals are two elements, carbon and oxygen. Cobalt is Co."), ("W, tungsten", "Right: from its German name, Wolfram.")],
+      ["Three of them come from older names.", "Kalium, plumbum, Wolfram: these are right.", "How is the second letter of a symbol written?", "Small. CO is carbon monoxide, and cobalt is Co."],
+      "Cobalt is Co: a capital and a small letter. CO is a gas, carbon monoxide.")),
     D(2, F(C(2, "o2", "A student has filled in this table for neutral atoms, with the numbers of protons (p), neutrons (n) and electrons (e). In which line is there a mistake?",
       [("Boron", "$5 + 6 = 11$, and 5 electrons. Correct."), ("Nitrogen", "$7 + 7 = 14$, and 7 electrons. Correct."), ("*Magnesium", "Yes: $24 - 12 = 12$ neutrons, not 24."), ("Phosphorus", "$15 + 16 = 31$, and 15 electrons. Correct.")],
       ["Add protons and neutrons in each line.", "Compare with the mass number.", "Boron 11, nitrogen 14, phosphorus 31: all correct.", "Magnesium: $12 + 24 = 36$, but the mass number is 24."],

@@ -4,7 +4,8 @@ Rutherford's model left open.
 Facts used: J. J. Thomson found the electron in 1897; Geiger and Marsden's experiments in Rutherford's laboratory in Manchester, 1909
 to 1913; Rutherford's paper, 1911. An electron has 1/1836 of a proton's mass ("about 1/1840"). Alpha particles of 7.7 MeV move at
 about 19 000 km/s; the foil was about 0.4 µm thick; a gold atom is 0.288 nm wide and its nucleus about 14 fm. The flashes counted at
-each angle are Geiger and Marsden's (1913, gold). A charge that circles gives off light and would reach the nucleus in about 10^-11 s."""
+each angle are Geiger and Marsden's (1913, gold). A charge that circles gives off light and would reach the nucleus in about 10^-11 s.
+Read against NCERT Class 9 (2026-27), chapter 8, on 28 December 2026."""
 from lib import *
 import random
 from math import atan, cos, pi, sin
@@ -56,9 +57,9 @@ C5 = pack2("C5", year="chem-g9", sim="foil", covers=["chem.atom-models", "chem.n
   core="Atoms have parts. Thomson found the **electron**, a very light particle with negative charge, and pictured the atom as a ball of positive charge with electrons in it. Then Rutherford's team fired **alpha particles** at a thin gold foil. Nearly all went straight through, a few were turned aside, and a very few came back. So an atom is nearly empty. All its positive charge and almost all its mass sit in a tiny **nucleus**, about 100 000 times narrower than the atom. The electrons are far around it. How they can stay there was the next question.",
   chapter=[
     SEC("The first piece of an atom",
-        "For most of the nineteenth century an atom was the smallest thing there was: a tiny ball that nothing could cut. In 1897 J. J. Thomson studied the rays that cross an almost empty glass tube when a high voltage is put across it. They were streams of particles with **negative** charge. Whatever metal he used, and whatever gas, they were always the same. So they had to be a part of every atom. We call them **electrons**. One has only about 1/1840 of the mass of the lightest atom, hydrogen."),
+        "People asked long ago whether you can go on cutting for ever. In India Kanada taught that everything is built of **parmanu**, pieces that can't be divided. In Greece Democritus called them atomos, “uncuttable”. These were ideas, without experiments. In 1808 John Dalton had measurements, and used atoms to explain them.\n\nFor most of the nineteenth century an atom was the smallest thing there was: a tiny ball that nothing could cut. In 1897 J. J. Thomson studied the rays that cross an almost empty glass tube when a high voltage is put across it. They were streams of particles with **negative** charge. Whatever metal he used, and whatever gas, they were always the same. So they had to be a part of every atom. We call them **electrons**. One has only about 1/1840 of the mass of the lightest atom, hydrogen."),
     SEC("Thomson's atom",
-        "An atom as a whole has no charge. If it has negative electrons in it, it must have just as much **positive** charge. Thomson pictured a ball of positive charge with the electrons stuck in it, like the seeds in a watermelon. It explained why atoms are neutral, and how electrons can be pulled out of them. Nobody had tested it yet.",
+        "An atom as a whole has no charge. If it has negative electrons in it, it must have just as much **positive** charge. Thomson pictured a ball of positive charge with the electrons stuck in it, like the seeds in a watermelon. In England it was called the **plum pudding** model. It explained why atoms are neutral, and how electrons can be pulled out of them. Nobody had tested it yet.",
         figure=MODELS_),
     SEC("Shooting at gold",
         "Some substances throw out **alpha particles**: small, positively charged, about four times as heavy as a hydrogen atom and very fast, about 19 000 km in a second. In Ernest Rutherford's laboratory, Hans Geiger and Ernest Marsden sent a narrow beam of them at a gold foil a few hundred times thinner than paper. Round it stood a screen that gave a tiny flash wherever one hit.\n\nIf Thomson was right, every one of them should go through, almost straight. Nearly all did. But a few were turned aside by large angles. And about one in many thousands came **back**.",
