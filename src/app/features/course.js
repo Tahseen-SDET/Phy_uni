@@ -54,7 +54,7 @@ export function openPlan(year, week) {
 // ---------- a unit's mixed set and test ----------
 // The week that holds a unit's mixed set: its last week that is not Toolkit, open or still being written (as tools/validate.mjs checks).
 export function setWeek(year, unit) {
-  if (isTrial(year)) return null;   // a trial lesson has no mixed set, and so no unit test
+  if (isTrial(year) && unit.weeks.some(x => isWaiting(year, x.week))) return null;   // in a trial, a unit gets its mixed set and its test once all of it is written
   const ws = unit.weeks.filter(x => { const s = slotOf(year, x.week); return s && !['toolkit', 'open'].includes(s.track) && !isWaiting(year, x.week) && !isExtraWeek(year, x.week); });
   return ws.length ? ws[ws.length - 1].week : null;
 }

@@ -24,7 +24,7 @@ def still(x=62, fill='#cfe6f7', got='#a9d3f3', labels=True, grains=0):
            dict(area=seg(.24, .86, 13), color='#cfe6f7'), ln(seg(.24, .86, 13) + seg(.24, .86, 13)[:1], 1, 1.8), dict(area=seg(0, 1, 5), color='#ffffff'), ln([at(0, -5), at(1, -5)], 4, 2), ln([at(0, 5), at(1, 5)], 4, 2),
            sw(x + 193, 12, 46, 22, got), ln([[x + 192, 58], [x + 192, 11], [x + 240, 11], [x + 240, 58]], 4, 2.8), dot(x + 215, 68, 1, 3), dot(x + 215, 52, 1, 3),
            ar(at(.8, -13)[0] + 4, at(.8, -13)[1] - 24, at(.8, -13)[0], at(.8, -13)[1] - 3, 1, 2.2), ar(at(.3, 13)[0], at(.3, 13)[1] + 3, at(.3, 13)[0] + 3, at(.3, 13)[1] + 24, 1, 2.2)]
-    if labels: out += [tx('thermometer', x + 14, 160, 2, 'start'), tx('cold water in', at(.8, -13)[0] - 4, 46, 1, 'end'), tx('out', at(.3, 13)[0] + 12, at(.3, 13)[1] + 14, 1, 'start'), tx('condenser', x + 150, 130, 4, 'start'), tx('distillate', x + 216, 72 + 6, 4, 'start') if False else tx('distillate', x + 246, 20, 4, 'start')]
+    if labels: out += [tx('thermometer', x + 14, 160, 2, 'start'), tx('cold water in', at(.8, -13)[0] - 4, 46, 1, 'end'), tx('out', at(.3, 13)[0] + 12, at(.3, 13)[1] + 14, 1, 'start'), tx('condenser', x + 150, 130, 4, 'start'), tx('distillate', x + 246, 20, 4, 'start')]
     return out
 STILL = P(182, still(grains=8), "Salt water boils in a flask on an electric heater. The steam passes a thermometer and enters a sloping tube, the condenser, which has a jacket of cold water. Drops of pure water fall into a beaker.")
 CURVE = [[0, 62.1], [5, 62.5], [10, 62.9], [15, 63.4], [20, 64.1], [25, 65.1], [30, 66.2], [35, 69], [40, 73.7], [45, 78.1], [50, 82.3], [55, 92.1], [60, 99.5], [65, 100], [75, 100], [90, 100]]
@@ -32,7 +32,7 @@ TEMP = PLOT((0, 100, "liquid collected (mL)", 20), (50, 105, "temperature at the
     "The temperature at the thermometer against the liquid collected. It starts at 62 degrees and rises slowly to 66 at 30 millilitres, then faster, and stays at 100 degrees from 60 millilitres on.", w=350, h=220)
 DEG = P(150, [gl(0, 340, 10), box(8, 12, 92, 34, 2), ic('flame', 54, 14, 22, 2), dict(area=[[20, 48], [12, 76], [26, 104], [82, 104], [96, 76], [88, 48]], color='#d08a4e'), ln([[20, 48], [12, 76], [26, 104], [82, 104], [96, 76], [88, 48], [20, 48]], 4, 2.5), sw(24, 103, 60, 9, '#b8a58a'), *[dot(32 + 11 * i, 66 + 6 * (i % 2), 2, 3.6) for i in range(5)],
     ln([[70, 112], [92, 128], [210, 90]], 3, 7), dict(area=[[198, 14], [198, 58], [318, 58], [318, 14]], color='#cfe6f7'), ln([[198, 66], [198, 12], [318, 12], [318, 66]], 4, 3), dict(area=[[226, 20], [218, 40], [230, 58], [212, 88], [224, 94], [246, 60], [262, 58], [274, 40], [266, 20]], color='#d08a4e'), ln([[226, 20], [218, 40], [230, 58], [212, 88], [224, 94], [246, 60], [262, 58], [274, 40], [266, 20], [226, 20]], 4, 2.2),
-    tx('deg: petals and water', 104, 72, 4, 'start') if False else tx('petals and water', 54, 82), tx('bamboo pipe', 156, 124, 3), tx('bhapka', 246, 36), tx('cool water', 296, 24, 1) if False else tx('tank of water', 268, 74, 1, 'start')],
+    tx('petals and water', 54, 82), tx('bamboo pipe', 156, 124, 3), tx('bhapka', 246, 36), tx('tank of water', 268, 74, 1, 'start')],
     "A copper still, the deg, stands on a small fire. It holds rose petals and water. A bamboo pipe leads from its lid to a round copper receiver, the bhapka, which lies in a tank of cool water.")
 
 # ---------- paper ----------

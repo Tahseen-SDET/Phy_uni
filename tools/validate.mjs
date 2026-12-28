@@ -33,6 +33,11 @@ const toolkitSkills = has('content/toolkit.json') ? J('content/toolkit.json').sk
 const orders = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-order.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
 const paths = Object.fromEntries((has('content/years') ? fs.readdirSync(path.join(ROOT, 'content/years')) : []).filter(f => f.endsWith('-paths.json')).map(f => { const o = J('content/years/' + f); return [o.year, o]; }));
 // Where a week sits in a year's outline: units of any length, plus the lessons for higher classes (numbered above 100, and marked "extra").
+// Has every lesson of this week's unit been written? (Only a trial has units that are not.)
+function unitWritten(order, w) {
+  const u = order.units.find(u => u.from <= w && w <= u.to), dir = `content/weeks/${order.year}/`;
+  return order.slots.filter(s => s.week >= u.from && s.week <= u.to && s.track !== 'open').every(s => has(`${dir}w${String(s.week).padStart(2, '0')}.json`));
+}
 function weekAt(y, w) {
   const x = (y.extras || []).find(e => e.week === w);
   if (x) return { title: x.title, unit: x.unit, extra: true };
@@ -209,7 +214,7 @@ if (has('content/weeks')) {
       if (order && at.slot && at.slot.track === 'open') err(where, 'an open week has no pack');
       // Each unit ends in a mixed set, in its last week that is neither Toolkit nor open (CONTENT_GUIDE.md).
       if (order && pk.version === 2 && !at.extra && at.slot.track === 'additional') { if (pk.unitSet) err(where, 'a lesson off the main path has no mixed set: it ends no unit'); }
-      else if (order && pk.version === 2 && !at.extra && !order.trial) {   // a trial lesson ends no unit yet
+      else if (order && pk.version === 2 && !at.extra && (!order.trial || unitWritten(order, pk.week))) {   // in a trial, only a unit that is all written has its set
         const setWeek = unitSetWeek(order, pk.week);
         if (setWeek === pk.week && !pk.unitSet) err(where, 'this week ends its unit, so it needs the unit\'s mixed set (unitSet)');
         if (setWeek !== pk.week && pk.unitSet) err(where, `only week ${setWeek} carries this unit's mixed set`);

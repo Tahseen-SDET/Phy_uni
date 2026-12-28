@@ -1,4 +1,5 @@
 """The pictures of the chemistry lessons: openings, equipment, exit questions, puzzles (see pictures.py)."""
+import math
 from draw import P, ar, big, box, circ, dim, dot, gl, ic, ln, sw, tx
 from pictures import pic
 
@@ -130,3 +131,17 @@ pic('chem-g9-c4',
   puzzle=P(146, [gl(0, 340, 12), sw(49, 14, 62, 74, '#f7f3e6'), ln([[66, 124], [66, 112], [48, 98], [48, 13], [112, 13], [112, 98], [94, 112], [94, 124]], 4, 3), big('?', 80, 42, 30, 2), tx('litres of milk', 80, -4),
                 ar(136, 54, 196, 54, 4, 3), sw(222, 14, 96, 40, '#f6dd7a'), ln([[222, 14], [318, 14], [318, 54], [222, 54], [222, 14]], 4, 2.6), tx('butter', 270, 28), tx('500 g, 82% fat', 270, 66), tx('4% fat', 80, 98, 4)],
     'A bottle of milk with 4 per cent fat, with a question mark on it, beside a pack of 500 grams of butter with 82 per cent fat.'))
+
+# ---------- A1 Fractional distillation and column chromatography ----------
+pic('chem-g9-a1',
+  scene=P(176, [gl(0, 340, 12), ic('barrel', 40, 14, 56, 4), tx('crude oil', 40, 76), ar(74, 40, 122, 40, 2, 4), sw(130, 13, 42, 146, '#dfe6f1'), ln([[130, 13], [130, 160], [172, 160], [172, 13]], 4, 3.4), big('?', 151, 78, 28, 2),
+                *[z for i, (n, i_, w) in enumerate((('tar', None, 0), ('diesel', 'lorry', 54), ('jet fuel', None, 0), ('petrol', 'car', 48), ('cooking gas', 'flame', 15))) for z in (ar(174, 24 + 32 * i, 204, 24 + 32 * i, 4, 2), tx(n, 210, 20 + 32 * i, 4, 'start'), *([ic(i_, 312, 14 + 32 * i, w)] if i_ else []))]],
+    'A barrel of crude oil goes into a tall tower. Out of it, from the bottom up, come tar, diesel, jet fuel, petrol and cooking gas.'),
+  setup=P(170, [gl(0, 340, 14), *[z for k, (x, n) in enumerate(((44, 'rwrwwrrwwrwrrwwrwrwrrwrw'), (136, 'r.rw.r.rr.w.r..wr..r.w..'), (226, '..r...r.w.r....r...r....'))) for z in (box(x - 36, 16, 72, 92, 4, False), *[(dict(dot=[x - 24 + 16 * (j % 4), 28 + 14 * (j // 4)], c=2, r=5) if b == 'r' else dict(circle=[x - 24 + 16 * (j % 4), 28 + 14 * (j // 4), 5], c=4, fill=False)) for j, b in enumerate(n) if b != '.'], tx(('start', 'step 1', 'step 2')[k], x, 0))],
+                ar(82, 62, 98, 62, 4, 2.5), ar(173, 62, 188, 62, 4, 2.5), tx('red moves up with 1, 2, 3, 4', 130, 146, 2), tx('white only with 1, 2', 130, 128, 4), box(286, 54, 40, 40, 4, False), *[dot(296 + 20 * a, 64 + 20 * b, 4, 3.2) for a in (0, 1) for b in (0, 1)], tx('one throw', 306, 34), tx('a bean', 306, 18)],
+    'Three boxes of beans. At the start there are as many red as white ones. After step 1 there are eight red and four white. After step 2 there are five red and one white. A die decides which beans move up.'),
+  exit={'e4': P(150, [*[z for i, (x, y) in enumerate(((70, 60), (240, 60))) for z in (sw(x - 15, 27, 30, 96, '#fbf9f2'), ln([[x - 15, 140], [x - 15, 26], [x, 14], [x + 15, 26], [x + 15, 140]], 4, 2.8), ln([[x, 14], [x, 4]], 4, 4))], sw(56, 60, 28, 12, '#e8862a'), sw(56, 84, 28, 12, '#d8b400'), sw(226, 40, 28, 12, '#d8b400'), tx('0.50 of the', 92, 64, 2, 'start'), tx("solvent's speed", 92, 48, 2, 'start'), tx('0.30', 92, 88, 4, 'start'), tx('later', 262, 90, 4, 'start')],
+      'A silica column with two bands. The lower one moves at 0.50 of the speed of the solvent, the upper one at 0.30. Later the first has left, and the second is near the end.')},
+  puzzle=P(160, [gl(0, 200, 10), dict(area=[[16 + 7 * i, 62 + 36 * math.sin(math.pi * (i / 18) ** 0.8)] for i in range(19)] + [[142 - 7 * i, 62 - 36 * math.sin(math.pi * ((18 - i) / 18) ** 0.8)] for i in range(19)], color='#57a65c'), ln([[2, 62], [138, 62]], 4, 2), *[ln([[34 + 20 * i, 62], [48 + 20 * i, 62 + d * 22]], 4, 1.3) for i in range(4) for d in (-1, 1)], tx('only green?', 82, 122),
+                sw(236, 16, 40, 122, '#fbf9f2'), sw(236, 118, 40, 9, '#d8b400'), sw(236, 98, 40, 10, '#7cb342'), sw(236, 82, 40, 11, '#2f8f6a'), sw(236, 34, 40, 10, '#e8b23a'), ln([[236, 152], [236, 15], [256, 4], [276, 15], [276, 152]], 4, 3), tx('yellow', 284, 118, 4, 'start'), tx('two greens', 284, 92, 4, 'start'), tx('yellow', 284, 36, 4, 'start'), ar(158, 66, 222, 66, 4, 3)],
+    'A green leaf, and beside it a glass column packed with chalk. The juice of the leaf has come apart into bands: yellow, two different greens, and another yellow.'))

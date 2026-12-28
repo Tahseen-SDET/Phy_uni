@@ -1,0 +1,6929 @@
+{
+  "id": "chem-g9-a1",
+  "year": "chem-g9",
+  "week": 6,
+  "title": "Fractional distillation and column chromatography",
+  "unit": "Mixtures and solutions",
+  "code": "A1",
+  "sim": "still",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a chemistry teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "chem.fractional",
+    "chem.columns"
+  ],
+  "prerequisites": [
+    "chem.distillation",
+    "chem.chromatography",
+    "math.graphs",
+    "math.ratio"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can explain how a fractionating column separates liquids that boil close together."
+    },
+    {
+      "id": "o2",
+      "text": "I can read a temperature graph of a distillation, and work out purities and amounts."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain how a refinery sorts crude oil into fractions, and say where each one leaves the tower."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain how a column of silica separates substances, and work out when each one comes out."
+    }
+  ],
+  "hook": {
+    "question": "A refinery takes in a thick, black, smelly oil. Out come cooking gas, petrol, fuel for aircraft, diesel, and the tar for a road. Nothing was added. The machine that sorts them is an empty-looking steel tower, as tall as a house of fifteen floors, and nothing in it moves. How can a tower sort a liquid?",
+    "reveal": "By temperature alone. The oil goes in as hot vapour near the bottom. The tower is hot below and gets cooler with every floor. Each substance rises as long as it is too hot for it to become a liquid. When it reaches the floor where it condenses, it stays there, and is led out through a pipe. Tar never rises at all. Cooking gas goes right out at the top. In a school lab a glass tube full of beads does the same thing with alcohol and water.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        176
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              12
+            ],
+            [
+              340,
+              12
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "icon": "barrel",
+          "at": [
+            40,
+            14
+          ],
+          "w": 56,
+          "c": 4
+        },
+        {
+          "text": "crude oil",
+          "at": [
+            40,
+            76
+          ]
+        },
+        {
+          "arrow": [
+            [
+              74,
+              40
+            ],
+            [
+              122,
+              40
+            ]
+          ],
+          "c": 2,
+          "w": 4
+        },
+        {
+          "swatch": [
+            130,
+            13,
+            42,
+            146
+          ],
+          "color": "#dfe6f1"
+        },
+        {
+          "line": [
+            [
+              130,
+              13
+            ],
+            [
+              130,
+              160
+            ],
+            [
+              172,
+              160
+            ],
+            [
+              172,
+              13
+            ]
+          ],
+          "c": 4,
+          "w": 3.4
+        },
+        {
+          "text": "?",
+          "at": [
+            151,
+            78
+          ],
+          "c": 2,
+          "big": 28
+        },
+        {
+          "arrow": [
+            [
+              174,
+              24
+            ],
+            [
+              204,
+              24
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "tar",
+          "at": [
+            210,
+            20
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "arrow": [
+            [
+              174,
+              56
+            ],
+            [
+              204,
+              56
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "diesel",
+          "at": [
+            210,
+            52
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "icon": "lorry",
+          "at": [
+            312,
+            46
+          ],
+          "w": 54,
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              174,
+              88
+            ],
+            [
+              204,
+              88
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "jet fuel",
+          "at": [
+            210,
+            84
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "arrow": [
+            [
+              174,
+              120
+            ],
+            [
+              204,
+              120
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "petrol",
+          "at": [
+            210,
+            116
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "icon": "car",
+          "at": [
+            312,
+            110
+          ],
+          "w": 48,
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              174,
+              152
+            ],
+            [
+              204,
+              152
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "text": "cooking gas",
+          "at": [
+            210,
+            148
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "icon": "flame",
+          "at": [
+            312,
+            142
+          ],
+          "w": 15,
+          "c": 1
+        }
+      ],
+      "alt": "A barrel of crude oil goes into a tall tower. Out of it, from the bottom up, come tar, diesel, jet fuel, petrol and cooking gas.",
+      "w": 360,
+      "h": 196
+    }
+  },
+  "coreIdea": "One distillation separates two liquids only roughly if they boil close together. The cure is to do it **again**, and again. A **fractionating column** does that in one go: the vapour condenses on its beads and is boiled once more by the vapour that follows, many times on the way up. In **column chromatography** the same idea works with clinging instead of boiling: each substance is caught and let go by the **silica** thousands of times. Small differences, repeated often, become large ones.",
+  "explanation": [
+    "Each time a mixture is boiled and condensed, the part that boils more easily becomes purer.",
+    "A fractionating column repeats this on every layer of beads. It is hot below and cool above.",
+    "A flat stretch on the temperature graph is one liquid coming over; a jump means that the next one begins.",
+    "In the refinery's tower, low-boiling fractions leave at the top and high-boiling ones near the bottom.",
+    "On a silica column, what clings least comes out first."
+  ],
+  "keyEquations": [
+    {
+      "tex": "V_{\\text{out}} = \\frac{V_0}{r}",
+      "meaning": "V₀ is the solvent that fits between the grains of the column. A substance that moves at the share r of the solvent's speed comes out after this volume."
+    },
+    {
+      "tex": "\\text{purity} = \\frac{\\text{volume of the substance}}{\\text{volume collected}} \\times 100\\%",
+      "meaning": "How much of what is in the beaker is the substance you want."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "If only the column is tall enough, any two liquids come out perfectly pure.",
+      "whyWrong": "Not alcohol and water. At about 96% alcohol the vapour is no richer than the liquid, so one more step changes nothing. The last water is taken out with a substance that binds it."
+    },
+    {
+      "id": "m2",
+      "claim": "In the oil tower the heaviest parts rise highest, because they were heated most.",
+      "whyWrong": "They were all heated together. The parts with a high boiling point condense as soon as it gets a little cooler, so they stay low. The light ones are still vapour at the top."
+    },
+    {
+      "id": "m3",
+      "claim": "The stronger the solvent, the better a silica column separates.",
+      "whyWrong": "A stronger solvent loosens everything from the silica, so everything runs out sooner, and together. The best solvent leaves the substances just enough time to fall behind one another."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Do it again, and again",
+      "text": "Alcohol boils at 78 °C and water at 100 °C, only 22 °C apart. Distil a mixture with 40% alcohol, and what comes over first has 76%. Better, but not good. So distil that once more: 86%. And again: 89%. Each time you boil it, the vapour is richer in alcohol than the liquid it came from.\n\nThe steps get smaller, and near 96% they stop. There the vapour has the same make-up as the liquid. The last few per cent of water have to be taken out in some other way.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "label": "times that it was boiled and condensed",
+          "step": 1
+        },
+        "y": {
+          "min": 30,
+          "max": 100,
+          "label": "alcohol (%)",
+          "step": 10
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                40
+              ],
+              [
+                1,
+                75.9
+              ],
+              [
+                2,
+                85.6
+              ],
+              [
+                3,
+                89.4
+              ],
+              [
+                4,
+                91.3
+              ],
+              [
+                5,
+                92.6
+              ],
+              [
+                6,
+                93.4
+              ],
+              [
+                7,
+                94.0
+              ],
+              [
+                8,
+                94.5
+              ],
+              [
+                9,
+                94.8
+              ]
+            ],
+            "c": 1,
+            "w": 2.2
+          },
+          {
+            "points": [
+              [
+                0,
+                40
+              ],
+              [
+                1,
+                75.9
+              ],
+              [
+                2,
+                85.6
+              ],
+              [
+                3,
+                89.4
+              ],
+              [
+                4,
+                91.3
+              ],
+              [
+                5,
+                92.6
+              ],
+              [
+                6,
+                93.4
+              ],
+              [
+                7,
+                94.0
+              ],
+              [
+                8,
+                94.5
+              ],
+              [
+                9,
+                94.8
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                0,
+                96
+              ],
+              [
+                9,
+                96
+              ]
+            ],
+            "c": 4,
+            "dash": true
+          },
+          {
+            "text": "it stops at 96%",
+            "at": [
+              8.9,
+              86
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "the mixture",
+            "at": [
+              0.3,
+              36
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "The percentage of alcohol against the number of times it was boiled and condensed. It starts at 40, rises to 76 after one time, 86 after two and 89 after three, then more and more slowly towards 96.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "heading": "A column does it for you",
+      "text": "Nobody wants to distil nine times. Put a tall tube filled with **glass beads** on the flask. The vapour touches a cool bead and condenses. Hot vapour from below boils the drop again, and what leaves it is richer in alcohol. This happens on every layer of beads. Water, which condenses more easily, runs back down. This is **fractional distillation**.\n\nThe column is hottest at the bottom and coolest at the top. It must be heated slowly, or everything rushes through it unsorted.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          196
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                10
+              ],
+              [
+                200,
+                10
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "box": [
+              26,
+              12,
+              80,
+              18
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "area": [
+              [
+                93.0,
+                56.0
+              ],
+              [
+                90.7,
+                66.2
+              ],
+              [
+                84.1,
+                74.6
+              ],
+              [
+                74.3,
+                79.8
+              ],
+              [
+                63.2,
+                80.9
+              ],
+              [
+                52.5,
+                77.7
+              ],
+              [
+                44.2,
+                70.7
+              ],
+              [
+                39.6,
+                61.2
+              ],
+              [
+                39.6,
+                50.8
+              ],
+              [
+                44.2,
+                41.3
+              ],
+              [
+                52.5,
+                34.3
+              ],
+              [
+                63.2,
+                31.1
+              ],
+              [
+                74.3,
+                32.2
+              ],
+              [
+                84.1,
+                37.4
+              ],
+              [
+                90.7,
+                45.8
+              ]
+            ],
+            "color": "#e7d6f5"
+          },
+          {
+            "circle": [
+              66,
+              57,
+              27
+            ],
+            "c": 4,
+            "fill": false
+          },
+          {
+            "swatch": [
+              53,
+              80,
+              26,
+              12
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "area": [
+              [
+                61.4,
+                92.0
+              ],
+              [
+                61.0,
+                93.8
+              ],
+              [
+                59.9,
+                95.3
+              ],
+              [
+                58.4,
+                96.2
+              ],
+              [
+                56.5,
+                96.4
+              ],
+              [
+                54.8,
+                95.8
+              ],
+              [
+                53.4,
+                94.6
+              ],
+              [
+                52.7,
+                92.9
+              ],
+              [
+                52.7,
+                91.1
+              ],
+              [
+                53.4,
+                89.4
+              ],
+              [
+                54.8,
+                88.2
+              ],
+              [
+                56.5,
+                87.6
+              ],
+              [
+                58.4,
+                87.8
+              ],
+              [
+                59.9,
+                88.7
+              ],
+              [
+                61.0,
+                90.2
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                70.4,
+                92.0
+              ],
+              [
+                70.0,
+                93.8
+              ],
+              [
+                68.9,
+                95.3
+              ],
+              [
+                67.4,
+                96.2
+              ],
+              [
+                65.5,
+                96.4
+              ],
+              [
+                63.8,
+                95.8
+              ],
+              [
+                62.4,
+                94.6
+              ],
+              [
+                61.7,
+                92.9
+              ],
+              [
+                61.7,
+                91.1
+              ],
+              [
+                62.4,
+                89.4
+              ],
+              [
+                63.8,
+                88.2
+              ],
+              [
+                65.5,
+                87.6
+              ],
+              [
+                67.4,
+                87.8
+              ],
+              [
+                68.9,
+                88.7
+              ],
+              [
+                70.0,
+                90.2
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                79.4,
+                92.0
+              ],
+              [
+                79.0,
+                93.8
+              ],
+              [
+                77.9,
+                95.3
+              ],
+              [
+                76.4,
+                96.2
+              ],
+              [
+                74.5,
+                96.4
+              ],
+              [
+                72.8,
+                95.8
+              ],
+              [
+                71.4,
+                94.6
+              ],
+              [
+                70.7,
+                92.9
+              ],
+              [
+                70.7,
+                91.1
+              ],
+              [
+                71.4,
+                89.4
+              ],
+              [
+                72.8,
+                88.2
+              ],
+              [
+                74.5,
+                87.6
+              ],
+              [
+                76.4,
+                87.8
+              ],
+              [
+                77.9,
+                88.7
+              ],
+              [
+                79.0,
+                90.2
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                65.4,
+                100.6
+              ],
+              [
+                65.0,
+                102.4
+              ],
+              [
+                63.9,
+                103.9
+              ],
+              [
+                62.4,
+                104.8
+              ],
+              [
+                60.5,
+                105.0
+              ],
+              [
+                58.8,
+                104.4
+              ],
+              [
+                57.4,
+                103.2
+              ],
+              [
+                56.7,
+                101.5
+              ],
+              [
+                56.7,
+                99.7
+              ],
+              [
+                57.4,
+                98.0
+              ],
+              [
+                58.8,
+                96.8
+              ],
+              [
+                60.5,
+                96.2
+              ],
+              [
+                62.4,
+                96.4
+              ],
+              [
+                63.9,
+                97.3
+              ],
+              [
+                65.0,
+                98.8
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                74.4,
+                100.6
+              ],
+              [
+                74.0,
+                102.4
+              ],
+              [
+                72.9,
+                103.9
+              ],
+              [
+                71.4,
+                104.8
+              ],
+              [
+                69.5,
+                105.0
+              ],
+              [
+                67.8,
+                104.4
+              ],
+              [
+                66.4,
+                103.2
+              ],
+              [
+                65.7,
+                101.5
+              ],
+              [
+                65.7,
+                99.7
+              ],
+              [
+                66.4,
+                98.0
+              ],
+              [
+                67.8,
+                96.8
+              ],
+              [
+                69.5,
+                96.2
+              ],
+              [
+                71.4,
+                96.4
+              ],
+              [
+                72.9,
+                97.3
+              ],
+              [
+                74.0,
+                98.8
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                83.4,
+                100.6
+              ],
+              [
+                83.0,
+                102.4
+              ],
+              [
+                81.9,
+                103.9
+              ],
+              [
+                80.4,
+                104.8
+              ],
+              [
+                78.5,
+                105.0
+              ],
+              [
+                76.8,
+                104.4
+              ],
+              [
+                75.4,
+                103.2
+              ],
+              [
+                74.7,
+                101.5
+              ],
+              [
+                74.7,
+                99.7
+              ],
+              [
+                75.4,
+                98.0
+              ],
+              [
+                76.8,
+                96.8
+              ],
+              [
+                78.5,
+                96.2
+              ],
+              [
+                80.4,
+                96.4
+              ],
+              [
+                81.9,
+                97.3
+              ],
+              [
+                83.0,
+                98.8
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                61.4,
+                109.2
+              ],
+              [
+                61.0,
+                111.0
+              ],
+              [
+                59.9,
+                112.5
+              ],
+              [
+                58.4,
+                113.4
+              ],
+              [
+                56.5,
+                113.6
+              ],
+              [
+                54.8,
+                113.0
+              ],
+              [
+                53.4,
+                111.8
+              ],
+              [
+                52.7,
+                110.1
+              ],
+              [
+                52.7,
+                108.3
+              ],
+              [
+                53.4,
+                106.6
+              ],
+              [
+                54.8,
+                105.4
+              ],
+              [
+                56.5,
+                104.8
+              ],
+              [
+                58.4,
+                105.0
+              ],
+              [
+                59.9,
+                105.9
+              ],
+              [
+                61.0,
+                107.4
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                70.4,
+                109.2
+              ],
+              [
+                70.0,
+                111.0
+              ],
+              [
+                68.9,
+                112.5
+              ],
+              [
+                67.4,
+                113.4
+              ],
+              [
+                65.5,
+                113.6
+              ],
+              [
+                63.8,
+                113.0
+              ],
+              [
+                62.4,
+                111.8
+              ],
+              [
+                61.7,
+                110.1
+              ],
+              [
+                61.7,
+                108.3
+              ],
+              [
+                62.4,
+                106.6
+              ],
+              [
+                63.8,
+                105.4
+              ],
+              [
+                65.5,
+                104.8
+              ],
+              [
+                67.4,
+                105.0
+              ],
+              [
+                68.9,
+                105.9
+              ],
+              [
+                70.0,
+                107.4
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                79.4,
+                109.2
+              ],
+              [
+                79.0,
+                111.0
+              ],
+              [
+                77.9,
+                112.5
+              ],
+              [
+                76.4,
+                113.4
+              ],
+              [
+                74.5,
+                113.6
+              ],
+              [
+                72.8,
+                113.0
+              ],
+              [
+                71.4,
+                111.8
+              ],
+              [
+                70.7,
+                110.1
+              ],
+              [
+                70.7,
+                108.3
+              ],
+              [
+                71.4,
+                106.6
+              ],
+              [
+                72.8,
+                105.4
+              ],
+              [
+                74.5,
+                104.8
+              ],
+              [
+                76.4,
+                105.0
+              ],
+              [
+                77.9,
+                105.9
+              ],
+              [
+                79.0,
+                107.4
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                65.4,
+                117.8
+              ],
+              [
+                65.0,
+                119.6
+              ],
+              [
+                63.9,
+                121.1
+              ],
+              [
+                62.4,
+                122.0
+              ],
+              [
+                60.5,
+                122.2
+              ],
+              [
+                58.8,
+                121.6
+              ],
+              [
+                57.4,
+                120.4
+              ],
+              [
+                56.7,
+                118.7
+              ],
+              [
+                56.7,
+                116.9
+              ],
+              [
+                57.4,
+                115.2
+              ],
+              [
+                58.8,
+                114.0
+              ],
+              [
+                60.5,
+                113.4
+              ],
+              [
+                62.4,
+                113.6
+              ],
+              [
+                63.9,
+                114.5
+              ],
+              [
+                65.0,
+                116.0
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                74.4,
+                117.8
+              ],
+              [
+                74.0,
+                119.6
+              ],
+              [
+                72.9,
+                121.1
+              ],
+              [
+                71.4,
+                122.0
+              ],
+              [
+                69.5,
+                122.2
+              ],
+              [
+                67.8,
+                121.6
+              ],
+              [
+                66.4,
+                120.4
+              ],
+              [
+                65.7,
+                118.7
+              ],
+              [
+                65.7,
+                116.9
+              ],
+              [
+                66.4,
+                115.2
+              ],
+              [
+                67.8,
+                114.0
+              ],
+              [
+                69.5,
+                113.4
+              ],
+              [
+                71.4,
+                113.6
+              ],
+              [
+                72.9,
+                114.5
+              ],
+              [
+                74.0,
+                116.0
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                83.4,
+                117.8
+              ],
+              [
+                83.0,
+                119.6
+              ],
+              [
+                81.9,
+                121.1
+              ],
+              [
+                80.4,
+                122.0
+              ],
+              [
+                78.5,
+                122.2
+              ],
+              [
+                76.8,
+                121.6
+              ],
+              [
+                75.4,
+                120.4
+              ],
+              [
+                74.7,
+                118.7
+              ],
+              [
+                74.7,
+                116.9
+              ],
+              [
+                75.4,
+                115.2
+              ],
+              [
+                76.8,
+                114.0
+              ],
+              [
+                78.5,
+                113.4
+              ],
+              [
+                80.4,
+                113.6
+              ],
+              [
+                81.9,
+                114.5
+              ],
+              [
+                83.0,
+                116.0
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                61.4,
+                126.4
+              ],
+              [
+                61.0,
+                128.2
+              ],
+              [
+                59.9,
+                129.7
+              ],
+              [
+                58.4,
+                130.6
+              ],
+              [
+                56.5,
+                130.8
+              ],
+              [
+                54.8,
+                130.2
+              ],
+              [
+                53.4,
+                129.0
+              ],
+              [
+                52.7,
+                127.3
+              ],
+              [
+                52.7,
+                125.5
+              ],
+              [
+                53.4,
+                123.8
+              ],
+              [
+                54.8,
+                122.6
+              ],
+              [
+                56.5,
+                122.0
+              ],
+              [
+                58.4,
+                122.2
+              ],
+              [
+                59.9,
+                123.1
+              ],
+              [
+                61.0,
+                124.6
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                70.4,
+                126.4
+              ],
+              [
+                70.0,
+                128.2
+              ],
+              [
+                68.9,
+                129.7
+              ],
+              [
+                67.4,
+                130.6
+              ],
+              [
+                65.5,
+                130.8
+              ],
+              [
+                63.8,
+                130.2
+              ],
+              [
+                62.4,
+                129.0
+              ],
+              [
+                61.7,
+                127.3
+              ],
+              [
+                61.7,
+                125.5
+              ],
+              [
+                62.4,
+                123.8
+              ],
+              [
+                63.8,
+                122.6
+              ],
+              [
+                65.5,
+                122.0
+              ],
+              [
+                67.4,
+                122.2
+              ],
+              [
+                68.9,
+                123.1
+              ],
+              [
+                70.0,
+                124.6
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                79.4,
+                126.4
+              ],
+              [
+                79.0,
+                128.2
+              ],
+              [
+                77.9,
+                129.7
+              ],
+              [
+                76.4,
+                130.6
+              ],
+              [
+                74.5,
+                130.8
+              ],
+              [
+                72.8,
+                130.2
+              ],
+              [
+                71.4,
+                129.0
+              ],
+              [
+                70.7,
+                127.3
+              ],
+              [
+                70.7,
+                125.5
+              ],
+              [
+                71.4,
+                123.8
+              ],
+              [
+                72.8,
+                122.6
+              ],
+              [
+                74.5,
+                122.0
+              ],
+              [
+                76.4,
+                122.2
+              ],
+              [
+                77.9,
+                123.1
+              ],
+              [
+                79.0,
+                124.6
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                65.4,
+                135.0
+              ],
+              [
+                65.0,
+                136.8
+              ],
+              [
+                63.9,
+                138.3
+              ],
+              [
+                62.4,
+                139.2
+              ],
+              [
+                60.5,
+                139.4
+              ],
+              [
+                58.8,
+                138.8
+              ],
+              [
+                57.4,
+                137.6
+              ],
+              [
+                56.7,
+                135.9
+              ],
+              [
+                56.7,
+                134.1
+              ],
+              [
+                57.4,
+                132.4
+              ],
+              [
+                58.8,
+                131.2
+              ],
+              [
+                60.5,
+                130.6
+              ],
+              [
+                62.4,
+                130.8
+              ],
+              [
+                63.9,
+                131.7
+              ],
+              [
+                65.0,
+                133.2
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                74.4,
+                135.0
+              ],
+              [
+                74.0,
+                136.8
+              ],
+              [
+                72.9,
+                138.3
+              ],
+              [
+                71.4,
+                139.2
+              ],
+              [
+                69.5,
+                139.4
+              ],
+              [
+                67.8,
+                138.8
+              ],
+              [
+                66.4,
+                137.6
+              ],
+              [
+                65.7,
+                135.9
+              ],
+              [
+                65.7,
+                134.1
+              ],
+              [
+                66.4,
+                132.4
+              ],
+              [
+                67.8,
+                131.2
+              ],
+              [
+                69.5,
+                130.6
+              ],
+              [
+                71.4,
+                130.8
+              ],
+              [
+                72.9,
+                131.7
+              ],
+              [
+                74.0,
+                133.2
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                83.4,
+                135.0
+              ],
+              [
+                83.0,
+                136.8
+              ],
+              [
+                81.9,
+                138.3
+              ],
+              [
+                80.4,
+                139.2
+              ],
+              [
+                78.5,
+                139.4
+              ],
+              [
+                76.8,
+                138.8
+              ],
+              [
+                75.4,
+                137.6
+              ],
+              [
+                74.7,
+                135.9
+              ],
+              [
+                74.7,
+                134.1
+              ],
+              [
+                75.4,
+                132.4
+              ],
+              [
+                76.8,
+                131.2
+              ],
+              [
+                78.5,
+                130.6
+              ],
+              [
+                80.4,
+                130.8
+              ],
+              [
+                81.9,
+                131.7
+              ],
+              [
+                83.0,
+                133.2
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                61.4,
+                143.6
+              ],
+              [
+                61.0,
+                145.4
+              ],
+              [
+                59.9,
+                146.9
+              ],
+              [
+                58.4,
+                147.8
+              ],
+              [
+                56.5,
+                148.0
+              ],
+              [
+                54.8,
+                147.4
+              ],
+              [
+                53.4,
+                146.2
+              ],
+              [
+                52.7,
+                144.5
+              ],
+              [
+                52.7,
+                142.7
+              ],
+              [
+                53.4,
+                141.0
+              ],
+              [
+                54.8,
+                139.8
+              ],
+              [
+                56.5,
+                139.2
+              ],
+              [
+                58.4,
+                139.4
+              ],
+              [
+                59.9,
+                140.3
+              ],
+              [
+                61.0,
+                141.8
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                70.4,
+                143.6
+              ],
+              [
+                70.0,
+                145.4
+              ],
+              [
+                68.9,
+                146.9
+              ],
+              [
+                67.4,
+                147.8
+              ],
+              [
+                65.5,
+                148.0
+              ],
+              [
+                63.8,
+                147.4
+              ],
+              [
+                62.4,
+                146.2
+              ],
+              [
+                61.7,
+                144.5
+              ],
+              [
+                61.7,
+                142.7
+              ],
+              [
+                62.4,
+                141.0
+              ],
+              [
+                63.8,
+                139.8
+              ],
+              [
+                65.5,
+                139.2
+              ],
+              [
+                67.4,
+                139.4
+              ],
+              [
+                68.9,
+                140.3
+              ],
+              [
+                70.0,
+                141.8
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                79.4,
+                143.6
+              ],
+              [
+                79.0,
+                145.4
+              ],
+              [
+                77.9,
+                146.9
+              ],
+              [
+                76.4,
+                147.8
+              ],
+              [
+                74.5,
+                148.0
+              ],
+              [
+                72.8,
+                147.4
+              ],
+              [
+                71.4,
+                146.2
+              ],
+              [
+                70.7,
+                144.5
+              ],
+              [
+                70.7,
+                142.7
+              ],
+              [
+                71.4,
+                141.0
+              ],
+              [
+                72.8,
+                139.8
+              ],
+              [
+                74.5,
+                139.2
+              ],
+              [
+                76.4,
+                139.4
+              ],
+              [
+                77.9,
+                140.3
+              ],
+              [
+                79.0,
+                141.8
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                65.4,
+                152.2
+              ],
+              [
+                65.0,
+                154.0
+              ],
+              [
+                63.9,
+                155.5
+              ],
+              [
+                62.4,
+                156.4
+              ],
+              [
+                60.5,
+                156.6
+              ],
+              [
+                58.8,
+                156.0
+              ],
+              [
+                57.4,
+                154.8
+              ],
+              [
+                56.7,
+                153.1
+              ],
+              [
+                56.7,
+                151.3
+              ],
+              [
+                57.4,
+                149.6
+              ],
+              [
+                58.8,
+                148.4
+              ],
+              [
+                60.5,
+                147.8
+              ],
+              [
+                62.4,
+                148.0
+              ],
+              [
+                63.9,
+                148.9
+              ],
+              [
+                65.0,
+                150.4
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                74.4,
+                152.2
+              ],
+              [
+                74.0,
+                154.0
+              ],
+              [
+                72.9,
+                155.5
+              ],
+              [
+                71.4,
+                156.4
+              ],
+              [
+                69.5,
+                156.6
+              ],
+              [
+                67.8,
+                156.0
+              ],
+              [
+                66.4,
+                154.8
+              ],
+              [
+                65.7,
+                153.1
+              ],
+              [
+                65.7,
+                151.3
+              ],
+              [
+                66.4,
+                149.6
+              ],
+              [
+                67.8,
+                148.4
+              ],
+              [
+                69.5,
+                147.8
+              ],
+              [
+                71.4,
+                148.0
+              ],
+              [
+                72.9,
+                148.9
+              ],
+              [
+                74.0,
+                150.4
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                83.4,
+                152.2
+              ],
+              [
+                83.0,
+                154.0
+              ],
+              [
+                81.9,
+                155.5
+              ],
+              [
+                80.4,
+                156.4
+              ],
+              [
+                78.5,
+                156.6
+              ],
+              [
+                76.8,
+                156.0
+              ],
+              [
+                75.4,
+                154.8
+              ],
+              [
+                74.7,
+                153.1
+              ],
+              [
+                74.7,
+                151.3
+              ],
+              [
+                75.4,
+                149.6
+              ],
+              [
+                76.8,
+                148.4
+              ],
+              [
+                78.5,
+                147.8
+              ],
+              [
+                80.4,
+                148.0
+              ],
+              [
+                81.9,
+                148.9
+              ],
+              [
+                83.0,
+                150.4
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                61.4,
+                160.8
+              ],
+              [
+                61.0,
+                162.6
+              ],
+              [
+                59.9,
+                164.1
+              ],
+              [
+                58.4,
+                165.0
+              ],
+              [
+                56.5,
+                165.2
+              ],
+              [
+                54.8,
+                164.6
+              ],
+              [
+                53.4,
+                163.4
+              ],
+              [
+                52.7,
+                161.7
+              ],
+              [
+                52.7,
+                159.9
+              ],
+              [
+                53.4,
+                158.2
+              ],
+              [
+                54.8,
+                157.0
+              ],
+              [
+                56.5,
+                156.4
+              ],
+              [
+                58.4,
+                156.6
+              ],
+              [
+                59.9,
+                157.5
+              ],
+              [
+                61.0,
+                159.0
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                70.4,
+                160.8
+              ],
+              [
+                70.0,
+                162.6
+              ],
+              [
+                68.9,
+                164.1
+              ],
+              [
+                67.4,
+                165.0
+              ],
+              [
+                65.5,
+                165.2
+              ],
+              [
+                63.8,
+                164.6
+              ],
+              [
+                62.4,
+                163.4
+              ],
+              [
+                61.7,
+                161.7
+              ],
+              [
+                61.7,
+                159.9
+              ],
+              [
+                62.4,
+                158.2
+              ],
+              [
+                63.8,
+                157.0
+              ],
+              [
+                65.5,
+                156.4
+              ],
+              [
+                67.4,
+                156.6
+              ],
+              [
+                68.9,
+                157.5
+              ],
+              [
+                70.0,
+                159.0
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "area": [
+              [
+                79.4,
+                160.8
+              ],
+              [
+                79.0,
+                162.6
+              ],
+              [
+                77.9,
+                164.1
+              ],
+              [
+                76.4,
+                165.0
+              ],
+              [
+                74.5,
+                165.2
+              ],
+              [
+                72.8,
+                164.6
+              ],
+              [
+                71.4,
+                163.4
+              ],
+              [
+                70.7,
+                161.7
+              ],
+              [
+                70.7,
+                159.9
+              ],
+              [
+                71.4,
+                158.2
+              ],
+              [
+                72.8,
+                157.0
+              ],
+              [
+                74.5,
+                156.4
+              ],
+              [
+                76.4,
+                156.6
+              ],
+              [
+                77.9,
+                157.5
+              ],
+              [
+                79.0,
+                159.0
+              ]
+            ],
+            "color": "#dbe8f6"
+          },
+          {
+            "line": [
+              [
+                51,
+                82
+              ],
+              [
+                51,
+                178
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "line": [
+              [
+                81,
+                82
+              ],
+              [
+                81,
+                164
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "line": [
+              [
+                81,
+                176
+              ],
+              [
+                81,
+                178
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "line": [
+              [
+                47,
+                179
+              ],
+              [
+                85,
+                179
+              ]
+            ],
+            "c": 4,
+            "w": 5
+          },
+          {
+            "line": [
+              [
+                66,
+                170
+              ],
+              [
+                66,
+                194
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "dot": [
+              66,
+              170
+            ],
+            "c": 2,
+            "r": 4
+          },
+          {
+            "line": [
+              [
+                81,
+                176
+              ],
+              [
+                150,
+                158
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "line": [
+              [
+                81,
+                164
+              ],
+              [
+                148,
+                147
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "arrow": [
+              [
+                108,
+                92
+              ],
+              [
+                108,
+                142
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                124,
+                142
+              ],
+              [
+                124,
+                92
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "vapour rises,",
+            "at": [
+              134,
+              124
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "liquid runs back",
+            "at": [
+              134,
+              106
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "cool: 78 °C",
+            "at": [
+              160,
+              170
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "to the condenser",
+            "at": [
+              158,
+              148
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "glass beads",
+            "at": [
+              134,
+              86
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "hot: 84 °C and more",
+            "at": [
+              104,
+              50
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "electric heater",
+            "at": [
+              116,
+              18
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A flask on an electric heater, with a tall tube full of glass beads on top of it. Vapour rises between the beads and liquid runs back. The column is coolest at the top, 78 degrees, where the vapour leaves for the condenser.",
+        "w": 360,
+        "h": 216
+      }
+    },
+    {
+      "heading": "What the thermometer tells you",
+      "text": "Without a column the temperature climbs all the time: alcohol and water are coming over together, in a mixture that changes. With a column it stays at 78 °C until the alcohol is finished, and then jumps to 100 °C. **Flat** means one substance, or nearly. A **jump** means: change the beaker.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 100,
+          "label": "liquid collected (mL)",
+          "step": 20
+        },
+        "y": {
+          "min": 75,
+          "max": 102,
+          "label": "temperature at the top (°C)",
+          "step": 5
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                84
+              ],
+              [
+                5,
+                84.3
+              ],
+              [
+                10,
+                84.6
+              ],
+              [
+                15,
+                84.9
+              ],
+              [
+                20,
+                85.4
+              ],
+              [
+                25,
+                86
+              ],
+              [
+                30,
+                86.9
+              ],
+              [
+                35,
+                88.3
+              ],
+              [
+                40,
+                90
+              ],
+              [
+                45,
+                91.7
+              ],
+              [
+                50,
+                93.6
+              ],
+              [
+                55,
+                95.6
+              ],
+              [
+                60,
+                97.9
+              ],
+              [
+                65,
+                99.3
+              ],
+              [
+                70,
+                99.8
+              ],
+              [
+                80,
+                100
+              ],
+              [
+                95,
+                100
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "line": [
+              [
+                0,
+                78.2
+              ],
+              [
+                41.5,
+                78.3
+              ],
+              [
+                42.5,
+                100
+              ],
+              [
+                95,
+                100
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "without a column",
+            "at": [
+              2,
+              90.2
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "with a column",
+            "at": [
+              6,
+              79.4
+            ],
+            "c": 2,
+            "anchor": "start"
+          }
+        ],
+        "alt": "Temperature at the top against liquid collected. Without a column it rises slowly from 84 to 100 degrees. With a column it stays at 78 degrees for the first 42 millilitres, then jumps to 100.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "heading": "A tower for crude oil",
+      "text": "Crude oil is a mixture of hundreds of substances, made of carbon and hydrogen. Nobody needs each of them pure. So a refinery sorts them into **fractions**, groups that boil in the same range. The vapour enters the tower at about 370 °C and cools as it rises. What boils at a high temperature condenses low down; what boils at a low temperature climbs high. Pipes lead each fraction out at its own floor, day and night, without ever stopping.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          226
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "swatch": [
+              86,
+              10,
+              70,
+              34
+            ],
+            "color": "#4a3a30"
+          },
+          {
+            "swatch": [
+              86,
+              44,
+              70,
+              34
+            ],
+            "color": "#a9784c"
+          },
+          {
+            "swatch": [
+              86,
+              78,
+              70,
+              34
+            ],
+            "color": "#dba35c"
+          },
+          {
+            "swatch": [
+              86,
+              112,
+              70,
+              34
+            ],
+            "color": "#f2c879"
+          },
+          {
+            "swatch": [
+              86,
+              146,
+              70,
+              34
+            ],
+            "color": "#fbe3a0"
+          },
+          {
+            "swatch": [
+              86,
+              180,
+              70,
+              34
+            ],
+            "color": "#fdf3cf"
+          },
+          {
+            "line": [
+              [
+                86,
+                10
+              ],
+              [
+                86,
+                214
+              ],
+              [
+                156,
+                214
+              ],
+              [
+                156,
+                10
+              ]
+            ],
+            "c": 4,
+            "w": 3.4
+          },
+          {
+            "line": [
+              [
+                90,
+                44
+              ],
+              [
+                132,
+                44
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                90,
+                78
+              ],
+              [
+                152,
+                78
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                90,
+                112
+              ],
+              [
+                132,
+                112
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                90,
+                146
+              ],
+              [
+                152,
+                146
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "line": [
+              [
+                90,
+                180
+              ],
+              [
+                132,
+                180
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "arrow": [
+              [
+                20,
+                56
+              ],
+              [
+                84,
+                56
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "text": "crude oil,",
+            "at": [
+              40,
+              78
+            ],
+            "c": 2
+          },
+          {
+            "text": "hot vapour",
+            "at": [
+              40,
+              64
+            ],
+            "c": 2
+          },
+          {
+            "text": "about 370 °C",
+            "at": [
+              40,
+              36
+            ],
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                158,
+                197
+              ],
+              [
+                182,
+                197
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "gas",
+            "at": [
+              188,
+              199
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "below 40 °C",
+            "at": [
+              188,
+              185
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                158,
+                163
+              ],
+              [
+                182,
+                163
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "petrol",
+            "at": [
+              188,
+              165
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "40 to 200 °C",
+            "at": [
+              188,
+              151
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                158,
+                129
+              ],
+              [
+                182,
+                129
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "kerosene",
+            "at": [
+              188,
+              131
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "150 to 250 °C",
+            "at": [
+              188,
+              117
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                158,
+                95
+              ],
+              [
+                182,
+                95
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "diesel",
+            "at": [
+              188,
+              97
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "250 to 350 °C",
+            "at": [
+              188,
+              83
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                158,
+                61
+              ],
+              [
+                182,
+                61
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "fuel and lubricating oil",
+            "at": [
+              188,
+              63
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "above 350 °C",
+            "at": [
+              188,
+              49
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                158,
+                27
+              ],
+              [
+                182,
+                27
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "bitumen",
+            "at": [
+              188,
+              29
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "does not boil here",
+            "at": [
+              188,
+              15
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "cool",
+            "at": [
+              66,
+              200
+            ],
+            "c": 1
+          },
+          {
+            "text": "hot",
+            "at": [
+              70,
+              16
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "A tower with six levels. Hot vapour of crude oil enters near the bottom. Gas leaves at the cool top, below it petrol, kerosene, diesel, fuel and lubricating oil, and bitumen at the hot bottom.",
+        "w": 360,
+        "h": 246
+      }
+    },
+    {
+      "heading": "Sorting by clinging",
+      "text": "On paper you can separate a dot. A chemist who has made a gram of a medicine needs more room, and fills a glass tube with fine white **silica**. The mixture goes on top, and a solvent, the **eluent**, runs through it. The silica is the **stationary phase**: it stays. The solvent is the **mobile phase**: it moves.\n\nWhat clings least to the silica is carried along fastest and leaves first. You catch each band in its own test tube. The Russian botanist Mikhail Tswett did this with the colours of leaves more than a hundred years ago, and gave the method its name: “writing with colour”.",
+      "explore": {
+        "params": [
+          {
+            "id": "v",
+            "label": "Solvent run through",
+            "min": 0,
+            "max": 160,
+            "step": 5,
+            "value": 25,
+            "unit": "mL"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -6,
+            -1.4,
+            24,
+            22.8
+          ],
+          "items": [
+            {
+              "box": [
+                0,
+                0,
+                5,
+                20
+              ],
+              "c": 4,
+              "fill": false
+            },
+            {
+              "line": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  22.5
+                ]
+              ],
+              "c": 4,
+              "w": 2.6
+            },
+            {
+              "line": [
+                [
+                  5,
+                  20
+                ],
+                [
+                  5,
+                  22.5
+                ]
+              ],
+              "c": 4,
+              "w": 2.6
+            },
+            {
+              "dot": [
+                0.6,
+                0.5
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                4.3,
+                5.8
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                4.1,
+                11.1
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.9,
+                16.4
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.7,
+                2.6
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.5,
+                7.9
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.3000000000000003,
+                13.2
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.1,
+                18.5
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.9,
+                4.7
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.7,
+                10.0
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.5,
+                15.3
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.3,
+                1.5
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.1,
+                6.8
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.9,
+                12.1
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.7000000000000002,
+                17.4
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.5,
+                3.6
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.2999999999999998,
+                8.9
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.1,
+                14.2
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                0.8999999999999999,
+                19.5
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                0.7,
+                5.7
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                4.3999999999999995,
+                11.0
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                4.2,
+                16.3
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                4.0,
+                2.5
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.8000000000000003,
+                7.8
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.6,
+                13.1
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.4,
+                18.4
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.2,
+                4.6
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.0,
+                9.9
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.8000000000000003,
+                15.2
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.6,
+                1.4
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.4,
+                6.7
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.2,
+                12.0
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                2.0,
+                17.3
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.7999999999999998,
+                3.5
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.6,
+                8.8
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.4,
+                14.1
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.2,
+                19.4
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                1.0,
+                5.6
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                0.8,
+                10.9
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                0.6,
+                16.2
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                4.3,
+                2.4
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                4.1,
+                7.7
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.9,
+                13.0
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.7,
+                18.3
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.5,
+                4.5
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "dot": [
+                3.3000000000000003,
+                9.8
+              ],
+              "c": 4,
+              "r": 1
+            },
+            {
+              "swatch": [
+                0.12,
+                "=max(20-v/1.5*0.96-0.5, 0)",
+                4.76,
+                "=max(min(20-v/1.5*0.96+0.5,20)-max(20-v/1.5*0.96-0.5,0),0)"
+              ],
+              "color": "#e8862a"
+            },
+            {
+              "swatch": [
+                0.12,
+                "=max(20-v/1.5*0.41-0.7, 0)",
+                4.76,
+                "=max(min(20-v/1.5*0.41+0.7,20)-max(20-v/1.5*0.41-0.7,0),0)"
+              ],
+              "color": "#3d9a45"
+            },
+            {
+              "swatch": [
+                0.12,
+                "=max(20-v/1.5*0.19-0.6, 0)",
+                4.76,
+                "=max(min(20-v/1.5*0.19+0.6,20)-max(20-v/1.5*0.19-0.6,0),0)"
+              ],
+              "color": "#d8b400"
+            },
+            {
+              "text": "solvent goes in",
+              "at": [
+                6.4,
+                21.0
+              ],
+              "anchor": "start",
+              "c": 1
+            },
+            {
+              "text": "silica: it stays",
+              "at": [
+                6.4,
+                16.6
+              ],
+              "anchor": "start",
+              "c": 4
+            },
+            {
+              "text": "orange: clings least",
+              "at": [
+                6.4,
+                12.2
+              ],
+              "anchor": "start"
+            },
+            {
+              "text": "green",
+              "at": [
+                6.4,
+                9.4
+              ],
+              "anchor": "start"
+            },
+            {
+              "text": "yellow: clings most",
+              "at": [
+                6.4,
+                6.6
+              ],
+              "anchor": "start"
+            },
+            {
+              "arrow": [
+                [
+                  2.5,
+                  -0.1
+                ],
+                [
+                  2.5,
+                  -1.3
+                ]
+              ],
+              "c": 1
+            },
+            {
+              "text": "to the test tubes",
+              "at": [
+                6.4,
+                0.2
+              ],
+              "anchor": "start",
+              "c": 1
+            }
+          ],
+          "alt": "A glass column, 20 centimetres of white silica. Bands of orange, green and yellow move down it as solvent runs through. Orange is ahead and yellow is behind.",
+          "stretch": true,
+          "w": 330,
+          "h": 270
+        },
+        "title": "Run the column",
+        "text": "Which colour leaves first? After how many millilitres has the green gone?"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "What did the column gain?",
+      "situation": "A flask holds 100 mL of a mixture with 40 mL of alcohol. Without a column the first 30 mL that comes over is 75% alcohol. With a column it is 95%. How much alcohol is in the beaker each time, and what part of all the alcohol is that?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Take the percentage of 30 mL. Then compare with the 40 mL that there were."
+        },
+        {
+          "kind": "solve",
+          "text": "Without: $0.75 \\times 30 = 22.5$ mL of alcohol, and 7.5 mL of water."
+        },
+        {
+          "kind": "solve",
+          "text": "With: $0.95 \\times 30 = 28.5$ mL of alcohol, and only 1.5 mL of water."
+        },
+        {
+          "kind": "solve",
+          "text": "Of the 40 mL that is $22.5/40 = 56\\%$, and $28.5/40 = 71\\%$."
+        },
+        {
+          "kind": "check",
+          "text": "The same 30 mL holds more alcohol and five times less water. The rest of the alcohol is still in the flask: go on distilling."
+        }
+      ],
+      "answer": "22.5 mL (56%) without, 28.5 mL (71%) with the column",
+      "commonSlip": "Mixing up purity and yield. The purity is a share of what is in the beaker, the yield a share of what there was."
+    },
+    {
+      "title": "Where does each one condense?",
+      "situation": "Vapour of three liquids, A, B and C, enters a tower. They boil at 60 °C, 160 °C and 300 °C. From the bottom up, the floors of the tower are at 340, 250, 150, 110 and 40 °C. On which floor does each of them become a liquid?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "A vapour rises until it reaches a floor that is cooler than its boiling point. There it condenses."
+        },
+        {
+          "kind": "solve",
+          "text": "C, 300 °C: the 340 °C floor is too hot. The next one, at 250 °C, is cooler. C stops there."
+        },
+        {
+          "kind": "solve",
+          "text": "B, 160 °C: 340 and 250 are too hot. It condenses at 150 °C."
+        },
+        {
+          "kind": "solve",
+          "text": "A, 60 °C: 340, 250, 150 and 110 are all too hot. It condenses at 40 °C, at the top."
+        },
+        {
+          "kind": "check",
+          "text": "The highest boiling point stays lowest in the tower. That is always so."
+        }
+      ],
+      "answer": "C at 250 °C, B at 150 °C, A at 40 °C",
+      "commonSlip": "Letting each stop at the floor nearest to its boiling point. B would then stop at 150 °C by luck, but C at 340 °C, where it is still a vapour.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          196
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                8
+              ],
+              [
+                340,
+                8
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "swatch": [
+              120,
+              10,
+              90,
+              35
+            ],
+            "color": "#dba35c"
+          },
+          {
+            "swatch": [
+              120,
+              45,
+              90,
+              35
+            ],
+            "color": "#f2c879"
+          },
+          {
+            "swatch": [
+              120,
+              80,
+              90,
+              35
+            ],
+            "color": "#fbe3a0"
+          },
+          {
+            "swatch": [
+              120,
+              115,
+              90,
+              35
+            ],
+            "color": "#fdf3cf"
+          },
+          {
+            "swatch": [
+              120,
+              150,
+              90,
+              35
+            ],
+            "color": "#fffdf4"
+          },
+          {
+            "line": [
+              [
+                120,
+                10
+              ],
+              [
+                120,
+                185
+              ],
+              [
+                210,
+                185
+              ],
+              [
+                210,
+                10
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                120,
+                45
+              ],
+              [
+                210,
+                45
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                120,
+                80
+              ],
+              [
+                210,
+                80
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                120,
+                115
+              ],
+              [
+                210,
+                115
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "line": [
+              [
+                120,
+                150
+              ],
+              [
+                210,
+                150
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "340 °C",
+            "at": [
+              112,
+              22
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "250 °C",
+            "at": [
+              112,
+              57
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "150 °C",
+            "at": [
+              112,
+              92
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "110 °C",
+            "at": [
+              112,
+              127
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "text": "40 °C",
+            "at": [
+              112,
+              162
+            ],
+            "c": 4,
+            "anchor": "end"
+          },
+          {
+            "area": [
+              [
+                178.0,
+                62.0
+              ],
+              [
+                176.9,
+                66.9
+              ],
+              [
+                173.7,
+                70.9
+              ],
+              [
+                169.0,
+                73.4
+              ],
+              [
+                163.6,
+                73.9
+              ],
+              [
+                158.5,
+                72.4
+              ],
+              [
+                154.5,
+                69.1
+              ],
+              [
+                152.3,
+                64.5
+              ],
+              [
+                152.3,
+                59.5
+              ],
+              [
+                154.5,
+                54.9
+              ],
+              [
+                158.5,
+                51.6
+              ],
+              [
+                163.6,
+                50.1
+              ],
+              [
+                169.0,
+                50.6
+              ],
+              [
+                173.7,
+                53.1
+              ],
+              [
+                176.9,
+                57.1
+              ]
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "circle": [
+              165,
+              62,
+              12
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "text": "C",
+            "at": [
+              165,
+              57
+            ],
+            "c": 1
+          },
+          {
+            "area": [
+              [
+                178.0,
+                97.0
+              ],
+              [
+                176.9,
+                101.9
+              ],
+              [
+                173.7,
+                105.9
+              ],
+              [
+                169.0,
+                108.4
+              ],
+              [
+                163.6,
+                108.9
+              ],
+              [
+                158.5,
+                107.4
+              ],
+              [
+                154.5,
+                104.1
+              ],
+              [
+                152.3,
+                99.5
+              ],
+              [
+                152.3,
+                94.5
+              ],
+              [
+                154.5,
+                89.9
+              ],
+              [
+                158.5,
+                86.6
+              ],
+              [
+                163.6,
+                85.1
+              ],
+              [
+                169.0,
+                85.6
+              ],
+              [
+                173.7,
+                88.1
+              ],
+              [
+                176.9,
+                92.1
+              ]
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "circle": [
+              165,
+              97,
+              12
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "text": "B",
+            "at": [
+              165,
+              92
+            ],
+            "c": 1
+          },
+          {
+            "area": [
+              [
+                178.0,
+                167.0
+              ],
+              [
+                176.9,
+                171.9
+              ],
+              [
+                173.7,
+                175.9
+              ],
+              [
+                169.0,
+                178.4
+              ],
+              [
+                163.6,
+                178.9
+              ],
+              [
+                158.5,
+                177.4
+              ],
+              [
+                154.5,
+                174.1
+              ],
+              [
+                152.3,
+                169.5
+              ],
+              [
+                152.3,
+                164.5
+              ],
+              [
+                154.5,
+                159.9
+              ],
+              [
+                158.5,
+                156.6
+              ],
+              [
+                163.6,
+                155.1
+              ],
+              [
+                169.0,
+                155.6
+              ],
+              [
+                173.7,
+                158.1
+              ],
+              [
+                176.9,
+                162.1
+              ]
+            ],
+            "color": "#ffffff"
+          },
+          {
+            "circle": [
+              165,
+              167,
+              12
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "text": "A",
+            "at": [
+              165,
+              162
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                52,
+                42
+              ],
+              [
+                116,
+                42
+              ]
+            ],
+            "c": 2,
+            "w": 4
+          },
+          {
+            "text": "A, B, C",
+            "at": [
+              26,
+              37
+            ],
+            "c": 2
+          },
+          {
+            "text": "60 °C",
+            "at": [
+              224,
+              162
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "160 °C",
+            "at": [
+              224,
+              92
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "300 °C",
+            "at": [
+              224,
+              57
+            ],
+            "c": 1,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A tower with five floors at 340, 250, 150, 110 and 40 degrees, from the bottom up. C has condensed on the 250 degree floor, B on the 150 degree floor, and A at the top.",
+        "w": 360,
+        "h": 216
+      }
+    },
+    {
+      "title": "When does the green come out?",
+      "situation": "A column has 20 cm of silica. Between the grains of each centimetre there is room for 1.5 mL of solvent. The green moves at 0.41 of the solvent's speed, and the yellow at 0.19. After how many millilitres does each of them leave the column?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "First find the solvent that fills the column. A colour that moves at a share r of its speed needs 1/r times as much."
+        },
+        {
+          "kind": "solve",
+          "text": "$V_0 = 20 \\times 1.5 = 30$ mL."
+        },
+        {
+          "kind": "solve",
+          "text": "Green: $30/0.41 = 73$ mL."
+        },
+        {
+          "kind": "solve",
+          "text": "Yellow: $30/0.19 = 158$ mL."
+        },
+        {
+          "kind": "check",
+          "text": "The slower one needs more solvent, and between the two there is plenty of clear solvent. In the animation “A column of silica” the peaks are at the same places."
+        }
+      ],
+      "answer": "Green after 73 mL, yellow after 158 mL",
+      "commonSlip": "Multiplying instead of dividing. That would bring the slowest colour out first."
+    },
+    {
+      "title": "From a barrel of oil",
+      "situation": "A barrel holds 159 L of crude oil. In one refinery the tower gives 3% gas, 24% petrol, 13% kerosene, 20% diesel, and the rest is heavier. A large aircraft burns 2400 L of kerosene in an hour. How many barrels does it need for one hour?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the kerosene in one barrel. Then see how many times it goes into 2400 L."
+        },
+        {
+          "kind": "solve",
+          "text": "Kerosene in a barrel: $0.13 \\times 159 = 20.7$ L."
+        },
+        {
+          "kind": "solve",
+          "text": "Barrels: $2400/20.7 = 116$."
+        },
+        {
+          "kind": "check",
+          "text": "The other 87% of those 116 barrels isn't wasted. It becomes petrol, diesel and the rest. That is why a refinery must sell all of its fractions."
+        }
+      ],
+      "answer": "About 116 barrels",
+      "yourTurn": {
+        "after": 1,
+        "problem": {
+          "id": "chem-g9-a1-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.fractional",
+          "outcome": "o3",
+          "prompt": "How many litres of kerosene does one barrel of 159 L give, if kerosene is 13% of it?",
+          "answer": {
+            "value": 20.7,
+            "unit": "L",
+            "tolerance": 0.02
+          },
+          "check": "0.13*159",
+          "hints": [
+            "Take 13% of 159 L.",
+            "$0.13 \\times 159$.",
+            "10% would be 15.9 L, so it is a bit more than that.",
+            "20.7 L."
+          ],
+          "solution": "$0.13 \\times 159 = 20.7$ L."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "chem-g9-a1-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "A flask of alcohol and water is being distilled through a column of glass beads. Where in the column is it coolest?",
+      "options": [
+        {
+          "text": "At the bottom, close to the flask",
+          "feedback": "The hot vapour comes in there."
+        },
+        {
+          "text": "In the middle, where most of the liquid runs back",
+          "feedback": "Each layer is cooler than the one below it. Go on upwards."
+        },
+        {
+          "text": "At the top, where the vapour leaves",
+          "correct": true,
+          "feedback": "Yes: about 78 °C, the boiling point of the alcohol."
+        },
+        {
+          "text": "It is equally warm everywhere",
+          "feedback": "Then nothing would be sorted. The column needs a cool end."
+        }
+      ],
+      "hints": [
+        "Where does the heat come in?",
+        "At the bottom, with the vapour.",
+        "What happens to the vapour's heat on the way up?",
+        "It is used to boil the liquid on the beads. So the top is the coolest."
+      ],
+      "solution": "Heat comes in at the bottom, so the column is coolest at the top.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-a1-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "Liquid A boils at 353 K and liquid B at 365 K. How many degrees apart are they? Decide, too, whether simple distillation will do.",
+      "answer": {
+        "value": 12,
+        "unit": "K",
+        "tolerance": 0.02
+      },
+      "check": "365-353",
+      "hints": [
+        "Subtract one from the other.",
+        "$365 - 353$.",
+        "A difference of 1 K is the same as one of 1 °C.",
+        "12 K: far less than 25, so a fractionating column is needed."
+      ],
+      "solution": "$365 - 353 = 12$ K. That is less than 25, so use fractional distillation.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-a1-p3",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "Follow the vapour of alcohol and water up a column of beads. Put the steps in order.",
+      "items": [
+        "Vapour with alcohol and water leaves the flask",
+        "It touches a cool bead and condenses there",
+        "Hot vapour from below boils the drop on the bead",
+        "The new vapour has more alcohol in it than the old one",
+        "Nearly pure alcohol arrives at the thermometer"
+      ],
+      "hints": [
+        "Where does the vapour begin?",
+        "In the flask.",
+        "Before a drop can be boiled again, it must have condensed.",
+        "Flask, condensing, boiling again, richer vapour, the top."
+      ],
+      "solution": "It condenses on a bead, is boiled again, and is richer in alcohol each time.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-a1-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "250 mL of a mixture is 40% alcohol by volume. How many millilitres of alcohol are in it?",
+      "answer": {
+        "value": 100,
+        "unit": "mL",
+        "tolerance": 0.02
+      },
+      "check": "0.40*250",
+      "hints": [
+        "Take 40% of 250 mL.",
+        "$0.40 \\times 250$.",
+        "10% is 25 mL.",
+        "100 mL."
+      ],
+      "solution": "$0.40 \\times 250 = 100$ mL.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-a1-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "Vikram sets up a fractional distillation. Which of his ideas is wrong?",
+      "lines": [
+        "I fill the column with glass beads, so that there is a large surface.",
+        "I heat the flask slowly.",
+        "I pack ice round the column, so that the vapour condenses quickly.",
+        "I put the thermometer at the top, where the vapour leaves."
+      ],
+      "wrong": 2,
+      "feedback": "With ice round it, everything condenses and runs back, and nothing reaches the top. The column should lose as little heat as possible. Chemists wrap it in wool or foil.",
+      "hints": [
+        "What has to reach the top?",
+        "Vapour of the liquid that boils first.",
+        "What would ice do to it?",
+        "Condense all of it on the way. Line 3 is wrong."
+      ],
+      "solution": "Line 3: ice would condense everything. A column is wrapped to keep it warm.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-a1-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "An empty tube on the flask helps a little. The same tube filled with glass beads helps a great deal. Explain what the beads do.",
+      "model": "The beads give a large surface on which vapour can condense, and on which rising vapour and falling liquid meet. Every time vapour condenses on a bead and is boiled again, the new vapour is richer in the liquid that boils first. In an empty tube this happens only a few times, on the walls. With beads it happens on every layer. So the vapour is sorted many times on its way up, as if it had been distilled many times.",
+      "rubric": [
+        "Says that the beads give a large surface.",
+        "Says that vapour condenses on them and is boiled again.",
+        "Says that the vapour becomes richer in the low-boiling liquid each time.",
+        "Compares it with many distillations, one after another."
+      ],
+      "hints": [
+        "What happens on a surface that is cooler than the vapour?",
+        "The vapour condenses.",
+        "And when more hot vapour arrives?",
+        "The drop boils again, and its vapour is richer. More surface means more of these steps."
+      ],
+      "solution": "The beads give a large surface on which the vapour condenses and is boiled again, many times.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-a1-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "For two liquids P and Q, every step in a column multiplies the ratio of P to Q in the vapour by 2.4. The mixture starts with equal amounts. After how many steps is there at least 100 times as much P as Q?",
+      "answer": {
+        "value": 6,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "6",
+      "hints": [
+        "The ratio starts at 1. After one step it is 2.4.",
+        "Go on multiplying: 5.8, 13.8, 33.2, …",
+        "After five steps it is 79.6. Not enough yet.",
+        "After six steps it is 191. So six steps are needed: small gains, multiplied."
+      ],
+      "solution": "$2.4^5 = 80$ and $2.4^6 = 191$, so six steps.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-a1-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "The graph shows a fractional distillation of 200 mL of a mixture of three liquids. At what temperature does the second liquid come over, in °C?",
+      "answer": {
+        "value": 80,
+        "unit": "°C",
+        "tolerance": 0.01
+      },
+      "check": "80",
+      "hints": [
+        "A liquid coming over is a flat part of the graph.",
+        "How many flat parts are there?",
+        "Three. Take the one in the middle.",
+        "It is at 80 °C."
+      ],
+      "solution": "The second flat part is at 80 °C.",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 200,
+          "label": "liquid collected (mL)",
+          "step": 20
+        },
+        "y": {
+          "min": 40,
+          "max": 120,
+          "label": "temperature at the top (°C)",
+          "step": 10
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                60
+              ],
+              [
+                59,
+                60
+              ],
+              [
+                61,
+                80
+              ],
+              [
+                149,
+                80
+              ],
+              [
+                151,
+                111
+              ],
+              [
+                195,
+                111
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "Temperature against liquid collected, for 200 millilitres. It stays at 60 degrees up to 60 millilitres, at 80 degrees up to 150, and at 111 degrees to the end.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "id": "chem-g9-a1-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "Use the same graph. What percentage of the 200 mL is the second liquid?",
+      "answer": {
+        "value": 45,
+        "unit": "%",
+        "tolerance": 0.03
+      },
+      "check": "(150-60)/200*100",
+      "hints": [
+        "Where does its flat part begin, and where does it end?",
+        "From 60 mL to 150 mL.",
+        "That is 90 mL.",
+        "$90/200 \\times 100 = 45\\%$."
+      ],
+      "solution": "$(150 - 60)/200 \\times 100 = 45\\%$.",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 200,
+          "label": "liquid collected (mL)",
+          "step": 20
+        },
+        "y": {
+          "min": 40,
+          "max": 120,
+          "label": "temperature at the top (°C)",
+          "step": 10
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                60
+              ],
+              [
+                59,
+                60
+              ],
+              [
+                61,
+                80
+              ],
+              [
+                149,
+                80
+              ],
+              [
+                151,
+                111
+              ],
+              [
+                195,
+                111
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "Temperature against liquid collected, for 200 millilitres. It stays at 60 degrees up to 60 millilitres, at 80 degrees up to 150, and at 111 degrees to the end.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "id": "chem-g9-a1-p10",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "Put these fractions of crude oil in order, from the top of the tower to the bottom.",
+      "items": [
+        "Cooking gas",
+        "Petrol",
+        "Kerosene",
+        "Diesel",
+        "Bitumen"
+      ],
+      "hints": [
+        "Which one is a gas even at room temperature?",
+        "Cooking gas, so it leaves at the very top.",
+        "Which one is a black solid on the road?",
+        "Bitumen, at the bottom. In between: petrol, kerosene, diesel, with higher and higher boiling points."
+      ],
+      "solution": "The lower the boiling point, the higher it gets: gas, petrol, kerosene, diesel, bitumen.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-a1-p11",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "A sample from a refinery begins to boil at 165 °C, and the last of it boils at 240 °C. Use the table. Which fraction is it?",
+      "options": [
+        {
+          "text": "Petrol",
+          "feedback": "Petrol is nearly all gone by 200 °C, and most of it boils far below 165 °C."
+        },
+        {
+          "text": "Kerosene",
+          "correct": true,
+          "feedback": "Yes: the whole sample boils between 150 and 250 °C."
+        },
+        {
+          "text": "Diesel",
+          "feedback": "Diesel begins to boil at about 250 °C."
+        },
+        {
+          "text": "A pure substance",
+          "feedback": "A pure substance boils at one temperature, not over 75 °C."
+        }
+      ],
+      "hints": [
+        "Write down the range of the sample: 165 to 240 °C.",
+        "Which range in the table holds all of it?",
+        "150 to 250 °C.",
+        "Kerosene."
+      ],
+      "solution": "165 to 240 °C lies inside the range of kerosene.",
+      "day": 2,
+      "table": {
+        "columns": [
+          "Fraction",
+          "Boils between (°C)"
+        ],
+        "rows": [
+          [
+            "petrol",
+            "40 and 200"
+          ],
+          [
+            "kerosene",
+            "150 and 250"
+          ],
+          [
+            "diesel",
+            "250 and 350"
+          ],
+          [
+            "lubricating oil",
+            "above 350"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chem-g9-a1-p12",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "20% of a barrel of crude oil (159 L) becomes diesel. A car needs 5.0 L of diesel for 100 km. How many kilometres can it go on one barrel of crude oil?",
+      "answer": {
+        "value": 636,
+        "unit": "km",
+        "tolerance": 0.02
+      },
+      "check": "0.20*159/5.0*100",
+      "hints": [
+        "How much diesel is in a barrel?",
+        "$0.20 \\times 159 = 31.8$ L.",
+        "How many times 5.0 L is that?",
+        "$31.8/5.0 \\times 100 = 636$ km."
+      ],
+      "solution": "$0.20 \\times 159/5.0 \\times 100 = 636$ km.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-a1-p13",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "Why does diesel leave the tower lower down than petrol?",
+      "options": [
+        {
+          "text": "It is heavier, and gravity pulls it down",
+          "feedback": "Both are vapours when they come in. What decides is the temperature at which each one condenses.",
+          "misconception": "In the oil tower the heaviest parts rise highest, because they were heated most."
+        },
+        {
+          "text": "It was put in further down",
+          "feedback": "Everything goes in together, near the bottom."
+        },
+        {
+          "text": "It condenses at a higher temperature",
+          "correct": true,
+          "feedback": "Yes: lower down it is already cool enough for diesel, but not for petrol."
+        },
+        {
+          "text": "It needs more time to climb",
+          "feedback": "Given all day, it still wouldn't get past the floor where it condenses."
+        }
+      ],
+      "hints": [
+        "How does the temperature change up the tower?",
+        "It falls.",
+        "Which has the higher boiling point, diesel or petrol?",
+        "Diesel. So it becomes a liquid while it is still hot, low in the tower."
+      ],
+      "solution": "Diesel has the higher boiling point, so it condenses sooner, in the hotter, lower part.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-a1-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "Oxygen for hospitals is made by fractional distillation of liquid air. Air is 21% oxygen by volume, and a plant gets out 95% of it. How many litres of air does it take to fill a cylinder with 7000 L of oxygen?",
+      "answer": {
+        "value": 35100,
+        "unit": "L",
+        "tolerance": 0.02
+      },
+      "check": "7000/0.95/0.21",
+      "hints": [
+        "The 7000 L are only 95% of the oxygen that was in the air.",
+        "So there was $7000/0.95 = 7368$ L of oxygen.",
+        "That is 21% of the air.",
+        "$7368/0.21 = 35\\,100$ L, a room full of air."
+      ],
+      "solution": "$7000/0.95/0.21 = 35\\,100$ L.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-a1-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "In the model choose alcohol and water, no column, and collect 30 mL. What percentage of what is in the beaker is alcohol?",
+      "answer": {
+        "value": 74.8,
+        "unit": "%",
+        "tolerance": 0.01
+      },
+      "check": "74.83",
+      "hints": [
+        "Set the flask, the column (0) and the liquid collected.",
+        "Look at the bar under the graph.",
+        "It gives the share of alcohol.",
+        "74.8%."
+      ],
+      "solution": "74.8% alcohol, although the flask started with 40%.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-a1-p16",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "Now use 8 layers of beads, and collect 30 mL again. Read the purity, and work out how many millilitres of water are in the beaker.",
+      "answer": {
+        "value": 1.56,
+        "unit": "mL",
+        "tolerance": 0.06
+      },
+      "check": "(1-0.948)*30",
+      "hints": [
+        "What is the purity?",
+        "94.8% alcohol.",
+        "So 5.2% is water.",
+        "$0.052 \\times 30 = 1.6$ mL. Without the column it was 7.6 mL."
+      ],
+      "solution": "$0.052 \\times 30 = 1.6$ mL of water.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-a1-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "Keep the 8 layers, and collect more and more. At about which volume should you change the beaker?",
+      "options": [
+        {
+          "text": "At 20 mL, half of the alcohol",
+          "feedback": "The temperature is still 78 °C. There is good alcohol to come."
+        },
+        {
+          "text": "Between 40 and 45 mL",
+          "correct": true,
+          "feedback": "Yes: there the temperature jumps to 100 °C, because the alcohol is finished."
+        },
+        {
+          "text": "At 60 mL, to be on the safe side",
+          "feedback": "By then about 18 mL of water has run into your alcohol."
+        },
+        {
+          "text": "At 95 mL, when the flask is nearly empty",
+          "feedback": "Look at the purity there: less than half is alcohol."
+        }
+      ],
+      "hints": [
+        "Move the last slider, and watch the thermometer.",
+        "How long does it stay at 78 °C?",
+        "Until all 40 mL of alcohol, and a little water with it, has come over.",
+        "Just after 40 mL it jumps. Change the beaker there."
+      ],
+      "solution": "The alcohol, 40 mL of it, is finished just after 40 mL, and the temperature jumps.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-a1-p18",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.columns",
+      "outcome": "o4",
+      "prompt": "On a silica column 45 mL of solvent fits between the grains. A substance moves at 0.25 of the solvent's speed. After how many millilitres does it come out?",
+      "answer": {
+        "value": 180,
+        "unit": "mL",
+        "tolerance": 0.02
+      },
+      "check": "45/0.25",
+      "hints": [
+        "When the solvent has reached the end, how far has the substance come?",
+        "A quarter of the way.",
+        "So four times as much solvent is needed.",
+        "$45/0.25 = 180$ mL."
+      ],
+      "solution": "$45/0.25 = 180$ mL.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-a1-p19",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "A **pure** liquid is distilled. Which graph shows the temperature at the top against the volume collected?",
+      "axes": "temperature at the top (up) against volume collected (across)",
+      "shapes": [
+        "rising-line",
+        "rising-curve-down",
+        "flat",
+        "hump"
+      ],
+      "answer": "flat",
+      "feedback": "Yes. A pure liquid has one boiling point, from the first drop to the last.",
+      "shapeFeedback": {
+        "rising-line": "It would have to get hotter as it boils away. Only a mixture does that.",
+        "rising-curve-down": "That is what a mixture without a column looks like.",
+        "hump": "The temperature of boiling water doesn't fall again while it goes on boiling."
+      },
+      "hints": [
+        "Does pure water get hotter while it boils?",
+        "No: it stays at 100 °C.",
+        "So what does the graph look like?",
+        "Flat, from beginning to end."
+      ],
+      "solution": "One boiling point, so the graph is flat.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-a1-p20",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "The world uses about 100 million barrels of oil a day, for 8 billion people. A barrel is 159 L. Estimate how many litres that is for each person, each day.",
+      "answer": {
+        "value": 2,
+        "unit": "L",
+        "factor": 1.5
+      },
+      "hints": [
+        "Turn the barrels into litres: round 159 to 160.",
+        "$100$ million $\\times 160 = 16$ billion litres.",
+        "Share it among 8 billion people.",
+        "About 2 L for each person, every day."
+      ],
+      "solution": "$1.59 \\times 10^{10}/8 \\times 10^9 = 2.0$ L. Anything from 1.3 to 3 L is a sensible estimate.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-a1-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "You need alcohol of at least 90% in the first 20 mL. What is the smallest number of layers of beads that does it?",
+      "answer": {
+        "value": 3,
+        "unit": "",
+        "tolerance": 0.001
+      },
+      "check": "3",
+      "hints": [
+        "Set 20 mL, and begin with no beads.",
+        "Add one layer at a time, and read the purity.",
+        "Two layers give 89.4%. That is just not enough.",
+        "Three layers give 91.3%."
+      ],
+      "solution": "Two layers give 89.4% and three give 91.3%, so three.",
+      "day": 3,
+      "usesModel": true,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-a1-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "Use your own table. The last column is the share of the red beans that moved up in each step. What is its average, in per cent?",
+      "answer": {
+        "value": 67.0,
+        "unit": "%",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "mean",
+          "x": 0,
+          "y": 2
+        }
+      },
+      "hints": [
+        "For each step, divide the red beans that moved up by the red beans that you threw for.",
+        "Multiply by 100.",
+        "Add up the column, and divide by the number of steps.",
+        "The average is {value}%. With four lucky numbers out of six it should be near 67%."
+      ],
+      "solution": "On average {value}% of the red beans moved up. Chance makes single steps differ; the average comes close to 4 out of 6.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-a1-p23",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "There are about 1.5 million scooters in a city, and each uses about half a litre of petrol a day. A tank lorry carries 20 000 L. Estimate how many lorry loads the scooters need every day.",
+      "answer": {
+        "value": 37.5,
+        "unit": "",
+        "factor": 1.5
+      },
+      "hints": [
+        "How much petrol is that in a day?",
+        "$1.5$ million $\\times 0.5 = 750\\,000$ L.",
+        "How many times 20 000 L is that?",
+        "About 40 loads. For an estimate, one or two figures are enough."
+      ],
+      "solution": "$750\\,000/20\\,000 = 37.5$, so about 40 loads. Anything from 25 to 55 is a sensible estimate.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "chem-g9-a1-p24",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.columns",
+      "outcome": "o4",
+      "prompt": "The graph shows what runs out of a silica column. 30 mL of solvent fits between its grains. At what share of the solvent's speed does substance Z move?",
+      "answer": {
+        "value": 0.2,
+        "unit": "",
+        "tolerance": 0.04
+      },
+      "check": "30/150",
+      "hints": [
+        "After how many millilitres does the middle of Z come out?",
+        "150 mL.",
+        "$V_{\\text{out}} = V_0/r$, so $r = V_0/V_{\\text{out}}$.",
+        "$30/150 = 0.20$."
+      ],
+      "solution": "$30/150 = 0.20$: Z clings to the silica four fifths of the time.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 200,
+          "label": "solvent that has run through (mL)",
+          "step": 25
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "label": "colour",
+          "step": 5
+        },
+        "items": [
+          {
+            "line": [
+              [
+                20,
+                0
+              ],
+              [
+                25,
+                1.5
+              ],
+              [
+                30,
+                9
+              ],
+              [
+                35,
+                1.5
+              ],
+              [
+                40,
+                0
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "line": [
+              [
+                55,
+                0
+              ],
+              [
+                65,
+                2
+              ],
+              [
+                75,
+                8
+              ],
+              [
+                85,
+                2
+              ],
+              [
+                95,
+                0
+              ]
+            ],
+            "c": 3,
+            "w": 2.6
+          },
+          {
+            "line": [
+              [
+                115,
+                0
+              ],
+              [
+                135,
+                2
+              ],
+              [
+                150,
+                5
+              ],
+              [
+                165,
+                2
+              ],
+              [
+                185,
+                0
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "text": "X",
+            "at": [
+              30,
+              9.3
+            ],
+            "c": 2,
+            "anchor": "middle"
+          },
+          {
+            "text": "Y",
+            "at": [
+              75,
+              8.3
+            ],
+            "c": 3,
+            "anchor": "middle"
+          },
+          {
+            "text": "Z",
+            "at": [
+              150,
+              5.3
+            ],
+            "c": 1,
+            "anchor": "middle"
+          }
+        ],
+        "alt": "Colour of the liquid that runs out against the solvent used. Substance X peaks at 30 millilitres, Y at 75 and Z at 150. Between them the liquid is clear.",
+        "w": 350,
+        "h": 200
+      }
+    },
+    {
+      "id": "chem-g9-a1-p25",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.columns",
+      "outcome": "o4",
+      "prompt": "Two substances leave a silica column together, very soon after the solvent. What would you change?",
+      "options": [
+        {
+          "text": "Take a stronger solvent, so that they move faster",
+          "feedback": "They are too fast already, and have no time to part.",
+          "misconception": "The stronger the solvent, the better a silica column separates."
+        },
+        {
+          "text": "Take a shorter column, to save time",
+          "feedback": "A shorter way parts them even less."
+        },
+        {
+          "text": "Take a weaker solvent, or a longer column",
+          "correct": true,
+          "feedback": "Yes: they stay longer on the silica, and their small difference has time to grow."
+        },
+        {
+          "text": "Pour the same solvent more quickly",
+          "feedback": "Then they have still less time to cling."
+        }
+      ],
+      "hints": [
+        "Do they spend a lot of time on the silica, or little?",
+        "Very little: they come out with the solvent.",
+        "What gives them more time?",
+        "A weaker solvent, to which they prefer the silica, or a longer way."
+      ],
+      "solution": "They need more time on the silica: a weaker solvent, or a longer column.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-a1-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.columns",
+      "outcome": "o4",
+      "prompt": "A chemist puts a mixture of an orange and a yellow substance on a silica column. The orange one leaves first. Your friend says: “So the orange one is lighter.” Explain what really decides the order, and how you could show that your friend is wrong.",
+      "model": "Weight has nothing to do with it. Each substance divides its time between the moving solvent and the silica that stays. While it is in the solvent it moves, and while it clings to the silica it stands still. The orange substance clings less, so it is carried along more of the time and leaves first. To show it, use another solvent, or another filling than silica. The substances weigh the same as before, but they move at other speeds, and may even change places.",
+      "rubric": [
+        "Says that the order depends on how strongly each clings to the silica.",
+        "Says that a substance moves only while it is in the solvent.",
+        "Says that the orange one clings less.",
+        "Suggests a test, such as another solvent or another filling, that changes the speeds but not the weights."
+      ],
+      "hints": [
+        "When does a substance move down the column?",
+        "While it is dissolved in the solvent.",
+        "And when does it stand still?",
+        "While it clings to the silica. The one that clings less gets ahead. Another solvent changes that, but not the weight."
+      ],
+      "solution": "What clings less to the silica spends more time in the moving solvent and leaves first; weight doesn't matter.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-a1-p27",
+      "type": "multi",
+      "prompt": "A lab has made 2.0 g of a raw medicine. Only 85% of it is the medicine. After a silica column, the tubes with the medicine give 1.53 g of it, pure.",
+      "day": 4,
+      "parts": [
+        {
+          "id": "chem-g9-a1-p27a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.columns",
+          "outcome": "o4",
+          "prompt": "How many grams of the medicine were in the raw product?",
+          "answer": {
+            "value": 1.7,
+            "unit": "g",
+            "tolerance": 0.02
+          },
+          "check": "0.85*2.0",
+          "hints": [
+            "Take 85% of 2.0 g.",
+            "$0.85 \\times 2.0$.",
+            "10% is 0.2 g.",
+            "1.7 g."
+          ],
+          "solution": "$0.85 \\times 2.0 = 1.7$ g."
+        },
+        {
+          "id": "chem-g9-a1-p27b",
+          "type": "numeric",
+          "difficulty": 3,
+          "topic": "chem.columns",
+          "outcome": "o4",
+          "prompt": "What percentage of the medicine was lost on the column?",
+          "answer": {
+            "value": 10,
+            "unit": "%",
+            "tolerance": 0.02
+          },
+          "check": "(1.7-1.53)/1.7*100",
+          "hints": [
+            "How much is missing?",
+            "$1.70 - 1.53 = 0.17$ g.",
+            "Compare it with what there was.",
+            "$0.17/1.70 \\times 100 = 10\\%$. It is in the tubes that were mixed, or still on the silica."
+          ],
+          "solution": "$(1.70 - 1.53)/1.70 \\times 100 = 10\\%$."
+        }
+      ]
+    },
+    {
+      "id": "chem-g9-a1-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.columns",
+      "outcome": "o4",
+      "prompt": "A medicine has to go through four purifications, one after the other. Each time 90% of it is recovered. A factory wants 100 kg at the end. How many kilograms must it start with?",
+      "answer": {
+        "value": 152,
+        "unit": "kg",
+        "tolerance": 0.02
+      },
+      "check": "100/0.9^4",
+      "hints": [
+        "What is left after one purification?",
+        "0.90 of it. After two, $0.90 \\times 0.90 = 0.81$.",
+        "After four: $0.90^4 = 0.656$.",
+        "$100/0.656 = 152$ kg. Every extra step makes it purer, and costs a tenth."
+      ],
+      "solution": "$100/0.90^4 = 152$ kg.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "chem-g9-a1-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.fractional",
+      "outcome": "o1",
+      "prompt": "What do the glass beads in a fractionating column do?",
+      "options": [
+        {
+          "text": "They filter the water out of the vapour",
+          "feedback": "Nothing is filtered: vapour passes between them."
+        },
+        {
+          "text": "They heat the vapour once more",
+          "feedback": "They have no heat of their own. The vapour brings it."
+        },
+        {
+          "text": "They let the vapour condense and boil again, many times",
+          "correct": true,
+          "feedback": "Yes: on every layer it is sorted once more."
+        },
+        {
+          "text": "They slow the drops, so that none splash over",
+          "feedback": "They do slow them, but that isn't why they are there."
+        }
+      ],
+      "hints": [
+        "What happens to vapour on a cooler surface?",
+        "It condenses.",
+        "What does the next hot vapour do with the drop?",
+        "Boils it again. Many beads, many such steps."
+      ],
+      "solution": "They give a large surface on which vapour condenses and boils again and again."
+    },
+    {
+      "id": "chem-g9-a1-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o2",
+      "prompt": "A mixture of 80 mL has 32 mL of alcohol. The first 24 mL that comes over is 90% alcohol. What percentage of all the alcohol has been collected?",
+      "answer": {
+        "value": 67.5,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "0.90*24/32*100",
+      "hints": [
+        "How much alcohol is in the 24 mL?",
+        "$0.90 \\times 24 = 21.6$ mL.",
+        "Compare it with all of the alcohol.",
+        "$21.6/32 \\times 100 = 67.5\\%$."
+      ],
+      "solution": "$0.90 \\times 24/32 \\times 100 = 67.5\\%$."
+    },
+    {
+      "id": "chem-g9-a1-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.fractional",
+      "outcome": "o3",
+      "prompt": "In a refinery's tower one fraction boils between 40 and 100 °C, another between 250 and 350 °C. Where do they leave?",
+      "options": [
+        {
+          "text": "The first at the bottom, the second at the top",
+          "feedback": "At the hot bottom the first is still a vapour. It goes on rising."
+        },
+        {
+          "text": "Both in the middle, one above the other",
+          "feedback": "Their boiling points are far apart, and so are their floors."
+        },
+        {
+          "text": "The first near the top, the second low down",
+          "correct": true,
+          "feedback": "Yes: the lower the boiling point, the higher it climbs before it condenses."
+        },
+        {
+          "text": "Wherever the pipes happen to be",
+          "feedback": "The pipes are put where each fraction condenses."
+        }
+      ],
+      "hints": [
+        "Where is the tower cool?",
+        "At the top.",
+        "Which one needs a cool place to condense?",
+        "The one that boils at 40 to 100 °C. The other condenses low down, where it is still hot."
+      ],
+      "solution": "A low boiling point means condensing high up, where it is cool."
+    },
+    {
+      "id": "chem-g9-a1-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.columns",
+      "outcome": "o4",
+      "prompt": "60 mL of solvent fits between the grains of a column. One substance moves at 0.50 and another at 0.30 of the solvent's speed. How many millilitres of solvent lie between the two when they come out?",
+      "answer": {
+        "value": 80,
+        "unit": "mL",
+        "tolerance": 0.02
+      },
+      "check": "60/0.30-60/0.50",
+      "hints": [
+        "After how much solvent does each come out?",
+        "$60/0.50 = 120$ mL and $60/0.30 = 200$ mL.",
+        "Subtract.",
+        "$200 - 120 = 80$ mL."
+      ],
+      "solution": "$60/0.30 - 60/0.50 = 80$ mL.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "items": [
+          {
+            "swatch": [
+              55,
+              27,
+              30,
+              96
+            ],
+            "color": "#fbf9f2"
+          },
+          {
+            "line": [
+              [
+                55,
+                140
+              ],
+              [
+                55,
+                26
+              ],
+              [
+                70,
+                14
+              ],
+              [
+                85,
+                26
+              ],
+              [
+                85,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.8
+          },
+          {
+            "line": [
+              [
+                70,
+                14
+              ],
+              [
+                70,
+                4
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "swatch": [
+              225,
+              27,
+              30,
+              96
+            ],
+            "color": "#fbf9f2"
+          },
+          {
+            "line": [
+              [
+                225,
+                140
+              ],
+              [
+                225,
+                26
+              ],
+              [
+                240,
+                14
+              ],
+              [
+                255,
+                26
+              ],
+              [
+                255,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.8
+          },
+          {
+            "line": [
+              [
+                240,
+                14
+              ],
+              [
+                240,
+                4
+              ]
+            ],
+            "c": 4,
+            "w": 4
+          },
+          {
+            "swatch": [
+              56,
+              60,
+              28,
+              12
+            ],
+            "color": "#e8862a"
+          },
+          {
+            "swatch": [
+              56,
+              84,
+              28,
+              12
+            ],
+            "color": "#d8b400"
+          },
+          {
+            "swatch": [
+              226,
+              40,
+              28,
+              12
+            ],
+            "color": "#d8b400"
+          },
+          {
+            "text": "0.50 of the",
+            "at": [
+              92,
+              64
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "solvent's speed",
+            "at": [
+              92,
+              48
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "0.30",
+            "at": [
+              92,
+              88
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "later",
+            "at": [
+              262,
+              90
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A silica column with two bands. The lower one moves at 0.50 of the speed of the solvent, the upper one at 0.30. Later the first has left, and the second is near the end.",
+        "w": 360,
+        "h": 170
+      }
+    },
+    {
+      "id": "chem-g9-a1-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.columns",
+      "outcome": "o4",
+      "prompt": "Paper chromatography and a silica column work on the same idea. Say what the idea is, and name one thing that is the same and one that is different.",
+      "model": "In both, a moving solvent carries a mixture past something that stays still, and the substances cling to it more or less strongly. What clings less gets ahead. The same is that there is a stationary part, the paper or the silica, and a mobile one, the solvent. What is different: on paper the solvent climbs, and you stop it and look at the patches. In a column it runs down and out, and you collect each substance in its own tube. So a column can separate larger amounts, to be used afterwards.",
+      "rubric": [
+        "Says that a solvent moves past something that stays.",
+        "Says that substances cling with different strength and so move at different speeds.",
+        "Names one thing that is the same.",
+        "Names one difference, such as direction, amount, or collecting the substances."
+      ],
+      "hints": [
+        "What moves, and what stays, in each of them?",
+        "The solvent moves. The paper or the silica stays.",
+        "What happens at the end?",
+        "On paper you look at the patches. From the column you collect the substances in tubes."
+      ],
+      "solution": "A moving solvent carries substances past something they cling to; what clings less gets ahead. The column lets you collect them."
+    }
+  ],
+  "prediction": {
+    "control": "col",
+    "setup": "100 mL of a mixture with **40 mL of alcohol**, the rest water. You collect the first **30 mL**. First without a column, then with one that has 8 layers of glass beads.",
+    "explain": "It goes up, from 74.8% to 94.8%. On every layer of beads the vapour condenses and is boiled again, and each time it leaves with a little more alcohol and a little less water. The first layers help most: the first one brings 10%, the eighth less than half a per cent. Near 96% it stops altogether. Look at the graph as well: with a column the temperature stays at 78 °C, and then jumps.",
+    "look": "On the left is the still. The beads are in the tube above the flask. The graph on the right shows the temperature at the top for the whole distillation, and the dot is where you are. The bar below shows what is in the beaker.",
+    "question": "Add **8 layers of beads**. What happens to the percentage of alcohol in the beaker?",
+    "caption": "Add one layer at a time. Which one helps the most?",
+    "from": 0,
+    "to": 8,
+    "set": {
+      "mix": 2,
+      "got": 30
+    },
+    "more": [
+      {
+        "sim": "column",
+        "text": "Run a leaf's green juice through silica, and choose the solvent that separates best."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "Small differences, repeated: distilling with beans",
+    "independent": "The step: 1, 2, 3, 4 and 5",
+    "dependent": "How many red and how many white beans move up in that step",
+    "controlled": [
+      "The same rule in every step",
+      "Every bean gets one throw of the die in each step",
+      "Beans that have been left behind don't come back"
+    ],
+    "method": [
+      "Count out 60 red beans (rajma) and 60 white ones. Red stands for alcohol, white for water. Counters or buttons do as well.",
+      "Step 1: throw the die for each bean. A red bean moves up with 1, 2, 3 or 4, because alcohol evaporates easily. A white bean moves up only with 1 or 2.",
+      "Count the beans that moved up. Those are your vapour. Leave the others behind.",
+      "Step 2: do the same with the beans that moved up. Go on until step 5, or until no white bean is left.",
+      "To save time, throw ten dice at once for ten beans of one colour."
+    ],
+    "safety": "Keep beans and dice away from small children, who might swallow them. Dry red beans are poisonous until they have been boiled: don't chew them, and don't cook the ones that have been on the floor.",
+    "columns": [
+      {
+        "name": "Step",
+        "unit": ""
+      },
+      {
+        "name": "Red among the beans that moved up",
+        "unit": "%"
+      },
+      {
+        "name": "Red beans that moved up",
+        "unit": "%"
+      }
+    ],
+    "analysis": "Second column: red beans that moved up, divided by all beans that moved up. Third column: red beans that moved up, divided by the red beans you threw for. How does the second column change from step to step? What does the third one do? And how many of your 60 red beans are left at the end?",
+    "sample": [
+      [
+        1,
+        68,
+        68
+      ],
+      [
+        2,
+        79,
+        66
+      ],
+      [
+        3,
+        90,
+        67
+      ],
+      [
+        4,
+        92,
+        67
+      ],
+      [
+        5,
+        100,
+        67
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        170
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "box": [
+            8,
+            16,
+            72,
+            92
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            20,
+            28
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            36,
+            28,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            52,
+            28
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            68,
+            28,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            20,
+            42,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            36,
+            42
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            52,
+            42
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            68,
+            42,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            20,
+            56,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            36,
+            56
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            52,
+            56,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            68,
+            56
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            20,
+            70
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            36,
+            70,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            52,
+            70,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            68,
+            70
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            20,
+            84,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            36,
+            84
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            52,
+            84,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            68,
+            84
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            20,
+            98
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            36,
+            98,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            52,
+            98
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            68,
+            98,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "text": "start",
+          "at": [
+            44,
+            0
+          ]
+        },
+        {
+          "box": [
+            100,
+            16,
+            72,
+            92
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            112,
+            28
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            144,
+            28
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            160,
+            28,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            128,
+            42
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            160,
+            42
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            112,
+            56
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            144,
+            56,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            112,
+            70
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            160,
+            70,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            112,
+            84
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            160,
+            84
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            128,
+            98,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "text": "step 1",
+          "at": [
+            136,
+            0
+          ]
+        },
+        {
+          "box": [
+            190,
+            16,
+            72,
+            92
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            234,
+            28
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            234,
+            42
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "circle": [
+            202,
+            56,
+            5
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            234,
+            56
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            250,
+            70
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "dot": [
+            250,
+            84
+          ],
+          "c": 2,
+          "r": 5
+        },
+        {
+          "text": "step 2",
+          "at": [
+            226,
+            0
+          ]
+        },
+        {
+          "arrow": [
+            [
+              82,
+              62
+            ],
+            [
+              98,
+              62
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "arrow": [
+            [
+              173,
+              62
+            ],
+            [
+              188,
+              62
+            ]
+          ],
+          "c": 4,
+          "w": 2.5
+        },
+        {
+          "text": "red moves up with 1, 2, 3, 4",
+          "at": [
+            130,
+            146
+          ],
+          "c": 2
+        },
+        {
+          "text": "white only with 1, 2",
+          "at": [
+            130,
+            128
+          ],
+          "c": 4
+        },
+        {
+          "box": [
+            286,
+            54,
+            40,
+            40
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "dot": [
+            296,
+            64
+          ],
+          "c": 4,
+          "r": 3.2
+        },
+        {
+          "dot": [
+            296,
+            84
+          ],
+          "c": 4,
+          "r": 3.2
+        },
+        {
+          "dot": [
+            316,
+            64
+          ],
+          "c": 4,
+          "r": 3.2
+        },
+        {
+          "dot": [
+            316,
+            84
+          ],
+          "c": 4,
+          "r": 3.2
+        },
+        {
+          "text": "one throw",
+          "at": [
+            306,
+            34
+          ]
+        },
+        {
+          "text": "a bean",
+          "at": [
+            306,
+            18
+          ]
+        }
+      ],
+      "alt": "Three boxes of beans. At the start there are as many red as white ones. After step 1 there are eight red and four white. After step 2 there are five red and one white. A die decides which beans move up.",
+      "w": 360,
+      "h": 190
+    }
+  },
+  "vocabulary": [
+    [
+      "Fractional distillation",
+      "Distillation through a column, for liquids that boil close together."
+    ],
+    [
+      "Fractionating column",
+      "A tall tube with a large surface inside, on which vapour condenses and boils again many times."
+    ],
+    [
+      "Fraction",
+      "A part of a mixture that boils within a certain range."
+    ],
+    [
+      "Stationary phase",
+      "The part of a chromatography that stays still: paper, or silica."
+    ],
+    [
+      "Mobile phase, or eluent",
+      "The solvent that moves through and carries the substances."
+    ],
+    [
+      "Elution",
+      "Washing a substance out of a column with a solvent."
+    ]
+  ],
+  "judge": {
+    "situation": "A company wants alcohol without any water, for a laboratory. It has a column that gives 95.5% alcohol.",
+    "a": "Engineer 1: “Let us build a column twice as tall. Then we get 100%.”",
+    "b": "Engineer 2: “It won't help. We need something else that takes the last water out.”",
+    "better": "b",
+    "why": "Engineer 2 is right. At about 96% the vapour of alcohol and water has the same make-up as the liquid, so boiling it once more changes nothing, however tall the column is. In practice the last water is caught by a solid with tiny holes that water molecules fit into and alcohol molecules don't.",
+    "misconception": "If only the column is tall enough, any two liquids come out perfectly pure."
+  },
+  "puzzle": {
+    "question": "Around 1900 Mikhail Tswett, a botanist in Warsaw, wanted to know why leaves are green. He washed the green juice of leaves through a glass tube packed with powdered chalk. He expected one green band. He saw several: two greens, and yellows as well. He published it, and hardly anyone believed him for twenty-five years. Why could nobody see the yellow in a green leaf before? And when can you see it yourself, without any column?",
+    "approach": "The green dyes of a leaf are strong and there is much more of them, so they cover the yellow and orange ones, as a loud voice covers quiet ones. A mixture looks like its strongest colour, and nobody suspected the others. In autumn, in countries with cold winters, trees break down the green to save its valuable parts, and the yellow and orange that were there all summer come out. You see it too in a ripening banana, or in a leaf that turns yellow before it falls. As for the twenty-five years: Tswett's method was simple, he wrote in Russian at first, and famous chemists said that chalk must have changed the dyes. They were wrong, and his method is now used in every chemistry lab in the world. His name, by the way, means “colour” in Russian.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        160
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              10
+            ],
+            [
+              200,
+              10
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              16,
+              62.0
+            ],
+            [
+              23,
+              73.02059880152528
+            ],
+            [
+              30,
+              80.56124641396153
+            ],
+            [
+              37,
+              86.51932930412701
+            ],
+            [
+              44,
+              91.13878757237352
+            ],
+            [
+              51,
+              94.51998982442278
+            ],
+            [
+              58,
+              96.73132811764503
+            ],
+            [
+              65,
+              97.83748497778379
+            ],
+            [
+              72,
+              97.90848163028473
+            ],
+            [
+              79,
+              97.02242700041467
+            ],
+            [
+              86,
+              95.26576454057391
+            ],
+            [
+              93,
+              92.73240637237696
+            ],
+            [
+              100,
+              89.52234717312973
+            ],
+            [
+              107,
+              85.74004233791797
+            ],
+            [
+              114,
+              81.49270139324159
+            ],
+            [
+              121,
+              76.88858395337624
+            ],
+            [
+              128,
+              72.03535248095847
+            ],
+            [
+              135,
+              67.0385175495972
+            ],
+            [
+              142,
+              62.00000000000001
+            ],
+            [
+              142,
+              61.99999999999999
+            ],
+            [
+              135,
+              56.9614824504028
+            ],
+            [
+              128,
+              51.96464751904154
+            ],
+            [
+              121,
+              47.11141604662376
+            ],
+            [
+              114,
+              42.50729860675841
+            ],
+            [
+              107,
+              38.25995766208203
+            ],
+            [
+              100,
+              34.47765282687027
+            ],
+            [
+              93,
+              31.267593627623047
+            ],
+            [
+              86,
+              28.73423545942609
+            ],
+            [
+              79,
+              26.977572999585327
+            ],
+            [
+              72,
+              26.091518369715274
+            ],
+            [
+              65,
+              26.162515022216212
+            ],
+            [
+              58,
+              27.268671882354965
+            ],
+            [
+              51,
+              29.48001017557722
+            ],
+            [
+              44,
+              32.861212427626484
+            ],
+            [
+              37,
+              37.48067069587299
+            ],
+            [
+              30,
+              43.43875358603847
+            ],
+            [
+              23,
+              50.97940119847472
+            ],
+            [
+              16,
+              62.0
+            ]
+          ],
+          "color": "#57a65c"
+        },
+        {
+          "line": [
+            [
+              2,
+              62
+            ],
+            [
+              138,
+              62
+            ]
+          ],
+          "c": 4,
+          "w": 2
+        },
+        {
+          "line": [
+            [
+              34,
+              62
+            ],
+            [
+              48,
+              40
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "line": [
+            [
+              34,
+              62
+            ],
+            [
+              48,
+              84
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "line": [
+            [
+              54,
+              62
+            ],
+            [
+              68,
+              40
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "line": [
+            [
+              54,
+              62
+            ],
+            [
+              68,
+              84
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "line": [
+            [
+              74,
+              62
+            ],
+            [
+              88,
+              40
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "line": [
+            [
+              74,
+              62
+            ],
+            [
+              88,
+              84
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "line": [
+            [
+              94,
+              62
+            ],
+            [
+              108,
+              40
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "line": [
+            [
+              94,
+              62
+            ],
+            [
+              108,
+              84
+            ]
+          ],
+          "c": 4,
+          "w": 1.3
+        },
+        {
+          "text": "only green?",
+          "at": [
+            82,
+            122
+          ]
+        },
+        {
+          "swatch": [
+            236,
+            16,
+            40,
+            122
+          ],
+          "color": "#fbf9f2"
+        },
+        {
+          "swatch": [
+            236,
+            118,
+            40,
+            9
+          ],
+          "color": "#d8b400"
+        },
+        {
+          "swatch": [
+            236,
+            98,
+            40,
+            10
+          ],
+          "color": "#7cb342"
+        },
+        {
+          "swatch": [
+            236,
+            82,
+            40,
+            11
+          ],
+          "color": "#2f8f6a"
+        },
+        {
+          "swatch": [
+            236,
+            34,
+            40,
+            10
+          ],
+          "color": "#e8b23a"
+        },
+        {
+          "line": [
+            [
+              236,
+              152
+            ],
+            [
+              236,
+              15
+            ],
+            [
+              256,
+              4
+            ],
+            [
+              276,
+              15
+            ],
+            [
+              276,
+              152
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "text": "yellow",
+          "at": [
+            284,
+            118
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "text": "two greens",
+          "at": [
+            284,
+            92
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "text": "yellow",
+          "at": [
+            284,
+            36
+          ],
+          "c": 4,
+          "anchor": "start"
+        },
+        {
+          "arrow": [
+            [
+              158,
+              66
+            ],
+            [
+              222,
+              66
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        }
+      ],
+      "alt": "A green leaf, and beside it a glass column packed with chalk. The juice of the leaf has come apart into bands: yellow, two different greens, and another yellow.",
+      "w": 360,
+      "h": 180
+    }
+  },
+  "talk": {
+    "ask": "Petrol, diesel and road tar all come out of one black oil. How do they get them apart?",
+    "listen": "They boil the oil and let the vapour rise in a tall tower that gets cooler towards the top. Each part becomes a liquid at its own height: tar at the bottom, petrol near the top."
+  },
+  "unitSet": {
+    "title": "Unit 1 review: mixtures and how to part them",
+    "intro": "Mixed problems from the whole unit: kinds of mixture, concentration, solubility and crystals, and all the ways to separate. Several need ideas from more than one lesson.",
+    "problems": [
+      {
+        "id": "chem-g9-a1-u1",
+        "type": "numeric",
+        "difficulty": 1,
+        "topic": "chem.concentration",
+        "outcome": "unit",
+        "prompt": "25 g of sugar is dissolved in 100 g of water. What is the concentration of the solution, in per cent by mass?",
+        "answer": {
+          "value": 20,
+          "unit": "%",
+          "tolerance": 0.02
+        },
+        "check": "25/125*100",
+        "hints": [
+          "By mass: the sugar divided by the whole solution.",
+          "The solution weighs $25 + 100 = 125$ g.",
+          "$25/125 \\times 100$.",
+          "20%."
+        ],
+        "solution": "$25/125 \\times 100 = 20\\%$."
+      },
+      {
+        "id": "chem-g9-a1-u2",
+        "type": "choice",
+        "difficulty": 1,
+        "topic": "chem.solutions",
+        "outcome": "unit",
+        "prompt": "A torch shines through three clear-looking glasses. Its beam shows only in the second. The second glass holds a…",
+        "options": [
+          {
+            "text": "solution, because it looks clear",
+            "feedback": "In a solution the pieces are too small to scatter light, so no beam shows."
+          },
+          {
+            "text": "colloid, because its pieces scatter the light",
+            "correct": true,
+            "feedback": "Yes: they are large enough to throw light sideways, and too small to settle."
+          },
+          {
+            "text": "pure liquid, because it is all one thing",
+            "feedback": "A pure liquid shows no beam."
+          },
+          {
+            "text": "saturated solution, because it is full",
+            "feedback": "Full or not, a solution shows no beam."
+          }
+        ],
+        "hints": [
+          "What makes a beam visible from the side?",
+          "Pieces that scatter the light.",
+          "In which mixture are they large enough, but still floating?",
+          "A colloid."
+        ],
+        "solution": "Its pieces scatter the light but don't settle: a colloid."
+      },
+      {
+        "id": "chem-g9-a1-u3",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "chem.crystals",
+        "outcome": "unit",
+        "prompt": "The solubility of a salt is 60 g in 100 g of water at 70 °C and 25 g at 20 °C. A solution saturated at 70 °C, made with 400 g of water, cools to 20 °C. How many grams of crystals form?",
+        "answer": {
+          "value": 140,
+          "unit": "g",
+          "tolerance": 0.02
+        },
+        "check": "(60-25)*400/100",
+        "hints": [
+          "For 100 g of water: $60 - 25$.",
+          "35 g.",
+          "There are four lots of 100 g.",
+          "$35 \\times 4 = 140$ g."
+        ],
+        "solution": "$(60 - 25) \\times 400/100 = 140$ g."
+      },
+      {
+        "id": "chem-g9-a1-u4",
+        "type": "choice",
+        "difficulty": 2,
+        "topic": "chem.choosing",
+        "outcome": "unit",
+        "prompt": "You have a clear, colourless liquid. A drop of it on a hot plate leaves a white ring. Which method gives you the pure liquid?",
+        "options": [
+          {
+            "text": "Filtering it",
+            "feedback": "It is clear: what is in it is dissolved, and runs through."
+          },
+          {
+            "text": "Distilling it",
+            "correct": true,
+            "feedback": "Yes: the liquid turns to vapour and the white solid stays."
+          },
+          {
+            "text": "Spinning it in a centrifuge",
+            "feedback": "What is dissolved doesn't settle."
+          },
+          {
+            "text": "Letting it evaporate in a dish",
+            "feedback": "Then you keep the solid and lose the liquid."
+          }
+        ],
+        "hints": [
+          "What does the white ring tell you?",
+          "A solid was dissolved in it.",
+          "You want the liquid, not the solid.",
+          "Boil it, and cool the vapour: distillation."
+        ],
+        "solution": "A dissolved solid stays behind when the liquid is distilled."
+      },
+      {
+        "id": "chem-g9-a1-u5",
+        "type": "numeric",
+        "difficulty": 2,
+        "topic": "chem.chromatography",
+        "outcome": "unit",
+        "prompt": "On a chromatogram the solvent has climbed 8.0 cm. One dye is at 6.4 cm, another at 5.2 cm. How far apart will they be, in centimetres, when the solvent has climbed 12.0 cm?",
+        "answer": {
+          "value": 1.8,
+          "unit": "cm",
+          "tolerance": 0.02
+        },
+        "check": "(6.4-5.2)/8.0*12.0",
+        "hints": [
+          "How far apart are they now?",
+          "$6.4 - 5.2 = 1.2$ cm.",
+          "Every distance grows in the same ratio as the solvent's way: $12.0/8.0 = 1.5$.",
+          "$1.2 \\times 1.5 = 1.8$ cm."
+        ],
+        "solution": "$1.2 \\times 12.0/8.0 = 1.8$ cm."
+      },
+      {
+        "id": "chem-g9-a1-u6",
+        "type": "order",
+        "difficulty": 2,
+        "topic": "chem.choosing",
+        "outcome": "unit",
+        "prompt": "A jar holds oil, salt water and sand, shaken together. Put the steps in order, to get the oil, the sand, the salt and the water, each by itself.",
+        "items": [
+          "Let it stand, and filter off the sand",
+          "Put the two liquids in a separating funnel, and drain off the lower layer",
+          "Keep the upper layer: it is the oil",
+          "Distil the lower layer, and collect the water",
+          "Scrape the salt out of the flask"
+        ],
+        "hints": [
+          "Sand would block the tap of the funnel. So what goes first?",
+          "The filter.",
+          "Then the two liquids are parted: water below, oil above.",
+          "The last step gives two things at once: water in the beaker and salt in the flask."
+        ],
+        "solution": "Filter for the sand, funnel for the oil, distillation for the water and the salt."
+      },
+      {
+        "id": "chem-g9-a1-u7",
+        "type": "numeric",
+        "difficulty": 3,
+        "topic": "chem.instruments",
+        "outcome": "unit",
+        "prompt": "A burette reads 3.40 mL, and after a solution has been run into a flask 28.15 mL. The solution has 4.0 g of salt in every 100 mL. How many grams of salt are in the flask?",
+        "answer": {
+          "value": 0.99,
+          "unit": "g",
+          "tolerance": 0.02
+        },
+        "check": "(28.15-3.40)*4.0/100",
+        "hints": [
+          "How much solution has run out?",
+          "$28.15 - 3.40 = 24.75$ mL.",
+          "How much salt is in 1 mL? 0.040 g.",
+          "$24.75 \\times 0.040 = 0.99$ g."
+        ],
+        "solution": "$(28.15 - 3.40) \\times 4.0/100 = 0.99$ g."
+      },
+      {
+        "id": "chem-g9-a1-u8",
+        "type": "explain",
+        "difficulty": 3,
+        "topic": "chem.mixtures",
+        "outcome": "unit",
+        "prompt": "Someone gives you a white powder and says that it is one pure substance. Name two different tests that could show that it is a mixture, and say what you would see in each.",
+        "model": "First, stir a little of it into water. If a part dissolves and a part stays at the bottom, there are at least two substances in it. If all of it dissolves, let the water evaporate slowly and look at the crystals with a magnifying glass: crystals of two different shapes mean two substances. Second, warm a little of it gently under a cool glass. If white crystals settle on the glass and something stays in the dish, one part has sublimed and another hasn't. Chromatography is a third way: more than one patch means more than one substance. If none of the tests shows anything, that still isn't proof that it is pure.",
+        "rubric": [
+          "Names a first test, such as dissolving and filtering.",
+          "Says what would be seen if it is a mixture.",
+          "Names a second, different test, such as warming, melting, or chromatography.",
+          "Says what would be seen there."
+        ],
+        "hints": [
+          "In which properties can two white powders differ?",
+          "One may dissolve and the other not. One may sublime and the other not.",
+          "What would you see in each case?",
+          "Something left at the bottom of the glass, or something left in the dish."
+        ],
+        "solution": "Test two properties, such as dissolving and subliming: if one part behaves differently from the rest, it is a mixture."
+      }
+    ]
+  },
+  "toolkit": {
+    "skill": "Estimating",
+    "text": "To estimate, round every number to one figure, and keep track of the powers of ten. 159 L is about 200 L or, better, 160 L. 1.5 million times half a litre is about 750 000 L. Say how sure you are: “about 40 loads” is honest, “37.5 loads” is not. Then ask whether the size makes sense: one load in a day couldn't fill a city's scooters, and 4000 couldn't get through its streets."
+  },
+  "additional": [
+    {
+      "title": "What each part of crude oil is good for",
+      "from": "IGCSE 11.3",
+      "body": "From the top of the tower to the bottom:\n\n- **Refinery gas**: cooking and heating.\n- **Petrol** (gasoline): cars and scooters.\n- **Naphtha**: the raw material for plastics and other chemicals.\n- **Kerosene** (paraffin): jet fuel, lamps and stoves.\n- **Diesel oil** (gas oil): lorries, trains and generators.\n- **Fuel oil**: ships and heating.\n- **Lubricating oil**: grease, waxes and polishes.\n- **Bitumen**: roads and flat roofs.\n\nThe molecules are chains of carbon atoms. On the way down the tower the chains get longer. So the boiling point rises, the liquid gets thicker (more **viscous**), and it catches fire less easily.",
+      "problems": [
+        {
+          "id": "chem-g9-a1-a1",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "chem.fractional",
+          "outcome": "o3",
+          "prompt": "Which fraction is used to make roads?",
+          "options": [
+            {
+              "text": "Kerosene",
+              "feedback": "Kerosene is a thin liquid. It is jet fuel."
+            },
+            {
+              "text": "Bitumen",
+              "correct": true,
+              "feedback": "Yes: it stays at the bottom, and is solid at room temperature."
+            },
+            {
+              "text": "Naphtha",
+              "feedback": "Naphtha is the raw material for plastics."
+            },
+            {
+              "text": "Refinery gas",
+              "feedback": "A gas can't hold a road together."
+            }
+          ],
+          "hints": [
+            "What must it be like on a summer's day?",
+            "Solid, or nearly.",
+            "Which fraction never boils in the tower?",
+            "Bitumen."
+          ],
+          "solution": "Bitumen, the part that doesn't boil in the tower."
+        },
+        {
+          "id": "chem-g9-a1-a2",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "chem.fractional",
+          "outcome": "o3",
+          "prompt": "Fraction G leaves the tower above fraction H. What can you say about them?",
+          "options": [
+            {
+              "text": "G has longer chains, and is thicker",
+              "feedback": "Longer chains mean a higher boiling point, and that means lower in the tower."
+            },
+            {
+              "text": "G has shorter chains, and catches fire more easily",
+              "correct": true,
+              "feedback": "Yes: shorter chains boil at a lower temperature, and give off vapour that burns."
+            },
+            {
+              "text": "G has a higher boiling point than H",
+              "feedback": "The higher in the tower, the cooler it is, so G has the lower boiling point."
+            },
+            {
+              "text": "G and H are the same substance, at two temperatures",
+              "feedback": "They are different mixtures: that is why they condense on different floors."
+            }
+          ],
+          "hints": [
+            "Is it cooler or hotter where G leaves?",
+            "Cooler.",
+            "So which one has the lower boiling point?",
+            "G. Lower boiling point goes with shorter chains, a thinner liquid, and easier burning."
+          ],
+          "solution": "Higher in the tower means a lower boiling point: shorter chains, thinner, burns more easily."
+        }
+      ]
+    }
+  ]
+}
