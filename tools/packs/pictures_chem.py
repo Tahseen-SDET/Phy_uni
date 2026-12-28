@@ -79,3 +79,20 @@ pic('chem-g9-c12',
       'A bottle of milk of magnesia. The formula on its label is misprinted as MgOH2.')},
   puzzle=P(128, [tx('Dalton, 1808', 78, 108), circ(62, 66, 17, 1), dot(62, 66, 1, 3), circ(97, 66, 17, 2), big('HO', 78, 18, 18), tx('today', 258, 108), circ(258, 74, 19, 2), circ(235, 52, 12, 1), circ(281, 52, 12, 1), big('H₂O', 258, 18, 18), tx('or', 168, 60, 4)],
     'Two drawings of a water molecule. Dalton drew one hydrogen and one oxygen atom side by side, HO. Today it is one oxygen atom with two hydrogen atoms, H2O.'))
+
+# ---------- T1 Working safely and measuring in a chemistry lab ----------
+def bottle(x, y, w=54, h=84, fill=CLEAR_, label=True):
+    """A bottle with its base at y and its middle at x."""
+    n = w * 0.36
+    return [sw(x - w / 2 + 1, y + 1, w - 2, h * 0.52, fill), ln([[x - n / 2, y + h], [x - n / 2, y + h * 0.8], [x - w / 2, y + h * 0.66], [x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h * 0.66], [x + n / 2, y + h * 0.8], [x + n / 2, y + h]], 4, 3),
+            ln([[x - n / 2 - 2, y + h + 3], [x + n / 2 + 2, y + h + 3]], 4, 7)] + ([box(x - w / 2 + 5, y + h * 0.16, w - 10, h * 0.3, 4)] if label else [])
+from chemg9t01 import scale_up
+pic('chem-g9-t1',
+  scene=P(134, [gl(0, 340, 24), *bottle(110, 26, label=False), *bottle(230, 26, label=False), big('?', 110, 38, 22, 2), big('?', 230, 38, 22, 2), tx('one is water', 110, 5, 4), tx('one burns skin', 230, 5, 4)],
+    'Two bottles without labels stand side by side. Both hold a clear, colourless liquid. One is water and one burns skin.'),
+  setup=P(170, [gl(0, 340, 14), ic('scale', 90, 15, 116), sw(63, 63, 54, 44, CLEAR_), ln([[62, 130], [62, 62], [118, 62], [118, 130]], 4, 3), ln([[118, 116], [134, 112], [134, 86], [118, 80]], 4, 3), *[ln([[62, 74 + 11 * i], [70, 74 + 11 * i]], 4, 1.4) for i in range(5)],
+                circ(268, 107, 12, 4, False), dot(263, 107, 4, 5), ar(250, 107, 142, 107, 2, 2.5), tx('eye at the level', 226, 126, 2), tx('press zero with the', 246, 62), tx('empty jug on it', 246, 46), tx('1 g of water = 1 mL', 246, 22, 1)],
+    'A jug of water stands on a kitchen scale that was set to zero with the empty jug on it. An eye looks at the water from exactly its own height.'),
+  exit={'e3': P(170, scale_up(130, 12, 66, 144, 4, 24, 10, 5, 17), 'Part of a measuring cylinder with the numbers 10 and 20 and five spaces between them. The bottom of the curve is half-way between the third and the fourth mark above 10.')},
+  puzzle=P(128, [gl(0, 340, 14), ic('book', 110, 58, 96, 4), ln([[44, 104], [44, 16], [176, 16], [176, 104]], 4, 8), tx('a box lined with lead', 110, 112), tx('notebooks, 1890s', 110, 38, 1), big('130 years', 258, 78, 18, 1), tx('of the 1600 that', 258, 52), tx('take away half', 258, 36)],
+    'Old notebooks lie in a box lined with lead. They are 130 years old. Half of the radium on them would be gone after 1600 years.'))

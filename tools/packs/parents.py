@@ -63,6 +63,7 @@ TALK = {
  'g9-w24': ("How can you push a swing very high with only small pushes?", "Push in time with the swing, so each push adds a little. That is resonance."),
  'g9-w28': ("If I mix equal amounts of hot and cold water, what temperature do I get?", "About halfway between. The hot water loses as much energy as the cold water gains, if none escapes."),
  'g9-w29': ("Why does a spoon look bent in a glass of water?", "Light changes direction as it leaves the water. The spoon is straight."),
+ 'chem-g9-t1': ("Show me a warning sign on a bottle in our home. What does it want us to do?", "The picture says what is dangerous: a flame, drops on a hand, a skull, an exclamation mark. Each one asks for something: no flames, gloves, out of reach of children."),
  'chem-g9-c2': ("Why does honey turn grainy in winter, and how could we make it clear again?", "Cold water holds less sugar, so some of it comes out as crystals. Stand the jar in warm water and they dissolve again."),
  'chem-g9-c5': ("How can anyone know what is inside an atom, if it is too small to see?", "They fired tiny, fast particles at gold. Nearly all went through and a very few came back, so an atom is nearly empty, with a tiny heavy centre."),
  'chem-g9-c12': ("Find a formula on a label in the kitchen. What does it say is inside, and what do the small numbers mean?", "The letters are elements, and each small number counts the atoms just before it. Baking soda, NaHCO₃: one sodium, one hydrogen, one carbon, three oxygen."),
