@@ -176,10 +176,17 @@ describe('chemistry', () => {
     const y = yearInfo('chem-g9'), open = J('content/years/chem-g9-units.json').open;
     expect(y.trial).toBeUndefined(); expect(termRanges(24)).toEqual([[1, 6], [7, 12], [13, 18], [19, 24]]); expect(Object.keys(open)).toEqual(['13', '22', '23', '24']);
     for (const p of Object.values(open)) expect(p.days.length).toBe(5);
-    const written = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).sort();
+    const files = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).sort(), written = files.filter(f => !/^w2\d\d/.test(f));
     expect(y.units.map(u => u.weeks.length)).toEqual([6, 7, 7, 4]); expect(y.slots.length).toBe(24); expect(y.extras).toEqual([]);
     expect(y.slots.filter(s => s.track === 'open').map(s => s.week)).toEqual([13, 22, 23, 24]);
     expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-t1', 2, 'T1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c3', 4, 'C3'], ['chem-g9-c4', 5, 'C4'], ['chem-g9-a1', 6, 'A1'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-a2', 8, 'A2'], ['chem-g9-c6', 9, 'C6'], ['chem-g9-c7', 10, 'C7'], ['chem-g9-a3', 11, 'A3'], ['chem-g9-c8', 12, 'C8'], ['chem-g9-c9', 14, 'C9'], ['chem-g9-c10', 15, 'C10'], ['chem-g9-a4', 16, 'A4'], ['chem-g9-c11', 17, 'C11'], ['chem-g9-c12', 18, 'C12'], ['chem-g9-c13', 19, 'C13'], ['chem-g9-a5', 20, 'A5'], ['chem-g9-t2', 21, 'T2']]);
+  });
+  it('has optional lessons that keep their week number, are off the CBSE path and are labelled for all three boards', () => {
+    const paths = J('content/years/chem-g9-paths.json'), map = J('content/years/chem-g9-syllabus.json'), files = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).filter(f => /^w2\d\d/.test(f)).sort();
+    const packs = files.map(f => J('content/weeks/chem-g9/' + f)), on = new Set(yearInfo('chem-g9').slots.map(s => s.week)), open = J('content/years/chem-g9-units.json').open['22'].days[3];
+    expect(paths.additional.map(a => a.code)).toEqual(Array.from({ length: 17 }, (_, i) => `X${i + 1}`)); expect(files.length).toBeGreaterThanOrEqual(6);
+    for (const p of packs) { expect(p.code).toBe(`X${p.week - 200}`); expect(p.id).toBe(`chem-g9-x${p.week - 200}`); expect(on.has(p.week)).toBe(false); expect(p.unitSet).toBeUndefined(); expect(Object.keys(map.lessons[p.code])).toEqual(expect.arrayContaining(['cbse', 'icse', 'igcse'])); }
+    expect(open.kind).toBe('extras'); for (const w of open.weeks) expect(packs.some(p => p.week === w)).toBe(true);
   });
   it('reads femtometres', () => { expect(parseUnit('fm').factor).toBeCloseTo(1e-15, 25); expect(parseUnit('ft').factor).toBeCloseTo(0.3048, 9); });
   it('reads grams per cubic decimetre', () => {

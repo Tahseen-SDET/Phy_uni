@@ -1,0 +1,3418 @@
+{
+  "id": "chem-g9-x4",
+  "year": "chem-g9",
+  "week": 204,
+  "title": "Heat in reactions",
+  "unit": "Equations and reactions",
+  "code": "X4",
+  "sim": "cupheat",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a chemistry teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "chem.heat",
+    "chem.energy-diagrams"
+  ],
+  "prerequisites": [
+    "chem.reaction-kinds",
+    "chem.covalent",
+    "th.shc"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can tell an exothermic reaction from an endothermic one by the temperature, and give examples."
+    },
+    {
+      "id": "o2",
+      "text": "I can work out how much heat a reaction gives to water, or takes from it."
+    },
+    {
+      "id": "o3",
+      "text": "I can draw and read an energy diagram, with the activation energy."
+    },
+    {
+      "id": "o4",
+      "text": "I can explain with bonds why some reactions give out heat and others take it in."
+    }
+  ],
+  "hook": {
+    "question": "A soldier high in the Himalaya takes a small bag from its wrapper and shakes it. It gets warm, and stays warm for eight hours. A footballer in Kolkata twists her ankle. The trainer squeezes another bag, and within seconds it is ice cold. Neither has a battery or a plug. Where does the heat of the first one come from, and where does the heat in the second one go?",
+    "reveal": "In both bags substances react or dissolve. In the first, iron powder combines with oxygen from the air: it rusts, only much faster than a nail does. The new substance holds less energy than iron and oxygen did, and the rest comes out as heat. In the second a salt dissolves in water. That needs energy, and it takes it from wherever it can: from the water, and then from the hot, swollen ankle.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        172
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              16
+            ],
+            [
+              340,
+              16
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              50,
+              60
+            ],
+            [
+              44,
+              106
+            ],
+            [
+              124,
+              106
+            ],
+            [
+              118,
+              60
+            ]
+          ],
+          "color": "#ffd3bd"
+        },
+        {
+          "line": [
+            [
+              50,
+              60
+            ],
+            [
+              44,
+              106
+            ],
+            [
+              124,
+              106
+            ],
+            [
+              118,
+              60
+            ],
+            [
+              50,
+              60
+            ]
+          ],
+          "c": 2,
+          "w": 2.6
+        },
+        {
+          "text": "warm",
+          "at": [
+            84,
+            78
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              60,
+              116
+            ],
+            [
+              64,
+              126
+            ],
+            [
+              56,
+              136
+            ],
+            [
+              60,
+              148
+            ]
+          ],
+          "c": 2,
+          "w": 2.4
+        },
+        {
+          "line": [
+            [
+              84,
+              116
+            ],
+            [
+              88,
+              126
+            ],
+            [
+              80,
+              136
+            ],
+            [
+              84,
+              148
+            ]
+          ],
+          "c": 2,
+          "w": 2.4
+        },
+        {
+          "line": [
+            [
+              108,
+              116
+            ],
+            [
+              112,
+              126
+            ],
+            [
+              104,
+              136
+            ],
+            [
+              108,
+              148
+            ]
+          ],
+          "c": 2,
+          "w": 2.4
+        },
+        {
+          "text": "for eight hours",
+          "at": [
+            84,
+            38
+          ],
+          "c": 2
+        },
+        {
+          "area": [
+            [
+              222,
+              60
+            ],
+            [
+              216,
+              106
+            ],
+            [
+              296,
+              106
+            ],
+            [
+              290,
+              60
+            ]
+          ],
+          "color": "#cfe6f7"
+        },
+        {
+          "line": [
+            [
+              222,
+              60
+            ],
+            [
+              216,
+              106
+            ],
+            [
+              296,
+              106
+            ],
+            [
+              290,
+              60
+            ],
+            [
+              222,
+              60
+            ]
+          ],
+          "c": 1,
+          "w": 2.6
+        },
+        {
+          "text": "ice cold",
+          "at": [
+            256,
+            78
+          ],
+          "c": 1
+        },
+        {
+          "arrow": [
+            [
+              228,
+              146
+            ],
+            [
+              228,
+              116
+            ]
+          ],
+          "c": 1,
+          "w": 2.4
+        },
+        {
+          "arrow": [
+            [
+              256,
+              146
+            ],
+            [
+              256,
+              116
+            ]
+          ],
+          "c": 1,
+          "w": 2.4
+        },
+        {
+          "arrow": [
+            [
+              284,
+              146
+            ],
+            [
+              284,
+              116
+            ]
+          ],
+          "c": 1,
+          "w": 2.4
+        },
+        {
+          "text": "within seconds",
+          "at": [
+            256,
+            38
+          ],
+          "c": 1
+        },
+        {
+          "text": "no battery, no plug",
+          "at": [
+            170,
+            0
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "Two bags. One is warm for eight hours, and heat rises from it. The other gets ice cold within seconds, and heat flows into it. Neither has a battery or a plug.",
+      "w": 360,
+      "h": 192
+    }
+  },
+  "coreIdea": "Substances hold energy in their bonds. In an **exothermic** reaction the products hold less than the reactants, and the difference goes out: it gets warm. In an **endothermic** one they hold more, and the difference comes in from the surroundings: it gets cold. To begin, old bonds must be broken, and that costs a push, the **activation energy**. New bonds then give energy back. Whichever is larger decides whether the cup gets hot or cold.",
+  "explanation": [
+    "Exothermic: gives out heat, and the surroundings get warmer. Endothermic: takes heat in, and they get colder.",
+    "In an energy diagram the products lie lower (exothermic) or higher (endothermic) than the reactants.",
+    "Activation energy is the push that starts a reaction. A catalyst lowers it.",
+    "Breaking bonds costs energy. Making bonds gives energy.",
+    "Heat in J = 4.2 × grams of water × change of temperature in °C."
+  ],
+  "keyEquations": [
+    {
+      "tex": "Q = 4.2 \\times m \\times \\Delta T",
+      "meaning": "$Q$ is the heat in joules, $m$ the mass of the water in grams, $\\Delta T$ the change of its temperature in °C."
+    },
+    {
+      "tex": "\\Delta E = E_{\\text{breaking}} - E_{\\text{making}}",
+      "meaning": "Negative: more comes out than was put in, so the reaction is exothermic."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "A reaction that makes things cold can't be real, because reactions always give out heat.",
+      "whyWrong": "A cold pack, and baking soda in lemon juice, get cold by themselves. They take the energy from the water and from your hand."
+    },
+    {
+      "id": "m2",
+      "claim": "Breaking a bond sets energy free.",
+      "whyWrong": "It costs energy, always. The heat of a flame comes from the new bonds, in water and carbon dioxide."
+    },
+    {
+      "id": "m3",
+      "claim": "A reaction that needs a flame to start is endothermic.",
+      "whyWrong": "The match only gets it over the hill. After that a fire gives far more heat than it took to light it."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Warm or cold?",
+      "text": "Put a thermometer into the cup. If it rises, the reaction gives heat to its surroundings: it is **exothermic**. All burning is, and so are rusting, the setting of cement, the slaking of lime, and what your cells do with sugar. If it falls, the reaction takes heat in: it is **endothermic**. Sherbet fizzing on your tongue is one, and so are limestone breaking up in a kiln, and photosynthesis, which takes its energy from light. Your own hand feels it the other way round: a cup that takes heat in feels cold, because the heat comes out of you.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          186
+        ],
+        "items": [
+          {
+            "swatch": [
+              39,
+              32,
+              82,
+              59.519999999999996
+            ],
+            "color": "#ffd3bd"
+          },
+          {
+            "line": [
+              [
+                34,
+                126
+              ],
+              [
+                39,
+                30
+              ],
+              [
+                121,
+                30
+              ],
+              [
+                126,
+                126
+              ]
+            ],
+            "c": 4,
+            "w": 3.4
+          },
+          {
+            "icon": "thermometer",
+            "at": [
+              80,
+              44
+            ],
+            "w": 22,
+            "c": 1
+          },
+          {
+            "text": "38 °C",
+            "at": [
+              112,
+              140
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                130,
+                52
+              ],
+              [
+                158,
+                52
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                130,
+                78
+              ],
+              [
+                158,
+                78
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                130,
+                104
+              ],
+              [
+                158,
+                104
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "exothermic",
+            "at": [
+              82,
+              8
+            ],
+            "c": 2
+          },
+          {
+            "swatch": [
+              205,
+              32,
+              82,
+              59.519999999999996
+            ],
+            "color": "#bfe0f7"
+          },
+          {
+            "line": [
+              [
+                200,
+                126
+              ],
+              [
+                205,
+                30
+              ],
+              [
+                287,
+                30
+              ],
+              [
+                292,
+                126
+              ]
+            ],
+            "c": 4,
+            "w": 3.4
+          },
+          {
+            "icon": "thermometer",
+            "at": [
+              246,
+              44
+            ],
+            "w": 22,
+            "c": 1
+          },
+          {
+            "text": "17 °C",
+            "at": [
+              278,
+              140
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                326,
+                52
+              ],
+              [
+                298,
+                52
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                326,
+                78
+              ],
+              [
+                298,
+                78
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "arrow": [
+              [
+                326,
+                104
+              ],
+              [
+                298,
+                104
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "endothermic",
+            "at": [
+              246,
+              8
+            ],
+            "c": 1
+          },
+          {
+            "text": "room: 25 °C",
+            "at": [
+              168,
+              174
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Two cups in a room at 25 degrees. In the first a reaction has warmed the water to 38 degrees, and heat flows out: exothermic. In the second the water has cooled to 17 degrees, and heat flows in: endothermic.",
+        "w": 360,
+        "h": 206
+      }
+    },
+    {
+      "heading": "Where the heat was before",
+      "text": "Heat isn't made out of nothing. It was in the substances, as **chemical energy**. An **energy diagram** shows how much they have, from left to right as the reaction goes on. In an exothermic reaction the line ends lower than it began, and in an endothermic one higher. The step between the two levels is the heat that is given out or taken in. No energy is lost on the way. What the substances have less, the surroundings have more.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          196
+        ],
+        "items": [
+          {
+            "arrow": [
+              [
+                12,
+                26
+              ],
+              [
+                12,
+                178
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "text": "energy",
+            "at": [
+              18,
+              180
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                24,
+                118
+              ],
+              [
+                58,
+                118
+              ],
+              [
+                61.0,
+                118.26162196456009
+              ],
+              [
+                64.0,
+                119.04174168759714
+              ],
+              [
+                67.0,
+                120.28004150101523
+              ],
+              [
+                70.0,
+                121.85185185185185
+              ],
+              [
+                73.0,
+                123.57996009317448
+              ],
+              [
+                76.0,
+                125.25
+              ],
+              [
+                79.0,
+                126.62837324015885
+              ],
+              [
+                82.0,
+                127.48148148148148
+              ],
+              [
+                85.0,
+                127.59495849898477
+              ],
+              [
+                88.0,
+                126.79159164573622
+              ],
+              [
+                91.0,
+                124.94671136877324
+              ],
+              [
+                94.0,
+                122.0
+              ],
+              [
+                97.0,
+                117.96291507247696
+              ],
+              [
+                100.0,
+                112.92122127536584
+              ],
+              [
+                103.0,
+                107.03245849898477
+              ],
+              [
+                106.0,
+                100.51851851851852
+              ],
+              [
+                109.0,
+                93.65383620312181
+              ],
+              [
+                112.0,
+                86.75
+              ],
+              [
+                115.0,
+                80.13783046354487
+              ],
+              [
+                118.0,
+                74.14814814814814
+              ],
+              [
+                121.0,
+                69.09254150101525
+              ],
+              [
+                124.0,
+                65.24544539130085
+              ],
+              [
+                127.0,
+                62.82875159418972
+              ],
+              [
+                130.0,
+                62.0
+              ],
+              [
+                164,
+                62
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "text": "start",
+            "at": [
+              40,
+              126
+            ],
+            "c": 1
+          },
+          {
+            "text": "end",
+            "at": [
+              146,
+              46
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                100,
+                116
+              ],
+              [
+                100,
+                66
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "given out",
+            "at": [
+              88,
+              86
+            ],
+            "c": 2,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                92,
+                118
+              ],
+              [
+                164,
+                118
+              ]
+            ],
+            "c": 4,
+            "w": 1.2,
+            "dash": true
+          },
+          {
+            "text": "exothermic",
+            "at": [
+              94,
+              8
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                184,
+                26
+              ],
+              [
+                184,
+                178
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                196,
+                70
+              ],
+              [
+                230,
+                70
+              ],
+              [
+                233.0,
+                70.86282576790065
+              ],
+              [
+                236.0,
+                73.37941998751639
+              ],
+              [
+                239.0,
+                77.3854347198287
+              ],
+              [
+                242.0,
+                82.64814814814815
+              ],
+              [
+                245.0,
+                88.87901141844233
+              ],
+              [
+                248.0,
+                95.75
+              ],
+              [
+                251.0,
+                102.91265524822433
+              ],
+              [
+                254.0,
+                110.01851851851852
+              ],
+              [
+                257.0,
+                116.7395652801713
+              ],
+              [
+                260.0,
+                122.78724667915027
+              ],
+              [
+                263.0,
+                127.928840898766
+              ],
+              [
+                266.0,
+                132.0
+              ],
+              [
+                269.0,
+                134.9126371950623
+              ],
+              [
+                272.0,
+                136.65761704952064
+              ],
+              [
+                275.0,
+                137.3020652801713
+              ],
+              [
+                278.0,
+                136.9814814814815
+              ],
+              [
+                281.0,
+                135.88719228526136
+              ],
+              [
+                284.0,
+                134.25
+              ],
+              [
+                287.0,
+                132.32114104807198
+              ],
+              [
+                290.0,
+                130.35185185185185
+              ],
+              [
+                293.0,
+                128.5729347198287
+              ],
+              [
+                296.0,
+                127.1757162838127
+              ],
+              [
+                299.0,
+                126.29569613827103
+              ],
+              [
+                302.0,
+                126.0
+              ],
+              [
+                336,
+                126
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "text": "start",
+            "at": [
+              214,
+              54
+            ],
+            "c": 1
+          },
+          {
+            "text": "end",
+            "at": [
+              318,
+              134
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                294,
+                72
+              ],
+              [
+                294,
+                122
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "text": "taken in",
+            "at": [
+              284,
+              88
+            ],
+            "c": 1,
+            "anchor": "end"
+          },
+          {
+            "line": [
+              [
+                232,
+                70
+              ],
+              [
+                336,
+                70
+              ]
+            ],
+            "c": 4,
+            "w": 1.2,
+            "dash": true
+          },
+          {
+            "text": "endothermic",
+            "at": [
+              266,
+              8
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Two energy diagrams. In the exothermic reaction the substances end lower than they started, and the difference is given out. In the endothermic one they end higher, and the difference is taken in.",
+        "w": 360,
+        "h": 216
+      }
+    },
+    {
+      "heading": "A push to begin",
+      "text": "Why doesn't the gas from your stove burn as soon as it meets the air? Because the old bonds have to loosen first. That takes a push, the **activation energy**: a hill in the diagram, between the start and the end. A spark gets the first molecules over it. The heat that they give out then pushes the next ones, and the flame keeps itself alive. A **catalyst** opens a lower pass, so that the reaction gets over more easily. The two levels stay where they are.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          196
+        ],
+        "items": [
+          {
+            "arrow": [
+              [
+                20,
+                20
+              ],
+              [
+                20,
+                180
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "text": "energy",
+            "at": [
+              28,
+              182
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                34,
+                92
+              ],
+              [
+                68,
+                92
+              ],
+              [
+                75.58333333333333,
+                92.8813921769052
+              ],
+              [
+                83.16666666666667,
+                95.47671723066908
+              ],
+              [
+                90.75,
+                99.60297622084393
+              ],
+              [
+                98.33333333333333,
+                104.94444444444444
+              ],
+              [
+                105.91666666666667,
+                111.07702706717237
+              ],
+              [
+                113.5,
+                117.5
+              ],
+              [
+                121.08333333333334,
+                123.67297293282763
+              ],
+              [
+                128.66666666666666,
+                129.05555555555554
+              ],
+              [
+                136.25,
+                133.14702377915606
+              ],
+              [
+                143.83333333333334,
+                135.52328276933093
+              ],
+              [
+                151.41666666666666,
+                135.8686078230948
+              ],
+              [
+                159.0,
+                134.0
+              ],
+              [
+                166.58333333333331,
+                129.88249671198372
+              ],
+              [
+                174.16666666666669,
+                123.63439388044203
+              ],
+              [
+                181.75,
+                115.52202377915606
+              ],
+              [
+                189.33333333333331,
+                105.94444444444446
+              ],
+              [
+                196.91666666666669,
+                95.40908404393875
+              ],
+              [
+                204.5,
+                84.5
+              ],
+              [
+                212.08333333333331,
+                73.84091595606128
+              ],
+              [
+                219.66666666666669,
+                64.05555555555554
+              ],
+              [
+                227.25,
+                55.727976220843935
+              ],
+              [
+                234.83333333333331,
+                49.365606119557974
+              ],
+              [
+                242.41666666666669,
+                45.367503288016295
+              ],
+              [
+                250.0,
+                44.0
+              ],
+              [
+                284,
+                44
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "text": "gas and air",
+            "at": [
+              60,
+              74
+            ],
+            "c": 1
+          },
+          {
+            "text": "carbon dioxide, water",
+            "at": [
+              270,
+              26
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                96,
+                94
+              ],
+              [
+                96,
+                156
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "the push",
+            "at": [
+              90,
+              134
+            ],
+            "c": 3,
+            "anchor": "end"
+          },
+          {
+            "text": "it takes to start",
+            "at": [
+              104,
+              172
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "line": [
+              [
+                60,
+                92
+              ],
+              [
+                250,
+                92
+              ]
+            ],
+            "c": 4,
+            "w": 1.2,
+            "dash": true
+          },
+          {
+            "arrow": [
+              [
+                236,
+                90
+              ],
+              [
+                236,
+                48
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "comes out",
+            "at": [
+              244,
+              68
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "icon": "flame",
+            "at": [
+              318,
+              92
+            ],
+            "w": 34,
+            "c": 1
+          }
+        ],
+        "alt": "An energy diagram for burning gas. The line first climbs a hill, the push it takes to start, and then falls far below the level where it began.",
+        "w": 360,
+        "h": 216
+      }
+    },
+    {
+      "heading": "Breaking costs, making pays",
+      "text": "Pulling two atoms apart always **costs** energy, as pulling two magnets apart does. When atoms join, energy comes **out**. In every reaction both happen. For hydrogen and chlorine, H₂ + Cl₂ → 2 HCl, breaking the old bonds costs $436 + 242 = 678$ kJ, and making two H–Cl bonds gives $2 \\times 431 = 862$ kJ. (These are for a fixed, huge number of molecules, a mole. You will meet it in Class 10.) So 184 kJ are left over, and the reaction is exothermic.",
+      "explore": {
+        "params": [
+          {
+            "id": "b",
+            "label": "Energy to break the old bonds",
+            "min": 100,
+            "max": 900,
+            "step": 50,
+            "value": 650,
+            "unit": "kJ"
+          },
+          {
+            "id": "m",
+            "label": "Energy from the new bonds",
+            "min": 100,
+            "max": 900,
+            "step": 50,
+            "value": 850,
+            "unit": "kJ"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -0.8,
+            -1.8,
+            11.4,
+            8.2
+          ],
+          "items": [
+            {
+              "line": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  11,
+                  0
+                ]
+              ],
+              "c": 4,
+              "w": 2
+            },
+            {
+              "box": [
+                1,
+                0,
+                2.6,
+                "=b/150"
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "box": [
+                6,
+                0,
+                2.6,
+                "=m/150"
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "text": "to break: {b}",
+              "at": [
+                2.3,
+                -1
+              ],
+              "c": 1
+            },
+            {
+              "text": "from making: {m}",
+              "at": [
+                7.3,
+                -1
+              ],
+              "c": 2
+            },
+            {
+              "text": "difference: {m-b} kJ",
+              "at": [
+                0,
+                7.4
+              ],
+              "anchor": "start",
+              "c": 3
+            }
+          ],
+          "alt": "Two bars: the energy that it costs to break the old bonds, and the energy that comes out when the new ones form.",
+          "stretch": true,
+          "w": 350,
+          "h": 210
+        },
+        "title": "Which bar is taller?",
+        "text": "Set the bars so that the difference is negative. What would a thermometer show then?"
+      }
+    },
+    {
+      "heading": "Measure it in a cup",
+      "text": "Let the reaction run in water, in a foam cup that keeps the heat in. It takes **4.2 J** to warm one gram of water by one degree. So the heat is 4.2 times the mass of the water in grams times the change of temperature. 100 g of water that get 10 °C warmer have taken up $4.2 \\times 100 \\times 10 = 4200$ J, or 4.2 kJ.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                12
+              ],
+              [
+                340,
+                12
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "swatch": [
+              55,
+              16,
+              90,
+              65.72
+            ],
+            "color": "#d6eafa"
+          },
+          {
+            "line": [
+              [
+                50,
+                120
+              ],
+              [
+                55,
+                14
+              ],
+              [
+                145,
+                14
+              ],
+              [
+                150,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 3.4
+          },
+          {
+            "icon": "thermometer",
+            "at": [
+              118,
+              30
+            ],
+            "w": 24,
+            "c": 1
+          },
+          {
+            "box": [
+              38,
+              118,
+              124,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "lid",
+            "at": [
+              26,
+              118
+            ],
+            "c": 4
+          },
+          {
+            "text": "foam cup",
+            "at": [
+              100,
+              0
+            ],
+            "c": 4
+          },
+          {
+            "text": "heat = 4.2 × grams × °C",
+            "at": [
+              184,
+              122
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "4.2 J for each gram",
+            "at": [
+              184,
+              88
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "of water and each °C",
+            "at": [
+              184,
+              70
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "text": "the foam keeps",
+            "at": [
+              184,
+              42
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "the heat inside",
+            "at": [
+              184,
+              24
+            ],
+            "c": 4,
+            "anchor": "start"
+          }
+        ],
+        "alt": "A foam cup with a lid and a thermometer. The heat in joules is 4.2 times the grams of water times the change of temperature.",
+        "w": 360,
+        "h": 190
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Quicklime in a cup",
+      "situation": "5.0 g of quicklime is stirred into 100 g of water at 25 °C. The temperature rises to 38 °C. How much heat was given out?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The water took up the heat: use its mass and the change of temperature."
+        },
+        {
+          "kind": "solve",
+          "text": "Change: $38 - 25 = 13$ °C."
+        },
+        {
+          "kind": "solve",
+          "text": "$Q = 4.2 \\times 100 \\times 13 = 5460$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "That is about 5.5 kJ."
+        },
+        {
+          "kind": "check",
+          "text": "The temperature rose, so the reaction is exothermic. About 1.1 kJ for each gram: the kitchen can't do that with a gram of anything else that is white."
+        }
+      ],
+      "answer": "About 5.5 kJ",
+      "commonSlip": "Using 38 °C instead of the change, 13 °C."
+    },
+    {
+      "title": "Reading a diagram",
+      "situation": "In an energy diagram the reactants stand at 80 kJ, the top of the hill at 130 kJ and the products at 30 kJ. Find the activation energy, and the heat of the reaction. Is it exothermic?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The push is from the start to the top. The heat is from the start to the end."
+        },
+        {
+          "kind": "solve",
+          "text": "Activation energy: $130 - 80 = 50$ kJ."
+        },
+        {
+          "kind": "solve",
+          "text": "From 80 down to 30: 50 kJ come out."
+        },
+        {
+          "kind": "check",
+          "text": "The end lies lower than the start: exothermic. That both numbers are 50 is chance. They measure different things."
+        }
+      ],
+      "answer": "Activation energy 50 kJ; 50 kJ given out; exothermic",
+      "commonSlip": "Measuring the push from zero, and answering 130 kJ.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "label": "the reaction goes on"
+        },
+        "y": {
+          "min": 0,
+          "max": 150,
+          "label": "energy (kJ)",
+          "step": 10
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                80
+              ],
+              [
+                2.5,
+                80
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                2.5,
+                80
+              ],
+              [
+                3,
+                86
+              ],
+              [
+                3.6,
+                104
+              ],
+              [
+                4.2,
+                122
+              ],
+              [
+                4.8,
+                130
+              ],
+              [
+                5.4,
+                122
+              ],
+              [
+                6,
+                98
+              ],
+              [
+                6.6,
+                62
+              ],
+              [
+                7.2,
+                38
+              ],
+              [
+                7.6,
+                30
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                7.6,
+                30
+              ],
+              [
+                10,
+                30
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "Energy against the course of the reaction. It starts at 80 kilojoules, climbs to 130 and ends at 30.",
+        "w": 340,
+        "h": 210
+      }
+    },
+    {
+      "title": "Counting bonds",
+      "situation": "Hydrogen burns: 2 H₂ + O₂ → 2 H₂O. The bonds cost or give, in kJ for a mole: H–H 436, O=O 498, O–H 464. How much heat comes out?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Count the bonds that break, and those that form. A water molecule has two O–H bonds."
+        },
+        {
+          "kind": "solve",
+          "text": "Break: $2 \\times 436 + 498 = 1370$ kJ."
+        },
+        {
+          "kind": "solve",
+          "text": "Make: 2 H₂O have four O–H bonds: $4 \\times 464 = 1856$ kJ."
+        },
+        {
+          "kind": "solve",
+          "text": "$1856 - 1370 = 486$ kJ come out."
+        },
+        {
+          "kind": "check",
+          "text": "Making gives more than breaking costs: exothermic, as every burning is."
+        }
+      ],
+      "answer": "486 kJ are given out",
+      "commonSlip": "Counting only two O–H bonds, one for each water molecule."
+    },
+    {
+      "title": "A cold pack",
+      "situation": "A cold pack holds 40 g of ammonium nitrate and 150 g of water. Dissolving takes in 0.32 kJ for each gram of the salt. How far does the temperature fall? Leave out the mass of the salt.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the heat first, in joules. Then turn the formula round to get the change of temperature."
+        },
+        {
+          "kind": "solve",
+          "text": "Heat: $40 \\times 0.32 = 12.8$ kJ, or 12 800 J."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\Delta T = 12\\,800/(4.2 \\times 150)$."
+        },
+        {
+          "kind": "solve",
+          "text": "$\\Delta T = 20$ °C."
+        },
+        {
+          "kind": "check",
+          "text": "From 25 °C it falls to about 5 °C. In truth a little less, because the salt has to be cooled too."
+        }
+      ],
+      "answer": "By about 20 °C",
+      "commonSlip": "Leaving the heat in kilojoules, and getting 0.02 °C.",
+      "yourTurn": {
+        "after": 1,
+        "problem": {
+          "id": "chem-g9-x4-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.heat",
+          "outcome": "o2",
+          "prompt": "How many joules of heat do 40 g of the salt take in, at 0.32 kJ for each gram?",
+          "answer": {
+            "value": 12800,
+            "unit": "J",
+            "tolerance": 0.005
+          },
+          "check": "40*0.32*1000",
+          "hints": [
+            "For each gram 0.32 kJ.",
+            "For 40 g: 40 times as much.",
+            "12.8 kJ.",
+            "In joules: 12 800 J."
+          ],
+          "solution": "$40 \\times 0.32 = 12.8$ kJ $= 12\\,800$ J."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "chem-g9-x4-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.heat",
+      "outcome": "o1",
+      "prompt": "Which of these is endothermic?",
+      "options": [
+        {
+          "text": "Wood burning in a stove",
+          "feedback": "All burning gives out heat."
+        },
+        {
+          "text": "Cement setting on a building site",
+          "feedback": "Large blocks of it get so warm that they have to be cooled."
+        },
+        {
+          "text": "Limestone breaking up in a kiln",
+          "correct": true,
+          "feedback": "Yes: it takes in heat all the time, or it stops."
+        },
+        {
+          "text": "Sugar being used up in your muscles",
+          "feedback": "That keeps you warm."
+        }
+      ],
+      "hints": [
+        "Which one needs heat all the time?",
+        "Take the fire away: which one stops at once?",
+        "The kiln must be kept hot.",
+        "So limestone takes heat in."
+      ],
+      "solution": "Limestone in a kiln takes heat in.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x4-p2",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.heat",
+      "outcome": "o1",
+      "prompt": "In a cup the temperature goes from 24.5 °C to 19.0 °C during a reaction. By how many degrees does it fall?",
+      "answer": {
+        "value": 5.5,
+        "unit": "°C",
+        "tolerance": 0.005
+      },
+      "check": "24.5-19",
+      "hints": [
+        "Take the lower from the higher.",
+        "$24.5 - 19.0$.",
+        "5.5 °C.",
+        "It falls, so the reaction is endothermic."
+      ],
+      "solution": "$24.5 - 19.0 = 5.5$ °C: endothermic.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x4-p3",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.heat",
+      "outcome": "o1",
+      "prompt": "The table shows four reactions in the same kind of cup. Which one is the most strongly exothermic?",
+      "options": [
+        {
+          "text": "P",
+          "feedback": "It rises by 6 °C."
+        },
+        {
+          "text": "Q",
+          "feedback": "It falls: endothermic."
+        },
+        {
+          "text": "R",
+          "correct": true,
+          "feedback": "Yes: it rises by 21 °C, the most."
+        },
+        {
+          "text": "S",
+          "feedback": "It ends the highest, but it rises by only 12 °C."
+        }
+      ],
+      "hints": [
+        "Work out the change for each.",
+        "P: +6, Q: −7.",
+        "R: +21, S: +12.",
+        "R gives out the most heat."
+      ],
+      "solution": "R rises by 21 °C.",
+      "day": 1,
+      "table": {
+        "columns": [
+          "Reaction",
+          [
+            "Before",
+            "°C"
+          ],
+          [
+            "After",
+            "°C"
+          ]
+        ],
+        "rows": [
+          [
+            "P",
+            "22",
+            "28"
+          ],
+          [
+            "Q",
+            "25",
+            "18"
+          ],
+          [
+            "R",
+            "20",
+            "41"
+          ],
+          [
+            "S",
+            "38",
+            "50"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chem-g9-x4-p4",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o3",
+      "prompt": "The reactants of a reaction have 90 kJ and the products 65 kJ. How much energy is given out?",
+      "answer": {
+        "value": 25,
+        "unit": "kJ",
+        "tolerance": 0.005
+      },
+      "check": "90-65",
+      "hints": [
+        "Is the end lower or higher than the start?",
+        "Lower: energy goes out.",
+        "$90 - 65$.",
+        "25 kJ."
+      ],
+      "solution": "$90 - 65 = 25$ kJ.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x4-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o1",
+      "prompt": "Dinesh writes about a cold pack. Which line is wrong?",
+      "lines": [
+        "The bag gets cold when the salt dissolves.",
+        "So the process takes in energy.",
+        "It makes coldness, which flows into the ankle.",
+        "Such a process is called endothermic."
+      ],
+      "wrong": 2,
+      "feedback": "There is no such thing as coldness that flows. Heat flows from the warm ankle into the bag.",
+      "hints": [
+        "What really flows between warm and cold things?",
+        "Heat.",
+        "In which direction?",
+        "From the ankle into the bag. So line 3 is wrong."
+      ],
+      "solution": "Line 3: heat flows from the ankle into the bag.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x4-p6",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o1",
+      "prompt": "Your cells react sugar with oxygen to carbon dioxide and water, exactly the products of a sugar fire. Yet you don't burn. What is the same in both, and what is different?",
+      "model": "The substances at the start and at the end are the same, so the same energy is set free from each gram of sugar. Both are exothermic. In a fire everything happens at once at a high temperature, as light and heat. In the cells it goes in many small steps at 37 °C, with enzymes as catalysts, and a part of the energy is used for moving and growing. The rest keeps you warm.",
+      "rubric": [
+        "Says that the reactants and the products are the same.",
+        "Says that the same energy is set free, or that both are exothermic.",
+        "Says that the cells do it slowly, in small steps.",
+        "Says that a part is used and the rest is body heat."
+      ],
+      "hints": [
+        "Compare the start and the end.",
+        "The same substances: so what about the energy?",
+        "The same as well. And how fast does it come?",
+        "In a flame at once, in the cells in small steps."
+      ],
+      "solution": "The same start, end and energy. The cells do it in small steps, at 37 °C.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x4-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "An electric kettle of 1500 W boils a litre of water in 4.0 minutes. How many grams of cooking gas, with 46 kJ in each gram, hold the same energy?",
+      "answer": {
+        "value": 7.8,
+        "unit": "g",
+        "tolerance": 0.02
+      },
+      "check": "1500*240/46000",
+      "hints": [
+        "A watt is a joule each second.",
+        "4.0 minutes are 240 s: $1500 \\times 240 = 360\\,000$ J.",
+        "That is 360 kJ.",
+        "$360/46 = 7.8$ g: two small spoons of gas."
+      ],
+      "solution": "$1500 \\times 240 = 360$ kJ, and $360/46 = 7.8$ g.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x4-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "50 g of water gets 10 °C warmer. How many joules has it taken up?",
+      "answer": {
+        "value": 2100,
+        "unit": "J",
+        "tolerance": 0.005
+      },
+      "check": "4.2*50*10",
+      "hints": [
+        "4.2 J for one gram and one degree.",
+        "For 50 g: 210 J for each degree.",
+        "For 10 degrees: ten times that.",
+        "2100 J."
+      ],
+      "solution": "$4.2 \\times 50 \\times 10 = 2100$ J.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x4-p9",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "Zinc powder is added to 100 g of copper sulfate solution. The temperature rises from 23 °C to 47 °C. How many kilojoules are given out? Treat the solution as water.",
+      "answer": {
+        "value": 10.1,
+        "unit": "kJ",
+        "tolerance": 0.015
+      },
+      "check": "4.2*100*24/1000",
+      "hints": [
+        "The change: $47 - 23 = 24$ °C.",
+        "$4.2 \\times 100 \\times 24$.",
+        "10 080 J.",
+        "10.1 kJ."
+      ],
+      "solution": "$4.2 \\times 100 \\times 24 = 10\\,080$ J, or 10.1 kJ.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x4-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o3",
+      "prompt": "The diagram shows the energy during a reaction. How large is the activation energy, in kJ?",
+      "answer": {
+        "value": 40,
+        "unit": "kJ",
+        "tolerance": 0.03
+      },
+      "check": "100-60",
+      "hints": [
+        "Where does the line start?",
+        "At 60 kJ.",
+        "And the top of the hill?",
+        "At 100 kJ: $100 - 60 = 40$ kJ."
+      ],
+      "solution": "$100 - 60 = 40$ kJ.",
+      "day": 2,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "label": "the reaction goes on"
+        },
+        "y": {
+          "min": 0,
+          "max": 120,
+          "label": "energy (kJ)",
+          "step": 20
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                60
+              ],
+              [
+                2.5,
+                60
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                2.5,
+                60
+              ],
+              [
+                3.2,
+                70
+              ],
+              [
+                4,
+                92
+              ],
+              [
+                4.7,
+                100
+              ],
+              [
+                5.4,
+                94
+              ],
+              [
+                6.2,
+                84
+              ],
+              [
+                7,
+                80
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                7,
+                80
+              ],
+              [
+                10,
+                80
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          }
+        ],
+        "alt": "Energy against the course of a reaction. It starts at 60 kilojoules, climbs to 100 and ends at 80.",
+        "w": 340,
+        "h": 200
+      }
+    },
+    {
+      "id": "chem-g9-x4-p11",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o3",
+      "prompt": "What does a catalyst change in an energy diagram?",
+      "options": [
+        {
+          "text": "It lowers the level of the products",
+          "feedback": "The products stay the same substances, with the same energy."
+        },
+        {
+          "text": "It lowers the hill between the start and the end",
+          "correct": true,
+          "feedback": "Yes: the push that is needed gets smaller."
+        },
+        {
+          "text": "It raises the level of the reactants",
+          "feedback": "They are the same substances as before."
+        },
+        {
+          "text": "It turns an endothermic reaction into an exothermic one",
+          "feedback": "The two levels decide that, and they stay."
+        }
+      ],
+      "hints": [
+        "Does it change the substances at the start and the end?",
+        "No.",
+        "So the two levels stay.",
+        "Only the hill gets lower."
+      ],
+      "solution": "Only the activation energy gets smaller.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x4-p12",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o3",
+      "prompt": "A gas stove is lit. Put what happens in order.",
+      "items": [
+        "Gas and air mix, and nothing happens",
+        "A spark gives some molecules the activation energy",
+        "Their old bonds break, and new ones form",
+        "The heat that comes out gives the next molecules their push",
+        "The flame burns until you turn off the gas"
+      ],
+      "hints": [
+        "What is there before the spark?",
+        "Gas and air, side by side.",
+        "What does the spark do for the first molecules?",
+        "It gets them over the hill. Then they push the next ones."
+      ],
+      "solution": "Mixture, spark, new bonds, a push for the next ones, a steady flame.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x4-p13",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o4",
+      "prompt": "Where does the heat of a flame come from?",
+      "options": [
+        {
+          "text": "From breaking the bonds in the fuel and the oxygen",
+          "feedback": "That costs energy.",
+          "misconception": "Breaking a bond sets energy free."
+        },
+        {
+          "text": "From making the new bonds in carbon dioxide and water",
+          "correct": true,
+          "feedback": "Yes: they give more than the breaking cost."
+        },
+        {
+          "text": "From the match that lit the flame",
+          "feedback": "It only gave the first push.",
+          "misconception": "A reaction that needs a flame to start is endothermic."
+        },
+        {
+          "text": "From oxygen, which is a hot gas",
+          "feedback": "The oxygen in the room is as cool as the room."
+        }
+      ],
+      "hints": [
+        "What do bonds need when they break?",
+        "Energy.",
+        "And when they form?",
+        "They give energy: in a flame more than was spent."
+      ],
+      "solution": "The new bonds give more than the old ones cost.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x4-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "A nut of 0.50 g burns under a tin with 200 g of water, and warms it from 25.0 °C to 32.5 °C. Only half of the heat reaches the water. How many kilojoules are there in one gram of nut?",
+      "answer": {
+        "value": 25.2,
+        "unit": "kJ/g",
+        "tolerance": 0.015
+      },
+      "check": "4.2*200*7.5/1000*2/0.5",
+      "hints": [
+        "The water took up $4.2 \\times 200 \\times 7.5 = 6300$ J.",
+        "The nut gave twice as much: 12.6 kJ.",
+        "That was half a gram.",
+        "For one gram: 25.2 kJ."
+      ],
+      "solution": "$6.3 \\times 2/0.50 = 25.2$ kJ for each gram.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x4-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "In the model stir 5 g of quicklime into 100 g of water. What is the temperature at the end, in °C?",
+      "answer": {
+        "value": 38.6,
+        "unit": "°C",
+        "tolerance": 0.01
+      },
+      "check": "25+5*1.14*1000/(420)",
+      "hints": [
+        "Choose quicklime in water.",
+        "Set 5 g and 100 g.",
+        "Read the thermometer.",
+        "38.6 °C: it was 25 °C before."
+      ],
+      "solution": "38.6 °C.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-x4-p16",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "Choose baking soda in lemon juice, 4 g in 100 g. Now take 8 g in 200 g in thought, or double the water only. In which cup does it get coldest?",
+      "options": [
+        {
+          "text": "4 g in 200 g",
+          "feedback": "The same heat is taken from twice as much water: only half as cold."
+        },
+        {
+          "text": "4 g in 100 g, and 8 g in 200 g just as cold",
+          "correct": true,
+          "feedback": "Yes: twice the soda takes twice the heat, from twice the water."
+        },
+        {
+          "text": "8 g in 200 g, because more soda reacts",
+          "feedback": "There is also more water to cool."
+        },
+        {
+          "text": "It is the same in all of them, because it is the same reaction",
+          "feedback": "Try 100 g and 200 g of water with 4 g."
+        }
+      ],
+      "hints": [
+        "Set 4 g and 100 g: 21.5 °C.",
+        "Now 4 g and 200 g: 23.2 °C.",
+        "8 g would take in twice as much heat as 4 g.",
+        "From 200 g of water: the same fall as 4 g in 100 g."
+      ],
+      "solution": "What counts is the soda for each gram of water: 4 in 100 is the same as 8 in 200.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-x4-p17",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o4",
+      "prompt": "H₂ + Cl₂ → 2 HCl: breaking the bonds costs 678 kJ, and making the new ones gives 862 kJ. How many kilojoules come out?",
+      "answer": {
+        "value": 184,
+        "unit": "kJ",
+        "tolerance": 0.005
+      },
+      "check": "862-678",
+      "hints": [
+        "Which is larger?",
+        "The energy from making.",
+        "$862 - 678$.",
+        "184 kJ come out."
+      ],
+      "solution": "$862 - 678 = 184$ kJ.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x4-p18",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o4",
+      "prompt": "Nitrogen and oxygen join in lightning: N₂ + O₂ → 2 NO. Breaking costs $945 + 498$ kJ, and each of the two new bonds gives 630 kJ. How many kilojoules are taken in?",
+      "answer": {
+        "value": 183,
+        "unit": "kJ",
+        "tolerance": 0.005
+      },
+      "check": "945+498-2*630",
+      "hints": [
+        "Breaking: $945 + 498 = 1443$ kJ.",
+        "Making: $2 \\times 630 = 1260$ kJ.",
+        "More is spent than comes back.",
+        "$1443 - 1260 = 183$ kJ: endothermic."
+      ],
+      "solution": "$1443 - 1260 = 183$ kJ are taken in. That is why it needs lightning.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x4-p19",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "More and more quicklime is stirred into the same amount of water, one spoon at a time. Which graph shows the rise of the temperature against the mass of quicklime, as long as all of it reacts?",
+      "axes": "rise of the temperature (up) against mass of quicklime (across)",
+      "shapes": [
+        "rising-line",
+        "flat",
+        "rising-curve-up",
+        "falling-line"
+      ],
+      "answer": "rising-line",
+      "feedback": "Yes: each gram gives the same heat, so twice the mass warms the water twice as much.",
+      "shapeFeedback": {
+        "flat": "Does the second spoon give no heat?",
+        "rising-curve-up": "Is the fifth spoon stronger than the first?",
+        "falling-line": "Quicklime gives out heat."
+      },
+      "hints": [
+        "How much heat does the first gram give?",
+        "1.14 kJ.",
+        "And the second?",
+        "The same: a straight line."
+      ],
+      "solution": "Each gram gives the same heat: a straight line from zero.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x4-p20",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "A bath has 150 kg of water at 25 °C. You want it at 40 °C. Wood gives 16 kJ for each gram, but only a quarter of that reaches the water. Estimate how many kilograms of wood it takes.",
+      "answer": {
+        "value": 2.4,
+        "unit": "kg",
+        "factor": 1.5
+      },
+      "hints": [
+        "Heat for the water: $4.2 \\times 150 \\times 15$ kJ, about 9500 kJ.",
+        "The wood must give four times as much: about 38 000 kJ.",
+        "1 kg of wood gives 16 000 kJ.",
+        "A bit more than 2 kg."
+      ],
+      "solution": "$4.2 \\times 150 \\times 15 = 9450$ kJ, times 4 is 37 800 kJ, and $37\\,800/16\\,000 \\approx 2.4$ kg.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x4-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "Choose zinc in copper sulfate, with 100 g of water. How many grams of zinc bring it from 25 °C to 56 °C? Give the nearest slider setting.",
+      "answer": {
+        "value": 4,
+        "unit": "g",
+        "tolerance": 0.02
+      },
+      "check": "13.2/3.3",
+      "hints": [
+        "The rise is 31 °C.",
+        "$4.2 \\times 100 \\times 31 = 13\\,000$ J, or 13 kJ.",
+        "Each gram of zinc gives 3.3 kJ.",
+        "$13/3.3 = 4$ g."
+      ],
+      "solution": "$13.0/3.3 = 4$ g.",
+      "day": 3,
+      "usesModel": true,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x4-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "Use your own table. Plot the fall of the temperature against the mass of baking soda. By how many degrees does each gram cool the water?",
+      "answer": {
+        "value": 0.81,
+        "unit": "°C/g",
+        "tolerance": 0.08,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Draw the best straight line through zero.",
+        "Pick a point far out on it.",
+        "Divide the degrees by the grams.",
+        "The slope is {value} °C for each gram."
+      ],
+      "solution": "{value} °C for each gram. From tables you would expect about 0.9 in 100 g of water, if no heat came in from outside.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x4-p23",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "Your cup gets less cold than the tables say. Which is the most likely reason?",
+      "options": [
+        {
+          "text": "Baking soda gives out heat after all",
+          "feedback": "Then it would get warmer."
+        },
+        {
+          "text": "Heat came in from the room and from the glass",
+          "correct": true,
+          "feedback": "Yes: a cold cup is warmed by everything around it."
+        },
+        {
+          "text": "The thermometer shows every temperature too high by 2 °C",
+          "feedback": "Then the start would be too high as well, and the difference would be right."
+        },
+        {
+          "text": "Some of the water has evaporated during the fizzing",
+          "feedback": "That would cool it even more."
+        }
+      ],
+      "hints": [
+        "The cup is colder than the room. What does heat do then?",
+        "It flows in.",
+        "What does that do to the lowest temperature?",
+        "It is reached too early, and is too high."
+      ],
+      "solution": "Heat from outside: the fall looks smaller than it is.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "chem-g9-x4-p24",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "A reaction in 100 g of water makes it 8.0 °C colder. How many kilojoules has it taken in?",
+      "answer": {
+        "value": 3.36,
+        "unit": "kJ",
+        "tolerance": 0.01
+      },
+      "check": "4.2*100*8/1000",
+      "hints": [
+        "$4.2 \\times 100 \\times 8.0$.",
+        "3360 J.",
+        "Divide by 1000.",
+        "3.36 kJ."
+      ],
+      "solution": "$4.2 \\times 100 \\times 8.0 = 3360$ J, or 3.36 kJ.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x4-p25",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "The graph shows the temperature in a foam cup after quicklime was added at 2 minutes. The dashed line goes back to that moment. By how many degrees would it have risen if no heat had been lost?",
+      "answer": {
+        "value": 14,
+        "unit": "°C",
+        "tolerance": 0.05
+      },
+      "check": "39-25",
+      "hints": [
+        "Where was the temperature before?",
+        "At 25 °C.",
+        "Where does the dashed line meet 2 minutes?",
+        "At 39 °C: $39 - 25 = 14$ °C."
+      ],
+      "solution": "$39 - 25 = 14$ °C. The highest reading was only 37 °C.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "label": "time (min)",
+          "step": 2
+        },
+        "y": {
+          "min": 20,
+          "max": 42,
+          "label": "temperature (°C)",
+          "step": 2
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                25
+              ],
+              [
+                2,
+                25
+              ],
+              [
+                2.6,
+                32
+              ],
+              [
+                3.2,
+                36
+              ],
+              [
+                4,
+                37
+              ],
+              [
+                6,
+                35
+              ],
+              [
+                8,
+                33
+              ],
+              [
+                10,
+                31
+              ],
+              [
+                12,
+                29
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "line": [
+              [
+                2,
+                39
+              ],
+              [
+                4,
+                37
+              ]
+            ],
+            "c": 4,
+            "w": 2,
+            "dash": true
+          }
+        ],
+        "alt": "Temperature against time. It is 25 degrees until 2 minutes, climbs to 37 at 4 minutes and then falls by one degree each minute. A dashed line continues the falling part back to 39 degrees at 2 minutes.",
+        "w": 340,
+        "h": 220
+      }
+    },
+    {
+      "id": "chem-g9-x4-p26",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o4",
+      "prompt": "Water breaks up into hydrogen and oxygen only if you put in energy, and burning hydrogen gives heat. Explain with bonds why both must be so, and why you can't get rich by doing one after the other.",
+      "model": "To break up water, its O–H bonds have to be broken, which costs a lot. The new bonds, H–H and O=O, give back less than that. So the splitting takes energy in. When hydrogen burns, the same bonds are broken and made, only the other way round. So exactly the same energy comes out again. One after the other gives nothing extra: you get back at most what you put in, and in practice less, because some is lost as heat.",
+      "rubric": [
+        "Says that breaking bonds costs energy.",
+        "Says that the bonds in water give more, or cost more, than those in hydrogen and oxygen.",
+        "Says that burning is the reverse, with the same amount of energy.",
+        "Concludes that nothing is gained, or that some is lost."
+      ],
+      "hints": [
+        "Which bonds are broken when water is split?",
+        "The O–H bonds, and they are strong.",
+        "Which are broken when hydrogen burns?",
+        "H–H and O=O. The same bonds as before, in reverse: the same energy."
+      ],
+      "solution": "The same bonds in reverse, so the same energy: out in one direction, in for the other.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x4-p27",
+      "type": "multi",
+      "prompt": "A tin of food for hikers heats itself. In its double wall, 60 g of quicklime can be mixed with water. Quicklime gives out 1.14 kJ for each gram.",
+      "day": 4,
+      "parts": [
+        {
+          "id": "chem-g9-x4-p27a",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.heat",
+          "outcome": "o2",
+          "prompt": "How many kilojoules do 60 g of quicklime give out?",
+          "answer": {
+            "value": 68.4,
+            "unit": "kJ",
+            "tolerance": 0.015
+          },
+          "check": "60*1.14",
+          "hints": [
+            "For each gram 1.14 kJ.",
+            "For 60 g?",
+            "$60 \\times 1.14$.",
+            "68 kJ."
+          ],
+          "solution": "$60 \\times 1.14 = 68$ kJ."
+        },
+        {
+          "id": "chem-g9-x4-p27b",
+          "type": "numeric",
+          "difficulty": 3,
+          "topic": "chem.heat",
+          "outcome": "o2",
+          "prompt": "The food behaves like 300 g of water. By how many degrees does it get warmer, if 80% of the heat reaches it?",
+          "answer": {
+            "value": 43.4,
+            "unit": "°C",
+            "tolerance": 0.03
+          },
+          "check": "60*1.14*1000*0.8/(4.2*300)",
+          "hints": [
+            "80% of 68.4 kJ are 54.7 kJ.",
+            "In joules: 54 700.",
+            "$54\\,700/(4.2 \\times 300)$.",
+            "43 °C. From 15 °C it goes to 58 °C: a hot meal without a fire."
+          ],
+          "solution": "$54\\,700/(4.2 \\times 300) = 43$ °C."
+        }
+      ]
+    },
+    {
+      "id": "chem-g9-x4-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o4",
+      "prompt": "Methane burns: CH₄ + 2 O₂ → CO₂ + 2 H₂O. In kJ for a mole: C–H 413, O=O 498, C=O 805, O–H 464. How many kilojoules come out?",
+      "answer": {
+        "value": 818,
+        "unit": "kJ",
+        "tolerance": 0.005
+      },
+      "check": "2*805+4*464-(4*413+2*498)",
+      "hints": [
+        "Break: four C–H and two O=O: $1652 + 996 = 2648$ kJ.",
+        "Make: two C=O: 1610 kJ.",
+        "And four O–H: 1856 kJ. Together 3466 kJ.",
+        "$3466 - 2648 = 818$ kJ."
+      ],
+      "solution": "$3466 - 2648 = 818$ kJ.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "chem-g9-x4-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.heat",
+      "outcome": "o1",
+      "prompt": "A test tube feels cold in your hand while two substances react in it. The reaction is…",
+      "options": [
+        {
+          "text": "exothermic, because heat leaves your hand",
+          "feedback": "The word looks at the reaction, not at your hand: it takes heat in."
+        },
+        {
+          "text": "endothermic, because it takes heat from your hand",
+          "correct": true,
+          "feedback": "Yes: the heat goes into the substances."
+        },
+        {
+          "text": "not a reaction, because reactions give out heat",
+          "feedback": "Some take it in.",
+          "misconception": "A reaction that makes things cold can't be real, because reactions always give out heat."
+        },
+        {
+          "text": "exothermic, because it is colder than before",
+          "feedback": "Exothermic reactions warm their surroundings."
+        }
+      ],
+      "hints": [
+        "In which direction does the heat flow?",
+        "From your hand into the tube.",
+        "So the reaction takes heat in.",
+        "Endothermic."
+      ],
+      "solution": "It takes heat in: endothermic."
+    },
+    {
+      "id": "chem-g9-x4-e2",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.heat",
+      "outcome": "o2",
+      "prompt": "A reaction warms 150 g of water by 6.0 °C. How many kilojoules has it given out?",
+      "answer": {
+        "value": 3.78,
+        "unit": "kJ",
+        "tolerance": 0.015
+      },
+      "check": "4.2*150*6/1000",
+      "hints": [
+        "$4.2 \\times 150 \\times 6.0$.",
+        "3780 J.",
+        "Divide by 1000.",
+        "3.8 kJ."
+      ],
+      "solution": "$4.2 \\times 150 \\times 6.0 = 3780$ J, or 3.8 kJ."
+    },
+    {
+      "id": "chem-g9-x4-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o3",
+      "prompt": "In a reaction the start is at 40 kJ, the top at 95 kJ and the end at 70 kJ. How many kilojoules are taken in?",
+      "answer": {
+        "value": 30,
+        "unit": "kJ",
+        "tolerance": 0.005
+      },
+      "check": "70-40",
+      "hints": [
+        "Which two levels count?",
+        "The start and the end.",
+        "$70 - 40$.",
+        "30 kJ. The top only gives the push."
+      ],
+      "solution": "$70 - 40 = 30$ kJ."
+    },
+    {
+      "id": "chem-g9-x4-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o4",
+      "prompt": "Breaking the old bonds of a reaction costs 900 kJ. Making the new ones gives 750 kJ. What does a thermometer in the cup show?",
+      "options": [
+        {
+          "text": "It rises, because bonds are broken",
+          "feedback": "Breaking costs energy.",
+          "misconception": "Breaking a bond sets energy free."
+        },
+        {
+          "text": "It rises, because 750 kJ come out",
+          "feedback": "More has to be put in than comes out."
+        },
+        {
+          "text": "It falls, because 150 kJ are missing",
+          "correct": true,
+          "feedback": "Yes: they are taken from the surroundings."
+        },
+        {
+          "text": "It stays, because energy is conserved",
+          "feedback": "It is conserved: what goes into the bonds is missing from the water."
+        }
+      ],
+      "hints": [
+        "Compare what is spent with what comes back.",
+        "900 and 750.",
+        "Where do the missing 150 kJ come from?",
+        "From the water: it gets colder."
+      ],
+      "solution": "It falls: 150 kJ are taken in."
+    },
+    {
+      "id": "chem-g9-x4-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.energy-diagrams",
+      "outcome": "o3",
+      "prompt": "A friend says: “Paper doesn't burn by itself in the air, so burning must be endothermic.” Explain what she has mixed up.",
+      "model": "She has mixed up the push at the start with the heat of the whole reaction. Paper needs activation energy, for example from a match, to loosen the first bonds. After that it burns by itself and gives out far more heat than the match put in. The products have less energy than paper and oxygen. So burning is exothermic, with a hill at the beginning.",
+      "rubric": [
+        "Names the activation energy, or the push at the start.",
+        "Says that it is needed only to begin.",
+        "Says that far more heat comes out than was put in.",
+        "Concludes that burning is exothermic."
+      ],
+      "hints": [
+        "What does the match do?",
+        "It gives the first push.",
+        "And what happens after that, without the match?",
+        "The paper burns on and gives out heat."
+      ],
+      "solution": "The match gives the activation energy. The burning itself gives out heat.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          128
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                14
+              ],
+              [
+                340,
+                14
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "sheets",
+            "at": [
+              70,
+              16
+            ],
+            "w": 64,
+            "c": 1
+          },
+          {
+            "text": "paper in the air:",
+            "at": [
+              70,
+              104
+            ],
+            "c": 4
+          },
+          {
+            "text": "nothing",
+            "at": [
+              70,
+              86
+            ],
+            "c": 4
+          },
+          {
+            "arrow": [
+              [
+                128,
+                46
+              ],
+              [
+                168,
+                46
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "text": "a match",
+            "at": [
+              148,
+              60
+            ],
+            "c": 3
+          },
+          {
+            "icon": "flame",
+            "at": [
+              236,
+              16
+            ],
+            "w": 56,
+            "c": 2
+          },
+          {
+            "text": "burns, gives heat",
+            "at": [
+              236,
+              104
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Paper lies in the air and nothing happens. After a match it burns and gives heat.",
+        "w": 360,
+        "h": 148
+      }
+    }
+  ],
+  "prediction": {
+    "control": "water",
+    "setup": "4 g of **quicklime** is stirred into **100 g** of water at 25 °C, and heats it to 36 °C. Now you do the same with **200 g** of water.",
+    "explain": "It falls from 35.9 °C to 30.4 °C. The quicklime gives out the same heat as before, 4.6 kJ. But now twice as many grams of water share it, so each gets half: the rise is 5.4 °C instead of 10.9. Heat and temperature aren't the same thing.",
+    "look": "Above is the foam cup with a thermometer, and arrows for the heat. Below, the energy diagram shows the substances before and after, and how much heat is given out or taken in.",
+    "question": "Go from **100 g** to **200 g** of water. What happens to the temperature at the end?",
+    "caption": "The same heat for twice the water.",
+    "from": 100,
+    "to": 200,
+    "set": {
+      "cup": 1,
+      "mass": 4
+    }
+  },
+  "investigation": {
+    "question": "How cold can lemon juice get?",
+    "independent": "The mass of baking soda: 2, 4, 6, 8 and 10 g",
+    "dependent": "The fall of the temperature, in °C",
+    "controlled": [
+      "100 mL of water with 10 g of citric acid (nimbu phool) each time",
+      "The same foam cup, or a paper cup inside another one",
+      "Everything at room temperature before you start"
+    ],
+    "method": [
+      "Stir 10 g of citric acid into 100 mL of water in a tall cup. Dissolving it cools the water too, so wait until it is back at room temperature.",
+      "Write down the temperature.",
+      "Tip in 2 g of baking soda, all at once, and stir with the thermometer held gently.",
+      "Watch the reading, and write down the **lowest** temperature.",
+      "Wash the cup. Do the same with a new solution and 4, 6, 8 and 10 g."
+    ],
+    "safety": "Use a tall cup, because it foams. Citric acid stings in the eyes and in cuts. Don't drink the mixture. Use a kitchen thermometer, never a glass one with mercury in it. Leave the cup open.",
+    "columns": [
+      {
+        "name": "Baking soda",
+        "unit": "g"
+      },
+      {
+        "name": "Fall",
+        "unit": "°C"
+      }
+    ],
+    "analysis": "Is the reaction exothermic or endothermic? Plot the fall against the mass. How many joules does each gram take in? Use 4.2 J for each gram of water and each degree. Tables say about 370 J. Why is your value probably smaller?",
+    "sample": [
+      [
+        2,
+        1.6
+      ],
+      [
+        4,
+        3.3
+      ],
+      [
+        6,
+        4.9
+      ],
+      [
+        8,
+        6.5
+      ],
+      [
+        10,
+        8.0
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        184
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "swatch": [
+            44,
+            18,
+            62,
+            62
+          ],
+          "color": "#d6eafa"
+        },
+        {
+          "line": [
+            [
+              36,
+              140
+            ],
+            [
+              42,
+              16
+            ],
+            [
+              108,
+              16
+            ],
+            [
+              114,
+              140
+            ]
+          ],
+          "c": 4,
+          "w": 3.4
+        },
+        {
+          "circle": [
+            52,
+            30,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            60,
+            46,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            54,
+            62,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            66,
+            72,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            98,
+            34,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            102,
+            52,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            96,
+            68,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            62,
+            88,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            72,
+            94,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            96,
+            90,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "circle": [
+            88,
+            98,
+            3
+          ],
+          "c": 4,
+          "fill": false
+        },
+        {
+          "icon": "thermometer",
+          "at": [
+            80,
+            26
+          ],
+          "w": 22,
+          "c": 1
+        },
+        {
+          "text": "tall cup",
+          "at": [
+            76,
+            0
+          ],
+          "c": 4
+        },
+        {
+          "text": "100 mL water",
+          "at": [
+            128,
+            60
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "text": "+ 10 g citric acid",
+          "at": [
+            128,
+            42
+          ],
+          "c": 1,
+          "anchor": "start"
+        },
+        {
+          "box": [
+            230,
+            100,
+            64,
+            22
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "2 to 10 g",
+          "at": [
+            262,
+            106
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              228,
+              110
+            ],
+            [
+              128,
+              124
+            ]
+          ],
+          "c": 2,
+          "w": 2.6
+        },
+        {
+          "text": "baking soda",
+          "at": [
+            262,
+            132
+          ],
+          "c": 2
+        },
+        {
+          "text": "write down the lowest reading",
+          "at": [
+            236,
+            164
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A tall cup with 100 mL of water and 10 g of citric acid, with a thermometer in it. 2 to 10 g of baking soda are tipped in. The lowest reading is written down.",
+      "w": 360,
+      "h": 204
+    }
+  },
+  "vocabulary": [
+    [
+      "Exothermic",
+      "Gives out heat to the surroundings."
+    ],
+    [
+      "Endothermic",
+      "Takes in heat from the surroundings."
+    ],
+    [
+      "Energy diagram",
+      "A drawing of the energy of the substances while a reaction goes on."
+    ],
+    [
+      "Activation energy",
+      "The push of energy that starts a reaction."
+    ],
+    [
+      "Catalyst",
+      "A substance that makes a reaction easier and isn't used up."
+    ],
+    [
+      "Bond energy",
+      "The energy it takes to break a bond, and that comes out when it forms."
+    ],
+    [
+      "Surroundings",
+      "Everything around the reacting substances: water, cup, air, your hand."
+    ]
+  ],
+  "judge": {
+    "situation": "A candle has to be lit with a match. Is its burning exothermic or endothermic?",
+    "a": "Omar: “Endothermic. Without heat from the match nothing happens.”",
+    "b": "Tenzin: “Exothermic. The match is needed only for a second, and then the candle gives heat for hours.”",
+    "better": "b",
+    "why": "Tenzin is right. The match gives the activation energy to the first molecules of wax. From then on the flame pushes the next ones itself. An endothermic reaction is different: take the heat away, and it stops. That is how you can tell them apart. Limestone in a kiln stops breaking up as soon as the fire goes out.",
+    "misconception": "A reaction that needs a flame to start is endothermic."
+  },
+  "puzzle": {
+    "question": "Dynamite is a feared explosive. But a gram of it gives out only about 5 kJ. A gram of butter, eaten or burnt, gives 30 kJ, six times as much. Why don't we blast tunnels with butter? And why don't you explode after breakfast?",
+    "approach": "What matters for an explosion isn't how much energy, but how fast it comes out. Butter needs oxygen from the air, more than twice its own mass, and that has to find its way to it. So it burns slowly at its surface. In dynamite the oxygen is built into the molecule, right next to the carbon and hydrogen. Nothing has to come from outside, and the whole stick reacts in less than a thousandth of a second. The gases are hot and have no time to spread, and so the pressure tears the rock apart. In your body butter reacts over hours, step by step. The same idea is behind a sack of flour, which hardly burns, and flour dust in the air of a mill, which can explode: there every grain has oxygen all round it.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        172
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              16
+            ],
+            [
+              340,
+              16
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "line": [
+            [
+              44,
+              22
+            ],
+            [
+              44,
+              76
+            ]
+          ],
+          "c": 2,
+          "w": 12
+        },
+        {
+          "line": [
+            [
+              62,
+              22
+            ],
+            [
+              62,
+              76
+            ]
+          ],
+          "c": 2,
+          "w": 12
+        },
+        {
+          "line": [
+            [
+              80,
+              22
+            ],
+            [
+              80,
+              76
+            ]
+          ],
+          "c": 2,
+          "w": 12
+        },
+        {
+          "line": [
+            [
+              62,
+              80
+            ],
+            [
+              70,
+              100
+            ],
+            [
+              84,
+              104
+            ]
+          ],
+          "c": 4,
+          "w": 2.4
+        },
+        {
+          "text": "dynamite",
+          "at": [
+            62,
+            130
+          ],
+          "c": 2
+        },
+        {
+          "text": "5 kJ/g",
+          "at": [
+            62,
+            146
+          ],
+          "c": 2,
+          "big": 18
+        },
+        {
+          "area": [
+            [
+              214,
+              17
+            ],
+            [
+              214,
+              58
+            ],
+            [
+              300,
+              58
+            ],
+            [
+              300,
+              17
+            ]
+          ],
+          "color": "#f7e08a"
+        },
+        {
+          "line": [
+            [
+              214,
+              17
+            ],
+            [
+              214,
+              58
+            ],
+            [
+              300,
+              58
+            ],
+            [
+              300,
+              17
+            ],
+            [
+              214,
+              17
+            ]
+          ],
+          "c": 4,
+          "w": 2.4
+        },
+        {
+          "text": "butter",
+          "at": [
+            257,
+            130
+          ],
+          "c": 1
+        },
+        {
+          "text": "30 kJ/g",
+          "at": [
+            257,
+            146
+          ],
+          "c": 1,
+          "big": 18
+        },
+        {
+          "text": "blows up",
+          "at": [
+            62,
+            0
+          ],
+          "c": 2
+        },
+        {
+          "text": "doesn’t",
+          "at": [
+            257,
+            0
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "Three sticks of dynamite with 5 kilojoules in each gram, and a block of butter with 30. The dynamite blows up, the butter doesn’t.",
+      "w": 360,
+      "h": 192
+    }
+  },
+  "focus": "heat in reactions",
+  "talk": {
+    "ask": "Why does sherbet feel cold on the tongue, although nothing in it was in the fridge?",
+    "listen": "It fizzes, and that reaction takes in heat. It gets the heat from your tongue. Other reactions, such as burning, give heat out."
+  },
+  "toolkit": {
+    "skill": "Errors and uncertainty",
+    "text": "Heat leaks into a cold cup and out of a hot one, all the time. So the lowest reading isn't quite as low as it would be without the leak. This error always goes in the **same direction**, and repeating the measurement doesn't remove it. You can make it smaller: a foam cup, a lid, quick stirring. Or you can correct it: go on reading for some minutes, draw the line, and follow it back to the moment when you mixed."
+  }
+}
