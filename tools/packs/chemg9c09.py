@@ -3,7 +3,9 @@ conservation of mass). Two concepts: mass is conserved; constant proportions and
 Facts used: Lavoisier, 1770s-1789; Proust, 1799: copper carbonate made in the laboratory and from the ground have the same make-up;
 Dalton, 1808. Masses (rounded atomic masses): 8.4 g NaHCO3 + vinegar gives 4.4 g CO2; 5.6 g Fe + 2.4 g O2 = 8.0 g Fe2O3; 5.3 g Na2CO3
 + 6.0 g acetic acid = 2.2 g CO2 + 0.9 g H2O + 8.2 g sodium acetate (NCERT exercise). CO2 has 1.8 g/L at room temperature. A litre of
-petrol, 0.74 kg, burns to about 2.3 kg of CO2 (carbon 86%)."""
+petrol, 0.74 kg, burns to about 2.3 kg of CO2 (carbon 86%).
+Read against NCERT Class 9 (2026-27), chapter 9, on 28 December 2026. Cinnabar, HgS: 200.6 of 232.7, 86.2% mercury. A balloon that fills with 1 L of gas pushes
+aside 1 L of air, about 1.2 g, and is lifted by that much: a good balance shows it. 1.42 g Na2SO4 + 2.08 g BaCl2 = 2.33 g BaSO4 + 1.17 g NaCl."""
 from lib import *
 from draw import P, ar, big, box, circ, dot, gl, ic, ln, sw, tx, set_topics
 
@@ -36,16 +38,16 @@ C9 = pack2("C9", year="chem-g9", sim="vessel", covers=["chem.conservation", "che
   core="In a chemical reaction atoms are only rearranged: none is made and none is destroyed. So **mass is conserved**: everything that takes part weighs as much after the reaction as before. If an open vessel gets lighter, a gas has left; if it gets heavier, a gas has come in. And because atoms join in whole numbers, a compound always has its elements in the **same proportion by mass**, wherever it comes from.",
   chapter=[
     SEC("Nothing gets lost",
-        "Drop baking soda into vinegar, on a balance. It fizzes, and the reading falls. Has mass disappeared? Do it again in a closed bottle: it fizzes as before, and the reading stays exactly the same.\n\nIn the 1770s Antoine Lavoisier weighed everything, gases included, in sealed vessels. It was slow work with the finest balance in France. Again and again the mass before and after came out equal. This is the **law of conservation of mass**. A gas that escapes from an open vessel takes its mass with it, and oxygen that joins in from the air brings its own.",
+        "Drop baking soda into vinegar, on a balance. It fizzes, and the reading falls. Has mass disappeared? Do it again in a strong, closed vessel in a lab: it fizzes as before, and the reading stays exactly the same. (Never close a bottle on this at home: it can burst. Many books catch the gas in a balloon instead. That is safe, but the air lifts a full balloon a little, so a good balance reads slightly less, although nothing has left.)\n\nIn the 1770s Antoine Lavoisier weighed everything, gases included, in sealed vessels. It was slow work with the finest balance in France. Again and again the mass before and after came out equal. This is the **law of conservation of mass**. A gas that escapes from an open vessel takes its mass with it, and oxygen that joins in from the air brings its own.",
         figure=FLASKS),
     SEC("The same recipe everywhere",
-        "Water from a well, rain, melted snow, and water made in a laboratory from hydrogen and oxygen: each has 1 g of hydrogen for every 8 g of oxygen. Never 1 to 7, never 1 to 9. In 1799 Joseph Proust showed this for many substances. It is the **law of constant proportions**: a compound always has the same elements in the same ratio by mass.\n\nA **mixture** has no such rule. You can sweeten tea as much as you like. The fixed ratio is the mark of a compound.\n\nSo you can calculate. If a sample of water has 5 g of hydrogen, it has 40 g of oxygen, and there is no need to measure. Chemists also use the law the other way round: if two black powders have the same ratio of copper to oxygen, they may well be the same substance.",
+        "Water from a well, rain, melted snow, and water made in a laboratory from hydrogen and oxygen: each has 1 g of hydrogen for every 8 g of oxygen. Never 1 to 7, never 1 to 9. In 1799 Joseph Proust showed this for many substances. It is the **law of constant proportions**, or of definite proportions: a compound always has the same elements in the same ratio by mass.\n\nA **mixture** has no such rule. You can sweeten tea as much as you like. The fixed ratio is the mark of a compound. Cinnabar, the red mineral that old Indian texts call hingula, is 86% mercury and 14% sulfur in every mine on Earth.\n\nSo you can calculate. If a sample of water has 5 g of hydrogen, it has 40 g of oxygen, and there is no need to measure. Chemists also use the law the other way round: if two black powders have the same ratio of copper to oxygen, they may well be the same substance.",
         figure=RATIO),
     SEC("Too much of one",
         "What if you mix the elements in the wrong ratio? Then they join in the right one all the same, and the rest is left over. With 16 g of oxygen you can use just 2 g of hydrogen. A third gram finds no partner. So the amount of water depends on what runs out first.\n\nThe masses still add up. What was left over simply hasn't taken part.",
         explore=EXPLORE([("h", "Hydrogen", 0, 4, 0.5, 1, "g")], MIX, title="What runs out first?", text="There are always 16 g of oxygen. From where on does more hydrogen no longer give more water?")),
     SEC("Dalton's explanation",
-        "In 1808 John Dalton, a teacher in Manchester, explained both laws with one idea. All matter is made of **atoms**. The atoms of one element are alike, and have the same mass. In a compound, atoms join in small whole numbers. And in a reaction they are neither made nor destroyed, only rearranged.\n\nThen mass has to be conserved, because the atoms stay the same. And the proportions have to be constant, because every molecule of water has the same atoms. Later we learned that atoms can be split, and that isotopes differ in mass. But for chemistry Dalton's picture still holds.",
+        "In 1808 John Dalton, a teacher in Manchester, explained both laws with one idea. All matter is made of **atoms**, which can't be divided. The atoms of one element are alike, and have the same mass; those of another element are different. In a compound, atoms join in small whole numbers. And in a reaction they are neither made nor destroyed, only rearranged.\n\nThen mass has to be conserved, because the atoms stay the same. And the proportions have to be constant, because every molecule of water has the same atoms. Later we learned that atoms can be split, and that isotopes differ in mass. But for chemistry Dalton's picture still holds.",
         figure=ATOMS)],
   points=["Mass is conserved: everything before = everything after, gases included.",
           "Open vessel lighter: a gas has left. Heavier: a gas, usually oxygen, has come in.",
@@ -90,9 +92,9 @@ C9 = pack2("C9", year="chem-g9", sim="vessel", covers=["chem.conservation", "che
       [("less, because it has given off light", "Light has no mass that a balance could notice."), ("more, because new substances have formed", "They formed from what was already inside."), ("*exactly as much as before", "Yes: nothing got in or out."), ("less, because the reaction has used something up", "What is used up has turned into something else, inside the stick.")],
       ["Could any substance leave the stick?", "No: it is sealed.", "What does that mean for the mass?", "It stays the same."],
       "It is closed, so its mass doesn't change.")),
-    D(1, F(N(2, "o2", "The table shows the masses in a reaction, in a closed vessel. How many grams of substance C are there at the end?", 6.6, "g", "3.0+8.0-4.4",
-      ["Add up the start.", "$3.0 + 8.0 + 0 = 11.0$ g.", "The end must also give 11.0 g.", "$11.0 - 4.4 = 6.6$ g."],
-      "$11.0 - 4.4 = 6.6$ g.", tol=0.005)), table=TABLE(["Substance", ["Start", "g"], ["End", "g"]], [["A", "3.0", "0"], ["B", "8.0", "4.4"], ["C", "0", "?"]])),
+    D(1, F(N(2, "o2", "A teacher pours together two clear solutions, of sodium sulfate and of barium chloride. A white solid, barium sulfate, appears at once and sinks. No gas forms, so the glass may stay open. How many grams of sodium chloride are in it at the end?", 1.17, "g", "1.42+2.08-2.33",
+      ["Add up the start.", "$1.42 + 2.08 = 3.50$ g.", "The end must also give 3.50 g.", "$3.50 - 2.33 = 1.17$ g."],
+      "$3.50 - 2.33 = 1.17$ g. A solid that forms in a solution like this is called a precipitate.", tol=0.005)), table=TABLE(["Substance", ["Start", "g"], ["End", "g"]], [["sodium sulfate", "1.42", "0"], ["barium chloride", "2.08", "0"], ["barium sulfate", "0", "2.33"], ["sodium chloride", "0", "?"]])),
     D(1, S(2, "o1", "Meena burns steel wool on an open balance. The reading goes up. Which line of her notes is wrong?",
       ["The iron joins with oxygen from the air.", "The new substance contains both iron and oxygen.", "So the reaction has made new mass.", "In a closed jar the reading would have stayed the same."], 2,
       "No mass was made. The oxygen had its mass before, but it was in the air and not on the balance.",
@@ -214,7 +216,7 @@ C9 = pack2("C9", year="chem-g9", sim="vessel", covers=["chem.conservation", "che
       "Do your points lie on a straight line through zero? What does that say about the proportions? Some of the gas stays dissolved in the vinegar, and some lies in the bowl, because it is heavier than air. Which way does that push your results?"),
   sample=[[4, 1.9], [8, 4.1], [12, 6.0], [16, 8.3], [20, 10.2]],
   vocab=[("Conservation of mass", "The total mass doesn't change in a reaction."), ("Closed vessel", "One that no substance can get into or out of."), ("Reactants and products", "What you start with, and what you get."),
-         ("Constant proportions", "A compound has its elements in one fixed ratio by mass."), ("Compound", "A substance made of two or more elements that are joined."), ("Rearranged", "Put together in a new way, without adding or losing any.")],
+         ("Constant proportions", "A compound has its elements in one fixed ratio by mass."), ("Compound", "A substance made of two or more elements that are joined."), ("Precipitate", "A solid that forms when two solutions react, and makes them cloudy."), ("Rearranged", "Put together in a new way, without adding or losing any.")],
   judge=J("20 g of hydrogen and 200 g of oxygen are made to react. How much water forms?",
       "Joseph: “220 g. Mass is conserved, so I add the two.”",
       "Amina: “180 g. The hydrogen can use only 160 g of the oxygen.”",

@@ -2,7 +2,8 @@
 composition; IGCSE 3.2). Two concepts: adding up the masses in a formula; the share of each element in the mass.
 Atomic masses in u, rounded: H 1, C 12, N 14, O 16, F 19, Na 23, Mg 24, Al 27, P 31, S 32, Cl 35.5, K 39, Ca 40, Fe 56, Cu 63.5.
 Facts used: urea CO(NH2)2 60 u, 46.7% nitrogen; sacks are marked N 46; washing soda crystals Na2CO3.10H2O (286 u) dry in warm air to
-Na2CO3.H2O (124 u), so 43% is left; they melt in their own water above about 32 °C; exact masses N2 28.006, CO 27.995, C2H4 28.031."""
+Na2CO3.H2O (124 u), so 43% is left; they melt in their own water above about 32 °C; exact masses N2 28.006, CO 27.995, C2H4 28.031.
+Read against NCERT Class 9 (2026-27), chapter 9, on 28 December 2026."""
 from lib import *
 from draw import P, ar, big, box, circ, dot, gl, ic, ln, sw, tx, set_topics
 
@@ -38,7 +39,7 @@ C13 = pack2("C13", year="chem-g9", sim="fmass", covers=["chem.molecular-mass", "
   core="Atoms are weighed in **u**, one twelfth of the mass of a carbon-12 atom. The **molecular mass** is the sum of the masses of all atoms in a molecule. For ionic compounds the same sum is called the **formula unit mass**, because there are no molecules. Divide the mass of one element by the whole sum, and you get its **share by mass**. The share depends on two things: how many atoms of the element there are, and how heavy each of them is.",
   chapter=[
     SEC("A small unit for small things",
-        "A hydrogen atom has a mass of $1.7 \\times 10^{-24}$ g. Nobody wants to add up such numbers. So chemists use a unit that fits: the **unified mass**, u. It is 1/12 of the mass of a carbon-12 atom. In this unit hydrogen has 1, carbon 12, oxygen 16. You don't have to learn them. They stand in every periodic table, and most are close to whole numbers. Chlorine, with its two isotopes, has 35.5.\n\nWhy carbon-12, and not hydrogen? It is common, solid, and easy to weigh against others. So all countries agreed on it in 1961. Before that chemists and physicists had used two slightly different units, and got into each other's way.",
+        "A hydrogen atom has a mass of $1.7 \\times 10^{-24}$ g. Nobody wants to add up such numbers. So chemists use a unit that fits: the **unified mass**, u. (Older books write amu, atomic mass unit.) It is 1/12 of the mass of a carbon-12 atom. In this unit hydrogen has 1, carbon 12, oxygen 16. You don't have to learn them. They stand in every periodic table, and most are close to whole numbers. Chlorine, with its two isotopes, has 35.5.\n\nWhy carbon-12, and not hydrogen? It is common, solid, and easy to weigh against others. So all countries agreed on it in 1961. Before that chemists and physicists had used two slightly different units, and got into each other's way.",
         figure=SCALEB),
     SEC("Add up the atoms",
         "A molecule weighs as much as its atoms together. Water, H₂O: $2 \\times 1 + 16 = 18$ u. Sulfuric acid, H₂SO₄: $2 \\times 1 + 32 + 4 \\times 16 = 98$ u. This is the **molecular mass**. Do it in three steps: count each kind of atom, multiply by its mass, add.\n\nA long formula often names an element twice. In CH₃COOH there are two carbon atoms, two oxygen atoms and four hydrogen atoms. So collect first, and then multiply.",

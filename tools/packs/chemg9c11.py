@@ -2,7 +2,8 @@
 Two concepts: how ions form; ionic crystals and their properties, compared with molecular substances.
 Facts used: NaCl melts at 801 °C, KCl 770, CaCl2 772, MgO 2852, sugar chars near 186; in NaCl every ion has six neighbours of the other
 kind; a grain of salt 0.3 mm wide weighs about 0.06 mg and holds about 6 x 10^17 of each ion; distance between Na+ and Cl- 0.28 nm;
-100 g of water dissolves 36 g of NaCl. The home experiment uses baking soda, not table salt, which would give off a little chlorine."""
+100 g of water dissolves 36 g of NaCl. The home experiment uses baking soda, not table salt, which would give off a little chlorine.
+Read against NCERT Class 9 (2026-27), chapter 9, on 28 December 2026."""
 from lib import *
 from draw import P, ar, big, box, circ, dot, gl, ic, ln, shells, sw, tx, set_topics
 
@@ -19,6 +20,16 @@ LATT = P(176, [*lattice(30, 40, 6, 5, 27), circ(200, 128, 9, 2), tx('Na⁺', 216
 FREE = P(186, [ln([[14, 150], [14, 26], [154, 26], [154, 150]], 4, 3), *lattice(44, 42, 4, 3, 26, 8, 12, 12), tx('dry: held in place', 84, 4, 2),
                sw(188, 28, 138, 104, '#cfe6f7'), ln([[186, 150], [186, 26], [328, 26], [328, 150]], 4, 3), *[z for i, (x, y) in enumerate(((210, 48), (246, 108), (290, 58), (222, 88), (262, 68), (304, 104))) for z in ((circ(x, y, 8, 2), tx('+', x, y - 4, s=12)) if i % 2 == 0 else (circ(x, y, 12, 1), tx('−', x, y - 4, s=12)))], tx('in water: free', 257, 4, 3), tx('water', 306, 38, 1)],
          "On the left a dry crystal in a dish: the ions sit in rows and can't move. On the right the same ions spread out in water, free to move.")
+def where_():
+    rows = [('common salt', 'ions', 1, 0, 1), ('copper sulfate', 'ions', 1, 0, 1), ('sugar', 'molecules', 1, 0, 0), ('camphor', 'molecules', 0, 1, None), ('naphthalene', 'molecules', 0, 1, None)]
+    out = [tx('dissolves in', 208, 158, 4), tx('water', 180, 138, 1), tx('kerosene', 239, 138, 3), tx('current in', 314, 158, 4), tx('the solution', 314, 138, 4), ln([[4, 130], [350, 130]], 4, 2)]
+    for i, (a, b, w, k, c) in enumerate(rows):
+        y = 112 - 26 * i
+        out += [tx(a, 6, y, 2 if b == 'ions' else None, 'start'), tx(b, 98, y, 4, 'start')]
+        for v, x in ((w, 180), (k, 239), (c, 314)): out += [tx('–' if v is None else 'yes' if v else 'no', x, y, 3 if v else 4)]
+        out += [ln([[4, y - 9], [350, y - 9]], 4, .8)]
+    return P(176, out, "A table of five solids. Common salt and copper sulfate, made of ions, dissolve in water and not in kerosene, and their solutions conduct. Sugar, made of molecules, dissolves in water, and the solution doesn't conduct. Camphor and naphthalene, made of molecules, dissolve in kerosene and not in water.", W=352)
+WHERE = where_()
 CHART = DIAG([-1.6, -2.2, 13.4, 9], [dict(line=[[0, 0], [12, 0]], c=4, w=2), dict(box=[1, 0, 2.6, "=m"], c=2, fill=True), dict(box=[6.6, 0, 2.6, "=x"], c=1, fill=True), dict(line=[[1, "=m"], [3.6, "=m"]], c=2, w=1), dict(text="{m} metal ions", at=[2.3, -0.9], c=2), dict(text="{x} non-metal ions", at=[8.4, -0.9], c=1), dict(text="{m}×{a} plus, {x}×{b} minus: together {m*a-x*b}", at=[-0.8, 8], anchor="start", c=3)],
     "Two bars for the numbers of metal ions and non-metal ions, with the sum of their charges above.", w=350, h=210, stretch=True)
 
@@ -42,12 +53,15 @@ C11 = pack2("C11", year="chem-g9", sim="saltcell", covers=["chem.ions", "chem.io
         explore=EXPLORE([("m", "Metal ions", 1, 4, 1, 1, ""), ("a", "Charge of each metal ion", 1, 3, 1, 2, ""), ("x", "Non-metal ions", 1, 6, 1, 1, ""), ("b", "Charge of each non-metal ion", 1, 3, 1, 1, "")], CHART, title="Make the charge zero", text="Set the charges first, then the numbers. What do you need for aluminium, 3+, with oxygen, 2−?")),
     SEC("Hard, brittle, and hot to melt",
         "To melt salt you have to pull charges apart, and that takes 801 °C. Magnesium oxide, whose ions have two charges each, melts only at 2852 °C, and lines the inside of furnaces. Salt is hard too. But hit it, and it splits. If one layer slips by one place, plus comes to stand beside plus, and the layers push each other apart.\n\nAnd a current? Something charged has to move. In a dry crystal the ions are held fast, so it doesn't conduct. In water, or melted, they are **free**, and salt conducts well. Sugar is made of molecules without a charge. It dissolves just as easily, and never conducts.",
-        figure=FREE)],
+        figure=FREE),
+    SEC("In water or in kerosene?",
+        "Water pulls ions apart, so many ionic substances dissolve in it. In kerosene or petrol they don't. With molecules it is often the other way round: camphor and naphthalene dissolve in kerosene, and hardly at all in water. Sugar, which prefers water, is an exception. So a chemist with an unknown solid tries both liquids, and then tests the solution for a current.",
+        figure=WHERE)],
   points=["Metals lose their outer electrons: positive ions. Non-metals fill their shell: negative ions, ending in -ide.",
           "The ions join in the smallest numbers whose charges cancel.",
           "Ionic bond: the attraction between opposite charges, in all directions. The result is a lattice, not molecules.",
           "Hard, brittle, high melting points; many dissolve in water.",
-          "They conduct when melted or dissolved, never as a dry solid."],
+          "They conduct when melted or dissolved, never as a dry solid. They don't dissolve in kerosene."],
   eqs=[("\\text{charge} = \\text{protons} - \\text{electrons}", "Na⁺ has 11 protons and 10 electrons: 1+. Cl⁻ has 17 and 18: 1−.")],
   mis=[(MOLE, "Every sodium ion has six chloride ions round it, and is attracted by all of them equally. There are no pairs, and no molecules, in the crystal."),
        (SOLID, "The charges are there, but they can't move. A current is moving charge. Melt the salt or dissolve it, and it conducts."),
@@ -166,8 +180,8 @@ C11 = pack2("C11", year="chem-g9", sim="saltcell", covers=["chem.ions", "chem.io
       ["What does he want to compare?", "Salt and sugar.", "What else is different?", "The temperature of the water. Change one thing only."],
       "Only the substance may differ. The temperature has to be the same.")),
     D(4, F(N(2, "o3", "The table shows five substances. How many of them are ionic?", 2, "", "2",
-      ["Look for a high melting point.", "And for a current when it is melted.", "Q and T have both.", "R melts high too, but never conducts: that is quartz."],
-      "Q and T: 2.", tol=0.001)), table=TABLE(["", ["Melts at", "°C"], "Conducts when melted"], [["P", "−7", "no"], ["Q", "714", "yes"], ["R", "1710", "no"], ["S", "122", "no"], ["T", "2072", "yes"]])),
+      ["Look for a high melting point. Ionic substances don't dissolve in kerosene either.", "And for a current when it is melted.", "Q and T have both.", "R melts high too, but never conducts: that is quartz."],
+      "Q and T: 2.", tol=0.001)), table=TABLE(["", ["Melts at", "°C"], "Dissolves in", "Conducts when melted"], [["P", "80", "kerosene", "no"], ["Q", "714", "water", "yes"], ["R", "1710", "neither", "no"], ["S", "186", "water", "no"], ["T", "2072", "neither", "yes"]])),
     D(4, X(2, "o4", "You have two white powders, salt and sugar, and you may not taste them. Describe a test that tells them apart, and what you expect.",
       "I dissolve a spoon of each in the same amount of pure water. Then I dip two wires from a battery and a small lamp or a meter into each solution. In the salt solution there are free ions, so a current flows. In the sugar solution there are only molecules without a charge, so no current flows. I could also heat a little of each: sugar melts and turns brown, and salt doesn't change on a kitchen stove.",
       ["Treats both the same way, with the same amount of water.", "Describes a circuit, or heating.", "Says what happens with salt, and why.", "Says what happens with sugar, and why."],

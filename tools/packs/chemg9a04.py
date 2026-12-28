@@ -1,7 +1,8 @@
 """Grade 9 Chemistry, A4 Lewis structures and the octet rule (CBSE Science Advanced Ch 7; ICSE and Cambridge have it later).
 Two concepts: drawing Lewis structures step by step; the octet rule and its exceptions. Formal charge and resonance are left to Class 11.
 Facts used: Gilbert Lewis, 1916; Neil Bartlett, 23 March 1962, xenon and platinum hexafluoride; BeF2 as a single molecule only in the
-hot gas; NO has 11 and NO2 17 outer electrons; brown NO2 pairs up to colourless N2O4 when it is cooled; angle in methane 109.5 degrees."""
+hot gas; NO has 11 and NO2 17 outer electrons; brown NO2 pairs up to colourless N2O4 when it is cooled; angle in methane 109.5 degrees.
+Read against CBSE's Science at Advanced Level (2026-27), chapter 7, on 28 December 2026."""
 import math
 from lib import *
 from draw import P, ar, big, box, circ, dot, dots, gl, ic, ln, sw, tx, set_topics
@@ -38,10 +39,10 @@ A4 = pack2("A4", year="chem-g9", sim="octet", covers=["chem.lewis", "chem.octet"
     SEC("When it isn't enough",
         "Count the middle atom. If it has fewer than eight, let a neighbour share one of its lone pairs. That makes a double bond, and if you do it twice, a triple bond. No electron is added. A pair that belonged to one atom now counts for two.\n\nA quick test at the end: the total must be the number from step 1. Many wrong structures look fine, and have two electrons too many."),
     SEC("The rule of eight",
-        "Lewis had noticed that in nearly every molecule he knew, each atom has eight electrons round it. How many are there when an atom with v outer electrons shares pairs with its neighbours? It keeps its own, and gets one from each bond.",
+        "Lewis had noticed that in nearly every molecule he knew, each atom has eight electrons round it. (Hydrogen is full with two, a **duplet**, like helium.) How many are there when an atom with v outer electrons shares pairs with its neighbours? It keeps its own, and gets one from each bond.",
         explore=EXPLORE([("v", "Outer electrons of the middle atom", 2, 8, 1, 6, ""), ("n", "Single bonds", 1, 6, 1, 2, "")], BAR, title="How many round the middle atom?", text="Which numbers of bonds give exactly eight? Then try boron with 3 outer electrons and 3 bonds, and sulfur with 6 and 6.")),
     SEC("Fewer, more, or an odd one",
-        "**Fewer than eight.** Beryllium and boron bring so few electrons that they stay below. In BF₃ boron has only six.\n\n**More than eight.** From the third row of the periodic table on, atoms are larger, and their outer shell has room for more. Phosphorus has ten in PCl₅, sulfur twelve in SF₆, and xenon ten in XeF₂. Atoms of the second row never do this: their shell holds eight and not one more.",
+        "**Fewer than eight.** Lithium, beryllium and boron bring only one, two or three electrons, so they end with two, four or six. In BF₃ boron has only six.\n\n**More than eight.** From the third row of the periodic table on, atoms are larger, and their outer shell has room for more. Phosphorus has ten in PCl₅, sulfur twelve in SF₆, and xenon ten in XeF₂. Atoms of the second row never do this: their shell holds eight and not one more.",
         figure=THREE, after="**An odd number.** NO has 11 outer electrons, and NO₂ has 17. Pairs alone can't do it, so one electron stays single. Such molecules react easily, because the single electron looks for a partner."),
     SEC("A guide, not a law",
         "The rule tells you quickly what to expect of carbon, nitrogen, oxygen and fluorine, and nearly all of living nature is made of these and hydrogen. For other atoms it is only a first guess. In science a rule that comes from examples lasts until somebody finds one that doesn't fit.",
@@ -213,7 +214,7 @@ A4 = pack2("A4", year="chem-g9", sim="octet", covers=["chem.lewis", "chem.octet"
       [("Pair", ""), ("Angle", "°")],
       "Electron pairs push each other away, just as the balloons do. So four pairs don't lie flat like a cross, with 90°, but point to the corners of a pyramid. Compare your average with 109.5°, the angle in methane. How precise were your readings, and how accurate was the average?"),
   sample=[[1, 104], [2, 113], [3, 110], [4, 107], [5, 113]],
-  vocab=[("Lewis symbol", "The symbol of an atom with a dot for each outer electron."), ("Lewis structure", "A drawing of a molecule with its shared pairs and lone pairs."), ("Octet rule", "Atoms tend to end up with eight outer electrons round them."),
+  vocab=[("Lewis symbol", "The symbol of an atom with a dot for each outer electron."), ("Lewis structure", "A drawing of a molecule with its shared pairs and lone pairs."), ("Octet rule", "Atoms tend to end up with eight outer electrons round them. For hydrogen two are enough: a duplet."), ("Bonding and non-bonding electrons", "Those of the shared pairs, and those of the lone pairs."),
          ("Exception", "A case that doesn't follow a rule."), ("Single electron", "One that has no partner. It makes a molecule react easily."), ("Middle atom", "The atom that the others are joined to.")],
   judge=J("A website offers xenon difluoride, XeF₂, as a white crystal.",
       "Sofia: “That must be a trick. Xenon has a full shell, and with two bonds it would have ten electrons round it.”",

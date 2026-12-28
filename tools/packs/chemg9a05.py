@@ -2,7 +2,8 @@
 Two concepts: ions in a sea of electrons; why metals conduct, bend and shine.
 Facts used: melting points Hg -39, Na 98, Al 660, Cu 1085, Fe 1538, W 3422 °C; conductivity compared with copper = 100: silver 106,
 gold 70, aluminium 61, iron 17; copper resists 0.39% more for each degree; 1 g of gold can be beaten to about 1 m2 (52 nm, some 180
-atoms); kitchen foil is about 16 micrometres thick; aluminium has 2.70 g/cm3 and atoms 0.286 nm apart; steel has 0.1 to 1% carbon."""
+atoms); kitchen foil is about 16 micrometres thick; aluminium has 2.70 g/cm3 and atoms 0.286 nm apart; steel has 0.1 to 1% carbon.
+Read against CBSE's Science at Advanced Level (2026-27), chapter 7, on 28 December 2026."""
 import math
 from lib import *
 from draw import P, ar, big, box, circ, dot, dots, gl, ic, ln, sw, tx, set_topics
@@ -34,7 +35,7 @@ A5 = pack2("A5", year="chem-g9", sim="metal", covers=["chem.metallic", "chem.met
   core="In a metal each atom gives up its outer electrons. What remains is a regular lattice of **positive ions** in a **sea of free electrons**. The attraction between the two is the **metallic bond**. Because the electrons are free, metals conduct electricity and heat. Because the sea holds the ions in any position, layers can slide, and metals can be hammered and drawn. In a hot metal the ions shake more and get in the way of the electrons, so it conducts less well.",
   chapter=[
     SEC("Too few to share",
-        "Copper is all copper. There is no non-metal about to take its electrons, as in salt. Can the atoms share pairs, as in Cl₂? For that a copper atom has far too few outer electrons, just one, and up to twelve neighbours.\n\nSo metal atoms do something else. They let go of their outer electrons altogether. These no longer belong to one atom or one pair. They move freely through the whole piece, and we call them **free** electrons, or an electron **sea**. The atoms that gave them are now positive ions, in neat rows. The ions push each other away, but the negative sea between them pulls them all together. That is the **metallic bond**.\n\nThe whole piece has no charge, because nobody has left: there are as many electrons as before.",
+        "Copper is all copper. There is no non-metal about to take its electrons, as in salt. Can the atoms share pairs, as in Cl₂? For that a copper atom has far too few outer electrons, just one, and up to twelve neighbours.\n\nSo metal atoms do something else. They let go of their outer electrons altogether. These no longer belong to one atom or one pair. They move freely through the whole piece, and we call them **free** electrons, or an electron **sea**. The atoms that gave them are now positive ions, in neat rows. The ions push each other away, but the negative sea between them pulls them all together. That is the **metallic bond**, and this picture of it is the **electron sea model**. The bond is **non-directional**: an ion is held equally from all sides, and not towards one partner.\n\nThe whole piece has no charge, because nobody has left: there are as many electrons as before.",
         figure=SEA),
     SEC("Why metals conduct",
         "Connect a battery, and all the free electrons drift towards the plus pole. That is the current in a wire. The ions stay where they are, so a wire isn't used up. Heat travels in the same way. Fast electrons from the hot end run into slower ones and pass the energy on.\n\nIn a hot wire the ions shake more. The electrons bump into them more often, and the current falls.",

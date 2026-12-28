@@ -3,7 +3,8 @@ Three concepts: reading a formula and counting its atoms; ions whose charges can
 C11 (ions) comes just before it on the path, so the lesson opens with only a short reminder about ions.
 Facts used: the ions and names are those of the NCERT table (iron(II) = ferrous, iron(III) = ferric, copper(I) = cuprous, copper(II) =
 cupric); potash alum is KAl(SO4)2·12H2O; DAP fertiliser is (NH4)2HPO4; Dalton wrote water as one atom of hydrogen and one of oxygen
-(1808), before the masses were well known; bone mineral is Ca5(PO4)3OH."""
+(1808), before the masses were well known; bone mineral is Ca5(PO4)3OH.
+Read against NCERT Class 9 (2026-27), chapter 9, on 28 December 2026."""
 from lib import *
 from draw import P, ar, big, box, circ, dot, gl, ic, ln, sw, tx, set_topics
 
@@ -24,7 +25,7 @@ ANATOMY = P(150, [big('Ca(NO₃)₂', 170, 104, 34), ln([[122, 96], [92, 74]], 2
             "The formula of calcium nitrate, Ca(NO3)2, with its parts named. No number after Ca means one calcium. The 3 counts the oxygen atoms in each bracket, and the 2 counts the brackets. In all there are 1 calcium, 2 nitrogen and 6 oxygen atoms.")
 BLOCKS = P(134, [*row(20, 70, 2, 3, 'Al³⁺', True), *row(20, 20, 3, 2, 'O²⁻', False), ln([[153, 14], [153, 112]], 3, 2, dash=True), tx('2 × 3 = 6 positive', 166, 84, 2, 'start'), tx('3 × 2 = 6 negative', 166, 32, 1, 'start'), tx('total: 0', 166, 58, 3, 'start'), big('Al₂O₃', 304, 56, 20)],
            "Two rows of blocks of the same length. Above, two aluminium ions with three positive charges each. Below, three oxide ions with two negative charges each. Six and six cancel, so the formula is Al2O3.")
-PLUS_ = [('1+', ['Na⁺ sodium', 'K⁺ potassium', 'Ag⁺ silver', 'NH₄⁺ ammonium']), ('2+', ['Mg²⁺ magnesium', 'Ca²⁺ calcium', 'Zn²⁺ zinc', 'Cu²⁺ copper(II)', 'Fe²⁺ iron(II)']), ('3+', ['Al³⁺ aluminium', 'Fe³⁺ iron(III)'])]
+PLUS_ = [('1+', ['Li⁺ lithium', 'Na⁺ sodium', 'K⁺ potassium', 'Ag⁺ silver', 'NH₄⁺ ammonium']), ('2+', ['Mg²⁺ magnesium', 'Ca²⁺ calcium', 'Ba²⁺ barium', 'Zn²⁺ zinc', 'Cu²⁺ copper(II)', 'Fe²⁺ iron(II)']), ('3+', ['Al³⁺ aluminium', 'Fe³⁺ iron(III)'])]
 MINUS_ = [('1−', ['F⁻ fluoride', 'Cl⁻ chloride', 'Br⁻ bromide', 'I⁻ iodide', 'OH⁻ hydroxide', 'NO₃⁻ nitrate', 'HCO₃⁻ hydrogen-', '           carbonate']), ('2−', ['O²⁻ oxide', 'S²⁻ sulfide', 'CO₃²⁻ carbonate', 'SO₄²⁻ sulfate']), ('3−', ['PO₄³⁻ phosphate'])]
 def ions(x, groups, c, gap):
     out, y = [], 216
@@ -33,8 +34,8 @@ def ions(x, groups, c, gap):
         for t in names: out.append(tx(t.strip(), x + (62 if t[0] == ' ' else 28), y, None, 'start')); y -= 16
         y -= gap
     return out
-IONS = P(268, [box(0, 0, 340, 262, 4, False), ln([[0, 236], [340, 236]], 4, 1.5), ln([[170, 0], [170, 262]], 4, 1.5), tx('positive ions', 85, 244, 2), tx('negative ions', 255, 244, 1), *ions(8, PLUS_, 2, 14), *ions(178, MINUS_, 1, 6)],
-         "A table of common ions. One positive: sodium, potassium, silver, ammonium. Two positive: magnesium, calcium, zinc, copper(II), iron(II). Three positive: aluminium, iron(III). One negative: fluoride, chloride, bromide, iodide, hydroxide, nitrate, hydrogencarbonate. Two negative: oxide, sulfide, carbonate, sulfate. Three negative: phosphate.")
+IONS = P(268, [box(0, 0, 340, 262, 4, False), ln([[0, 236], [340, 236]], 4, 1.5), ln([[170, 0], [170, 262]], 4, 1.5), tx('positive ions', 85, 244, 2), tx('negative ions', 255, 244, 1), *ions(8, PLUS_, 2, 6), *ions(178, MINUS_, 1, 6)],
+         "A table of common ions. One positive: lithium, sodium, potassium, silver, ammonium. Two positive: magnesium, calcium, barium, zinc, copper(II), iron(II). Three positive: aluminium, iron(III). One negative: fluoride, chloride, bromide, iodide, hydroxide, nitrate, hydrogencarbonate. Two negative: oxide, sulfide, carbonate, sulfate. Three negative: phosphate.")
 CROSSING = P(136, [big('Al³⁺', 60, 104, 22), big('SO₄²⁻', 164, 104, 22), ar(78, 98, 146, 52, 2, 2.2), ar(146, 98, 78, 52, 1, 2.2), big('Al', 52, 36, 22), big('2', 70, 30, 16, 1), big('(SO₄)', 160, 36, 22), big('3', 196, 30, 16, 2),
                    tx('3 goes to the sulfate,', 336, 100, 2, 'end'), tx('2 to the aluminium', 336, 82, 1, 'end'), big('Al₂(SO₄)₃', 280, 36, 20, 3), tx('swap the numbers, leave out the signs', 170, 2, 4)],
              "Al3+ and SO4 2-, with two arrows that cross. The 3 of aluminium goes to the sulfate and the 2 of sulfate to the aluminium, which gives Al2(SO4)3.")
@@ -136,9 +137,9 @@ C12 = pack2("C12", year="chem-g9", sim="formula", covers=["chem.formulae", "chem
       ["Start with one group: SO₄ has 4.", "One formula unit has three groups: 12.", "Five formula units have five times as many.", "$5 \\times 12 = 60$."],
       "$5 \\times 3 \\times 4 = 60$."), ch=True),
     # ---- Day 2: from ions to formulae, and names ----
-    D(2, FORMULA(1, "o2", "Write the formula of **sodium oxide**. Its ions are Na⁺ and O²⁻.", "Na2O",
-      ["The oxide ion has two negative charges.", "How many Na⁺ cancel them?", "Two.", "Na₂O."],
-      "Two Na⁺ cancel one O²⁻: Na₂O.")),
+    D(2, FORMULA(1, "o2", "Write the formula of **lithium nitride**. Its ions are Li⁺ and N³⁻.", "Li3N",
+      ["The nitride ion has three negative charges.", "How many Li⁺ cancel them?", "Three.", "Li₃N."],
+      "Three Li⁺ cancel one N³⁻: Li₃N.")),
     D(2, FORMULA(2, "o2", "Write the formula of **zinc nitrate**. Its ions are Zn²⁺ and NO₃⁻.", "Zn(NO3)2",
       ["Zinc has two positive charges, nitrate one negative.", "So you need two nitrate ions.", "Two of a group: use a bracket.", "Zn(NO₃)₂."],
       "One Zn²⁺ needs two NO₃⁻, in a bracket: Zn(NO₃)₂.")),
