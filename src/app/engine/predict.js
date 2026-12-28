@@ -1,4 +1,4 @@
-// Locked-in predictions for the 107 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 113 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
@@ -7,6 +7,7 @@ import { trueOf, reading, misread, farthest, patches, rfs, headT, purity, lastOu
 import { spotAt, raySpeed, massNumber, netCharge, zValency, zOuter, jumpNm, jumpE, seenLines, averageMass } from './chem3.js';
 import { fillShells } from './shells.js';
 import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, moved, roundCentre, wireI } from './chem4.js';
+import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, rise, swapped, wrong } from './chem5.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
 // Two forces A and B at an angle: the size of their resultant.
@@ -64,6 +65,12 @@ export const MODELS = {
   transfer: { control: 'metal', output: 'Electrons that change hands', unit: '', f: moved },
   fmass: { control: 'o', output: 'Mass of the molecule', unit: 'u', f: fmassOf },
   metal: { control: 'temp', output: 'Current in the wire', unit: 'A', f: wireI },
+  balancer: { control: 'a', output: 'Atoms too many or too few', unit: '', f: wrong },
+  partners: { control: 'done', output: 'Separate pieces in the flask', unit: '', f: pieces },
+  cupheat: { control: 'mass', output: 'Temperature at the end', unit: '°C', f: endT },
+  ptable: { control: 'z', output: 'Radius of the atom', unit: 'pm', f: radius },
+  family: { control: 'member', output: 'Melting point', unit: '°C', f: meltsAt },
+  redox: { control: 'time', output: 'New metal on the strip', unit: 'mg', f: newMg },
   tablet: { control: 'temp', output: 'Average time until the tablet has dissolved', unit: 's', f: meanTime },
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
   graphs: { control: 'a', output: 'Displacement of the cart after 4 s', unit: 'm', f: sEnd },
@@ -182,6 +189,10 @@ export const OUTPUTS = {
   tube: { speed: O('speed of the rays', 'km/s', p => raySpeed(p) / 1000) },
   atom: { charge: O('charge of the atom', '', netCharge), shells: O('number of shells with electrons', '', p => fillShells(Math.round(p.electrons)).length) },
   shells: { outer: O('electrons in the outer shell', '', zOuter) },
+  cupheat: { rise: O('change of the temperature', '°C', rise), heat: O('heat that is given out', 'kJ', heatOut) },
+  ptable: { outer: O('number of outer electrons', '', p => outer(Math.round(p.z))) },
+  family: { boil: O('boiling point', '°C', boilsAt) },
+  redox: { lost: O('mass that the strip has lost', 'mg', lostMg), electrons: O('electrons that have changed hands', 'mmol', swapped) },
   fmass: { share: O('share of carbon in the mass', '%', carbonShare) },
   jumps: { energy: O('energy of the jump', 'eV', jumpE) },
   column: { gap: O('clear solvent between green and yellow', 'mL', p => Math.max(0, gapOf(p))) },
