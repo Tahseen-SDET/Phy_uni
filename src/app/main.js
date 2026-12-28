@@ -2,7 +2,7 @@
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
 import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templatesReady, ensureTemplates, visibleIndexed, unwrittenSlot } from './core/content.js';
 import * as store from './core/store.js';
-import { tex, toast } from './core/dom.js';
+import { tex, toast, rich } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
 import { enhanceLab, applyLock, readoutFor, captionFor, presetFor, showsControl, packModel } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
@@ -40,7 +40,8 @@ import * as family from './core/family.js';
 import * as sync from './features/sync.js';
 import * as problemSets from './features/problemSets.js';
 import { MODELS, OUTPUTS, outputFor, params } from './engine/predict.js';
-import { modelReading, openDataset } from './features/notebook.js';
+import { modelReading, openDataset, addReading } from './features/notebook.js';
+import { sig } from './engine/fit.js';
 
 loadContent();
 plan.setEarlyPath(STORED.path);
@@ -85,6 +86,7 @@ const PU = window.PU = {
   savedOff: () => savedOff(),   // the subjects switched off, for the same reason
   g9Order: G9_ORDER,   // the order every save is now written in (legacy persist() and export use it)
   problems: { instance: problemInstance, ray: rayAnswer, shells: shellAnswer },
+  parts: { esc, rich, toast, content, addReading, openDataset, sig },   // for src/late, which must not carry its own copies
   figure: figureHtml,   // figure spec → HTML, for previewing a figure while writing a pack
   tutor, family, sync, problemSets,
   simReadout: readoutFor,
@@ -260,7 +262,7 @@ PU.ensureLate = () => {
   document.head.appendChild(lateTag);
 };
 // Called once src/late has run: a page drawn before it arrived gets its picture and tools.
-PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); if (state.view === 'labs' && PU.labsTab === 'equations') draw(); } catch (e) { console.error(e); } };
+PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); if (state.view === 'labs' && ['equations', 'sensors'].includes(PU.labsTab)) draw(); } catch (e) { console.error(e); } };
 
 const legacyDraw = window.draw;
 const WHOLE_YEAR = ['exams', 'grades', 'labs', 'parents', 'transcript'];

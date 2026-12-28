@@ -1,9 +1,7 @@
 // Phone-sensor tools: stopwatch, accelerometer, pitch meter, two-click drop timer and light meter.
 // Every tool can also take typed-in readings, so each lab still works without the sensor.
-import { esc, rich, toast } from '../core/dom.js';
-import { content } from '../core/content.js';
-import { addReading, openDataset } from './notebook.js';
-import { sig } from '../engine/fit.js';
+// Few pages need them, so they come with the later file; the app's own parts are handed over in PU.parts (main.js).
+const { esc, rich, toast, content, addReading, openDataset, sig } = window.PU ? window.PU.parts : {};
 
 export const sensorState = { lab: null };
 let running = null; // { stop() }

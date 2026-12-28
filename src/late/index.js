@@ -21,10 +21,11 @@ import { mountTools, simFrame } from './tools.js';
 import { SAY } from './describe.js';
 import { TRACES } from './traces.js';
 import { EQUATIONS } from './eqdata.js';
+import * as sensors from './sensors.js';
 
 const { slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple } = five;
 const { shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat } = six;
 const { units, readings, coaster, gears, timing, heating, melting, expansion, mixing } = seven;
 const scenes = { graphs, slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple, shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat, units, readings, coaster, gears, timing, heating, melting, expansion, mixing, impulse, collide, recoil, pressure, press, barometer, dip, piston, coldwater, drying, rod, convection, greenhouse, cans, sankey, grid, slinky, spectrum, mirror, twomirrors, bench, rubbing, efield, kit, wire, electro, bfield, seasons, moon, planets, starlife, redshift, solution, crystals, foil, formula, instruments, paper, still, column, separate, tube, atom, shells, jumps, lamps, isotopes };
 window.PU_SCENES = scenes;
-if (window.PU) { Object.assign(PU, { mountTools, simFrame, simSay: SAY, simTraces: TRACES, equations: EQUATIONS }); if (PU.lateReady) PU.lateReady(); }
+if (window.PU) { Object.assign(PU, { mountTools, simFrame, simSay: SAY, simTraces: TRACES, equations: EQUATIONS, sensors }); if (PU.lateReady) PU.lateReady(); }
