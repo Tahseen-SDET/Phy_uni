@@ -1,6 +1,6 @@
 """The pictures of the chemistry lessons: openings, equipment, exit questions, puzzles (see pictures.py)."""
 import math
-from draw import P, ar, big, box, circ, dim, dot, gl, ic, ln, sw, tx
+from draw import P, ar, big, box, circ, dim, dot, gl, ic, ln, shells, sw, tx
 from pictures import pic
 
 MILK, MUD, CLEAR_, CHALK = '#f3ead2', '#b08256', '#cfe6f7', '#e3e6ec'
@@ -170,4 +170,14 @@ pic('chem-g9-c6',
   exit={'e2': P(120, [box(118, 14, 104, 90, 3), big('Fe', 184, 42, 40), big('56', 138, 78, 18, 2), big('26', 138, 26, 18, 1)], 'The symbol of an iron atom: Fe with 56 at the top left and 26 at the bottom left.')},
   puzzle=P(136, [*[z for i, n in enumerate(range(40, 47)) for z in ((box(12 + 46 * i, 62, 40, 44, 1 if n != 43 else 2, n != 43), big(str(n), 32 + 46 * i, 78, 17, 1 if n != 43 else 2)))], *[tx(s, 32 + 46 * i, 46, 4) for i, s in enumerate(('Zr', 'Nb', 'Mo', '?', 'Ru', 'Rh', 'Pd'))], tx('nobody has seen number 43', 170, 118, 2), tx('Moseley, 1913', 170, 16, 4)],
       'A row of seven seats, numbered 40 to 46, with the symbols of elements. The seat number 43 is empty.'))
+
+# ---------- C7 Electron shells and valency ----------
+pic('chem-g9-c7',
+  scene=P(172, [*shells(82, 100, [2, 8], 'Ne', 24, 22, 1, 4, 2, 4.4), tx('number 10: does nothing', 82, 6, 4), *shells(256, 100, [2, 8, 1], 'Na', 20, 17, 1, 4, 2, 4), tx('number 11: burns on water', 256, 6, 2), ic('flame', 326, 116, 24, 2)],
+      'Two atoms side by side. Neon, number 10, has two full shells. Sodium, number 11, has the same two shells and one lonely electron in a third.'),
+  setup=P(190, [*[dict(circle=[92, 96, 26 * k], c=4, fill=False, dash=True) for k in (1, 2, 3)], dot(92, 96, 2, 5), *[circ(92 + 26 * math.cos(math.pi * i / 3), 96 + 26 * math.sin(math.pi * i / 3), 12, 2) for i in range(6)], *[circ(92 + 52 * math.cos(math.pi * i / 6 + .1), 96 + 52 * math.sin(math.pi * i / 6 + .1), 12, 1) for i in range(12)], tx('ring 1: 6 coins', 190, 146, 2, 'start'), tx('ring 2: 12 coins', 190, 122, 1, 'start'), tx('ring 3: how many?', 190, 98, 4, 'start'), tx('middles on the line,', 190, 60, None, 'start'), tx('each touching the next', 190, 44, None, 'start')],
+      'Circles drawn round a point, one, two and three coin widths away. Six coins fit on the first and twelve on the second.'),
+  exit={'e4': P(160, [*shells(84, 86, [2, 1], 'Li', 24, 22, 1, 4, 2, 4.4), tx('number 3', 84, 6, 4), *shells(256, 86, [2, 8, 8, 1], 'K', 18, 15, 1, 4, 2, 3.6), tx('number 19', 256, 2, 4)], 'Shell diagrams of lithium, 2, 1, and potassium, 2, 8, 8, 1.')},
+  puzzle=P(150, [gl(0, 340, 32), ln([[60, 124], [60, 34], [130, 34], [130, 124]], 4, 3), sw(62, 36, 66, 74, '#cfe6f7'), circ(95, 98, 9, 2), ar(170, 98, 110, 98, 2, 2.4), tx('one small bubble is left', 176, 93, 2, 'start'), ln([[74, 60], [90, 60]], 4, 3), ln([[100, 60], [116, 60]], 4, 3), tx('ϟ', 95, 55, 2), tx('Cavendish, 1785', 176, 40, 4, 'start')],
+      'A glass vessel in which electric sparks jump through a gas. One small bubble of gas is left at the top.'))
 
