@@ -30,7 +30,7 @@ describe('subjects', () => {
     expect(subjectsIn('chem-g9').map(s => s.id)).toEqual(['physics', 'chemistry']);
     expect([manySubjects('g9'), manySubjects('g10')]).toEqual([true, false]);
     expect([yearName('g9'), yearName('chem-g9'), yearName('g10'), gradeName('chem-g9')]).toEqual(['Grade 9 Physics', 'Grade 9 Chemistry', 'Grade 10', 'Grade 9']);
-    expect([isTrial('chem-g9'), isTrial('g9')]).toEqual([true, false]);
+    expect([isTrial('chem-g9'), isTrial('g9')]).toEqual([false, false]);
     expect(yearInfo('chem-g9').grade).toBe('g9');
   });
 });
@@ -172,11 +172,14 @@ describe('chemistry', () => {
     for (let time = 0; time <= 10; time++) expect(apart({ blend: 3, way: 2, time })).toBe(0); expect(apart({ blend: 1, way: 1, time: 5 })).toBe(62.5); expect(apart({ blend: 2, way: 2, time: 2 })).toBe(100);
     const c = J('content/legacy/SIM_CONTROLS.json'); expect(c.separate[0][8]).toEqual(BLENDS); expect(c.separate[1][8]).toEqual(WAYS); expect(c.instruments[0][8]).toEqual(TOOLS.map(t => t.name)); expect(c.paper[0][8]).toEqual(INKS.map(k => k.name)); expect(c.still[0][8]).toEqual(MIXES.map(m => m.name));
   });
-  it('is on trial: its whole path stands, with the written lessons in their places', () => {
-    const y = yearInfo('chem-g9'), written = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).sort();
+  it('has its whole path written, with four terms and a plan for each open week', () => {
+    const y = yearInfo('chem-g9'), open = J('content/years/chem-g9-units.json').open;
+    expect(y.trial).toBeUndefined(); expect(termRanges(24)).toEqual([[1, 6], [7, 12], [13, 18], [19, 24]]); expect(Object.keys(open)).toEqual(['13', '22', '23', '24']);
+    for (const p of Object.values(open)) expect(p.days.length).toBe(5);
+    const written = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).sort();
     expect(y.units.map(u => u.weeks.length)).toEqual([6, 7, 7, 4]); expect(y.slots.length).toBe(24); expect(y.extras).toEqual([]);
     expect(y.slots.filter(s => s.track === 'open').map(s => s.week)).toEqual([13, 22, 23, 24]);
-    expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-t1', 2, 'T1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c3', 4, 'C3'], ['chem-g9-c4', 5, 'C4'], ['chem-g9-a1', 6, 'A1'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-a2', 8, 'A2'], ['chem-g9-c6', 9, 'C6'], ['chem-g9-c7', 10, 'C7'], ['chem-g9-a3', 11, 'A3'], ['chem-g9-c8', 12, 'C8'], ['chem-g9-c12', 18, 'C12']]);
+    expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-t1', 2, 'T1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c3', 4, 'C3'], ['chem-g9-c4', 5, 'C4'], ['chem-g9-a1', 6, 'A1'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-a2', 8, 'A2'], ['chem-g9-c6', 9, 'C6'], ['chem-g9-c7', 10, 'C7'], ['chem-g9-a3', 11, 'A3'], ['chem-g9-c8', 12, 'C8'], ['chem-g9-c9', 14, 'C9'], ['chem-g9-c10', 15, 'C10'], ['chem-g9-a4', 16, 'A4'], ['chem-g9-c11', 17, 'C11'], ['chem-g9-c12', 18, 'C12'], ['chem-g9-c13', 19, 'C13'], ['chem-g9-a5', 20, 'A5'], ['chem-g9-t2', 21, 'T2']]);
   });
   it('reads femtometres', () => { expect(parseUnit('fm').factor).toBeCloseTo(1e-15, 25); expect(parseUnit('ft').factor).toBeCloseTo(0.3048, 9); });
   it('reads grams per cubic decimetre', () => {

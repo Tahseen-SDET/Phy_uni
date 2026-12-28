@@ -160,6 +160,7 @@ def add_open_weeks(year, slots):
     """The open weeks have no pack, so their revision pictures (pictures.py, OPEN) go with the year's outline."""
     if HERE not in sys.path: sys.path.insert(0, HERE)
     from pictures import OPEN
+    import pictures_chem   # adds chemistry's open weeks to OPEN
     key = lambda s: s['week'] if year == 'g9' else (year, s['week'])
     if ORDERS[year].get('trial'): return slots   # a trial's open weeks wait with its unwritten lessons
     return [dict(s, figure=OPEN[key(s)]) if s['track'] == 'open' else s for s in slots]

@@ -13,7 +13,7 @@ import { dayStages, finishCheck, words, MIN_IDEA_WORDS, MIN_REFLECTION_WORDS, DA
 import { figureHtml, exploreBlock } from './figures.js';
 import { speakable } from '../engine/speech.js';
 import { reviewLineHtml } from './daily.js';
-import { openWeekHtml } from './openWeek.js';
+import { openPage, openWeekHtml } from './openWeek.js';
 import { openPlan, unitOfWeek, hasUnitPages, setWeek, unitSet, unitSetReady, nextFor } from './course.js';
 import { weekTags, tagsHtml } from '../core/boards.js';
 import { openDatasetFor } from './notebook.js';
@@ -196,7 +196,7 @@ function slotPageHtml() {
   const back = n && stepClass(y, w, 1, -1), on = n && stepClass(y, w, 5, 1);
   const nav = `<div class="row" style="margin-top:14px">${back ? `<button class="btn outline sm" data-jump="${back.week}:1">← Week ${posOf(y, back.week)}</button>` : ''}${on ? `<button class="btn secondary sm" data-jump="${on.week}:1">Week ${posOf(y, on.week)} →</button>` : ''}</div>`;
   const body = open
-    ? `<p>This week is left open on purpose. Use it to catch up on unfinished days, revise before the term check, or try an optional lesson from the course map.</p>${s.figure ? figureHtml(s.figure) : ''}<div class="row"><button class="btn sm" data-nav="exams">Practice and exams</button><button class="btn sm outline" data-nav="grades">My report card</button></div>`
+    ? `<p>This week is left open on purpose. Use it to catch up on unfinished days, revise before the term check, or try an optional lesson from the course map.</p>${openPage(y, w)}<div class="row"><button class="btn sm" data-nav="exams">Practice and exams</button><button class="btn sm outline" data-nav="grades">My report card</button></div>`
     : `<p><strong>This week is being written.</strong> It will cover: ${esc((s.covers || s.title).replace(/\.$/, ''))}.</p><p class="small muted">Your next class passes over it. Until it is ready, revise the weeks around it, or move on.</p>`;
   return `<div class="card pad section pu-slot-page"><div class="eyebrow">${eyebrowFor(null)}</div><h1>${esc(open ? 'Open week' : s.code && isAdditional(y, w) ? additionalOf(y).find(a => a.week === w).title : currentWeek().weekTitle)}</h1>${body}${written.length ? `<h3>${open ? 'Revise this unit' : 'Other weeks in this unit'}</h3><div class="row">${written.map(weekBtn).join('')}</div>` : ''}${nav}</div>`;
 }

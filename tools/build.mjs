@@ -16,6 +16,13 @@ const pkg = JSON.parse(r('package.json'));
 // ---------- 1. Legacy data tables (content/legacy/*.json) as script constants ----------
 const order = JSON.parse(r('content/legacy/_order.json'));
 const legacyTables = order.map(n => [n, r(`content/legacy/${n}.json`).trim()]);
+// The open weeks' revision pictures stand in the outlines of the years. Start-up doesn't need them, so they go with the later file.
+const openPages = {};
+for (const t of legacyTables.filter(([n]) => n === 'SCHOOL_YEARS' || n === 'SUBJECT_YEARS')) {
+  const years = JSON.parse(t[1]);
+  for (const y of years) for (const s of y.slots || []) if (s.figure) { openPages[`${y.id}:${s.week}`] = s.figure; delete s.figure; }
+  t[1] = JSON.stringify(years);
+}
 const dataJs = legacyTables.map(([n, j]) => `const ${n}=${j};`).join('\n');
 // Hosted site (plan P1): tables that only the template pages use (other years' classes, the textbook for weeks
 // without a pack, the Animation Lab and the Atlas) are a separate file, fetched after start-up. Until it
@@ -114,7 +121,7 @@ async function lateBundle() {
   const res = await build({ entryPoints: [path.join(ROOT, 'src/late/index.js')], bundle: true, format: 'iife', write: false, target: ['es2019'], minify: true, legalComments: 'none', charset: 'utf8' });
   return res.outputFiles[0].text;
 }
-const late = await lateBundle();
+const late = `window.PU_PAGES=${JSON.stringify(openPages).replace(/</g, '\\u003c')};` + await lateBundle();
 
 const head = r('src/legacy/head.html')
   .replace(/<title>[^<]*<\/title>/, `<title>LampLite: light up every why</title>`);

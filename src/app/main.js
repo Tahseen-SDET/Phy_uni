@@ -263,7 +263,7 @@ PU.ensureLate = () => {
   document.head.appendChild(lateTag);
 };
 // Called once src/late has run: a page drawn before it arrived gets its picture and tools.
-PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); if (state.view === 'labs' && ['equations', 'sensors'].includes(PU.labsTab)) draw(); } catch (e) { console.error(e); } };
+PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); if (state.view === 'labs' && ['equations', 'sensors'].includes(PU.labsTab) || document.querySelector('[data-pu-openpage]')) draw(); } catch (e) { console.error(e); } };
 
 const legacyDraw = window.draw;
 const WHOLE_YEAR = ['exams', 'grades', 'labs', 'parents', 'transcript'];

@@ -1,17 +1,17 @@
 // The open weeks: five planned days each, built from the learner's own records: classes to catch up on, weak topics,
-// unit sets, optional lessons to explore, a term exam or a step of the capstone (content/years/g9-units.json).
+// unit sets, optional lessons to explore, a term exam, equations to balance or a step of the capstone (content/years/g9-units.json).
 import { esc, toast } from '../core/dom.js';
 import { allPacks, visibleIndexed, graphNode, yearReady, ensureYear, flatParts } from '../core/content.js';
 import * as store from '../core/store.js';
 import { subjectOf } from '../core/subjects.js';
-import { slotOf, optionalOf, pathOf, posOf, weekRef, isWaiting, boardInfo, boardOf } from '../core/yearplan.js';
+import { optionalOf, pathOf, pathLength, posOf, weekRef, isWaiting, boardInfo, boardOf } from '../core/yearplan.js';
 import { chipsHtml } from './optional.js';
 import { allMastery } from '../engine/mastery.js';
 import { problemList } from '../engine/problems.js';
 import { figureHtml } from './figures.js';
 import { openPlan, units, isDone, skipped, updateCourse, courseOf, setWeek, unitTest, startWeek } from './course.js';
 
-const ICON = { catchup: '🧹', weak: '🩹', sets: '🧩', extras: '🧭', exam: '📝', capstone: '🚀', look: '🪞' };
+const ICON = { catchup: '🧹', weak: '🩹', sets: '🧩', extras: '🧭', exam: '📝', equations: '⚖️', capstone: '🚀', look: '🪞' };
 
 function catchup() {
   const y = state.year, done = isDone(y), skip = skipped(y), left = [];
@@ -48,15 +48,22 @@ function exam(day) {
 const STEP = { plan: 'Choose a question and write your plan.', data: 'Take your measurements in the data notebook.', report: 'Write what you found, your answer and how sure you are.', mark: 'Mark your work with the rubric, ask someone else to mark it too, then make it better.', viva: 'Answer five questions out loud, without notes.' };
 const capstone = day => `<p>${esc(day.tip || STEP[day.step])}</p><button class="btn sm" data-pu-capstone="${esc(day.step)}">Open my capstone</button>`;
 const look = day => `<label class="question" for="puLook">${esc(day.ask)}</label><textarea class="pu-text" id="puLook" placeholder="Write a few sentences.">${esc(state.notes[key()] || '')}</textarea><button class="btn sm" data-pu-look>Save</button>`;
-const BODY = { catchup, weak, sets, extras, exam, capstone, look };
+// Balancing equations, on the Lab's page (a chemistry year).
+const equations = day => `<p>${esc(day.tip)}</p><button class="btn sm" data-pu-equations>Open the equations</button>`;
+const BODY = { catchup, weak, sets, extras, exam, equations, capstone, look };
 
+// An open week's revision picture. The pictures come with the later file (main.js, ensureLate).
+export function openPage(year, week) {
+  if (window.PU_PAGES) { const f = window.PU_PAGES[`${year}:${week}`]; return f ? figureHtml(f) : ''; }
+  window.PU.ensureLate(); return '<p class="muted" role="status" data-pu-openpage>Loading the picture…</p>';
+}
 export function openWeekHtml(eyebrow) {
-  const y = state.year, w = state.week, plan = openPlan(y, w), s = slotOf(y, w), day = plan.days[state.day - 1], k = key(), done = !!state.done[k], skip = (courseOf(y).skipped || {})[w];
+  const y = state.year, w = state.week, plan = openPlan(y, w), day = plan.days[state.day - 1], k = key(), done = !!state.done[k], skip = (courseOf(y).skipped || {})[w];
   const ds = dateSequence();
-  return `<div class="pu-slot-page"><div class="eyebrow">${eyebrow}</div><div class="between"><div><h1>Open week</h1><p class="muted">${esc(plan.purpose)}</p></div><div class="row"><button class="btn outline sm" data-move="-1">← Previous</button>${posOf(y, w) < 36 || state.day < 5 ? '<button class="btn secondary sm" data-move="1">Next →</button>' : ''}</div></div>
+  return `<div class="pu-slot-page"><div class="eyebrow">${eyebrow}</div><div class="between"><div><h1>Open week</h1><p class="muted">${esc(plan.purpose)}</p></div><div class="row"><button class="btn outline sm" data-move="-1">← Previous</button>${posOf(y, w) < pathLength(y) || state.day < 5 ? '<button class="btn secondary sm" data-move="1">Next →</button>' : ''}</div></div>
   <div class="days" style="margin:14px 0 16px">${plan.days.map((d, i) => `<button class="day ${state.day === i + 1 ? 'active' : ''} ${state.done[key(w, i + 1)] ? 'done' : ''}" data-jump="${w}:${i + 1}"><span class="emoji" aria-hidden="true">${ICON[d.kind]}</span><b>DAY ${i + 1} ${state.done[key(w, i + 1)] ? '✓' : ''}</b><small>${posOf(y, w) ? prettyDate(ds[(posOf(y, w) - 1) * 5 + i]) : ''}</small><span class="small">${esc(d.title)}</span></button>`).join('')}</div>
   <section class="card pad section"><h2>${esc(day.title)}</h2>${BODY[day.kind](day)}<div class="row pu-openend">${done ? `<span class="pill good">✓ Day done</span><button class="btn sm outline" data-mark="${k}">Mark unfinished</button>` : `<button class="btn mint" data-mark="${k}">✓ Mark this day done</button>`}</div></section>
-  ${s && s.figure && boardOf(y) === 'cbse' ? `<section class="card pad section"><h2>Revise from one page</h2>${figureHtml(s.figure)}</section>` : ''}
+  ${boardOf(y) === 'cbse' ? `<section class="card pad section"><h2>Revise from one page</h2>${openPage(y, w)}</section>` : ''}
   <p class="small muted section">Open weeks are yours to use. ${skip ? 'You have chosen to pass over this one.' : 'If you don\'t need this one, pass over it and your next class moves on.'} <button type="button" class="pu-linkbtn" data-pu-skipweek="${w}">${skip ? 'Bring it back' : 'Pass over this week'}</button></p></div>`;
 }
 
@@ -66,6 +73,7 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 document.addEventListener('change', e => { if (e.target && e.target.id === 'puLook') saveLook(); });
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-pu-equations')) { window.PU.labsTab = 'equations'; navigate('labs'); return; }
   if (b.hasAttribute('data-pu-look')) { saveLook(); toast('Saved.'); return; }
   if (b.dataset.puSkipweek) {
     const w = Number(b.dataset.puSkipweek);

@@ -410,7 +410,8 @@ for (const order of Object.values(orders)) {
     if (p.days.length !== 5) err(at, 'needs five days');
     if (!p.purpose || !p.talk || !p.talk.ask || !p.talk.listen) err(at, 'needs a purpose and a prompt for parents (talk)');
     for (const d of p.days) {
-      if (!['catchup', 'weak', 'sets', 'extras', 'exam', 'capstone', 'look'].includes(d.kind)) err(at, 'unknown day kind ' + d.kind);
+      if (!['catchup', 'weak', 'sets', 'extras', 'exam', 'equations', 'capstone', 'look'].includes(d.kind)) err(at, 'unknown day kind ' + d.kind);
+      if (d.kind === 'equations' && (order.subject !== 'chemistry' || !d.tip)) err(at, 'a day of equations belongs to chemistry and needs its tip');
       if (d.kind === 'extras') for (const x of d.weeks || []) if (!(x > 200 && packs.some(p => p.week === x))) err(at, `week ${x} is not a written optional lesson`);
       if (d.kind === 'sets') for (const n of d.units || []) if (!unitSetWeek(order, (order.units[n - 1] || {}).from)) err(at, `unit ${n} has no mixed set`);
       if (d.kind === 'exam' && ![1, 2, 3, 4, 5].includes(d.term)) err(at, 'an exam day names its term (5 for the final)');

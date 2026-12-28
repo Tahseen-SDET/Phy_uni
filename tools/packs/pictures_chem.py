@@ -1,7 +1,7 @@
 """The pictures of the chemistry lessons: openings, equipment, exit questions, puzzles (see pictures.py)."""
 import math
 from draw import P, ar, big, box, circ, dim, dot, gl, ic, ln, shells, sw, tx
-from pictures import pic
+from pictures import OPEN, pic
 
 MILK, MUD, CLEAR_, CHALK = '#f3ead2', '#b08256', '#cfe6f7', '#e3e6ec'
 
@@ -291,3 +291,39 @@ pic('chem-g9-t2',
   exit={'e3': P(150, [ln([[60, 134], [60, 26], [300, 26]], 4, 2.4), *[dot(x, y, 2, 5) for x, y in ((84, 122), (128, 86), (172, 68), (216, 50), (260, 45))], tx('which line would you draw?', 180, 6, 4)], 'Five points that fall steeply at first and then more gently, between two axes, without a line.')},
   puzzle=P(166, [gl(0, 340, 18), *[z for x, c, t, s in ((62, '#d6eafa', 'Oslo, laboratory', '60 s'), (170, '#fbe0cf', 'Mombasa', '38 s'), (278, '#cfe0f7', 'a hut in Nepal', '95 s')) for z in (*fizzglass(x, 20, 52, 66, c, 6), big(s, x, 104, 22, 2), tx(t, x, 4, 4))], tx('the same tablet, no mistake', 170, 142, 1)],
       'Three glasses with the same kind of tablet. In a laboratory in Oslo it takes 60 seconds, in Mombasa 38 seconds, and in a hut in Nepal 95 seconds.'))
+
+# ---------- the open weeks of the year: revision from one page (see OPEN in pictures.py) ----------
+from chemg9a05 import ions as metal_ions, sea
+from chemg9c11 import lattice
+def gls(x, y, c, w=40, h=50, spots=()): return [sw(x - w / 2 + 1, y + 1, w - 2, h * .74, c), ln([[x - w / 2, y + h], [x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h]], 4, 2.6), *[dot(x + a, y + b, 4, 2) for a, b in spots]]
+OPEN[('chem-g9', 13)] = P(300, [
+        *gls(30, 226, CLEAR_), *gls(84, 226, MILK, spots=((-10, 10), (2, 24), (10, 14), (-6, 30), (12, 32))), *gls(138, 226, '#e8dcc6', spots=((-12, 4), (-5, 5), (2, 4), (9, 5), (14, 4), (-8, 9), (5, 9))), tx('solution', 30, 206, 1), tx('colloid', 84, 206, 4), tx('suspension', 142, 206, 2),
+        ln([[206, 282], [206, 218], [336, 218]], 4, 2), ln([[206, 226], [246, 236], [290, 256], [330, 282]], 1, 2.8, smooth=True), tx('dissolved in 100 g', 212, 286, 4, 'start'), tx('temperature', 280, 200, 4), tx('cooling gives crystals', 270, 180, 1),
+        circ(56, 112, 12, 2), dot(56, 112, 2, 4), *[ar(6, 112 + d, 150, 112 + d * (1 if abs(d) > 20 else 1), 1, 1.8) for d in (34, -34)], ar(6, 116, 40, 116, 1, 1.8), ln([[42, 117], [30, 140]], 1, 1.8), ar(38, 124, 26, 146, 1, 1.8), tx('nearly all pass, a few', 80, 54, 4), tx('come back: a nucleus', 80, 36, 4),
+        *shells(250, 108, [2, 8, 1], '11+', 16, 15, 1, 4, 2, 3.4), tx('2, 8, 1: valency 1', 250, 36, 1), tx('protons decide which element', 250, 16, 2)],
+      'The first half of the year on one page. Three glasses: a clear solution, a milky colloid, a suspension with a layer at the bottom. A solubility curve that rises with the temperature. Rays that pass a nucleus, and one that comes back. A sodium atom with 2, 8 and 1 electrons.',
+      'Units 1 and 2 on one page. Cover the words and explain each picture yourself.', W=344)
+def h2(x, y): return [circ(x - 6, y, 8, 1), circ(x + 6, y, 8, 1), tx('H', x - 6, y - 4, s=11), tx('H', x + 6, y - 4, s=11)]
+def o2(x, y): return [circ(x - 9, y, 11, 2), circ(x + 9, y, 11, 2), tx('O', x - 9, y - 4), tx('O', x + 9, y - 4)]
+def h2o(x, y): return [circ(x, y + 3, 11, 2), circ(x - 12, y - 7, 8, 1), circ(x + 12, y - 7, 8, 1), tx('O', x, y - 1), tx('H', x - 12, y - 11, s=11), tx('H', x + 12, y - 11, s=11)]
+OPEN[('chem-g9', 22)] = P(220, [
+        *h2(30, 176), *h2(30, 148), tx('+', 62, 158), *o2(96, 162), ar(128, 162, 164, 162, 3, 3), *h2o(196, 164), *h2o(246, 164), big('2 H₂ + O₂ → 2 H₂O', 140, 108, 22), tx('4 H, 2 O', 60, 86, 1), tx('4 H, 2 O', 212, 86, 1), tx('the same', 288, 104, 3, 'start'),
+        box(10, 12, 156, 50, 3, False), tx('may change: the number', 88, 42, 3), tx('in front', 88, 24, 3), box(178, 12, 156, 50, 2, False), tx('never change: the small', 256, 42, 2), tx('numbers inside', 256, 24, 2)],
+      'Two hydrogen molecules and one oxygen molecule become two water molecules. Written: 2 H2 + O2 gives 2 H2O, with 4 H and 2 O on both sides. You may change the number in front, and never the small numbers inside.',
+      'Balancing an equation on one page. Cover the words and explain each step yourself.', W=344)
+OPEN[('chem-g9', 23)] = P(306, [
+        circ(40, 262, 24, 1, False), circ(72, 262, 24, 1, False), tx('H', 30, 258), tx('H', 82, 258), dot(56, 268, 1, 3.4), dot(56, 256, 1, 3.4), tx('shared pair', 56, 220, 1), tx('covalent', 56, 202, 1),
+        *lattice(140, 238, 4, 3, 22, 7, 10, 11), tx('plus beside minus', 174, 206, 2), tx('ionic', 174, 188, 2),
+        sw(252, 226, 86, 60, '#dbe7fb'), *sea(256, 230, 78, 52, 14, 5), *metal_ions(262, 236, 3, 3, 26, 20, 7), tx('free electrons', 296, 206, 3), tx('metallic', 296, 188, 3),
+        big('Al³⁺', 34, 138, 19), big('O²⁻', 104, 138, 19), ar(46, 132, 92, 112, 2, 2), ar(92, 132, 46, 112, 1, 2), big('Al₂O₃', 68, 86, 22, 3), tx('the charges cancel', 68, 62, 4),
+        big('H₂O', 214, 138, 20), tx('2 × 1 + 16 = 18 u', 236, 114, 1), tx('oxygen: 16 of 18, 89%', 244, 92, 2), tx('and in every glass the same', 250, 70, 4),
+        tx('mass before = mass after: atoms only change partners', 172, 24, 3)],
+      'How atoms join, on one page. Hydrogen atoms with a shared pair; plus and minus ions in a lattice; metal ions in a sea of free electrons. The formula of aluminium oxide from its charges. The molecular mass of water, 18 u, and the share of oxygen, 89 per cent. Mass before equals mass after.',
+      'Unit 3 on one page. Cover the words and explain each picture yourself.', W=346)
+OPEN[('chem-g9', 24)] = P(250, [
+        *gls(56, 168, CLEAR_, 50, 60), ic('icecube', 56, 184, 18), tx('1. Mixtures', 60, 146, 1), tx('and solutions', 60, 128, 1),
+        *shells(172, 200, [2, 8, 1], None, 12, 12, 1, 4, 2, 3), tx('2. Inside', 172, 146, 2), tx('the atom', 172, 128, 2),
+        *h2o(286, 200), circ(286, 203, 34, 4, False), tx('3. How atoms', 286, 146, 3), tx('join', 286, 128, 3),
+        ic('beaker', 70, 42, 44), ic('stopwatch', 130, 46, 38), ic('scale', 200, 42, 60), tx('4. Doing chemistry', 134, 18, 4), tx('Which idea would you', 286, 78, 4), tx('teach a friend?', 286, 60, 4)],
+      "The year's four units, each with a small drawing: mixtures and solutions, inside the atom, how atoms join, and doing chemistry.",
+      'The whole year on one page. For each unit, say the one idea you would teach a friend.', W=346)
