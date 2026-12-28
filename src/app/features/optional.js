@@ -2,7 +2,7 @@
 // to higher classes. Every lesson says which class teaches it on each board, the learner's own board first; a tap on a
 // board opens the chapter or unit behind it.
 import { esc } from '../core/dom.js';
-import { boardOf, boardInfo, boardList, optionalOf, higherOf, syllabusKey, syllabusOf } from '../core/yearplan.js';
+import { boardInfo, boardList, boardOf, hasBoards, higherOf, learnerBoard, optionalOf, syllabusKey, syllabusOf } from '../core/yearplan.js';
 import { labelsOf, placesOf } from '../engine/syllabus.js';
 import { firstOpenDay } from '../engine/path.js';
 import { isDone } from './course.js';
@@ -12,7 +12,7 @@ const nameOf = (year, id) => (boardList(year).find(b => b.id === id) || {}).name
 
 // The three labels. Buttons, so they are never put inside another button.
 export function chipsHtml(year, week) {
-  const list = labelsOf(lessonOf(year, week), boardOf(year)); if (!list.length) return '';
+  const list = labelsOf(lessonOf(year, week), hasBoards(year) ? boardOf(year) : learnerBoard()); if (!list.length) return '';
   return `<div class="pu-where" data-pu-lesson="${esc(year)}:${week}"><div class="pu-chips" role="group" aria-label="Where each board teaches this">${list.map(l => `<button type="button" class="pu-chip ${l.own ? 'own' : ''} ${l.covered ? '' : 'none'}" data-pu-chip="${l.board}" aria-expanded="false"><b>${esc(nameOf(year, l.board))}</b> <span aria-hidden="true">·</span> ${esc(l.text)}</button>`).join('')}</div><div class="pu-chipmore" role="status"></div></div>`;
 }
 function moreHtml(year, week, board) {

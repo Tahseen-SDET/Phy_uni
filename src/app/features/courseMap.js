@@ -4,7 +4,7 @@ import { esc, toast } from '../core/dom.js';
 import { indexed, visibleIndexed, graphNode, coverage, ensureYear, yearReady } from '../core/content.js';
 import * as store from '../core/store.js';
 import { subject, yearName, isTrial } from '../core/subjects.js';
-import { slotOf, trackName, isOpenWeek, isWaiting, posOf, goFurther, weekRef, hasPaths, boardInfo, pathLength, termsOf } from '../core/yearplan.js';
+import { slotOf, trackName, isOpenWeek, isWaiting, posOf, goFurther, weekRef, hasBoards, boardInfo, pathLength, termsOf } from '../core/yearplan.js';
 import { optionalHtml, lessonCard } from './optional.js';
 import { weekTags, tagsHtml, tagLine } from '../core/boards.js';
 import { topicMastery } from '../engine/mastery.js';
@@ -37,7 +37,7 @@ function milestone(y, u) {
 }
 
 export function renderCourseMap(v) {
-  const y = currentYear(), us = units(y.id), nx = nextFor(y.id), ds = dates(), pages = hasUnitPages(y.id), cov = coverage(y.id), start = posOf(y.id, startWeek(y.id)) || 1, count = classCount(y.id), trial = isTrial(y.id), n = pathLength(y.id), b = hasPaths(y.id) && boardInfo(y.id);
+  const y = currentYear(), us = units(y.id), nx = nextFor(y.id), ds = dates(), pages = hasUnitPages(y.id), cov = coverage(y.id), start = posOf(y.id, startWeek(y.id)) || 1, count = classCount(y.id), trial = isTrial(y.id), n = pathLength(y.id), b = hasBoards(y.id) && boardInfo(y.id);
   const all = (window.PU.mapOpen || (window.PU.mapOpen = {}))[y.id];
   const unit = u => {
     const [word, kind] = STATE[u.state], pc = u.state === 'tested' ? 100 : Math.round(u.done / u.total * 100), here = u.weeks.some(x => x.week === state.week);

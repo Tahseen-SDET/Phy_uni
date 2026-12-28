@@ -3,7 +3,7 @@ import { esc, toast, download } from '../core/dom.js';
 import * as store from '../core/store.js';
 import { G9_ORDER } from '../core/migrate.js';
 import { hoursText } from '../engine/study.js';
-import { hasPaths } from '../core/yearplan.js';
+import { hasBoards } from '../core/yearplan.js';
 import { boardPickHtml } from './board.js';
 import { weekGoal as goal, gradeSubjects, mySubjects, setSubjectOn, comingSubjects } from './timetable.js';
 import { isTrial, yearIn, gradeName } from '../core/subjects.js';
@@ -40,7 +40,7 @@ export function enhanceSettings(v) {
   sec.innerHTML = `<div class="eyebrow">LAMPLITE v${esc(window.PU.version)}</div><h2>Course settings</h2>
   <label class="pu-tick"><input type="checkbox" data-pu-set="showDrafts" ${s.showDrafts !== false ? 'checked' : ''}> <span><strong>Show draft week packs</strong><br><span class="small muted">Drafts were written with AI help and are awaiting a teacher's review. Turn this off to show only reviewed packs.</span></span></label>
   <label class="pu-tick"><input type="checkbox" data-pu-set="parentOverride" ${s.parentOverride ? 'checked' : ''}> <span><strong>Parent override for completing weeks</strong><br><span class="small muted">Normally a week is complete only after its exit check reaches 80%. Turn this on for young children (Nursery to Grade 2), where a parent judges progress instead.</span></span></label>
-  ${hasPaths(state.year) ? `<div class="pu-boardset">${boardPickHtml(state.year)}<button type="button" class="pu-linkbtn small" data-nav="board">What each board covers</button></div>` : ''}
+  ${hasBoards(state.year) ? `<div class="pu-boardset">${boardPickHtml(state.year)}<button type="button" class="pu-linkbtn small" data-nav="board">What each board covers</button></div>` : ''}
   ${subjectsHtml()}
   <label class="pu-field" style="max-width:320px"><strong>Weekly goal</strong><span class="small muted">Study time to aim for each week. It shows on the Today page.</span><select data-pu-goal>${goals().map(m => `<option value="${m}" ${m === goal() ? 'selected' : ''}>${hoursText(m)}</option>`).join('')}</select></label>
   <div class="row section"><button class="btn sm outline" data-pu-placement>Retake the placement check</button><button class="btn sm outline" data-export>⬇ Export a backup</button></div>

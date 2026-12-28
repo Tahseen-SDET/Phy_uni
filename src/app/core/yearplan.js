@@ -16,6 +16,8 @@ const yearOf = yearInfo;
 export const pathData = year => (content().paths || {})[year] || null;
 export const hasPaths = year => !!pathData(year);
 export const boardList = year => Object.entries((pathData(year) || { boards: {} }).boards).map(([id, b]) => ({ id, ...b }));
+// Is there a choice of board? A subject whose ICSE and IGCSE lessons are still being written has optional lessons, but one path.
+export const hasBoards = year => boardList(year).length > 1;
 // Before the learner's records are open, the copy kept with the quick save (window.PU.savedPath) decides, so the first page is already right.
 let early = null;
 export const setEarlyPath = p => { early = p && typeof p === 'object' ? p : null; };

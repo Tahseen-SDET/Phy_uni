@@ -4,7 +4,7 @@ import { esc, toast } from '../core/dom.js';
 import { content, indexed } from '../core/content.js';
 import * as store from '../core/store.js';
 import { yearInfo, yearName, subject } from '../core/subjects.js';
-import { hasPaths, boardList, boardOf, boardInfo, pathOf, posOf, isOpenWeek, isWaiting, weekOfCode, additionalOf, knownCodes, savedOrder } from '../core/yearplan.js';
+import { hasBoards, boardList, boardOf, boardInfo, pathOf, posOf, isOpenWeek, isWaiting, weekOfCode, additionalOf, knownCodes, savedOrder } from '../core/yearplan.js';
 import { moveWeek, moveUnit, takeOut, putIn, orderProblems, isOpenCode, codesOf } from '../engine/boardpath.js';
 import { classCount, updateCourse, nextFor } from './course.js';
 
@@ -18,7 +18,7 @@ export function setBoard(id) {
   document.dispatchEvent(new CustomEvent('pu:board'));
 }
 // The question in the welcome and after the placement check, for years that have board paths.
-export const boardPickHtml = year => !hasPaths(year) ? '' : `<label class="pu-field"><span class="small">Your school's board</span><select data-pu-board>${boardList(year).map(b => `<option value="${b.id}" ${b.id === boardOf(year) ? 'selected' : ''}>${esc(b.title)}</option>`).join('')}</select></label>`;
+export const boardPickHtml = year => !hasBoards(year) ? '' : `<label class="pu-field"><span class="small">Your school's board</span><select data-pu-board>${boardList(year).map(b => `<option value="${b.id}" ${b.id === boardOf(year) ? 'selected' : ''}>${esc(b.title)}</option>`).join('')}</select></label>`;
 
 // ---------- what a board's path holds ----------
 function facts(year, b) {
@@ -62,7 +62,7 @@ function editor(year) {
 
 export function renderBoard(v) {
   const y = currentYear();
-  if (!hasPaths(y.id)) { v.innerHTML = `<div class="eyebrow">YOUR PATH · ${esc(yearName(y.id))}</div><h1>One path for this year</h1><p class="muted">${esc(y.name)} follows one order. The choice of board is for Grade 9.</p><button class="btn" data-nav="year">Open the course map</button>`; return; }
+  if (!hasBoards(y.id)) { v.innerHTML = `<div class="eyebrow">YOUR PATH · ${esc(yearName(y.id))}</div><h1>One path for this year</h1><p class="muted">${esc(y.name)} follows one order. The choice of board is for Grade 9.</p><button class="btn" data-nav="year">Open the course map</button>`; return; }
   const b = boardInfo(y.id), bid = boardOf(y.id), count = classCount(y.id), nx = nextFor(y.id);
   v.innerHTML = `<div class="eyebrow">YOUR PATH · ${esc(yearName(y.id))}</div><h1>Which board do you follow?</h1><p class="muted">The ${subject(y.id).study} is the same. Boards teach it in a different order, and leave different topics for the next year. Choose yours, and the weeks, dates, exams and tags follow it. You can change it at any time: everything you have done stays done.</p>
   <fieldset class="pu-boards-pick"><legend class="sr-only">Your board</legend>${boardList(y.id).map(x => card(y.id, x)).join('')}</fieldset>

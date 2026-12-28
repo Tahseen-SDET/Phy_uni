@@ -434,7 +434,7 @@ for (const order of Object.values(orders)) {
     if (subjectOf(order.year) !== order.subject) err(at, `the name of a ${order.subject} year starts with that subject's prefix (src/app/core/subjects.js)`);
     if (gradeOf(order.year) !== order.grade || !school.some(y => y.id === order.grade)) err(at, `its grade should be ${gradeOf(order.year)}`);
     if (!has(`content/years/${order.year}-syllabus.json`)) err(at, 'needs its syllabus map (<year>-syllabus.json)');
-    else checkSyllabus(J(`content/years/${order.year}-syllabus.json`), `years/${order.year}-syllabus`, [...order.slots.filter(s => s.code).map(s => s.code), ...order.extras.map(e => String(e.week))]);
+    else checkSyllabus(J(`content/years/${order.year}-syllabus.json`), `years/${order.year}-syllabus`, [...order.slots.filter(s => s.code).map(s => s.code), ...((paths[order.year] || {}).additional || []).map(a => a.code), ...order.extras.map(e => String(e.week))]);
     for (const p of packs) for (const t of p.covers) { const n = graph.nodes.find(x => x.id === t); if (n && (n.subject || 'physics') !== order.subject) err(`weeks/${order.year} ${p.id}`, `covers ${t}, a topic of another subject`); }
   }
 }
@@ -479,6 +479,7 @@ for (const d of Object.values(paths)) {
     if (r.counts && !r.to.includes(r.counts)) err(at, 'counts for a lesson that did not replace it');
   }
   // ---------- the syllabus map: which class teaches each lesson, on each board ----------
+  if (order.subject) continue;   // another subject's map is checked with its order, above
   const S = J('content/syllabus.json'), keys = [...slots.map(s => s.code), ...order.extras.map(e => String(e.week))];
   checkSyllabus(S, 'syllabus', keys, d.boards);
   for (let c = 1; c <= 12; c++) for (const id of Object.keys(d.boards)) if (!((S.classes[c] || {})[id])) err('syllabus', `class ${c} says nothing about ${id}`);
