@@ -3,7 +3,8 @@ Three concepts: a saturated solution; the solubility graph, and scaling it to an
 Solubilities (g in 100 g of water): potassium nitrate 21, 32, 62, 106, 167 at 10, 20, 40, 60, 80 °C, potassium chloride 35, 35, 40, 46, 54
 and common salt 36, 36, 36, 37, 37 are the NCERT table's; copper sulfate crystals 27, 32, 45, 62, 84; sugar about 204 at 20 °C and 362 at
 80 °C; calcium sulfate (gypsum) 0.22 at 0 °C, about 0.26 at 30 to 40 °C and 0.21 at 100 °C; oxygen from air 11.3, 9.1, 7.6, 6.4 mg in a
-litre at 10, 20, 30, 40 °C. The largest gypsum crystals of Naica are about 11 m long and grew for some half a million years near 58 °C."""
+litre at 10, 20, 30, 40 °C. The largest gypsum crystals of Naica are about 11 m long and grew for some half a million years near 58 °C.
+Read against NCERT Class 9 (2026-27), chapter 5, on 28 December 2026."""
 from lib import *
 from draw import P, ar, box, dot, gl, ic, ln, sw, tx, set_topics
 
@@ -66,18 +67,19 @@ C2 = pack2("C2", year="chem-g9", sim="crystals", covers=["chem.solubility", "che
     SEC("Warm water holds more",
         "Measure the solubility at one temperature after another, and you can draw a **solubility graph**. Each point on a curve is a saturated solution. Below the curve there is room for more. Above it there is more solid than the water can hold.\n\nThe curves are very different. For potassium nitrate the solubility grows eight times between 10 °C and 80 °C. For common salt it hardly changes.",
         figure=solub([(KNO3, 2, 'potassium nitrate', (62, 138)), (KCL, 1, 'potassium chloride', (79, 63)), (NACL, 4, 'common salt', (79, 20))],
-            "Solubility against temperature from 10 to 80 degrees Celsius. Potassium nitrate rises steeply from 21 to 167 grams. Potassium chloride rises slowly from 35 to 54. Common salt stays near 36.")),
+            "Solubility against temperature from 10 to 80 degrees Celsius. Potassium nitrate rises steeply from 21 to 167 grams. Potassium chloride rises slowly from 35 to 54. Common salt stays near 36."),
+        after="Gases do the opposite: the warmer the water, the **less** gas it holds. That is why a warm bottle of soda foams over, and why small bubbles of air appear in a pan of water long before it boils."),
     SEC("Any mass of water",
         "The graph is for 100 g of water. Twice the water holds twice as much, and half the water half as much. At 40 °C the solubility of potassium nitrate is 62 g, so 50 g of water dissolves 31 g.",
         explore=EXPLORE([("w", "Water", 20, 200, 10, 100, "g")], scale, readout=[("Dissolves at 40 °C", "0.62*w", "g")], title="Scale it", text="How much water do you need for 93 g of potassium nitrate at 40 °C?")),
     SEC("What happens when it cools",
-        "Take 100 g of water at 60 °C with all the potassium nitrate it can hold: 106 g. Let it cool to 20 °C. Now it can hold only 32 g. The other $106 - 32 = 74$ g can't stay dissolved. It comes out as **crystals**, solids with flat faces, in which the particles are stacked in a regular pattern. The liquid above them is still saturated, with 32 g in it.\n\nCommon salt would give you 1 g. To get salt you have to take the water away instead. In the salt pans of Gujarat and Tamil Nadu the Sun does it."),
+        "Take 100 g of water at 60 °C with all the potassium nitrate it can hold: 106 g. Let it cool to 20 °C. Now it can hold only 32 g. The other $106 - 32 = 74$ g can't stay dissolved. It comes out as **crystals**, solids with flat faces, in which the particles are stacked in a regular pattern. (Snowflakes and frost are crystals too, of water.) The liquid above them is still saturated, with 32 g in it.\n\nCommon salt would give you 1 g. To get salt you have to take the water away instead. In the salt pans of Gujarat and Tamil Nadu the Sun does it."),
     SEC("Pure crystals from a dirty solid",
-        "A chemist cleans copper sulfate like this. Dissolve it in as little hot water as you can. **Filter** it hot: sand and dust stay on the paper as the **residue**, and the clear blue **filtrate** runs through. Let it cool. Copper sulfate crystallises, but a little salt that was mixed in stays dissolved, because there is far too little of it to saturate the water. Filter again, rinse with a little cold water, and dry.\n\n**Cool slowly** and the particles have time to find their places: a few large crystals grow. Cool fast, and thousands start at once and stay tiny.",
+        "A chemist cleans copper sulfate like this. Dissolve it in as little hot water as you can. (In class the teacher adds a drop of dilute sulfuric acid, which keeps this solution clear.) **Filter** it hot: sand and dust stay on the paper as the **residue**, and the clear blue **filtrate** runs through. Let it cool. Copper sulfate crystallises, but a little salt that was mixed in stays dissolved, because there is far too little of it to saturate the water. Filter again, rinse with a little cold water, and dry.\n\n**Cool slowly** and the particles have time to find their places: a few large crystals grow. Cool fast, and thousands start at once and stay tiny.",
         figure=FOUR)],
   points=["A saturated solution can dissolve no more of the solid at that temperature.",
           "Solubility is the most that dissolves in 100 g of water. Twice the water holds twice as much.",
-          "For most solids the solubility rises with temperature, for some steeply and for others hardly at all.",
+          "For most solids the solubility rises with temperature, for some steeply and for others hardly at all. For gases it falls.",
           "Crystals from cooling = what the water could hold hot − what it can hold cold.",
           "To purify a solid: dissolve in a little hot water, filter hot, cool slowly, collect and dry the crystals."],
   eqs=[("\\text{dissolves} = S \\times \\frac{\\text{mass of water}}{100\\text{ g}}", "S is the solubility, for 100 g of water. Scale it to the water you have."),

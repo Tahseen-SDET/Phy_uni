@@ -3,7 +3,8 @@ Four concepts: distilling a solution; two liquids that boil at least about 25 °
 Boiling points: acetone 56, chloroform 61, alcohol 78, benzene 80, water 100 °C. The temperature curve is the model's (chem2.js): 50 mL of
 acetone and 50 mL of water, one evaporation, from the measured vapour compositions. Sea water: 35 g of salt in a litre, 3.5% by mass.
 Kannauj: copper still (deg), bamboo pipe (chonga), copper receiver in a tank of water (bhapka), about 4000 kg of roses for 1 kg of oil.
-Shares of the solvent's way are those of the model's paper; another paper gives others."""
+Shares of the solvent's way are those of the model's paper; another paper gives others.
+Read against NCERT Class 9 (2026-27), chapter 5, on 28 December 2026."""
 import math
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, sw, tx, set_topics
@@ -76,7 +77,7 @@ C3 = pack2("C3", year="chem-g9", sim="paper", covers=["chem.distillation", "chem
         figure=DEG),
     SEC("Pulling ink apart",
         "Draw a line in **pencil** near the end of a strip of filter paper. Put a small spot of ink on it, and let it dry. Hang the strip in a little solvent, with the spot **above** the liquid. The solvent soaks upwards and carries the dyes with it. This is **paper chromatography**, and the finished strip is a **chromatogram**.\n\nEach dye is torn two ways: it dissolves in the moving solvent, and it clings to the paper. A dye that dissolves well and clings little travels far. So the dyes come apart.",
-        figure=BEFORE, after="Some inks don't dissolve in water at all. The green of a leaf doesn't either. Then you need another solvent, such as alcohol, or alcohol mixed with water."),
+        figure=BEFORE, after="Some inks don't dissolve in water at all. The green of a leaf doesn't either. Then you need another solvent, such as alcohol, or alcohol mixed with water. For food colours, water with a little salt in it (about 2%) often works better than plain water."),
     SEC("Reading a chromatogram",
         "Count the patches: the spot had **at least** that many substances in it. To find out which, put spots of known dyes on the same line. A patch at the same height, in the same colour, is probably the same dye.\n\nEach dye keeps its own share of the solvent's way. If blue goes 0.88 of the way on a short strip, it does so on a long one as well.",
         explore=EXPLORE([("s", "The solvent has come", 1, 11, 0.5, 5, "cm")], GROW, readout=[("Blue", "0.88*s", "cm"), ("Pink", "0.56*s", "cm"), ("Yellow", "0.26*s", "cm")], title="Let it run", text="How far apart are blue and pink after 5 cm, and after 10 cm?"))],

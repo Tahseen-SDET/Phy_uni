@@ -4,7 +4,8 @@ Purities and temperatures are the model's (chem2.js, from the measured vapour co
 100 mL, first 20 mL collected: 76, 86, 89, 91, 93, 95% after 1, 2, 3, 4, 5, 9 evaporations. By distilling alone, alcohol and water stop at
 about 96% alcohol. Boiling ranges of the fractions of crude oil are rounded; refineries set them as they need. A barrel is 159 L.
 Liquid air: nitrogen -196, argon -186, oxygen -183 °C. Column: 1.5 mL of solvent in each cm; shares of the solvent's speed 0.96, 0.41,
-0.19 with 30% acetone, and 0.95, 0.26, 0.10 with 20%. Tswett separated leaf pigments on a column of chalk from 1901 to 1906."""
+0.19 with 30% acetone, and 0.95, 0.26, 0.10 with 20%. Tswett separated leaf pigments on a column of chalk from 1901 to 1906.
+Read against CBSE's Science at Advanced Level (2026-27), chapter 8, on 28 December 2026."""
 import math
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, sw, tx, set_topics
@@ -54,16 +55,16 @@ A1 = pack2("A1", year="chem-g9", sim="still", covers=["chem.fractional", "chem.c
         "Alcohol boils at 78 °C and water at 100 °C, only 22 °C apart. Distil a mixture with 40% alcohol, and what comes over first has 76%. Better, but not good. So distil that once more: 86%. And again: 89%. Each time you boil it, the vapour is richer in alcohol than the liquid it came from.\n\nThe steps get smaller, and near 96% they stop. There the vapour has the same make-up as the liquid. The last few per cent of water have to be taken out in some other way.",
         figure=LADDER),
     SEC("A column does it for you",
-        "Nobody wants to distil nine times. Put a tall tube filled with **glass beads** on the flask. The vapour touches a cool bead and condenses. Hot vapour from below boils the drop again, and what leaves it is richer in alcohol. This happens on every layer of beads. Water, which condenses more easily, runs back down. This is **fractional distillation**.\n\nThe column is hottest at the bottom and coolest at the top. It must be heated slowly, or everything rushes through it unsorted.",
+        "Nobody wants to distil nine times. Put a tall tube filled with **glass beads** on the flask. The vapour touches a cool bead and condenses. Hot vapour from below boils the drop again, and what leaves it is richer in alcohol. This happens on every layer of beads. Water, which condenses more easily, runs back down. This is **fractional distillation**.\n\nYou need it when the boiling points are less than about 25 °C apart. The column is hottest at the bottom and coolest at the top. It must be heated slowly, or everything rushes through it unsorted.",
         figure=COLUMN),
     SEC("What the thermometer tells you",
         "Without a column the temperature climbs all the time: alcohol and water are coming over together, in a mixture that changes. With a column it stays at 78 °C until the alcohol is finished, and then jumps to 100 °C. **Flat** means one substance, or nearly. A **jump** means: change the beaker.",
         figure=CURVES),
     SEC("A tower for crude oil",
-        "Crude oil is a mixture of hundreds of substances, made of carbon and hydrogen. Nobody needs each of them pure. So a refinery sorts them into **fractions**, groups that boil in the same range. The vapour enters the tower at about 370 °C and cools as it rises. What boils at a high temperature condenses low down; what boils at a low temperature climbs high. Pipes lead each fraction out at its own floor, day and night, without ever stopping.",
+        "Crude oil is a mixture of hundreds of substances, made of carbon and hydrogen. Nobody needs each of them pure. So a refinery sorts them into **fractions**, groups that boil in the same range. The vapour enters the tower at about 370 °C and cools as it rises. What boils at a high temperature condenses low down; what boils at a low temperature climbs high. Pipes lead each fraction out at its own floor, day and night, without ever stopping. The gas from the top (propane and butane) is pressed into cylinders as **LPG**, and the tar from the bottom, **bitumen**, goes on roads.",
         figure=TOWER),
     SEC("Sorting by clinging",
-        "On paper you can separate a dot. A chemist who has made a gram of a medicine needs more room, and fills a glass tube with fine white **silica**. The mixture goes on top, and a solvent, the **eluent**, runs through it. The silica is the **stationary phase**: it stays. The solvent is the **mobile phase**: it moves.\n\nWhat clings least to the silica is carried along fastest and leaves first. You catch each band in its own test tube. The Russian botanist Mikhail Tswett did this with the colours of leaves more than a hundred years ago, and gave the method its name: “writing with colour”.",
+        "On paper you can separate a dot. A chemist who has made a gram of a medicine needs more room, and fills a glass tube with fine white **silica** or alumina. The mixture goes on top, and a solvent, the **eluent**, runs through it. The silica is the **stationary phase**: it stays. The solvent is the **mobile phase**: it moves.\n\nClinging to a surface like this is called **adsorption**. What clings least is carried along fastest and leaves first. You catch each band in its own test tube. The Russian botanist Mikhail Tswett did this with the colours of leaves more than a hundred years ago, and gave the method its name: “writing with colour”.",
         explore=EXPLORE([("v", "Solvent run through", 0, 160, 5, 25, "mL")], SILICA, title="Run the column", text="Which colour leaves first? After how many millilitres has the green gone?"))],
   points=["Each time a mixture is boiled and condensed, the part that boils more easily becomes purer.",
           "A fractionating column repeats this on every layer of beads. It is hot below and cool above.",
@@ -258,7 +259,7 @@ A1 = pack2("A1", year="chem-g9", sim="still", covers=["chem.fractional", "chem.c
       "Second column: red beans that moved up, divided by all beans that moved up. Third column: red beans that moved up, divided by the red beans you threw for. How does the second column change from step to step? What does the third one do? And how many of your 60 red beans are left at the end?"),
   sample=[[1, 68, 68], [2, 79, 66], [3, 90, 67], [4, 92, 67], [5, 100, 67]],
   vocab=[("Fractional distillation", "Distillation through a column, for liquids that boil close together."), ("Fractionating column", "A tall tube with a large surface inside, on which vapour condenses and boils again many times."), ("Fraction", "A part of a mixture that boils within a certain range."),
-         ("Stationary phase", "The part of a chromatography that stays still: paper, or silica."), ("Mobile phase, or eluent", "The solvent that moves through and carries the substances."), ("Elution", "Washing a substance out of a column with a solvent.")],
+         ("Stationary phase", "The part of a chromatography that stays still: paper, or silica."), ("Mobile phase, or eluent", "The solvent that moves through and carries the substances."), ("Adsorption", "Clinging to the surface of a solid. (To absorb is to soak up.)"), ("Elution", "Washing a substance out of a column with a solvent.")],
   judge=J("A company wants alcohol without any water, for a laboratory. It has a column that gives 95.5% alcohol.",
       "Engineer 1: “Let us build a column twice as tall. Then we get 100%.”",
       "Engineer 2: “It won't help. We need something else that takes the last water out.”",
@@ -279,9 +280,9 @@ A1 = pack2("A1", year="chem-g9", sim="still", covers=["chem.fractional", "chem.c
           ["Is it cooler or hotter where G leaves?", "Cooler.", "So which one has the lower boiling point?", "G. Lower boiling point goes with shorter chains, a thinner liquid, and easier burning."], "Higher in the tower means a lower boiling point: shorter chains, thinner, burns more easily.")])],
   unit_set=dict(title="Unit 1 review: mixtures and how to part them", intro="Mixed problems from the whole unit: kinds of mixture, concentration, solubility and crystals, and all the ways to separate. Several need ideas from more than one lesson.",
     problems=[
-      N(1, "unit", "25 g of sugar is dissolved in 100 g of water. What is the concentration of the solution, in per cent by mass?", 20, "%", "25/125*100",
-        ["By mass: the sugar divided by the whole solution.", "The solution weighs $25 + 100 = 125$ g.", "$25/125 \\times 100$.", "20%."],
-        "$25/125 \\times 100 = 20\\%$.", topic="chem.concentration"),
+      N(1, "unit", "Brass is a solid mixture. A foundry melts 105 g of copper together with 45 g of zinc for one door handle. What percentage of the brass is copper, by mass?", 70, "%", "105/(105+45)*100",
+        ["By mass: the copper divided by the whole alloy.", "The handle weighs $105 + 45 = 150$ g.", "$105/150 \\times 100$.", "70%."],
+        "$105/150 \\times 100 = 70\\%$.", topic="chem.concentration"),
       C(1, "unit", "A torch shines through three clear-looking glasses. Its beam shows only in the second. The second glass holds a…",
         [("solution, because it looks clear", "In a solution the pieces are too small to scatter light, so no beam shows."), ("*colloid, because its pieces scatter the light", "Yes: they are large enough to throw light sideways, and too small to settle."), ("pure liquid, because it is all one thing", "A pure liquid shows no beam."), ("saturated solution, because it is full", "Full or not, a solution shows no beam.")],
         ["What makes a beam visible from the side?", "Pieces that scatter the light.", "In which mixture are they large enough, but still floating?", "A colloid."],

@@ -3,7 +3,9 @@ Three concepts: pure substances and mixtures; the size of the pieces, which deci
 Facts used: 1 nm is a millionth of a millimetre; a sugar molecule is about 1 nm wide, a droplet of fat in shop milk about 500 nm,
 a grain of clay a few thousand; visible light has waves of 400 to 700 nm; a saline drip is 0.9 g of salt in 100 mL; sea water
 is about 3.5% salt by mass, the Dead Sea about 34%; at room temperature 100 g of water dissolves 36 g of salt.
-School books differ on the line between a colloid and a suspension (100 nm or 1000 nm): the lesson says so, and no question turns on it."""
+School books differ on the line between a colloid and a suspension (100 nm or 1000 nm): the lesson says so, and no question turns on it.
+Read against NCERT Class 9 (2026-27), chapter 5, on 28 December 2026. ORS in the camp at Bangaon, 1971: 3.6% of the patients died, against 20-30% in camps that had
+only drips (Hektoen International; Bulletin of the WHO 2001). An ORS packet of today's WHO mixture is made for 1 litre."""
 from lib import *
 from math import log10
 from draw import P, box, dot, gl, ic, ln, sw, tx, set_topics
@@ -38,6 +40,15 @@ def beams():
     return P(138, out + [gl(0, 350, 36, 4, 2)],
              "A torch shines through three glasses in a dark room. In salt water no beam can be seen from the side. In milky water the beam shows. In muddy water it shows too, and mud lies at the bottom.", W=350)
 
+def emulsions():
+    out = []
+    for x, ph, md, a, b, c in [(14, '#ffd24a', '#cfe6f7', 'oil in water', 'milk, vanishing cream', 4), (182, '#8fc4ec', '#ffe9a8', 'water in oil', 'butter, cold cream', 4)]:
+        out += [sw(x, 36, 144, 92, md), ln([[x, 128], [x, 36], [x + 144, 36], [x + 144, 128]], 4, 3)]
+        for i, (dx, dy, r) in enumerate([(24, 22, 10), (58, 66, 12), (92, 26, 11), (122, 62, 10), (28, 68, 8), (60, 28, 7), (94, 70, 8), (124, 26, 7)]): out += [dot(x + dx, 36 + dy, 2 if ph == '#ffd24a' else 1, r)]
+        out += [tx(a, x + 72, 138, 3), tx(b, x + 72, 16)]
+    return P(156, out + [tx('drops: the dispersed phase; the rest: the medium', 170, -2, 4)],
+             "Two boxes of an emulsion. On the left drops of oil are spread in water, as in milk and vanishing cream. On the right drops of water are spread in oil, as in butter and cold cream.")
+
 def cylinder100():
     return P(150, [gl(0, 340, 10), box(24, 12, 46, 112, 1), ln([[24, 134], [24, 12], [70, 12], [70, 134]], 4, 3), *[ln([[24, 12 + 11.2 * i], [34, 12 + 11.2 * i]], 4, 1.6) for i in range(1, 11)],
                    tx('100 mL', 80, 124, 4, 'start'), tx('0.9 g of salt is dissolved in it', 80, 98, 2, 'start'), tx('A drip bag holds five of these:', 80, 66, None, 'start'), tx('500 mL of solution', 80, 46, 1, 'start'), tx('5 × 0.9 g = 4.5 g of salt', 80, 26, 2, 'start')],
@@ -60,28 +71,31 @@ C1 = pack2(1, year="chem-g9", sim="solution", covers=["chem.mixtures", "chem.sol
   core="Most things around us are **mixtures**: two or more substances together, each still itself. What a mixture does depends on the **size of its pieces**. In a **solution** they are single molecules or ions, smaller than about 1 nm, and nobody can see or filter them. In a **colloid** such as milk they are bigger, and scatter light, but don't sink. In a **suspension** such as muddy water they sink. How strong a solution is, its **concentration**, is the mass of the solute out of the mass of the **whole** solution, as a percentage.",
   chapter=[
     SEC("One substance, or several?",
-        "To a chemist, a **pure** substance is one substance and nothing else. Distilled water is pure, and a 24-carat gold bar is as good as pure. Milk is not, whatever the packet says: “pure” there means that nobody has added anything. Milk itself is water, fat, protein, sugar and minerals. That makes it a **mixture**.\n\nMixtures come in two kinds. In a **homogeneous** one every sip or bite is the same: salt water, air, brass. In a **heterogeneous** one it isn't: sand in water, or a bowl of bhel, where one spoonful has more peanuts than the next."),
+        "To a chemist, a **pure** substance is one substance and nothing else. Distilled water is pure, and a 24-carat gold bar is as good as pure. Milk is not, whatever the packet says: “pure” there means that nobody has added anything. Milk itself is water, fat, protein, sugar and minerals. That makes it a **mixture**.\n\nMixtures come in two kinds. In a **homogeneous** one every sip or bite is the same: salt water, air, brass. In a **heterogeneous** one it isn't: sand in water, or a bowl of bhel, where one spoonful has more peanuts than the next. A mixture needn't be a liquid. Brass is copper with zinc, bronze copper with tin, and stainless steel iron with about a sixth of chromium, some nickel and a little carbon. Such mixtures of metals are called **alloys**."),
     SEC("It is all about size",
         "Stir sugar into water and it disappears. It hasn't gone: every sip is sweet, and the glass weighs more by exactly the sugar you added. The crystals have come apart into single molecules, each about a nanometre wide. (One nanometre, 1 nm, is a millionth of a millimetre.) That is a **solution**. The sugar is the **solute** and the water the **solvent**.\n\nMud breaks up too, but only into grains, each thousands of times wider than a sugar molecule. That is a **suspension**. In between lie the **colloids**: milk, ink, fog, jelly.",
-        figure=sizes(), after="Books don't agree on the line between a colloid and a suspension: some put it at 100 nm, others at 1000 nm. Nature has no sharp line there. The mixture just settles more and more easily as its pieces grow."),
+        figure=sizes(), after="Books don't agree on the line between a colloid and a suspension: some put it at 100 nm, others, the NCERT book among them, at 1000 nm. Nature has no sharp line there. The mixture just settles more and more easily as its pieces grow."),
     SEC("Three tests",
         "**Leave it.** A suspension settles. The other two don't. **Filter it.** Filter paper has holes a few thousand nanometres wide. It catches the mud, but milk and salt water run straight through. **Shine a torch through it** in a dark room, and look from the side. In salt water you see nothing. In milky water the whole beam lights up. This is the **Tyndall effect**. Light is a wave about 500 nm long. It passes things far smaller than that as if they weren't there, but pieces about as wide as the wave throw it in all directions, some of it into your eye. That is why headlights make beams in fog, and the Sun makes them in a smoky kitchen.",
         figure=beams()),
+    SEC("One thing spread through another",
+        "A colloid has two parts: small pieces, the **dispersed phase**, and what they are spread in, the **dispersion medium**. In fog, drops of water are spread in air.\n\nIf both parts are liquids, it is an **emulsion**. Milk is oil in water, and so is vanishing cream. Butter and cold cream are water in oil. Shake oil with water, and the drops soon join into two layers again. An **emulsifier** coats the drops and keeps them apart. Proteins do that in milk, and soap does it with the grease on a plate.",
+        figure=emulsions()),
     SEC("How strong is it?",
         "Two spoons of sugar in a cup are not the same as two spoons in a bucket. The **concentration** says how much solute there is in a given amount of solution. By mass it is the solute out of every 100 g of the **whole solution**, not of the water. So 10 g of salt in 100 g of water isn't 10%. The solution weighs 110 g, and $10/110 \\times 100 = 9.1\\%$.",
         explore=EXPLORE([("s", "Sugar", 5, 100, 5, 25, "g"), ("w", "Water", 25, 200, 25, 100, "g")], mixbar,
             readout=[("Concentration by mass", "100*s/(s+w)", "%")], title="Out of the whole", text="Make a 20% solution in two different ways. Then add as much sugar as water: is that 100%?")),
     SEC("Percentages on labels",
-        "Liquids are easier to measure than to weigh, so labels often use volume. A saline drip says 0.9% w/v: 0.9 g of salt in every 100 mL of solution. Hand rub says 70% v/v: 70 mL of alcohol in every 100 mL. With all three kinds the rule is the same: **solute out of the whole solution, times 100**. To make a solution weaker you add solvent. The solute stays the same, and only the whole grows.",
+        "Liquids are easier to measure than to weigh, so labels often use volume. A saline drip says 0.9% w/v (NCERT writes m/v): 0.9 g of salt in every 100 mL of solution. Hand rub says 70% v/v: 70 mL of alcohol in every 100 mL. With all three kinds the rule is the same: **solute out of the whole solution, times 100**. The right strength can save a life. In 1971 Dr Dilip Mahalanabis gave thousands of cholera patients in a camp at Bangaon salt and sugar in clean water: today's **ORS**. To make a solution weaker you add solvent. The solute stays the same, and only the whole grows.",
         figure=cylinder100())],
   points=["A pure substance is one substance only. Clear doesn't mean pure.",
-          "Homogeneous mixtures are the same all through; heterogeneous ones aren't.",
+          "Homogeneous mixtures are the same all through; heterogeneous ones aren't. Alloys, such as brass, are homogeneous solids.",
           "Solution: pieces under about 1 nm. They never settle, pass through a filter, and don't show a beam of light.",
           "Colloid: bigger pieces that don't settle but scatter light (the Tyndall effect). Suspension: pieces big enough to sink and to be filtered out.",
           "Concentration by mass = mass of solute ÷ mass of the whole solution × 100."],
-  eqs=[("\\text{concentration by mass} = \\frac{\\text{mass of solute}}{\\text{mass of solution}} \\times 100\\%", "The mass of the solution is the solute and the solvent together."),
-       ("\\text{concentration (w/v)} = \\frac{\\text{mass of solute in g}}{\\text{volume of solution in mL}} \\times 100\\%", "Grams of solute in every 100 mL of solution, as on a saline drip."),
-       ("\\text{concentration (v/v)} = \\frac{\\text{volume of solute}}{\\text{volume of solution}} \\times 100\\%", "For one liquid in another, as on a bottle of hand rub.")],
+  eqs=[("\\text{by mass} = \\frac{\\text{solute (g)}}{\\text{solution (g)}} \\times 100\\%", "Concentration by mass. The mass of the solution is the solute and the solvent together."),
+       ("\\text{w/v} = \\frac{\\text{solute (g)}}{\\text{solution (mL)}} \\times 100\\%", "Grams of solute in every 100 mL of solution, as on a saline drip."),
+       ("\\text{v/v} = \\frac{\\text{solute (mL)}}{\\text{solution (mL)}} \\times 100\\%", "For one liquid in another, as on a bottle of hand rub.")],
   mis=[(GONE, "Taste it, or weigh it: 200 g of water with 20 g of sugar weighs 220 g. Let the water evaporate and the sugar is back. It was only split into pieces too small to see."),
        (CLEAR, "Salt water, sugar water and mineral water are as clear as glass, and none of them is pure. Clear only means that the pieces are too small to scatter light. Some of those invisible things can make you ill."),
        (TEN, "The salt is part of the solution. 10 g out of 110 g is 9.1%. For a 10% solution you need 10 g of salt and 90 g of water.")],
@@ -239,7 +253,16 @@ C1 = pack2(1, year="chem-g9", sim="solution", covers=["chem.mixtures", "chem.sol
           "The depth at which a cross vanishes against the mass of mud in a litre of water. The curve falls from 60 centimetres at 50 milligrams to 15 at 200 and 5 at 600.", w=350, h=220))),
     D(4, N(3, "o4", "A juice factory has 80 kg of juice with 12% sugar. How many kilograms of water must evaporate to make a thick juice of 60% sugar?", 64, "kg", "80-80*12/60",
       ["The sugar stays: $80 \\times 0.12 = 9.6$ kg.", "It has to be 60% of what is left.", "$9.6/0.60 = 16$ kg.", "$80 - 16 = 64$ kg of water. That is why juice is thickened before it is shipped."],
-      "Sugar: 9.6 kg. New whole: 16 kg. Water gone: 64 kg."), ch=True)],
+      "Sugar: 9.6 kg. New whole: 16 kg. Water gone: 64 kg."), ch=True),
+    D(4, M("Three mixtures from a kitchen and a clinic.",
+      [C(1, "o2", "In butter, tiny drops of water are spread through fat. Which is the dispersed phase?",
+         [("*The water, as it is in small separate drops", "Yes: the pieces are the dispersed phase, and the fat round them is the medium."), ("The fat, as there is far more of it than water", "There is more of it, but it is what the drops are spread in: the medium."), ("Both, because butter is an emulsion of two liquids", "Each part has its own name: the drops are the phase, the rest is the medium."), ("Neither, because butter from the fridge is a solid", "It is hard, but inside it is still drops spread through fat.")],
+         ["Which of the two is in separate pieces?", "The water: it is in drops.", "What do we call the pieces?", "The dispersed phase."], "The pieces are the dispersed phase: the water."),
+       C(2, "o2", "Blood stands in a tube for an hour. The red cells have sunk, and the yellow liquid above them shows the beam of a torch. What is blood?",
+         [("*Cells in suspension, in a liquid that is a colloid", "Yes: the cells sink, and the proteins in the liquid scatter light without sinking."), ("A solution, because it is all red when it is fresh", "In a solution nothing sinks and no beam shows."), ("A colloid and no more, because it is thick and dark", "The liquid is one. But the cells are large enough to sink."), ("Pure, because nothing has been added to it at all", "It has cells, proteins, salts and sugar in it: a mixture.")],
+         ["What does the sinking tell you?", "Pieces that sink make a suspension.", "And the beam in the yellow liquid?", "It holds pieces that don't sink but scatter light: a colloid."], "The cells are in suspension, and the liquid is a colloid. School books often simply count blood as a colloid."),
+       N(1, "o4", "A packet of ORS, for people who have lost water through diarrhoea, is meant for 1 litre of water. Someone stirs it into 250 mL. How many times as strong as it should be is the drink?", 4, "", "1000/250",
+         ["The same powder is in less water.", "How many times does 250 mL fit into 1000 mL?", "$1000/250$.", "4 times. Too strong a drink pulls water out of the body, so always use exactly the water that the packet says."], "$1000/250 = 4$. So always use exactly the water that the packet says.", tol=0.001)]))],
   exit=[
     C(1, "o1", "Which of these mixtures is homogeneous?",
       [("*The air in a balloon", "Yes: it is the same all through."), ("A glass of lassi with bits of mango", "One sip has mango and the next hasn't."), ("Concrete with small stones in it", "You can see the stones: it differs from place to place."), ("Water with sand at the bottom", "The top and the bottom are different.")],
@@ -274,7 +297,8 @@ C1 = pack2(1, year="chem-g9", sim="solution", covers=["chem.mixtures", "chem.sol
   sample=[[5, 12.2, 61], [8, 7.4, 59.2], [10, 6.1, 61], [15, 4, 60], [20, 3, 60]],
   vocab=[("Homogeneous", "The same all through, like salt water. The opposite, heterogeneous, differs from place to place."), ("Solute", "The substance that is dissolved."), ("Solvent", "The liquid that dissolves it, such as water."),
          ("Colloid", "A mixture whose pieces are too small to settle but large enough to scatter light."), ("Suspension", "A mixture whose pieces are large enough to settle and to be filtered out."),
-         ("Tyndall effect", "The scattering of light by the pieces of a colloid, so that a beam can be seen from the side.")],
+         ("Tyndall effect", "The scattering of light by the pieces of a colloid, so that a beam can be seen from the side."),
+         ("Emulsion", "Drops of one liquid spread through another that it doesn't dissolve in, such as milk."), ("Dispersed phase", "The pieces of a colloid. What they are spread in is the dispersion medium.")],
   judge=J("Two glasses of sugar water stand on a table. One has 20 g of sugar in 80 g of water, the other 40 g of sugar in 160 g of water. Which is sweeter?",
       "Aman: “The second one. It has twice as much sugar in it, so every sip has twice as much.”",
       "Zoya: “They are equally sweet. In both of them every 100 g holds 20 g of sugar.”",

@@ -3,7 +3,8 @@ Four concepts: a separating funnel (density); sublimation; a centrifuge and alum
 Densities: mustard oil 0.91, kerosene 0.80, water 1.00 g/mL. Clay 0.001 mm across sinks about 10 cm in 32 hours (Stokes); a centrifuge at
 1000 times gravity does it in about 2 minutes. Alum: about 30 mg for a litre of muddy water. The paper centrifuge ("paperfuge", Stanford,
 2017): a paper disc on strings, up to 125 000 turns a minute, blood apart in about a minute and a half, made for less than a dollar.
-Milk has about 4% fat, butter about 82%."""
+Milk has about 4% fat, butter about 82%.
+Read against NCERT Class 9 (2026-27), chapter 5, on 28 December 2026."""
 import math
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, sw, tx, set_topics
@@ -49,16 +50,16 @@ C4 = pack2("C4", year="chem-g9", sim="separate", covers=["chem.separating", "che
         "Shake oil with water, and let it stand. The drops of oil rise, join, and soon there are two layers. They don't dissolve in each other, and the oil is less dense, so it floats. A **separating funnel** has a tap at its lowest point. Take out the stopper, open the tap, and let the water run out. Slow down as the oil comes near, and close the tap when it gets there.\n\nTwo such liquids with the same density would never form layers, and the funnel would be useless.",
         figure=FUN),
     SEC("A solid that skips the liquid",
-        "Leave camphor in an open dish, and in a few days it has vanished, though nobody ever saw a puddle. It turns from a solid straight into vapour. This is **sublimation**. On cool glass the vapour turns straight back into a solid. Naphthalene (moth balls) and dry ice do it too.\n\nSo warm a mixture of camphor and sand under a cool funnel. The camphor leaves the dish and settles on the glass. The sand can't follow.",
+        "Leave camphor in an open dish, and in a few days it has vanished, though nobody ever saw a puddle. It turns from a solid straight into vapour. This is **sublimation**. On cool glass the vapour turns straight back into a solid, which is called **deposition**. Naphthalene (moth balls) and dry ice do it too.\n\nSo warm a mixture of camphor and sand under a cool funnel. The camphor leaves the dish and settles on the glass. The sand can't follow.",
         figure=SUBL),
     SEC("Too fine to sink",
         "Clay grains a thousandth of a millimetre across need more than a day to sink through a glass of water. In a **centrifuge** the tubes are whirled round. Whatever is denser than the liquid is driven outwards, to the end of the tube, as if gravity were a thousand times stronger. This is how blood is parted into cells and plasma, and milk into cream and skimmed milk.\n\nIt can't do everything. Dissolved salt is in single ions, and no centrifuge in a school or hospital will bring them down.",
         explore=EXPLORE([("n", "Times stronger than gravity", 50, 2000, 50, 200, "")], SPIN, readout=[("Clay is down in", "1920/n", "min")], title="Spin it", text="How strong must the spin be, so that the clay is down in 2 minutes?")),
     SEC("Make it clump",
-        "There is a gentler way for muddy water. Stir in a little **alum** (fitkari). The fine grains of clay, which pushed each other apart before, now stick together in clumps. Clumps are large, and they sink within minutes. This is **coagulation**. Then pour off the clear water, or filter it. Lemon juice does the same to the proteins of milk: that is paneer.",
+        "There is a gentler way for muddy water. Stir in a little **alum** (fitkari). The fine grains of clay, which pushed each other apart before, now stick together in clumps. Clumps are large, and they sink within minutes. This is **coagulation**. When they have settled (**sedimentation**), pour off the clear water (**decantation**), or filter it. Lemon juice does the same to the proteins of milk: that is paneer.",
         figure=ALUM, after="Clear isn't the same as safe. Alum takes out mud, and many germs with it, but not all of them. Water for drinking still has to be boiled or treated with chlorine."),
     SEC("Which method?",
-        "Don't begin with a method. Begin with a question: **what can one of them do that the other can't?** Is something dissolved? Are there two layers? Does one of them turn to vapour? How large are the pieces? Then the chart gives you the method.\n\nIn a mixture of three or four substances, take out one after the other. Start with whatever is easiest to remove without changing the rest: iron with a magnet, camphor with gentle heat. Water comes later, because it makes everything wet.",
+        "Don't begin with a method. Begin with a question: **what can one of them do that the other can't?** Is something dissolved? Are there two layers? Does one of them turn to vapour? How large are the pieces? Then the chart gives you the method.\n\nIn a mixture of three or four substances, take out one after the other. Start with whatever is easiest to remove without changing the rest: iron with a magnet, camphor with gentle heat. Water comes later, because it makes everything wet. With salt water it depends on what you want: evaporate it to get the salt, crystallise it slowly to get the salt pure, distil it to keep the water. And nothing in this unit takes an alloy apart: in brass the two metals are mixed atom by atom.",
         figure=CHOOSE)],
   points=["Separating funnel: two liquids that don't mix and differ in density. The denser one runs out first.",
           "Sublimation: a solid that turns straight into vapour is caught again on cool glass.",
@@ -257,7 +258,7 @@ C4 = pack2("C4", year="chem-g9", sim="separate", covers=["chem.separating", "che
       "For the last column, divide the depth by the time. Is it the same in every row? What does the bottle without alum show? And what is left in the clear water, where the torch still shows a beam?"),
   sample=[[5, 12, 2.4], [10, 25, 2.5], [15, 36, 2.4], [20, 49, 2.45], [25, 60, 2.4]],
   vocab=[("Separating funnel", "A funnel with a tap, for draining the lower of two liquid layers."), ("Immiscible", "Not mixing: such liquids form separate layers."), ("Sublimation", "A solid turning into vapour without becoming a liquid."),
-         ("Centrifuge", "A machine that spins tubes, so that denser pieces go to the outer end."), ("Coagulation", "Fine particles sticking together in clumps."), ("Plasma", "The clear yellow liquid of blood, without its cells.")],
+         ("Centrifuge", "A machine that spins tubes, so that denser pieces go to the outer end."), ("Coagulation", "Fine particles sticking together in clumps."), ("Sedimentation and decantation", "Letting the solid settle, and then pouring off the clear liquid."), ("Deposition", "A vapour turning straight into a solid."), ("Plasma", "The clear yellow liquid of blood, without its cells.")],
   judge=J("After a flood, the water from a well is brown. A family stirs in alum. An hour later the water is as clear as glass.",
       "Rohit: “Clear water is clean water. Now we can drink it.”",
       "Fatima: “The mud is gone. The germs may not be. We boil it first.”",
