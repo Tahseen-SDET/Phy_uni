@@ -35,9 +35,9 @@ export const INKS = [
 export const inkOf = p => pick(INKS, p.ink);
 const logit = r => Math.log(r / (1 - r)), back = x => 1 / (1 + Math.exp(-x));
 const between = (a, b, u) => back(logit(a) + (logit(b) - logit(a)) * u);
-// Each colour's share of the solvent's way (its Rf), and how far it has come (cm). With the start line under the solvent the
+// Each colour's share of the solvent's way (its Rf; under a hundredth it doesn't move), and how far it has come (cm). With the start line under the solvent the
 // ink washes off into the beaker, and nothing climbs.
-export const rfs = p => inkOf(p).dyes.map(([, , w, a]) => between(w, a, p.alcohol / 100));
+export const rfs = p => inkOf(p).dyes.map(([, , w, a]) => { const r = between(w, a, p.alcohol / 100); return r < 0.01 ? 0 : r; });
 export const climbed = p => rfs(p).map(r => p.line ? r * p.front : 0);
 export const farthest = p => Math.max(...climbed(p));
 // Patches less than half a centimetre apart look like one.

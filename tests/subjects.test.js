@@ -12,6 +12,7 @@ import { mergeLegacy } from '../src/app/engine/syncmerge.js';
 import { parseUnit } from '../src/app/engine/units.js';
 import { MODELS, OUTPUTS, sayValue } from '../src/app/engine/predict.js';
 import { SIZES, SALTS, PLUS, MINUS, kindOf, percent, beam, sinks, canHold, turned, closest, cameBack, beyond, NEAR, fewest, formulaOf, compound, isBuilt } from '../src/app/engine/chem.js';
+import { TOOLS, INKS, MIXES, BLENDS, WAYS, DISH, reading, misread, trueOf, rfs, climbed, patches, runOf, headT, purity, speeds, leaves, gapOf, lastOut, apart, works } from '../src/app/engine/chem2.js';
 import { parseFormula } from '../src/app/engine/equation.js';
 
 describe('subjects', () => {
@@ -137,11 +138,45 @@ describe('chemistry', () => {
     const c = J('content/legacy/SIM_CONTROLS.json').formula; expect([c[0][8].length, c[1][8].length]).toEqual([PLUS.length, MINUS.length]);
     c[0][8].forEach((s, i) => expect(s.startsWith(PLUS[i].name + ','))); c[1][8].forEach((s, i) => expect(s.startsWith(MINUS[i].name + ',')).toBe(true));
   });
+  it('reads instruments right at eye level, and wrong from above or below', () => {
+    for (let tool = 0; tool < TOOLS.length; tool++) for (let amount = 10; amount <= 90; amount += 0.5) expect(misread({ tool, amount, eye: 0, zero: 1 }), TOOLS[tool].name + amount).toBeCloseTo(0, 9);
+    const at = (tool, eye) => reading({ tool, amount: 46.5, eye, zero: 1 });
+    expect([at(0, 12), at(0, 0), at(0, -12)]).toEqual([49.5, 46.5, 43.5]);
+    expect(at(1, 12)).toBeCloseTo(23.05, 9); expect(at(1, -12)).toBeCloseTo(23.45, 9);   // a burette's numbers grow downwards
+    expect(reading({ tool: 3, amount: 46.5, eye: 12, zero: 0 })).toBeCloseTo(trueOf({ tool: 3, amount: 46.5 }) + DISH, 9); expect(at(3, 12)).toBeCloseTo(23.25, 9);
+  });
+  it('lets each dye keep its share of the solvent’s way', () => {
+    for (let ink = 0; ink < INKS.length; ink++) for (const alcohol of [0, 40, 100]) {
+      const p = { ink, alcohol, front: 5, line: 1 }; rfs(p).forEach(r => { expect(r > 0).toBe(ink < 3 || alcohol > 0); expect(r).toBeLessThan(1); });
+      climbed({ ...p, front: 10 }).forEach((d, i) => expect(d).toBeCloseTo(2 * climbed(p)[i], 9)); expect(patches({ ...p, line: 0 })).toBe(0);
+    }
+    const marker = alcohol => ({ ink: 3, alcohol, front: 9, line: 1 }); expect([2, 9].map(front => MODELS.paper.f({ ...marker(0), front }))).toEqual([0, 0]); expect([50, 60].map(a => patches(marker(a)))).toEqual([1, 3]);
+    expect(patches({ ink: 2, alcohol: 0, front: 10, line: 1 })).toBe(1);
+  });
+  it('distils as the measured vapours say', () => {
+    for (const mix of [1, 2]) for (const col of [0, 3, 8]) {
+      const r = runOf({ mix, col }), m = MIXES[mix], boils = m.vle[m.vle.length - 1][2];
+      r.forEach((q, i) => { if (i) { expect(q[1]).toBeGreaterThanOrEqual(r[i - 1][1] - 1e-6); expect(q[2]).toBeLessThanOrEqual(r[i - 1][2] + 1e-6); } expect(q[1]).toBeLessThanOrEqual(100.0001); expect(q[1]).toBeGreaterThan(boils - 0.3); });
+      expect(purity({ mix, col, got: 95 }) * 0.95).toBeCloseTo(m.share, 0);   // nothing is lost: nearly all of it has come over
+    }
+    const got = (mix, col, v) => purity({ mix, col, got: v }); expect([got(2, 0, 30), got(2, 8, 30)].map(v => Math.round(v * 10) / 10)).toEqual([74.8, 94.8]); expect(got(2, 2, 20)).toBeLessThan(90); expect(got(2, 3, 20)).toBeGreaterThan(90);
+    for (let col = 0; col < 8; col++) expect(got(2, col + 1, 20)).toBeGreaterThan(got(2, col, 20)); expect(got(2, 8, 20)).toBeLessThan(96.6);   // alcohol and water stop near 96%
+    expect([purity, headT].map(f => f({ mix: 0, col: 0, got: 50 }))).toEqual([100, 100]);
+  });
+  it('brings out first what clings least to the silica', () => {
+    for (const length of [10, 20, 30]) for (let acetone = 10; acetone <= 60; acetone += 5) { const p = { length, acetone }, v = leaves(p); expect(v[0] < v[1] && v[1] < v[2]).toBe(true); expect(speeds(p).every(r => r > 0 && r < 1)).toBe(true); expect(lastOut(p)).toBeGreaterThan(v[2]); }
+    expect(leaves({ length: 20, acetone: 30 }).map(Math.round)).toEqual([31, 72, 155]); expect(gapOf({ length: 20, acetone: 30 })).toBeGreaterThan(0); expect(gapOf({ length: 20, acetone: 60 })).toBeLessThan(0);
+  });
+  it('separates only what differs', () => {
+    const ok = BLENDS.map((_, blend) => WAYS.map((_, way) => works({ blend, way }))); expect(ok).toEqual([[true, false, true, true], [false, true, false, false], [false, false, true, true], [false, false, false, false]]);
+    for (let time = 0; time <= 10; time++) expect(apart({ blend: 3, way: 2, time })).toBe(0); expect(apart({ blend: 1, way: 1, time: 5 })).toBe(62.5); expect(apart({ blend: 2, way: 2, time: 2 })).toBe(100);
+    const c = J('content/legacy/SIM_CONTROLS.json'); expect(c.separate[0][8]).toEqual(BLENDS); expect(c.separate[1][8]).toEqual(WAYS); expect(c.instruments[0][8]).toEqual(TOOLS.map(t => t.name)); expect(c.paper[0][8]).toEqual(INKS.map(k => k.name)); expect(c.still[0][8]).toEqual(MIXES.map(m => m.name));
+  });
   it('is on trial: its whole path stands, with the written lessons in their places', () => {
     const y = yearInfo('chem-g9'), written = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).sort();
     expect(y.units.map(u => u.weeks.length)).toEqual([6, 7, 7, 4]); expect(y.slots.length).toBe(24); expect(y.extras).toEqual([]);
     expect(y.slots.filter(s => s.track === 'open').map(s => s.week)).toEqual([13, 22, 23, 24]);
-    expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-c12', 18, 'C12']]);
+    expect(written.map(f => { const p = J('content/weeks/chem-g9/' + f); return [p.id, p.week, p.code]; })).toEqual([['chem-g9-w01', 1, 'C1'], ['chem-g9-t1', 2, 'T1'], ['chem-g9-c2', 3, 'C2'], ['chem-g9-c3', 4, 'C3'], ['chem-g9-c4', 5, 'C4'], ['chem-g9-a1', 6, 'A1'], ['chem-g9-c5', 7, 'C5'], ['chem-g9-c12', 18, 'C12']]);
   });
   it('reads femtometres', () => { expect(parseUnit('fm').factor).toBeCloseTo(1e-15, 25); expect(parseUnit('ft').factor).toBeCloseTo(0.3048, 9); });
   it('reads grams per cubic decimetre', () => {

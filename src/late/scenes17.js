@@ -196,6 +196,7 @@ export const column = twoPanels('column', {
 
 // ---------- C4: four mixtures, four ways ----------
 export const workedAt = t => play(t, 6, 4);
+const mins = p => `${fmt(p.time)} ${p.time === 1 ? 'minute' : 'minutes'}`;
 const OIL = '#f2c14e', MUD = '#a9784c', SAND = '#d9b97f';
 // The mixture in a box (x, y, w, h), f of the way to being apart.
 function blend(g, k, x, y, w, h, f, t, how) {
@@ -217,7 +218,7 @@ const WHY = [
   ['Dissolved salt never settles, so there is only one layer.', 'Salt doesn’t turn to vapour here. Distil it instead.', 'Its particles are far too small to be driven down.', 'Alum can’t clump what is dissolved.']
 ];
 export const separate = twoPanels('separate', {
-  chips: p => [[BLENDS[Math.round(p.blend)], BLENDS[Math.round(p.blend)], C1], [WAYS[Math.round(p.way)], ['funnel', 'gentle heat', 'centrifuge', 'alum'][Math.round(p.way)], C5], [`After ${fmt(p.time)} minutes: ${fmt(apart(p))}% separated`, `${fmt(apart(p))}% apart`, C4]],
+  chips: p => [[BLENDS[Math.round(p.blend)], BLENDS[Math.round(p.blend)], C1], [WAYS[Math.round(p.way)], ['funnel', 'gentle heat', 'centrifuge', 'alum'][Math.round(p.way)], C5], [`After ${mins(p)}: ${fmt(apart(p))}% separated`, `${fmt(apart(p))}% apart`, C4]],
   a(g, p, t) {
     const { q } = workedAt(t), k = Math.round(p.blend), w = Math.round(p.way), f = apart({ ...p, time: p.time * q }) / 100;
     say(g, WAYS[w].toUpperCase(), 220, 18, ink, 'center', 14, '900'); if (w !== 2) line(g, 20, 278, 420, 278, GROUND, 4);
@@ -245,7 +246,7 @@ export const separate = twoPanels('separate', {
   },
   b(g, p) {
     const k = Math.round(p.blend), w = Math.round(p.way), v = apart(p), ok = works(p);
-    say(g, 'HOW MUCH IS SEPARATED', 20, 18, ink, 'left', 14, '900'); rect(g, 20, 34, 400, 24, '#e6edf8', 7); if (v > 0.3) rect(g, 20, 34, Math.max(8, 4 * v), 24, ok ? '#2fa58a' : ORANGE, 7); say(g, `${fmt(v)}% after ${fmt(p.time)} minutes`, 20, 76, ink, 'left', 14, '850');
+    say(g, 'HOW MUCH IS SEPARATED', 20, 18, ink, 'left', 14, '900'); rect(g, 20, 34, 400, 24, '#e6edf8', 7); if (v > 0.3) rect(g, 20, 34, Math.max(8, 4 * v), 24, ok ? '#2fa58a' : ORANGE, 7); say(g, `${fmt(v)}% after ${mins(p)}`, 20, 76, ink, 'left', 14, '850');
     line(g, 20, 96, 420, 96, '#dfe8f5', 1.5);
     say(g, 'WHAT IS DIFFERENT?', 20, 114, ink, 'left', 14, '900');
     const rows = [['Which one is denser?', ['water', 'sand', 'clay', '—']], ['Does either turn to vapour as a solid?', ['no', 'camphor', 'no', 'no']], ['How large are the pieces?', ['drops', 'grains', '0.001 mm', 'single ions']]], use = [0, 1, 0, 2][w];

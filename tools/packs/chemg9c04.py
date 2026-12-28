@@ -222,9 +222,9 @@ C4 = pack2("C4", year="chem-g9", sim="separate", covers=["chem.separating", "che
       ["What is left after settling?", "40%.", "After the alum: a tenth of that, 4%.", "After the filter: 5% of 4%, which is 0.2%. Three ordinary steps in a row do what no single one can."],
       "$0.40 \\times 0.10 \\times 0.05 = 0.002$, which is $0.2\\%$."), ch=True)],
   exit=[
-    C(1, "o1", "Which property does a separating funnel use?",
-      [("The two liquids boil at different temperatures", "That is what distillation uses."), ("One of them turns to vapour as a solid", "That is sublimation. Both are liquids here."),
-       ("*They don't mix and have different densities", "Yes: so they form two layers."), ("One of them is dissolved in the other", "Then there would be no layers, and the funnel would be useless.")],
+    C(1, "o1", "A separating funnel can part two liquids only if…",
+      [("they boil at different temperatures", "That is what distillation uses."), ("one of them turns to vapour as a solid", "That is sublimation. Both are liquids here."),
+       ("*they don't mix, and their densities differ", "Yes: so they form two layers."), ("one of them is dissolved in the other", "Then there would be no layers, and the funnel would be useless.")],
       ["What do you see in a separating funnel?", "Two layers.", "When do layers form?", "When the liquids don't mix, and one is denser than the other."],
       "They don't mix, and the denser one lies below."),
     N(2, "o2", "Red cells need 4 hours to sink in a standing tube. In a centrifuge they are down in 3 minutes. How many times stronger than gravity does it work?", 80, "", "4*60/3",

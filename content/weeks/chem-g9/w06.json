@@ -299,8 +299,8 @@
       "meaning": "V₀ is the solvent that fits between the grains of the column. A substance that moves at the share r of the solvent's speed comes out after this volume."
     },
     {
-      "tex": "\\text{purity} = \\frac{\\text{volume of the substance}}{\\text{volume collected}} \\times 100\\%",
-      "meaning": "How much of what is in the beaker is the substance you want."
+      "tex": "\\text{purity} = \\frac{V_{\\text{wanted}}}{V_{\\text{collected}}} \\times 100\\%",
+      "meaning": "The volume of the substance you want, as a share of everything in the beaker."
     }
   ],
   "misconceptions": [
@@ -3583,26 +3583,53 @@
               "c": 4
             },
             {
-              "text": "orange: clings least",
-              "at": [
+              "swatch": [
                 6.4,
-                12.2
+                11.8,
+                1.6,
+                1.5
+              ],
+              "color": "#e8862a"
+            },
+            {
+              "text": "clings least",
+              "at": [
+                8.8,
+                12.200000000000001
               ],
               "anchor": "start"
             },
             {
-              "text": "green",
-              "at": [
+              "swatch": [
                 6.4,
+                9.0,
+                1.6,
+                1.5
+              ],
+              "color": "#3d9a45"
+            },
+            {
+              "text": "clings more",
+              "at": [
+                8.8,
                 9.4
               ],
               "anchor": "start"
             },
             {
-              "text": "yellow: clings most",
-              "at": [
+              "swatch": [
                 6.4,
-                6.6
+                6.2,
+                1.6,
+                1.5
+              ],
+              "color": "#d8b400"
+            },
+            {
+              "text": "clings most",
+              "at": [
+                8.8,
+                6.6000000000000005
               ],
               "anchor": "start"
             },
@@ -5580,7 +5607,7 @@
     ]
   },
   "investigation": {
-    "question": "Small differences, repeated: distilling with beans",
+    "question": "Distil a heap of beans: how pure does the red get, step by step?",
     "independent": "The step: 1, 2, 3, 4 and 5",
     "dependent": "How many red and how many white beans move up in that step",
     "controlled": [
@@ -6787,9 +6814,8 @@
         "prompt": "A jar holds oil, salt water and sand, shaken together. Put the steps in order, to get the oil, the sand, the salt and the water, each by itself.",
         "items": [
           "Let it stand, and filter off the sand",
-          "Put the two liquids in a separating funnel, and drain off the lower layer",
-          "Keep the upper layer: it is the oil",
-          "Distil the lower layer, and collect the water",
+          "Put the two liquids in a separating funnel, drain off the lower layer, and keep the oil",
+          "Distil the lower layer until it is dry, and collect the water",
           "Scrape the salt out of the flask"
         ],
         "hints": [
@@ -6853,7 +6879,341 @@
     {
       "title": "What each part of crude oil is good for",
       "from": "IGCSE 11.3",
-      "body": "From the top of the tower to the bottom:\n\n- **Refinery gas**: cooking and heating.\n- **Petrol** (gasoline): cars and scooters.\n- **Naphtha**: the raw material for plastics and other chemicals.\n- **Kerosene** (paraffin): jet fuel, lamps and stoves.\n- **Diesel oil** (gas oil): lorries, trains and generators.\n- **Fuel oil**: ships and heating.\n- **Lubricating oil**: grease, waxes and polishes.\n- **Bitumen**: roads and flat roofs.\n\nThe molecules are chains of carbon atoms. On the way down the tower the chains get longer. So the boiling point rises, the liquid gets thicker (more **viscous**), and it catches fire less easily.",
+      "body": "The picture gives the fractions in order, from the top of the tower to the bottom. In other books petrol is called gasoline, kerosene is called paraffin, and diesel oil is called gas oil.\n\nThe molecules are chains of carbon atoms. On the way down the tower the chains get longer. So the boiling point rises, the liquid gets thicker (more **viscous**), and it catches fire less easily.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          214
+        ],
+        "items": [
+          {
+            "swatch": [
+              4,
+              188,
+              22,
+              20
+            ],
+            "color": "#fdf3cf"
+          },
+          {
+            "text": "refinery gas",
+            "at": [
+              34,
+              193
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                198
+              ],
+              [
+                166,
+                198
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "cooking and heating",
+            "at": [
+              174,
+              193
+            ],
+            "anchor": "start"
+          },
+          {
+            "swatch": [
+              4,
+              162,
+              22,
+              20
+            ],
+            "color": "#fbe3a0"
+          },
+          {
+            "text": "petrol",
+            "at": [
+              34,
+              167
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                172
+              ],
+              [
+                166,
+                172
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "cars and scooters",
+            "at": [
+              174,
+              167
+            ],
+            "anchor": "start"
+          },
+          {
+            "swatch": [
+              4,
+              136,
+              22,
+              20
+            ],
+            "color": "#f7d68c"
+          },
+          {
+            "text": "naphtha",
+            "at": [
+              34,
+              141
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                146
+              ],
+              [
+                166,
+                146
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "raw material for plastics",
+            "at": [
+              174,
+              141
+            ],
+            "anchor": "start"
+          },
+          {
+            "swatch": [
+              4,
+              110,
+              22,
+              20
+            ],
+            "color": "#f2c879"
+          },
+          {
+            "text": "kerosene",
+            "at": [
+              34,
+              115
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                120
+              ],
+              [
+                166,
+                120
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "jet fuel, lamps, stoves",
+            "at": [
+              174,
+              115
+            ],
+            "anchor": "start"
+          },
+          {
+            "swatch": [
+              4,
+              84,
+              22,
+              20
+            ],
+            "color": "#dba35c"
+          },
+          {
+            "text": "diesel oil",
+            "at": [
+              34,
+              89
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                94
+              ],
+              [
+                166,
+                94
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "lorries, trains, generators",
+            "at": [
+              174,
+              89
+            ],
+            "anchor": "start"
+          },
+          {
+            "swatch": [
+              4,
+              58,
+              22,
+              20
+            ],
+            "color": "#c08a50"
+          },
+          {
+            "text": "fuel oil",
+            "at": [
+              34,
+              63
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                68
+              ],
+              [
+                166,
+                68
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "ships and heating",
+            "at": [
+              174,
+              63
+            ],
+            "anchor": "start"
+          },
+          {
+            "swatch": [
+              4,
+              32,
+              22,
+              20
+            ],
+            "color": "#a9784c"
+          },
+          {
+            "text": "lubricating oil",
+            "at": [
+              34,
+              37
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                42
+              ],
+              [
+                166,
+                42
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "grease, waxes, polishes",
+            "at": [
+              174,
+              37
+            ],
+            "anchor": "start"
+          },
+          {
+            "swatch": [
+              4,
+              6,
+              22,
+              20
+            ],
+            "color": "#4a3a30"
+          },
+          {
+            "text": "bitumen",
+            "at": [
+              34,
+              11
+            ],
+            "c": 1,
+            "anchor": "start"
+          },
+          {
+            "arrow": [
+              [
+                142,
+                16
+              ],
+              [
+                166,
+                16
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "roads and flat roofs",
+            "at": [
+              174,
+              11
+            ],
+            "anchor": "start"
+          }
+        ],
+        "alt": "What the fractions are used for, from the top of the tower down. Refinery gas: cooking and heating. Petrol: cars and scooters. Naphtha: raw material for plastics. Kerosene: jet fuel, lamps and stoves. Diesel oil: lorries, trains and generators. Fuel oil: ships and heating. Lubricating oil: grease, waxes and polishes. Bitumen: roads and flat roofs.",
+        "w": 360,
+        "h": 234
+      },
       "problems": [
         {
           "id": "chem-g9-a1-a1",

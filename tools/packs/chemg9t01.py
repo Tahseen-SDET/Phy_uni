@@ -85,7 +85,7 @@ T1 = pack2("T1", year="chem-g9", sim="instruments", covers=["chem.lab-safety", "
           "One mark is worth the difference between two numbers ÷ the spaces between them.",
           "Eye at the level, bottom of the curve, half of the smallest mark. On a balance: empty dish, zero, then the powder.",
           "An observation is what anyone would have seen. A conclusion is what you think it means."],
-  eqs=[("\\text{one mark} = \\frac{\\text{difference between two numbers}}{\\text{number of spaces between them}}", "What the smallest division of a scale is worth."),
+  eqs=[("\\text{one mark} = \\frac{\\text{difference}}{\\text{spaces}}", "What the smallest division is worth: the difference between two numbers on the scale, divided by the number of spaces between them."),
        ("V_{\\text{used}} = V_{\\text{after}} - V_{\\text{before}}", "The volume that has run out of a burette: the second reading minus the first.")],
   mis=[(CLEAR, "Looks tell you nothing. Drain cleaner, strong acid and water are all clear and colourless. Only the label tells you, and a bottle without one counts as dangerous."),
        (DIGITS, "A balance shows two decimals even when the dish was forgotten. Digits tell you how finely the display is divided, not whether you used it properly."),
