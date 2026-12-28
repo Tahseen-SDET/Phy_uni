@@ -708,7 +708,8 @@
             "multi",
             "fbd",
             "ray",
-            "equation"
+            "equation",
+            "shells"
           ]
         },
         "difficulty": {
@@ -1057,6 +1058,18 @@
             "type": "string"
           }
         },
+        "z": {
+          "type": "integer",
+          "description": "Shell diagram: the number of protons, 1 to 20."
+        },
+        "charge": {
+          "type": "integer",
+          "description": "Shell diagram: the charge of an ion, such as 1 or -2."
+        },
+        "shells": {
+          "type": "integer",
+          "description": "Shell diagram: how many shells are drawn (default 3, or as many as the answer needs)."
+        },
         "mirror": {
           "enum": [
             "plane",
@@ -1329,6 +1342,20 @@
               "object",
               "rays",
               "view"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "shells"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "z"
             ]
           }
         },

@@ -145,3 +145,29 @@ pic('chem-g9-a1',
   puzzle=P(160, [gl(0, 200, 10), dict(area=[[16 + 7 * i, 62 + 36 * math.sin(math.pi * (i / 18) ** 0.8)] for i in range(19)] + [[142 - 7 * i, 62 - 36 * math.sin(math.pi * ((18 - i) / 18) ** 0.8)] for i in range(19)], color='#57a65c'), ln([[2, 62], [138, 62]], 4, 2), *[ln([[34 + 20 * i, 62], [48 + 20 * i, 62 + d * 22]], 4, 1.3) for i in range(4) for d in (-1, 1)], tx('only green?', 82, 122),
                 sw(236, 16, 40, 122, '#fbf9f2'), sw(236, 118, 40, 9, '#d8b400'), sw(236, 98, 40, 10, '#7cb342'), sw(236, 82, 40, 11, '#2f8f6a'), sw(236, 34, 40, 10, '#e8b23a'), ln([[236, 152], [236, 15], [256, 4], [276, 15], [276, 152]], 4, 3), tx('yellow', 284, 118, 4, 'start'), tx('two greens', 284, 92, 4, 'start'), tx('yellow', 284, 36, 4, 'start'), ar(158, 66, 222, 66, 4, 3)],
     'A green leaf, and beside it a glass column packed with chalk. The juice of the leaf has come apart into bands: yellow, two different greens, and another yellow.'))
+
+# ---------- A2 How the electron, proton and neutron were found ----------
+def packets(xs, y, t): return [z for x, n in zip(xs, t) for z in (box(x - 23, y, 46, 30, 4), ln([[x - 23, y + 30], [x, y + 16], [x + 23, y + 30]], 4, 1.8), tx(n, x, y - 14, 1))]
+pic('chem-g9-a2',
+  scene=P(166, [ln([[20, 70], [90, 70], [246, 18], [262, 26], [262, 142], [246, 150], [90, 98], [20, 98], [20, 70]], 4, 3), ln([[34, 78], [40, 90], [46, 78], [52, 90]], 2, 2.6), tx('a glowing wire', 14, 112, 2, 'start'), tx('nothing,', 184, 88, 4), tx('not even air', 184, 72, 4), big('?', 140, 76, 24, 2), sw(266, 34, 8, 100, '#9fd0a5'), *[ln([[x, 50], [x, 100]], 2, 4) for x in (292, 302, 312)], ln([[290, 103], [314, 103]], 2, 4), ic('ball', 326, 108, 13, 2), tx('a cricket match', 292, 6, 1)],
+      'An old television tube from the side: a glass bottle with a glowing wire at its narrow end and a cricket match on the screen at its broad end. Between them there is nothing to be seen.'),
+  setup=P(170, [gl(0, 340, 14), ic('scale', 84, 15, 112), box(62, 61, 46, 30, 4), ln([[62, 91], [85, 77], [108, 91]], 4, 1.8), tx('? coins', 85, 102, 2), *packets((202, 252, 302), 44, ('9.2 g', '15.4 g', '6.2 g')), tx('five packets, never opened', 246, 94, 4), tx('zero with an empty packet', 246, 118, 1)],
+      'A paper packet with an unknown number of coins stands on a kitchen scale. Three more packets lie beside it, marked 9.2, 15.4 and 6.2 grams.'),
+  exit={'e3': P(130, [ln([[30, 26], [310, 26], [318, 64], [310, 102], [30, 102], [22, 64], [30, 26]], 4, 2.4), ln([[170, 32], [170, 54]], 4, 7), ln([[170, 60], [170, 70]], 4, 7), ln([[170, 76], [170, 98]], 4, 7), tx('−', 170, 108, 1), ar(182, 86, 296, 86, 1, 2.6), tx('cathode rays', 240, 40, 1), ar(162, 57, 46, 57, 2, 2.6), tx('canal rays', 102, 80, 2)],
+      'A tube with a cathode in the middle that has holes. Cathode rays fly to the right, canal rays through the holes to the left.')},
+  puzzle=P(150, [tx('20 cm of lead', 80, 134, 4), sw(44, 22, 72, 100, '#8f9bb0'), *[ar(6, y, 40, y, 4, 2) for y in (42, 72, 102)], *[ar(120, y, 154, y, 4, 2) for y in (42, 72, 102)], tx('20 cm of wax', 256, 134, 4), sw(220, 22, 72, 100, '#f6ecd2'), *[ar(182, y, 216, y, 4, 2) for y in (42, 72, 102)], ar(296, 72, 330, 72, 4, 2), tx('neutrons', 170, 2, 1)],
+      'Three neutron rays go through a thick block of lead and all come out again. Three go into an equally thick block of wax and only one comes out.'))
+
+# ---------- C6 Bohr's atom: protons, neutrons and shells ----------
+def spiral(x, y, r, turns=3.2, n=90): return [ln([[x + r * (1 - i / n) * math.cos(2 * math.pi * turns * i / n), y + r * (1 - i / n) * math.sin(2 * math.pi * turns * i / n)] for i in range(n + 1)], 1, 1.8)]
+def beads(x, y, r, n=17): return [z for i in range(n) for a in (math.pi + math.pi * i / (n - 1),) for z in (dict(ellipse=[x + r * math.cos(a), y + .8 * r * math.sin(a), 5.6, 5.6], c=2, fill=True), dict(dot=[x + r * math.cos(a), y + .8 * r * math.sin(a)], c=2, r=1.6))]
+def coins(x, y, n): return [z for i in range(n) for z in (dict(ellipse=[x + 21 * (i % 5), y + 15 * (i // 5), 9, 6], c=2, fill=True),)]
+pic('chem-g9-c6',
+  scene=P(160, [*beads(86, 122, 62), tx('4000 years old, and still gold', 90, 40, 2), *spiral(258, 92, 52), dot(258, 92, 2, 7), dot(310, 92, 1, 5), tx('should collapse at once', 258, 14, 1)],
+      'On the left a string of gold beads, 4000 years old. On the right an electron that spirals into a nucleus, as the old physics said it should.'),
+  setup=P(178, [gl(0, 340, 14), ic('scale', 86, 15, 120), *coins(48, 72, 4), dot(140, 71, 4, 2), dot(132, 69, 4, 2), tx('helium-4: 4 coins, 2 seeds', 106, 98, 4), *coins(232, 34, 10), *[dot(236 + 12 * i, 68, 4, 2) for i in range(5)], tx('boron-10', 274, 84, 4), tx('coin: proton or neutron', 252, 152, 2), tx('sesame seed: electron', 252, 132, 4)],
+      'Four coins and two sesame seeds lie on a kitchen scale: a model of helium-4. Beside it ten coins and five seeds: boron-10.'),
+  exit={'e2': P(120, [box(118, 14, 104, 90, 3), big('Fe', 184, 42, 40), big('56', 138, 78, 18, 2), big('26', 138, 26, 18, 1)], 'The symbol of an iron atom: Fe with 56 at the top left and 26 at the bottom left.')},
+  puzzle=P(136, [*[z for i, n in enumerate(range(40, 47)) for z in ((box(12 + 46 * i, 62, 40, 44, 1 if n != 43 else 2, n != 43), big(str(n), 32 + 46 * i, 78, 17, 1 if n != 43 else 2)))], *[tx(s, 32 + 46 * i, 46, 4) for i, s in enumerate(('Zr', 'Nb', 'Mo', '?', 'Ru', 'Rh', 'Pd'))], tx('nobody has seen number 43', 170, 118, 2), tx('Moseley, 1913', 170, 16, 4)],
+      'A row of seven seats, numbered 40 to 46, with the symbols of elements. The seat number 43 is empty.'))
+
