@@ -20,7 +20,7 @@ def rgb(nm):
     return '#%02x%02x%02x' % tuple(round(255 * max(0, min(1, v)) * k) for v in (r, g, b))
 X_ = lambda nm, x0, w: x0 + w * (nm - 380) / 370
 def rain(x0, y, w, h): return [sw(X_(nm, x0, w), y, w * 10 / 370 + .4, h, rgb(nm + 5)) for nm in range(380, 750, 10)]
-def lines(x0, y, w, h, ls): return [sw(x0, y, w, h, '#141c2e'), *[sw(X_(nm, x0, w) - 1.4, y + 1, 2.8, h - 2, rgb(nm)) for nm in ls]]
+def lines(x0, y, w, h, ls): return [sw(x0, y, w, h, '#05070d'), *[sw(X_(nm, x0, w) - 1.4, y + 1, 2.8, h - 2, rgb(nm)) for nm in ls]]
 H_, HE, NA, NE = (410, 434, 486, 656), (447, 471, 492, 502, 588, 668, 707), (589,), (540, 585, 595, 610, 614, 622, 633, 640, 651, 668, 693, 703)
 
 # ---------- pictures ----------

@@ -311,9 +311,11 @@ body:has(#puTutor) .back-to-top{display:none!important}
 :root[data-theme="dark"] .pu-wkind { color: #c9c0ff; }
 @media (max-width: 560px) { .pu-wsteps li { grid-template-columns: 1fr; gap: 2px; } }
 .pu-yourturn { border: 2px dashed var(--stroke); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.pu-tablewrap { overflow-x: auto; }   /* a wide table scrolls by itself on a phone; the page clips what sticks out */
 .pu-ptable { border-collapse: collapse; margin: 8px 0 12px; font-size: 14.5px; }
 .pu-ptable th, .pu-ptable td { border: 1px solid var(--stroke); padding: 5px 10px; text-align: center; }
 .pu-ptable th { background: var(--surface-tint, transparent); font-weight: 700; }
+@media (max-width: 440px) { .pu-ptable { font-size: 13px; } .pu-ptable th, .pu-ptable td { padding: 5px 4px; } }
 .pu-opts.pu-figopts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .pu-opt .pu-fig { margin: 0 auto 4px; max-width: 220px; }
 .pu-multi { border: 1px solid var(--stroke); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
