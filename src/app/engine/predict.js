@@ -1,8 +1,9 @@
-// Locked-in predictions for the 87 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 92 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 
 import { percent, beam, canHold, dissolved, crystals, turned, closest, beyond, cameBack, charge } from './chem.js';
+import { trueOf, reading, misread, farthest, patches, rfs, headT, purity, lastOut, gapOf, apart } from './chem2.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
 // Two forces A and B at an angle: the size of their resultant.
@@ -41,6 +42,11 @@ export const MODELS = {
   crystals: { control: 'temp', output: 'Mass of the crystals', unit: 'g', f: crystals },
   foil: { control: 'miss', output: 'Angle by which it is turned', unit: '°', f: turned },
   formula: { control: 'nminus', output: 'Total charge', unit: '', f: charge },
+  instruments: { control: 'eye', output: 'Reading', unit: '', f: reading },
+  paper: { control: 'front', output: 'Distance that the fastest colour has come', unit: 'cm', f: farthest },
+  still: { control: 'col', output: 'Purity of the liquid collected', unit: '%', f: purity },
+  column: { control: 'acetone', output: 'Solvent needed to wash out all three colours', unit: 'mL', f: lastOut },
+  separate: { control: 'time', output: 'Part that is separated', unit: '%', f: apart },
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
   graphs: { control: 'a', output: 'Displacement of the cart after 4 s', unit: 'm', f: sEnd },
   shadow: { control: 'distance', output: 'Shadow height on the screen', unit: 'cm', f: p => p.height * 67.5 / p.distance },
@@ -152,6 +158,10 @@ const O = (name, unit, f) => ({ name, unit, f });
 export const OUTPUTS = {
   solution: { beam: O('light that the pieces throw to the side', 'relative', beam), total: O('mass of the whole mixture', 'g', p => p.solute + p.water), ratio: O('substance for every 100 g of water', 'g', p => 100 * p.solute / p.water) },
   crystals: { hold: O('most that the water can hold', 'g', canHold), dissolved: O('mass that is dissolved', 'g', dissolved), percent: O('concentration of the solution', '%', p => 100 * dissolved(p) / (100 + dissolved(p))) },
+  instruments: { real: O('true amount', '', trueOf), error: O('error of the reading', '', misread) },
+  paper: { patches: O('number of separate patches', '', patches), rf: O('share of the solvent’s way that the fastest colour travels', '', p => Math.max(...rfs(p))) },
+  still: { temp: O('temperature at the top', '°C', headT) },
+  column: { gap: O('clear solvent between green and yellow', 'mL', p => Math.max(0, gapOf(p))) },
   foil: { back: O('number that come back, of a million', '', cameBack), aside: O('number turned by more than 10°, of a million', '', p => beyond(p, 10)), near: O('closest distance to the centre', 'fm', closest) },
   motion: {
     net: O('resultant force on the cart', 'N', p => p.push - Math.min(p.friction, p.push)),

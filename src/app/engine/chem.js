@@ -29,7 +29,7 @@ export const SALTS = [
 ];
 export const saltOf = p => SALTS[Math.max(0, Math.min(SALTS.length - 1, Math.round(p.salt)))];
 // A smooth curve through the values that never turns back between them (Fritsch and Carlson's rule).
-function through(pts) {
+export function through(pts) {
   const n = pts.length, d = pts.slice(1).map((q, i) => (q[1] - pts[i][1]) / (q[0] - pts[i][0]));
   const m = pts.map((_, i) => i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));
   return x => {

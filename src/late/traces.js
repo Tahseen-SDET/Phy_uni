@@ -12,6 +12,8 @@ import { rubAt, compassNow } from './scenes13.js';
 import { moonAt, planetAt, lifeAt, flyAt } from './scenes14.js';
 import { play } from './scenes9.js';
 import { grownAt, flownAt } from './scenes16.js';
+import { wickAt, pouredAt, workedAt } from './scenes17.js';
+import { farthest, apart } from '../app/engine/chem2.js';
 import { crystals as crystalsOf } from '../app/engine/chem.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
 import { sunkAt } from './scenes15.js';
@@ -79,7 +81,11 @@ export const TRACES = {
   solution: { name: 'Part of the way down that the pieces have sunk', unit: '%', f: (p, t) => { const s = sunkAt(p, t || 0.001); return [100 * s.q, s.run]; } },
   crystals: { name: 'Crystals grown so far', unit: 'g', f: (p, t) => { const s = grownAt(t || 0.001); return [crystalsOf(p) * s.q, s.run]; } },
   foil: { name: 'Angle turned so far', unit: '°', f: (p, t) => { const s = flownAt(p, t || 0.001); return [Math.abs(s.at[3]), s.run]; } },
+  paper: { name: 'Distance of the fastest colour', unit: 'cm', f: (p, t) => { const s = wickAt(t || 0.001); return [farthest(p) * s.q, s.run]; } },
+  still: { name: 'Drops that have fallen', unit: 'drops', f: (p, t) => [Math.floor(t * 0.9), 0], jumps: true },
+  column: { name: 'Solvent poured so far', unit: 'mL', f: (p, t) => { const s = pouredAt(t || 0.001); return [p.poured * s.q, s.run]; } },
+  separate: { name: 'Part separated so far', unit: '%', f: (p, t) => { const s = workedAt(t || 0.001); return [apart({ ...p, time: p.time * s.q }), s.run]; } },
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula'];
+export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments'];
