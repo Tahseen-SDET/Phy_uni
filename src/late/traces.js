@@ -19,6 +19,7 @@ import { cellCurrent, swap, tryTime, wireI } from '../app/engine/chem4.js';
 import { gone, swaps, rise, START_T } from '../app/engine/chem5.js';
 import { cupAt } from './scenes20.js';
 import { fizzRate, tooWild, flies, driven, kelvinOf } from '../app/engine/chem6.js';
+import { so2Out, uvIndex, gasIn } from '../app/engine/chem7.js';
 import { farthest, apart } from '../app/engine/chem2.js';
 import { crystals as crystalsOf } from '../app/engine/chem.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
@@ -103,6 +104,10 @@ export const TRACES = {
   soap: { name: 'Drops of soap that have fallen', unit: '', f: (p, t) => [p.drops ? Math.floor(t * 0.7) : 0, 0], jumps: true },
   works: { name: 'Water that has flowed through', unit: 'L', f: (p, t) => [t, 0] },
   giants: { name: 'Angle turned so far', unit: '°', f: (p, t) => [6 * t % 360, Math.floor(6 * t / 360)] },
+  acidrain: { name: 'Drawn molecules of sulfur dioxide that have reached the cloud', unit: '', f: (p, t) => [so2Out(p) > 0 ? Math.floor(t * 0.1 * Math.round(Math.min(20, 2 + so2Out(p) / 55))) : 0, 0], jumps: true },
+  ozone: { name: 'Drawn flashes of ultraviolet that have reached the ground', unit: '', f: (p, t) => [Math.floor(t * 0.6 * Math.min(14, Math.round(uvIndex(p)))), 0], jumps: true },
+  gastest: { name: 'Bubbles that have gone through the liquid', unit: '', f: (p, t) => [p.tests > 3.5 && gasIn(p)[2][Math.round(p.tests) - 1] ? Math.floor(t * 0.7 * 6) : 0, 0], jumps: true },
+  flames: { name: 'Height of the flame', unit: 'cm', f: (p, t) => [12.8 * (1 + 0.05 * Math.sin(t * 9 + 105)), 0] },
   gaslaw: { name: 'Way that one particle has flown, with all its bends', unit: 'km', f: (p, t) => [0.468 * Math.sqrt(kelvinOf(p) / 300) * t, 0] },   // air: 468 m/s at 300 K
   bosch: { name: 'Molecules that have reached the works', unit: '', f: (p, t) => [Math.floor(t * 0.2 * 5), 0], jumps: true },
   fizz: { name: 'Bubbles that have come up', unit: '', f: (p, t) => [tooWild(p) || !fizzRate(p) ? 0 : Math.floor(t * 0.55 * Math.max(2, 4 + 26 * Math.sqrt(fizzRate(p) / 8))), 0], jumps: true },

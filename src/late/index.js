@@ -20,6 +20,7 @@ import { tube, atom, shells, jumps, lamps, isotopes } from './scenes18.js';
 import { vessel, ratio, share, octet, saltcell, transfer, fmass, metal, tablet } from './scenes19.js';
 import { balancer, partners, cupheat, ptable, family, redox } from './scenes20.js';
 import { spread, hydrate, soap, works, giants, fizz, bosch, gaslaw } from './scenes21.js';
+import { acidrain, ozone, gastest, flames } from './scenes22.js';
 import { mountTools, simFrame } from './tools.js';
 import { SAY } from './describe.js';
 import { TRACES } from './traces.js';
@@ -30,6 +31,6 @@ import * as sensors from './sensors.js';
 const { slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple } = five;
 const { shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat } = six;
 const { units, readings, coaster, gears, timing, heating, melting, expansion, mixing } = seven;
-const scenes = { graphs, slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple, shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat, units, readings, coaster, gears, timing, heating, melting, expansion, mixing, impulse, collide, recoil, pressure, press, barometer, dip, piston, coldwater, drying, rod, convection, greenhouse, cans, sankey, grid, slinky, spectrum, mirror, twomirrors, bench, rubbing, efield, kit, wire, electro, bfield, seasons, moon, planets, starlife, redshift, solution, crystals, foil, formula, instruments, paper, still, column, separate, tube, atom, shells, jumps, lamps, isotopes, vessel, ratio, share, octet, saltcell, transfer, fmass, metal, tablet, balancer, partners, cupheat, ptable, family, redox, spread, hydrate, soap, works, giants, fizz, bosch, gaslaw };
+const scenes = { graphs, slope, string, lift, pushbox, motor, gravity, cannon, sign, ripple, shadow, pendulum, vectors, motion, fall, energy, spring, lever, pulley, moments, sound, echo, sun, orbit, projectile, buoyancy, fluid, lens, charge, circuit, heat, units, readings, coaster, gears, timing, heating, melting, expansion, mixing, impulse, collide, recoil, pressure, press, barometer, dip, piston, coldwater, drying, rod, convection, greenhouse, cans, sankey, grid, slinky, spectrum, mirror, twomirrors, bench, rubbing, efield, kit, wire, electro, bfield, seasons, moon, planets, starlife, redshift, solution, crystals, foil, formula, instruments, paper, still, column, separate, tube, atom, shells, jumps, lamps, isotopes, vessel, ratio, share, octet, saltcell, transfer, fmass, metal, tablet, balancer, partners, cupheat, ptable, family, redox, spread, hydrate, soap, works, giants, fizz, bosch, gaslaw, acidrain, ozone, gastest, flames };
 window.PU_SCENES = scenes;
 if (window.PU) { Object.assign(PU.predict.MODELS, MODELS); Object.assign(PU.predict.OUTPUTS, OUTPUTS); Object.assign(PU, { mountTools, simFrame, simSay: SAY, simTraces: TRACES, equations: EQUATIONS, sensors }); if (PU.lateReady) PU.lateReady(); }
