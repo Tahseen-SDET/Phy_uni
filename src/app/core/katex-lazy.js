@@ -12,6 +12,7 @@ function renderWaiting() {
     try { el.outerHTML = window.katex.renderToString(el.dataset.tex, { ...OPTS, displayMode: el.dataset.display === '1' }); }
     catch (e) { el.classList.remove('pu-tex-wait'); }
   });
+  dispatchEvent(new Event('pu-formulas'));
 }
 // The file's address is in <meta name="pu-katex">. It is fetched after start-up (main.js), or at once when
 // a page needs maths sooner.

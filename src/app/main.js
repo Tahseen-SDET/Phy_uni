@@ -2,7 +2,7 @@
 // It loads embedded content and learner data, adds new views, and enhances legacy views after each render.
 import { loadContent, content, pack, ensureYear, ensureYears, yearReady, templatesReady, ensureTemplates, visibleIndexed, unwrittenSlot } from './core/content.js';
 import * as store from './core/store.js';
-import { tex, toast, rich } from './core/dom.js';
+import { tex, toast, rich, fitFormulas } from './core/dom.js';
 import { renderPackClass, renderPackBook, currentPack } from './features/weekPack.js';
 import { enhanceLab, applyLock, readoutFor, captionFor, presetFor, showsControl, packModel } from './features/predictLab.js';
 import { enhanceAtlas } from './features/atlasMap.js';
@@ -266,6 +266,8 @@ PU.ensureLate = () => {
 PU.lateReady = () => { try { if (typeof drawReadingCanvas === 'function') drawReadingCanvas(); if (PU.mountTools) PU.mountTools(); if (state.view === 'labs' && ['equations', 'sensors'].includes(PU.labsTab) || document.querySelector('[data-pu-openpage]')) draw(); } catch (e) { console.error(e); } };
 
 const legacyDraw = window.draw;
+for (const e of ['resize', 'pu-formulas']) addEventListener(e, fitFormulas);
+document.addEventListener('toggle', fitFormulas, true); document.fonts?.addEventListener?.('loadingdone', fitFormulas);
 const WHOLE_YEAR = ['exams', 'grades', 'labs', 'parents', 'transcript'];
 window.draw = function () {
   if (WHOLE_YEAR.includes(state.view) && !yearReady(state.year)) ensureYear(state.year).then(ok => { if (ok && WHOLE_YEAR.includes(state.view)) draw(); });
@@ -277,7 +279,7 @@ window.draw = function () {
     const v = document.getElementById('view-' + state.view);
     try { PU.views[state.view](v); } catch (e) { console.error(e); v.innerHTML = '<div class="alert">This page failed to load. Please export a backup and report the problem.</div>'; }
     enhanceView();
-    after(state.view);
+    after(state.view); fitFormulas();
     if (v.querySelector('#simCanvas')) setTimeout(mountSim, 0);
     return;
   }

@@ -8,6 +8,17 @@ export function tex(src, display = false) {
   catch (e) { return '<code>' + esc(src) + '</code>'; }
 }
 
+// A key equation that is wider than its card, on a phone, is written a little smaller, down to 11 px.
+export function fitFormulas() {
+  for (const e of document.querySelectorAll('.pu-eq > div:first-child')) {
+    const k = e.querySelector('.katex'), have = e.clientWidth; if (!k || !have) continue;
+    k.style.fontSize = '';
+    const b = [...k.querySelectorAll('.base')].map(x => x.getBoundingClientRect()); if (!b.length) continue;
+    const need = Math.max(...b.map(r => r.right)) - Math.min(...b.map(r => r.left));
+    if (need > have) k.style.fontSize = Math.max(0.7, 1.21 * 0.98 * have / need) + 'em';
+  }
+}
+
 // Rich text for content: escapes HTML, renders $$display$$ and $inline$ TeX, **bold**, *italic*, and paragraph breaks.
 export function rich(text) {
   const s = String(text ?? '');
