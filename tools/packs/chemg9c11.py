@@ -33,6 +33,16 @@ WHERE = where_()
 CHART = DIAG([-1.6, -2.2, 13.4, 9], [dict(line=[[0, 0], [12, 0]], c=4, w=2), dict(box=[1, 0, 2.6, "=m"], c=2, fill=True), dict(box=[6.6, 0, 2.6, "=x"], c=1, fill=True), dict(line=[[1, "=m"], [3.6, "=m"]], c=2, w=1), dict(text="{m} metal ions", at=[2.3, -0.9], c=2), dict(text="{x} non-metal ions", at=[8.4, -0.9], c=1), dict(text="{m}×{a} plus, {x}×{b} minus: together {m*a-x*b}", at=[-0.8, 8], anchor="start", c=3)],
     "Two bars for the numbers of metal ions and non-metal ions, with the sum of their charges above.", w=350, h=210, stretch=True)
 
+from math import cos, pi, sin
+def ion(x, y, counts, label, charge, got=(), w=0):
+    """An ion as a shell diagram in square brackets, its charge outside. got: angles in the outer shell of the electrons that came from the partner."""
+    R = 14 + 11 * (len(counts) - 1); b = R + 9
+    return [*shells(x, y, counts, label, 14, 11, 1, 4, 2, 3.3), *[dot(x + R * cos(a * pi / 180), y + R * sin(a * pi / 180), 2, 4.4) for a in got],
+            *[ln([[x + s * (b - 7), y + b], [x + s * b, y + b], [x + s * b, y - b], [x + s * (b - 7), y - b]], 4, 2) for s in (-1, 1)], tx(charge, x + b + 4, y + b - 8, 2, 'start')]
+SALTS = P(242, [*ion(54, 180, [2, 8, 8], 'Cl', '−', (11,)), *ion(168, 180, [2, 8], 'Mg', '2+'), *ion(282, 180, [2, 8, 8], 'Cl', '−', (169,)), tx('magnesium chloride, MgCl₂', 168, 116),
+                 *ion(54, 58, [2, 8, 8], 'Ca', '2+'), *ion(168, 58, [2, 8], 'O', '2−', (169, 191)), tx('calcium oxide, CaO', 111, -4), dot(238, 65, 2, 4.4), tx('an electron', 248, 60, 2, 'start'), tx('from the metal', 248, 42, 2, 'start')],
+          "Shell diagrams of ions in square brackets. Magnesium chloride: Mg2+ with 2, 8 between two chloride ions with 2, 8, 8, each with one electron that came from magnesium. Calcium oxide: Ca2+ with 2, 8, 8 beside O2- with 2, 8, which has two electrons that came from calcium.")
+
 C11 = pack2("C11", year="chem-g9", sim="saltcell", covers=["chem.ions", "chem.ionic"], prereq=["chem.valency", "chem.covalent"],
   outcomes=["I can say how an atom becomes an ion, and what charge it gets.",
             "I can work out in what numbers two kinds of ions join.",
@@ -235,6 +245,16 @@ C11 = pack2("C11", year="chem-g9", sim="saltcell", covers=["chem.ions", "chem.io
       "b", "Lin is right. The metal is made of atoms that easily lose an electron, and that is what makes it burn. In salt this has long happened. Labels say sodium for short, and mean Na⁺. Too much of it isn't good for your blood pressure, but it won't burn.", SAME),
   puzzle=("On a winter morning in Europe lorries spread salt on the icy roads. In Kerala people used to put a lump of salt at the foot of each coconut palm. A cook in Lagos throws salt into boiling water, and it fizzes up for a moment. And in a hospital a patient who has lost a lot of blood gets salt water into a vein. In all four cases the salt dissolves. Which particles are at work, and would sugar do the same job? For which of the four not at all?",
       "Na⁺ and Cl⁻, free in the water. **Ice**: ions get between the water molecules and make it harder for them to form ice. Sugar would do that too, but one gram of salt gives far more particles. **Palm**: the tree takes in chloride ions, which it needs. Sugar has none. **Pot**: the grains only give the bubbles a place to form; sugar or sand does it as well. **Blood**: the nerves and muscles work with Na⁺ ions that move, so sugar alone can't replace them. That is why the drink for diarrhoea, ORS, has both, salt and sugar."),
+  additional=[ADD("Two salts as shell diagrams", "ICSE 9 Chemical bonding; IGCSE 2.4",
+      "**Magnesium chloride, MgCl₂.** Magnesium, 2, 8, 2, has two electrons to give. A chlorine atom, 2, 8, 7, can take only one. So one magnesium atom needs two chlorine atoms. In the end there are Mg²⁺ with 2, 8, and two ions Cl⁻ with 2, 8, 8.\n\n**Calcium oxide, CaO.** Calcium, 2, 8, 8, 2, also gives two electrons. Oxygen, 2, 6, takes them both. So one atom of each is enough: Ca²⁺ with 2, 8, 8, and O²⁻ with 2, 8.\n\nPut each ion in **square brackets**, and write its charge outside, at the top right. Leave a gap between the ions, because they share nothing.",
+      figure=SALTS, problems=[
+        SHELLS(1, "o1", "Draw the shell diagram of the calcium ion in calcium oxide, Ca²⁺. Calcium is number 20.", 20,
+          ["The atom is 2, 8, 8, 2.", "2+ means that two electrons have gone.", "They are the outer two.", "2, 8, 8 is left."], "2, 8, 8: eighteen electrons, like argon.", charge=2),
+        SHELLS(2, "o1", "Now draw the other ion of calcium oxide, O²⁻. Oxygen is number 8.", 8,
+          ["The atom is 2, 6.", "2− means two electrons more.", "They go into the outer shell.", "2, 8."], "2, 8: ten electrons, like neon.", charge=-2),
+        C(2, "o2", "Meera draws magnesium chloride. Which drawing is right?",
+          [("One Mg²⁺ and one Cl⁻, side by side", "The charges don't cancel: $2 - 1 = 1$."), ("*One Mg²⁺ between two Cl⁻, with gaps", "Yes: $2 - 1 - 1 = 0$, and nothing is shared."), ("Mg and two Cl with overlapping shells", "Overlapping shells mean shared pairs. Here electrons are given away."), ("Two Mg²⁺ with one Cl⁻ between them", "The charges don't cancel: $4 - 1 = 3$.")],
+          ["What must the charges add up to?", "Zero.", "How many Cl⁻ for one Mg²⁺?", "Two. And ions don't share, so there are gaps."], "One Mg²⁺ and two Cl⁻, each in its own brackets.")])],
   toolkit=("Planning an investigation", "Before you start, write down three things. What do I **change**? What do I **measure**? What do I **keep the same**? Change one thing only, or you won't know what made the difference. Then plan a comparison that ought to show nothing, here the plain water and the sugar. If they show the same as the salt, something is wrong with your circuit. Last, do one quick trial, to see that the readings aren't too small for your meter."))
 
 # Mastery: how ions form and join; ionic crystals and their properties.

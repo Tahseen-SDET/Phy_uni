@@ -27,10 +27,12 @@ export function dotsSvg(m, r, live = false) {
 }
 // A name for each atom when there are several of a kind: "left O", or "O 2".
 function tag(m, i) { const at = atomsOf(m), same = at.map((s, k) => s === at[i] ? k : -1).filter(k => k >= 0); return same.length === 1 ? at[i] : same.length === 2 && MOLS[m][1][same[0]][1] !== MOLS[m][1][same[1]][1] ? `${MOLS[m][1][i][1] < MOLS[m][1][same.find(k => k !== i)][1] ? 'left' : 'right'} ${at[i]}` : `${at[i]} ${same.indexOf(i) + 1}`; }
+// A hydrogen atom is counted among those on the same neighbour: in methanol C–H 1 to 3, and O–H without a number.
+function tagAt(m, i, j) { const t = tag(m, j), own = MOLS[m][2].filter(([a, b]) => a === i && atomsOf(m)[b] === 'H').map(l => l[1]); return !/^H \d$/.test(t) || !own.includes(j) ? t : own.length === 1 ? 'H' : `H ${own.indexOf(j) + 1}`; }
 export function dotsHtml(inst) {
   const m = inst.problem.mol, r = dotsState(inst), at = atomsOf(m), dis = inst.solved ? ' disabled' : '', n = dotsPlaced(r);
   const step = (id, v, label, max) => `<li><span>${esc(label)}</span><span class="pu-rx-step" role="group" aria-label="${esc(label)}"><button type="button" data-pu-dots="${id}:-1" aria-label="One less: ${esc(label)}"${dis || (v <= 0 ? ' disabled' : '')}>−</button><output>${v}</output><button type="button" data-pu-dots="${id}:1" aria-label="One more: ${esc(label)}"${dis || (v >= max ? ' disabled' : '')}>+</button></span></li>`;
-  const rows = [...MOLS[m][2].map(([i, j], k) => step(`l:${k}`, r.links[k], `Shared: ${tag(m, i)}–${tag(m, j)}`, MAX.l)), ...at.map((s, i) => s === 'H' ? '' : step(`a:${i}`, r.lone[i], `Lone pairs: ${tag(m, i)}`, MAX.a))];
+  const rows = [...MOLS[m][2].map(([i, j], k) => step(`l:${k}`, r.links[k], `Shared: ${tag(m, i)}–${tagAt(m, i, j)}`, MAX.l)), ...at.map((s, i) => s === 'H' ? '' : step(`a:${i}`, r.lone[i], `Lone pairs: ${tag(m, i)}`, MAX.a))];
   return `<div class="pu-shells pu-dots"><div class="pu-shell-pic">${dotsSvg(m, r, !inst.solved)}</div><div class="pu-shell-side"><ol class="pu-shell-rows">${rows.join('')}</ol><p class="pu-shell-sum" aria-live="polite">Placed: <strong>${n}</strong> outer electrons</p>${inst.solved ? '' : '<p class="small muted">Tap between two atoms for a shared pair, and an atom for a lone pair. Tap a pair to take it away. Or use the buttons.</p>'}</div></div>`;
 }
 export const dotsSolution = p => `<div class="pu-shells"><div class="pu-shell-pic">${dotsSvg(p.mol, dotsAnswer(p.mol))}</div></div>`;

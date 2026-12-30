@@ -29,6 +29,11 @@ UREA = P(168, [big('CO(NH₂)₂', 170, 136, 24), *bar(20, 78, 300, 34, [('C 12'
 IRON = DIAG([-0.5, -1.8, 10.5, 5.6], [dict(box=[0, 0, "=10*56*a/(56*a+16*b)", 2], c=2, fill=True), dict(box=["=10*56*a/(56*a+16*b)", 0, "=10*16*b/(56*a+16*b)", 2], c=1, fill=True), dict(text="iron {100*56*a/(56*a+16*b)}%", at=[0, -1.1], anchor="start", c=2), dict(text="oxygen", at=[10, -1.1], anchor="end", c=1), dict(text="formula unit: {a}×56 + {b}×16 = {56*a+16*b} u", at=[0, 4.2], anchor="start", c=4)],
     "A bar divided into the share of iron and the share of oxygen in the mass of an iron oxide.", w=350, h=160, stretch=True)
 
+def slab(x, y, w, t, c): return [box(x, y, w, 34, c), tx(t, x + w / 2, y + 12, None)]
+REACT = P(150, [*slab(20, 92, 90, 'Mg 24', 2), *slab(110, 92, 90, 'Mg 24', 2), *slab(200, 92, 120, 'O₂ 32', 1), tx('48 g', 110, 134, 2), tx('32 g', 260, 134, 1), ar(170, 86, 170, 62, 4, 2.6),
+                 *slab(20, 22, 150, 'MgO 40', 3), *slab(170, 22, 150, 'MgO 40', 3), tx('80 g: nothing is lost', 170, 4, 3)],
+          "Blocks as wide as their mass. Above: two blocks Mg 24 and one block O2 32, together 80. Below: two blocks MgO 40, together 80 as well.")
+
 C13 = pack2("C13", year="chem-g9", sim="fmass", covers=["chem.molecular-mass", "chem.mass-share"], prereq=["chem.formulae", "chem.average-mass", "math.ratio"],
   outcomes=["I can work out the molecular mass of a substance from its formula.",
             "I can work out a formula unit mass, with brackets and crystal water.",
@@ -221,6 +226,15 @@ C13 = pack2("C13", year="chem-g9", sim="fmass", covers=["chem.molecular-mass", "
       "b", "Aisha is right. One formula unit has $24 + 16 = 40$ u, and 24 of them are magnesium: 60%. Pedro counted atoms, but the question is about grams. Ten cricket balls and ten table-tennis balls are half and half too, if you count them, and not at all if you weigh them.", HALF),
   puzzle=("A chemist has three unlabelled cylinders of gas. She puts a little of each into a machine that weighs molecules. For each of them it shows the same number: 28. One is harmless and makes up most of the air. One is a poison that kills without a smell. One makes bananas ripe. Which three gases could they be? Work out some formulae. And what would you do to tell them apart?",
       "Nitrogen, N₂: $2 \\times 14$. Carbon monoxide, CO: $12 + 16$. Ethene, C₂H₄: $2 \\times 12 + 4$. All have 28 u, as long as you use rounded masses. A better machine shows 28.006, 27.995 and 28.031, because the atomic masses aren't exactly whole numbers. Then the three are easy to tell apart. Without the machine you could try to burn them: nitrogen goes out, and the other two burn. So the mass alone doesn't tell you what a substance is. Chemists always ask for a second piece of evidence."),
+  additional=[ADD("How many grams react?", "IGCSE 3.2",
+      "An equation counts particles. With their masses it also tells you how many **grams** react. Take magnesium that burns in oxygen:\n\n2 Mg + O₂ → 2 MgO\n\nTwo magnesium atoms and one oxygen molecule become two units of magnesium oxide. In u that is $2 \\times 24 = 48$, $2 \\times 16 = 32$ and $2 \\times 40 = 80$. Any other amount has the same **ratio**. So 48 g of magnesium need 32 g of oxygen and give 80 g of oxide. With 12 g, a quarter of it, you need 8 g of oxygen and get 20 g.\n\nThe way is always the same: work out the masses with the numbers of the equation, then scale them up or down. And check: both sides must have the same mass.",
+      figure=REACT, problems=[
+        N(1, "o2", "How many grams of magnesium oxide form when 6.0 g of magnesium burn? Use the ratio from the picture.", 10, "g", "6*80/48",
+          ["48 g of magnesium give 80 g of oxide.", "What part of 48 g is 6 g?", "An eighth.", "$80/8 = 10$ g."], "$6.0 \\times 80/48 = 10$ g.", tol=0.005),
+        N(2, "o2", "In a hot kiln limestone breaks up: CaCO₃ → CaO + CO₂. The masses are 100, 56 and 44 u. How many grams of carbon dioxide escape from 25 g of limestone?", 11, "g", "25*44/100",
+          ["100 g of limestone give 44 g of carbon dioxide.", "25 g is a quarter of that.", "$44/4$.", "11 g."], "$25 \\times 44/100 = 11$ g.", tol=0.005),
+        N(3, "o2", "Hydrogen burns to water: 2 H₂ + O₂ → 2 H₂O. How many grams of oxygen does it take to burn 5.0 g of hydrogen?", 40, "g", "5*32/4",
+          ["Work out the masses first: $2 \\times 2 = 4$ u of hydrogen.", "And $2 \\times 16 = 32$ u of oxygen.", "So 4 g need 32 g: eight times as much.", "$5.0 \\times 8 = 40$ g."], "$5.0 \\times 32/4 = 40$ g.", tol=0.005)])],
   toolkit=("Units and conversions", "A share has no unit: u divided by u, grams by grams, tonnes by tonnes. So you may work it out in u, from the formula, and then use it for any amount. But stay with one unit inside each sum. 1 tonne is 1000 kg, 1 kg is 1000 g, 1 g is 1000 mg. Change the units before you start, write the unit behind every number, and check at the end: can there be more iron than ore?"))
 
 # Mastery: adding up masses; shares of the mass.

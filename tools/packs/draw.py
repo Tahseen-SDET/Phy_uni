@@ -77,7 +77,10 @@ OUTER = dict(H=1, Li=1, Be=2, B=3, C=4, N=5, O=6, F=7, Na=1, Mg=2, Al=3, Si=4, P
 DOTS = {
     'H2': ([('H', 0, 0), ('H', 1, 0)], [(0, 1, 1)]), 'F2': ([('F', 0, 0), ('F', 1, 0)], [(0, 1, 1)]), 'Cl2': ([('Cl', 0, 0), ('Cl', 1, 0)], [(0, 1, 1)]), 'O2': ([('O', 0, 0), ('O', 1, 0)], [(0, 1, 2)]), 'N2': ([('N', 0, 0), ('N', 1, 0)], [(0, 1, 3)]),
     'HF': ([('H', 0, 0), ('F', 1, 0)], [(0, 1, 1)]), 'HCl': ([('H', 0, 0), ('Cl', 1, 0)], [(0, 1, 1)]), 'H2O': ([('O', 0, 0), ('H', -.8, -.62), ('H', .8, -.62)], [(0, 1, 1), (0, 2, 1)]), 'NH3': ([('N', 0, 0), ('H', -1, 0), ('H', 1, 0), ('H', 0, -1)], [(0, 1, 1), (0, 2, 1), (0, 3, 1)]),
-    'CH4': ([('C', 0, 0), ('H', 0, 1), ('H', 1, 0), ('H', 0, -1), ('H', -1, 0)], [(0, 1, 1), (0, 2, 1), (0, 3, 1), (0, 4, 1)]), 'CO2': ([('O', -1, 0), ('C', 0, 0), ('O', 1, 0)], [(0, 1, 2), (1, 2, 2)]), 'BF3': ([('B', 0, 0), ('F', 0, 1), ('F', .87, -.5), ('F', -.87, -.5)], [(0, 1, 1), (0, 2, 1), (0, 3, 1)]),
+    'CH4': ([('C', 0, 0), ('H', 0, 1), ('H', 1, 0), ('H', 0, -1), ('H', -1, 0)], [(0, 1, 1), (0, 2, 1), (0, 3, 1), (0, 4, 1)]),
+    'CCl4': ([('C', 0, 0), ('Cl', 0, 1), ('Cl', 1, 0), ('Cl', 0, -1), ('Cl', -1, 0)], [(0, 1, 1), (0, 2, 1), (0, 3, 1), (0, 4, 1)]),
+    'C2H4': ([('C', 0, 0), ('C', 1, 0), ('H', -.7, .7), ('H', -.7, -.7), ('H', 1.7, .7), ('H', 1.7, -.7)], [(0, 1, 2), (0, 2, 1), (0, 3, 1), (1, 4, 1), (1, 5, 1)]),
+    'CH3OH': ([('C', 0, 0), ('O', 1, 0), ('H', -1, 0), ('H', 0, 1), ('H', 0, -1), ('H', 1.8, -.62)], [(0, 1, 1), (0, 2, 1), (0, 3, 1), (0, 4, 1), (1, 5, 1)]), 'CO2': ([('O', -1, 0), ('C', 0, 0), ('O', 1, 0)], [(0, 1, 2), (1, 2, 2)]), 'BF3': ([('B', 0, 0), ('F', 0, 1), ('F', .87, -.5), ('F', -.87, -.5)], [(0, 1, 1), (0, 2, 1), (0, 3, 1)]),
     'PCl5': ([('P', 0, 0)] + [('Cl', math.cos(math.pi * (.5 + .4 * i)), math.sin(math.pi * (.5 + .4 * i))) for i in range(5)], [(0, i, 1) for i in range(1, 6)]), 'SF6': ([('S', 0, 0)] + [('F', math.cos(math.pi * (.5 + i / 3)), math.sin(math.pi * (.5 + i / 3))) for i in range(6)], [(0, i, 1) for i in range(1, 7)]),
 }
 def lone_dirs(atoms, links, i, n):
@@ -86,22 +89,23 @@ def lone_dirs(atoms, links, i, n):
     gap = lambda a, b: abs((a - b + 540) % 360 - 180); out = []
     for _ in range(n): out.append(max((90, -90, 180, 0, 45, -45, -135, 135), key=lambda s: (round(min([gap(s, u) for u in used + out] or [180])), 0)))
     return out
-def dots(x, y, mol, D=52, big_=20, lines=False, lone=True, ends=True, r=3.1):
+def dots(x, y, mol, D=52, big_=20, lines=False, lone=True, ends=True, r=3.1, cross=()):
     """A molecule as a dot structure, its first atom (or the C of CO2) near (x, y). lines: bonds as lines. ends=False leaves out the
-    lone pairs of the outer atoms, for crowded ones."""
+    lone pairs of the outer atoms, for crowded ones. cross: the atoms (by number) whose electrons are drawn as crosses."""
     atoms, links = DOTS[mol] if isinstance(mol, str) else mol; out = []; at = [(x + a[1] * D, y + a[2] * D) for a in atoms]
-    def pair(px, py, ang): s, c = math.sin(ang) * 4.6, math.cos(ang) * 4.6; return [dot(px - s, py + c, 1, r), dot(px + s, py - c, 1, r)]
+    def el(px, py, x): return [ln([[px - r, py - r], [px + r, py + r]], 2, 2), ln([[px - r, py + r], [px + r, py - r]], 2, 2)] if x else [dot(px, py, 1, r)]
+    def pair(px, py, ang, x=False, y=False): s, c = math.sin(ang) * 4.6, math.cos(ang) * 4.6; return el(px - s, py + c, x) + el(px + s, py - c, y)
     for a, b, n in links:
         (ax, ay), (bx, by) = at[a], at[b]; ang = math.atan2(by - ay, bx - ax); mx, my = (ax + bx) / 2, (ay + by) / 2
         for k in range(n):
             d = (k - (n - 1) / 2)
             if lines: o = d * 7; q = D * .2; out.append(ln([[mx - math.cos(ang) * q - math.sin(ang) * o, my - math.sin(ang) * q + math.cos(ang) * o], [mx + math.cos(ang) * q - math.sin(ang) * o, my + math.sin(ang) * q + math.cos(ang) * o]], 1, 2.4))
-            else: out += pair(mx + math.cos(ang) * d * 8.6, my + math.sin(ang) * d * 8.6, ang)
+            else: out += pair(mx + math.cos(ang) * d * 8.6, my + math.sin(ang) * d * 8.6, ang, a in cross, b in cross)
     for i, (s, _, _) in enumerate(atoms):
         px, py = at[i]; out.append(big(s, px, py - big_ * .36, big_, None if s != 'H' else None))
         n = (OUTER[s] - sum(q for a, b, q in links if i in (a, b))) // 2
         if lone and (ends or i == 0 or sum(i in (a, b) for a, b, _ in links) > 1):
-            for d in lone_dirs(atoms, links, i, n): a = math.radians(d); out += pair(px + math.cos(a) * big_ * .95, py + math.sin(a) * big_ * .95, a)
+            for d in lone_dirs(atoms, links, i, n): a = math.radians(d); out += pair(px + math.cos(a) * big_ * .95, py + math.sin(a) * big_ * .95, a, i in cross, i in cross)
     return out
 
 def cap(x0, x1, top, r, c=1, base=0):
