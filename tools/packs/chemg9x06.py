@@ -165,7 +165,7 @@ X6 = pack2("X6", year="chem-g9", sim="soap", covers=["chem.hardness", "chem.soft
       ["As it is: the first 20 drops make scum.", "Then 2 drops for each centimetre: 8 more, so 28.", "Through the exchanger: 8 drops.", "$28 - 8 = 20$."],
       "$28 - 8 = 20$ drops.", tol=0.03), challenge=True),
     # ---- Day 4: the investigation ----
-    D(4, DATA(2, "o4", "Use your own table. Plot the drops of soap against the millilitres of Epsom salt solution. How many more drops does each millilitre need?", "slope", 0, 1, 0.45, "drops/mL",
+    D(4, DATA(2, "o4", "Use your own table. Plot the drops of soap against the millilitres of Epsom salt solution. How many more drops does each millilitre need?", "slope", 0, 1, 0.45, "",
       ["Draw the best straight line. It needn't start at zero.", "Take two points far apart on the line.", "Divide the rise by the run.", "The gradient is {value} drops for each millilitre."],
       "{value} drops for each millilitre.", tol=0.1)),
     TOOL(N(2, "o4", "A bottle of mineral water says: calcium 80 mg/L. Hardness is given as calcium carbonate: 40 mg of calcium are in 100 mg of CaCO₃. What is the hardness from this calcium, in mg/L?", 200, "mg/L", "80*100/40",

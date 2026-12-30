@@ -177,7 +177,7 @@ X11 = pack2("X11", year="chem-g9", sim="fizz", covers=["chem.metal-water", "chem
       ["Magnesium: 78 mL.", "Iron: 9.5 mL.", "Divide the two.", "About 8. Later on iron catches up, because magnesium has run out."],
       "$78/9.5 \\approx 8$.", tol=0.06), challenge=True),
     # ---- Day 4: the investigation ----
-    D(4, DATA(2, "o4", "Use your own table. Plot the bubbles against the spoons of citric acid. How many more bubbles in a minute does each spoon bring?", "slope0", 0, 1, 8.2, "bubbles",
+    D(4, DATA(2, "o4", "Use your own table. Plot the bubbles against the spoons of citric acid. How many more bubbles in a minute does each spoon bring?", "slope0", 0, 1, 8.2, "",
       ["Draw the best straight line through zero.", "Pick a point far out on it.", "Divide the bubbles by the spoons.", "The slope is {value} bubbles for each spoon."],
       "{value} bubbles a minute for each spoon.", tol=0.12)),
     TOOL(C(2, "o4", "Leena wants to find out whether warm acid reacts faster with zinc than cold acid. She puts a new washer into warm lemon juice and an old, rusty one into cold vinegar. What must she change in her plan?",

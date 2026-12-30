@@ -126,9 +126,8 @@ function checkProblem(where, p, outcomes, pk) {
     const v = tryEvaluate(p.check);
     if (v === null) err(where, `check "${p.check}" does not evaluate`);
     else if (Math.abs(v - p.answer.value) > Math.max(Math.abs(p.answer.value) * 0.005, 1e-12)) err(where, `answer ${p.answer.value} disagrees with check ${p.check} = ${v}`);
-    if (!parseUnit(p.answer.unit)) err(where, `unit "${p.answer.unit}" not understood`);
   }
-  if (p.type === 'estimate' && !parseUnit(p.answer.unit)) err(where, `unit "${p.answer.unit}" not understood`);
+  if ((p.type === 'numeric' || p.type === 'estimate') && !parseUnit(p.answer.unit)) err(where, `unit "${p.answer.unit}" not understood`);
   if (p.type === 'choice') { const c = p.options.filter(o => o.correct).length; if (c !== 1) err(where, `choice needs exactly one correct option (has ${c})`); }
   if (p.type === 'choice' && pk && pk.version === 2) {
     // A right option that is clearly the longest gives the answer away.
