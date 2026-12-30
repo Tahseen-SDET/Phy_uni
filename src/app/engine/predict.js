@@ -1,4 +1,4 @@
-// Locked-in predictions for the 113 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 121 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 // They are loaded after start-up, with src/late; predictcore.js holds what the page needs before that.
@@ -10,6 +10,7 @@ import { spotAt, raySpeed, massNumber, netCharge, zValency, zOuter, jumpNm, jump
 import { fillShells } from './shells.js';
 import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, moved, roundCentre, wireI } from './chem4.js';
 import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, rise, swapped, wrong } from './chem5.js';
+import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
 // Two forces A and B at an angle: the size of their resultant.
@@ -73,6 +74,14 @@ Object.assign(MODELS, {
   ptable: { control: 'z', output: 'Radius of the atom', unit: 'pm', f: radius },
   family: { control: 'member', output: 'Melting point', unit: '°C', f: meltsAt },
   redox: { control: 'time', output: 'New metal on the strip', unit: 'mg', f: newMg },
+  spread: { control: 'time', output: 'How far the gas has spread', unit: 'cm', f: spreadCm },
+  hydrate: { control: 'time', output: 'Mass that is left', unit: 'g', f: leftG },
+  soap: { control: 'drops', output: 'Height of the foam', unit: 'cm', f: foam },
+  works: { control: 'stage', output: 'Dirt in the water', unit: 'mg/L', f: solidsAt },
+  giants: { control: 'solid', output: 'Temperature at which it comes apart', unit: '°C', f: apartAt },
+  fizz: { control: 'time', output: 'Hydrogen in the syringe', unit: 'mL', f: gasMl },
+  bosch: { control: 'shift', output: 'Hydrogen that is made', unit: 't', f: hydrogenT },
+  gaslaw: { control: 'temp', output: 'Volume of the gas', unit: 'cm³', f: gasCm3 },
   tablet: { control: 'temp', output: 'Average time until the tablet has dissolved', unit: 's', f: meanTime },
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },
   graphs: { control: 'a', output: 'Displacement of the cart after 4 s', unit: 'm', f: sEnd },
@@ -195,6 +204,13 @@ Object.assign(OUTPUTS, {
   ptable: { outer: O('number of outer electrons', '', p => outer(Math.round(p.z))) },
   family: { boil: O('boiling point', '°C', boilsAt) },
   redox: { lost: O('mass that the strip has lost', 'mg', lostMg), electrons: O('electrons that have changed hands', '× 10²⁰', swapped) },
+  spread: { speed: O('mean speed of its particles', 'm/s', flies) },
+  hydrate: { water: O('mass of water that has gone', 'g', waterG) },
+  soap: { hard: O('hardness of the water', 'mg/L', hardness), waste: O('drops of soap that only make scum', '', wasted) },
+  works: { germs: O('germs in 100 mL', '', germsAt), chlorine: O('chlorine that is left', 'mg/L', freeChlorine) },
+  giants: { bonds: O('strong bonds of each atom', '', bondsOf) },
+  bosch: { co2: O('carbon dioxide that is made', 't', co2T), pure: O('part of the gas that is hydrogen', '%', pureH2) },
+  gaslaw: { kelvin: O('temperature in kelvin', 'K', kelvinOf) },
   fmass: { share: O('share of carbon in the mass', '%', carbonShare) },
   jumps: { energy: O('energy of the jump', 'eV', jumpE) },
   column: { gap: O('clear solvent between green and yellow', 'mL', p => Math.max(0, gapOf(p))) },
