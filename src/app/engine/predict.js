@@ -85,7 +85,7 @@ Object.assign(MODELS, {
   gaslaw: { control: 'temp', output: 'Volume of the gas', unit: 'cm³', f: gasCm3 },
   acidrain: { control: 'sulfur', output: 'Sulfur dioxide that leaves the chimney in a day', unit: 't', f: so2Out },
   ozone: { control: 'ozone', output: 'UV index', unit: '', f: uvIndex },
-  gastest: { control: 'tests', output: 'Gases that still fit', unit: '', f: fitCount },
+  gastest: { control: 'tests', output: 'Number of gases that still fit', unit: '', f: fitCount },
   flames: { control: 'salt', output: 'Part of the light that is yellow', unit: '%', f: yellowShare },
   tablet: { control: 'temp', output: 'Average time until the tablet has dissolved', unit: 's', f: meanTime },
   motion: { control: 'push', output: 'Acceleration', unit: 'm/s²', f: p => Math.max(0, (p.push - p.friction) / p.mass) },

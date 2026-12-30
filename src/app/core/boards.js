@@ -9,7 +9,8 @@ const tagsOf = (topic, packId) => ({ ...(B().topics[topic] || {}), ...(((B().pac
 const CBSE = t => t.replace(/^(Advanced|CG|Class)\b/, 'CBSE $1');
 const join = list => {
   const u = [...new Set(list.filter(Boolean))], nums = u.filter(x => /^\d/.test(x) && /\./.test(x)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-  return [...nums, ...u.filter(x => !nums.includes(x))].join(', ');
+  const rest = u.filter(x => !nums.includes(x));
+  return [...nums, ...(rest.every(x => /^Class \d/.test(x)) ? rest.sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : rest)].join(', ');
 };
 const pretty = t => [t.cbse && { board: 'cbse', text: CBSE(t.cbse) }, t.icse && { board: 'icse', text: 'ICSE ' + t.icse }, t.igcse && { board: 'igcse', text: 'IGCSE ' + t.igcse }].filter(Boolean);
 

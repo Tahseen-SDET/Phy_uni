@@ -174,10 +174,13 @@ with sync_playwright() as pw:
     CH = "() => PU.path.of('chem-g9').units.flatMap(u => u.weeks.map(x => x.slot && x.slot.code || 'O'))"
     ev("navigate('board')"); wait(150); t = view(); check('27 taught weeks and 4 open. All written.' in t and '28 taught weeks and 4 open. All written.' in t and '20 taught weeks and 4 open' in t and 'counts for physics and chemistry' in t, 'the board page shows what each chemistry path holds, and says that the choice counts for both subjects')
     WANT = {'icse': 'T1 C1 C2 C5 C6 C7 C8 O C10 C11 C12 C13 X2 X3 X4 O X8 X9 X5 X6 X7 X11 X13 X12 X14 X15 X16 X17 T2 O O'.split(), 'igcse': 'T1 C1 C2 C3 A1 C6 C7 C8 C10 C11 A5 X10 C12 C13 X1 O X2 X3 X4 X5 X8 X9 X13 O X11 X17 X7 X15 X16 T2 O O'.split()}
+    for bid in ('icse', 'igcse'):
+        board(bid); ev("navigate('year')"); wait(200); t = view(); check('You started at week' not in t and 'Next class: week 1, day 1' in t, f'a learner who chose no starting week starts at the first week of the {bid.upper()} path')
     ev("PU.store.update(d => { d.settings.board = 'cbse' })"); ev("for (const w of [1, 2, 3]) for (let d = 1; d <= 5; d++) state.done['chem-g9:' + w + ':' + d] = true; persist()")
     for bid, off in (('icse', 10), ('igcse', 9)):
         board(bid); got = ev(CH); n = len(WANT[bid]); check(got == WANT[bid], f'the {bid.upper()} path of chemistry has the plan\'s order ({len(got)} weeks)')
         ev("navigate('home')"); wait(150); ev("navigate('year')"); wait(200); t = view(); check(f'{off} lessons that are not on your {bid.upper()} path' in t and f'{n} weeks' in t and 'being written' not in t, f'its course map has {n} weeks and lists {off} optional lessons')
+        check('You started at week' not in t and 'Next class: week 4, day 1' in t, 'three finished weeks count here too, so the next class is in week 4')
         T = ev("PU.path.terms('chem-g9')"); check(len(T) == 4 and T[3][1] == n, f'four terms {T}')
         opens = [i + 1 for i, c in enumerate(got) if c == 'O']; plans = []
         for w in opens:

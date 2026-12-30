@@ -31,7 +31,7 @@ COLOURS = P(150, [*[z for i, (m, n, c) in enumerate((('Li', 'red', '#e2364a'), (
 IONS = P(172, [*[z for i, (n, f, s, w1, c) in enumerate((('chloride', '#f1f4f8', '#ffffff', 'white', 1), ('bromide', '#f3f1e6', '#f3e8bf', 'cream', 2), ('iodide', '#f6f2da', '#f0d95c', 'yellow', 2), ('sulfate', '#f1f4f8', '#ffffff', 'white', 3)))
                 for z in (*tube((44, 118, 192, 290)[i], 44, f, h=70, w=32, level=0.66, solid=s), tx(n, (44, 118, 192, 290)[i], 24, 4), tx(w1, (44, 118, 192, 290)[i], 6, c))], ln([[241, 0], [241, 160]], 4, 1.4, dash=True), tx('acid, then silver nitrate', 118, 146, 1), tx('AgNO₃', 118, 128, 1), tx('acid, then', 292, 146, 3), tx('Ba(NO₃)₂', 292, 128, 3)],
          "Four test tubes with a solid at the bottom. With silver nitrate chloride gives a white one, bromide a cream one and iodide a yellow one. With barium nitrate sulfate gives a white one.")
-RESULTS = TABLE(["Salt", "Flame", "With acid", "With silver nitrate", "With barium nitrate"], [["P", "yellow", "fizzes", "nothing", "nothing"], ["Q", "blue-green", "nothing", "nothing", "white solid"], ["R", "lilac", "nothing", "white solid", "nothing"], ["S", "lilac", "nothing", "yellow solid", "nothing"]])
+RESULTS = TABLE(["Salt", "Flame", "With acid", "With silver nitrate", "With barium nitrate"], [["P", "red", "fizzes", "nothing", "nothing"], ["Q", "orange-red", "nothing", "white solid", "nothing"], ["R", "orange-red", "nothing", "cream solid", "nothing"], ["S", "light green", "nothing", "cream solid", "nothing"]])
 TREE = DIAG([-0.4, -1.6, 11, 6.2], [dict(box=[0.4, 1, "=max(0.05,10*10/k^n/10)", 2.6], c=1, fill=True), dict(text="gases that still fit: about {max(1,round(100/k^n)/10)}", at=[0.4, 4.7], anchor="start", c=1), dict(text="started with 10", at=[10.4, -0.9], anchor="end", c=4)],
             "A bar for the number of gases that still fit. It gets shorter with every test.", w=350, h=140, stretch=True)
 
@@ -80,7 +80,7 @@ X17 = pack2("X17", year="chem-g9", sim="gastest", covers=["chem.gas-tests", "che
         STEP("solve", "Litmus and limewater: both gases give the same. These tests don't help here."), STEP("solve", "Permanganate: sulfur dioxide takes oxygen from it, and the purple goes. Carbon dioxide can't do that."), STEP("solve", "So the first gas is sulfur dioxide and the second carbon dioxide."),
         STEP("check", "In practice you would also smell sulfur dioxide, like a struck match. But don't try: it burns in the lungs.")],
        "First sulfur dioxide, then carbon dioxide", slip="Stopping when limewater turns milky."),
-    WX("Four unknown salts", "The table shows the results for the salts P, Q, R and S. Q is blue, the others are white. Which salts could they be?",
+    WX("Four unknown salts", "P turns a flame yellow, and fizzes in acid. Q is blue, turns a flame blue-green, and gives a white solid with barium nitrate. R and S both turn a flame lilac. With silver nitrate R gives a white solid and S a yellow one. Which salts could they be?",
        [STEP("plan", "The flame gives the metal. The other tests give the negative ion."),
         STEP("solve", "P: yellow and fizzing: sodium carbonate, Na₂CO₃."), STEP("solve", "Q: blue-green, white solid with barium: copper sulfate, CuSO₄."), STEP("solve", "R: lilac, white with silver nitrate: potassium chloride, KCl. S: lilac, yellow solid: potassium iodide, KI."),
         STEP("check", "Each salt needs two tests that say yes: one for each of its two parts.")],
@@ -178,9 +178,9 @@ X17 = pack2("X17", year="chem-g9", sim="gastest", covers=["chem.gas-tests", "che
       ["Go through bottle 1 (carbon dioxide) and bottle 7, test by test.", "Colour: both have none. Litmus: both turn it red. Splint: it goes out in both.", "Limewater: milky with one, clear with the other. That is the useful one.", "Permanganate keeps its colour with both, so the model doesn't even do it for bottle 7. 4 are useless."],
       "4: colour, litmus, splint and permanganate. Only limewater tells them apart.", tol=0.001), challenge=True),
     # ---- Day 4: the investigation ----
-    D(4, DATA(2, "o4", "Use your own table, but only the glasses in which the layer still grew. Put a straight line through those points. By how many millimetres does the white layer grow for each spoon of Epsom salt solution?", "slope", 0, 1, 1.5, "mm",
-      ["Leave out the glasses at the end, if the layer is no higher there.", "Draw the best line through the others.", "Divide the rise by the number of spoons.", "The gradient is {value} mm for each spoon."],
-      "{value} mm for each spoon, if you take all your points. Without the last ones it is more.", tol=0.3)),
+    D(4, DATA(2, "o4", "Use your own table. Put the best straight line through **all** your points. By how many millimetres does the white layer grow for each spoon of Epsom salt solution, on average?", "slope", 0, 1, 1.5, "mm",
+      ["Draw the best straight line through all five points.", "Take two points far apart on the line.", "Divide the rise by the number of spoons between them.", "The gradient is {value} mm for each spoon."],
+      "{value} mm for each spoon. Look at your points: do they lie on a line, or does the layer stop growing in the last glasses? The next question asks why.", tol=0.12)),
     TOOL(C(1, "o1", "Your experiment uses washing soda. Which rule matters **most** with it?",
       [("Work in a dark room, because light destroys it", "Light doesn't harm it."), ("*Keep it out of your eyes, and rinse your hands afterwards", "Yes: its solution is a base and stings."), ("Keep it away from fire, because it burns easily", "It doesn't burn."), ("Never mix it with any water at all", "It has to dissolve in water here.")],
       ["What kind of substance is washing soda?", "A base. It dissolves grease.", "Which part of you suffers first?", "The eyes. So goggles, and washed hands."],
@@ -189,10 +189,10 @@ X17 = pack2("X17", year="chem-g9", sim="gastest", covers=["chem.gas-tests", "che
       [("The last glass was stirred for a shorter time", "Then you would have made a mistake. But there is a better reason."), ("Epsom salt stops dissolving after four spoons", "It dissolves easily."), ("*All the washing soda is used up, so nothing more can form", "Yes: the other partner is missing."), ("The solid turns back into water", "It stays a solid.")],
       ["Which two things make the solid?", "Magnesium ions and carbonate ions.", "Of which did every glass get the same amount?", "Of the washing soda. When it is used up, the layer can't grow."],
       "The washing soda is used up.")),
-    D(4, F(C(2, "o4", "The table shows the tests of four salts. Which salt is potassium iodide?",
-      [("P", "It fizzes: a carbonate."), ("Q", "Blue-green and a white solid with barium: copper sulfate."), ("R", "Lilac fits. But the solid is white: chloride."), ("*S", "Yes: lilac for potassium, and yellow for iodide.")],
-      ["Which colour does potassium give?", "Lilac: R or S.", "Which colour has silver iodide?", "Yellow: S."],
-      "S.")), table=RESULTS),
+    D(4, F(C(2, "o4", "The table shows the tests of four salts. Which salt is calcium bromide?",
+      [("P", "Red, and it fizzes: lithium carbonate."), ("Q", "Orange-red fits. But the solid is white: chloride."), ("*R", "Yes: orange-red for calcium, and cream for bromide."), ("S", "Cream fits. But light green is barium.")],
+      ["Which colour does calcium give?", "Orange-red: Q or R.", "Which colour has silver bromide?", "Cream: R."],
+      "R.")), table=RESULTS),
     D(4, E(2, "o3", "A red star of a firework needs about 40 g of strontium salts. On one evening of Diwali a town lets off 30,000 rockets, and a third of them are red, with five stars each. Estimate how many kilograms of the salts come down on the town.", 2000, "kg", 1.4,
       ["Red rockets: 10,000.", "Stars: 50,000.", "$50{,}000 \\times 40$ g = 2,000,000 g.", "2000 kg. It doesn't vanish: it falls as dust."],
       "$10{,}000 \\times 5 \\times 40$ g = 2000 kg.")),

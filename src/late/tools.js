@@ -12,7 +12,7 @@ const STEP = 0.1;
 // Results that only mean something while another slider is on show.
 const NEEDS = { graphs: { rel: 'obs' }, collide: { lost: 'bounce' } };
 const toast = m => toastUi(m);
-const up = s => s.charAt(0).toUpperCase() + s.slice(1);
+const up = s => /^[a-z][A-Z]/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1);
 const q = s => document.querySelector(s);
 const P = () => window.PU.predict;
 const three = v => Number(Number(v).toPrecision(Math.abs(v) >= 1000 && Math.abs(v) < 10000 ? 4 : 3));   // 1013 hPa, not 1010

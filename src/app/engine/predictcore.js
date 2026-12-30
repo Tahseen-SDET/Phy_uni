@@ -1,7 +1,7 @@
 // Predictions: the part the page needs at the start. The models themselves (predict.js, with the numbers behind every
 // animation) come with the later file, like the animations, and are put into these two tables when it arrives.
 export const MODELS = {}, OUTPUTS = {};
-const lcFirst = s => s.charAt(0).toLowerCase() + s.slice(1);
+const lcFirst = s => /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);   // "UV index" keeps its letters
 // The quantity a prediction is about: a named extra output, or the model's main one.
 export function outputFor(sim, id) {
   const m = MODELS[sim]; if (!m) return null;

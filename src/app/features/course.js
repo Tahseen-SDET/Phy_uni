@@ -126,8 +126,8 @@ export function skipped(year) {
   return s;
 }
 const waiting = year => new Set(pathOf(year).weeks.filter(w => isWaiting(year, w)));
-// The week the year starts from. On a path without it, the path's first week.
-export const startWeek = year => { const w = own(year).start || 1; return posOf(year, w) ? w : weekAtPos(year, 1); };
+// The week the year starts from. If none was chosen, or the path doesn't have it, the path's first week.
+export const startWeek = year => { const w = own(year).start; return w && posOf(year, w) ? w : weekAtPos(year, 1); };
 export const nextFor = year => { const x = nextClass({ isDone: isDone(year), start: startWeek(year), skip: new Set([...skipped(year), ...waiting(year)]), order: pathOf(year).weeks }); return x && { ...x, n: posOf(year, x.week) }; };
 export function setStart(year, week, knownUnits = []) {
   const ws = unitsOf(year).filter(u => knownUnits.includes(u.number)).flatMap(u => u.weeks.map(x => x.week));

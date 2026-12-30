@@ -2300,7 +2300,7 @@
     },
     {
       "title": "Four unknown salts",
-      "situation": "The table shows the results for the salts P, Q, R and S. Q is blue, the others are white. Which salts could they be?",
+      "situation": "P turns a flame yellow, and fizzes in acid. Q is blue, turns a flame blue-green, and gives a white solid with barium nitrate. R and S both turn a flame lilac. With silver nitrate R gives a white solid and S a yellow one. Which salts could they be?",
       "steps": [
         {
           "kind": "plan",
@@ -3012,11 +3012,11 @@
       "difficulty": 2,
       "topic": "chem.ion-tests",
       "outcome": "o4",
-      "prompt": "Use your own table, but only the glasses in which the layer still grew. Put a straight line through those points. By how many millimetres does the white layer grow for each spoon of Epsom salt solution?",
+      "prompt": "Use your own table. Put the best straight line through **all** your points. By how many millimetres does the white layer grow for each spoon of Epsom salt solution, on average?",
       "answer": {
         "value": 1.5,
         "unit": "mm",
-        "tolerance": 0.3,
+        "tolerance": 0.12,
         "fromData": {
           "fn": "slope",
           "x": 0,
@@ -3024,12 +3024,12 @@
         }
       },
       "hints": [
-        "Leave out the glasses at the end, if the layer is no higher there.",
-        "Draw the best line through the others.",
-        "Divide the rise by the number of spoons.",
+        "Draw the best straight line through all five points.",
+        "Take two points far apart on the line.",
+        "Divide the rise by the number of spoons between them.",
         "The gradient is {value} mm for each spoon."
       ],
-      "solution": "{value} mm for each spoon, if you take all your points. Without the last ones it is more.",
+      "solution": "{value} mm for each spoon. Look at your points: do they lie on a line, or does the layer stop growing in the last glasses? The next question asks why.",
       "day": 4
     },
     {
@@ -3109,33 +3109,33 @@
       "difficulty": 2,
       "topic": "chem.ion-tests",
       "outcome": "o4",
-      "prompt": "The table shows the tests of four salts. Which salt is potassium iodide?",
+      "prompt": "The table shows the tests of four salts. Which salt is calcium bromide?",
       "options": [
         {
           "text": "P",
-          "feedback": "It fizzes: a carbonate."
+          "feedback": "Red, and it fizzes: lithium carbonate."
         },
         {
           "text": "Q",
-          "feedback": "Blue-green and a white solid with barium: copper sulfate."
+          "feedback": "Orange-red fits. But the solid is white: chloride."
         },
         {
           "text": "R",
-          "feedback": "Lilac fits. But the solid is white: chloride."
+          "correct": true,
+          "feedback": "Yes: orange-red for calcium, and cream for bromide."
         },
         {
           "text": "S",
-          "correct": true,
-          "feedback": "Yes: lilac for potassium, and yellow for iodide."
+          "feedback": "Cream fits. But light green is barium."
         }
       ],
       "hints": [
-        "Which colour does potassium give?",
-        "Lilac: R or S.",
-        "Which colour has silver iodide?",
-        "Yellow: S."
+        "Which colour does calcium give?",
+        "Orange-red: Q or R.",
+        "Which colour has silver bromide?",
+        "Cream: R."
       ],
-      "solution": "S.",
+      "solution": "R.",
       "day": 4,
       "table": {
         "columns": [
@@ -3148,30 +3148,30 @@
         "rows": [
           [
             "P",
-            "yellow",
+            "red",
             "fizzes",
             "nothing",
             "nothing"
           ],
           [
             "Q",
-            "blue-green",
-            "nothing",
-            "nothing",
-            "white solid"
-          ],
-          [
-            "R",
-            "lilac",
+            "orange-red",
             "nothing",
             "white solid",
             "nothing"
           ],
           [
-            "S",
-            "lilac",
+            "R",
+            "orange-red",
             "nothing",
-            "yellow solid",
+            "cream solid",
+            "nothing"
+          ],
+          [
+            "S",
+            "light green",
+            "nothing",
+            "cream solid",
             "nothing"
           ]
         ]

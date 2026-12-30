@@ -12,7 +12,7 @@ import { fmt } from '../engine/checkers.js';
 const live = {};
 const keyFor = where => where === 'lab' ? 'lab:' + state.labSim : `${state.year}:${state.week}:class`;
 const simFor = where => where === 'lab' ? state.labSim : currentWeek().sim;
-const ucFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
+const ucFirst = s => /^[a-z][A-Z]/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1);   // so does "pH"
 // Results to 3 significant figures, as the precision policy asks of answers.
 const nice = v => Number.isFinite(v) ? String(Number(Number(v).toPrecision(Math.abs(v) >= 1000 && Math.abs(v) < 10000 ? 4 : 3))) : v > 0 ? 'no limit' : String(v);
 const DIR = { up: 'increase', down: 'decrease', same: 'stay the same' };
