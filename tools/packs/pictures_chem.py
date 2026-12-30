@@ -451,6 +451,44 @@ pic('chem-g9-x13',
   puzzle=P(190, [gl(0, 340, 16), dict(area=[[70, 18], [74, 150], [98, 150], [102, 18]], color='#6d6f78'), ln([[70, 18], [74, 150], [98, 150], [102, 18]], 4, 2.6), box(68, 150, 36, 10, 4), box(74, 160, 24, 10, 4), tx('1600 years', 158, 124, 3), tx('hardly any rust', 162, 106, 3), tx('Delhi', 86, 0, 4), dict(area=[[256, 18], [258, 150], [270, 150], [272, 18]], color='#a5521f'), ln([[256, 18], [258, 150], [270, 150], [272, 18]], 2, 2.4), tx('one monsoon', 292, 160, 2), tx('modern steel, no paint', 256, 0, 2)],
       'The iron pillar of Delhi, 1600 years old with hardly any rust. Beside it a modern steel pole without paint, rusty after one monsoon.'))
 
+# ---------- X15 Acid rain and polluted air ----------
+def lion(x, y, sharp):
+    """A stone lion's head on a block: with curls and teeth, or worn smooth."""
+    out = [box(x - 40, y, 80, 22, 4), circ(x, y + 62, 34 if sharp else 30, 4), circ(x, y + 60, 22, 2 if sharp else 4, False)]
+    if sharp: out += [circ(x + 38 * math.cos(math.pi * i / 7), y + 62 + 38 * math.sin(math.pi * i / 7), 6.5, 4) for i in range(-1, 9)] + [ln([[x - 12 + 4 * i, y + 50 - 5 * (i % 2)] for i in range(7)], 2, 2)]
+    return out + [dot(x - 8, y + 68, 4, 3), dot(x + 8, y + 68, 4, 3), dot(x, y + 60, 4, 2.4)]
+pic('chem-g9-x15',
+  scene=P(172, [gl(0, 340, 14), *lion(78, 16, True), *lion(262, 16, False), ar(140, 70, 196, 70, 2, 3), tx('70 years', 168, 82, 2), tx('of rain', 168, 50, 2), tx('1950', 78, 146, 1, s=15), tx('today', 262, 146, 1, s=15), tx('what is new in the rain?', 170, -2, 3)],
+      'The head of a marble lion in 1950, with curls and teeth, and the same head today, after seventy more years of rain, quite smooth. What is new in the rain?'),
+  setup=P(178, [gl(0, 340, 14), *[z for i, (n, r) in enumerate((('0', 34), ('1', 26), ('2', 18), ('4', 10), ('8', 2))) for z in (dict(area=[[8 + 66 * i, 34], [18 + 66 * i, 16], [50 + 66 * i, 16], [60 + 66 * i, 34]], color='#e6edf6'), ln([[6 + 66 * i, 36], [18 + 66 * i, 15], [50 + 66 * i, 15], [62 + 66 * i, 36]], 4, 2.6),
+                *[z2 for j in range(3) for z2 in (dict(ellipse=[20 + 66 * i + 14 * j, 40, 5.5, 4], c=3, fill=True), ln([[20 + 66 * i + 14 * j, 44], [22 + 66 * i + 14 * j, 44 + r]], 4, 2))], tx(n + ' mL', 34 + 66 * i, 90, 2))], tx('vinegar in 100 mL of water', 170, 112, 2), tx('ten soaked mung beans in each', 170, 140, 3), tx('three days, the same warm place', 170, 160, 4), tx('measure the roots', 170, -4, 1)],
+      'Five saucers with wet cotton wool and mung beans. The water holds 0, 1, 2, 4 and 8 millilitres of vinegar in 100. The more vinegar, the shorter the roots after three days.'),
+  exit={'e4': P(134, [dict(area=[[0, 14], [0, 74], [340, 74], [340, 14]], color='#d9edf8'), ln([[0, 74], [340, 74]], 1, 2.6), gl(0, 340, 12), big('pH 6.5', 84, 88, 18, 1), big('pH 4.5', 256, 88, 18, 2), ln([[170, 12], [170, 120]], 4, 1.6, dash=True), ic('fish', 60, 28, 40, 1), ic('fish', 116, 46, 32, 2), tx('?', 256, 38, 2, s=20), tx('before', 84, 116, 4), tx('after 30 years', 256, 116, 4)],
+      'A lake before, with pH 6.5 and fish in it, and after thirty years of acid rain, with pH 4.5. What is in it now?')},
+  puzzle=P(176, [sw(0, 14, 200, 132, '#c9c3b4'), ic('bus', 126, 16, 108, 2), ic('person', 34, 15, 30, 4), ic('torch', 58, 52, 24), tx('London, December 1952', 100, 156, 4), *[z for x, h, t, k in ((244, 52, 'other', 1), (304, 96, '1952', 2)) for z in (box(x - 18, 16, 36, h, k), tx(t, x, 22 + h, k))], gl(212, 340, 14, 4, 2), tx('deaths in', 274, 156, 4), tx('the same weeks', 274, 140, 4), tx('who has counted them?', 170, -4, 3)],
+      'A man with a torch walks in front of a bus through thick smog, in London in December 1952. Beside it two bars: the deaths in the same weeks of other years, and nearly twice as many in 1952.'))
+
+# ---------- X16 Greenhouse gases and the ozone layer ----------
+def can(x, y): return [box(x - 14, y, 28, 58, 1), ln([[x - 10, y + 62], [x + 10, y + 62]], 4, 6), ln([[x - 14, y + 40], [x + 14, y + 40]], 1, 1.6)]
+pic('chem-g9-x16',
+  scene=P(186, [gl(0, 150, 14), *can(52, 16), *[circ(82 + 9 * i, 80 + 9 * i + 3 * (i % 2), 3.4, 3) for i in range(5)], tx('hairspray, 1985', 60, -4, 1), ar(126, 116, 166, 142, 3, 2.8), tx('years', 126, 140, 3), circ(256, 74, 58, 1), dict(ellipse=[256, 25, 30, 9], c=2, fill=True), dict(circle=[256, 74, 72], c=3, fill=False), ln([[232, 6], [280, 6]], 2, 5), tx('a hole over', 256, 154, 2), tx('the South Pole', 256, 136, 2), tx('Kanpur', 30, 128, 4)],
+      'A can of hairspray in Kanpur in 1985. Its gas rises and spreads round the Earth. Over the South Pole there is a hole in the ozone layer.'),
+  setup=P(184, [gl(0, 340, 14), ic('sun', 40, 118, 50), *[z for i, (n, c) in enumerate((('0 h', '#f2b705'), ('1 h', '#f5c93f'), ('2 h', '#f8d876'), ('4 h', '#fae7ac'), ('6 h', '#fcf2d6'))) for z in (sw(20 + 38 * i, 40, 28, 58, c), ln([[20 + 38 * i, 40], [48 + 38 * i, 40], [48 + 38 * i, 98], [20 + 38 * i, 98], [20 + 38 * i, 40]], 4, 1.6), tx(n, 34 + 38 * i, 22, 4))], ar(72, 134, 108, 108, 2, 2.6), tx('yellow cloth in the sun', 142, 158, 2), *[z for i, (n, c) in enumerate((('10', '#f2b705'), ('8', '#f5c638'), ('6', '#f7d56c'), ('4', '#fae3a0'), ('2', '#fcf1cf'))) for z in (sw(262, 118 - 22 * i, 34, 20, c), tx(n, 310, 122 - 22 * i, 1))], tx('your scale', 284, 152, 1), tx('the first strip stays in the dark', 120, -4, 3)],
+      'Five strips of cloth dyed yellow with turmeric: one stayed in the dark, the others were in the sun for 1, 2, 4 and 6 hours, and are paler and paler. Beside them a painted scale from 10 to 2.'),
+  exit={'e4': P(116, [circ(40, 64, 15, 3), tx('Cl', 40, 60), tx('+', 68, 60, 4), circ(96, 60, 10, 2), circ(112, 72, 10, 2), circ(128, 60, 10, 2), ar(146, 64, 178, 64, 4, 2.8), circ(202, 64, 10, 2), circ(222, 64, 10, 2), circ(248, 64, 10, 2), tx('+', 270, 60, 4), circ(300, 64, 15, 3), tx('Cl', 300, 60), tx('ozone', 112, 94, 2), tx('and what does it do now?', 256, 20, 3)], 'A chlorine atom meets an ozone molecule and breaks it. Afterwards the chlorine atom is there again, unchanged. What does it do now?')},
+  puzzle=P(184, [dict(area=[[0, 14], [0, 40], [120, 52], [240, 44], [340, 50], [340, 14]], color='#eef4fa'), gl(0, 340, 14), ic('house', 66, 44, 58, 2), tx('Antarctica, 1982', 72, 20, 4), ic('satellite', 262, 118, 78), *[ln([[262, 112], [262 + d, 58]], 1, 1.6, dash=True) for d in (-30, 0, 30)], tx('“so little? It must be broken”', 104, 158, 2), tx('“values too low', 262, 28, 1), tx('to be true”', 262, 12, 1), tx('who believes his readings?', 170, -6, 3)],
+      'A hut in Antarctica in 1982, and a satellite above it. The people in the hut think that their instrument is broken. The satellite has marked the values as too low to be true. Who believes his readings?'))
+
+# ---------- X17 Testing gases, flames and ions ----------
+pic('chem-g9-x17',
+  scene=P(150, [gl(0, 340, 14), *[z for i, x in enumerate((62, 170, 278)) for z in (sw(x - 28, 16, 56, 34, '#fbfbf8'), ln([[x - 30, 84], [x - 30, 15], [x + 30, 15], [x + 30, 84]], 4, 3), ln([[x - 34, 90], [x + 34, 90]], 4, 9), box(x - 20, 52, 40, 22, 2), big('?', x, 56, 17, 2))], tx('salt, baking soda, and a poison', 170, 110, 2), tx('nobody tastes anything', 170, 130, 3)],
+      'Three jars of white powder whose labels have been washed off. One holds salt, one baking soda, and one a poison. Nobody tastes anything.'),
+  setup=P(188, [gl(0, 340, 14), *[z for i, (n, h) in enumerate(((1, 9), (2, 18), (3, 25), (4, 28), (5, 28))) for z in (sw(16 + 48 * i, 17, 28, 74, '#e6f1fa'), sw(16 + 48 * i, 17, 28, h, '#ffffff'), ln([[16 + 48 * i, 17 + h], [44 + 48 * i, 17 + h]], 4, 1.4), ln([[14 + 48 * i, 108], [14 + 48 * i, 15], [46 + 48 * i, 15], [46 + 48 * i, 108]], 4, 2.6), tx(str(n), 30 + 48 * i, 114, 2))], ic('ruler', 266, 60, 90, rot=90, mid=True), tx('height', 312, 40, 1), tx('in mm', 312, 22, 1), tx('spoons of Epsom salt solution', 130, 136, 2), tx('2 spoons of washing soda in each', 150, 162, 4), tx('after one hour', 130, -4, 3)],
+      'Five narrow glasses with 2 spoons of washing soda solution each, and 1 to 5 spoons of Epsom salt solution. After an hour a white layer lies at the bottom. It gets higher up to the fourth glass, and is the same in the fifth. A ruler measures it.'),
+  exit={'e5': P(132, [*[z for x, c, t, u in ((96, '#eceee9', 'limewater:', 'milky'), (240, '#8a3fa8', 'permanganate:', '?')) for z in (sw(x - 17, 27, 34, 44, c), ln([[x - 18, 94], [x - 18, 33], [x - 9, 25], [x + 9, 25], [x + 18, 33], [x + 18, 94]], 4, 2.8), ln([[x, 108], [x, 40]], 4, 3), tx(t, x, 6, 4), tx(u, x, -10, 2))], tx('the gas', 168, 116, 1), ar(140, 118, 104, 112, 1, 2.2), ar(196, 118, 232, 112, 1, 2.2)], 'The same gas is led into limewater, which turns milky, and into purple permanganate. What happens there?')},
+  puzzle=P(182, [gl(0, 340, 14), dict(area=[[34, 15], [66, 66], [66, 100], [86, 100], [86, 66], [118, 15]], color='#e6f1fa'), ln([[66, 104], [66, 66], [34, 15], [118, 15], [86, 66], [86, 104]], 4, 2.8), *[circ(58 + 11 * i, 26 + 7 * (i % 2), 4, 4) for i in range(4)], ln([[76, 100], [76, 120], [170, 120], [170, 104]], 4, 4), ln([[170, 104], [200, 104]], 4, 4), ic('flame', 214, 96, 20), dict(ellipse=[252, 118, 32, 11], c=4, fill=False), sw(236, 112, 28, 12, '#3a3a42'), tx('zinc and acid,', 76, 156, 1), tx('and the coffee', 76, 140, 1), tx('a black mirror', 264, 142, 2), tx('of arsenic', 264, 78, 2), tx('will the jury believe it?', 226, 40, 3)],
+      'A flask with zinc, acid and the suspicious coffee gives a gas. It is lit, and a cold plate is held into the flame. A shiny black mirror of arsenic settles on it. Will the jury believe it?'))
+
 # ---------- the open weeks of the year: revision from one page (see OPEN in pictures.py) ----------
 from chemg9a05 import ions as metal_ions, sea
 from chemg9c11 import lattice
@@ -461,7 +499,7 @@ OPEN[('chem-g9', 13)] = P(300, [
         circ(56, 112, 12, 2), dot(56, 112, 2, 4), *[ar(6, 112 + d, 150, 112 + d * (1 if abs(d) > 20 else 1), 1, 1.8) for d in (34, -34)], ar(6, 116, 40, 116, 1, 1.8), ln([[42, 117], [30, 140]], 1, 1.8), ar(38, 124, 26, 146, 1, 1.8), tx('nearly all pass, a few', 80, 54, 4), tx('come back: a nucleus', 80, 36, 4),
         *shells(250, 108, [2, 8, 1], '11+', 16, 15, 1, 4, 2, 3.4), tx('2, 8, 1: valency 1', 250, 36, 1), tx('protons decide which element', 250, 16, 2)],
       'The first half of the year on one page. Three glasses: a clear solution, a milky colloid, a suspension with a layer at the bottom. A solubility curve that rises with the temperature. Rays that pass a nucleus, and one that comes back. A sodium atom with 2, 8 and 1 electrons.',
-      'Units 1 and 2 on one page. Cover the words and explain each picture yourself.', W=344)
+      'Mixtures and the atom on one page. Cover the words and explain each picture yourself.', W=344)
 def h2(x, y): return [circ(x - 6, y, 8, 1), circ(x + 6, y, 8, 1), tx('H', x - 6, y - 4, s=11), tx('H', x + 6, y - 4, s=11)]
 def o2(x, y): return [circ(x - 9, y, 11, 2), circ(x + 9, y, 11, 2), tx('O', x - 9, y - 4), tx('O', x + 9, y - 4)]
 def h2o(x, y): return [circ(x, y + 3, 11, 2), circ(x - 12, y - 7, 8, 1), circ(x + 12, y - 7, 8, 1), tx('O', x, y - 1), tx('H', x - 12, y - 11, s=11), tx('H', x + 12, y - 11, s=11)]
@@ -478,11 +516,11 @@ OPEN[('chem-g9', 23)] = P(306, [
         big('H₂O', 214, 138, 20), tx('2 × 1 + 16 = 18 u', 236, 114, 1), tx('oxygen: 16 of 18, 89%', 244, 92, 2), tx('and in every glass the same', 250, 70, 4),
         tx('mass before = mass after: atoms only change partners', 172, 24, 3)],
       'How atoms join, on one page. Hydrogen atoms with a shared pair; plus and minus ions in a lattice; metal ions in a sea of free electrons. The formula of aluminium oxide from its charges. The molecular mass of water, 18 u, and the share of oxygen, 89 per cent. Mass before equals mass after.',
-      'Unit 3 on one page. Cover the words and explain each picture yourself.', W=346)
+      'How atoms join, on one page. Cover the words and explain each picture yourself.', W=346)
 OPEN[('chem-g9', 24)] = P(250, [
         *gls(56, 168, CLEAR_, 50, 60), ic('icecube', 56, 184, 18), tx('1. Mixtures', 60, 146, 1), tx('and solutions', 60, 128, 1),
         *shells(172, 200, [2, 8, 1], None, 12, 12, 1, 4, 2, 3), tx('2. Inside', 172, 146, 2), tx('the atom', 172, 128, 2),
         *h2o(286, 200), circ(286, 203, 34, 4, False), tx('3. How atoms', 286, 146, 3), tx('join', 286, 128, 3),
         ic('beaker', 70, 42, 44), ic('stopwatch', 130, 46, 38), ic('scale', 200, 42, 60), tx('4. Doing chemistry', 134, 18, 4), tx('Which idea would you', 286, 78, 4), tx('teach a friend?', 286, 60, 4)],
-      "The year's four units, each with a small drawing: mixtures and solutions, inside the atom, how atoms join, and doing chemistry.",
-      'The whole year on one page. For each unit, say the one idea you would teach a friend.', W=346)
+      "Four parts of the year, each with a small drawing: mixtures and solutions, inside the atom, how atoms join, and doing chemistry.",
+      'The whole year on one page. For each part, say the one idea you would teach a friend.', W=346)
