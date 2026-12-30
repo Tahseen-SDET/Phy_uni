@@ -18,7 +18,7 @@ import { jumpOf, levelE } from '../app/engine/chem3.js';
 import { cellCurrent, swap, tryTime, wireI } from '../app/engine/chem4.js';
 import { gone, swaps, rise, START_T } from '../app/engine/chem5.js';
 import { cupAt } from './scenes20.js';
-import { fizzRate, tooWild } from '../app/engine/chem6.js';
+import { fizzRate, tooWild, flies, driven, kelvinOf } from '../app/engine/chem6.js';
 import { farthest, apart } from '../app/engine/chem2.js';
 import { crystals as crystalsOf } from '../app/engine/chem.js';
 import { gasP, squeezeAt, waterUp, coolAt, dryAt, rodT, rodAt, dropTime, boilAt, warmed, canT, canAt, groundT, settleAt } from './scenes10.js';
@@ -98,6 +98,12 @@ export const TRACES = {
   vessel: { name: 'Bubbles that have risen', unit: 'bubbles', f: (p, t) => [Math.floor(t * 0.5 * 16), 0], jumps: true },
   saltcell: { name: 'Trips of one charge round the circuit', unit: 'trips', f: (p, t) => [t * (cellCurrent(p) ? 0.05 + Math.min(1, cellCurrent(p) / 200) * 0.25 : 0), 0] },
   metal: { name: 'Charge that has passed', unit: 'C', f: (p, t) => [wireI(p) * t, 0] },
+  spread: { name: 'Way that one particle has flown, with all its bends', unit: 'km', f: (p, t) => [flies(p) * t / 1000, 0] },
+  hydrate: { name: 'Puffs of steam that have risen', unit: '', f: (p, t) => [driven(p) > 0 && driven(p) < 1 ? Math.floor(t * 0.35 * 7) : 0, 0], jumps: true },
+  soap: { name: 'Drops of soap that have fallen', unit: '', f: (p, t) => [p.drops ? Math.floor(t * 0.7) : 0, 0], jumps: true },
+  works: { name: 'Water that has flowed through', unit: 'L', f: (p, t) => [t, 0] },
+  giants: { name: 'Angle turned so far', unit: '°', f: (p, t) => [6 * t % 360, Math.floor(6 * t / 360)] },
+  gaslaw: { name: 'Way that one particle has flown, with all its bends', unit: 'km', f: (p, t) => [0.468 * Math.sqrt(kelvinOf(p) / 300) * t, 0] },   // air: 468 m/s at 300 K
   bosch: { name: 'Molecules that have reached the works', unit: '', f: (p, t) => [Math.floor(t * 0.2 * 5), 0], jumps: true },
   fizz: { name: 'Bubbles that have come up', unit: '', f: (p, t) => [tooWild(p) || !fizzRate(p) ? 0 : Math.floor(t * 0.55 * Math.max(2, 4 + 26 * Math.sqrt(fizzRate(p) / 8))), 0], jumps: true },
   redox: { name: 'Electrons that have crossed', unit: '', f: (p, t) => [swaps(p) && gone(p) < 0.97 ? Math.floor(t * 0.45 * 4) : 0, 0], jumps: true },
@@ -108,4 +114,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family', 'spread', 'hydrate', 'soap', 'works', 'giants', 'gaslaw'];
+export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
