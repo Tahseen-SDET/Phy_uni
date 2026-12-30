@@ -8,7 +8,8 @@ const B = () => content().boards || { topics: {}, packs: {} };
 const tagsOf = (topic, packId) => ({ ...(B().topics[topic] || {}), ...(((B().packs || {})[packId] || {})[topic] || {}) });
 const CBSE = t => t.replace(/^(Advanced|CG|Class)\b/, 'CBSE $1');
 const join = list => {
-  const u = [...new Set(list.filter(Boolean))], nums = u.filter(x => /^\d/.test(x) && /\./.test(x)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  const parts = x => /^\d+\.\d+(, \d+\.\d+)+$/.test(x) ? x.split(', ') : [x];   // "9.1, 9.4" is two sections
+  const u = [...new Set(list.filter(Boolean).flatMap(parts))], nums = u.filter(x => /^\d/.test(x) && /\./.test(x)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const rest = u.filter(x => !nums.includes(x));
   return [...nums, ...(rest.every(x => /^Class \d/.test(x)) ? rest.sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : rest)].join(', ');
 };
