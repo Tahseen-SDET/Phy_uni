@@ -1,6 +1,7 @@
 """Grade 9 Chemistry, X10 Giant structures (written for IGCSE 2.6 with its Supplement; ICSE has a part of it in Class 8, CBSE in Class 10).
 Two concepts: giant covalent structures (diamond, graphite, silica); and how the structure decides what a solid can do.
-Facts used: diamond: density 3.5 g/cm³, C–C 0.154 nm, hardness 10, the best conductor of heat of all common solids; graphite: density 2.3 g/cm³, 0.142 nm inside
+Facts used: diamond: density 3.5 g/cm³, C–C 0.154 nm, hardness 10, the best conductor of heat of all common solids; without air it turns to graphite from about 1700 °C;
+graphite: density 2.3 g/cm³, 0.142 nm inside
 a layer, 0.335 nm from layer to layer, turns to gas at about 3600 °C; silica melts at about 1710 °C, hardness 7; iodine melts at 114 °C; C60 has 12 pentagons and
 20 hexagons (1985); a carbon atom weighs 2.0 × 10^-23 g; Smithson Tennant burnt diamond in 1797; graphene from sticky tape, Geim and Novoselov, 2004."""
 from lib import *
@@ -156,10 +157,10 @@ X10 = pack2("X10", year="chem-g9", sim="giants", covers=["chem.giant", "chem.str
       [("The bonds in carbon dioxide are weak", "They are very strong. But they needn't break to make it a gas."), ("*CO₂ is made of small molecules, SiO₂ is one giant net", "Yes: only weak forces act between the CO₂ molecules."), ("Silicon atoms are heavier and fall together", "Mass alone doesn't do it. Look at how they are joined."), ("Carbon is a gas, and silicon is a stone", "Carbon is a solid. Think of coal.")],
       ["What breaks when dry ice becomes a gas?", "Only the weak forces between the molecules.", "And when silica melts?", "The strong bonds of the net."],
       "Small molecules against a giant net.")),
-    D(2, O(2, "o4", "Order these by melting point, the lowest first.",
-      ["oxygen, small molecules", "iodine, larger molecules", "common salt, ions", "silica, a giant net", "diamond, a giant net of carbon"],
-      ["Which is a gas at room temperature?", "Oxygen.", "Iodine melts at 114 °C, salt at 801 °C.", "Silica at 1710 °C. Diamond stands even more."],
-      "Oxygen, iodine, salt, silica, diamond.")),
+    D(2, O(2, "o4", "Order these by how much heat they stand before they melt or turn to gas, the least first.",
+      ["oxygen, small molecules", "iodine, larger molecules", "common salt, ions", "silica, a giant net", "graphite, a giant net in layers"],
+      ["Which is a gas at room temperature?", "Oxygen.", "Iodine melts at 114 °C, salt at 801 °C.", "Silica at 1710 °C. Graphite stands about 3600 °C."],
+      "Oxygen, iodine, salt, silica, graphite.")),
     D(2, S(2, "o4", "Deepa explains why iodine melts at 114 °C. Which line is wrong?",
       ["Iodine is made of I₂ molecules.", "Between the molecules there are weak forces.", "On melting, the two atoms of each molecule part.", "That takes little heat, so it melts easily."], 2,
       "The pairs stay together. Only the weak forces between the pairs are overcome. Even the violet vapour is made of I₂ molecules.",
@@ -178,9 +179,9 @@ X10 = pack2("X10", year="chem-g9", sim="giants", covers=["chem.giant", "chem.str
       [("diamond", "All its electrons are used in bonds."), ("*graphite", "Yes: one electron of each atom is free."), ("silica", "No free electrons."), ("iodine", "Its electrons stay in the pairs.")],
       ["Watch the lamp.", "It is dark for three of them.", "Which one has only three bonds for each carbon atom?", "Graphite: its fourth electron is free."],
       "Only graphite.")),
-    MODEL(N(2, "o4", "Set the temperature to 2000 °C. How many of the four solids still hold together?", 2, "", "2",
-      ["Set 2000 °C and change the solid.", "Diamond and graphite: they hold.", "Silica melts at 1710 °C, iodine at 114 °C.", "2."],
-      "Diamond and graphite: 2.", tol=0.001)),
+    MODEL(N(2, "o4", "Set the temperature to 1500 °C. How many of the four solids still hold together?", 3, "", "4-1",
+      ["Set 1500 °C and change the solid.", "Iodine has melted long ago, at 114 °C.", "Diamond, graphite and silica hold.", "3: the three giant structures."],
+      "Diamond, graphite and silica: 3.", tol=0.001)),
     D(3, C(2, "o2", "An electrode in a bath of molten salt must conduct, stand 1000 °C and not react. Why is graphite taken, and not copper or diamond?",
       [("Graphite is cheaper than both, that is all", "It is cheap. But copper would melt, and diamond wouldn't conduct."), ("*It conducts and stands the heat, and the others fail in one", "Yes: only graphite does all of it."), ("Copper doesn't conduct when it is hot", "It does. But it melts at 1085 °C, and it would react."), ("Graphite is harder than copper, and even than diamond", "It is much softer than both.")],
       ["Which of the three conduct?", "Graphite and copper.", "Which of these stands the hot salt?", "Graphite. Copper would soften and react."],
@@ -197,7 +198,7 @@ X10 = pack2("X10", year="chem-g9", sim="giants", covers=["chem.giant", "chem.str
     D(3, E(3, "o2", "With a pencil lead of 2 mm across and 170 mm long you could draw a line 35 km long and 0.5 mm wide, if nothing broke off. Estimate how thick the line is, in nanometres. The lead has $5.3 \\times 10^{-7}$ m³.", 30, "nm", 1.6,
       ["Volume = length × width × thickness.", "The area: $35{,}000 \\times 0.0005 = 17.5$ m².", "$5.3 \\times 10^{-7}/17.5 = 3.0 \\times 10^{-8}$ m.", "30 nm: about ninety layers of atoms."],
       "$5.3 \\times 10^{-7}/17.5 \\approx 3 \\times 10^{-8}$ m = 30 nm.")),
-    D(3, X(3, "o2", "In 1955 engineers made the first diamonds from graphite, at 1500 °C and 60,000 times the pressure of the air. Explain with the two structures why the pressure is needed, and why the heat.",
+    D(3, X(3, "o2", "Since the 1950s engineers have made diamonds from graphite, at about 1500 °C and 50,000 to 60,000 times the pressure of the air. Explain with the two structures why the pressure is needed, and why the heat.",
       "In graphite the layers are far apart, so 1 cm³ holds fewer atoms than in diamond. High pressure pushes the atoms together and favours the form that takes up less room, and that is diamond. But pressure alone isn't enough. To build the new net, bonds in the layers must break, so that every atom can make four new ones. These bonds are very strong. Only at a high temperature do the atoms shake hard enough to break them and change their places.",
       ["Says that diamond is denser, or packs its atoms closer.", "Says that pressure favours the denser form.", "Says that strong bonds in the graphite must break.", "Says that the heat gives the atoms the energy for it."],
       ["Which of the two takes up less room?", "Diamond.", "What does pressure like?", "Less room. And what does heat do? It breaks bonds."],

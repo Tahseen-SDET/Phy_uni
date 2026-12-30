@@ -53,7 +53,7 @@ export const isSafe = p => germsAt(p) === 0 && solidsAt(p) < 5 && freeChlorine(p
 // ---------- X10: giant structures ----------
 // Bonds of each atom, °C at which it comes apart, hardness on Mohs' scale. Diamond and graphite without air.
 export const SOLIDS = [
-  { name: 'diamond', what: 'carbon', bonds: 4, apart: 3500, hard: 10, lamp: false, end: 'turns to graphite' }, { name: 'graphite', what: 'carbon', bonds: 3, apart: 3600, hard: 1.5, lamp: true, end: 'turns to gas' },
+  { name: 'diamond', what: 'carbon', bonds: 4, apart: 1700, hard: 10, lamp: false, end: 'turns to graphite' }, { name: 'graphite', what: 'carbon', bonds: 3, apart: 3600, hard: 1.5, lamp: true, end: 'turns to gas' },
   { name: 'silica', what: 'silicon and oxygen', bonds: 4, apart: 1710, hard: 7, lamp: false, end: 'melts' }, { name: 'iodine', what: 'small molecules', bonds: 1, apart: 114, hard: 1.5, soft: 'soft', lamp: false, end: 'melts' }
 ];
 export const solidOf = p => pick(SOLIDS, p.solid);
