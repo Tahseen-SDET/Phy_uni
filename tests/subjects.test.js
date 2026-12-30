@@ -184,7 +184,7 @@ describe('chemistry', () => {
   it('has optional lessons that keep their week number, are off the CBSE path and are labelled for all three boards', () => {
     const paths = J('content/years/chem-g9-paths.json'), map = J('content/years/chem-g9-syllabus.json'), files = fs.readdirSync(new URL('../content/weeks/chem-g9', import.meta.url)).filter(f => /^w2\d\d/.test(f)).sort();
     const packs = files.map(f => J('content/weeks/chem-g9/' + f)), on = new Set(yearInfo('chem-g9').slots.map(s => s.week)), open = J('content/years/chem-g9-units.json').open['22'].days[3];
-    expect(paths.additional.map(a => a.code)).toEqual(Array.from({ length: 17 }, (_, i) => `X${i + 1}`)); expect(files.length).toBeGreaterThanOrEqual(6);
+    expect(paths.additional.map(a => a.code)).toEqual(Array.from({ length: 17 }, (_, i) => `X${i + 1}`)); expect(files.length).toBeGreaterThanOrEqual(14);
     for (const p of packs) { expect(p.code).toBe(`X${p.week - 200}`); expect(p.id).toBe(`chem-g9-x${p.week - 200}`); expect(on.has(p.week)).toBe(false); expect(p.unitSet).toBeUndefined(); expect(Object.keys(map.lessons[p.code])).toEqual(expect.arrayContaining(['cbse', 'icse', 'igcse'])); }
     expect(open.kind).toBe('extras'); for (const w of open.weeks) expect(packs.some(p => p.week === w)).toBe(true);
   });

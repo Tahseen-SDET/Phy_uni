@@ -19,7 +19,7 @@ export function params(sim) {
   return out;
 }
 // A slider's value as the learner reads it: "20 g", or the name of its stop ("500 nm: milk fat").
-export const sayValue = (row, v, fmt = String) => row && row[7] === 'steps' ? row[8][v] : fmt(v) + (row && row[6] || '');
+export const sayValue = (row, v, fmt = String) => row && row[7] === 'steps' ? row[8][v] : String(fmt(v)).replace(/^-/, '−') + (row && row[6] || '');
 export function controlRow(sim, id) {
   const rows = (typeof SIM_CONTROLS !== 'undefined' && SIM_CONTROLS[sim]) || [];
   return rows.find(r => r[0] === id) || rows[0];

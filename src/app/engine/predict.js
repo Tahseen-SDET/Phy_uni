@@ -74,7 +74,7 @@ Object.assign(MODELS, {
   ptable: { control: 'z', output: 'Radius of the atom', unit: 'pm', f: radius },
   family: { control: 'member', output: 'Melting point', unit: '°C', f: meltsAt },
   redox: { control: 'time', output: 'New metal on the strip', unit: 'mg', f: newMg },
-  spread: { control: 'time', output: 'How far the gas has spread', unit: 'cm', f: spreadCm },
+  spread: { control: 'time', output: 'Distance that the gas has spread', unit: 'cm', f: spreadCm },
   hydrate: { control: 'time', output: 'Mass that is left', unit: 'g', f: leftG },
   soap: { control: 'drops', output: 'Height of the foam', unit: 'cm', f: foam },
   works: { control: 'stage', output: 'Dirt in the water', unit: 'mg/L', f: solidsAt },

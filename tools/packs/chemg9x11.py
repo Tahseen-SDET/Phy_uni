@@ -13,9 +13,9 @@ LAZY = "Aluminium is an unreactive metal, because it doesn't rust."
 
 # ---------- pictures ----------
 def trough(x, w=92): return [sw(x - w / 2 + 2, 36, w - 4, 34, '#cfe6f6'), ln([[x - w / 2, 92], [x - w / 2, 34], [x + w / 2, 34], [x + w / 2, 92]], 4, 2.8)]
-COLD = P(166, [*trough(60), circ(60, 73, 9, 4), ic('flame', 60, 82, 26, 2), *[circ(44 + 11 * i, 60 - 5 * (i % 2), 2.6, 1, False) for i in range(4)], *trough(170), circ(176, 73, 8, 4), ar(162, 80, 136, 80, 4, 1.8), *[circ(166 + 8 * i, 60 - 5 * (i % 2), 2.6, 1, False) for i in range(3)], *trough(280), box(271, 52, 18, 10, 4), *[circ(262 + 9 * i, 66 + 4 * (i % 2), 2.6, 1, False) for i in range(5)], tx('potassium', 60, 142, 2), tx('its gas burns', 60, 124, 4), tx('sodium', 170, 142, 2), tx('melts, races about', 170, 108, 4), tx('calcium', 280, 142, 2), tx('fizzes, floats up', 280, 108, 4), tx('the water becomes alkaline: hydroxides', 170, 10, 1)],
+COLD = P(166, [*trough(60), circ(60, 73, 9, 4), ic('flame', 60, 82, 26, 2), *[circ(44 + 11 * i, 60 - 5 * (i % 2), 2.6, 1, False) for i in range(4)], *trough(170), circ(176, 73, 8, 4), ar(162, 80, 136, 80, 4, 1.8), *[circ(166 + 8 * i, 60 - 5 * (i % 2), 2.6, 1, False) for i in range(3)], *trough(280), box(271, 52, 18, 10, 4), *[circ(262 + 9 * i, 66 + 4 * (i % 2), 2.6, 1, False) for i in range(5)], tx('potassium', 60, 142, 2), tx('its gas burns', 60, 126, 4), tx('sodium', 170, 142, 2), tx('melts, races about', 170, 108, 4), tx('calcium', 280, 142, 2), tx('fizzes, floats up', 280, 108, 4), tx('the water becomes alkaline: hydroxides', 170, 10, 1)],
          "Three bowls of cold water. Potassium burns with a flame, sodium melts and races about, calcium fizzes and floats up. The water becomes alkaline.")
-STEAMP = P(158, [box(40, 70, 190, 30, 4, False), sw(44, 73, 40, 24, '#d9e6f2'), tx('wet wool', 64, 112, 1), box(140, 78, 44, 9, 2), tx('hot metal', 162, 112, 2), ar(90, 85, 134, 85, 1, 2.6), ic('flame', 162, 32, 34), ic('flame', 64, 36, 28), ln([[230, 85], [282, 85], [282, 100]], 4, 3), ic('flame', 282, 102, 24, 2), tx('hydrogen burns', 282, 140, 2), tx('metal + steam → metal oxide + hydrogen', 170, 8, 3)],
+STEAMP = P(158, [box(40, 70, 190, 30, 4, False), sw(44, 73, 40, 24, '#d9e6f2'), tx('wet wool', 64, 112, 1), box(140, 78, 44, 9, 2), tx('hot metal', 162, 112, 2), ar(90, 85, 134, 85, 1, 2.6), ic('flame', 162, 32, 34), ic('flame', 64, 36, 28), ln([[230, 85], [282, 85], [282, 100]], 4, 3), ic('flame', 282, 102, 24, 2), tx('hydrogen burns', 282, 144, 2), tx('metal + steam → metal oxide + hydrogen', 170, 8, 3)],
            "Steam from wet wool passes over a hot metal in a glass tube. Hydrogen comes out at the end and burns there. Metal and steam give metal oxide and hydrogen.")
 def ladder():
     out = [ln([[92, 14], [92, 192]], 4, 3)]
@@ -28,7 +28,7 @@ HOWP = P(158, [box(20, 24, 70, 96, 4), *[z for y in (42, 72, 102) for z in (circ
          "At the surface of zinc two hydrogen ions of the acid each take an electron and join to a hydrogen molecule. The zinc atom goes into the water as an ion with two positive charges.")
 
 def acid(x, name, n, k):
-    return [sw(x - 20, 34, 40, 56, '#eef2dc'), ln([[x - 22, 118], [x - 22, 32], [x + 22, 32], [x + 22, 118]], 4, 2.8), box(x - 9, 36, 18, 12, k), *[circ(x - 14 + 28 * ((i * 0.618) % 1), 52 + 34 * ((i * 0.377 + .1) % 1), 2.5, 1, False) for i in range(n)], tx(name, x, 12, k)]
+    return [sw(x - 20, 34, 40, 56, '#eef2dc'), ln([[x - 22, 118], [x - 22, 32], [x + 22, 32], [x + 22, 118]], 4, 2.8), box(x - 9, 36, 18, 12, k), *[circ(x - 14 + 28 * ((i * 0.618) % 1), 52 + 34 * (i + .5) / n, 2.5, 1, False) for i in range(n)], tx(name, x, 12, k)]
 ACIDS = P(144, [*acid(52, 'magnesium', 22, 1), *acid(132, 'zinc', 10, 3), *acid(212, 'iron', 4, 4), *acid(292, 'silver', 0, 4), tx('the same dilute acid', 170, 128, 2)],
           "Four glasses with the same dilute acid. Magnesium fizzes hard, zinc steadily, iron slowly, and silver not at all.")
 

@@ -85,7 +85,7 @@ X10 = pack2("X10", year="chem-g9", sim="giants", covers=["chem.giant", "chem.str
           "Silica, SiO₂: built like diamond, with an oxygen atom in every bond.",
           "To melt a giant structure, strong bonds must break: a very high melting point.",
           "In small molecules only the weak forces between them break: a low melting point."],
-  eqs=[("C(\\text{diamond}) + O_2 \\rightarrow CO_2 \\leftarrow O_2 + C(\\text{graphite})", "Equal masses of both give equal masses of the same gas."),
+  eqs=[("C + O_2 \\rightarrow CO_2", "It holds for diamond and for graphite: equal masses of both give equal masses of the same gas."),
        ("\\text{Si} : \\text{O} = 1 : 2", "Four bonds for each silicon atom, two for each oxygen atom.")],
   mis=[(WEAK, "Inside a layer they are stronger than those in diamond. It is the layers that hardly hold on to each other."),
        (MOLE, "The bonds go on through the whole crystal. SiO₂ is the ratio of the atoms, and not a molecule."),
