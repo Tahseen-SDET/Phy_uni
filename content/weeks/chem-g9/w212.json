@@ -1,0 +1,3355 @@
+{
+  "id": "chem-g9-x12",
+  "year": "chem-g9",
+  "week": 212,
+  "title": "Making hydrogen",
+  "unit": "Equations and reactions",
+  "code": "X12",
+  "sim": "bosch",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a chemistry teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "chem.hydrogen-lab",
+    "chem.hydrogen-works"
+  ],
+  "prerequisites": [
+    "chem.metal-acid",
+    "chem.redox",
+    "chem.equations"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can describe how hydrogen is made, collected and tested in the laboratory, and say what to take care of."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain each step of the Bosch process, with its equations and conditions."
+    },
+    {
+      "id": "o3",
+      "text": "I can work out how much hydrogen and how much carbon dioxide a process gives."
+    },
+    {
+      "id": "o4",
+      "text": "I can name properties and uses of hydrogen, and judge whether it is a clean fuel."
+    }
+  ],
+  "hook": {
+    "question": "In Leh, 3500 metres up in the mountains, buses have been tried out that leave no smoke behind. Out of the exhaust drips clean, warm water. They run on hydrogen. A boy at the bus stop says: “At last a bus that does no harm to the air.” His sister asks: “And where did they get the hydrogen?” Why is hers the better question?",
+    "reveal": "Because there is no hydrogen to dig up. On Earth nearly all of it is bound, in water, in gas and in oil, and it takes energy to get it out. If it is made from coal, about twenty kilograms of carbon dioxide go into the air for every kilogram of hydrogen. Then the smoke has only moved, from the bus to the factory. If sunlight splits water, hardly any does. In Ladakh the sun shines on more than three hundred days a year, and so they built solar panels beside the bus depot. The bus is the same. What counts is how its fuel was made.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        176
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              180,
+              15
+            ],
+            [
+              236,
+              96
+            ],
+            [
+              270,
+              62
+            ],
+            [
+              300,
+              108
+            ],
+            [
+              340,
+              60
+            ],
+            [
+              340,
+              15
+            ]
+          ],
+          "color": "#c9d5e4"
+        },
+        {
+          "area": [
+            [
+              224,
+              79
+            ],
+            [
+              236,
+              96
+            ],
+            [
+              247,
+              85
+            ],
+            [
+              238,
+              80
+            ],
+            [
+              231,
+              84
+            ]
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "area": [
+            [
+              290,
+              93
+            ],
+            [
+              300,
+              108
+            ],
+            [
+              310,
+              96
+            ],
+            [
+              301,
+              90
+            ]
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "icon": "bus",
+          "at": [
+            96,
+            16
+          ],
+          "w": 120,
+          "c": 1
+        },
+        {
+          "area": [
+            [
+              24,
+              30
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              27,
+              24
+            ]
+          ],
+          "color": "#52a7e6"
+        },
+        {
+          "area": [
+            [
+              18,
+              25
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              18,
+              15
+            ],
+            [
+              21,
+              19
+            ]
+          ],
+          "color": "#52a7e6"
+        },
+        {
+          "text": "only water comes out",
+          "at": [
+            92,
+            100
+          ],
+          "c": 1
+        },
+        {
+          "text": "Leh, 3500 m",
+          "at": [
+            270,
+            128
+          ],
+          "c": 4
+        },
+        {
+          "text": "H₂",
+          "at": [
+            96,
+            122
+          ],
+          "c": 3,
+          "big": 24
+        },
+        {
+          "text": "and where does this come from?",
+          "at": [
+            150,
+            158
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A bus in the mountains near Leh runs on hydrogen. Only water drips out of its exhaust. But where does the hydrogen come from?",
+      "w": 360,
+      "h": 196
+    }
+  },
+  "coreIdea": "Hydrogen is the lightest gas, and it burns to water. In the **laboratory** it comes from zinc and a dilute acid, and is tested with a flame: pop. In **industry** it is made from water, by taking the oxygen away. In the **Bosch process** hot coke does that. Coke and steam give carbon monoxide and hydrogen, **water gas**. Then the carbon monoxide takes the oxygen from more steam. Last, the carbon dioxide and the rest of the carbon monoxide are washed out. All the hydrogen comes from the steam, and all the carbon ends as carbon dioxide.",
+  "explanation": [
+    "Laboratory: zinc and dilute hydrochloric or sulfuric acid, collected over water.",
+    "Test: with air it pops at a flame. It burns to water.",
+    "Bosch process: C + H₂O → CO + H₂ at 1000 °C, then CO + H₂O → CO₂ + H₂ at 450 °C with iron oxide.",
+    "Water under pressure takes the CO₂, and a copper(I) salt takes the CO.",
+    "Hydrogen is as clean as the way it was made."
+  ],
+  "keyEquations": [
+    {
+      "tex": "C + H_2O \\rightarrow CO + H_2",
+      "meaning": "Coke takes the oxygen from the steam: water gas."
+    },
+    {
+      "tex": "CO + H_2O \\rightarrow CO_2 + H_2",
+      "meaning": "Carbon monoxide takes the oxygen from more steam."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Hydrogen is always a clean fuel, however it was made.",
+      "whyWrong": "Burning it gives only water. But making it from coal or gas sends much carbon dioxide into the air."
+    },
+    {
+      "id": "m2",
+      "claim": "Any acid will do for making hydrogen.",
+      "whyWrong": "Nitric acid turns the hydrogen into water. Concentrated sulfuric acid gives sulfur dioxide. Take dilute hydrochloric or sulfuric acid."
+    },
+    {
+      "id": "m3",
+      "claim": "The hydrogen comes out of the coke.",
+      "whyWrong": "Coke is carbon. It takes the oxygen from the steam, and the hydrogen of the steam is what is left."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "In the laboratory",
+      "text": "Put granulated **zinc** into a flask and pour dilute hydrochloric or sulfuric acid down the funnel: Zn + 2 HCl → ZnCl₂ + H₂. Very pure zinc reacts slowly. A pinch of copper sulfate speeds it up. Not every acid will do. Nitric acid turns the hydrogen into water, and concentrated sulfuric acid gives sulfur dioxide instead.\n\nThe gas hardly dissolves in water, so it is **collected over water**. The tube of the funnel must end under the acid, or the gas would escape through it. The first jars hold air from the flask, and that mixture explodes. Let it go, test a small tube, and keep all flames away.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          188
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                14
+              ],
+              [
+                340,
+                14
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "area": [
+              [
+                40,
+                16
+              ],
+              [
+                68,
+                62
+              ],
+              [
+                68,
+                96
+              ],
+              [
+                88,
+                96
+              ],
+              [
+                88,
+                62
+              ],
+              [
+                116,
+                16
+              ]
+            ],
+            "color": "#eef3fa"
+          },
+          {
+            "swatch": [
+              46,
+              17,
+              64,
+              20
+            ],
+            "color": "#e7eed6"
+          },
+          {
+            "line": [
+              [
+                68,
+                104
+              ],
+              [
+                68,
+                62
+              ],
+              [
+                40,
+                16
+              ],
+              [
+                116,
+                16
+              ],
+              [
+                88,
+                62
+              ],
+              [
+                88,
+                104
+              ]
+            ],
+            "c": 4,
+            "w": 2.8
+          },
+          {
+            "circle": [
+              58,
+              22,
+              5
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              71,
+              22,
+              5
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              84,
+              22,
+              5
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              97,
+              22,
+              5
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "circle": [
+              62,
+              40,
+              2.6
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "circle": [
+              74,
+              47,
+              2.6
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "circle": [
+              86,
+              40,
+              2.6
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "circle": [
+              98,
+              47,
+              2.6
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "box": [
+              66,
+              98,
+              24,
+              9
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                72,
+                26
+              ],
+              [
+                72,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                62,
+                156
+              ],
+              [
+                72,
+                140
+              ],
+              [
+                82,
+                156
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                84,
+                92
+              ],
+              [
+                84,
+                124
+              ],
+              [
+                150,
+                124
+              ],
+              [
+                150,
+                26
+              ],
+              [
+                214,
+                26
+              ],
+              [
+                214,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "swatch": [
+              172,
+              16,
+              140,
+              42
+            ],
+            "color": "#cfe6f6"
+          },
+          {
+            "line": [
+              [
+                172,
+                74
+              ],
+              [
+                172,
+                16
+              ],
+              [
+                312,
+                16
+              ],
+              [
+                312,
+                74
+              ]
+            ],
+            "c": 4,
+            "w": 2.8
+          },
+          {
+            "swatch": [
+              198,
+              42,
+              34,
+              34
+            ],
+            "color": "#cfe6f6"
+          },
+          {
+            "line": [
+              [
+                196,
+                38
+              ],
+              [
+                196,
+                128
+              ],
+              [
+                234,
+                128
+              ],
+              [
+                234,
+                38
+              ]
+            ],
+            "c": 4,
+            "w": 2.8
+          },
+          {
+            "circle": [
+              214,
+              50,
+              2.8
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "circle": [
+              214,
+              63,
+              2.8
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "circle": [
+              214,
+              76,
+              2.8
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "text": "dilute acid",
+            "at": [
+              72,
+              168
+            ],
+            "c": 2
+          },
+          {
+            "text": "zinc",
+            "at": [
+              128,
+              24
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "hydrogen",
+            "at": [
+              215,
+              104
+            ],
+            "c": 1
+          },
+          {
+            "text": "collected over water",
+            "at": [
+              262,
+              144
+            ],
+            "c": 1
+          },
+          {
+            "text": "the tube ends under the acid",
+            "at": [
+              100,
+              0
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Zinc and dilute acid in a flask. The funnel's tube ends under the acid. Hydrogen leaves through a bent tube and pushes the water out of a jar that stands upside down in a trough.",
+        "w": 360,
+        "h": 208
+      }
+    },
+    {
+      "heading": "Know it when you meet it",
+      "text": "Hydrogen has no colour, no smell and no taste. It is fourteen times as light as air, so it streams upwards. Hold a burning splint to a test tube of it: with air it goes **pop**. Pure hydrogen burns quietly with a pale blue flame, and water forms on a cold plate above it: 2 H₂ + O₂ → 2 H₂O. It doesn't support burning: a splint pushed deep into the gas goes out.\n\nFrom ordinary zinc small amounts of other gases come along. Potassium hydroxide takes out sulfur dioxide, and lead nitrate solution takes out the evil-smelling hydrogen sulfide. Calcium chloride dries the gas at the end.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          148
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                26
+              ],
+              [
+                340,
+                26
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                56,
+                100
+              ],
+              [
+                56,
+                40
+              ],
+              [
+                84,
+                40
+              ],
+              [
+                84,
+                100
+              ]
+            ],
+            "c": 4,
+            "w": 2.8
+          },
+          {
+            "line": [
+              [
+                84,
+                106
+              ],
+              [
+                122,
+                118
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "flame",
+            "at": [
+              76,
+              104
+            ],
+            "w": 22,
+            "c": 2
+          },
+          {
+            "text": "pop!",
+            "at": [
+              70,
+              66
+            ],
+            "c": 2,
+            "big": 20
+          },
+          {
+            "text": "hydrogen with air",
+            "at": [
+              70,
+              8
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                206,
+                40
+              ],
+              [
+                206,
+                60
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "flame",
+            "at": [
+              206,
+              60
+            ],
+            "w": 26,
+            "c": 1
+          },
+          {
+            "text": "pure hydrogen",
+            "at": [
+              206,
+              8
+            ],
+            "c": 1
+          },
+          {
+            "text": "burns quietly",
+            "at": [
+              206,
+              100
+            ],
+            "c": 1
+          },
+          {
+            "circle": [
+              284,
+              76,
+              24
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "area": [
+              [
+                270,
+                46
+              ],
+              [
+                266,
+                36
+              ],
+              [
+                270,
+                31
+              ],
+              [
+                274,
+                36
+              ]
+            ],
+            "color": "#52a7e6"
+          },
+          {
+            "area": [
+              [
+                284,
+                40
+              ],
+              [
+                280,
+                30
+              ],
+              [
+                284,
+                25
+              ],
+              [
+                288,
+                30
+              ]
+            ],
+            "color": "#52a7e6"
+          },
+          {
+            "area": [
+              [
+                298,
+                46
+              ],
+              [
+                294,
+                36
+              ],
+              [
+                298,
+                31
+              ],
+              [
+                302,
+                36
+              ]
+            ],
+            "color": "#52a7e6"
+          },
+          {
+            "arrow": [
+              [
+                232,
+                76
+              ],
+              [
+                256,
+                76
+              ]
+            ],
+            "c": 4,
+            "w": 2.2
+          },
+          {
+            "text": "cold plate: water",
+            "at": [
+              280,
+              112
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "Two tests. Hydrogen mixed with air pops at a flame. Pure hydrogen burns quietly, and drops of water form on a cold plate above it.",
+        "w": 360,
+        "h": 168
+      }
+    },
+    {
+      "heading": "Steam over glowing coke",
+      "text": "A fertiliser works needs hundreds of tonnes a day. Zinc would be far too dear, so take water, and something cheap that wants its oxygen: **coke**, which is nearly pure carbon. Blow steam over coke at 1000 °C: C + H₂O → CO + H₂. This mixture is **water gas**. It takes in heat, so the coke cools down. That is why air is blown through from time to time, to make it glow again.\n\nCarbon monoxide is poisonous, but it still has an appetite for oxygen. Mix it with more steam, and pass it at 450 °C over iron(III) oxide as a **catalyst**: CO + H₂O → CO₂ + H₂. Now the same carbon has given hydrogen twice.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          196
+        ],
+        "items": [
+          {
+            "box": [
+              20,
+              104,
+              64,
+              56
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "hot coke",
+            "at": [
+              52,
+              138
+            ]
+          },
+          {
+            "text": "1000 °C",
+            "at": [
+              52,
+              116
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              138,
+              104,
+              64,
+              56
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "iron oxide",
+            "at": [
+              170,
+              138
+            ]
+          },
+          {
+            "text": "450 °C",
+            "at": [
+              170,
+              116
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              256,
+              104,
+              64,
+              56
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "water, under",
+            "at": [
+              288,
+              142
+            ]
+          },
+          {
+            "text": "pressure",
+            "at": [
+              288,
+              126
+            ]
+          },
+          {
+            "text": "takes CO₂",
+            "at": [
+              288,
+              108
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              256,
+              22,
+              64,
+              48
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "copper salt",
+            "at": [
+              288,
+              52
+            ]
+          },
+          {
+            "text": "takes CO",
+            "at": [
+              288,
+              30
+            ],
+            "c": 3
+          },
+          {
+            "arrow": [
+              [
+                2,
+                132
+              ],
+              [
+                18,
+                132
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "text": "steam",
+            "at": [
+              14,
+              172
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                86,
+                132
+              ],
+              [
+                136,
+                132
+              ]
+            ],
+            "c": 2,
+            "w": 2.8
+          },
+          {
+            "text": "CO + H₂",
+            "at": [
+              111,
+              142
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                170,
+                184
+              ],
+              [
+                170,
+                164
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "text": "more steam",
+            "at": [
+              212,
+              180
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                204,
+                132
+              ],
+              [
+                254,
+                132
+              ]
+            ],
+            "c": 2,
+            "w": 2.8
+          },
+          {
+            "text": "CO₂ + H₂",
+            "at": [
+              229,
+              142
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                288,
+                102
+              ],
+              [
+                288,
+                74
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "arrow": [
+              [
+                254,
+                46
+              ],
+              [
+                196,
+                46
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "H₂",
+            "at": [
+              170,
+              38
+            ],
+            "c": 3,
+            "big": 26
+          },
+          {
+            "text": "water gas",
+            "at": [
+              111,
+              86
+            ],
+            "c": 4
+          },
+          {
+            "text": "a little CO left",
+            "at": [
+              236,
+              86
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "The Bosch process: steam over hot coke gives water gas, carbon monoxide and hydrogen. With more steam over iron oxide it becomes carbon dioxide and hydrogen. Water under pressure takes the carbon dioxide, a copper salt takes the rest of the carbon monoxide, and hydrogen is left.",
+        "w": 360,
+        "h": 216
+      },
+      "explore": {
+        "params": [
+          {
+            "id": "c",
+            "label": "Carbon",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "value": 6,
+            "unit": "t"
+          },
+          {
+            "id": "s",
+            "label": "Carbon monoxide that reacts again",
+            "min": 0,
+            "max": 100,
+            "step": 10,
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -0.4,
+            -2.2,
+            11,
+            7.6
+          ],
+          "items": [
+            {
+              "box": [
+                0.4,
+                4,
+                "=10*c/6*(1+s/100)/4",
+                1.8
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "box": [
+                0.4,
+                0.6,
+                "=max(0.05,10*c/12*44*s/100/44)",
+                1.8
+              ],
+              "c": 2,
+              "fill": true
+            },
+            {
+              "text": "hydrogen (longest bar: 4 t)",
+              "at": [
+                0.4,
+                6.4
+              ],
+              "anchor": "start",
+              "c": 1
+            },
+            {
+              "text": "carbon dioxide (longest bar: 44 t)",
+              "at": [
+                0.4,
+                3
+              ],
+              "anchor": "start",
+              "c": 2
+            }
+          ],
+          "alt": "Two bars: the hydrogen that comes out, and the carbon dioxide.",
+          "stretch": true,
+          "w": 350,
+          "h": 190
+        },
+        "readout": [
+          {
+            "label": "Hydrogen",
+            "expr": "c/6*(1+s/100)",
+            "unit": "t"
+          },
+          {
+            "label": "Carbon dioxide",
+            "expr": "c/12*44*s/100",
+            "unit": "t"
+          }
+        ],
+        "title": "Once or twice?",
+        "text": "Set 12 t of carbon. How much hydrogen do you get without the second reaction, and how much if all of the carbon monoxide reacts?"
+      }
+    },
+    {
+      "heading": "Washing the gas",
+      "text": "What leaves the second oven is mostly hydrogen and carbon dioxide, with a little carbon monoxide. Carbon dioxide dissolves in cold **water under high pressure**, as in a bottle of soda. Hydrogen doesn't, and goes on. The rest of the carbon monoxide would spoil the catalyst of the next works, so it is caught in a solution of a **copper(I) salt** in ammonia. Then the hydrogen is ready: for ammonia and fertilisers, for hardening vegetable oils, for cleaning sulfur out of petrol, for welding and for rockets."
+    },
+    {
+      "heading": "How clean is it?",
+      "text": "Burning hydrogen gives water and a lot of heat: a kilogram has more than twice the energy of a kilogram of petrol. But there is no free hydrogen in the ground. Somebody has to make it, and most of it is still made from natural gas and coal, with much carbon dioxide. You can also split water with an electric current: 2 H₂O → 2 H₂ + O₂. That is clean, if the current is. With power from the sun or wind it is called green hydrogen. It is dearer today, and it gets cheaper every year.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          178
+        ],
+        "items": [
+          {
+            "text": "from coal",
+            "at": [
+              4,
+              142
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              134,
+              84.0,
+              20
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "20 kg",
+            "at": [
+              222.0,
+              139
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "from natural gas",
+            "at": [
+              4,
+              106
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              98,
+              42.0,
+              20
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "10 kg",
+            "at": [
+              180.0,
+              103
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "water, coal power",
+            "at": [
+              4,
+              70
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              62,
+              168.0,
+              20
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "40 kg",
+            "at": [
+              306.0,
+              67
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "water, sun or wind",
+            "at": [
+              4,
+              34
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              26,
+              4.2,
+              20
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "1 kg",
+            "at": [
+              142.2,
+              31
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "carbon dioxide for 1 kg of hydrogen, about",
+            "at": [
+              170,
+              4
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Bars for the carbon dioxide from one kilogram of hydrogen: about 20 kilograms from coal, 10 from natural gas, 40 from water with power from coal, and 1 from water with power from sun or wind.",
+        "w": 360,
+        "h": 198
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Hydrogen from the water",
+      "situation": "12 t of carbon react with steam: C + H₂O → CO + H₂. How much steam is used up, and how much hydrogen is formed?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Put the masses in u under the equation, and read them as tonnes."
+        },
+        {
+          "kind": "solve",
+          "text": "C: 12. H₂O: 18. CO: 28. H₂: 2."
+        },
+        {
+          "kind": "solve",
+          "text": "So 12 t of carbon use 18 t of steam and give 2 t of hydrogen."
+        },
+        {
+          "kind": "check",
+          "text": "$12 + 18 = 30$ and $28 + 2 = 30$. Nothing is lost."
+        }
+      ],
+      "answer": "18 t of steam, 2 t of hydrogen",
+      "commonSlip": "Expecting much hydrogen because the volume is so large. It is the lightest gas."
+    },
+    {
+      "title": "Both steps together",
+      "situation": "How much hydrogen and how much carbon dioxide do 12 t of carbon give, if all the carbon monoxide reacts again?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Add the two equations, and carbon monoxide cancels."
+        },
+        {
+          "kind": "solve",
+          "text": "C + 2 H₂O → CO₂ + 2 H₂."
+        },
+        {
+          "kind": "solve",
+          "text": "Masses: $12 + 36 \\rightarrow 44 + 4$."
+        },
+        {
+          "kind": "solve",
+          "text": "4 t of hydrogen and 44 t of carbon dioxide."
+        },
+        {
+          "kind": "check",
+          "text": "For each tonne of hydrogen 11 t of carbon dioxide. The fuel for the heat comes on top."
+        }
+      ],
+      "answer": "4 t of hydrogen and 44 t of carbon dioxide",
+      "commonSlip": "Forgetting the hydrogen of the first step.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          128
+        ],
+        "items": [
+          {
+            "text": "C + H₂O → CO + H₂",
+            "at": [
+              100,
+              100
+            ]
+          },
+          {
+            "text": "CO + H₂O → CO₂ + H₂",
+            "at": [
+              100,
+              74
+            ]
+          },
+          {
+            "line": [
+              [
+                14,
+                62
+              ],
+              [
+                190,
+                62
+              ]
+            ],
+            "c": 4,
+            "w": 2
+          },
+          {
+            "text": "C + 2 H₂O → CO₂ + 2 H₂",
+            "at": [
+              100,
+              40
+            ],
+            "c": 3
+          },
+          {
+            "text": "12 + 36 → 44 + 4",
+            "at": [
+              100,
+              16
+            ],
+            "c": 1
+          },
+          {
+            "text": "CO is made",
+            "at": [
+              262,
+              100
+            ],
+            "c": 2
+          },
+          {
+            "text": "and used up again",
+            "at": [
+              262,
+              74
+            ],
+            "c": 2
+          },
+          {
+            "text": "so it cancels",
+            "at": [
+              262,
+              40
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "The two equations stand one above the other. Carbon monoxide is made in the first and used up in the second, so it cancels. The sum is: carbon and two water give carbon dioxide and two hydrogen.",
+        "w": 360,
+        "h": 148
+      }
+    },
+    {
+      "title": "Filling the jars",
+      "situation": "A class wants eight jars of 300 mL of hydrogen, and lets two more jars escape first, because they hold air. 65 g of zinc give 24 L. How much zinc do they need?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Find the whole volume, and scale the zinc."
+        },
+        {
+          "kind": "solve",
+          "text": "Ten jars: $10 \\times 0.300 = 3.0$ L."
+        },
+        {
+          "kind": "solve",
+          "text": "$3.0/24 = 0.125$."
+        },
+        {
+          "kind": "solve",
+          "text": "$0.125 \\times 65 = 8.1$ g."
+        },
+        {
+          "kind": "check",
+          "text": "A spoonful of granules. In practice take a little more, so that the stream doesn't dry up."
+        }
+      ],
+      "answer": "8.1 g",
+      "commonSlip": "Leaving out the two jars that are let go."
+    },
+    {
+      "title": "Fuel for the bus",
+      "situation": "A bus uses 8 kg of hydrogen on 100 km. A diesel bus gives off 90 kg of carbon dioxide on the same way. The hydrogen was made from natural gas, with 10 kg of carbon dioxide for each kilogram. Which bus is better for the climate?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Work out the carbon dioxide behind the hydrogen, and compare."
+        },
+        {
+          "kind": "solve",
+          "text": "$8 \\times 10 = 80$ kg."
+        },
+        {
+          "kind": "solve",
+          "text": "Diesel: 90 kg. So the hydrogen bus is only a little better."
+        },
+        {
+          "kind": "solve",
+          "text": "With hydrogen from sun and wind it is $8 \\times 1 = 8$ kg: less than a tenth."
+        },
+        {
+          "kind": "check",
+          "text": "In the street the hydrogen bus is clean in any case: no soot, no smell."
+        }
+      ],
+      "answer": "Hardly any difference with hydrogen from gas; a large one with solar hydrogen",
+      "commonSlip": "Writing 0 kg, because only water comes out of the exhaust.",
+      "yourTurn": {
+        "after": 1,
+        "problem": {
+          "id": "chem-g9-x12-y1",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "chem.hydrogen-lab",
+          "outcome": "o4",
+          "prompt": "How many kilograms of carbon dioxide would it be with hydrogen from **coal**, 20 kg for each kilogram?",
+          "answer": {
+            "value": 160,
+            "unit": "kg",
+            "tolerance": 0.005
+          },
+          "check": "8*20",
+          "hints": [
+            "The bus needs 8 kg of hydrogen.",
+            "Each brings 20 kg of carbon dioxide.",
+            "$8 \\times 20$.",
+            "160 kg, far worse than diesel."
+          ],
+          "solution": "$8 \\times 20 = 160$ kg."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "chem-g9-x12-p1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o1",
+      "prompt": "Which pair gives hydrogen in the school laboratory?",
+      "options": [
+        {
+          "text": "copper and dilute hydrochloric acid",
+          "feedback": "Copper stands below hydrogen."
+        },
+        {
+          "text": "zinc and dilute sulfuric acid",
+          "correct": true,
+          "feedback": "Yes: zinc sulfate and hydrogen."
+        },
+        {
+          "text": "zinc and nitric acid",
+          "feedback": "That gives nitrogen oxides and water.",
+          "misconception": "Any acid will do for making hydrogen."
+        },
+        {
+          "text": "sodium and dilute hydrochloric acid",
+          "feedback": "That would explode."
+        }
+      ],
+      "hints": [
+        "Which metal stands above hydrogen, but not too high?",
+        "Zinc.",
+        "Which acid doesn't oxidise the hydrogen?",
+        "Dilute sulfuric or hydrochloric acid."
+      ],
+      "solution": "Zinc and dilute sulfuric acid.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x12-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o1",
+      "prompt": "Why can hydrogen be collected over water?",
+      "options": [
+        {
+          "text": "Because it is lighter than water",
+          "feedback": "Every gas is."
+        },
+        {
+          "text": "Because it hardly dissolves in water",
+          "correct": true,
+          "feedback": "Yes: so it stays in the jar."
+        },
+        {
+          "text": "Because it reacts with water",
+          "feedback": "It doesn't. If it did, it would be lost."
+        },
+        {
+          "text": "Because water dries it",
+          "feedback": "It gets damp there, and must be dried afterwards."
+        }
+      ],
+      "hints": [
+        "What would happen to a gas that dissolves well?",
+        "It would vanish in the trough.",
+        "Does hydrogen?",
+        "No, hardly at all."
+      ],
+      "solution": "It hardly dissolves.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x12-p3",
+      "type": "order",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o1",
+      "prompt": "Put the steps of making hydrogen in order.",
+      "items": [
+        "Put granulated zinc into the flask and close it.",
+        "Pour dilute acid down the funnel.",
+        "Let the first gas escape, because it holds air.",
+        "Test a small tube of it with a flame, far from the flask.",
+        "Fill the jars over water."
+      ],
+      "hints": [
+        "What must be in the flask before the acid?",
+        "The zinc.",
+        "What comes out first?",
+        "Air mixed with hydrogen: dangerous. So let it go, test, and then collect."
+      ],
+      "solution": "Zinc, acid, let it go, test, collect.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x12-p4",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o1",
+      "prompt": "Kiran describes his apparatus. Which line is wrong?",
+      "lines": [
+        "The flask holds zinc and dilute hydrochloric acid.",
+        "The tube of the funnel ends above the acid.",
+        "The gas goes through a bent tube to the trough.",
+        "It pushes the water out of the jar."
+      ],
+      "wrong": 1,
+      "feedback": "Then the hydrogen would leave through the funnel. The tube must dip into the acid, so that the liquid closes it.",
+      "hints": [
+        "Which way out does a gas choose?",
+        "The easiest one.",
+        "What closes the funnel's tube?",
+        "The acid, if the tube dips into it. So line 2 is wrong."
+      ],
+      "solution": "Line 2: the tube must end under the acid.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x12-p5",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "A test tube of a colourless gas goes “pop” at a burning splint, and the glass is misty afterwards. What was the gas?",
+      "options": [
+        {
+          "text": "oxygen",
+          "feedback": "In oxygen the splint would burn brighter."
+        },
+        {
+          "text": "carbon dioxide",
+          "feedback": "It would put the splint out."
+        },
+        {
+          "text": "hydrogen",
+          "correct": true,
+          "feedback": "Yes: with the air it burnt to water, and that is the mist."
+        },
+        {
+          "text": "nitrogen",
+          "feedback": "It would put the splint out quietly."
+        }
+      ],
+      "hints": [
+        "Which gas burns with a small bang?",
+        "Hydrogen.",
+        "What does it burn to?",
+        "Water: the mist on the glass."
+      ],
+      "solution": "Hydrogen.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x12-p6",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o1",
+      "prompt": "Two pupils want to light the hydrogen straight at the end of the delivery tube, one second after they have poured in the acid. Explain what would happen, and how one does it safely.",
+      "model": "At the start the flask is still full of air. The hydrogen mixes with it, and this mixture explodes when it is lit. The flame would run back through the tube into the flask and burst it, and glass and acid would fly about. So they must first let the gas push all the air out. Then they fill a small test tube over water and hold it to a flame, away from the flask. If it only burns quietly, without a pop, the gas is pure. Then the teacher may light it at a jet, behind a screen and with goggles on.",
+      "rubric": [
+        "Says that there is still air in the flask.",
+        "Says that hydrogen and air together explode.",
+        "Says that the air must be driven out first.",
+        "Describes the test with a small tube away from the flask."
+      ],
+      "hints": [
+        "What is in the flask before the acid goes in?",
+        "Air.",
+        "What does hydrogen do with air at a flame?",
+        "It explodes. So first get rid of the air, and test."
+      ],
+      "solution": "Hydrogen with air explodes. Drive the air out and test first.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x12-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "A flask holds 400 mL of air. The zinc gives 120 mL of hydrogen a minute. To be safe, you wait until five times the volume of the flask has gone through. How many minutes is that?",
+      "answer": {
+        "value": 16.7,
+        "unit": "min",
+        "tolerance": 0.02
+      },
+      "check": "5*400/120",
+      "hints": [
+        "Volume that must go through: $5 \\times 400 = 2000$ mL.",
+        "In a minute: 120 mL.",
+        "$2000/120$.",
+        "16.7 minutes. That is why the flask should be small."
+      ],
+      "solution": "$5 \\times 400/120 = 16.7$ min.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x12-p8",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "What is water gas?",
+      "options": [
+        {
+          "text": "steam that has been cooled down",
+          "feedback": "That would be water."
+        },
+        {
+          "text": "a mixture of carbon monoxide and hydrogen",
+          "correct": true,
+          "feedback": "Yes: from steam and hot coke."
+        },
+        {
+          "text": "a mixture of oxygen and hydrogen",
+          "feedback": "That explodes. Water gas holds no oxygen gas."
+        },
+        {
+          "text": "hydrogen that is damp",
+          "feedback": "It holds just as much carbon monoxide as hydrogen."
+        }
+      ],
+      "hints": [
+        "What goes in?",
+        "Coke and steam.",
+        "C + H₂O → ?",
+        "CO + H₂."
+      ],
+      "solution": "CO and H₂.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x12-p9",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "In the first step of the Bosch process, where does the hydrogen come from?",
+      "options": [
+        {
+          "text": "from the coke, which gives it off in the heat",
+          "feedback": "Coke is nearly pure carbon.",
+          "misconception": "The hydrogen comes out of the coke."
+        },
+        {
+          "text": "from the steam, whose oxygen the carbon takes",
+          "correct": true,
+          "feedback": "Yes: what is left of the water is hydrogen."
+        },
+        {
+          "text": "from the air that is blown through",
+          "feedback": "The air only heats the coke. It holds no hydrogen."
+        },
+        {
+          "text": "from the iron oxide",
+          "feedback": "That comes later, and it is Fe₂O₃: no hydrogen in it."
+        }
+      ],
+      "hints": [
+        "Which of the two holds hydrogen, C or H₂O?",
+        "H₂O.",
+        "What does the carbon take from it?",
+        "The oxygen."
+      ],
+      "solution": "From the steam.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x12-p10",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "Put the steps of the Bosch process in order.",
+      "items": [
+        "Air makes the coke glow.",
+        "Steam passes over the coke and gives water gas.",
+        "With more steam it goes over iron oxide.",
+        "Water under pressure takes out the carbon dioxide.",
+        "A copper(I) salt takes out the last carbon monoxide."
+      ],
+      "hints": [
+        "What must the coke be, before the steam comes?",
+        "Hot.",
+        "What happens to the carbon monoxide?",
+        "It becomes carbon dioxide. Only then can that be washed out."
+      ],
+      "solution": "Glow, water gas, iron oxide, water, copper salt.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x12-p11",
+      "type": "equation",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "Today most hydrogen is made from natural gas and steam. Balance the equation for both steps together.",
+      "ask": "balance",
+      "left": [
+        "CH4",
+        "H2O"
+      ],
+      "right": [
+        "CO2",
+        "H2"
+      ],
+      "answer": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "hints": [
+        "Carbon: 1 and 1.",
+        "Oxygen: 2 on the right, so 2 H₂O.",
+        "Hydrogen: $4 + 4 = 8$ on the left.",
+        "So 4 H₂."
+      ],
+      "solution": "CH₄ + 2 H₂O → CO₂ + 4 H₂.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x12-p12",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "What does the iron(III) oxide do in the second step?",
+      "options": [
+        {
+          "text": "It gives its oxygen to the carbon monoxide and is used up",
+          "feedback": "Then the works would need new oxide every day. The oxygen comes from the steam."
+        },
+        {
+          "text": "It speeds the reaction up and is still there afterwards",
+          "correct": true,
+          "feedback": "Yes: it is a catalyst."
+        },
+        {
+          "text": "It takes the carbon dioxide out of the gas",
+          "feedback": "Water does that later."
+        },
+        {
+          "text": "It heats the gas to 450 °C",
+          "feedback": "It gets no heat of its own to give."
+        }
+      ],
+      "hints": [
+        "Is it used up?",
+        "No.",
+        "What do we call a substance that only helps?",
+        "A catalyst."
+      ],
+      "solution": "It is the catalyst.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x12-p13",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "12 t of carbon give 2 t of hydrogen in the first step. How many tonnes of hydrogen do 30 t of carbon give in this step?",
+      "answer": {
+        "value": 5,
+        "unit": "t",
+        "tolerance": 0.005
+      },
+      "check": "30/12*2",
+      "hints": [
+        "How many times 12 t is 30 t?",
+        "2.5 times.",
+        "$2.5 \\times 2$.",
+        "5 t."
+      ],
+      "solution": "$30/12 \\times 2 = 5$ t.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x12-p14",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "In the first step the coke cools down, so that air has to be blown through every few minutes. Explain why it cools, what the air does, and why the works must not let the gas from the air into the hydrogen.",
+      "model": "The reaction of coke with steam is endothermic. It takes its heat from the coke, and below a certain temperature it would stop. So the steam is turned off, and air is blown in. Some of the coke burns in it, which gives out heat, and the rest glows again. The gas from this is mostly nitrogen from the air with carbon oxides. It would thin the hydrogen, and nitrogen can't be washed out easily. So it is led away through another pipe, and only the water gas goes on.",
+      "rubric": [
+        "Says that the reaction with steam takes in heat.",
+        "Says that burning some coke in air gives heat.",
+        "Says that the gas from the air holds mostly nitrogen.",
+        "Says that it is therefore led away separately."
+      ],
+      "hints": [
+        "Where does the heat for C + H₂O come from?",
+        "From the hot coke itself.",
+        "How can you make coke hot again?",
+        "Burn some of it in air."
+      ],
+      "solution": "The step with steam takes heat, and burning coke in air brings it back.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x12-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "In the model set 6 t of carbon and let **all** of the carbon monoxide react again. How many tonnes of hydrogen come out?",
+      "answer": {
+        "value": 2,
+        "unit": "t",
+        "tolerance": 0.01
+      },
+      "check": "6/12*4",
+      "hints": [
+        "Set the carbon to 6 t.",
+        "Move the second slider to 100%.",
+        "Read the hydrogen.",
+        "2 t."
+      ],
+      "solution": "2 t.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-x12-p16",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "Let half of the carbon monoxide react again, and choose **washed in water**. What is still mixed with the hydrogen?",
+      "options": [
+        {
+          "text": "nothing: it is pure now",
+          "feedback": "Look at the second bar."
+        },
+        {
+          "text": "carbon dioxide",
+          "feedback": "The water has taken it."
+        },
+        {
+          "text": "carbon monoxide",
+          "correct": true,
+          "feedback": "Yes: it doesn't dissolve in water. It takes the copper salt."
+        },
+        {
+          "text": "steam and coke dust",
+          "feedback": "They aren't shown, and they are taken out before."
+        }
+      ],
+      "hints": [
+        "Which bar goes to zero with water?",
+        "Carbon dioxide.",
+        "Which one doesn't?",
+        "Carbon monoxide: 25%."
+      ],
+      "solution": "Carbon monoxide.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-x12-p17",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "How many tonnes of carbon dioxide go into the air when 6 t of carbon end completely as CO₂? (12 u of carbon give 44 u of CO₂.)",
+      "answer": {
+        "value": 22,
+        "unit": "t",
+        "tolerance": 0.005
+      },
+      "check": "6/12*44",
+      "hints": [
+        "12 t of carbon give 44 t of CO₂.",
+        "6 t are half of it.",
+        "$44/2$.",
+        "22 t, for only 2 t of hydrogen."
+      ],
+      "solution": "$6/12 \\times 44 = 22$ t.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x12-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "More and more of the carbon monoxide reacts a second time. Which graph shows the mass of the hydrogen that a works makes from the same coke?",
+      "axes": "hydrogen (up) against carbon monoxide that reacts again (across)",
+      "shapes": [
+        "rising-line",
+        "through-origin",
+        "flat",
+        "rising-curve-down"
+      ],
+      "answer": "rising-line",
+      "feedback": "Yes: it starts at what the first step gives, and grows evenly to twice as much.",
+      "shapeFeedback": {
+        "through-origin": "Would there be no hydrogen at all without the second step?",
+        "flat": "Carbon monoxide takes oxygen from new steam. What is left of that steam?",
+        "rising-curve-down": "Each tonne of CO brings the same amount. So why should it bend?"
+      },
+      "hints": [
+        "How much hydrogen is there at 0%?",
+        "What the first step gives, not zero.",
+        "Does each part of the CO bring the same?",
+        "Yes: so it is a straight line that starts above zero."
+      ],
+      "solution": "A straight line that starts above zero.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x12-p19",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "Balloons for birthdays are filled with helium, although hydrogen is lighter and cheaper. Why?",
+      "options": [
+        {
+          "text": "Hydrogen is heavier than air",
+          "feedback": "It is the lightest gas of all."
+        },
+        {
+          "text": "Hydrogen with air can explode",
+          "correct": true,
+          "feedback": "Yes: helium does neither."
+        },
+        {
+          "text": "Hydrogen smells bad",
+          "feedback": "It has no smell."
+        },
+        {
+          "text": "Hydrogen eats holes into rubber",
+          "feedback": "It leaks through rubber, but it doesn't eat it."
+        }
+      ],
+      "hints": [
+        "What happens to a hydrogen balloon near a candle?",
+        "It goes up in flames.",
+        "And to a helium balloon?",
+        "It only bursts."
+      ],
+      "solution": "Hydrogen burns. Helium doesn't.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x12-p20",
+      "type": "estimate",
+      "difficulty": 3,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "Burning 1 kg of hydrogen gives 33 kWh. A family uses 8 kWh of electricity a day. If a small power station turns half of the heat into electricity, estimate how many days 10 kg of hydrogen would last.",
+      "answer": {
+        "value": 20.6,
+        "unit": "",
+        "factor": 1.3
+      },
+      "hints": [
+        "10 kg give $10 \\times 33 = 330$ kWh of heat.",
+        "Half of it becomes electricity: 165 kWh.",
+        "$165/8$.",
+        "About 20 days."
+      ],
+      "solution": "$10 \\times 33 \\times 0.5/8 = 21$ days.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x12-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "Set the slider so that 40% of the carbon monoxide reacts again, and don't wash the gas. What percentage of its volume is hydrogen?",
+      "answer": {
+        "value": 58.3,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "1.4/(1.4+0.6+0.4)*100",
+      "hints": [
+        "Set 40% and not washed.",
+        "Read the first bar.",
+        "Check it: for 1 CO that was made, there are 1.4 H₂, 0.6 CO and 0.4 CO₂.",
+        "$1.4/2.4 = 58\\%$."
+      ],
+      "solution": "$1.4/2.4 = 58\\%$.",
+      "day": 3,
+      "usesModel": true,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x12-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "Use your own table. Plot the volume of the hydrogen against the time. How many millilitres come in each minute?",
+      "answer": {
+        "value": 1.236,
+        "unit": "mL/min",
+        "tolerance": 0.1,
+        "fromData": {
+          "fn": "slope0",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Draw the best straight line through zero.",
+        "Pick a point far out on it.",
+        "Divide the millilitres by the minutes.",
+        "The slope is {value} mL a minute."
+      ],
+      "solution": "{value} mL a minute.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x12-p23",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o1",
+      "prompt": "In a tube that stands upside down the numbers run from the closed end at the top: 0, 5, 10, 15, 20 mL, with four small lines between two numbers. The water stands two small lines below the 10. How many mL of gas are in it?",
+      "answer": {
+        "value": 12,
+        "unit": "mL",
+        "tolerance": 0.01
+      },
+      "check": "10+2*1",
+      "hints": [
+        "From 10 to 15 there are 5 steps.",
+        "So one small line is 1 mL.",
+        "Below the 10 means: more gas.",
+        "$10 + 2 = 12$ mL."
+      ],
+      "solution": "$10 + 2 \\times 1 = 12$ mL.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "chem-g9-x12-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "In the other tube, over the second screw, a gas collects too, but only half as much. What is it, and why half?",
+      "options": [
+        {
+          "text": "Also hydrogen: this pole of the battery is weaker",
+          "feedback": "The same current flows through both."
+        },
+        {
+          "text": "Oxygen: in H₂O there is half as much of it",
+          "correct": true,
+          "feedback": "Yes: 2 H₂O → 2 H₂ + O₂."
+        },
+        {
+          "text": "Air that was in the water",
+          "feedback": "There is far too much of it for that."
+        },
+        {
+          "text": "Carbon dioxide from the washing soda",
+          "feedback": "The soda stays in the water. It only carries the current."
+        }
+      ],
+      "hints": [
+        "What is water made of?",
+        "H₂O: hydrogen and oxygen.",
+        "2 H₂O → ?",
+        "2 H₂ + O₂: twice as much hydrogen."
+      ],
+      "solution": "Oxygen, half the volume.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x12-p25",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "Why do the instructions say washing soda, and not common salt?",
+      "options": [
+        {
+          "text": "Common salt doesn't let the current through",
+          "feedback": "Salt water conducts very well."
+        },
+        {
+          "text": "With common salt poisonous chlorine could form",
+          "correct": true,
+          "feedback": "Yes: from the chloride ions, at the plus pole."
+        },
+        {
+          "text": "Common salt makes the hydrogen heavier",
+          "feedback": "Hydrogen is hydrogen."
+        },
+        {
+          "text": "Washing soda gives hydrogen of its own",
+          "feedback": "It has none: Na₂CO₃."
+        }
+      ],
+      "hints": [
+        "Which ions are in common salt?",
+        "Na⁺ and Cl⁻.",
+        "What could Cl⁻ become at the plus pole?",
+        "Chlorine, Cl₂: a poison."
+      ],
+      "solution": "Common salt could give chlorine.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x12-p26",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "One kilogram of hydrogen from water with power from coal costs the air much more carbon dioxide than one from natural gas. How many times as much?",
+      "answer": {
+        "value": 4,
+        "unit": "",
+        "tolerance": 0.03
+      },
+      "check": "40/10",
+      "hints": [
+        "Find the two bars.",
+        "Water with coal power: 40 kg.",
+        "Natural gas: 10 kg.",
+        "$40/10 = 4$."
+      ],
+      "solution": "$40/10 = 4$ times.",
+      "day": 4,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          178
+        ],
+        "items": [
+          {
+            "text": "from coal",
+            "at": [
+              4,
+              142
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              134,
+              84.0,
+              20
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "20 kg",
+            "at": [
+              222.0,
+              139
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "from natural gas",
+            "at": [
+              4,
+              106
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              98,
+              42.0,
+              20
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "10 kg",
+            "at": [
+              180.0,
+              103
+            ],
+            "c": 2,
+            "anchor": "start"
+          },
+          {
+            "text": "water, coal power",
+            "at": [
+              4,
+              70
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              62,
+              168.0,
+              20
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "40 kg",
+            "at": [
+              306.0,
+              67
+            ],
+            "c": 4,
+            "anchor": "start"
+          },
+          {
+            "text": "water, sun or wind",
+            "at": [
+              4,
+              34
+            ],
+            "anchor": "start"
+          },
+          {
+            "box": [
+              130,
+              26,
+              4.2,
+              20
+            ],
+            "c": 3,
+            "fill": true
+          },
+          {
+            "text": "1 kg",
+            "at": [
+              142.2,
+              31
+            ],
+            "c": 3,
+            "anchor": "start"
+          },
+          {
+            "text": "carbon dioxide for 1 kg of hydrogen, about",
+            "at": [
+              170,
+              4
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Bars for the carbon dioxide from one kilogram of hydrogen: about 20 kilograms from coal, 10 from natural gas, 40 from water with power from coal, and 1 from water with power from sun or wind.",
+        "w": 360,
+        "h": 198
+      }
+    },
+    {
+      "id": "chem-g9-x12-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "A company writes on its lorry: “100% clean: only water comes out.” The hydrogen comes from a works that uses coal. Is the sentence true? Write what you would say to the company, and which questions you would ask.",
+      "model": "It is true for the exhaust: burning hydrogen gives only water, and that is good for the people in the street. But it isn't the whole truth. For each kilogram of hydrogen from coal about twenty kilograms of carbon dioxide go into the air at the works. So for the climate the lorry isn't clean at all. I would ask how the hydrogen is made, where the electricity comes from, and how much carbon dioxide there is for each kilometre altogether. The company could write “clean in the street”, or change to hydrogen from solar power.",
+      "rubric": [
+        "Says that the exhaust holds only water.",
+        "Says that making it from coal gives much carbon dioxide.",
+        "Says that one must look at the whole way.",
+        "Asks a useful question, or gives a better wording."
+      ],
+      "hints": [
+        "What does the lorry give off?",
+        "Water.",
+        "And the works?",
+        "Carbon dioxide, about 20 kg for each kilogram."
+      ],
+      "solution": "Clean in the street, but not at the works.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x12-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "A solar plant makes hydrogen from water: 18 u of water give 2 u of hydrogen. It takes 50 kWh for each kilogram of hydrogen. On a sunny day the panels bring 6000 kWh. How many litres of water does the plant use up on that day? (1 L weighs 1 kg.)",
+      "answer": {
+        "value": 1080,
+        "unit": "L",
+        "tolerance": 0.01
+      },
+      "check": "6000/50*9",
+      "hints": [
+        "Hydrogen: $6000/50 = 120$ kg.",
+        "Water: 18 for 2, so 9 kg for each kilogram.",
+        "$120 \\times 9 = 1080$ kg.",
+        "1080 L: less than a village needs for a day."
+      ],
+      "solution": "$6000/50 \\times 9 = 1080$ L.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "chem-g9-x12-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o1",
+      "prompt": "Which gas is still in the flask when the first bubbles come, and makes them dangerous?",
+      "options": [
+        {
+          "text": "air",
+          "correct": true,
+          "feedback": "Yes: with hydrogen it explodes."
+        },
+        {
+          "text": "steam",
+          "feedback": "It isn't dangerous here."
+        },
+        {
+          "text": "chlorine",
+          "feedback": "None is formed."
+        },
+        {
+          "text": "carbon dioxide",
+          "feedback": "It would even put a flame out."
+        }
+      ],
+      "hints": [
+        "What was in the flask before?",
+        "Air.",
+        "What does hydrogen do with it at a flame?",
+        "It explodes."
+      ],
+      "solution": "Air."
+    },
+    {
+      "id": "chem-g9-x12-e2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "Which substance removes the **carbon dioxide** in the Bosch process?",
+      "options": [
+        {
+          "text": "iron(III) oxide",
+          "feedback": "That is the catalyst."
+        },
+        {
+          "text": "coke",
+          "feedback": "That is the fuel and the raw material."
+        },
+        {
+          "text": "water under pressure",
+          "correct": true,
+          "feedback": "Yes: it dissolves in it, as in soda water."
+        },
+        {
+          "text": "a copper(I) salt in ammonia",
+          "feedback": "That takes the carbon monoxide."
+        }
+      ],
+      "hints": [
+        "Which gas is in soda water?",
+        "Carbon dioxide.",
+        "How does it get in there?",
+        "Under pressure."
+      ],
+      "solution": "Water under pressure.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          134
+        ],
+        "items": [
+          {
+            "box": [
+              116,
+              16,
+              108,
+              92
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "water, under",
+            "at": [
+              170,
+              84
+            ]
+          },
+          {
+            "text": "high pressure",
+            "at": [
+              170,
+              66
+            ]
+          },
+          {
+            "arrow": [
+              [
+                40,
+                60
+              ],
+              [
+                112,
+                60
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "CO₂ + H₂",
+            "at": [
+              66,
+              72
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                228,
+                60
+              ],
+              [
+                300,
+                60
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "text": "?",
+            "at": [
+              264,
+              72
+            ],
+            "c": 3
+          },
+          {
+            "text": "what stays in the water?",
+            "at": [
+              170,
+              118
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A mixture of carbon dioxide and hydrogen flows through water under high pressure. What stays in the water?",
+        "w": 360,
+        "h": 154
+      }
+    },
+    {
+      "id": "chem-g9-x12-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o3",
+      "prompt": "24 t of carbon go through both steps completely. How many tonnes of hydrogen come out?",
+      "answer": {
+        "value": 8,
+        "unit": "t",
+        "tolerance": 0.005
+      },
+      "check": "24/12*4",
+      "hints": [
+        "12 t of carbon give 2 t in each step.",
+        "Both steps: 4 t.",
+        "24 t are twice as much.",
+        "8 t."
+      ],
+      "solution": "$24/12 \\times 4 = 8$ t."
+    },
+    {
+      "id": "chem-g9-x12-e4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.hydrogen-lab",
+      "outcome": "o4",
+      "prompt": "What is formed when hydrogen burns?",
+      "options": [
+        {
+          "text": "carbon dioxide",
+          "feedback": "There is no carbon in it."
+        },
+        {
+          "text": "water",
+          "correct": true,
+          "feedback": "Yes: 2 H₂ + O₂ → 2 H₂O."
+        },
+        {
+          "text": "hydrogen oxide, a poison gas",
+          "feedback": "Hydrogen oxide is only another name for water."
+        },
+        {
+          "text": "nothing at all",
+          "feedback": "Mass can't vanish."
+        }
+      ],
+      "hints": [
+        "What does burning mean?",
+        "To join with oxygen.",
+        "What do hydrogen and oxygen make?",
+        "Water."
+      ],
+      "solution": "Water."
+    },
+    {
+      "id": "chem-g9-x12-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.hydrogen-works",
+      "outcome": "o2",
+      "prompt": "Explain in two or three sentences why the carbon monoxide isn't simply thrown away after the first step.",
+      "model": "Carbon monoxide can still take oxygen. With more steam and a catalyst it becomes carbon dioxide and sets the hydrogen of this steam free. So the same coke gives twice as much hydrogen. And carbon monoxide is poisonous: nobody may let it out.",
+      "rubric": [
+        "Says that CO takes oxygen from more steam.",
+        "Says that this gives more hydrogen.",
+        "Gives another reason, such as that it is poisonous."
+      ],
+      "hints": [
+        "What can CO still do?",
+        "Take up oxygen.",
+        "From what?",
+        "From steam. What is left is hydrogen."
+      ],
+      "solution": "With more steam it gives as much hydrogen again."
+    }
+  ],
+  "prediction": {
+    "control": "shift",
+    "setup": "6 t of carbon and steam have given water gas with 1.00 t of hydrogen in it, and 14 t of carbon monoxide. There is no hydrogen in carbon monoxide. Now let **all** of it react with more steam.",
+    "explain": "It rises from 1.00 t to 2.00 t. The carbon monoxide brings no hydrogen of its own. But it takes the oxygen out of new steam, and the hydrogen of that steam is set free. So each carbon atom has set hydrogen free twice.",
+    "look": "The gas flows from the hot coke to the iron oxide, and then through two washers. The bars on the right show what comes out.",
+    "question": "Go from **0%** to **100%**. What happens to the mass of the hydrogen?",
+    "caption": "Hydrogen from coke and steam, in two steps.",
+    "from": 0,
+    "to": 100,
+    "set": {
+      "coke": 6,
+      "wash": 0
+    },
+    "more": [
+      {
+        "sim": "fizz",
+        "text": "In the laboratory: put zinc into dilute acid, and catch the hydrogen in a syringe."
+      }
+    ]
+  },
+  "investigation": {
+    "question": "How much hydrogen can a small battery make from water?",
+    "independent": "The time: 3, 6, 9, 12 and 15 minutes",
+    "dependent": "The volume of hydrogen in the tube, in millilitres",
+    "controlled": [
+      "The same 9 V battery, a new one",
+      "The same solution: two teaspoons of washing soda in half a litre of water",
+      "The same two steel screws, at the same distance"
+    ],
+    "method": [
+      "Dissolve two teaspoons of washing soda in half a litre of water in a wide bowl. Never use common salt.",
+      "Fix each stainless steel screw to a wire, and wrap the joint with tape. Lay both screws into the bowl.",
+      "Fill two small measuring tubes with the solution, close them with a finger, turn them over, and stand one over each screw.",
+      "Connect the battery. Gas rises in both tubes. The one over the minus pole fills faster: it is hydrogen.",
+      "Read its volume every 3 minutes, with your eye level with the water in the tube."
+    ],
+    "safety": "Do this with an adult, at an open window, with no flame in the room. Stop after 15 minutes. Don't let the wires touch: the battery would get hot. Washing soda irritates: wear goggles and rinse splashes off. At the end turn the tubes over outdoors and let the gas go.",
+    "columns": [
+      {
+        "name": "Time",
+        "unit": "min"
+      },
+      {
+        "name": "Hydrogen",
+        "unit": "mL"
+      }
+    ],
+    "analysis": "Is the volume twice as large after twice the time? How much gas is in the other tube? What does the ratio of the two tell you about water? Where does the energy in this hydrogen come from, and where was it before?",
+    "sample": [
+      [
+        3,
+        3.5
+      ],
+      [
+        6,
+        7.5
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        15,
+        18.5
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        188
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              52,
+              66
+            ],
+            [
+              70,
+              18
+            ],
+            [
+              230,
+              18
+            ],
+            [
+              248,
+              66
+            ]
+          ],
+          "color": "#d9eaf6"
+        },
+        {
+          "line": [
+            [
+              46,
+              82
+            ],
+            [
+              68,
+              16
+            ],
+            [
+              232,
+              16
+            ],
+            [
+              254,
+              82
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "swatch": [
+            100,
+            34,
+            24,
+            42
+          ],
+          "color": "#d9eaf6"
+        },
+        {
+          "line": [
+            [
+              99,
+              30
+            ],
+            [
+              99,
+              142
+            ],
+            [
+              125,
+              142
+            ],
+            [
+              125,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "line": [
+            [
+              112,
+              26
+            ],
+            [
+              112,
+              46
+            ]
+          ],
+          "c": 3,
+          "w": 5
+        },
+        {
+          "circle": [
+            106,
+            52,
+            2
+          ],
+          "c": 1,
+          "fill": false
+        },
+        {
+          "circle": [
+            112,
+            61,
+            2
+          ],
+          "c": 1,
+          "fill": false
+        },
+        {
+          "circle": [
+            118,
+            52,
+            2
+          ],
+          "c": 1,
+          "fill": false
+        },
+        {
+          "swatch": [
+            176,
+            34,
+            24,
+            78
+          ],
+          "color": "#d9eaf6"
+        },
+        {
+          "line": [
+            [
+              175,
+              30
+            ],
+            [
+              175,
+              142
+            ],
+            [
+              201,
+              142
+            ],
+            [
+              201,
+              30
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "line": [
+            [
+              188,
+              26
+            ],
+            [
+              188,
+              46
+            ]
+          ],
+          "c": 2,
+          "w": 5
+        },
+        {
+          "circle": [
+            182,
+            52,
+            2
+          ],
+          "c": 1,
+          "fill": false
+        },
+        {
+          "circle": [
+            188,
+            61,
+            2
+          ],
+          "c": 1,
+          "fill": false
+        },
+        {
+          "circle": [
+            194,
+            52,
+            2
+          ],
+          "c": 1,
+          "fill": false
+        },
+        {
+          "line": [
+            [
+              112,
+              26
+            ],
+            [
+              112,
+              22
+            ],
+            [
+              40,
+              22
+            ],
+            [
+              40,
+              120
+            ],
+            [
+              40,
+              162
+            ],
+            [
+              280,
+              162
+            ],
+            [
+              280,
+              130
+            ]
+          ],
+          "c": 3,
+          "w": 1.8
+        },
+        {
+          "line": [
+            [
+              188,
+              26
+            ],
+            [
+              188,
+              22
+            ],
+            [
+              262,
+              22
+            ],
+            [
+              262,
+              84
+            ],
+            [
+              300,
+              84
+            ],
+            [
+              300,
+              96
+            ]
+          ],
+          "c": 2,
+          "w": 1.8
+        },
+        {
+          "icon": "battery",
+          "at": [
+            290,
+            96
+          ],
+          "w": 34,
+          "c": 1
+        },
+        {
+          "text": "9 V",
+          "at": [
+            324,
+            110
+          ],
+          "c": 4
+        },
+        {
+          "text": "minus pole",
+          "at": [
+            112,
+            148
+          ],
+          "c": 3
+        },
+        {
+          "text": "plus pole",
+          "at": [
+            188,
+            148
+          ],
+          "c": 2
+        },
+        {
+          "text": "water with washing soda",
+          "at": [
+            150,
+            0
+          ],
+          "c": 1
+        }
+      ],
+      "alt": "Two steel screws in a bowl of water with washing soda, joined to a 9 volt battery. A measuring tube stands upside down over each. The one at the minus pole holds twice as much gas.",
+      "w": 360,
+      "h": 208
+    }
+  },
+  "vocabulary": [
+    [
+      "Water gas",
+      "Carbon monoxide and hydrogen, from steam and hot coke."
+    ],
+    [
+      "Coke",
+      "Coal that has been heated without air: nearly pure carbon."
+    ],
+    [
+      "Bosch process",
+      "Hydrogen from coke and steam, in two steps."
+    ],
+    [
+      "Catalyst",
+      "It speeds up a reaction and isn't used up."
+    ],
+    [
+      "Collected over water",
+      "The gas pushes the water out of a jar that stands upside down in it."
+    ],
+    [
+      "Pop test",
+      "Hydrogen with air makes a small bang at a flame."
+    ],
+    [
+      "Electrolysis",
+      "Breaking up a substance with an electric current."
+    ],
+    [
+      "Green hydrogen",
+      "Hydrogen from water, split with power from sun or wind."
+    ]
+  ],
+  "judge": {
+    "situation": "A science fair shows a toy car that runs on hydrogen from a cylinder.",
+    "a": "Aarav: “It gives off only water, so hydrogen is always good for the climate.”",
+    "b": "Mehak: “It depends on how the hydrogen in the cylinder was made.”",
+    "better": "b",
+    "why": "Mehak is right. The car itself gives off only water. But most hydrogen today comes from natural gas or coal, and there ten or twenty kilograms of carbon dioxide are given off for each kilogram. Only if water was split with solar or wind power is the whole way clean. The label on the cylinder matters as much as the car.",
+    "misconception": "Hydrogen is always a clean fuel, however it was made."
+  },
+  "puzzle": {
+    "question": "Every few years a man appears in the news who says that his scooter runs on water. He pours a bottle of it into the tank, and really: a small device on the scooter splits the water with current from the battery, the hydrogen burns in the engine, and the engine charges the battery again. No petrol, he says, only water. The scooter does move, and the crowd claps. What is wrong with it? Where would you look, if you were allowed to take the scooter apart?",
+    "approach": "Follow the energy. Splitting a litre of water into hydrogen and oxygen takes a certain amount of energy. When the two burn together again, the same water is formed, and exactly this amount comes back, and not a bit more. It is like carrying a stone up a hill and letting it roll down. On the way much is lost: the engine turns perhaps a quarter of the heat into motion, and the generator and the battery take their share. So the battery gets back far less than it gave, and after a short ride it is empty. Water is no fuel. It is the ash of hydrogen: it has burnt already. So I would look for a second battery, a hidden tank, or a charging cable at night. An honest hydrogen scooter carries hydrogen that has been made somewhere else, with energy from somewhere else.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        186
+      ],
+      "items": [
+        {
+          "box": [
+            8,
+            132,
+            116,
+            30
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "battery",
+          "at": [
+            66,
+            142
+          ]
+        },
+        {
+          "box": [
+            192,
+            132,
+            116,
+            30
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "text": "splits water",
+          "at": [
+            250,
+            142
+          ]
+        },
+        {
+          "box": [
+            192,
+            42,
+            116,
+            30
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "text": "engine burns H₂",
+          "at": [
+            250,
+            52
+          ]
+        },
+        {
+          "box": [
+            8,
+            42,
+            116,
+            30
+          ],
+          "c": 3,
+          "fill": true
+        },
+        {
+          "text": "generator",
+          "at": [
+            66,
+            52
+          ]
+        },
+        {
+          "arrow": [
+            [
+              126,
+              147
+            ],
+            [
+              188,
+              147
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              250,
+              128
+            ],
+            [
+              250,
+              76
+            ]
+          ],
+          "c": 1,
+          "w": 3
+        },
+        {
+          "arrow": [
+            [
+              188,
+              57
+            ],
+            [
+              126,
+              57
+            ]
+          ],
+          "c": 2,
+          "w": 2.6
+        },
+        {
+          "arrow": [
+            [
+              66,
+              76
+            ],
+            [
+              66,
+              128
+            ]
+          ],
+          "c": 3,
+          "w": 2
+        },
+        {
+          "text": "all of it",
+          "at": [
+            158,
+            158
+          ],
+          "c": 1
+        },
+        {
+          "text": "a quarter",
+          "at": [
+            158,
+            38
+          ],
+          "c": 2
+        },
+        {
+          "text": "even less",
+          "at": [
+            106,
+            100
+          ],
+          "c": 3
+        },
+        {
+          "text": "water in, water out",
+          "at": [
+            170,
+            102
+          ]
+        },
+        {
+          "text": "where does the ride get its energy?",
+          "at": [
+            170,
+            8
+          ],
+          "c": 2
+        }
+      ],
+      "alt": "A circle: the battery splits water, the engine burns the hydrogen, a generator charges the battery. All of the energy goes in, a quarter comes out, and even less gets back. Where does the ride get its energy?",
+      "w": 360,
+      "h": 206
+    }
+  },
+  "focus": "making hydrogen",
+  "talk": {
+    "ask": "A bus runs on hydrogen, and only water comes out. Is it clean?",
+    "listen": "The street stays clean. But somebody had to make the hydrogen. From coal or gas that gives off much carbon dioxide. With power from the sun it gives off hardly any."
+  },
+  "toolkit": {
+    "skill": "Reading instruments",
+    "text": "A measuring tube that stands upside down is easy to misread. The zero is at the closed end, at the top, and the numbers grow downwards. First find out what one small line is worth: count the steps between two numbers and divide. Then bring your **eye level** with the surface of the water, and read at the bottom of its curve. If the water in the tube stands higher than in the bowl, the gas is a little stretched. Lower the tube until both are level, and then read."
+  }
+}

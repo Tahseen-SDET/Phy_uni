@@ -1,0 +1,3600 @@
+{
+  "id": "chem-g9-x14",
+  "year": "chem-g9",
+  "week": 214,
+  "title": "Gas laws",
+  "unit": "Water and gases",
+  "code": "X14",
+  "sim": "gaslaw",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a chemistry teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "chem.gas-laws",
+    "chem.gas-equation"
+  ],
+  "prerequisites": [
+    "chem.states",
+    "chem.concentration"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can state Boyle's law, explain it with particles, and use it."
+    },
+    {
+      "id": "o2",
+      "text": "I can change between °C and kelvin, and use Charles' law."
+    },
+    {
+      "id": "o3",
+      "text": "I can use $P_1V_1/T_1 = P_2V_2/T_2$ when everything changes, and work out a volume at standard conditions."
+    },
+    {
+      "id": "o4",
+      "text": "I can read and draw the graphs of the gas laws, and explain what absolute zero means."
+    }
+  ],
+  "hook": {
+    "question": "It is May, near Nagpur. A lorry driver has checked his tyres at five in the morning, at 20 °C: the pressure was just right. At two in the afternoon, on the hot highway, one of them bursts with a bang. He has let no air in since the morning. What was different at two o'clock?",
+    "reveal": "The temperature. In the sun, on hot tar and with all that bending, the air in a tyre can reach 75 °C. The same particles are in it as in the morning, but they are faster. They hit the rubber harder and more often. A tyre can hardly grow, so the pressure must rise, and by how much can be worked out: counted in kelvin, the temperature has gone from 293 to 348, up by almost a fifth, and so has the pressure. An old tyre may not stand that. How pressure, volume and temperature of a gas hang together is what this lesson is about.",
+    "scene": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        176
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "circle": [
+            84,
+            62,
+            42
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            84,
+            62,
+            26
+          ],
+          "c": 1,
+          "fill": true
+        },
+        {
+          "circle": [
+            84,
+            62,
+            9
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "5 in the morning",
+          "at": [
+            84,
+            152
+          ],
+          "c": 1
+        },
+        {
+          "text": "20 °C",
+          "at": [
+            84,
+            116
+          ],
+          "c": 1
+        },
+        {
+          "circle": [
+            256,
+            62,
+            42
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "circle": [
+            256,
+            62,
+            26
+          ],
+          "c": 2,
+          "fill": true
+        },
+        {
+          "circle": [
+            256,
+            62,
+            9
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "text": "2 in the afternoon",
+          "at": [
+            256,
+            152
+          ],
+          "c": 2
+        },
+        {
+          "text": "75 °C",
+          "at": [
+            256,
+            116
+          ],
+          "c": 2
+        },
+        {
+          "line": [
+            [
+              296.5266837361269,
+              44.865592938419375
+            ],
+            [
+              309.42153765216733,
+              39.41373614609827
+            ]
+          ],
+          "c": 2,
+          "w": 3.4
+        },
+        {
+          "line": [
+            [
+              299.78018327223316,
+              57.60732966753956
+            ],
+            [
+              313.7102415861255,
+              56.20966183448397
+            ]
+          ],
+          "c": 2,
+          "w": 3.4
+        },
+        {
+          "line": [
+            [
+              299.1229294250146,
+              70.74145055498269
+            ],
+            [
+              312.843861514792,
+              73.52282118611355
+            ]
+          ],
+          "c": 2,
+          "w": 3.4
+        },
+        {
+          "line": [
+            [
+              294.6136327231764,
+              83.09472369858493
+            ],
+            [
+              306.8997885896416,
+              89.80668123904377
+            ]
+          ],
+          "c": 2,
+          "w": 3.4
+        },
+        {
+          "text": "bang!",
+          "at": [
+            322,
+            96
+          ],
+          "c": 2
+        },
+        {
+          "icon": "sun",
+          "at": [
+            166,
+            112
+          ],
+          "w": 40,
+          "c": 1
+        },
+        {
+          "text": "no air in, no air out",
+          "at": [
+            170,
+            0
+          ],
+          "c": 4
+        }
+      ],
+      "alt": "A lorry tyre at five in the morning, at 20 degrees, and the same tyre at two in the afternoon, at 75 degrees. It bursts. No air has gone in or out.",
+      "w": 360,
+      "h": 196
+    }
+  },
+  "coreIdea": "A gas is mostly empty space, so its volume isn't fixed. It depends on the **pressure** and on the **temperature**. At one temperature half the volume means twice the pressure: **Boyle's law**, $PV$ = constant. At one pressure the volume grows in step with the temperature in **kelvin**: **Charles' law**, $V/T$ = constant. Both together give $P_1V_1/T_1 = P_2V_2/T_2$. The kelvin scale starts at **absolute zero**, −273 °C. Nothing can be colder.",
+  "explanation": [
+    "Boyle: at one temperature $P_1V_1 = P_2V_2$. The particles hit more often, not harder.",
+    "Kelvin = °C + 273. Absolute zero is 0 K = −273 °C.",
+    "Charles: at one pressure $V_1/T_1 = V_2/T_2$, with T in kelvin.",
+    "All together: $P_1V_1/T_1 = P_2V_2/T_2$.",
+    "STP: 0 °C and 101.3 kPa (760 mm of mercury)."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}",
+      "meaning": "For a fixed amount of gas, with T in kelvin. What stays the same drops out."
+    },
+    {
+      "tex": "T = \\text{°C} + 273",
+      "meaning": "The temperature in kelvin."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Twice the temperature in °C means twice the volume.",
+      "whyWrong": "That holds only in kelvin. From 20 °C to 40 °C is from 293 K to 313 K: only 7% more."
+    },
+    {
+      "id": "m2",
+      "claim": "At 0 °C the particles of a gas stand still.",
+      "whyWrong": "At 0 °C the particles of air still fly at about 450 metres a second. It is −273 °C where they have the least energy."
+    },
+    {
+      "id": "m3",
+      "claim": "When you squeeze a gas at the same temperature, its particles hit harder.",
+      "whyWrong": "At one temperature they keep their speed, so each hit is as strong as before. There are more hits in each second."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Half the room, twice the hits",
+      "text": "Close a syringe with your finger and push. The gas gives way, but it pushes back harder and harder. Its particles are as fast as before, because the temperature hasn't changed. So each hit is as strong as before. But the way from wall to wall is shorter, and they hit **more often**. In half the volume they hit twice as often: twice the pressure.\n\n**Boyle's law:** for a fixed amount of gas at one temperature, pressure × volume stays the same: $P_1V_1 = P_2V_2$. A gas that fills 240 cm³ at 100 kPa fills 120 cm³ at 200 kPa. The product is 24,000 each time.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          172
+        ],
+        "items": [
+          {
+            "swatch": [
+              32.0,
+              26,
+              60,
+              88
+            ],
+            "color": "#e6f0fb"
+          },
+          {
+            "circle": [
+              61.40715529099543,
+              86.51524491350574,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              50.46376576105831,
+              89.5905062807833,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              43.90527405492321,
+              62.87673459216967,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              42.15375592642522,
+              66.12771989961038,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              42.45778321461694,
+              75.13491925406561,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              64.59499140427943,
+              87.76032457663678,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              84.04814483883456,
+              87.56427774284384,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              76.5970770175627,
+              36.16972528559563,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              32.0,
+              114,
+              60,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                30.0,
+                140
+              ],
+              [
+                30.0,
+                24
+              ],
+              [
+                94.0,
+                24
+              ],
+              [
+                94.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "swatch": [
+              140.0,
+              26,
+              60,
+              44
+            ],
+            "color": "#e6f0fb"
+          },
+          {
+            "circle": [
+              169.40715529099543,
+              54.695369559529354,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              158.4637657610583,
+              55.942097140858095,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              151.9052740549232,
+              45.112189699528244,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              150.15375592642522,
+              46.430156716058264,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              150.45778321461694,
+              50.08172402191849,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              172.59499140427943,
+              55.20013158512302,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              192.04814483883456,
+              55.12065313899075,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              184.5970770175627,
+              34.28502376443066,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              140.0,
+              70,
+              60,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                138.0,
+                140
+              ],
+              [
+                138.0,
+                24
+              ],
+              [
+                202.0,
+                24
+              ],
+              [
+                202.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "swatch": [
+              248.0,
+              26,
+              60,
+              22
+            ],
+            "color": "#e6f0fb"
+          },
+          {
+            "circle": [
+              277.40715529099543,
+              38.78543188254116,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              266.4637657610583,
+              39.11789257089549,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              259.9052740549232,
+              36.22991725320753,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              258.1537559264252,
+              36.581375124282204,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              258.45778321461694,
+              37.55512640584493,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              280.5949914042794,
+              38.92003508936614,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              300.04814483883456,
+              38.8988408370642,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              292.5970770175627,
+              33.34267300384818,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              248.0,
+              48,
+              60,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                246.0,
+                140
+              ],
+              [
+                246.0,
+                24
+              ],
+              [
+                310.0,
+                24
+              ],
+              [
+                310.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "icon": "weight",
+            "at": [
+              170,
+              80
+            ],
+            "w": 26,
+            "c": 1
+          },
+          {
+            "icon": "weight",
+            "at": [
+              262,
+              58
+            ],
+            "w": 26,
+            "c": 1
+          },
+          {
+            "icon": "weight",
+            "at": [
+              294,
+              58
+            ],
+            "w": 26,
+            "c": 1
+          },
+          {
+            "text": "100 kPa",
+            "at": [
+              62,
+              156
+            ],
+            "c": 2
+          },
+          {
+            "text": "200 kPa",
+            "at": [
+              170,
+              156
+            ],
+            "c": 2
+          },
+          {
+            "text": "400 kPa",
+            "at": [
+              278,
+              156
+            ],
+            "c": 2
+          },
+          {
+            "text": "240 cm³",
+            "at": [
+              62,
+              6
+            ],
+            "c": 1
+          },
+          {
+            "text": "120 cm³",
+            "at": [
+              170,
+              6
+            ],
+            "c": 1
+          },
+          {
+            "text": "60 cm³",
+            "at": [
+              278,
+              6
+            ],
+            "c": 1
+          }
+        ],
+        "alt": "Three cylinders with the same eight particles. At 100 kilopascals the volume is 240 cubic centimetres, at 200 it is 120, and at 400 it is 60.",
+        "w": 360,
+        "h": 192
+      }
+    },
+    {
+      "heading": "A scale that starts at the bottom",
+      "text": "Cool a gas at a steady pressure, and it shrinks: by 1/273 of its volume at 0 °C for every degree. If that went on, nothing would be left at −273 °C. In fact every gas becomes a liquid before that. But the number is no accident. It is **absolute zero**: there the particles have the least energy that is possible, and nothing can be colder.\n\nThe **kelvin** scale counts from there. The steps are as large as on the Celsius scale, so $T = °C + 273$. Ice melts at 273 K, and a warm room has 300 K. There are no minus numbers on it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          156
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                60,
+                24
+              ],
+              [
+                60,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                250,
+                24
+              ],
+              [
+                250,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                52,
+                24
+              ],
+              [
+                68,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                242,
+                24
+              ],
+              [
+                258,
+                24
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "text": "−273 °C",
+            "at": [
+              26,
+              20
+            ],
+            "c": 2
+          },
+          {
+            "text": "0 K",
+            "at": [
+              286,
+              20
+            ],
+            "c": 2
+          },
+          {
+            "text": "absolute zero",
+            "at": [
+              155,
+              20
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                52,
+                92
+              ],
+              [
+                68,
+                92
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                242,
+                92
+              ],
+              [
+                258,
+                92
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "text": "0 °C",
+            "at": [
+              26,
+              88
+            ],
+            "c": 1
+          },
+          {
+            "text": "273 K",
+            "at": [
+              286,
+              88
+            ],
+            "c": 1
+          },
+          {
+            "text": "ice melts",
+            "at": [
+              155,
+              88
+            ],
+            "c": 4
+          },
+          {
+            "line": [
+              [
+                52,
+                117
+              ],
+              [
+                68,
+                117
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "line": [
+              [
+                242,
+                117
+              ],
+              [
+                258,
+                117
+              ]
+            ],
+            "c": 4,
+            "w": 2.4
+          },
+          {
+            "text": "100 °C",
+            "at": [
+              26,
+              113
+            ],
+            "c": 2
+          },
+          {
+            "text": "373 K",
+            "at": [
+              286,
+              113
+            ],
+            "c": 2
+          },
+          {
+            "text": "water boils",
+            "at": [
+              155,
+              113
+            ],
+            "c": 4
+          },
+          {
+            "text": "°C",
+            "at": [
+              60,
+              146
+            ]
+          },
+          {
+            "text": "K",
+            "at": [
+              250,
+              146
+            ]
+          },
+          {
+            "text": "+ 273 →",
+            "at": [
+              155,
+              54
+            ],
+            "c": 3
+          }
+        ],
+        "alt": "Two scales side by side. Minus 273 degrees Celsius is 0 kelvin, absolute zero. Ice melts at 0 degrees Celsius, 273 kelvin. Water boils at 100 degrees Celsius, 373 kelvin.",
+        "w": 360,
+        "h": 176
+      }
+    },
+    {
+      "heading": "Warm gas needs room",
+      "text": "Heat a gas under a piston that can move. The faster particles push it up, until they hit as seldom as is needed to keep the pressure the same.\n\n**Charles' law:** for a fixed amount of gas at one pressure, the volume is proportional to the temperature in kelvin: $V_1/T_1 = V_2/T_2$. From 300 K to 600 K the volume doubles. In °C that is from 27 to 327, not from 27 to 54. Whoever forgets to change to kelvin gets a wrong answer every time.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          172
+        ],
+        "items": [
+          {
+            "swatch": [
+              32.0,
+              26,
+              60,
+              40
+            ],
+            "color": "#e6f0fb"
+          },
+          {
+            "circle": [
+              61.40715529099543,
+              51.80265361825877,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              50.46376576105831,
+              52.88315085541035,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              43.90527405492321,
+              43.49723107292448,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              42.15375592642522,
+              44.63946915391716,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              42.45778321461694,
+              47.804160818996024,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              64.59499140427943,
+              52.24011404043995,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              84.04814483883456,
+              52.17123272045865,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              76.5970770175627,
+              34.11368726250657,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              32.0,
+              66,
+              60,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                30.0,
+                140
+              ],
+              [
+                30.0,
+                24
+              ],
+              [
+                94.0,
+                24
+              ],
+              [
+                94.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "swatch": [
+              140.0,
+              26,
+              60,
+              60
+            ],
+            "color": "#e6f0fb"
+          },
+          {
+            "circle": [
+              169.40715529099543,
+              66.26623332461168,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              158.4637657610583,
+              68.17788228264908,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              151.9052740549232,
+              51.57202420594331,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              150.15375592642522,
+              53.59290696462267,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              150.45778321461694,
+              59.19197683360835,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              172.59499140427943,
+              67.0402017638553,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              192.04814483883456,
+              66.91833481311915,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "circle": [
+              184.5970770175627,
+              34.970369772127015,
+              4.4
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "box": [
+              140.0,
+              86,
+              60,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                138.0,
+                140
+              ],
+              [
+                138.0,
+                24
+              ],
+              [
+                202.0,
+                24
+              ],
+              [
+                202.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "swatch": [
+              248.0,
+              26,
+              60,
+              80
+            ],
+            "color": "#fde3d2"
+          },
+          {
+            "circle": [
+              277.40715529099543,
+              80.72981303096458,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              266.4637657610583,
+              83.47261370988781,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              259.9052740549232,
+              59.64681733896214,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              258.1537559264252,
+              62.54634477532818,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              258.45778321461694,
+              70.57979284822068,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              280.5949914042794,
+              81.84028948727064,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              300.04814483883456,
+              81.66543690577964,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "circle": [
+              292.5970770175627,
+              35.827052281747456,
+              4.4
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "box": [
+              248.0,
+              106,
+              60,
+              8
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                246.0,
+                140
+              ],
+              [
+                246.0,
+                24
+              ],
+              [
+                310.0,
+                24
+              ],
+              [
+                310.0,
+                140
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "text": "200 K",
+            "at": [
+              62,
+              156
+            ],
+            "c": 1
+          },
+          {
+            "text": "300 K",
+            "at": [
+              170,
+              156
+            ],
+            "c": 1
+          },
+          {
+            "text": "400 K",
+            "at": [
+              278,
+              156
+            ],
+            "c": 2
+          },
+          {
+            "text": "200 cm³",
+            "at": [
+              62,
+              6
+            ],
+            "c": 1
+          },
+          {
+            "text": "300 cm³",
+            "at": [
+              170,
+              6
+            ],
+            "c": 1
+          },
+          {
+            "text": "400 cm³",
+            "at": [
+              278,
+              6
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Three cylinders with the same gas at the same pressure. At 200 kelvin the volume is 200 cubic centimetres, at 300 kelvin 300, at 400 kelvin 400.",
+        "w": 360,
+        "h": 192
+      },
+      "explore": {
+        "params": [
+          {
+            "id": "c",
+            "label": "Temperature",
+            "min": -173,
+            "max": 327,
+            "step": 10,
+            "value": 27,
+            "unit": "°C"
+          },
+          {
+            "id": "p",
+            "label": "Pressure",
+            "min": 50,
+            "max": 300,
+            "step": 25,
+            "value": 100,
+            "unit": "kPa"
+          }
+        ],
+        "figure": {
+          "type": "diagram",
+          "view": [
+            -0.4,
+            -2.2,
+            11,
+            6
+          ],
+          "items": [
+            {
+              "box": [
+                0.4,
+                1,
+                "=10*(c+273)*100/p/1200",
+                2.6
+              ],
+              "c": 1,
+              "fill": true
+            },
+            {
+              "text": "{100*(c+273)/p} cm³",
+              "at": [
+                0.4,
+                4.6
+              ],
+              "anchor": "start",
+              "c": 1
+            }
+          ],
+          "alt": "A bar for the volume of a fixed amount of gas.",
+          "stretch": true,
+          "w": 350,
+          "h": 140
+        },
+        "readout": [
+          {
+            "label": "Temperature",
+            "expr": "c+273",
+            "unit": "K"
+          },
+          {
+            "label": "P × V ÷ T",
+            "expr": "100"
+          }
+        ],
+        "title": "Two sliders, one gas",
+        "text": "Double the kelvin and double the pressure. What does the volume do?"
+      }
+    },
+    {
+      "heading": "When everything changes",
+      "text": "Mostly pressure and temperature change together. Then use the **gas equation**: $P_1V_1/T_1 = P_2V_2/T_2$. If something stays the same, it drops out, and Boyle's or Charles' law is left. The volumes may be in cm³ or in litres, and the pressures in kPa or in millimetres of mercury, as long as both sides use the same unit. Only the temperature must be in kelvin.\n\nTo compare volumes of gases, chemists take them back to the same conditions: **STP**, standard temperature and pressure, 0 °C and 101.3 kPa, or 760 mm of mercury."
+    },
+    {
+      "heading": "What the graphs say",
+      "text": "Pressure against volume gives a curve that falls steeply and then flattens. It never touches the axes. The volume against the temperature in °C gives a straight line that doesn't go through zero. Draw it on to the left, and it meets the axis at −273 °C. In kelvin the same line goes through the origin. That is how you can find absolute zero with a syringe and some warm water, without ever being cold.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": -300,
+          "max": 200,
+          "label": "temperature (°C)",
+          "step": 100
+        },
+        "y": {
+          "min": 0,
+          "max": 500,
+          "label": "volume (cm³)",
+          "step": 100
+        },
+        "items": [
+          {
+            "line": [
+              [
+                -173,
+                100
+              ],
+              [
+                200,
+                473
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                -273,
+                0
+              ],
+              [
+                -173,
+                100
+              ]
+            ],
+            "c": 1,
+            "w": 2,
+            "dash": true
+          },
+          {
+            "points": [
+              [
+                -273,
+                0
+              ]
+            ],
+            "c": 2
+          },
+          {
+            "text": "−273 °C",
+            "at": [
+              -190,
+              30
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Volume against temperature in degrees Celsius: a straight line. Drawn on to the left it meets zero volume at minus 273 degrees.",
+        "w": 350,
+        "h": 210
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Air for a diver",
+      "situation": "A diver's cylinder holds 12 L of air at 20,000 kPa. How many litres would it be at 100 kPa, at the same temperature?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The temperature stays the same: Boyle's law."
+        },
+        {
+          "kind": "solve",
+          "text": "$P_1V_1 = 20\\,000 \\times 12 = 240\\,000$."
+        },
+        {
+          "kind": "solve",
+          "text": "$V_2 = 240\\,000/100 = 2400$ L."
+        },
+        {
+          "kind": "check",
+          "text": "The pressure falls to 1/200, so the volume must be 200 times as large. $200 \\times 12 = 2400$."
+        }
+      ],
+      "answer": "2400 L",
+      "commonSlip": "Dividing 12 by 200, so that the gas shrinks when the pressure is taken away."
+    },
+    {
+      "title": "A warm balloon",
+      "situation": "A balloon has 600 cm³ at 27 °C. It is held over hot water until it has 77 °C. The pressure stays the same. How large is it now?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "The pressure stays the same: Charles' law. First change to kelvin."
+        },
+        {
+          "kind": "solve",
+          "text": "$T_1 = 27 + 273 = 300$ K and $T_2 = 77 + 273 = 350$ K."
+        },
+        {
+          "kind": "solve",
+          "text": "$V_2 = 600 \\times 350/300 = 700$ cm³."
+        },
+        {
+          "kind": "check",
+          "text": "A sixth more in kelvin, and a sixth more in volume. It has to be larger, because it is warmer."
+        }
+      ],
+      "answer": "700 cm³",
+      "commonSlip": "Using 27 and 77: that gives 1711 cm³, almost three times as large, and no balloon does that.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          154
+        ],
+        "items": [
+          {
+            "circle": [
+              78,
+              88,
+              40
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "600 cm³",
+            "at": [
+              78,
+              84
+            ]
+          },
+          {
+            "line": [
+              [
+                78,
+                48
+              ],
+              [
+                78,
+                34
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "27 °C = 300 K",
+            "at": [
+              78,
+              14
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                134,
+                88
+              ],
+              [
+                184,
+                88
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "warmer",
+            "at": [
+              160,
+              98
+            ],
+            "c": 2
+          },
+          {
+            "circle": [
+              248,
+              88,
+              44
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "? cm³",
+            "at": [
+              248,
+              84
+            ]
+          },
+          {
+            "line": [
+              [
+                248,
+                44
+              ],
+              [
+                248,
+                34
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "77 °C = 350 K",
+            "at": [
+              248,
+              14
+            ],
+            "c": 2
+          },
+          {
+            "text": "the same pressure",
+            "at": [
+              164,
+              138
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A balloon of 600 cubic centimetres at 27 degrees, 300 kelvin, becomes larger at 77 degrees, 350 kelvin. The pressure stays the same.",
+        "w": 360,
+        "h": 174
+      }
+    },
+    {
+      "title": "The lorry tyre",
+      "situation": "At 20 °C the air in the tyre had 900 kPa. At 75 °C its volume is still the same. What is the pressure?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Write the whole equation. The volume stays the same and drops out."
+        },
+        {
+          "kind": "solve",
+          "text": "$P_1/T_1 = P_2/T_2$."
+        },
+        {
+          "kind": "solve",
+          "text": "$T_1 = 293$ K and $T_2 = 348$ K."
+        },
+        {
+          "kind": "solve",
+          "text": "$P_2 = 900 \\times 348/293 = 1069$ kPa."
+        },
+        {
+          "kind": "check",
+          "text": "19% more. So never fill a hot tyre by what the label says for a cold one, and never let air out of it on the way."
+        }
+      ],
+      "answer": "1070 kPa",
+      "commonSlip": "Thinking that nothing can change if no air goes in or out."
+    },
+    {
+      "title": "Back to standard conditions",
+      "situation": "A class has collected 250 cm³ of hydrogen at 27 °C and 95 kPa. What volume would it have at STP, 0 °C and 101.3 kPa?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Pressure and temperature both change: use the whole equation. Change to kelvin first."
+        },
+        {
+          "kind": "solve",
+          "text": "$V_2 = V_1 \\times (P_1/P_2) \\times (T_2/T_1)$."
+        },
+        {
+          "kind": "solve",
+          "text": "$= 250 \\times (95/101.3) \\times (273/300)$."
+        },
+        {
+          "kind": "solve",
+          "text": "$= 250 \\times 0.938 \\times 0.910 = 213$ cm³."
+        },
+        {
+          "kind": "check",
+          "text": "More pressure and a lower temperature: both make it smaller. 213 is less than 250."
+        }
+      ],
+      "answer": "213 cm³",
+      "commonSlip": "Turning one of the two fractions round. Ask for each: does this change make the gas larger or smaller?",
+      "yourTurn": {
+        "after": 1,
+        "problem": {
+          "id": "chem-g9-x14-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "chem.gas-laws",
+          "outcome": "o2",
+          "prompt": "What is 27 °C in kelvin?",
+          "answer": {
+            "value": 300,
+            "unit": "K",
+            "tolerance": 0.003
+          },
+          "check": "27+273",
+          "hints": [
+            "What is 0 °C in kelvin?",
+            "273 K.",
+            "27 steps more.",
+            "300 K."
+          ],
+          "solution": "$27 + 273 = 300$ K."
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "chem-g9-x14-p1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "A gas fills 600 cm³ at 100 kPa. It is pressed together at the same temperature until it has 300 kPa. What is its volume, in cm³?",
+      "answer": {
+        "value": 200,
+        "unit": "cm³",
+        "tolerance": 0.005
+      },
+      "check": "600*100/300",
+      "hints": [
+        "The pressure is three times as large.",
+        "So the volume is a third.",
+        "$600/3$.",
+        "200 cm³."
+      ],
+      "solution": "$600 \\times 100/300 = 200$ cm³.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x14-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "You halve the volume of a gas at the same temperature. What do its particles do?",
+      "options": [
+        {
+          "text": "They hit the walls twice as hard",
+          "feedback": "Their speed hasn't changed, so each hit is as strong as before.",
+          "misconception": "When you squeeze a gas at the same temperature, its particles hit harder."
+        },
+        {
+          "text": "They hit the walls twice as often",
+          "correct": true,
+          "feedback": "Yes: the way from wall to wall is shorter."
+        },
+        {
+          "text": "They get half as large",
+          "feedback": "Particles keep their size."
+        },
+        {
+          "text": "They move twice as fast",
+          "feedback": "Then the temperature would have risen."
+        }
+      ],
+      "hints": [
+        "Has the temperature changed?",
+        "No, so the speed hasn't either.",
+        "What has changed?",
+        "The room. They reach a wall sooner."
+      ],
+      "solution": "They hit twice as often.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x14-p3",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "Dry ice has −78 °C. What is that in kelvin?",
+      "answer": {
+        "value": 195,
+        "unit": "K",
+        "tolerance": 0.003
+      },
+      "check": "-78+273",
+      "hints": [
+        "Kelvin = °C + 273.",
+        "$-78 + 273$.",
+        "That is $273 - 78$.",
+        "195 K."
+      ],
+      "solution": "$-78 + 273 = 195$ K.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x14-p4",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "At what temperature do the particles of a gas have the least energy that is possible?",
+      "options": [
+        {
+          "text": "at 0 °C",
+          "feedback": "There ice melts, and the particles of air still fly at 450 m/s.",
+          "misconception": "At 0 °C the particles of a gas stand still."
+        },
+        {
+          "text": "at −100 °C",
+          "feedback": "It can get much colder than that."
+        },
+        {
+          "text": "at −273 °C",
+          "correct": true,
+          "feedback": "Yes: absolute zero, 0 K."
+        },
+        {
+          "text": "at 273 °C",
+          "feedback": "That is hotter than an oven."
+        }
+      ],
+      "hints": [
+        "What is the lowest temperature called?",
+        "Absolute zero.",
+        "In kelvin it is 0.",
+        "In °C it is −273."
+      ],
+      "solution": "−273 °C, that is 0 K.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x14-p5",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "Neha works out a volume. A gas has 80 cm³ at 150 kPa. What is its volume at 100 kPa? Which line is wrong?",
+      "lines": [
+        "The temperature stays the same.",
+        "So $P_1V_1 = P_2V_2$.",
+        "$V_2 = 80 \\times 100/150$",
+        "$V_2 = 53$ cm³"
+      ],
+      "wrong": 2,
+      "feedback": "It must be $80 \\times 150/100 = 120$ cm³. Less pressure means more volume.",
+      "hints": [
+        "Does the pressure go up or down?",
+        "Down, from 150 to 100.",
+        "So must the volume be more or less than 80?",
+        "More. 53 can't be right: in line 3 the fraction is upside down."
+      ],
+      "solution": "Line 3: the fraction is upside down.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x14-p6",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "A bubble of air leaves a diver's mouth 30 metres down and rises. On its way it gets larger and larger, although no air joins it. Explain why, and say why a diver must never hold her breath on the way up.",
+      "model": "Down there the water presses with four times the pressure of the air at the surface. On the way up the water above the bubble gets less, so the pressure falls. By Boyle's law the volume grows as the pressure falls, and at the surface the bubble is four times as large. The air in the lungs does the same. If the diver holds her breath, it can't get out. It would stretch the lungs until they tear. So she keeps breathing out all the way up.",
+      "rubric": [
+        "Says that the pressure is larger deep down and falls on the way up.",
+        "Uses Boyle's law: less pressure, more volume.",
+        "Says that the air in the lungs expands as well.",
+        "Says that it must be let out."
+      ],
+      "hints": [
+        "What does the water do to the bubble at 30 m?",
+        "It presses it together.",
+        "What happens to this pressure on the way up?",
+        "It falls, so the air takes up more room."
+      ],
+      "solution": "The pressure falls on the way up, so the air expands, in the bubble and in the lungs.",
+      "day": 1
+    },
+    {
+      "id": "chem-g9-x14-p7",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "A steel cylinder holds 10 L of helium at 15,000 kPa. How many balloons of 5.0 L at 105 kPa can be filled with it, if the gas flows until the cylinder itself has only 105 kPa left?",
+      "answer": {
+        "value": 284,
+        "unit": "",
+        "tolerance": 0.01
+      },
+      "check": "(15000*10/105-10)/5",
+      "hints": [
+        "At 105 kPa all the helium would fill $15{,}000 \\times 10/105 = 1429$ L.",
+        "10 L of that stay in the cylinder.",
+        "1419 L are left for the balloons.",
+        "$1419/5.0 = 284$ balloons."
+      ],
+      "solution": "$(15{,}000 \\times 10/105 - 10)/5.0 = 284$.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x14-p8",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "A gas has 200 cm³ at 300 K. It is heated to 450 K at the same pressure. What is its volume, in cm³?",
+      "answer": {
+        "value": 300,
+        "unit": "cm³",
+        "tolerance": 0.005
+      },
+      "check": "200*450/300",
+      "hints": [
+        "How many times 300 K is 450 K?",
+        "1.5 times.",
+        "So the volume is 1.5 times as large.",
+        "300 cm³."
+      ],
+      "solution": "$200 \\times 450/300 = 300$ cm³.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x14-p9",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "A gas is warmed from 10 °C to 20 °C at the same pressure. What happens to its volume?",
+      "options": [
+        {
+          "text": "It doubles",
+          "feedback": "Only in kelvin does twice the number mean twice the volume.",
+          "misconception": "Twice the temperature in °C means twice the volume."
+        },
+        {
+          "text": "It grows by about 4%",
+          "correct": true,
+          "feedback": "Yes: from 283 K to 293 K."
+        },
+        {
+          "text": "It grows by 10%",
+          "feedback": "Ten degrees aren't ten percent. Divide 293 by 283."
+        },
+        {
+          "text": "It stays as it was",
+          "feedback": "At the same pressure a warmer gas needs more room."
+        }
+      ],
+      "hints": [
+        "Change both to kelvin.",
+        "283 K and 293 K.",
+        "$293/283 = 1.035$.",
+        "About 4% more."
+      ],
+      "solution": "$293/283 = 1.035$: about 4% more.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x14-p10",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "A bottle holds air at 27 °C. It is warmed at the same pressure until a fifth more room would be needed. What temperature has it then, in °C?",
+      "answer": {
+        "value": 87,
+        "unit": "°C",
+        "tolerance": 0.01
+      },
+      "check": "300*1.2-273",
+      "hints": [
+        "Start in kelvin: 300 K.",
+        "A fifth more: $300 \\times 1.2 = 360$ K.",
+        "Back to °C: $360 - 273$.",
+        "87 °C."
+      ],
+      "solution": "$300 \\times 1.2 = 360$ K, that is 87 °C.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x14-p11",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.gas-equation",
+      "outcome": "o3",
+      "prompt": "A gas has 400 cm³ at 100 kPa and 27 °C. What is its volume at 200 kPa and 327 °C, in cm³?",
+      "answer": {
+        "value": 400,
+        "unit": "cm³",
+        "tolerance": 0.005
+      },
+      "check": "400*100/200*600/300",
+      "hints": [
+        "Kelvin: 300 and 600.",
+        "Twice the pressure: half the volume, 200 cm³.",
+        "Twice the temperature: twice the volume.",
+        "400 cm³: the two changes cancel."
+      ],
+      "solution": "$400 \\times (100/200) \\times (600/300) = 400$ cm³.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x14-p12",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "chem.gas-equation",
+      "outcome": "o3",
+      "prompt": "Put the steps for a sum with the gas equation in order.",
+      "items": [
+        "Write down P, V and T before and after.",
+        "Change the temperatures to kelvin.",
+        "Cross out what stays the same.",
+        "Put in the numbers and solve for what is asked.",
+        "Check: should it be larger or smaller?"
+      ],
+      "hints": [
+        "What do you need first?",
+        "All the numbers, sorted into before and after.",
+        "What must happen to °C before you calculate?",
+        "It becomes kelvin."
+      ],
+      "solution": "List, kelvin, cross out, solve, check.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x14-p13",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.gas-equation",
+      "outcome": "o3",
+      "prompt": "What does STP mean?",
+      "options": [
+        {
+          "text": "the pressure and temperature of a school lab",
+          "feedback": "A lab is much warmer than 0 °C."
+        },
+        {
+          "text": "0 °C and 101.3 kPa, so that volumes can be compared",
+          "correct": true,
+          "feedback": "Yes: standard temperature and pressure."
+        },
+        {
+          "text": "the state in which a gas becomes a liquid",
+          "feedback": "Most gases are still far from it at STP."
+        },
+        {
+          "text": "0 K and no pressure at all",
+          "feedback": "Nothing can reach that."
+        }
+      ],
+      "hints": [
+        "What do the letters stand for?",
+        "Standard temperature and pressure.",
+        "Which temperature was chosen?",
+        "The melting point of ice: 0 °C."
+      ],
+      "solution": "0 °C and 101.3 kPa.",
+      "day": 2
+    },
+    {
+      "id": "chem-g9-x14-p14",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.gas-equation",
+      "outcome": "o3",
+      "prompt": "A weather balloon holds 4.0 m³ of hydrogen on the ground, at 100 kPa and 27 °C. High up it has 5.0 kPa and −48 °C. What is its volume there, in m³?",
+      "answer": {
+        "value": 60,
+        "unit": "m³",
+        "tolerance": 0.01
+      },
+      "check": "4.0*100/5.0*225/300",
+      "hints": [
+        "Kelvin: 300 and 225.",
+        "Pressure: $100/5.0 = 20$ times as large.",
+        "Temperature: $225/300 = 0.75$.",
+        "$4.0 \\times 20 \\times 0.75 = 60$ m³. That is why it is only half filled at the start."
+      ],
+      "solution": "$4.0 \\times (100/5.0) \\times (225/300) = 60$ m³.",
+      "day": 2,
+      "challenge": true,
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          196
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                14
+              ],
+              [
+                340,
+                14
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "circle": [
+              84,
+              62,
+              20
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                84,
+                42
+              ],
+              [
+                84,
+                16
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "text": "4.0 m³",
+            "at": [
+              84,
+              58
+            ]
+          },
+          {
+            "text": "100 kPa, 27 °C",
+            "at": [
+              84,
+              0
+            ],
+            "c": 2
+          },
+          {
+            "circle": [
+              254,
+              126,
+              50
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "line": [
+              [
+                254,
+                76
+              ],
+              [
+                254,
+                50
+              ]
+            ],
+            "c": 4,
+            "w": 1.6
+          },
+          {
+            "box": [
+              247,
+              40,
+              14,
+              10
+            ],
+            "c": 4,
+            "fill": true
+          },
+          {
+            "text": "? m³",
+            "at": [
+              254,
+              118
+            ],
+            "big": 20
+          },
+          {
+            "text": "5.0 kPa, −48 °C",
+            "at": [
+              254,
+              22
+            ],
+            "c": 2
+          },
+          {
+            "arrow": [
+              [
+                122,
+                80
+              ],
+              [
+                186,
+                112
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          }
+        ],
+        "alt": "A weather balloon on the ground with 4.0 cubic metres at 100 kilopascals and 27 degrees, and high up, much larger, at 5.0 kilopascals and minus 48 degrees.",
+        "w": 360,
+        "h": 216
+      }
+    },
+    {
+      "id": "chem-g9-x14-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "In the model leave 27 °C and set the pressure to 150 kPa. What is the volume, in cm³?",
+      "answer": {
+        "value": 200,
+        "unit": "cm³",
+        "tolerance": 0.01
+      },
+      "check": "100*300/150",
+      "hints": [
+        "Leave the temperature at 27 °C.",
+        "Set the pressure to 150 kPa.",
+        "Read the green number.",
+        "200 cm³."
+      ],
+      "solution": "200 cm³.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-x14-p16",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.gas-equation",
+      "outcome": "o3",
+      "prompt": "Start with 27 °C and 100 kPa. Then set 327 °C **and** 200 kPa. What does the volume do?",
+      "options": [
+        {
+          "text": "It becomes four times as large",
+          "feedback": "More pressure makes it smaller, not larger."
+        },
+        {
+          "text": "It is 300 cm³, as at the start",
+          "correct": true,
+          "feedback": "Yes: twice the kelvin and twice the pressure cancel."
+        },
+        {
+          "text": "It falls to a quarter",
+          "feedback": "The heat makes it larger again."
+        },
+        {
+          "text": "It doubles to 600 cm³",
+          "feedback": "That is the temperature alone. The pressure halves it again."
+        }
+      ],
+      "hints": [
+        "At the start: 300 cm³.",
+        "327 °C alone: 600 cm³.",
+        "Then 200 kPa: half of that.",
+        "300 cm³."
+      ],
+      "solution": "Twice and half: the same 300 cm³.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "chem-g9-x14-p17",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o4",
+      "prompt": "A fixed amount of gas is pressed together at one temperature. Which graph shows its volume against the pressure?",
+      "axes": "volume (up) against pressure (across)",
+      "shapes": [
+        "falling-curve",
+        "falling-line",
+        "rising-line",
+        "flat"
+      ],
+      "answer": "falling-curve",
+      "feedback": "Yes: half the volume at twice the pressure, but never zero.",
+      "shapeFeedback": {
+        "falling-line": "Then the volume would be zero at some pressure. Can that be?",
+        "rising-line": "Press on a syringe: does the gas get larger?",
+        "flat": "Then you couldn't press it together at all."
+      },
+      "hints": [
+        "100 kPa: 300 cm³. 200 kPa: 150 cm³.",
+        "300 kPa: 100 cm³.",
+        "The first step takes away 150, the second only 50.",
+        "So it falls steeply and then flattens."
+      ],
+      "solution": "A falling curve that flattens.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x14-p18",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o4",
+      "prompt": "Now a gas is heated at one pressure. Which graph shows its volume against the temperature in **kelvin**?",
+      "axes": "volume (up) against temperature in kelvin (across)",
+      "shapes": [
+        "through-origin",
+        "falling-curve",
+        "rising-curve-down",
+        "flat"
+      ],
+      "answer": "through-origin",
+      "feedback": "Yes: V ÷ T stays the same, so the line starts at 0 K.",
+      "shapeFeedback": {
+        "falling-curve": "Does a gas shrink when it gets warm?",
+        "rising-curve-down": "From 300 to 600 K it doubles, and from 600 to 1200 K again. Does it bend?",
+        "flat": "Then a balloon wouldn't grow over hot water."
+      },
+      "hints": [
+        "What is V ÷ T?",
+        "Always the same.",
+        "What does such a graph look like?",
+        "A straight line through the origin."
+      ],
+      "solution": "A straight line through the origin.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x14-p19",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o4",
+      "prompt": "On a graph of volume against temperature in °C the line is drawn on to the left until the volume is zero. Where does it end, and does a real gas get there?",
+      "options": [
+        {
+          "text": "At 0 °C, and every gas gets there",
+          "feedback": "At 0 °C a gas has a good volume."
+        },
+        {
+          "text": "At −273 °C, but real gases turn liquid before",
+          "correct": true,
+          "feedback": "Yes: its particles have a size of their own."
+        },
+        {
+          "text": "At −100 °C, and only hydrogen gets there",
+          "feedback": "The line goes much farther."
+        },
+        {
+          "text": "Nowhere: the line runs on for ever",
+          "feedback": "A volume below zero makes no sense."
+        }
+      ],
+      "hints": [
+        "What do we call this temperature?",
+        "Absolute zero.",
+        "Can the particles vanish?",
+        "No: they come together, and the gas becomes liquid first."
+      ],
+      "solution": "At −273 °C. Real gases turn liquid before.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x14-p20",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "A room of 50 m³ is warmed from 10 °C to 25 °C. The pressure stays the same, because the windows aren't tight. Estimate how many cubic metres of air leave the room.",
+      "answer": {
+        "value": 2.65,
+        "unit": "m³",
+        "factor": 1.4
+      },
+      "hints": [
+        "Kelvin: 283 and 298.",
+        "The air would need $50 \\times 298/283$.",
+        "$= 52.7$ m³.",
+        "Nearly 3 m³ go out through the gaps."
+      ],
+      "solution": "$50 \\times 298/283 - 50 = 2.7$ m³.",
+      "day": 3
+    },
+    {
+      "id": "chem-g9-x14-p21",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "Set 100 kPa. At what temperature, in °C, does the gas have a **third** of the volume that it has at 27 °C?",
+      "answer": {
+        "value": -173,
+        "unit": "°C",
+        "tolerance": 0.01
+      },
+      "check": "300/3-273",
+      "hints": [
+        "At 27 °C: 300 cm³. A third is 100 cm³.",
+        "Move the temperature down until you get there.",
+        "A third of 300 K is 100 K.",
+        "$100 - 273 = -173$ °C."
+      ],
+      "solution": "A third of 300 K is 100 K, that is −173 °C.",
+      "day": 3,
+      "usesModel": true,
+      "challenge": true
+    },
+    {
+      "id": "chem-g9-x14-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o4",
+      "prompt": "Use your own table. Plot the volume against the temperature. By how many millilitres does the air grow for each degree?",
+      "answer": {
+        "value": 0.1067,
+        "unit": "mL/°C",
+        "tolerance": 0.12,
+        "fromData": {
+          "fn": "slope",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Draw the best straight line through your points.",
+        "Take two points far apart on the line.",
+        "Divide the rise by the run.",
+        "The gradient is {value} mL for each degree."
+      ],
+      "solution": "{value} mL for each degree.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x14-p23",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.gas-laws",
+      "outcome": "o4",
+      "prompt": "In a class the best line goes through 28.0 mL at 0 °C, and its gradient is 0.104 mL for each degree. At what temperature would the volume be zero, in °C?",
+      "answer": {
+        "value": -269,
+        "unit": "°C",
+        "tolerance": 0.015
+      },
+      "check": "-28.0/0.104",
+      "hints": [
+        "The line starts at 28.0 mL.",
+        "For each degree colder 0.104 mL go away.",
+        "$28.0/0.104 = 269$ degrees.",
+        "So at −269 °C: only 4 degrees off the true value, with a syringe!"
+      ],
+      "solution": "$-28.0/0.104 = -269$ °C.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "chem-g9-x14-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "Someone pushes the plunger a little while he reads it. What does that do to his volumes?",
+      "options": [
+        {
+          "text": "They come out too large",
+          "feedback": "Pushing makes the gas smaller."
+        },
+        {
+          "text": "They come out too small, because the pressure is higher",
+          "correct": true,
+          "feedback": "Yes: then Charles' law doesn't hold, for the pressure must stay the same."
+        },
+        {
+          "text": "Nothing, because the temperature is the same",
+          "feedback": "Temperature isn't all. Pressure counts, too."
+        },
+        {
+          "text": "They come out too small, because air leaks into the water",
+          "feedback": "The tip is closed. It is the pressure."
+        }
+      ],
+      "hints": [
+        "What happens to a gas when you push?",
+        "It gets smaller.",
+        "Which law is that?",
+        "Boyle's. So hold the syringe without pushing."
+      ],
+      "solution": "More pressure, smaller volume.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x14-p25",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o4",
+      "prompt": "The graph shows a gas at one temperature. What is pressure × volume for it, in kPa × cm³?",
+      "answer": {
+        "value": 12000,
+        "unit": "",
+        "tolerance": 0.06
+      },
+      "check": "100*120",
+      "hints": [
+        "Take a point that you can read well.",
+        "At 100 kPa the volume is 120 cm³.",
+        "$100 \\times 120$.",
+        "12,000. Try 200 kPa: 60 cm³ gives the same."
+      ],
+      "solution": "$100 \\times 120 = 12{,}000$.",
+      "day": 4,
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 300,
+          "label": "pressure (kPa)",
+          "step": 50
+        },
+        "y": {
+          "min": 0,
+          "max": 250,
+          "label": "volume (cm³)",
+          "step": 50
+        },
+        "items": [
+          {
+            "curve": "12000/x",
+            "c": 1,
+            "w": 3,
+            "from": 50,
+            "to": 300
+          },
+          {
+            "points": [
+              [
+                100,
+                120
+              ],
+              [
+                200,
+                60
+              ]
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Volume against pressure: a falling curve through 120 cubic centimetres at 100 kilopascals and 60 at 200.",
+        "w": 350,
+        "h": 210
+      }
+    },
+    {
+      "id": "chem-g9-x14-p26",
+      "type": "multi",
+      "prompt": "The air in a lorry tyre has 850 kPa at 17 °C. On the highway it reaches 62 °C. The volume of the tyre hardly changes.",
+      "day": 4,
+      "parts": [
+        {
+          "id": "chem-g9-x14-p26a",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "chem.gas-equation",
+          "outcome": "o3",
+          "prompt": "What is the pressure then, in kPa?",
+          "answer": {
+            "value": 982,
+            "unit": "kPa",
+            "tolerance": 0.01
+          },
+          "check": "850*335/290",
+          "hints": [
+            "Kelvin: 290 and 335.",
+            "The volume drops out: $P_1/T_1 = P_2/T_2$.",
+            "$850 \\times 335/290$.",
+            "982 kPa."
+          ],
+          "solution": "$850 \\times 335/290 = 982$ kPa."
+        },
+        {
+          "id": "chem-g9-x14-p26b",
+          "type": "choice",
+          "difficulty": 1,
+          "topic": "chem.gas-laws",
+          "outcome": "o1",
+          "prompt": "The driver wants to let some air out until the gauge shows 850 kPa again. What happens in the cool night?",
+          "options": [
+            {
+              "text": "The pressure stays at 850 kPa",
+              "feedback": "The air cools, and its particles get slower."
+            },
+            {
+              "text": "It falls far below 850 kPa",
+              "correct": true,
+              "feedback": "Yes: there are fewer particles in it now."
+            },
+            {
+              "text": "It rises above 850 kPa",
+              "feedback": "In the cold it falls."
+            },
+            {
+              "text": "The air in it becomes a liquid",
+              "feedback": "Not at 17 °C."
+            }
+          ],
+          "hints": [
+            "What has he let out?",
+            "Particles.",
+            "And in the night they get slower, too.",
+            "So the pressure is lower than in the morning before."
+          ],
+          "solution": "It falls below 850 kPa, and the tyre is too soft."
+        }
+      ]
+    },
+    {
+      "id": "chem-g9-x14-p27",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "A hot-air balloon is open at the bottom, so the pressure inside is the same as outside. Explain with Charles' law and with particles why it rises when the burner is lit, although the air in it is ordinary air.",
+      "model": "The burner heats the air. Its particles get faster and need more room at the same pressure, as Charles' law says. But the balloon is already full, so a part of the air flows out at the bottom. In the same volume there are now fewer particles, and so less mass. The air inside is lighter than the same volume of the cooler air outside. The outside air pushes the balloon up, as water pushes up a cork. When the air cools, new air flows in, and the balloon sinks.",
+      "rubric": [
+        "Says that hot air needs more room at the same pressure.",
+        "Says that some air flows out at the bottom.",
+        "Says that the air inside is lighter than the same volume outside.",
+        "Says that the air outside therefore pushes the balloon up."
+      ],
+      "hints": [
+        "What does Charles' law say about hot air?",
+        "It takes up more room.",
+        "Where does it go, if the balloon is full?",
+        "Out at the bottom. So less air is left inside."
+      ],
+      "solution": "Some of the heated air flows out, and what is left is lighter than the air outside.",
+      "day": 4
+    },
+    {
+      "id": "chem-g9-x14-p28",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "chem.gas-equation",
+      "outcome": "o3",
+      "prompt": "Over water a class has collected 180 cm³ of gas at 27 °C and a total pressure of 98.6 kPa. In it is water vapour with 3.6 kPa. What volume would the dry gas alone have at 0 °C and 100 kPa, in cm³?",
+      "answer": {
+        "value": 156,
+        "unit": "cm³",
+        "tolerance": 0.01
+      },
+      "check": "180*(98.6-3.6)/100*273/300",
+      "hints": [
+        "The gas itself has $98.6 - 3.6 = 95.0$ kPa.",
+        "Pressure: $95.0/100 = 0.95$.",
+        "Temperature: $273/300 = 0.91$.",
+        "$180 \\times 0.95 \\times 0.91 = 156$ cm³."
+      ],
+      "solution": "$180 \\times 0.95 \\times 0.91 = 156$ cm³.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "chem-g9-x14-e1",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "A gas has 90 cm³ at 200 kPa. What is its volume at 100 kPa and the same temperature, in cm³?",
+      "answer": {
+        "value": 180,
+        "unit": "cm³",
+        "tolerance": 0.005
+      },
+      "check": "90*200/100",
+      "hints": [
+        "The pressure is halved.",
+        "So the volume doubles.",
+        "$2 \\times 90$.",
+        "180 cm³."
+      ],
+      "solution": "$90 \\times 200/100 = 180$ cm³."
+    },
+    {
+      "id": "chem-g9-x14-e2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "chem.gas-laws",
+      "outcome": "o2",
+      "prompt": "At which temperature does a gas have **twice** the volume that it has at 0 °C, at the same pressure?",
+      "options": [
+        {
+          "text": "at 2 °C",
+          "feedback": "That is hardly warmer.",
+          "misconception": "Twice the temperature in °C means twice the volume."
+        },
+        {
+          "text": "at 100 °C",
+          "feedback": "That is 373 K: only a third more."
+        },
+        {
+          "text": "at 273 °C",
+          "correct": true,
+          "feedback": "Yes: 546 K is twice 273 K."
+        },
+        {
+          "text": "at 546 °C",
+          "feedback": "That is 819 K: three times the volume."
+        }
+      ],
+      "hints": [
+        "0 °C in kelvin?",
+        "273 K.",
+        "Twice that?",
+        "546 K, and that is 273 °C."
+      ],
+      "solution": "At 546 K, that is 273 °C.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          340,
+          112
+        ],
+        "items": [
+          {
+            "line": [
+              [
+                20,
+                56
+              ],
+              [
+                326,
+                56
+              ]
+            ],
+            "c": 4,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                24,
+                48
+              ],
+              [
+                24,
+                64
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "text": "−273 °C",
+            "at": [
+              34,
+              74
+            ],
+            "c": 2
+          },
+          {
+            "text": "0 K",
+            "at": [
+              24,
+              30
+            ],
+            "c": 2
+          },
+          {
+            "line": [
+              [
+                170,
+                48
+              ],
+              [
+                170,
+                64
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "text": "0 °C",
+            "at": [
+              170,
+              74
+            ],
+            "c": 1
+          },
+          {
+            "text": "273 K",
+            "at": [
+              170,
+              30
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                316,
+                48
+              ],
+              [
+                316,
+                64
+              ]
+            ],
+            "c": 4,
+            "w": 2.6
+          },
+          {
+            "text": "? °C",
+            "at": [
+              302,
+              74
+            ],
+            "c": 3
+          },
+          {
+            "text": "546 K",
+            "at": [
+              306,
+              30
+            ],
+            "c": 3
+          },
+          {
+            "text": "once",
+            "at": [
+              97,
+              90
+            ],
+            "c": 4
+          },
+          {
+            "text": "twice",
+            "at": [
+              243,
+              90
+            ],
+            "c": 4
+          }
+        ],
+        "alt": "A temperature scale: minus 273 degrees is 0 kelvin, 0 degrees is 273 kelvin. Which temperature in degrees is 546 kelvin, twice as much?",
+        "w": 360,
+        "h": 132
+      }
+    },
+    {
+      "id": "chem-g9-x14-e3",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "chem.gas-equation",
+      "outcome": "o3",
+      "prompt": "A gas has 300 cm³ at 300 K and 100 kPa. What is its volume at 400 K and 80 kPa, in cm³?",
+      "answer": {
+        "value": 500,
+        "unit": "cm³",
+        "tolerance": 0.005
+      },
+      "check": "300*100/80*400/300",
+      "hints": [
+        "Pressure: $100/80 = 1.25$.",
+        "Temperature: $400/300 = 4/3$.",
+        "$300 \\times 1.25 \\times 4/3$.",
+        "500 cm³."
+      ],
+      "solution": "$300 \\times (100/80) \\times (400/300) = 500$ cm³."
+    },
+    {
+      "id": "chem-g9-x14-e4",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o4",
+      "prompt": "A graph shows the volume of a gas against the temperature in °C. It is a straight line. Where does it cross the temperature axis?",
+      "options": [
+        {
+          "text": "at 0 °C",
+          "feedback": "At 0 °C the gas still has a volume."
+        },
+        {
+          "text": "at 100 °C",
+          "feedback": "There it is even larger."
+        },
+        {
+          "text": "at −273 °C",
+          "correct": true,
+          "feedback": "Yes: absolute zero."
+        },
+        {
+          "text": "nowhere",
+          "feedback": "Draw it on to the left."
+        }
+      ],
+      "hints": [
+        "Where would the volume be zero?",
+        "At absolute zero.",
+        "What is that in °C?",
+        "−273."
+      ],
+      "solution": "At −273 °C."
+    },
+    {
+      "id": "chem-g9-x14-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "chem.gas-laws",
+      "outcome": "o1",
+      "prompt": "Explain in two or three sentences with particles why the air in a bicycle pump pushes back harder when you press it together slowly.",
+      "model": "The same number of particles has less room. They have to go a shorter way from wall to wall, so they hit the plunger more often in each second. Each hit is as strong as before, but there are more of them, so the pressure is higher.",
+      "rubric": [
+        "Says that the particles have less room.",
+        "Says that they hit the plunger more often.",
+        "Says that more hits mean more pressure."
+      ],
+      "hints": [
+        "Are there more particles?",
+        "No, the same number in less room.",
+        "What does that do to the number of hits?",
+        "It grows."
+      ],
+      "solution": "Less room, more hits in each second, more pressure."
+    }
+  ],
+  "prediction": {
+    "control": "temp",
+    "setup": "Under the piston are 300 cm³ of gas at **27 °C**. Now cool it to **−173 °C**. The pressure stays at 100 kPa.",
+    "explain": "It falls from 300 to 100 cm³. In kelvin the temperature has gone from 300 K to 100 K, to a third, and so has the volume. The gas doesn't shrink to nothing, because even at −173 °C its particles are still 100 degrees above absolute zero.",
+    "look": "On the left a fixed amount of gas pushes up a piston with weights on it. The graph on the right shows the volume. With the last slider you change what it is drawn against.",
+    "question": "Go from **27 °C** to **−173 °C**. What happens to the volume?",
+    "caption": "A fixed amount of gas under a piston that can move.",
+    "from": 27,
+    "to": -173,
+    "set": {
+      "press": 100,
+      "show": 0
+    }
+  },
+  "investigation": {
+    "question": "How much does air grow when it gets warm?",
+    "independent": "The temperature of the water: 5, 20, 35, 50 and 65 °C",
+    "dependent": "The volume of the air in a closed syringe, in millilitres",
+    "controlled": [
+      "The same air: the tip stays closed from beginning to end",
+      "The same pressure: nobody pushes or pulls the plunger",
+      "Three minutes in the water before each reading"
+    ],
+    "method": [
+      "Take a plastic syringe of 50 mL without a needle. Wet the plunger's edge with a drop of cooking oil, so that it slides easily.",
+      "Pull it to 30 mL in a room at 20 °C, and close the tip tightly with a cap or with glue that has set.",
+      "Hold the closed syringe under ice water for three minutes. Push the plunger in a little and let it go, so that it finds its place. Read the volume.",
+      "Do the same in water of 20, 35, 50 and 65 °C, mixed from cold and hot water.",
+      "Draw the volume against the temperature, on paper that reaches down to −300 °C on the left."
+    ],
+    "safety": "Water of 65 °C scalds: let an adult pour it, and hold the syringe with tongs or a kitchen glove. Never heat a closed syringe over a flame, and never use one with a needle.",
+    "columns": [
+      {
+        "name": "Temperature",
+        "unit": "°C"
+      },
+      {
+        "name": "Volume",
+        "unit": "mL"
+      }
+    ],
+    "analysis": "Do your points lie on a straight line? Draw it on to the left, until the volume is zero. At what temperature is that? How far is it from −273 °C? A tiny change of the slope moves this point by many degrees. What does that tell you about drawing a line far beyond your readings?",
+    "sample": [
+      [
+        5,
+        28.5
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        35,
+        31.5
+      ],
+      [
+        50,
+        33
+      ],
+      [
+        65,
+        35
+      ]
+    ],
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        184
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              30,
+              78
+            ],
+            [
+              44,
+              18
+            ],
+            [
+              250,
+              18
+            ],
+            [
+              264,
+              78
+            ]
+          ],
+          "color": "#d3e9f8"
+        },
+        {
+          "line": [
+            [
+              24,
+              100
+            ],
+            [
+              42,
+              16
+            ],
+            [
+              252,
+              16
+            ],
+            [
+              270,
+              100
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "swatch": [
+            62,
+            35,
+            74,
+            26
+          ],
+          "color": "#eef4fb"
+        },
+        {
+          "line": [
+            [
+              52,
+              48
+            ],
+            [
+              62,
+              48
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              190,
+              34
+            ],
+            [
+              62,
+              34
+            ],
+            [
+              62,
+              62
+            ],
+            [
+              190,
+              62
+            ]
+          ],
+          "c": 4,
+          "w": 2.6
+        },
+        {
+          "box": [
+            136,
+            35,
+            7,
+            26
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              143,
+              48
+            ],
+            [
+              198,
+              48
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "line": [
+            [
+              198,
+              36
+            ],
+            [
+              198,
+              60
+            ]
+          ],
+          "c": 4,
+          "w": 5
+        },
+        {
+          "dot": [
+            98.2009484356895,
+            53.2011711524392
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            83.45116254751338,
+            43.68886714952532
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            74.6114563348965,
+            55.12050748447655
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            72.25071450952964,
+            46.58041432948448
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            72.66049041970109,
+            41.50328027080104
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            102.49759711011575,
+            42.24200153561833
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            128.71706478277702,
+            52.930968358326936
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            118.6743211975845,
+            39.75608879423817
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            128.94905742535775,
+            50.616083915498166
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            95.21014302707044,
+            48.960530140706396
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            84.38526069748332,
+            53.16582540190029
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "dot": [
+            103.69120060189744,
+            52.0040410405345
+          ],
+          "c": 1,
+          "r": 2.6
+        },
+        {
+          "icon": "thermometer",
+          "at": [
+            238,
+            34
+          ],
+          "w": 24,
+          "c": 1
+        },
+        {
+          "text": "tip closed",
+          "at": [
+            60,
+            112
+          ],
+          "c": 2
+        },
+        {
+          "arrow": [
+            [
+              56,
+              106
+            ],
+            [
+              54,
+              58
+            ]
+          ],
+          "c": 2,
+          "w": 2.2
+        },
+        {
+          "text": "nobody pushes",
+          "at": [
+            166,
+            112
+          ],
+          "c": 4
+        },
+        {
+          "text": "5, 20, 35, 50 and 65 °C",
+          "at": [
+            150,
+            164
+          ],
+          "c": 1
+        },
+        {
+          "text": "three minutes each",
+          "at": [
+            150,
+            146
+          ],
+          "c": 1
+        },
+        {
+          "text": "read the volume",
+          "at": [
+            150,
+            0
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "A closed syringe with air lies in a bowl of water with a thermometer. The water has 5, 20, 35, 50 and 65 degrees, one after the other. The volume is read after three minutes.",
+      "w": 360,
+      "h": 204
+    }
+  },
+  "vocabulary": [
+    [
+      "Boyle’s law",
+      "At one temperature: pressure × volume stays the same."
+    ],
+    [
+      "Charles’ law",
+      "At one pressure: volume ÷ temperature in kelvin stays the same."
+    ],
+    [
+      "Kelvin",
+      "The temperature counted from absolute zero: °C + 273."
+    ],
+    [
+      "Absolute zero",
+      "0 K = −273 °C, the lowest temperature there is."
+    ],
+    [
+      "Gas equation",
+      "P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂, for a fixed amount of gas."
+    ],
+    [
+      "STP",
+      "Standard temperature and pressure: 0 °C and 101.3 kPa."
+    ],
+    [
+      "Kilopascal",
+      "A unit of pressure. The air at sea level has about 100 kPa."
+    ],
+    [
+      "Extrapolate",
+      "To draw a line on beyond the readings."
+    ]
+  ],
+  "judge": {
+    "situation": "A closed gas cylinder stands in the shade at 25 °C. In the sun it reaches 50 °C.",
+    "a": "Pranav: “The temperature has doubled, so the pressure has doubled, too.”",
+    "b": "Zara: “The pressure has gone up by less than a tenth.”",
+    "better": "b",
+    "why": "Zara is right. Change to kelvin: from 298 K to 323 K. $323/298 = 1.08$, so the pressure is 8% higher. The Celsius scale puts its zero at the melting point of ice, and a gas knows nothing about ice. Only a scale that starts at absolute zero lets you say “twice as hot”.",
+    "misconception": "Twice the temperature in °C means twice the volume."
+  },
+  "puzzle": {
+    "question": "In November 1783 two men rose into the air over Paris, the first people ever to fly. Over them hung a bag of cloth and paper, 1700 cubic metres large, and below it a fire of straw. The builders, the brothers Montgolfier, believed that the smoke did it, and burnt old shoes and wet straw to make it as thick as they could. What really lifts such a balloon? Work it out: how many kilograms can 1700 m³ of air at 80 °C carry, if the air outside has 10 °C? Air at 10 °C weighs 1.25 kg for each cubic metre.",
+    "approach": "The smoke does nothing, it is even heavier than air. It is the heat. In kelvin the air goes from 283 to 353. At the same pressure each kilogram of it now needs $353/283 = 1.25$ times the room. So a cubic metre weighs only $1.25/1.25 = 1.00$ kg. The balloon holds $1700 \\times 1.00 = 1700$ kg of hot air. The cool air that it pushes aside weighs $1700 \\times 1.25 = 2125$ kg. The difference, about 425 kg, is what it can carry: the bag, the basket, the fire and two brave men. Only a few years later Jacques Charles, whose law you have just used, flew with hydrogen. A balloon with hydrogen can be many times smaller, but nobody should light a fire below it.",
+    "figure": {
+      "type": "diagram",
+      "view": [
+        0,
+        0,
+        340,
+        196
+      ],
+      "items": [
+        {
+          "line": [
+            [
+              0,
+              14
+            ],
+            [
+              340,
+              14
+            ]
+          ],
+          "c": 4,
+          "w": 3
+        },
+        {
+          "area": [
+            [
+              96,
+              60
+            ],
+            [
+              58,
+              100
+            ],
+            [
+              52,
+              140
+            ],
+            [
+              80,
+              178
+            ],
+            [
+              116,
+              184
+            ],
+            [
+              152,
+              178
+            ],
+            [
+              180,
+              140
+            ],
+            [
+              174,
+              100
+            ],
+            [
+              136,
+              60
+            ]
+          ],
+          "color": "#f3d9a4"
+        },
+        {
+          "line": [
+            [
+              96,
+              60
+            ],
+            [
+              58,
+              100
+            ],
+            [
+              52,
+              140
+            ],
+            [
+              80,
+              178
+            ],
+            [
+              116,
+              184
+            ],
+            [
+              152,
+              178
+            ],
+            [
+              180,
+              140
+            ],
+            [
+              174,
+              100
+            ],
+            [
+              136,
+              60
+            ]
+          ],
+          "c": 2,
+          "w": 2.6
+        },
+        {
+          "text": "1700 m³",
+          "at": [
+            116,
+            136
+          ]
+        },
+        {
+          "text": "80 °C",
+          "at": [
+            116,
+            116
+          ],
+          "c": 2
+        },
+        {
+          "icon": "flame",
+          "at": [
+            116,
+            40
+          ],
+          "w": 20,
+          "c": 2
+        },
+        {
+          "box": [
+            94,
+            22,
+            44,
+            14
+          ],
+          "c": 4,
+          "fill": true
+        },
+        {
+          "line": [
+            [
+              96,
+              60
+            ],
+            [
+              96,
+              36
+            ]
+          ],
+          "c": 4,
+          "w": 1.6
+        },
+        {
+          "line": [
+            [
+              136,
+              60
+            ],
+            [
+              136,
+              36
+            ]
+          ],
+          "c": 4,
+          "w": 1.6
+        },
+        {
+          "text": "Paris, 1783",
+          "at": [
+            256,
+            166
+          ],
+          "c": 4
+        },
+        {
+          "text": "outside: 10 °C,",
+          "at": [
+            256,
+            134
+          ],
+          "c": 1
+        },
+        {
+          "text": "1.25 kg in each m³",
+          "at": [
+            256,
+            116
+          ],
+          "c": 1
+        },
+        {
+          "text": "smoke, or heat?",
+          "at": [
+            256,
+            82
+          ],
+          "c": 2
+        },
+        {
+          "text": "How much can it carry?",
+          "at": [
+            256,
+            44
+          ],
+          "c": 3
+        }
+      ],
+      "alt": "The first balloon with people on board, Paris 1783: 1700 cubic metres of air at 80 degrees over a fire of straw. Outside it is 10 degrees, and a cubic metre of air weighs 1.25 kilograms. How much can it carry?",
+      "w": 360,
+      "h": 216
+    }
+  },
+  "focus": "the gas laws",
+  "talk": {
+    "ask": "Why should we check the tyres in the morning, and not after a long drive?",
+    "listen": "On the road the air in them gets hot. Its particles are faster and push harder, so the gauge shows too much. The number on the label is meant for cold tyres."
+  },
+  "toolkit": {
+    "skill": "Graphs and gradients",
+    "text": "Your readings go from 5 to 65 °C, but the question is about −273 °C. To get there you **extrapolate**: you draw the line far beyond your points. That is allowed if you have a good reason to think that it goes on straight. But be careful. A tiny error in the gradient grows with the distance. If your line is only 3% too steep, you miss absolute zero by about 8 degrees. So use a long ruler and a sharp pencil, take readings as far apart as you can, and say how sure you are."
+  }
+}
