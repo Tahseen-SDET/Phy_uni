@@ -8,7 +8,7 @@ import { subject, yearName } from '../core/subjects.js';
 import { problemList, renderProblem, setDataProvider, tableHtml } from '../engine/problems.js';
 import { exitResult, topicMastery } from '../engine/mastery.js';
 import { predictionCard, predictionLocked, predictionTested, classKey, predictionInfo } from './predictLab.js';
-import { outputFor } from '../engine/predict.js';
+import { outputFor } from '../engine/predictcore.js';
 import { dayStages, finishCheck, words, MIN_IDEA_WORDS, MIN_REFLECTION_WORDS, DAY_PRACTICE, dayProblems, dayChallenges, hasDays } from '../engine/dayplan.js';
 import { figureHtml, exploreBlock } from './figures.js';
 import { speakable } from '../engine/speech.js';

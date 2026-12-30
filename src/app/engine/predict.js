@@ -1,7 +1,9 @@
 // Locked-in predictions for the 113 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
+// They are loaded after start-up, with src/late; predictcore.js holds what the page needs before that.
 
+import { MODELS, OUTPUTS } from './predictcore.js';
 import { percent, beam, canHold, dissolved, crystals, turned, closest, beyond, cameBack, charge } from './chem.js';
 import { trueOf, reading, misread, farthest, patches, rfs, headT, purity, lastOut, gapOf, apart } from './chem2.js';
 import { spotAt, raySpeed, massNumber, netCharge, zValency, zOuter, jumpNm, jumpE, seenLines, averageMass } from './chem3.js';
@@ -40,7 +42,7 @@ const lit = p => 340 * p.sun / 100 * (1 - p.reflect / 100) / (1 - p.trap / 200);
 // The top of an orbit that starts 200 km up, moving sideways at v km/s; no limit once it escapes.
 const cannonTop = v => { const GM = 398600, R = 6371, r = R + 200, e = v * v / 2 - GM / r; return e >= 0 ? Infinity : Math.max(r, -GM / e - r) - R; };
 
-export const MODELS = {
+Object.assign(MODELS, {
   // Chemistry (chem.js): a substance stirred into water, lit by a torch.
   solution: { control: 'solute', output: 'Concentration by mass', unit: '%', f: percent },
   crystals: { control: 'temp', output: 'Mass of the crystals', unit: 'g', f: crystals },
@@ -175,12 +177,12 @@ export const MODELS = {
   chaos: { control: 'delta', output: 'Steps until the two runs visibly separate', unit: 'steps', f: p => { let a = 0.3, b = 0.3 + p.delta; for (let n = 1; n <= 500; n++) { a = p.r * a * (1 - a); b = p.r * b * (1 - b); if (Math.abs(a - b) > 0.1) return n; } return 500; } },
   phase: { control: 'temp', output: 'Magnetisation (alignment of spins)', unit: '', f: p => { let m = 0.5; for (let i = 0; i < 400; i++) m = Math.tanh((m + 0.05 * p.field) / p.temp); return Math.abs(m); } },
   diffusion: { control: 'diff', output: 'Spread of particles after a fixed time', unit: 'relative', f: p => sqrt(p.diff) }
-};
+});
 
 // Other quantities a week can ask about with the same animation (pack field prediction.output).
 // Names are written to follow "what happens to the …".
 const O = (name, unit, f) => ({ name, unit, f });
-export const OUTPUTS = {
+Object.assign(OUTPUTS, {
   solution: { beam: O('light that the pieces throw to the side', 'relative', beam), total: O('mass of the whole mixture', 'g', p => p.solute + p.water), ratio: O('substance for every 100 g of water', 'g', p => 100 * p.solute / p.water) },
   crystals: { hold: O('most that the water can hold', 'g', canHold), dissolved: O('mass that is dissolved', 'g', dissolved), percent: O('concentration of the solution', '%', p => 100 * dissolved(p) / (100 + dissolved(p))) },
   instruments: { real: O('true amount', '', trueOf), error: O('error of the reading', '', misread) },
@@ -329,40 +331,6 @@ export const OUTPUTS = {
   planets: { year: O('time for one orbit', 'years', p => orbitYears(p.r)) },
   redshift: { line: O('wavelength of the 656 nm line when it arrives', 'nm', p => shifted(p, 656)), age: O('age of the Universe from 1 ÷ H₀', 'billion years', p => hubbleAge(p.hubble)) },
   circuit: { power: O('power transferred in the resistor', 'W', p => p.closed ? p.voltage * p.voltage / p.resistance : 0) }
-};
-const lcFirst = s => s.charAt(0).toLowerCase() + s.slice(1);
-// The quantity a prediction is about: a named extra output, or the model's main one.
-export function outputFor(sim, id) {
-  const m = MODELS[sim]; if (!m) return null;
-  if (id && OUTPUTS[sim] && OUTPUTS[sim][id]) return { id, ...OUTPUTS[sim][id] };
-  return { id: null, name: lcFirst(m.output), unit: m.unit, f: m.f };
-}
+});
 
-export const CHOICES = [['up', 'It increases'], ['down', 'It decreases'], ['same', 'It stays the same']];
-
-// Read the animation's current control values through the legacy param() helper and SIM_CONTROLS defaults.
-export function params(sim) {
-  const rows = (typeof SIM_CONTROLS !== 'undefined' && SIM_CONTROLS[sim]) || [];
-  const out = {};
-  for (const r of rows) out[r[0]] = typeof param === 'function' ? Number(param(sim, r[0])) : r[4];
-  return out;
-}
-// A slider's value as the learner reads it: "20 g", or the name of its stop ("500 nm: milk fat").
-export const sayValue = (row, v, fmt = String) => row && row[7] === 'steps' ? row[8][v] : fmt(v) + (row && row[6] || '');
-export function controlRow(sim, id) {
-  const rows = (typeof SIM_CONTROLS !== 'undefined' && SIM_CONTROLS[sim]) || [];
-  return rows.find(r => r[0] === id) || rows[0];
-}
-export function measure(sim, overrides = {}, outputId = null) {
-  const o = outputFor(sim, outputId); if (!o) return null;
-  return o.f({ ...params(sim), ...overrides });
-}
-// The direction the result actually moves when the control goes from a to b (others as they are now).
-export function actualDirection(sim, control, a, b, outputId = null) {
-  const o = outputFor(sim, outputId); if (!o) return null;
-  // A prediction is about one slider: a switch flipped since then (the string cut, say) is put back for the comparison.
-  const base = params(sim); for (const r of SIM_CONTROLS[sim] || []) if (r[7] === 'switch' && r[0] !== control) base[r[0]] = r[4];
-  const ya = o.f({ ...base, [control]: a }), yb = o.f({ ...base, [control]: b });
-  const tol = Math.max(1e-9, Math.abs(ya) * 0.01);
-  return { from: ya, to: yb, dir: Math.abs(yb - ya) <= tol ? 'same' : yb > ya ? 'up' : 'down' };
-}
+export * from './predictcore.js';

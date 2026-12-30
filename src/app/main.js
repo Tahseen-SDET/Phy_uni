@@ -40,7 +40,7 @@ import * as tutor from './features/tutor.js';
 import * as family from './core/family.js';
 import * as sync from './features/sync.js';
 import * as problemSets from './features/problemSets.js';
-import { MODELS, OUTPUTS, outputFor, params } from './engine/predict.js';
+import { MODELS, OUTPUTS, outputFor, params } from './engine/predictcore.js';
 import { modelReading, openDataset, addReading } from './features/notebook.js';
 import { sig } from './engine/fit.js';
 

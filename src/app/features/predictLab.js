@@ -5,7 +5,7 @@
 import { esc, rich, para, toast } from '../core/dom.js';
 import * as store from '../core/store.js';
 import { subject, subjectOf } from '../core/subjects.js';
-import { MODELS, CHOICES, params, controlRow, actualDirection, outputFor, sayValue } from '../engine/predict.js';
+import { MODELS, CHOICES, params, controlRow, actualDirection, outputFor, sayValue } from '../engine/predictcore.js';
 import { fmt } from '../engine/checkers.js';
 
 // In-memory state for the visible prediction (per page key).
@@ -52,7 +52,8 @@ function stepStrip(phase) {
 
 export function predictionCard(where, pk) {
   const sim = simFor(where), m = MODELS[sim];
-  if (!m) return '';
+  // The models come with the later file; the page is drawn again when it is there (PU.lateReady in main.js).
+  if (!m) return window.PU_SCENES ? '' : '<div class="card pad small muted" role="status" data-pu-openpage>Getting the prediction ready…</div>';
   const k = keyFor(where);
   if (!live[k]) live[k] = newState(where, pk, false);
   const st = live[k];
