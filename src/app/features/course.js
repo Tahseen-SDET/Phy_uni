@@ -4,7 +4,7 @@
 //   tests: { <id of the pack that holds the unit's set, or board:unit>: { at, pct, passedAt, weeks } } }
 import * as store from '../core/store.js';
 import { content, indexed, pack, packById, flatParts, yearReady } from '../core/content.js';
-import { unitsOf, slotOf, isOpenWeek, isWaiting, pathOf, boardOf, boardList, posOf, weekAtPos, isExtraWeek, goFurther, optionalOf, retiredOf, weekOfCode } from '../core/yearplan.js';
+import { unitsOf, slotOf, termsOf, isOpenWeek, isWaiting, pathOf, boardOf, boardList, posOf, weekAtPos, isExtraWeek, goFurther, optionalOf, retiredOf, weekOfCode } from '../core/yearplan.js';
 import { yearInfo, subject, isTrial } from '../core/subjects.js';
 import { nextClass, unitProgress } from '../engine/path.js';
 import { dayStages } from '../engine/dayplan.js';
@@ -28,8 +28,8 @@ export function unitOutline(year, number) {
 export const hasUnitPages = year => !!outlineOf(year);
 
 // ---------- open weeks ----------
-// CBSE's open weeks have their own day plans (g9-units.json). On another board's path the last three keep theirs, with
-// that path's units; the others get a plan built from their place in the year.
+// CBSE's open weeks have their own day plans (g9-units.json). On another board's path those marked `everywhere` keep
+// theirs, with that path's units and the words under `elsewhere`; the others get a plan built from their place in the year.
 const lookBack = year => ({ ask: `Which week of ${subject(year).study} has been the hardest so far? What made it make sense in the end, or what would help?`, listen: 'They name one topic, not "all of it", and one thing they will do about it.' });
 export function openPlan(year, week) {
   const o = (outlineOf(year) || {}).open; if (!o) return null;
@@ -37,14 +37,14 @@ export function openPlan(year, week) {
   if (onMain(year)) return o[week] || null;
   const n = posOf(year, week); if (!n) return o[week] || null;
   const us = pathOf(year).units.filter(u => setWeek(year, u)), before = us.filter(u => posOf(year, u.weeks[0].week) < n).map(u => u.number), half = Math.ceil(us.length / 2), all = us.map(u => u.number);
-  if ([34, 35, 36].includes(week)) {
-    const sets = [all.slice(0, half), all.slice(half)]; let i = 0;
-    return { ...o[week], days: o[week].days.map(d => d.kind !== 'sets' ? d : { ...d, units: week === 36 ? all : sets[i++] || all }) };
+  if (o[week] && o[week].everywhere) {
+    const sets = [all.slice(0, half), all.slice(half)], end = week === Math.max(...Object.keys(o).map(Number)); let i = 0;
+    return { ...o[week], days: o[week].days.map(d => ({ ...d, ...d.elsewhere, ...(d.kind === 'sets' ? { units: end ? all : sets[i++] || all } : {}) })) };
   }
-  const last = before.slice(-3), term = n % 9 === 0 && n < 36 ? n / 9 : 0, next = Math.ceil(n / 9), names = last.length ? ` revise Unit${last.length > 1 ? 's' : ''} ${last.length > 1 ? `${last[0]} to ${last[last.length - 1]}` : last[0]}` : ' revise';
+  const T = termsOf(year), here = T.findIndex(([a, b]) => n >= a && n <= b), next = here + 1, last = before.slice(-3), term = here >= 0 && next < T.length && T[here][1] === n ? next : 0, names = last.length ? ` revise Unit${last.length > 1 ? 's' : ''} ${last.length > 1 ? `${last[0]} ${last.length > 2 ? 'to' : 'and'} ${last[last.length - 1]}` : last[0]}` : ' revise';
   const more = [...pathOf(year).weeks.filter(w => posOf(year, w) < n).flatMap(w => goFurther(year, w).map(a => a.week)), ...optionalOf(year).map(x => x.week)];
   return {
-    purpose: `Catch up, then${names}${term ? `, and sit the Term ${term} exam` : next < 4 ? ` before the Term ${next} exam, which comes after week ${next * 9}` : ''}.`,
+    purpose: `Catch up, then${names}${term ? `, and sit the Term ${term} exam` : next && next < T.length ? ` before the Term ${next} exam, which comes after week ${T[here][1]}` : ''}.`,
     days: [{ title: 'Catch up', kind: 'catchup' }, { title: 'Fix your weakest topics', kind: 'weak' }, { title: 'Mixed practice', kind: 'sets', units: last }, { title: 'Go beyond your path', kind: 'extras', weeks: [...new Set(more)].slice(0, 5) },
       term ? { title: `Term ${term} exam`, kind: 'exam', term } : { title: 'Look back', kind: 'look', ask: 'Which idea from these units could you teach to someone else? Which one still feels shaky, and what will you do about it?' }],
     talk: lookBack(year)

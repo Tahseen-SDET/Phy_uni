@@ -1,4 +1,4 @@
-// A board's path through a year (the board switch): 36 weeks named by their codes, grouped in units. Every week keeps
+// A board's path through a year (the board switch): its weeks named by their codes, grouped in units (36 in physics, fewer in chemistry). Every week keeps
 // its own number whatever the path, so changing board or order never touches saved progress. Pure functions.
 // A path is a list of units [{ key, weeks: ['C5', 'X5', 'O16'] }]; 'O' + number is an open week.
 export const PATH_WEEKS = 36;
@@ -16,7 +16,7 @@ export function spareOpen(units, base = []) {
 }
 
 // The order a parent saved, checked against today's weeks: unknown and repeated codes go, and the path is brought
-// back to 36 weeks with open weeks at its end. Nothing usable saved: the board's own order.
+// back to its length with open weeks at its end. Nothing usable saved: the board's own order.
 export function applySaved(base, saved, known) {
   if (!Array.isArray(saved) || !saved.length) return copy(base);
   const keys = new Set(base.map(u => u.key)), seen = new Set(), out = [];

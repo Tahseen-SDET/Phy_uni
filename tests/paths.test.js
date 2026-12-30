@@ -116,3 +116,20 @@ describe('lessons that newer ones replaced', () => {
     for (const e of O.extras) expect(fs.existsSync(`content/weeks/g9/w${e.week}.json`), String(e.week)).toBe(true);
   });
 });
+
+describe('the board paths of chemistry', () => {
+  const J = f => JSON.parse(fs.readFileSync(f, 'utf8')), C = J('content/years/chem-g9-paths.json'), CO = J('content/years/chem-g9-order.json'), S = J('content/years/chem-g9-syllabus.json').lessons, all = [...CO.slots.map(s => s.code).filter(c => c && !isOpenCode(c)), ...C.additional.map(a => a.code)];
+  it('has all 17 lessons for ICSE and IGCSE written', () => { for (const a of C.additional) expect(fs.existsSync(`content/weeks/chem-g9/w${a.week}.json`), a.code).toBe(true); expect(C.additional).toHaveLength(17); });
+  it('gives each board every lesson that it teaches in this year, and no other', () => {
+    // Cambridge asks for the gas laws in words only, which X1 covers; the sums of X14 are optional there.
+    for (const [b, own, n] of [['icse', '9', 31], ['igcse', 'Y1', 32]]) {
+      const path = codesOf(C.boards[b].units), taught = all.filter(c => (b !== 'igcse' || c !== 'X14') && S[c][b].map(t => readPlace(t, b)).some(p => p.at === own && !p.basics));
+      expect(path).toHaveLength(n); expect(new Set(path).size).toBe(n); expect(path.filter(c => !isOpenCode(c)).sort()).toEqual(taught.sort()); expect(path.filter(isOpenCode)).toEqual(['O13', 'O22', 'O23', 'O24']);
+      expect(path[0]).toBe('T1'); expect(path.slice(-3)).toEqual(['T2', 'O23', 'O24']);
+    }
+  });
+  it('keeps the length of its own path when a parent changes the order', () => {
+    const base = C.boards.icse.units, known = new Set(all), out = applySaved(base, takeOut(base, 'X14', base), known);
+    expect(codesOf(out)).toHaveLength(31); expect(codesOf(out)).toContain('O301'); expect(codesOf(putIn(out, 'X1', 'C1'))).toHaveLength(31); expect(codesOf(putIn(out, 'X1', 'C1'))).toContain('X1');
+  });
+});

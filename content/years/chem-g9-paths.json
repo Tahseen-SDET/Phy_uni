@@ -1,6 +1,6 @@
 {
  "year": "chem-g9",
- "note": "The lessons of Grade 9 Chemistry written for ICSE and IGCSE; read like g9-paths.json, which holds physics. Week 200 + n is Xn, and one with no pack yet stays hidden. Until batch 7 is written every learner follows the CBSE path here, and finds these lessons in the list of optional ones, so 'boards' has CBSE alone and no page offers a choice of board. The ICSE and IGCSE paths are drawn up in the plan (Grade 9 Chemistry tab, Board paths).",
+ "note": "The lessons of Grade 9 Chemistry written for ICSE and IGCSE, and the path of each board; read like g9-paths.json, which holds physics. Week 200 + n is Xn. CBSE's path is the main path in chem-g9-order.json, 24 weeks. ICSE's has 31 weeks and IGCSE's 32, each with the same four open weeks. A term is a quarter of the path, whatever its length, so the open weeks stand where a term ends when they can. Nothing comes before a lesson that teaches what it needs: that is why the periodic table (X9 needs ions and kinds of reaction) and states of matter (X1 needs the masses of molecules) stand later than in the syllabuses. ICSE follows the syllabus for the 2028 examination.",
  "additional": [
   {
    "code": "X1",
@@ -162,6 +162,374 @@
    "title": "CBSE Class 9",
    "about": "The order of the NCERT book, with CBSE Science Advanced and practical skills.",
    "later": "Equations, kinds of reaction, acids, metals, carbon and the periodic table come in Class 10."
+  },
+  "icse": {
+   "name": "ICSE",
+   "title": "ICSE Class 9",
+   "about": "Mixtures and water, the atom and its bonds, equations and kinds of reaction, the periodic table, hydrogen, gas laws and the air. Follows the syllabus for the 2028 examination.",
+   "later": "Acids, bases and salts, the mole, electrolysis, metals, ammonia and organic chemistry come in Class 10.",
+   "rearrange": true,
+   "units": [
+    {
+     "key": "i1",
+     "title": "Mixtures and solutions",
+     "weeks": [
+      "T1",
+      "C1",
+      "C2"
+     ],
+     "page": 1,
+     "can": [
+      "Work safely in a lab, and read its instruments",
+      "Sort solutions, colloids and suspensions by what they do",
+      "Work out a concentration, and make up a solution of a given strength",
+      "Read a solubility graph, and say how much of a solid will come out as crystals"
+     ]
+    },
+    {
+     "key": "i2",
+     "title": "Inside the atom",
+     "weeks": [
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "O13"
+     ],
+     "page": 2
+    },
+    {
+     "key": "i3",
+     "title": "How atoms join",
+     "weeks": [
+      "C10",
+      "C11",
+      "C12",
+      "C13"
+     ],
+     "page": 3,
+     "can": [
+      "Explain how atoms share electrons, and how ions form",
+      "Write and name the formula of a compound",
+      "Add up the mass of a molecule or a formula unit"
+     ],
+     "leads": "In Unit 4 you use these formulae to write down what happens when substances react."
+    },
+    {
+     "key": "i4",
+     "title": "Equations and reactions",
+     "weeks": [
+      "X2",
+      "X3",
+      "X4",
+      "O22"
+     ],
+     "question": "What happens to the atoms when something burns?",
+     "intro": "A burnt match weighs less than a new one, and rusty iron more than clean iron. Nothing has vanished, and nothing has come from nowhere: atoms have changed their partners. Here you learn to write that down as an equation that balances, to recognise the kinds of reaction, and to say why some of them warm your hands and others cool them.",
+     "can": [
+      "Balance an equation, and say what its numbers mean",
+      "Recognise combination, decomposition, displacement and double displacement",
+      "Explain with bonds why a reaction gives out heat or takes it in"
+     ],
+     "needs": [
+      "chem.formulae",
+      "chem.molecular-mass"
+     ],
+     "leads": "Some elements react in nearly the same way. Unit 5 shows the pattern behind it."
+    },
+    {
+     "key": "i5",
+     "title": "The periodic table",
+     "weeks": [
+      "X8",
+      "X9"
+     ],
+     "question": "Can you know an element that you have never seen?",
+     "intro": "Chemists once had sixty elements and no order in them. Then a Russian teacher wrote each on a card and laid them out like a game of patience, with gaps for the ones that nobody had found. You find out why his table works, and what it tells you about an element that you have never seen.",
+     "can": [
+      "Say how Mendeleev ordered the elements, and how it is done today",
+      "Read the period and the group of an element from its electrons",
+      "Say how the alkali metals, the halogens and the noble gases behave"
+     ],
+     "needs": [
+      "chem.shells",
+      "chem.valency",
+      "chem.reaction-kinds"
+     ],
+     "leads": "Two families, metals and non-metals, meet again in water (Unit 6) and in acids (Unit 7)."
+    },
+    {
+     "key": "i6",
+     "title": "Water",
+     "weeks": [
+      "X5",
+      "X6",
+      "X7"
+     ],
+     "question": "Is there anything in water besides water?",
+     "intro": "Blue crystals that turn white in the heat, soap that won't lather, a kettle with a crust, a river that is clear and still makes you ill: all of this is about what water carries with it. You find out how water hides in crystals, what makes it hard, and how a town makes it fit to drink.",
+     "can": [
+      "Work out how much water a crystal holds",
+      "Explain what makes water hard, and soften it in two ways",
+      "Say what each step of a waterworks does, and judge water from its data"
+     ],
+     "needs": [
+      "chem.solubility",
+      "chem.ions",
+      "chem.equations"
+     ],
+     "leads": "Water can also be taken apart. What comes out is the subject of Unit 7."
+    },
+    {
+     "key": "i7",
+     "title": "Hydrogen",
+     "weeks": [
+      "X11",
+      "X13",
+      "X12"
+     ],
+     "question": "What is the lightest thing in the world good for?",
+     "intro": "Drop zinc into acid and it fizzes: hydrogen. The same gas filled airships, and it may one day drive lorries. On the way you put the metals in order, from potassium, which burns on water, to copper, which does nothing. And you learn what lies behind it: electrons that change hands.",
+     "can": [
+      "Say which metals react with water, steam and acids",
+      "Explain oxidation and reduction with electrons",
+      "Make and test hydrogen in the laboratory, and say how works make it"
+     ],
+     "needs": [
+      "chem.reaction-kinds",
+      "chem.ions"
+     ],
+     "leads": "Hydrogen is a gas, and all gases follow the same few laws. They are in Unit 8."
+    },
+    {
+     "key": "i8",
+     "title": "Gases and the air",
+     "weeks": [
+      "X14",
+      "X15",
+      "X16"
+     ],
+     "question": "Where does the smoke go?",
+     "intro": "Squeeze a gas, warm it, let it go: all gases answer in the same way, and with one short equation you can say how. Then you look at the largest amount of gas we know, the air. You find out what makes rain acid, what holds the Earth's heat back, and how a hole in the sky was made and is being closed.",
+     "can": [
+      "Use the laws of Boyle and Charles, and the gas equation",
+      "Explain how acid rain forms, and how chimneys and cars are cleaned",
+      "Say where greenhouse gases come from, and what the ozone layer does"
+     ],
+     "needs": [
+      "chem.concentration",
+      "chem.equations",
+      "chem.reaction-kinds"
+     ],
+     "leads": "How do chemists know which gas they have? They test it, in Unit 9."
+    },
+    {
+     "key": "i9",
+     "title": "Doing chemistry",
+     "weeks": [
+      "X17",
+      "T2",
+      "O23",
+      "O24"
+     ],
+     "page": 4,
+     "intro": "All the ideas of the year are behind you. Now you use them. First you learn to find out what is in a bottle without a label, with a few tests in a good order. Then you plan an investigation of your own, carry it out with things from the kitchen, and write it up so that somebody else could repeat it.",
+     "can": [
+      "Test for gases, for metals in a flame, and for the other half of a salt",
+      "Plan a fair test in chemistry, with its risks",
+      "Record, plot and explain your own results"
+     ],
+     "leads": "Next comes Grade 10 Chemistry: acids and salts, the mole, metals and organic chemistry."
+    }
+   ]
+  },
+  "igcse": {
+   "name": "IGCSE",
+   "title": "Cambridge IGCSE, first year",
+   "about": "Mixtures, atoms and bonds, equations, the Periodic Table, metals, water and the air, from Cambridge IGCSE Chemistry (0620).",
+   "later": "The mole, electrolysis, rates, acids and salts, and organic chemistry come in the second year. Schools split the two years differently, so check with yours.",
+   "rearrange": true,
+   "units": [
+    {
+     "key": "g1",
+     "title": "Mixtures and how to part them",
+     "weeks": [
+      "T1",
+      "C1",
+      "C2",
+      "C3",
+      "A1"
+     ],
+     "page": 1,
+     "can": [
+      "Work safely in a lab, and read its instruments",
+      "Sort solutions, colloids and suspensions by what they do",
+      "Work out a concentration, and make up a solution of a given strength",
+      "Choose between crystallising, distilling and chromatography, and read the result"
+     ]
+    },
+    {
+     "key": "g2",
+     "title": "Inside the atom",
+     "weeks": [
+      "C6",
+      "C7",
+      "C8"
+     ],
+     "page": 2,
+     "intro": "An atom is so small that a line of ten million of them would fit across the head of a pin. Yet we know that it has a tiny heavy centre, with protons and neutrons, and light electrons in shells around it, and how many of each. This unit tells you how the numbers fit together, and how the electrons decide what an element does.",
+     "can": [
+      "Say how many protons, neutrons and electrons an atom has",
+      "Write how the electrons of the first twenty elements fill the shells, and find the valency",
+      "Work out a relative atomic mass from the shares of the isotopes"
+     ]
+    },
+    {
+     "key": "g3",
+     "title": "How atoms join",
+     "weeks": [
+      "C10",
+      "C11",
+      "A5",
+      "X10"
+     ],
+     "question": "Why does salt shatter, when copper bends?",
+     "intro": "Atoms share electrons, hand them over, or let them wander about. That is all, and yet it explains why sugar melts in a pan and sand doesn't, why salt water carries a current and why a wire can be bent. You draw how atoms hold on to each other, and read from it what the substance is like.",
+     "can": [
+      "Explain how atoms share electrons, and how ions form",
+      "Say what holds a metal together, and why it conducts and bends",
+      "Explain why diamond is hard, and graphite writes"
+     ],
+     "needs": [
+      "chem.shells",
+      "chem.valency"
+     ],
+     "leads": "Now you know why atoms join in certain numbers. Unit 4 writes these numbers down."
+    },
+    {
+     "key": "g4",
+     "title": "Formulae, masses and gases",
+     "weeks": [
+      "C12",
+      "C13",
+      "X1",
+      "O13"
+     ],
+     "question": "How do you write down a substance, so that everybody understands it?",
+     "intro": "H₂O means the same in Lima, Lagos and Lucknow. You learn to write and to name formulae, and to add up their masses. With the masses you can answer a question that has nothing to do with paper: why does one smell cross a room faster than another?",
+     "can": [
+      "Write and name the formula of a compound",
+      "Add up the mass of a molecule or a formula unit",
+      "Explain melting, boiling and diffusion with moving particles"
+     ],
+     "needs": [
+      "chem.valency",
+      "chem.ions"
+     ],
+     "leads": "With formulae you can write what happens when substances react, in Unit 5."
+    },
+    {
+     "key": "g5",
+     "title": "Equations and reactions",
+     "weeks": [
+      "X2",
+      "X3",
+      "X4",
+      "X5"
+     ],
+     "question": "What happens to the atoms when something burns?",
+     "intro": "A burnt match weighs less than a new one, and rusty iron more than clean iron. Nothing has vanished, and nothing has come from nowhere: atoms have changed their partners. Here you learn to write that down as an equation that balances, to recognise the kinds of reaction, and to say why some of them warm your hands and others cool them.",
+     "can": [
+      "Balance an equation, and say what its numbers mean",
+      "Tell a physical change from a chemical one, and name the kind of reaction",
+      "Explain with bonds why a reaction gives out heat or takes it in",
+      "Work out how much water a crystal holds"
+     ],
+     "needs": [
+      "chem.formulae",
+      "chem.molecular-mass"
+     ],
+     "leads": "Some elements react in nearly the same way. Unit 6 shows the pattern behind it."
+    },
+    {
+     "key": "g6",
+     "title": "The Periodic Table and electrons",
+     "weeks": [
+      "X8",
+      "X9",
+      "X13",
+      "O22"
+     ],
+     "question": "Can you know an element that you have never seen?",
+     "intro": "Chemists once had sixty elements and no order in them. Then a Russian teacher wrote each on a card and laid them out like a game of patience, with gaps for the ones that nobody had found. You find out why his table works, and what it tells you about an element that you have never seen. At the end stands the reason why so many elements react at all: some give electrons away, and others take them.",
+     "can": [
+      "Read the period and the group of an element from its electrons",
+      "Say how Group I, the halogens and the noble gases behave",
+      "Explain oxidation and reduction with electrons"
+     ],
+     "needs": [
+      "chem.shells",
+      "chem.valency",
+      "chem.reaction-kinds"
+     ],
+     "leads": "The metals that give electrons away most easily also fizz most in acid. That is Unit 7."
+    },
+    {
+     "key": "g7",
+     "title": "Metals and chemical tests",
+     "weeks": [
+      "X11",
+      "X17"
+     ],
+     "question": "What is in the bottle without a label?",
+     "intro": "Some metals burn on water, and others lie in it for a thousand years. You put them in order. Then you learn to be a detective: a pop, a colour in a flame, a white cloud in a test tube, and you know what you have, without ever tasting anything.",
+     "can": [
+      "Say which metals react with water, steam and acids",
+      "Test for the common gases",
+      "Find the metal of a salt with a flame, and the other half with a solid that forms"
+     ],
+     "needs": [
+      "chem.metals",
+      "chem.reaction-kinds",
+      "chem.ions"
+     ],
+     "leads": "You can test water and air as well, and in Unit 8 you find out what is in them."
+    },
+    {
+     "key": "g8",
+     "title": "Water and the air",
+     "weeks": [
+      "X7",
+      "X15",
+      "X16"
+     ],
+     "question": "What are we drinking and breathing?",
+     "intro": "Nothing do you take in so much of as water and air, and you can't see what is in either. You follow river water through a waterworks, and smoke from a chimney into the rain. You find out which gases hold the Earth's heat back, and what can be done, by engineers and by you.",
+     "can": [
+      "Say what each step of a waterworks does",
+      "Explain how acid rain forms, and how chimneys and cars are cleaned",
+      "Say where greenhouse gases come from, and compare ways to make less of them"
+     ],
+     "needs": [
+      "chem.concentration",
+      "chem.equations",
+      "chem.reaction-kinds"
+     ],
+     "leads": "You have the methods and the ideas. In Unit 9 you choose the question."
+    },
+    {
+     "key": "g9",
+     "title": "Doing chemistry",
+     "weeks": [
+      "T2",
+      "O23",
+      "O24"
+     ],
+     "page": 4,
+     "intro": "Methods and ideas are behind you. Now you use them: you plan an investigation of your own, carry it out with things from the kitchen, and write it up so that somebody else could repeat it. The open weeks after it are for revising, and for the last exams.",
+     "leads": "Next comes the second year: the mole, electrolysis, rates, acids and salts, and organic chemistry."
+    }
+   ]
   }
  }
 }

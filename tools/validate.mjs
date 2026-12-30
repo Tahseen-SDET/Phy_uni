@@ -433,7 +433,7 @@ for (const order of Object.values(orders)) {
     if (subjectOf(order.year) !== order.subject) err(at, `the name of a ${order.subject} year starts with that subject's prefix (src/app/core/subjects.js)`);
     if (gradeOf(order.year) !== order.grade || !school.some(y => y.id === order.grade)) err(at, `its grade should be ${gradeOf(order.year)}`);
     if (!has(`content/years/${order.year}-syllabus.json`)) err(at, 'needs its syllabus map (<year>-syllabus.json)');
-    else checkSyllabus(J(`content/years/${order.year}-syllabus.json`), `years/${order.year}-syllabus`, [...order.slots.filter(s => s.code).map(s => s.code), ...((paths[order.year] || {}).additional || []).map(a => a.code), ...order.extras.map(e => String(e.week))]);
+    else checkSyllabus(J(`content/years/${order.year}-syllabus.json`), `years/${order.year}-syllabus`, [...order.slots.filter(s => s.code).map(s => s.code), ...((paths[order.year] || {}).additional || []).map(a => a.code), ...order.extras.map(e => String(e.week))], (paths[order.year] || {}).boards);
     for (const p of packs) for (const t of p.covers) { const n = graph.nodes.find(x => x.id === t); if (n && (n.subject || 'physics') !== order.subject) err(`weeks/${order.year} ${p.id}`, `covers ${t}, a topic of another subject`); }
   }
 }
@@ -453,7 +453,10 @@ for (const d of Object.values(paths)) {
     for (const k of ['name', 'title', 'about', 'later']) if (!b[k]) err(`${where} ${id}`, 'missing ' + k);
     if (id === 'cbse') continue;
     const at = `${where} ${id}`, codes = b.units.flatMap(u => u.weeks), taught = new Set();
-    if (codes.length !== 36 || new Set(codes).size !== 36) err(at, `the path needs 36 different weeks; it has ${new Set(codes).size} of ${codes.length}`);
+    // Physics fills the school year. A subject beside it may have a shorter path, but never one shorter than its main path.
+    if (new Set(codes).size !== codes.length) err(at, 'a week stands on the path twice');
+    if (order.subject ? codes.length < order.slots.length || codes.length > 36 : codes.length !== 36) err(at, `the path has ${codes.length} weeks; it needs ${order.subject ? `${order.slots.length} to 36` : 36}`);
+    if (codes.filter(c => /^O/.test(c)).length < 1) err(at, 'the path has no open week');
     for (const c of codes) if (!/^O\d+$/.test(c) && !byCode[c]) err(at, `no week has the code ${c}`); else if (/^O/.test(c) && Number(c.slice(1)) < 300 && !order.slots.some(s => s.track === 'open' && s.week === Number(c.slice(1)))) err(at, `${c} is not an open week`);
     if (new Set(b.units.map(u => u.key)).size !== b.units.length) err(at, 'unit keys repeat');
     const at1 = Object.fromEntries(codes.map((c, i) => [c, i]));

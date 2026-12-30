@@ -81,7 +81,7 @@ const PU = window.PU = {
   // the path's units and classes done. savedPath goes into the quick save, so the first page is right before the records open.
   path: {
     pos: (y, w) => plan.posOf(y, w), at: (y, n) => plan.weekAtPos(y, n), step: (y, w, d, by) => plan.stepClass(y, w, d, by), units: y => plan.unitsOf(y),
-    count: y => classCount(y), label: (y, w) => plan.weekLabel({ year: y, week: w }), additional: y => plan.additionalOf(y), length: y => plan.pathLength(y), terms: y => plan.termsOf(y)
+    count: y => classCount(y), label: (y, w) => plan.weekLabel({ year: y, week: w }), additional: y => plan.additionalOf(y), length: y => plan.pathLength(y), terms: y => plan.termsOf(y), of: y => plan.pathOf(y)
   },
   savedPath: () => { const b = plan.boardOf(state.year), o = plan.savedOrder(state.year, b); return b === 'cbse' ? undefined : { board: b, order: o || undefined }; },
   savedOff: () => savedOff(),   // the subjects switched off, for the same reason
