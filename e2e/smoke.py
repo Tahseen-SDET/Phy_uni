@@ -170,7 +170,7 @@ with sync_playwright() as pw:
     if shots: m.screenshot(path=f'{shots}/14-phone-class.png', full_page=False)
     for v in ['home', 'year', 'unit', 'badges', 'parents', 'capstone', 'exams', 'labs', 'studio', 'transcript', 'grades', 'atlas', 'settings', 'book']:
         m.evaluate(f"navigate('{v}')"); m.wait_for_timeout(80)
-    m.evaluate("document.documentElement.dataset.theme='dark'; jump(4,1,'class')"); m.wait_for_timeout(150)
+    m.evaluate("LOOK.p.mode='night'; LOOK.apply(); jump(4,1,'class')"); m.wait_for_timeout(150)
     if shots: m.screenshot(path=f'{shots}/15-phone-dark.png', full_page=False)
 
     check(not errs, f'no page errors ({errs[:3]})')

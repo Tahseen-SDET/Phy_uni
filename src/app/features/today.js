@@ -7,6 +7,7 @@ import { yearInfo, yearName, gradeName, gradeOf, yearIn, isTrial } from '../core
 import { isOpenWeek, slotOf, posOf, weekLabel, weekRef, pathLength } from '../core/yearplan.js';
 import { weekMinutes, hoursText, isoDay } from '../engine/study.js';
 import { figureHtml } from './figures.js';
+import { subjectIcon } from '../core/icons.js';
 import { sceneHtml } from './scenes.js';
 import { classSteps, units, hasUnitPages, startWeek, openPlan, classCount } from './course.js';
 import { dayPlan, gradeSubjects, comingSubjects, myYears, setAside, weekGoal } from './timetable.js';
@@ -21,12 +22,6 @@ const DAY_NAME = { 1: 'Explore and learn', 2: 'Worked examples and problems', 3:
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
 
 // ---------- the stage: the next class of one subject, in the theme's own setting ----------
-const ICON = {
-  physics: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
-  chemistry: '<path d="M9 3h6M10 3v6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3M7.5 14h9"/>',
-  biology: '<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>', maths: '<path d="M4 20V4l16 16zM8 16v-3l3 3z"/>'
-};
-const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[id] || ICON.physics}</svg>`;
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>';
 let lit = null;          // the subject on the stage, once the learner has picked one
 let moved = false;       // it has just been picked: the light swings over (Movement: Full)
@@ -69,7 +64,7 @@ function stageHtml() {
   const at = Math.max(0, plan.findIndex(p => p.subject.id === lit)), on = lit && plan[at].subject.id === lit ? at : first;
   const did = plan.filter(p => p.done.length).length;
   const small = (p, i) => ({ over: 'Year finished', done: 'Done for today', aside: 'Not today', begun: 'Carry on' })[how[i]] || weekRef(p.year, p.next.week).replace(/^./, c => c.toUpperCase()) + `, day ${p.next.day}`;
-  const foot = `<div class="ll-subs" role="group" aria-label="Today's classes: ${did} of ${plan.length} done. Take them in any order.">${plan.map((p, i) => `<button type="button" class="ll-sub" data-ll-subj="${esc(p.subject.id)}" aria-pressed="${i === on}">${icon(p.subject.id)}<span><strong>${esc(p.subject.name)}${how[i] === 'done' ? ' <span class="tick" aria-hidden="true">✓</span>' : ''}</strong><small>${esc(small(p, i))}</small></span></button>`).join('')}${comingSubjects().map(s => `<div class="ll-sub soon">${icon(s.id)}<span><strong>${esc(s.name)}</strong><small>Lessons on the way</small></span></div>`).join('')}</div>`;
+  const foot = `<div class="ll-subs" role="group" aria-label="Today's classes: ${did} of ${plan.length} done. Take them in any order.">${plan.map((p, i) => `<button type="button" class="ll-sub" data-ll-subj="${esc(p.subject.id)}" aria-pressed="${i === on}">${subjectIcon(p.subject.id)}<span><strong>${esc(p.subject.name)}${how[i] === 'done' ? ' <span class="tick" aria-hidden="true">✓</span>' : ''}</strong><small>${esc(small(p, i))}</small></span></button>`).join('')}${comingSubjects().map(s => `<div class="ll-sub soon">${subjectIcon(s.id)}<span><strong>${esc(s.name)}</strong><small>Lessons on the way</small></span></div>`).join('')}</div>`;
   return stageCard(plan[on], true, foot);
 }
 

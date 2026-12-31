@@ -1,5 +1,5 @@
 # Accessibility check (plans P5 and P6): axe-core on the main views and every step of a Grade 9 class day,
-# in the light and dark themes, so contrast, headings, labels and button names can't quietly get worse.
+# by day and by night, and on the main views in every theme and colour set, so contrast, headings, labels and button names can't quietly get worse.
 # Usage: python3 e2e/a11y.py dist/LampLite.html
 import sys, pathlib, json
 from playwright.sync_api import sync_playwright
@@ -67,13 +67,26 @@ with sync_playwright() as pw:
     pg.goto(APP); pg.wait_for_timeout(1200)
     if pg.locator('[data-pl-close]').count(): pg.click('[data-pl-close]')
     pg.evaluate("setYear('g9')"); pg.add_script_tag(path=str(AXE))
-    for theme in ('light', 'dark'):
-        for name, js in VIEWS:
-            pg.evaluate(js); pg.wait_for_timeout(500); pg.evaluate(OPEN); pg.wait_for_timeout(150)
-            pg.evaluate(f"document.documentElement.dataset.theme='{theme}'"); pg.mouse.move(2, 2); pg.wait_for_timeout(250)
-            for v in pg.evaluate(RUN, TAGS):
-                fails.append(f"  [{theme}] {name}: {v['id']} ×{v['n']} {v['ex']}")
+    def look(style, mode, day='own', night='own'): pg.evaluate("p => { Object.assign(LOOK.p, p); saveUiPrefs(); }", {'style': style, 'mode': mode, 'day': day, 'night': night})
+    def scan(tag, name, js):
+        pg.evaluate(js); pg.wait_for_timeout(450); pg.evaluate(OPEN); pg.mouse.move(2, 2); pg.wait_for_timeout(250)
+        for v in pg.evaluate(RUN, TAGS): fails.append(f"  [{tag}] {name}: {v['id']} ×{v['n']} {v['ex']}")
+    n = 0
+    # Every screen in the theme the app opens with, by day and by night; then the main screens in every other theme and colour set.
+    for mode in ('day', 'night'):
+        look('firstlook', mode)
+        for name, js in VIEWS: scan(mode, name, js); n += 1
+    some = dict(VIEWS); SOME = ['today', 'course map', 'day 1', 'day 3', 'chapter', 'exams', 'parents', 'settings']
+    pg.evaluate("setYear('g9')")
+    for style in pg.evaluate("LOOKS.styles.map(s => s[0]).slice(1)"):
+        for mode in ('day', 'night'):
+            look(style, mode)
+            for name in SOME: scan(f'{style}, {mode}', name, some[name]); n += 1
+            pg.evaluate("navigate('home'); document.getElementById('themeToggle').click()"); scan(f'{style}, {mode}', 'the picker', '0'); pg.keyboard.press('Escape'); n += 1
+    for sid, _, family in pg.evaluate("LOOKS.sets"):
+        look('firstlook', 'night' if family == 'dark' else 'day', *(('own', sid) if family == 'dark' else (sid, 'own')))
+        for name in ('today', 'day 1', 'exams'): scan(sid, name, some[name]); n += 1
     b.close()
 for f in fails: print('FAIL' + f)
-print(f"{len(VIEWS)} screens × 2 themes checked against WCAG 2.1 A and AA (axe): {len(fails)} violations; page errors: {errs[:2]}")
+print(f"{n} screens checked against WCAG 2.1 A and AA (axe): {len(fails)} violations; page errors: {errs[:2]}")
 sys.exit(1 if fails or errs else 0)

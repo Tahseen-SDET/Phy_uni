@@ -14,6 +14,7 @@ import { enhancePreview, enhanceCatalog } from './features/preview.js';
 import { enhanceGrades } from './features/reportCard.js';
 import { renderToday } from './features/today.js';
 import { sceneHtml } from './features/scenes.js';
+import { subjectIcon } from './core/icons.js';
 import { renderCourseMap, renderUnit } from './features/courseMap.js';
 import { renderBadges, checkBadges } from './features/badges.js';
 import { renderBoard } from './features/board.js';
@@ -141,7 +142,7 @@ function fixHeadingOrder(root, view) {
 // The day's step bar sticks just under the (sticky) top bar on wide screens.
 function setStickyTop() {
   const tb = document.querySelector('.topbar');
-  if (tb) document.documentElement.style.setProperty('--pu-top', Math.round(tb.offsetHeight + 18) + 'px');
+  if (tb) document.documentElement.style.setProperty('--pu-top', Math.round(tb.offsetHeight + 6) + 'px');
 }
 window.addEventListener('resize', () => { if (state.view === 'class') setStickyTop(); });
 
@@ -169,7 +170,7 @@ function subjectBar() {
   const el = document.getElementById('subjectbar'); if (!el) return;
   const list = subjectsIn(gradeOf(state.year)), show = list.length > 1 && !ALL_SUBJECTS.includes(state.view);
   el.hidden = !show; document.body.dataset.subject = subjectOf(state.year);
-  const html = show ? list.map(s => { const on = s.id === subjectOf(state.year); return `<button type="button" class="pu-subj pu-s-${s.prefix || 'phys'} ${on ? 'on' : ''}" data-pu-subject="${s.id}"${on ? ' aria-current="true"' : ''}><span aria-hidden="true">${s.icon}</span> ${esc(s.name)}</button>`; }).join('') : '';
+  const html = show ? list.map(s => { const on = s.id === subjectOf(state.year); return `<button type="button" class="pu-subj pu-s-${s.prefix || 'phys'} ${on ? 'on' : ''}" data-pu-subject="${s.id}"${on ? ' aria-current="true"' : ''}>${subjectIcon(s.id)}${esc(s.name)}</button>`; }).join('') : '';
   if (el.innerHTML !== html) el.innerHTML = html;
 }
 document.addEventListener('click', e => {
@@ -217,7 +218,7 @@ function after(view) {
     if (view === 'atlas') enhanceAtlas();
     if (view === 'grades') enhanceGrades(v);
     if (view === 'studio') hydrateAudio();
-    if (view === 'settings') { enhanceSettings(v); tutor.enhanceFamilySettings(v); sync.enhanceSyncSettings(v); }
+    if (view === 'settings') { enhanceSettings(v); tutor.enhanceFamilySettings(v); sync.enhanceSyncSettings(v); const look = v.querySelector('#lookCard'), intro = v.querySelector(':scope > .muted'); if (look && intro) intro.after(look); }
     if (view === 'catalog') enhanceCatalog(v);
     renderFormulas(v);
     fixHeadingOrder(v, view);

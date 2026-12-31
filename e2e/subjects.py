@@ -55,7 +55,8 @@ with sync_playwright() as pw:
         pg.reload(); pg.wait_for_timeout(900); return ctx, pg
     ctx, pg = open_app(); ev = pg.evaluate; wait = pg.wait_for_timeout
     text = lambda s='.view.active': pg.inner_text(s)
-    cards = lambda: pg.locator('.pu-classes > section')
+    def stage(s): pg.click(f'[data-ll-subj="{s}"]'); wait(80); return pg.inner_text('.ll-stage')
+    subs = lambda: pg.get_attribute('.ll-subs', 'aria-label') or ''
 
     # ---------- 1. The name, and a physics year from before ----------
     check(pg.title() == 'LampLite: light up every why' and 'LampLite' in text('#brand') and 'Light up every why' in text('#brand'), 'the app is called LampLite, with its line under the name')
@@ -64,16 +65,16 @@ with sync_playwright() as pw:
 
     # ---------- 2. Today: a class in each subject ----------
     t = text()
-    check(cards().count() == 2 and "Today's classes" in t and '0 of 2 done' in t, 'Today has a class card for each subject')
-    a, c = cards().nth(0).inner_text(), cards().nth(1).inner_text()
-    check('PHYSICS' in a and 'WEEK 5' in a and 'DAY 3' in a and 'CHEMISTRY' in c and 'TRIAL' not in c and 'Solutions, suspensions and colloids' in c, 'physics goes on from week 5, day 3, and chemistry begins with its first lesson')
-    check('Biology and Maths will join' in t and 'Grade 9' in text('#breadcrumb').title(), 'the subjects still to come are named')
-    pg.locator('.pu-classes [data-pu-aside]').nth(0).click(); wait(100)
-    check('NOT TODAY' in cards().nth(0).inner_text() and 'stays your next physics class' in cards().nth(0).inner_text(), '"Not today" folds the physics card, and the class stays next')
-    pg.reload(); wait(900); check('NOT TODAY' in cards().nth(0).inner_text(), 'that choice lasts for the day')
+    check(pg.locator('[data-ll-subj]').count() == 2 and '0 of 2 done' in subs() and pg.locator('.ll-stage').count() == 1 and pg.get_attribute('[data-ll-subj="physics"]', 'aria-pressed') == 'true', 'Today has a class for each subject, and one of them on the stage')
+    a, c = stage('physics'), stage('chemistry')
+    check('Week 5' in a and 'Day 3' in a and 'Motion graphs' in a and 'trial' not in c.lower() and 'Solutions, suspensions and colloids' in c, 'physics goes on from week 5, day 3, and chemistry begins with its first lesson')
+    check(all(x in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()) for x in ('Biology', 'Maths', 'Lessons on the way')) and 'Grade 9' in text('#breadcrumb').title(), 'the subjects still to come are named')
+    stage('physics'); pg.click('.ll-stage [data-pu-aside]'); wait(100)
+    check(pg.get_attribute('[data-ll-subj="chemistry"]', 'aria-pressed') == 'true' and 'Not today' in pg.inner_text('[data-ll-subj="physics"]') and 'stays your next physics class' in stage('physics'), '"Not today" puts the other subject on the stage, and the class stays next')
+    pg.reload(); wait(900); check('Not today' in pg.inner_text('[data-ll-subj="physics"]'), 'that choice lasts for the day')
 
     # ---------- 3. A chemistry class, done through the page ----------
-    pg.locator('.pu-s-chem .pu-start').click(); wait(300)
+    stage('chemistry'); pg.click('.ll-stage .pu-start'); wait(300)
     check(ev("[state.year, state.week, state.day, state.view]") == ['chem-g9', 1, 1, 'class'] and 'NCERT Ch 5' in text() and 'ICSE 9 Water' in text() and 'IGCSE' in text(), 'Start opens the chemistry class, with its place on all three boards')
     pg.fill('#puHookText', 'The mud is much heavier than the milk, so it sinks.'); pg.click('[data-pu-hook]'); wait(150)
     check('What chemistry says' in text() and 'physicist' not in text().lower() and 'physics' not in text('#view-class').lower().replace('physics x', ''), 'the lesson speaks of chemistry')
@@ -83,9 +84,9 @@ with sync_playwright() as pw:
     pg.click('#puFinish [data-mark]'); wait(300)
     check(ev("[!!state.done['chem-g9:1:1'], Object.keys(state.done).filter(k => k.startsWith('g9:')).length]") == [True, 25], 'the class is finished, and no physics record moved')
     ev("navigate('home')"); wait(200); t = text()
-    check('1 of 2 done' in t and 'DONE FOR TODAY' in cards().nth(1).inner_text() and 'day 2' in cards().nth(1).inner_text(), 'Today shows chemistry done for today, and its next class')
-    pg.locator('[data-pu-aside$=":off"]').click(); wait(100)
-    check('WEEK 5' in cards().nth(0).inner_text() and 'DAY 3' in cards().nth(0).inner_text(), 'the physics class that was not taken is still next')
+    check('1 of 2 done' in subs() and 'Done for today' in stage('chemistry') and 'day 2' in stage('chemistry'), 'Today shows chemistry done for today, and its next class')
+    stage('physics'); pg.locator('[data-pu-aside$=":off"]').click(); wait(100); a = pg.inner_text('.ll-stage')
+    check('Week 5' in a and 'Day 3' in a and 'Start class' in a, 'the physics class that was not taken is still next')
 
     # ---------- 4. The subject bar: every page keeps to one subject ----------
     ev("navigate('year')"); wait(150)
@@ -111,7 +112,7 @@ with sync_playwright() as pw:
     r = text('#puDaily') if pg.locator('#puDaily').is_visible() else ''
     check('Chemistry' in r and 'Physics' in r, 'the daily review mixes the subjects, and each question names its own')
     ev("navigate('settings')"); wait(200); pg.uncheck('[data-pu-subject-on="chemistry"]'); wait(100); ev("navigate('home')"); wait(200)
-    check(cards().count() == 1 and 'CHEMISTRY' not in text() and ev("!!state.done['chem-g9:1:1']"), 'a subject switched off in Settings leaves Today, and keeps its progress')
+    check(pg.locator('[data-ll-subj]').count() == 1 and pg.locator('.ll-stage').count() == 1 and 'Chemistry' not in pg.inner_text('.ll-stage') and ev("!!state.done['chem-g9:1:1']"), 'a subject switched off in Settings leaves Today, and keeps its progress')
     ev("navigate('settings')"); wait(200); pg.locator('[data-pu-subject-on="physics"]').click(); wait(150); check(pg.locator('[data-pu-subject-on="physics"]').is_checked(), 'one subject always stays')
     pg.check('[data-pu-subject-on="chemistry"]'); wait(100)
 
@@ -127,15 +128,15 @@ with sync_playwright() as pw:
 
     # ---------- 7. Other grades, and moving between them ----------
     ev("navigate('home')"); pg.select_option('#yearSelect', 'g10'); wait(300)
-    check(ev('state.year') == 'g10' and pg.locator('.pu-classes').count() == 0 and pg.locator('.pu-next').count() == 1, 'a grade with one subject looks as it did')
+    check(ev('state.year') == 'g10' and pg.locator('.ll-subs').count() == 0 and pg.locator('.pu-next').count() == 1, 'a grade with one subject looks as it did')
     pg.select_option('#yearSelect', 'g9'); wait(300); check(ev("[state.year, state.week, state.day]") == ['g9', 5, 3], 'and Grade 9 opens where it was left')
     # From one lesson to the next, through an open week, to the end of the year.
     ev("setYear('chem-g9', true); for (let d = 1; d <= 5; d++) state.done['chem-g9:1:' + d] = true; navigate('home')"); wait(250)
-    check('Working safely and measuring' in cards().nth(1).inner_text() and 'week 2' in cards().nth(1).inner_text().lower(), 'after C1 the next chemistry class is T1')
+    c = stage('chemistry'); check('Working safely and measuring' in c and 'week 2' in c.lower(), 'after C1 the next chemistry class is T1')
     ev("for (let w = 2; w <= 12; w++) for (let d = 1; d <= 5; d++) state.done['chem-g9:' + w + ':' + d] = true; navigate('home')"); wait(250)
-    check('Open week: catch up' in cards().nth(1).inner_text() and 'week 13' in cards().nth(1).inner_text().lower(), 'after week 12 comes the open week')
+    check('Open week: catch up' in stage('chemistry') and 'week 13' in stage('chemistry').lower(), 'after week 12 comes the open week')
     ev("jump(13, 1, 'class')"); wait(300); t = text('#view-class'); check('You are up to date.' in t and 'Revise from one page' in t and pg.locator('#view-class .pu-fig-svg').count() == 1, 'it has its plan, and the units so far on one page')
-    pg.click('[data-pu-skipweek="13"]'); wait(150); ev("navigate('home')"); wait(250); check('The laws of chemical combination' in cards().nth(1).inner_text() and 'week 14' in cards().nth(1).inner_text().lower(), 'passed over, the next class is C9')
+    pg.click('[data-pu-skipweek="13"]'); wait(150); ev("navigate('home')"); wait(250); check('The laws of chemical combination' in stage('chemistry') and 'week 14' in stage('chemistry').lower(), 'passed over, the next class is C9')
     ev("jump(22, 2, 'class')"); wait(200); check('Balance your first equations' in text('#view-class'), 'an open week has a day for balancing equations'); pg.click('[data-pu-equations]'); wait(300); check('Balance the atoms.' in text() and pg.locator('[data-eq-step]').count() == 4, 'its button opens the equations in the Lab')
     # The optional lessons: from the open week and from the course map, with a label for each board, and no days of the year.
     ev("jump(22, 4, 'class')"); wait(300); t = text('#view-class'); check(all(x in t for x in ('X2 · Balancing equations', 'X13 · Oxidation and reduction', 'These lessons are not on the CBSE path')) and pg.locator('#view-class .pu-plain [data-jump]').count() == 11, 'week 22 offers the optional lessons')
@@ -144,7 +145,7 @@ with sync_playwright() as pw:
     check('OPTIONAL LESSON · X2' in t.upper() and 'CBSE · Class 10' in t and 'ICSE · Class 9' in t and 'IGCSE · Year 1' in t, 'an optional lesson says which class teaches it on each board')
     ev("state.done['chem-g9:202:1'] = true; draw()"); wait(150); check(pg.inner_text('#progressTop') == n[0].strip(), "a class of an optional lesson doesn't count among the days of the year"); ev("delete state.done['chem-g9:202:1']")
     ev("for (let w = 14; w <= 24; w++) for (let d = 1; d <= 5; d++) state.done['chem-g9:' + w + ':' + d] = true; navigate('home')"); wait(250)
-    check("You've finished every class of the year." in cards().nth(1).inner_text(), 'after the last class the card says that the year is finished')
+    check("You've finished every class of the year." in stage('chemistry'), 'after the last class the card says that the year is finished')
     # The last lesson of each unit has the unit's mixed set.
     ev("jump(6, 5, 'class')"); wait(300); check('Unit 1 review: mixtures and how to part them' in text('#view-class') and pg.locator('.pu-unitset .pu-prob').count() == 8, 'the last lesson of a finished unit has the mixed set')
     ev("jump(12, 5, 'class')"); wait(300); check('Unit 2 review: inside the atom' in text('#view-class') and pg.locator('.pu-unitset .pu-prob').count() == 8 and pg.locator('.pu-unitset .pu-shells').count() >= 1, 'and so has Unit 2, with a shell diagram in it')
@@ -177,7 +178,8 @@ with sync_playwright() as pw:
     pg.on('request', lambda r: got.append(r.url.split('/')[-1]))
     pg.reload(); pg.wait_for_timeout(2500)
     chem = [u for u in got if 'weeks-chem-g9' in u]
-    check(len(chem) == 1 and pg.locator('.pu-s-chem.has-pic').count() == 1, "chemistry's lessons are one small file of their own, and its card has its picture")
+    pg.click('[data-ll-subj="chemistry"]'); pg.wait_for_timeout(200)
+    check(len(chem) == 1 and pg.locator('.ll-stage .pu-nextpic:not(.view) svg').count() == 1, "chemistry's lessons are one small file of their own, and its card has its picture")
     pg.evaluate("navigate('settings'); document.querySelector('[data-pu-subject-on=\"chemistry\"]').click()"); pg.wait_for_timeout(600); got.clear(); pg.reload(); pg.wait_for_timeout(6500)
     check(not [u for u in got if 'weeks-chem' in u], 'a subject that is switched off is not downloaded')
     m = json.loads((DIST / 'site/manifest.webmanifest').read_text()); check(m['short_name'] == 'LampLite', 'on a phone it installs as LampLite')

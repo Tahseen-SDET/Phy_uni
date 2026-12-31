@@ -44,7 +44,7 @@ svg text { font-family: var(--sans); font-variant-ligatures: no-contextual; } .l
 .grid > .card:hover, .grid2 > .card:hover, .resource:hover, .unit-card:hover, .route:hover { transform: none; box-shadow: var(--card-sh); border-color: var(--accent); }
 .week-chip:hover, .day:hover, .calendar button:hover, .chapters button:hover, .semester button:hover, .utility-btn:hover, .scene-pill:hover { transform: none; box-shadow: none; }
 select, input, textarea { border-radius: calc(12px * var(--r)); }
-:where(select, input:not([type="range"], [type="checkbox"], [type="radio"], [type="file"]), textarea) { border-radius: calc(12px * var(--r)); border: 1px solid var(--stroke); }
+:where(select, input:not([type="range"], [type="checkbox"], [type="radio"], [type="file"]), textarea) { border-radius: calc(12px * var(--r)); border: 1px solid var(--stroke); background: var(--card); color: var(--ink); }
 
 /* ---------- the menu: a strip on the left, or along the bottom of a phone ---------- */
 .ll-sprite { position: absolute; }
@@ -61,7 +61,7 @@ select, input, textarea { border-radius: calc(12px * var(--r)); }
 .nav button:hover { transform: none; background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; }
 .nav button.active, .nav button.active:hover { background: var(--nav-on); color: var(--nav-on-ink); }
 .nav button.active svg { stroke-width: 2.2; }
-.main { max-width: 1480px; padding: 0 clamp(18px, 3vw, 48px) 72px; }
+.main { margin: 0 auto; max-width: 1480px; padding: 0 clamp(18px, 3vw, 48px) 72px; }
 
 /* ---------- the top bar ---------- */
 .topbar { top: 0; min-height: 64px; margin: 0 calc(-1 * clamp(18px, 3vw, 48px)) 18px; padding: 9px clamp(18px, 3vw, 48px); border: 0; border-radius: 0; background: color-mix(in srgb, var(--bg) 84%, transparent); gap: 10px; }
@@ -78,7 +78,7 @@ select, input, textarea { border-radius: calc(12px * var(--r)); }
   .sidebar { position: fixed; inset: auto 0 0 0; width: auto; height: auto; z-index: 101; padding: 5px max(6px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); border-right: 0; border-top: var(--bw) solid var(--rail-line); overflow: visible; display: block; }
   .sidebar .brand { display: none; }
   .sidebar .nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; overflow: visible; }
-  .sidebar .nav button { min-height: 54px; padding: 5px 1px; gap: 3px; font-size: calc(11px * var(--lk) * min(var(--ts), 1.1)); white-space: nowrap; border-radius: min(var(--nav-r), 16px); }
+  .sidebar .nav button { min-height: 54px; padding: 5px 1px; gap: 3px; font-size: min(calc(11px * var(--lk) * min(var(--ts), 1.1)), calc(3.05vw * var(--lk))); white-space: nowrap; border-radius: min(var(--nav-r), 16px); }
   .sidebar .nav button svg { width: 23px; height: 23px; }
   .main { padding: 0 clamp(14px, 3.4vw, 28px) calc(108px + env(safe-area-inset-bottom)); }
   .topmark { display: block; }
@@ -110,7 +110,7 @@ select, input, textarea { border-radius: calc(12px * var(--r)); }
 .ll-steps li::before { content: ""; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--glow); box-sizing: border-box; }
 .ll-steps li.done { color: var(--stage-ink); } .ll-steps li.done::before { background: var(--glow); }
 .ll-stage .row { gap: 10px 14px; }
-.ll-stage .pu-start, .ll-stage .btn.white { min-height: 54px; padding: 0 28px; font-size: calc(17px * var(--lk) * var(--ts)); border-radius: calc(var(--btn-r) * 1.25); }
+.ll-stage .pu-start, .ll-stage .btn.white { min-height: 54px; padding: 0 28px; font-size: calc(17px * var(--lk) * var(--ts)); border-radius: var(--cta-r, var(--btn-r)); }
 .pu-start svg { width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; fill: currentColor; }
 .ll-stage .pu-ghost, .hero .btn.pu-ghost, .hero .btn.pu-ghost:hover:not(:disabled) { background: transparent; border: var(--bw) solid var(--stage-line); color: var(--stage-ink); min-height: 46px; box-shadow: none; }
 .hero .btn.pu-ghost:hover:not(:disabled) { border-color: var(--stage-ink); }
@@ -168,7 +168,7 @@ button.ll-sub:hover { border-color: var(--stage-soft); }
 .ll-badge { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; } .ll-badge > span:nth-child(2) { flex: 1 1 240px; } .ll-badge p { margin: 0; }
 @media (max-width: 1050px) { .ll-duo { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
-  .ll-stage-in { grid-template-columns: minmax(0, 1fr); padding: 0 18px; gap: 14px; } .ll-stage-in > .ll-scene { order: -1; justify-self: center; margin: 14px auto 0; max-width: 460px; }
+  .ll-stage-in { grid-template-columns: minmax(0, 1fr); padding: 0 18px; gap: 14px; } .ll-stage-in > .ll-scene { order: -1; justify-self: center; margin: 14px auto 0; max-width: min(88%, 440px); } .ll-stage:not(.ll-begun) .ll-steps { display: none; }
   .ll-stage-in.solo { padding-bottom: 20px; }
   .ll-subs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 18px 18px; } .ll-sub { min-height: 54px; padding: 8px 10px; gap: 8px; }
   .hero.ll-stage p { font-size: 15px; } .ll-steps { margin-bottom: 14px; gap: 6px 13px; } .ll-stage .row .btn { flex: 1 1 auto; } .ll-stage .row .pu-start { flex: 1 1 100%; }
@@ -176,7 +176,8 @@ button.ll-sub:hover { border-color: var(--stage-soft); }
 }
 
 /* ---------- the subjects and the tabs on the other pages ---------- */
-.pu-subj { border-radius: calc(12px * var(--r)); font-family: var(--label); font-size: calc(14px * var(--lk) * var(--ts)); } .pu-subj.on { background: var(--stage); color: var(--stage-ink); }
+.pu-subj { border-radius: calc(12px * var(--r)); font-family: var(--label); font-size: calc(14px * var(--lk) * var(--ts)); } .pu-subj { display: inline-flex; align-items: center; gap: 8px; } .pu-subj svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .pu-subj.on, .pu-subj.on:hover { background: var(--stage); color: var(--stage-ink); }
+.day.done, .calendar button.done { background: color-mix(in srgb, var(--good-solid) 9%, var(--card)); } .route .pu-cov { order: 3; margin-left: auto; }
 .pu-subnav button { font-family: var(--label); font-size: calc(13.5px * var(--lk) * var(--ts)); border-radius: calc(99px * min(var(--r), 1)); } .pu-subnav button.on { background: var(--surface-tint); border-color: transparent; }
 
 /* ---------- Make it yours ---------- */

@@ -101,6 +101,6 @@ const SCENES = {
 let made = 0;
 const own = s => { const n = ++made; return s.replace(/(id="|url\(#)(ll(?:Au|Cl|Fl)\d)/g, `$1$2x${n}`); };
 const svg = s => s ? `<svg viewBox="0 0 560 400" aria-hidden="true" focusable="false">${own(s)}</svg>` : '';
-export const VIEW = '<div class="pu-nextpic view"><svg viewBox="0 0 220 300" preserveAspectRatio="xMidYMid slice"><use href="#llView" width="220" height="300"/></svg></div>';
+export const VIEW = '<div class="pu-nextpic view"><svg viewBox="0 0 220 300" preserveAspectRatio="xMidYMin slice"><use href="#llView" width="220" height="300"/></svg></div>';
 // The setting of a theme round a picture. Without one, what is beyond the door in the icon.
 export const sceneHtml = (style, picture) => { const s = (SCENES[style] || SCENES.quiet)(); return `<div class="ll-scene s-${style}" aria-hidden="true">${svg(s.back)}${picture ? `<div class="pu-nextpic">${picture}</div>` : VIEW}${svg(s.front)}</div>`; };

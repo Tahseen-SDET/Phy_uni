@@ -55,14 +55,14 @@ with sync_playwright() as pw:
     res = pg.inner_text('.pu-modal')
     check(n == 6 and 'Suggested start: week 6' in res and 'Units 1 to 2' in res, f'someone who knows Units 1 and 2 is sent to week 6 after {n} questions')
     pg.click('[data-pl-week="6"]'); wait(200)
-    check('WEEK 6' in view() and ev('state.week') == 6, 'starting there makes week 6 the next class')
+    check('week 6' in view().lower() and ev('state.week') == 6, 'starting there makes week 6 the next class')
     check(ev("PU.store.get().course.g9.known").__len__() == 2 and 'Suggested start: Grade 9, week 6' in view(), 'the start is remembered and shown')
     ev("navigate('year')"); wait(150)
     check(pg.locator('.pu-unit').count() == 9 and 'You know this' in view(), 'the course map shows 9 units and marks the ones already known')
 
     # ---------- 2. The menu (U6) ----------
     names = [x.strip().split('\n')[-1].strip() for x in pg.locator('#nav button').all_inner_texts()]
-    check([x.split(' ', 1)[-1] if not x[0].isalpha() else x for x in names] == ['Today', 'Course', 'Practice & Exams', 'Lab', 'Progress', 'Settings'], f'the menu has six items: {names}')
+    check([x.split(' ', 1)[-1] if not x[0].isalpha() else x for x in names] == ['Today', 'Course', 'Practice', 'Lab', 'Progress', 'Settings'], f'the menu has six items: {names}')
     want = {'year': ['Course map', 'Class', 'Textbook', 'Topics', 'Resources', 'All years'], 'lab': ['Animations', 'Data notebook', 'Phone sensors', 'Famous experiments', 'Capstone'], 'grades': ['Report card', 'Badges', 'For parents', 'Transcript']}
     for v, tabs in want.items():
         pg.click(f'#nav [data-nav="{v}"]'); wait(150)
@@ -82,9 +82,9 @@ with sync_playwright() as pw:
     pg.click('#view-class [data-mark]'); wait(250)
     st = ev("PU.store.get().study")
     check('g9:6:1' in st['finished'] and 'class' in st['badges'], 'finishing a class notes the time and earns the first badge')
-    ev("navigate('home')"); wait(150)
+    ev("navigate('home')"); wait(150); done = pg.get_attribute('.ll-subs', 'aria-label'); pg.click('[data-ll-subj="physics"]'); wait(100)
     t = view()
-    check('1 of 2 done' in t and 'day 2.' in pg.inner_text('.pu-classdone') and '1 study day in a row' in t and 'First class' in t, 'Today shows physics done, with day 2 next, the streak and the badge')
+    check('1 of 2 done' in done and 'day 2.' in pg.inner_text('.pu-classdone') and '1 study day in a row' in t and 'First class' in t, 'Today shows physics done, with day 2 next, the streak and the badge')
     pg.click('.pu-classdone [data-jump]'); wait(200)
     check(ev("[state.year, state.view, state.week, state.day].join()") == 'g9,class,6,2', 'and the next class can be taken now')
     pg.click('#view-class [data-mark]'); wait(150); pg.click('#view-class [data-mark]'); wait(150)
@@ -193,7 +193,7 @@ with sync_playwright() as pw:
     ev("PU.store.flush()"); wait(300); pg.reload(); wait(1200)
     got = ev("(() => { const d = PU.store.get(); return { b: Object.keys(d.study.badges).length, c: !!d.capstone.g9.doneAt, t: Object.values(d.course.g9.tests).some(x => x.passedAt), s: d.course.g9.start }; })()")
     check(got['b'] >= 4 and got['c'] and got['t'] and got['s'] == 6, f'badges, capstone, unit test and start week are still there after a reload {got}')
-    check(ev("state.view") == 'home' and pg.locator('.pu-classes > section').count() == 2, 'the app opens on the Today page')
+    check(ev("state.view") == 'home' and pg.locator('[data-ll-subj]').count() == 2, 'the app opens on the Today page')
     # A backup carries all of it.
     check(ev("(() => { const d = PU.store.exportData(); return !!(d.study && d.course.g9 && d.capstone.g9); })()"), 'a backup includes it all')
     ctx.close()
@@ -222,8 +222,9 @@ with sync_playwright() as pw:
     pg.evaluate("navigate('home')"); wait2(150)
     y = pg.evaluate("document.querySelector('.pu-start').getBoundingClientRect().bottom")
     check(y < 640, f'Start is on the first screen of a phone (at {round(y)} px)')
-    pg.click('#menuToggle'); wait2(400); pg.click('#nav [data-nav="grades"]'); wait2(400)
-    check(pg.evaluate("state.view") == 'grades' and not pg.evaluate("document.body.classList.contains('nav-open')"), 'the menu opens a page and closes')
+    bar = pg.evaluate("(() => { const n = document.querySelector('#nav').getBoundingClientRect(), b = [...document.querySelectorAll('#nav button')].map(x => x.getBoundingClientRect()); return { low: innerHeight - n.bottom < 20, all: b.length === 6 && b.every(r => r.left >= 0 && r.right <= innerWidth && r.height >= 44 && r.width >= 44) }; })()")
+    pg.click('#nav [data-nav="grades"]'); wait2(300)
+    check(bar['low'] and bar['all'] and pg.evaluate("state.view") == 'grades', f'the six sections are in reach at the bottom of a phone {bar}')
     ctx.close(); b.close()
 
 check(not errs, f'no page errors {errs[:3]}')
