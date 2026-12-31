@@ -360,7 +360,7 @@ function refresh(inst, feedback, kind) {
   wrap.innerHTML = renderProblem(inst.problem, { mode: inst.mode, ctx: inst.ctx, iidPrefix: inst.iid.split(':')[0], number: el.dataset.number });
   const neu = wrap.firstElementChild;
   el.replaceWith(neu);
-  if (feedback) { const f = neu.querySelector('.pu-feedback'); f.innerHTML = feedback; f.className = 'pu-feedback ' + (kind || ''); }
+  if (feedback) { const f = neu.querySelector('.pu-feedback'); f.innerHTML = feedback; f.className = 'pu-feedback ' + (kind || ''); if (kind === 'good' || kind === 'bad') neu.classList.add('ll-' + kind); }
 }
 
 export function responseOf(inst) {

@@ -1,0 +1,25 @@
+/* Pixel Quest: an old video game. Every corner is a step, every button has a side to press. */
+[data-style="pixel"] {
+  --lk: 1.36;
+  --head: "Jersey 15", var(--sans); --label: "Jersey 15", var(--sans); --head-w: 400; --head-ls: .01em; --head-lh: 1.02; --head-size: 1.32; --btn-w: 400; --r: 0; --bw: 0px; --btn-r: 0px; --nav-r: 0px;
+  --px: 4px; --step: polygon(0 var(--px), var(--px) var(--px), var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px), 100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
+  --btn-sh: inset 0 -5px 0 #00000038, inset 0 3px 0 #ffffff38; --card-sh: inset 0 0 0 4px var(--stroke);
+  --page: conic-gradient(color-mix(in srgb, var(--stroke) 30%, transparent) 25%, transparent 0 50%, color-mix(in srgb, var(--stroke) 30%, transparent) 0 75%, transparent 0); --page-size: 32px 32px;
+  --stage-bg: linear-gradient(color-mix(in srgb, var(--glow) 9%, transparent) 50%, transparent 0) 0 0 / 100% 8px, var(--stage); --stage-r: 0px;
+  --lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48' shape-rendering='crispEdges'%3E%3Cpath d='M15 0h10v10H15zM10 10h20v5h5v5h5v15h-5v5h-5v5H10v-5H5v-5H0V20h5v-5h5z'/%3E%3C/svg%3E");
+  --wx: 11%; --wy: 18.5%; --ww: 78%; --wh: 54%; --wr: 0;
+}
+[data-style="pixel"] :is(.card, .btn, .hero, .ll-sub, .nav button, .pu-prob, .topbar select, .profile-chip, .utility-btn, .pu-tile, .pu-unum, .appearance-popover) { clip-path: var(--step); }
+[data-style="pixel"] .btn { padding-bottom: 13px; } [data-style="pixel"] .btn:active:not(:disabled) { box-shadow: inset 0 3px 0 #00000038; transform: translateY(3px); }
+[data-style="pixel"] .btn.outline, [data-style="pixel"] .btn.secondary { background: var(--surface-tint); }
+[data-style="pixel"] :is(.topbar select, .profile-chip, .utility-btn, .pu-tile, .pu-prob, .ll-lamp-box) { box-shadow: inset 0 0 0 3px var(--stroke); }
+[data-style="pixel"] .nav button { font-weight: 400; } [data-style="pixel"] :is(.ll-now, .pu-subj, .pu-subnav button, .topbar select, .profile-chip) { font-weight: 400; }
+[data-style="pixel"] .ll-sub { border: 0; box-shadow: inset 0 0 0 4px var(--stage-line); } [data-style="pixel"] .ll-sub[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--glow); } [data-style="pixel"] .ll-sub strong { font-weight: 400; }
+[data-style="pixel"] .ll-sub[aria-pressed="true"] strong::before { content: "▶ "; color: var(--glow); }
+[data-style="pixel"] .bar { height: 16px !important; padding: 4px; background: var(--ink); border-radius: 0; } [data-style="pixel"] .bar > i { border-radius: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 8px, var(--ink) 8px 10px); }
+:root[data-style="pixel"][data-theme="dark"] .bar { background: #000; } :root[data-style="pixel"][data-theme="dark"] .bar > i { background: repeating-linear-gradient(90deg, var(--accent) 0 8px, #000 8px 10px); }
+[data-style="pixel"] .ll-week::before { border-radius: 0; height: 0; border-bottom-style: dashed; border-bottom-width: 4px; } [data-style="pixel"] .ll-week li > i { width: 4px; } [data-style="pixel"] .ll-steps li::before { border-radius: 0; }
+[data-style="pixel"] .sidebar { border-right: 4px solid var(--stroke); } [data-style="pixel"] .ll-cards i, [data-style="pixel"] .ll-cards b { box-shadow: 0 0 0 4px var(--stroke); }
+[data-style="pixel"] :is(input, textarea, select, .control, .pu-opt, .pu-num) { outline-offset: 0; box-shadow: inset 0 0 0 2px var(--stroke); }
+[data-style="pixel"] .tp-page, [data-style="pixel"] .tp-card { --px: 3px; } [data-style="pixel"] .tp-card { box-shadow: inset 0 0 0 2px var(--stroke); } [data-style="pixel"] .tp-stage { clip-path: var(--step); }
+@media (max-width: 900px) { [data-style="pixel"] .sidebar { border-right: 0; border-top: 4px solid var(--stroke); } }

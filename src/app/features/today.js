@@ -1,12 +1,13 @@
-// The Today page (U5): the next class with a Start button, minutes this week, the streak, today's review and the
-// latest badge. A grade with more than one subject has a class card for each (see timetable.js).
-import { esc } from '../core/dom.js';
+// The Today page: the next class on the stage, in the theme's own setting, with a Start button; the week as a string
+// of lamps, with the streak; today's review; the road through the year; and the latest badge.
+import { esc, fitFormulas } from '../core/dom.js';
 import { pack, coverage, graphNode } from '../core/content.js';
 import * as store from '../core/store.js';
 import { yearInfo, yearName, gradeName, gradeOf, yearIn, isTrial } from '../core/subjects.js';
 import { isOpenWeek, slotOf, posOf, weekLabel, weekRef, pathLength } from '../core/yearplan.js';
 import { weekMinutes, hoursText, isoDay } from '../engine/study.js';
 import { figureHtml } from './figures.js';
+import { sceneHtml } from './scenes.js';
 import { classSteps, units, hasUnitPages, startWeek, openPlan, classCount } from './course.js';
 import { dayPlan, gradeSubjects, comingSubjects, myYears, setAside, weekGoal } from './timetable.js';
 import { dailyState, dailyProblemsHtml, addMore, loadReviewYears } from './daily.js';
@@ -19,62 +20,86 @@ let open = false;        // the review questions are showing
 const DAY_NAME = { 1: 'Explore and learn', 2: 'Worked examples and problems', 3: 'Predict and test with the animation', 4: 'Investigate and argue', 5: 'Exit check and reflection' };
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
 
-const HERO = { physics: '', chemistry: 'pu-s-chem', biology: 'pu-s-bio', maths: 'pu-s-math', science: 'pu-s-sci' };
-// What a class is called on its card: { title, sub, where, pic, steps, begun, minutes }.
+// ---------- the stage: the next class of one subject, in the theme's own setting ----------
+const ICON = {
+  physics: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',
+  chemistry: '<path d="M9 3h6M10 3v6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3M7.5 14h9"/>',
+  biology: '<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>', maths: '<path d="M4 20V4l16 16zM8 16v-3l3 3z"/>'
+};
+const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[id] || ICON.physics}</svg>`;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>';
+let lit = null;          // the subject on the stage, once the learner has picked one
+let moved = false;       // it has just been picked: the light swings over (Movement: Full)
+
+// What a class is called on its card: { title, sub, where, pic, steps, begun }.
 function classInfo(year, c) {
   const y = yearInfo(year), w = getWeek(y, c.week), p = pack(year, c.week), isOpen = isOpenWeek(year, c.week), slot = slotOf(year, c.week);
   const plan = isOpen && openPlan(year, c.week), day = plan ? plan.days[c.day - 1] : null, steps = p && classSteps(p, c.day);
   return {
     title: isOpen ? `Open week: ${day ? day.title.toLowerCase() : 'catch up and revise'}` : w.weekTitle,
     sub: day ? plan.purpose : `${isResearch(year) ? RESEARCH_DAYS[c.day - 1] : DAY_NAME[c.day]}. About ${y.minutes} minutes.`,
-    where: `${weekLabel({ year, week: c.week, code: slot && slot.code })} · Day ${c.day}`.toUpperCase(),
+    where: `${weekLabel({ year, week: c.week, code: slot && slot.code })} · Day ${c.day}`,
     pic: p && (p.hook.scene || p.hook.figure), steps, begun: !!steps && steps.some(x => x.done)
   };
 }
-// One subject's class for today. `many`: the grade has more than one subject, so each card names its own.
-function nextCard({ subject, year, next, done, aside }, many) {
-  const y = yearInfo(year), tag = many ? `${subject.icon} ${esc(subject.name.toUpperCase())}${isTrial(year) ? ' · TRIAL' : ''} · ` : '', go = `data-pu-year="${esc(year)}"`, look = HERO[subject.id] || '';
-  if (!next) return `<section class="hero pu-next ${look}"><div><div class="eyebrow">${tag}${esc(gradeName(year))}</div><h2>${isTrial(year) ? `You've finished the trial lesson${coverage(year).written === 1 ? '' : 's'}.` : `You've finished every class of the year.`}</h2><p>${isTrial(year) ? `More ${esc(subject.study)} is on its way. The questions come back in your review.` : 'Revise with the unit sets, sit the final, or move on to the next year.'}</p><div class="row">${isTrial(year) ? `<button class="btn white" ${go} data-nav="year">Look back at ${coverage(year).written === 1 ? 'it' : 'them'}</button>` : `<button class="btn white" ${go} data-nav="exams">Practice and exams</button><button class="btn pu-ghost" data-nav="catalog">Choose the next year</button>`}</div></div></section>`;
-  const x = classInfo(year, next), jump = `${go} data-jump="${next.week}:${next.day}"`;
-  if (many && done.length && !x.begun) {
-    const [, w, d] = done[done.length - 1].split(':'), was = getWeek(y, Number(w));
-    return `<section class="card pad pu-classdone ${look}" aria-label="${esc(subject.name)}, done for today"><div><div class="eyebrow">${tag}DONE FOR TODAY</div><h2><span aria-hidden="true">✓</span> ${esc(was.weekTitle)}, day ${d}</h2><p class="small muted">Next in ${esc(subject.study)} is ${esc(weekRef(year, next.week))}, day ${next.day}${Number(w) === next.week ? '' : `: ${esc(x.title)}`}.</p></div><button class="btn sm outline" ${jump}>Take the next one now</button></section>`;
+// How a subject stands today: 'todo', 'begun', 'done' (a class of it is finished today), 'aside' or 'over' (no class left).
+const standing = (p, many) => { if (!p.next) return 'over'; const x = classInfo(p.year, p.next); return x.begun ? 'begun' : many && p.done.length ? 'done' : many && p.aside ? 'aside' : 'todo'; };
+const stageBox = (cls, label, words, pic, foot) => `<section class="hero ll-stage ${cls}" aria-label="${label}"><div class="ll-stage-in ${foot ? '' : 'solo'} ${moved ? 'll-swap' : ''}"><div class="ll-words">${words}</div>${sceneHtml(LOOK.p.style, pic && figureHtml({ ...pic, caption: undefined, alt: '' }))}</div>${foot || ''}</section>`;
+// One subject's class for today. `many`: the grade has more than one subject, so the card names its own.
+function stageCard(p, many, foot) {
+  const { subject, year, next, done } = p, y = yearInfo(year), go = `data-pu-year="${esc(year)}"`, tag = many ? `${esc(subject.name)}${isTrial(year) ? ', trial' : ''} · ` : '';
+  const how = standing(p, many), line = t => `<p class="ll-now">${tag ? `<span class="sr-only">${tag}</span>` : ''}${t}</p>`, cls = `pu-next ll-${how} pu-s-${esc(subject.id)}`;
+  if (how === 'over') {
+    const trial = isTrial(year), one = coverage(year).written === 1;
+    return stageBox(cls, many ? `${esc(subject.name)}, finished` : 'Next class', `${line(esc(gradeName(year)))}<h2>${trial ? `You've finished the trial lesson${one ? '' : 's'}.` : `You've finished every class of the year.`}</h2><p>${trial ? `More ${esc(subject.study)} is on its way. The questions come back in your review.` : 'Revise with the unit sets, sit the final, or move on to the next year.'}</p><div class="row">${trial ? `<button class="btn white" ${go} data-nav="year">Look back at ${one ? 'it' : 'them'}</button>` : `<button class="btn white" ${go} data-nav="exams">Practice and exams</button><button class="btn pu-ghost" data-nav="catalog">Choose the next year</button>`}</div>`, null, foot);
   }
-  if (many && aside && !x.begun) return `<section class="card pad pu-classdone aside ${look}" aria-label="${esc(subject.name)}, not today"><div><div class="eyebrow">${tag}NOT TODAY</div><h2>${esc(x.title)}, day ${next.day}</h2><p class="small muted">It stays your next ${esc(subject.study)} class.</p></div><button class="btn sm outline" data-pu-aside="${subject.id}:off">Bring it back</button></section>`;
-  return `<section class="hero pu-next ${look} ${x.pic ? 'has-pic' : ''} ${x.begun ? 'begun' : ''}" aria-label="${many ? esc(subject.name) + ', next class' : 'Next class'}"><div><div class="eyebrow">${tag}${x.begun ? 'CARRY ON' : 'NEXT CLASS'} · ${esc(x.where)}</div><h2>${esc(x.title)}</h2><p>${esc(x.sub)}</p>${x.steps ? `<ol class="pu-nsteps" aria-label="Steps in this class">${x.steps.map(s => `<li class="${s.done ? 'done' : ''}">${s.done ? '✓ ' : ''}${esc(s.name)}<span class="sr-only">${s.done ? ', done' : ', to do'}</span></li>`).join('')}</ol>` : ''}<div class="row"><button class="btn white pu-start" ${jump}>▶ ${x.begun ? 'Continue' : 'Start'}${many ? `<span class="sr-only"> ${esc(subject.study)}</span>` : ''}</button><button class="btn pu-ghost" ${go} data-nav="year">Course map</button>${many && !x.begun ? `<button class="btn pu-ghost" data-pu-aside="${subject.id}:on">Not today</button>` : ''}</div></div>${x.pic ? `<div class="pu-nextpic" aria-hidden="true">${figureHtml({ ...x.pic, caption: undefined, alt: '' })}</div>` : ''}</section>`;
+  const x = classInfo(year, next), jump = `${go} data-jump="${next.week}:${next.day}"`;
+  if (how === 'done') {
+    const [, w, d] = done[done.length - 1].split(':'), was = getWeek(y, Number(w)), p2 = pack(year, Number(w));
+    return stageBox(cls + ' pu-classdone', `${esc(subject.name)}, done for today`, `${line('Done for today')}<h2><span aria-hidden="true">✓</span> ${esc(was.weekTitle)}, day ${d}</h2><p>Next in ${esc(subject.study)} is ${esc(weekRef(year, next.week))}, day ${next.day}${Number(w) === next.week ? '' : `: ${esc(x.title)}`}.</p><div class="row"><button class="btn pu-ghost" ${jump}>Take the next one now</button></div>`, p2 && (p2.hook.scene || p2.hook.figure), foot);
+  }
+  if (how === 'aside') return stageBox(cls + ' pu-classdone aside', `${esc(subject.name)}, not today`, `${line('Not today')}<h2>${esc(x.title)}, day ${next.day}</h2><p>It stays your next ${esc(subject.study)} class.</p><div class="row"><button class="btn pu-ghost" data-pu-aside="${subject.id}:off">Bring it back</button></div>`, x.pic, foot);
+  return stageBox(cls, many ? esc(subject.name) + ', next class' : 'Next class', `${line(`${x.begun ? 'Carry on' : esc(LOOK.about().next)} · ${esc(x.where)}`)}<h2>${esc(x.title)}</h2><p>${esc(x.sub)}</p>${x.steps ? `<ol class="ll-steps" aria-label="Steps in this class">${x.steps.map(s => `<li class="${s.done ? 'done' : ''}">${esc(s.name)}<span class="sr-only">${s.done ? ', done' : ', to do'}</span></li>`).join('')}</ol>` : ''}<div class="row"><button class="btn white pu-start" ${jump}>${PLAY}${x.begun ? 'Continue' : 'Start class'}${many ? `<span class="sr-only">: ${esc(subject.study)}</span>` : ''}</button><button class="btn pu-ghost" ${go} data-nav="year">Course map</button>${many && !x.begun ? `<button class="btn pu-ghost" data-pu-aside="${subject.id}:on">Not today</button>` : ''}</div>`, x.pic, foot);
 }
-// Today's classes: one card in a grade with one subject; in a grade with more, one for each, to take in any order.
-function classesHtml() {
+// Today's classes. In a grade with more than one subject, one is on the stage and the others are a tap away, in any order.
+function stageHtml() {
   const plan = dayPlan(), many = gradeSubjects().length > 1;
-  if (!many) return `<div class="pu-nextwrap">${nextCard(plan[0], false)}</div>`;
-  const did = plan.filter(p => p.done.length).length, soon = comingSubjects().map(s => s.name);
-  return `<div class="pu-nextwrap"><div class="between pu-classhead"><h2>Today's classes</h2><span class="pill ${did === plan.length ? 'good' : ''}">${did} of ${plan.length} done</span></div>
-  <p class="small muted">${plan.length > 1 ? 'One class a day in each subject. Take them in any order, or leave one: it stays next until you come back to it.' : 'You can add more subjects in Settings.'}</p>
-  <div class="pu-classes n${plan.length}">${plan.map(p => nextCard(p, true)).join('')}</div>${soon.length ? `<p class="small muted">${soon.length > 1 ? soon.slice(0, -1).join(', ') + ' and ' + soon[soon.length - 1] : soon[0]} will join once ${soon.length > 1 ? 'their' : 'its'} lessons are written.</p>` : ''}</div>`;
+  if (!many) return stageCard(plan[0], false);
+  const how = plan.map(p => standing(p, true)), first = Math.max(0, ['begun', 'todo', 'done', 'aside', 'over'].map(h => how.indexOf(h)).find(i => i >= 0));
+  const at = Math.max(0, plan.findIndex(p => p.subject.id === lit)), on = lit && plan[at].subject.id === lit ? at : first;
+  const did = plan.filter(p => p.done.length).length;
+  const small = (p, i) => ({ over: 'Year finished', done: 'Done for today', aside: 'Not today', begun: 'Carry on' })[how[i]] || weekRef(p.year, p.next.week).replace(/^./, c => c.toUpperCase()) + `, day ${p.next.day}`;
+  const foot = `<div class="ll-subs" role="group" aria-label="Today's classes: ${did} of ${plan.length} done. Take them in any order.">${plan.map((p, i) => `<button type="button" class="ll-sub" data-ll-subj="${esc(p.subject.id)}" aria-pressed="${i === on}">${icon(p.subject.id)}<span><strong>${esc(p.subject.name)}${how[i] === 'done' ? ' <span class="tick" aria-hidden="true">✓</span>' : ''}</strong><small>${esc(small(p, i))}</small></span></button>`).join('')}${comingSubjects().map(s => `<div class="ll-sub soon">${icon(s.id)}<span><strong>${esc(s.name)}</strong><small>Lessons on the way</small></span></div>`).join('')}</div>`;
+  return stageCard(plan[on], true, foot);
 }
 
+// ---------- the week: a string of lamps, one for each day with study in it ----------
+let litBefore = null;     // how many lamps were on the last time the week was drawn: a new one comes on
+const NUMBER = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'], HANG = [4, 13, 19, 21, 19, 13, 4];
 function weekCard() {
-  const wk = weekMinutes(store.get().study || {}), goal = weekGoal(), s = currentStreak(), today = isoDay(Date.now()), L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], N = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  const top = Math.max(30, ...wk.days.map(d => d.min)), pc = Math.min(100, Math.round(wk.total / goal * 100));
-  const words = wk.days.map((d, i) => d.min ? `${N[i]} ${d.min} minutes` : '').filter(Boolean).join(', ') || 'no study time yet';
+  const wk = weekMinutes(store.get().study || {}), goal = weekGoal(), s = currentStreak(), today = isoDay(Date.now()), N = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const pc = Math.min(100, Math.round(wk.total / goal * 100)), on = wk.days.filter(d => d.min).length, fresh = litBefore !== null && on > litBefore; litBefore = on;
   const say = !s.days ? 'Study today to start a streak.' : s.today ? (s.days === 1 ? 'You studied today. That\'s day 1.' : 'You studied today. Well done.') : `Study today to make it ${s.days + 1}.`;
-  return `<section class="card pad pu-weekcard"><h2>This week</h2><div class="pu-bignum">${hoursText(wk.total)} <small>of ${hoursText(goal)}</small></div><div class="bar" role="progressbar" aria-label="Weekly goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div>
-  <div class="pu-bars" role="img" aria-label="Minutes each day this week: ${esc(words)}">${wk.days.map((d, i) => `<span class="${d.iso === today ? 'today' : ''}"><i style="height:${d.min ? Math.max(8, Math.round(d.min / top * 100)) : 0}%"></i><b>${L[i]}</b></span>`).join('')}</div>
-  <p class="pu-streak"><span aria-hidden="true">🔥</span> <span><strong>${s.days ? `${s.days} study day${s.days > 1 ? 's' : ''} in a row` : 'No streak yet'}</strong><br><span class="small muted">${say}</span></span></p></section>`;
+  return `<section class="card pu-weekcard"><div class="ll-top"><h2>${on ? `${NUMBER[on]} lamp${on > 1 ? 's' : ''} lit this week` : 'This week\'s lamps'}</h2><span><b>${hoursText(wk.total)}</b> of ${hoursText(goal)}</span></div>
+  <ol class="ll-week" aria-label="Study time each day this week">${wk.days.map((d, i) => `<li class="${d.iso === today ? 'today' : ''}"><i style="--d:${HANG[i]}" aria-hidden="true"></i><span class="ll-lamp ${d.min ? 'on' : ''} ${fresh && d.iso === today ? 'fresh' : ''}" aria-hidden="true"></span><b aria-hidden="true">${N[i].slice(0, 3)}</b><span class="sr-only">${N[i]}${d.iso === today ? ', today' : ''}: </span><small>${d.min ? `${d.min} min` : `<span class="sr-only">none</span>${d.iso === today ? '<span aria-hidden="true">today</span>' : ''}`}</small></li>`).join('')}</ol>
+  <div class="bar" role="progressbar" aria-label="Weekly goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div>
+  <p class="pu-streak"><span><strong>${s.days ? `${s.days} study day${s.days > 1 ? 's' : ''} in a row` : 'No streak yet'}</strong>. ${say}</span></p></section>`;
 }
 
+// ---------- the review: questions to bring back ----------
+const pile = (n, title, text) => `<div class="ll-pile"><div class="ll-cards" aria-hidden="true"><i></i><i></i><b>${n}</b></div><div><h2>${title}</h2><p>${text}</p></div></div>`;
 function reviewCard() {
-  if (!store.isReady()) return '<section class="card pad pu-reviewcard"><h2>Review</h2><p class="muted">Opening your records…</p></section>';
+  if (!store.isReady()) return `<section class="card pu-reviewcard">${pile('…', 'Review', 'Opening your records…')}</section>`;
   const r = dailyState(), n = r.pids.length, k = r.left.length;
   if (!r.ready) { loadReviewYears().then(ok => { if (ok.length && state.view === 'home' && !open) draw(); }); }
-  if (!n) return `<section class="card pad pu-reviewcard"><h2>Review</h2><p><strong>Nothing to review today.</strong></p><p class="small muted">Questions you solve come back after 1, 3, 7, 21 and 60 days, and ones you were sure about but got wrong come back the next day.</p></section>`;
-  if (!k) return `<section class="card pad pu-reviewcard done"><h2>Review</h2><p><strong>✓ Today's ${n} question${n > 1 ? 's are' : ' is'} done.</strong></p><p class="small muted">${r.waiting ? `${r.waiting} more ${r.waiting > 1 ? 'are' : 'is'} waiting for the next days.` : 'Nothing else is waiting.'}</p>${r.waiting ? '<button class="btn sm outline" data-pu-daily-more>Do a few more now</button>' : ''}</section>`;
-  return `<section class="card pad pu-reviewcard"><h2>Review</h2><div class="pu-bignum">${k} <small>question${k > 1 ? 's' : ''} ${r.done.length ? 'left' : 'for today'}</small></div>${r.sure.length ? `<p class="small">${r.sure.length === n ? 'Answers you were sure about and got wrong.' : `Starts with ${r.sure.length === 1 ? 'one' : r.sure.length} you were sure about and got wrong.`}</p>` : '<p class="small muted">From weeks you have finished. Remembering them now is what makes them stick.</p>'}<button class="btn sm" data-pu-daily>${open ? 'Hide the questions' : r.done.length ? 'Carry on' : 'Start the review'}</button></section>`;
+  if (!n) return `<section class="card pu-reviewcard">${pile('0', 'Nothing to review today', 'Questions you solve come back after 1, 3, 7, 21 and 60 days. Ones you were sure about but got wrong come back the next day.')}</section>`;
+  if (!k) return `<section class="card pu-reviewcard done">${pile('✓', `Today's ${n} question${n > 1 ? 's are' : ' is'} done`, r.waiting ? `${r.waiting} more ${r.waiting > 1 ? 'are' : 'is'} waiting for the next days.` : 'Nothing else is waiting.')}${r.waiting ? '<button class="btn outline" data-pu-daily-more>Do a few more now</button>' : ''}</section>`;
+  return `<section class="card pu-reviewcard">${pile(k, `Question${k > 1 ? 's' : ''} to bring back`, `<span class="sr-only">${k} ${r.done.length ? 'left' : 'for today'}. </span>${r.sure.length ? (r.sure.length === n ? 'Answers you were sure about and got wrong.' : `Starts with ${r.sure.length === 1 ? 'one' : r.sure.length} you were sure about and got wrong.`) : 'From weeks you have finished. Remembering them now is what makes them stick.'}`)}<button class="btn" data-pu-daily>${open ? 'Hide the questions' : r.done.length ? 'Carry on' : 'Start the review'}</button></section>`;
 }
 
 function badgeCard() {
   const b = badgeState();
-  return `<section class="card pad pu-badgecard"><h2>Latest badge</h2>${b.latest ? `<p class="pu-badgeline"><span class="pu-badge-icon" aria-hidden="true">${b.latest.icon}</span><span><strong>${esc(b.latest.name)}</strong><br><span class="small muted">${new Date(b.latest.at).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}</span></span></p>` : '<p class="muted">None yet.</p>'}${b.next ? `<p class="small"><strong>Next: ${esc(b.next.name)}.</strong> ${esc(b.next.how)}</p>` : ''}<button class="btn sm outline" data-nav="badges">All badges (${b.count} of ${b.total})</button></section>`;
+  return `<section class="card pu-badgecard ll-badge"><span class="pu-badge-icon" aria-hidden="true">${b.latest ? b.latest.icon : '🏅'}</span><span><strong>${b.latest ? `Latest badge: ${esc(b.latest.name)}` : 'No badge yet'}</strong>${b.next ? `<br><span class="small muted">Next: ${esc(b.next.name)}. ${esc(b.next.how)}</span>` : ''}</span><button class="btn sm outline" data-nav="badges">All badges (${b.count} of ${b.total})</button></section>`;
 }
 
 const STATE_WORD = { done: 'finished', tested: 'tested out', now: 'you are here', started: 'started', known: 'known already', todo: 'not started' };
@@ -84,13 +109,14 @@ function calendarLine(year) {
   const n = Math.min(todaySlot(), pathLength(year) * 5), w = Math.floor((n - 1) / 5) + 1, d = (n - 1) % 5 + 1;
   return `<p class="small muted">By your calendar, today is week ${w}, day ${d}. <button type="button" class="pu-linkbtn small" data-pu-year="${esc(year)}" data-today>Go there</button></p>`;
 }
+const POST = '<svg class="ll-post" viewBox="0 0 64 86" aria-hidden="true" focusable="false"><path class="l" d="M20 26H44L60 86H4Z"/><path class="p" d="M32 26V86"/><path class="h" d="M16 28C16 14 24 8 32 8S48 14 48 28Z"/></svg>';
 // The road through each subject's year. A trial lesson has none.
 const roadsHtml = () => myYears().map(roadHtml).join('');
 function roadHtml(year) {
   const y = yearInfo(year), go = `data-pu-year="${esc(year)}"`;
   if (!hasUnitPages(y.id) || isTrial(y.id)) return '';
   const us = units(y.id), here = us.find(u => u.state === 'now') || us[0], count = classCount(y.id);
-  return `<section class="card pad section pu-road"><div class="between"><h2>Your road through ${esc(yearName(y.id))}</h2><span class="small muted">${count.done} of ${count.total} classes done</span></div><ol>${us.map(u => { const pc = u.state === 'tested' ? 100 : Math.round(u.done / (u.total || 1) * 100); return `<li style="flex-grow:${u.weeks.length}"><button type="button" class="pu-seg-${u.state}" ${go} data-pu-unit="${u.number}" aria-label="Unit ${u.number}, ${esc(u.title)}: ${STATE_WORD[u.state]}, ${u.total ? `${u.done} of ${u.total} classes` : 'being written'}"><span class="bar"><i style="width:${pc}%"></i></span><b>${u.finished ? '✓' : u.number}</b></button></li>`; }).join('')}</ol><p class="small"><strong>Unit ${here.number}: ${esc(here.title)}</strong> · weeks ${here.from}–${here.to} · <button type="button" class="pu-linkbtn" ${go} data-pu-unit="${here.number}">Open the unit page</button></p>${calendarLine(y.id)}</section>`;
+  return `<section class="card section pu-road"><div class="ll-top"><h2>Your road through ${esc(yearName(y.id))}</h2><span><b>${count.done}</b> of ${count.total} classes done</span></div><ol>${us.map(u => { const pc = u.state === 'tested' ? 100 : Math.round(u.done / (u.total || 1) * 100); return `<li style="flex-grow:${u.weeks.length}"><button type="button" class="pu-seg-${u.state}" ${go} data-pu-unit="${u.number}" aria-label="Unit ${u.number}, ${esc(u.title)}: ${STATE_WORD[u.state]}, ${u.total ? `${u.done} of ${u.total} classes` : 'being written'}">${POST}<span class="bar"><i style="width:${pc}%"></i></span><b>${u.finished ? '✓' : u.number}</b></button></li>`; }).join('')}</ol><p class="small"><strong>Unit ${here.number}: ${esc(here.title)}</strong> · weeks ${here.from}–${here.to} · <button type="button" class="pu-linkbtn" ${go} data-pu-unit="${here.number}">Open the unit page</button></p>${calendarLine(y.id)}</section>`;
 }
 
 // What the placement check found: where to start, and what to patch first (J2).
@@ -111,10 +137,11 @@ export function renderToday(v) {
   setReviewing(open);
   const firstRun = typeof IS_FIRST_RUN !== 'undefined' && IS_FIRST_RUN;   // the welcome already asks for the name
   const who = !firstRun && isDefaultLearnerName(pr.name) && !pr.noName ? `<section class="card pad section pu-who-card"><h2>Make LampLite yours</h2><p class="small muted">Add your name and pick an avatar. They show at the top of every page.</p>${whoFieldsHtml('puHome')}<div class="row"><button type="button" class="btn sm" data-pu-who-save>Save</button><button type="button" class="btn sm outline" data-pu-who-skip>Not now</button></div></section>` : '';
-  v.innerHTML = `<div class="pu-today"><div class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })} · ${esc(gradeName(state.year))}</div><h1>${greeting()}${name ? ', ' + esc(name) : ''}</h1>${cov.written ? '' : `<p class="muted">${esc(y.name)} shows its syllabus so far: its titles, animations and resources are here, and its full lessons are still to be written.</p>`}
-  <div class="pu-today-grid">${classesHtml()}${reviewCard()}${weekCard()}${badgeCard()}</div>
+  v.innerHTML = `<div class="pu-today"><div class="ll-hello"><p class="ll-date">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })} · ${esc(gradeName(state.year))}</p><h1>${greeting()}${name ? ', ' + esc(name) : ''}</h1></div>${cov.written ? '' : `<p class="muted">${esc(y.name)} shows its syllabus so far: its titles, animations and resources are here, and its full lessons are still to be written.</p>`}
+  ${stageHtml()}<div class="ll-duo">${weekCard()}${reviewCard()}</div>
   <div id="puDaily" ${daily ? '' : 'hidden'}>${daily ? `<section class="card pad section pu-warmup"><h2>Today's review</h2><p class="small muted">Try each one before you look anything up.</p>${daily}</section>` : ''}</div>
-  ${who}${placementHtml()}${roadsHtml()}${backupCardHtml()}</div>`;
+  ${who}${placementHtml()}${roadsHtml()}${badgeCard()}${backupCardHtml()}</div>`;
+  moved = false;
 }
 
 document.addEventListener('click', e => {
@@ -125,7 +152,13 @@ document.addEventListener('click', e => {
     if (open) { const el = document.getElementById('puDaily'); if (el) { el.scrollIntoView({ block: 'start' }); const f = el.querySelector('input, button.pu-opt, textarea'); if (f) f.focus({ preventScroll: true }); } }
     return;
   }
-  if (b.dataset.puAside) { const [id, how] = b.dataset.puAside.split(':'); setAside(id, how === 'on'); draw(); return; }
+  if (b.dataset.llSubj) {
+    if (lit !== b.dataset.llSubj) moved = true;
+    lit = b.dataset.llSubj; const st = b.closest('.ll-stage'); st.outerHTML = stageHtml(); moved = false; fitFormulas();
+    const back = document.querySelector(`[data-ll-subj="${lit}"]`); if (back) back.focus({ preventScroll: true });
+    return;
+  }
+  if (b.dataset.puAside) { const [id, how] = b.dataset.puAside.split(':'); setAside(id, how === 'on'); lit = how === 'on' ? null : id; draw(); return; }
   if (b.hasAttribute('data-pu-daily-more')) { if (addMore()) open = true; draw(); return; }
   if (b.hasAttribute('data-pu-who-save') || b.hasAttribute('data-pu-who-skip')) {
     if (b.hasAttribute('data-pu-who-save')) saveWhoFrom(b.closest('.pu-who-card'), 'puHome');
@@ -133,6 +166,8 @@ document.addEventListener('click', e => {
     if (state.view === 'home') draw();
   }
 });
+// Another theme: its own setting and words, without touching an open review.
+document.addEventListener('pu:look', () => { const st = document.querySelector('#view-home.active .ll-stage'); if (st) st.outerHTML = stageHtml(); });
 // Answered in the open review: update the card beside it without redrawing the questions.
 document.addEventListener('pu:resolved', ev => {
   if (state.view !== 'home' || ev.detail.mode !== 'review') return;

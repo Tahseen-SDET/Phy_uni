@@ -18,7 +18,7 @@ function strip(sim, mean, half) {
 export function watchHtml(sim) {
   const k = keyOf(sim), D = WATCHED[sim]; if (W.key && W.key !== k) W = { on: null, n: W.n, list: [], key: k }; W.key = k;
   const ts = W.list.map(r => r.t / r.n), mean = ts.reduce((a, b) => a + b, 0) / (ts.length || 1), half = ts.length ? (Math.max(...ts) - Math.min(...ts)) / 2 : 0;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = LOOK.still();
   const pick = [1, 5, 10].map(n => `<option value="${n}" ${W.n === n ? 'selected' : ''}>${n}</option>`).join('');
   const last = W.list[W.list.length - 1];
   return `<div class="pu-watch"><p class="small">${still ? 'Your device is set to reduce motion, so the animation stands still and there is nothing to time.' : `Time it by hand: press Start and Stop, or tap the picture. ${D.tip}`}</p><div class="row"><label>Count <select data-watch-n ${W.on === null ? '' : 'disabled'}>${pick}</select> ${D.one}s</label><button type="button" class="btn" data-tool="tap" ${still ? 'disabled' : ''}>${W.on === null ? 'Start' : `Stop after ${W.n} ${D.one}${W.n > 1 ? 's' : ''}`}</button>${W.list.length ? '<button type="button" class="btn sm outline" data-tool="watchclear">Clear</button>' : ''}</div>`

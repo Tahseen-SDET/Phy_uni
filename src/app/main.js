@@ -13,6 +13,7 @@ import { renderTranscript, applyElectives } from './features/credits.js';
 import { enhancePreview, enhanceCatalog } from './features/preview.js';
 import { enhanceGrades } from './features/reportCard.js';
 import { renderToday } from './features/today.js';
+import { sceneHtml } from './features/scenes.js';
 import { renderCourseMap, renderUnit } from './features/courseMap.js';
 import { renderBadges, checkBadges } from './features/badges.js';
 import { renderBoard } from './features/board.js';
@@ -60,6 +61,7 @@ if (preReorder) {
 const PU = window.PU = {
   version: content().version, content, pack, currentPack, store,
   labsTab: 'notebook',
+  scene: style => sceneHtml(style),   // a theme's picture, for the picker
   views: { home: renderToday, year: renderCourseMap, unit: renderUnit, board: renderBoard, badges: renderBadges, parents: renderParents, capstone: renderCapstone, labs: renderLabs, exams: renderExams, studio: renderStudio, transcript: renderTranscript },
   // The menu (U6): the section a page belongs to, and the page's name for the top bar.
   sectionOf: view => sectionOf(view).id,

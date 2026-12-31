@@ -16,8 +16,7 @@ function installScrollAndHelp(){
   percentage.dataset.pct=pct+'%';topButton.classList.toggle('at-top',pos<12);const br=topButton.getBoundingClientRect();let over=false;document.querySelectorAll('canvas').forEach(c=>{if(over)return;const q=c.getBoundingClientRect();if(q.width&&q.height&&br.left<q.right&&br.right>q.left&&br.top<q.bottom&&br.bottom>q.top)over=true});topButton.classList.toggle('over-canvas',over);
  }
  function requestUpdate(){if(!updateQueued){updateQueued=true;requestAnimationFrame(updateScrollIndicator)}}
- const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- topButton.addEventListener('click',()=>{hideTooltip();const root=document.scrollingElement||document.documentElement;const farFromTop=root.scrollTop>320;if(reduceMotion.matches||farFromTop){const oldBehavior=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);root.scrollTop=0;requestAnimationFrame(()=>{document.documentElement.style.scrollBehavior=oldBehavior;requestUpdate()})}else{root.scrollTo({top:0,behavior:'smooth'})}requestUpdate()});
+ topButton.addEventListener('click',()=>{hideTooltip();const root=document.scrollingElement||document.documentElement;const farFromTop=root.scrollTop>320;if(LOOK.still()||farFromTop){const oldBehavior=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);root.scrollTop=0;requestAnimationFrame(()=>{document.documentElement.style.scrollBehavior=oldBehavior;requestUpdate()})}else{root.scrollTo({top:0,behavior:'smooth'})}requestUpdate()});
  window.addEventListener('scroll',()=>{if(current){if(current.isConnected&&(current.matches(':hover')||fromFocus)){requestAnimationFrame(()=>{if(current&&current.isConnected)placeTooltip(current)})}else hideTooltip()}requestUpdate()},{passive:true});
  window.addEventListener('resize',()=>{hideTooltip();requestUpdate()},{passive:true});
  if('ResizeObserver' in window){const ro=new ResizeObserver(requestUpdate);ro.observe(document.querySelector('.main'));ro.observe(document.body)}
@@ -46,7 +45,7 @@ function installScrollAndHelp(){
  // Routine navigation, chapter links, scene numbers, obvious Play/Next buttons,
  // and progress indicators keep their accessible names without extra popups.
  function tipTarget(node){if(!(node instanceof Element))return null;
-  return node.closest('[data-param],[data-weekcase],[data-modelcheck],[data-rating],[data-mark],[data-save],[data-syllabus],[data-export],[data-clear],[data-setstart],[data-coach="hint"],[data-animation="reset"],#menuToggle,#themeToggle,#focusToggle,#helpToggle,#audioRate,#startDate,#importFile');
+  return node.closest('[data-param],[data-weekcase],[data-modelcheck],[data-rating],[data-mark],[data-save],[data-syllabus],[data-export],[data-clear],[data-setstart],[data-coach="hint"],[data-animation="reset"],#themeToggle,#focusToggle,#helpToggle,#audioRate,#startDate,#importFile');
  }
  function lookupTip(el){if(!el)return '';
   if(el.dataset.param){const label=el.closest('.control')?.querySelector('span')?.textContent?.trim()||'this quantity';return 'Change '+label+' to observe its effect. Change one value at a time for a fair comparison.'}
@@ -62,9 +61,8 @@ function installScrollAndHelp(){
   if(el.dataset.coach==='hint')return 'Receive a clue that helps you think without giving away the answer immediately.';
   if(el.dataset.animation==='reset')return 'Put every slider back to its starting value and restart the model.';
   switch(el.id){
-   case 'menuToggle':return 'Open the navigation drawer on a smaller screen.';
-   case 'themeToggle':return 'Open appearance settings to choose light, dark, or system theme and an accent color.';
-   case 'focusToggle':return 'Show or hide the sidebar for distraction-free studying.';
+   case 'themeToggle':return 'Choose a theme and its colours. Lettering, text size and movement are in Settings.';
+   case 'focusToggle':return 'Show or hide the menu for distraction-free studying.';
    case 'helpToggle':return (sectionHelp[state.view]||'Explore learning tools and lessons.')+' This help icon explains the current section.';
    case 'audioRate':return 'Adjust the speed of spoken lessons.';
    case 'startDate':return 'Set the Monday when the academic year begins.';

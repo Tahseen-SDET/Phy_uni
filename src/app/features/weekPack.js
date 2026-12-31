@@ -474,7 +474,7 @@ document.addEventListener('click', e => {
   if (b.dataset.puGoto) {
     const d = document.getElementById('puStage-' + b.dataset.puGoto); if (!d) return;
     d.open = true; visit.user[b.dataset.puGoto] = true;
-    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    d.scrollIntoView({ behavior: LOOK.glide(), block: 'start' });
     setTimeout(() => { const f = d.querySelector('textarea:not([disabled]), input:not([disabled]), .pu-stage-body button:not([disabled])'); if (f) f.focus({ preventScroll: true }); }, 400);
     return;
   }
@@ -489,7 +489,7 @@ document.addEventListener('click', e => {
     if (typeof stopVoice === 'function') stopVoice();
     speakParts(b.dataset.puSpeak === 'all' ? parts : [parts[Number(b.dataset.puSpeak)]].filter(Boolean)); return;
   }
-  if (b.dataset.puRetakeExit) { window.__puExitRetake = (window.__puExitRetake || 0) + 1; import('../engine/problems.js').then(m => m.resetInstances('exit:' + b.dataset.puRetakeExit)); draw(); setTimeout(() => document.getElementById('puExit')?.scrollIntoView({ behavior: 'smooth' }), 50); return; }
+  if (b.dataset.puRetakeExit) { window.__puExitRetake = (window.__puExitRetake || 0) + 1; import('../engine/problems.js').then(m => m.resetInstances('exit:' + b.dataset.puRetakeExit)); draw(); setTimeout(() => document.getElementById('puExit')?.scrollIntoView({ behavior: LOOK.glide() }), 50); return; }
 });
 
 // J1: a class is complete only when its work is done (a parent override skips the checks).
@@ -503,7 +503,7 @@ document.addEventListener('click', e => {
   if (!chk.ready) {
     e.stopImmediatePropagation(); e.preventDefault();
     toast(chk.missing[0].text);
-    const d = document.getElementById('puStage-' + chk.missing[0].stage); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    const d = document.getElementById('puStage-' + chk.missing[0].stage); if (d) { d.open = true; d.scrollIntoView({ behavior: LOOK.glide(), block: 'start' }); }
   }
 }, true);
 

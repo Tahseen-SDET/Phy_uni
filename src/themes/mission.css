@@ -1,0 +1,20 @@
+/* Mission Control: thin bright lines, cut corners, labels like a readout. */
+[data-style="mission"] {
+  --lk: 0.93;
+  --head: "Chakra Petch", var(--sans); --label: "JetBrains Mono", ui-monospace, monospace; --head-w: 600; --head-ls: -.005em; --head-lh: 1.12; --r: .2; --btn-r: 3px; --btn-w: 700; --nav-r: 3px;
+  --cut: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  --page: linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px), radial-gradient(90% 60% at 60% 0, color-mix(in srgb, var(--accent) 10%, transparent), transparent 75%); --page-size: 40px 40px, 40px 40px, 100% 100%;
+  --card-bg: linear-gradient(var(--accent), var(--accent)) 0 0 / 22px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) 0 0 / 3px 22px no-repeat, linear-gradient(var(--accent), var(--accent)) 100% 100% / 22px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) 100% 100% / 3px 22px no-repeat, color-mix(in srgb, var(--card) 88%, transparent);
+  --stage-bg: radial-gradient(70% 120% at 82% 50%, color-mix(in srgb, var(--glow) 12%, transparent), transparent 70%), linear-gradient(180deg, var(--stage2), var(--stage)); --stage-r: 0px; --nav-on: color-mix(in srgb, var(--accent) 18%, transparent); --nav-on-ink: var(--accent-deep); --cord: var(--stroke);
+  --lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M18 0h4v8h-4zM20 8l16 9v20l-16 9-16-9V17z'/%3E%3C/svg%3E");
+  --wx: 5.6%; --wy: 9%; --ww: 88.8%; --wh: 74%; --wr: 0;
+}
+[data-style="mission"] .hero.ll-stage { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+.s-mission .pu-nextpic { background: color-mix(in srgb, var(--card) 92%, transparent); } .s-mission .pu-nextpic.view { background: #150D35; }
+[data-style="mission"] .btn { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); } [data-style="mission"] .btn.outline { border-color: var(--accent); color: var(--accent-deep); clip-path: none; } [data-style="mission"] .btn.pu-ghost { clip-path: none; }
+[data-style="mission"] .nav button { font-weight: 600; border-left: 3px solid transparent; } [data-style="mission"] .nav button.active { border-left-color: var(--accent); }
+[data-style="mission"] .ll-now { font-weight: 600; } [data-style="mission"] .ll-now::before { content: "● "; }
+[data-style="mission"] .bar { border-radius: 0; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) 0 6px, transparent 6px 9px); } [data-style="mission"] .bar > i { border-radius: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 9px); } [data-style="mission"] .ll-week::before { border-radius: 0; height: 0; }
+:root[data-style="mission"][data-theme="dark"] :is(.view > h1, .ll-hello h1) { text-shadow: 0 0 26px color-mix(in srgb, var(--accent) 60%, transparent); }
+[data-style="mission"] .tp-card { background: linear-gradient(var(--accent), var(--accent)) 0 0 / 9px 2px no-repeat, linear-gradient(var(--accent), var(--accent)) 0 0 / 2px 9px no-repeat, linear-gradient(var(--accent), var(--accent)) 100% 100% / 9px 2px no-repeat, linear-gradient(var(--accent), var(--accent)) 100% 100% / 2px 9px no-repeat, var(--card); }
+@media (max-width: 900px) { [data-style="mission"] .sidebar .nav button { border-left: 0; border-top: 3px solid transparent; } [data-style="mission"] .sidebar .nav button.active { border-top-color: var(--accent); } }

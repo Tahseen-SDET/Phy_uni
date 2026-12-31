@@ -1,0 +1,17 @@
+/* Paper Dawn: layers of cut paper, one hill behind the other, at sunrise. */
+[data-style="dawn"] {
+  --head: Fraunces, Georgia, serif; --head-w: 700; --head-ls: -.022em; --head-lh: 1.06; --head-size: 1.06; --r: 1.15; --bw: 0px; --btn-r: 14px; --nav-r: 40% 40% 12px 12px / 30% 30% 12px 12px;
+  --layer: 0 1px 1px color-mix(in srgb, var(--stage) 14%, transparent), 0 4px 6px -1px color-mix(in srgb, var(--stage) 18%, transparent), 0 14px 22px -10px color-mix(in srgb, var(--stage) 26%, transparent); --card-sh: var(--layer); --btn-sh: 0 3px 5px -1px color-mix(in srgb, var(--stage) 34%, transparent);
+  --page: linear-gradient(180deg, color-mix(in srgb, var(--glow) 38%, transparent), transparent 340px);
+  --rail: linear-gradient(180deg, color-mix(in srgb, var(--accent) 26%, var(--card)), var(--card) 60%); --rail-ink: var(--ink-soft); --nav-on: var(--accent); --nav-on-ink: var(--on-accent); --stage-r: 30px;
+  --stage-bg: radial-gradient(60% 100% at 78% 100%, color-mix(in srgb, #FF8A5C 40%, var(--stage)), transparent 80%), linear-gradient(180deg, var(--stage), var(--stage2));
+  --lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M17 0h6v7h-6zM13 7h14l9 9v18l-9 9H13l-9-9V16zM13 44h14v4H13z'/%3E%3C/svg%3E");
+  --wx: 14.6%; --wy: 9.8%; --ww: 70.8%; --wh: 64%; --wr: 4% / 6%;
+}
+[data-style="dawn"] .sidebar { box-shadow: 5px 0 16px -8px color-mix(in srgb, var(--stage) 40%, transparent); } [data-style="dawn"] .hero.ll-stage { box-shadow: var(--layer); }
+[data-style="dawn"] :is(.topbar select, .profile-chip, .utility-btn, .pu-tile, .pu-prob, .pu-subj, .ll-cards i, .ll-cards b, .btn.outline) { box-shadow: 0 2px 5px -1px color-mix(in srgb, var(--stage) 32%, transparent); } [data-style="dawn"] :is(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, .pu-opt, .control, .pu-num) { box-shadow: inset 0 0 0 1.5px var(--stroke); }
+[data-style="dawn"] .ll-now { font: 600 calc(17px * var(--ts)) / 1.3 var(--head); } [data-style="dawn"] .ll-sub { border-color: transparent; background: rgba(255,255,255,.1); } [data-style="dawn"] .ll-sub[aria-pressed="true"] { background: rgba(255,255,255,.18); border-color: var(--glow); }
+html[data-style="dawn"] .shell::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 150px; z-index: -1; pointer-events: none; background: radial-gradient(60% 100% at 24% 112%, color-mix(in srgb, var(--accent) 34%, var(--bg)) 0 70%, transparent 70.6%), radial-gradient(64% 120% at 84% 118%, color-mix(in srgb, var(--accent) 20%, var(--bg)) 0 70%, transparent 70.6%); }
+html[data-style="dawn"] body { background-color: transparent; } html[data-style="dawn"] .bar { height: 11px; }
+@media (max-width: 760px) { html[data-style="dawn"] .hero.ll-stage { background: var(--stage); } }
+[data-style="dawn"] .tp-card { box-shadow: 0 3px 7px -2px color-mix(in srgb, var(--stage) 40%, transparent); }

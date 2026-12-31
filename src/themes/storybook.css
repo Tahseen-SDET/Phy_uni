@@ -1,0 +1,21 @@
+/* Storybook: an old illustrated book, with double rules, red seals and a ribbon. */
+[data-style="storybook"] {
+  --lk: 1.05;
+  --head: Fraunces, Georgia, serif; --label: Fraunces, Georgia, serif; --font: Lora, Georgia, "Times New Roman", serif; --head-w: 650; --head-ls: -.012em; --head-lh: 1.14; --head-size: 1.05; --r: .3; --btn-r: 4px; --btn-w: 650; --nav-r: 4px;
+  --page: radial-gradient(130% 90% at 50% 40%, transparent 60%, color-mix(in srgb, var(--accent) 16%, transparent)), repeating-linear-gradient(94deg, transparent 0 5px, color-mix(in srgb, var(--ink) 1.6%, transparent) 5px 6px);
+  --card-sh: inset 0 0 0 4px var(--card), inset 0 0 0 5px color-mix(in srgb, var(--accent) 38%, var(--stroke));
+  --rail: linear-gradient(90deg, #000 -60%, transparent 16% 84%, #000 170%), var(--stage); --rail-ink: var(--stage-soft); --rail-line: var(--glow); --nav-on: transparent; --nav-on-ink: var(--glow); --stage-r: 6px; --cord: var(--accent);
+  --stage-bg: radial-gradient(100% 140% at 70% 30%, var(--stage2), var(--stage) 75%);
+  --lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M17 0h6v8h-6zM8 8h24l3 6H5zM8 16h10v24H8zM22 16h10v24H22zM5 42h30v5H5z'/%3E%3C/svg%3E");
+  --wx: 15.4%; --wy: 13%; --ww: 69.2%; --wh: 62%; --wr: 0;
+}
+[data-style="storybook"] .brand b { color: var(--glow); } [data-style="storybook"] .nav button.active { border-top: 1px solid var(--glow); border-bottom: 1px solid var(--glow); border-radius: 0; }
+[data-style="storybook"] .hero.ll-stage { box-shadow: inset 0 0 0 5px var(--stage), inset 0 0 0 6px var(--glow), inset 0 0 0 9px var(--stage), inset 0 0 0 9.8px color-mix(in srgb, var(--glow) 60%, transparent); }
+[data-style="storybook"] .btn:not(.outline, .secondary, .white, .pu-ghost) { box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3px color-mix(in srgb, var(--on-accent) 45%, transparent); }
+[data-style="storybook"] .hero .btn.white { box-shadow: inset 0 0 0 3px var(--cta), inset 0 0 0 4px color-mix(in srgb, var(--on-cta) 40%, transparent); }
+[data-style="storybook"] :is(.view > h1, .ll-hello h1)::after { content: ""; display: block; height: 13px; margin-top: 10px; max-width: 420px; background: radial-gradient(circle at 50% 50%, var(--accent) 0 4px, transparent 4.6px), linear-gradient(var(--accent), var(--accent)) 0 50% / calc(50% - 14px) 1.5px no-repeat, linear-gradient(var(--accent), var(--accent)) 100% 50% / calc(50% - 14px) 1.5px no-repeat; }
+[data-style="storybook"] .ll-now { font-style: italic; font-weight: 560; }
+[data-style="storybook"] .reading > p:first-of-type::first-letter { float: left; font: 700 3.1em/.82 Fraunces, serif; color: var(--accent-deep); padding: 4px 8px 0 0; }
+[data-style="storybook"] .bar { border-radius: 0; border: 1px solid var(--accent); padding: 1px; box-sizing: content-box; background: none; } [data-style="storybook"] .bar > i { border-radius: 0; }
+[data-style="storybook"] .tp-card { box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px color-mix(in srgb, var(--accent) 38%, var(--stroke)); }
+@media (max-width: 900px) { html[data-style="storybook"] { --rail: var(--stage); } }

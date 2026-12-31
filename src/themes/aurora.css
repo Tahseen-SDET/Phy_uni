@@ -1,0 +1,17 @@
+/* Aurora: frosted glass over the northern lights. */
+[data-style="aurora"] {
+  --lk: 1.05;
+  --head: Outfit, var(--sans); --label: Outfit, var(--sans); --head-w: 620; --head-ls: -.022em; --head-lh: 1.08; --head-size: 1.05; --r: 1.45; --btn-r: 99px; --btn-w: 650; --nav-r: 22px;
+  --card-bg: color-mix(in srgb, var(--card) 78%, transparent); --card-sh: inset 0 1px 0 color-mix(in srgb, #fff 34%, transparent), 0 14px 40px -22px color-mix(in srgb, var(--stage) 70%, transparent);
+  --page: radial-gradient(46% 38% at 16% 8%, color-mix(in srgb, #57E0B4 34%, transparent), transparent 78%), radial-gradient(44% 42% at 86% 22%, color-mix(in srgb, #9B7BFF 36%, transparent), transparent 78%), radial-gradient(60% 40% at 58% 92%, color-mix(in srgb, #FF8BD2 24%, transparent), transparent 80%);
+  --rail: color-mix(in srgb, var(--card) 62%, transparent); --rail-line: color-mix(in srgb, #fff 22%, transparent); --nav-on: var(--accent); --nav-on-ink: var(--on-accent); --stage-bg: linear-gradient(150deg, var(--stage), var(--stage2)); --stage-r: 40px;
+  --lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M18 0h4v9h-4zM20 9a18 18 0 1 1 0 37 18 18 0 0 1 0-37z'/%3E%3C/svg%3E");
+  --wx: 10.4%; --wy: 12.4%; --ww: 79.2%; --wh: 73.4%; --wr: 7% / 11%;
+}
+html[data-style="aurora"] body { background-image: none; } html[data-style="aurora"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--page), var(--bg); }
+html[data-style="aurora"], html[data-style="aurora"] body { background-color: transparent; } html[data-style="aurora"] { background: var(--bg); }
+[data-style="aurora"] .card { border-color: color-mix(in srgb, var(--ink) 13%, transparent); } .s-aurora .pu-nextpic { background: color-mix(in srgb, var(--card) 90%, transparent); } .s-aurora .pu-nextpic.view { background: #150D35; }
+[data-style="aurora"] .ll-sub { border-width: 1.5px; } [data-style="aurora"] .topbar { background: transparent; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+[data-style="aurora"] .bar > i { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--glow))); }
+@media (min-width: 901px) { html[data-style="aurora"] .shell { grid-template-columns: 128px minmax(0, 1fr); } html[data-style="aurora"] .sidebar { width: 104px; height: calc(100vh - 28px); top: 14px; margin: 14px 0 14px 16px; border: 1px solid var(--rail-line); border-radius: 32px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); } }
+@media (max-width: 900px) { html[data-style="aurora"] .sidebar { left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); border: 1px solid var(--rail-line); border-radius: 26px; padding: 5px 6px; background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); } html[data-style="aurora"] .sidebar .nav button { border-radius: 20px; } }

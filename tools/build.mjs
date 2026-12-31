@@ -7,6 +7,8 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { build, transform } from 'esbuild';
 import zlib from 'node:zlib';
+import { themesCss, lookData } from './themes.mjs';
+import { fontsCss, scaleText, shape, scoped } from './fonts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const r = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -123,11 +125,23 @@ async function lateBundle() {
 }
 const late = `window.PU_PAGES=${JSON.stringify(openPages).replace(/</g, '\\u003c')};` + await lateBundle();
 
+// How the page looks (theme, colours, lettering) is set before anything is drawn, so the page never flashes in another look.
+const lookJs = await minified(`const LOOKS=${JSON.stringify(lookData())};\n` + r('src/legacy/look.js'));
 const head = r('src/legacy/head.html')
   .replace(/<title>[^<]*<\/title>/, `<title>LampLite: light up every why</title>`);
 const body = r('src/legacy/body.html');
-const baseCss = r('src/legacy/legacy.css') + '\n' + r('src/app/styles.css');
-const css = baseCss + '\n' + katexCss('inline');
+const themeFiles = fs.readdirSync(path.join(ROOT, 'src/themes')).filter(f => f.endsWith('.css')).sort();
+const styles = scaleText(shape([r('src/legacy/legacy.css'), r('src/app/styles.css'), r('src/app/look.css')].join('\n')) + '\n' + scoped(themeFiles.map(f => r('src/themes/' + f).replace(/\/\*[^]*?\*\//g, '')).join('\n')));
+const squeeze = async c => (await transform(c, { loader: 'css', minify: true, charset: 'utf8', legalComments: 'none', target: ['chrome100', 'safari15.4', 'firefox110'] })).code.trim();
+const fontFile = mode => name => {
+  const data = fs.readFileSync(path.join(ROOT, 'src/fonts', name + '.woff2'));
+  if (mode === 'inline') return `data:font/woff2;base64,${data.toString('base64')}`;
+  const to = `assets/${name}.${hash(data)}.woff2`;
+  siteAssets[to] = data;
+  return to;
+};
+const baseCss = mode => squeeze(fontsCss(fontFile(mode)) + themesCss() + styles);
+const css = await baseCss('inline') + '\n' + katexCss('inline');
 const app = await appBundle(false);
 const content = collectContent();
 
@@ -135,7 +149,7 @@ const content = collectContent();
 function page(c, opts = {}) {
   return [
   head.trimEnd(),
-  '<style>', opts.css || css, '</style>' + (opts.katex ? `<meta name="pu-katex" content="${opts.katex}">` : '') + (opts.late ? `<meta name="pu-late" content="${opts.late}">` : '') + '</head><body>' + (opts.early || '') + body.trimEnd(),
+  '<style>', opts.css || css, '</style>' + (opts.katex ? `<meta name="pu-katex" content="${opts.katex}">` : '') + (opts.late ? `<meta name="pu-late" content="${opts.late}">` : '') + `<script>${lookJs}</script>` + '</head><body>' + (opts.early || '') + body.trimEnd(),
   c ? `<script type="application/json" id="pu-content">${safeJson(c)}</script>` : '',
   '<script>', opts.dataJs || dataJs, legacyJs, opts.sketches ? '' : sketchesJs, '</script>',
   (opts.app || app) ? `<script>${opts.app || app}</script>` : '',
@@ -191,7 +205,7 @@ async function siteContent() {
     + `s=JSON.parse(localStorage.getItem(a==='main'?'pu-academy-v2':'pu-academy-v2:'+a)||'{}'),f=s&&F[s.year];`
     + `if(f&&typeof f!=='string'){var w=+s.week||1,q=null;for(var i=0;i<f.length;i++)if(w>=f[i].from&&w<=f[i].to)q=f[i];f=q&&q.file}`
     + `if(f){window.__puEarly={year:s.year,file:f,res:fetch(f,{priority:'low'})};window.__puEarly.res.catch(function(){})}}catch(e){}})()</script>`;
-  const opts = { css: baseCss + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, late: lateFile, sketches: sketchesFile, early };
+  const opts = { css: await baseCss('files') + '\n' + katexCss('files'), dataJs: dataJsSite, app: await appBundle(true), katex: katexFile, late: lateFile, sketches: sketchesFile, early };
   return { html: page({ ...content, weeks: {}, weekIndex, weekFiles, templatesFile, sketchesFile }, opts), files };
 }
 

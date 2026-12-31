@@ -23,7 +23,7 @@ function addProfilesCard(v){if(v.querySelector('#profilesCard'))return;const sec
  '</div><div class="pf-add"><input id="pfName" placeholder="New learner name" maxlength="30" aria-label="New learner name"><button type="button" class="pf-btn" data-pf="add">Add learner</button></div>';
  v.appendChild(sec)}
 function ensureProfileChip(){const r=document.querySelector('.topbar-right');if(!r)return;let c=r.querySelector('.profile-chip');
- if(!c){c=document.createElement('button');c.type='button';c.className='profile-chip';c.onclick=()=>{navigate('settings');setTimeout(()=>{const s=document.getElementById('profilesCard');s&&s.scrollIntoView({behavior:'smooth'})},80)};r.insertBefore(c,r.firstChild)}
+ if(!c){c=document.createElement('button');c.type='button';c.className='profile-chip';c.onclick=()=>{navigate('settings');setTimeout(()=>{const s=document.getElementById('profilesCard');s&&s.scrollIntoView({behavior:LOOK.glide()})},80)};r.insertBefore(c,r.firstChild)}
  const pr=currentProfile();c.textContent=(pr.avatar||'👤')+' '+pr.name;c.title=pr.name;c.setAttribute('aria-label','Learner: '+pr.name+'. Open learner profiles')}
 /* U7: save the learner's own name and avatar (first run, or the home page's 'make it yours' card). */
 function setLearnerWho(name,avatar){const pr=currentProfile();if(!pr)return;const n=String(name||'').trim().slice(0,30);if(n)pr.name=n;if(avatar)pr.avatar=String(avatar).slice(0,8);pr.noName=true;saveProfiles();ensureProfileChip()}

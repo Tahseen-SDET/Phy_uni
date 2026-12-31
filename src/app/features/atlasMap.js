@@ -41,7 +41,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   focus = b.dataset.puNode;
   const el = document.getElementById('puTopicMap');
-  if (el) { const w = document.createElement('div'); w.innerHTML = atlasMapHtml(); el.replaceWith(w.firstElementChild); document.getElementById('puTopicMap').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (el) { const w = document.createElement('div'); w.innerHTML = atlasMapHtml(); el.replaceWith(w.firstElementChild); document.getElementById('puTopicMap').scrollIntoView({ behavior: LOOK.glide(), block: 'start' }); }
 });
 
 export function enhanceAtlas() {

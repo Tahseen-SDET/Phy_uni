@@ -1,0 +1,18 @@
+/* Festival of Lamps: arches, garlands of marigold and rows of little lamps. */
+[data-style="festival"] {
+  --head: "Yatra One", var(--sans); --head-w: 400; --head-ls: 0; --head-lh: 1.14; --head-size: 1.06; --r: 1; --bw: 1.5px; --btn-r: 99px; --btn-w: 750; --nav-r: 34px 34px 10px 10px;
+  --toran: radial-gradient(circle at 13px 5px, #F07F13 0 7px, transparent 7.6px), radial-gradient(circle at 26px 12px, #FFC02E 0 7px, transparent 7.6px), radial-gradient(circle at 40px 15px, #F07F13 0 7px, transparent 7.6px), radial-gradient(circle at 54px 12px, #FFC02E 0 7px, transparent 7.6px), radial-gradient(circle at 67px 5px, #F07F13 0 7px, transparent 7.6px), radial-gradient(ellipse 5px 10px at 0 14px, #3E8E4A 0 96%, transparent), radial-gradient(ellipse 5px 10px at 80px 14px, #3E8E4A 0 96%, transparent);
+  --page: radial-gradient(circle at 50% 50%, transparent 0 15px, color-mix(in srgb, var(--accent) 12%, transparent) 15px 16.5px, transparent 17px), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 13%, transparent) 0 3.5px, transparent 4px); --page-size: 52px 52px;
+  --rail: linear-gradient(180deg, var(--stage), var(--stage2)); --rail-ink: var(--stage-soft); --rail-line: var(--glow); --nav-on: var(--glow); --nav-on-ink: var(--on-glow); --stage-bg: radial-gradient(80% 120% at 76% 60%, var(--stage2), var(--stage) 80%); --stage-r: 26px; --cord: #3E8E4A; --lamp-cap: #C2622F;
+  --lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M20 2c7 9 9 14 9 18a9 9 0 0 1-18 0c0-4 2-9 9-18zM1 31h38c-1 10-9 16-19 16S2 41 1 31z'/%3E%3C/svg%3E");
+  --wx: 15.6%; --wy: 21%; --ww: 68.8%; --wh: 62%; --wr: 34% 34% 0 0 / 34% 34% 0 0;
+}
+[data-style="festival"] .brand b { color: var(--glow); font-family: "Yatra One", var(--sans); font-weight: 400; }
+[data-style="festival"] .hero.ll-stage::before, html[data-style="festival"] .main > .topbar::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: var(--toran); background-size: 80px 26px; pointer-events: none; }
+html[data-style="festival"] .main > .topbar::after { top: 100%; } html[data-style="festival"] .topbar { margin-bottom: 40px; background: var(--glass); } [data-style="festival"] .hero.ll-stage::before { display: none; }
+[data-style="festival"] .hero.ll-stage { box-shadow: inset 0 0 0 3px var(--glow), inset 0 0 0 7px var(--stage), inset 0 0 0 8.5px color-mix(in srgb, var(--glow) 55%, transparent); }
+[data-style="festival"] .pu-today .card::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 9px; background: radial-gradient(circle at 50% 0, var(--accent) 0 7.5px, transparent 8px) 0 0 / 18px 9px; }
+[data-style="festival"] .pu-today .card { padding-top: 30px; } [data-style="festival"] .ll-lamp.on::before { background: linear-gradient(var(--glow) 0 62%, #C2622F 62%); } :root[data-style="festival"][data-theme="light"] .ll-lamp.on::before { background: linear-gradient(#F59A16 0 62%, #A8431F 62%); } [data-style="festival"] .tp-lamps i { background: linear-gradient(#F59A16 0 62%, #A8431F 62%); }
+[data-style="festival"] .bar { background: color-mix(in srgb, var(--accent) 16%, var(--card)); } [data-style="festival"] .bar > i { background: repeating-linear-gradient(90deg, var(--accent) 0 14px, color-mix(in srgb, var(--accent) 72%, var(--glow)) 14px 18px); }
+[data-style="festival"] .ll-now { font: 400 calc(17px * var(--ts)) / 1.3 var(--head); } [data-style="festival"] .tp-stage { box-shadow: inset 0 0 0 2px var(--glow); }
+@media (max-width: 900px) { [data-style="festival"] .sidebar { border-top: 2px solid var(--glow); } [data-style="festival"] .sidebar .nav button { border-radius: 24px 24px 8px 8px; } }
