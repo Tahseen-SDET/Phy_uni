@@ -71,7 +71,7 @@ with sync_playwright() as pw:
     check(all(x in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()) for x in ('Biology', 'Maths', 'Lessons on the way')) and 'Grade 9' in text('#breadcrumb').title(), 'the subjects still to come are named')
     stage('physics'); pg.click('.ll-stage [data-pu-aside]'); wait(100)
     check(pg.get_attribute('[data-ll-subj="chemistry"]', 'aria-pressed') == 'true' and 'Not today' in pg.inner_text('[data-ll-subj="physics"]') and 'stays your next physics class' in stage('physics'), '"Not today" puts the other subject on the stage, and the class stays next')
-    pg.reload(); wait(900); check('Not today' in pg.inner_text('[data-ll-subj="physics"]'), 'that choice lasts for the day')
+    wait(600); pg.reload(); wait(900); check('Not today' in pg.inner_text('[data-ll-subj="physics"]'), 'that choice lasts for the day')
 
     # ---------- 3. A chemistry class, done through the page ----------
     stage('chemistry'); pg.click('.ll-stage .pu-start'); wait(300)

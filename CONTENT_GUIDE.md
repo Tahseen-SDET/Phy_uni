@@ -243,3 +243,11 @@ Pictures that open, equip and close a week live in `tools/packs/pictures.py`, ap
 ## Problem sets (BSc and above)
 
 From BSc Year 1, Day 5 of each pack week has a marked **problem set**, due that Friday in the learner's calendar. By default it is built from the week's harder practice problems plus two from the week before. To write a dedicated set, add a `problemSet` array to the pack, using the same problem format, with ids ending `-s1`, `-s2`, … (for example `ug1-w03-s2`). The validator checks them like any other problem.
+
+## Adding a theme or a colour set
+
+- A **colour set** is one row in `ROWS` of `tools/themes.mjs`: background, card, ink, muted text, lines, accent, the text on the accent, tint, stage and glow. `node tools/themes.mjs` works out the rest and says which pairs can't be read. A set belongs to day (`light`) or night (`dark`).
+- A **theme** is a row in `STYLES` (name, a line about it, its own day and night colours from `OWN`, what it calls the next class), a file `src/themes/<id>.css` that changes the values listed at the top of `src/app/look.css` (corners, outlines, lettering, paper, stage, lamps), and a picture in `src/app/features/scenes.js`.
+- Rules for the small drawing in the picker have `.tp-` in their selector; the build keeps all the others to the page itself.
+- New lettering goes in `src/fonts` as a Latin woff2, with a row in `tools/fonts.mjs` and its licence in `public/fonts-licence.txt`.
+- Check with `npm test`, `python3 e2e/look.py dist/site` and `python3 e2e/a11y.py dist/LampLite.html`.

@@ -18,7 +18,7 @@ const SCENES = {
   // The door of the icon. The lesson is beyond it, and the light falls across the floor.
   firstlook: () => ({
     back: '<linearGradient id="llFl1" x1="0" y1="292" x2="0" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A6D2FF"/><stop offset=".55" stop-color="#8CC4FF"/><stop offset="1" stop-color="#8CC4FF" stop-opacity=".12"/></linearGradient>' + path('M92 292H468L560 400H0Z', 'url(#llFl1)') + path('M252 356H308L318 400H242Z', NIGHT, 'opacity=".28"'),
-    front: line('M84 290V26H272', CREAM, 30) + line('M288 26H476V290', '#FFC83D', 30) + `<g opacity=".7" transform="translate(280 356) scale(.74)"><use href="#llChild"/></g>`
+    front: line('M84 290V26H272', CREAM, 30) + line('M288 26H476V290', '#FFC83D', 30) + `<g class="ll-kid" opacity=".7" transform="translate(280 356) scale(.74)"><use href="#llChild"/></g>`
   }),
   // A page torn from an exercise book, the picture taped to it.
   notebook: () => ({
