@@ -50,6 +50,8 @@ jobs:
       # Deeper weeks: figure labels inside the drawing, clear of each other and of the lines.
       - run: python e2e/figures.py dist/LampLite.html
       # Plan P6: accessibility (axe, WCAG 2.1 A and AA) and speed budgets can't quietly get worse.
+      # The looks: every theme and colour set, what is saved, the opening, and a small phone.
+      - run: python e2e/look.py dist/site
       - run: python e2e/a11y.py dist/LampLite.html
       - run: python e2e/allviews.py dist/site
       - run: python e2e/perf.py dist/site --budget --profiles mid --runs 3
