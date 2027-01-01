@@ -234,7 +234,7 @@ function inputHtml(inst) {
     case 'order':
       return `<ol class="pu-order">${inst.order.map((ix, pos) => `<li><span>${rich(p.items[ix])}</span><span class="pu-order-btns"><button type="button" class="pf-btn" data-pu-move="${pos}:-1" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>↑</button><button type="button" class="pf-btn" data-pu-move="${pos}:1" aria-label="Move down" ${pos === inst.order.length - 1 ? 'disabled' : ''}>↓</button></span></li>`).join('')}</ol>`;
     case 'spot':
-      return `<div class="pu-lines">${p.lines.map((l, i) => `<button type="button" class="pu-line ${inst.selected === i ? 'sel' : ''}" aria-pressed="${inst.selected === i}" data-pu-line="${i}"><span class="pu-line-no">${i + 1}</span>${btnText(l)}</button>`).join('')}</div>`;
+      return `<div class="pu-lines">${p.lines.map((l, i) => `<button type="button" class="pu-line ${inst.selected === i ? 'sel' : ''}" aria-pressed="${inst.selected === i}" data-pu-line="${i}"><span class="pu-line-no">${i + 1}</span><span>${btnText(l)}</span></button>`).join('')}</div>`;
     case 'sketch':
       return `<div class="pu-shapes">${p.shapes.map(s => `<button type="button" class="pu-shape ${inst.selected === s ? 'sel' : ''}" aria-pressed="${inst.selected === s}" data-pu-shape="${esc(s)}">${shapeSvg(s)}<span>${esc(SHAPE_NAME[s] || s)}</span></button>`).join('')}</div>${p.axes ? `<p class="small muted">Axes: ${esc(p.axes)}</p>` : ''}`;
     case 'explain':

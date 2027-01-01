@@ -17,21 +17,21 @@ SHELLH = "A snail can leave its shell and look for another one."
 def simple():
     it = [B([(-26, 0), (-34, 50), (-22, 96), (22, 96), (34, 50), (26, 0), (0, -5)], 78, 40, 0, 1, '#f2b65a', '#a8701a', 2.4), B([(-10, 12), (-16, 50), (-11, 96), (11, 96), (16, 50), (10, 12), (0, 7)], 78, 40, 0, 1, '#fdf3dc', '#a8701a', 1.6)]
     for s in (-1, 1): it += [z for v in (34, 58, 82) for z in (L([(s * 31, v - 1), (s * 15, v + 1)], 78, 40, 0, 1, '#fdf3dc', 4), ar(78 + s * 52, 40 + v - 2, 78 + s * 20, 40 + v, 1, 2.2))]
-    it += [ar(78, 110, 78, 156, 1, 3.4), tx('water out', 90, 152, 1, 'start'), tx('water in', 0, 36, 1, 'start'), tx('a sponge', 78, 16), tx('single cells work side by side', 90, 0, 4)]
+    it += [ar(78, 110, 78, 156, 1, 3.4), tx('water out', 90, 152, 1, 'start'), tx('water in', 0, 36, 1, 'start'), tx('a sponge', 78, 16), tx('single cells work side by side', 90, 0, 1)]
     X = 264; it += [L([(s * 13, 88), (s * a, 88 + b), (s * c, 88 + d)], X, 40, 0, 1, '#d98a6a', 4.2) for s, a, b, c, d in ((1, 30, 14, 46, 8), (-1, 30, 14, 46, 8), (1, 22, 26, 30, 42), (-1, 22, 26, 30, 42))]
     it += [B([(-15, 0), (-17, 40), (-17, 84), (-9, 92), (-7, 84), (-8, 40), (-7, 12), (7, 12), (8, 40), (7, 84), (9, 92), (17, 84), (17, 40), (15, 0), (0, -5)], X, 40, 0, 1, '#f3bfa3', '#b2603a', 2.2), L([(-12.4, 84), (-12.6, 40), (-11.5, 6), (0, 3), (11.5, 6), (12.6, 40), (12.4, 84)], X, 40, 0, 1, '#b2603a', 1.3)]
-    it += [tx('one opening', X, 182), ar(X, 176, X, 140, 2, 2.4), *name('two layers', 326, 88, (X + 13, 86), 'start'), *name('hollow', 326, 64, (X, 66), 'start'), tx('a hydra', X, 16), tx('two thin layers of tissue', X, 0, 4)]
+    it += [tx('one opening', X, 182), ar(X, 176, X, 140, 2, 2.4), *name('two layers', 326, 88, (X + 13, 86), 'start'), *name('hollow', 326, 64, (X, 66), 'start'), tx('a hydra', X, 16), tx('two thin layers of tissue', X, 0, 1)]
     return P(194, it, "On the left a sponge cut open: water streams in through pores in its sides and out at the top. Single cells work side by side. On the right a hydra cut open: a hollow body with two thin layers and one opening, with arms round it.", W=384)
 SIMPLE = simple()
 def worms():
     it = [*flatworm(62, 148, 1.12), *roundworm(62, 92, 1.12), *earthworm(64, 34, 1.06)]
     it += [blob(oval(154, 148, 26, 6, 0, 12), '#b9a58a', '#6b5638', 2), blob(oval(154, 92, 17, 17, 0, 12), '#f3d3d6', '#b0707c', 2), blob(oval(154, 92, 6, 6, 0, 9), '#fdf3dc', '#8a6a3a', 1.6), blob(oval(154, 34, 21, 21, 0, 12), '#d98a7f', '#8a3f3a', 2), blob(oval(154, 34, 11, 11, 0, 10), '#fdf3dc', '#8a3f3a', 1.4), blob(oval(154, 34, 5, 5, 0, 8), '#c9a77a', '#6b4a28', 1.4), *[dot(a, b, 2, 2.8) for a, b in ((154, 49), (154, 19), (142, 45), (166, 45))]]
     for y, a, b in ((148, 'flatworm', 'flat and solid, one opening'), (92, 'roundworm', 'round and smooth, two openings'), (34, 'earthworm', 'rings, two openings, blood')): it += [tx(a, 192, y + 4, 1, 'start'), tx(b, 192, y - 13, None, 'start')]
-    return P(188, it + [tx('cut across', 154, 176, 4)], "Three worms, each with a slice across its body. The flatworm is flat and solid and has one opening. The roundworm is round and smooth, with a tube through its body and two openings. The earthworm is made of rings, has two openings, and blood runs in vessels round its gut.", W=392)
+    return P(188, it + [tx('cut across', 154, 176)], "Three worms, each with a slice across its body. The flatworm is flat and solid and has one opening. The roundworm is round and smooth, with a tube through its body and two openings. The earthworm is made of rings, has two openings, and blood runs in vessels round its gut.", W=392)
 WORMS_ = worms()
 def insect(words=True):
     it = thin(grasshopper(158, 82, 2.0), 2.6); s = hop_spots(158, 82, 2.0)
-    if words: it += [*name('head', 232, 152, s['head']), *name('feelers', 300, 138, s['feeler'], 'start'), *name('middle part: legs and wings', 176, 10, s['thorax']), *name('hind part', 62, 30, s['abdomen']), *name('wings', 66, 142, s['wing'])]
+    if words: it += [*name('head', 232, 152, s['head']), *name('feelers', 300, 138, s['feeler'], 'start'), *name('middle part: legs and wings', 176, 10, s['thorax']), *name('hind part', 30, 46, s['abdomen']), *name('wings', 66, 142, s['wing'])]
     return it, s
 IN_, hs = insect()
 INSECT = P(166, IN_, "A grasshopper from the side. Its body has three parts: the head with feelers and eyes, the middle part with six legs and wings, and the hind part with rings.", W=368)
@@ -44,9 +44,9 @@ def snailstar():
     return P(160, it, "On the left a snail with a shell of lime, a soft foot and eyes on stalks. On the right a starfish with five arms and rows of tiny tube feet.", W=388)
 SNST = snailstar()
 def four():
-    X = [46, 142, 244, 340]; it = [*beetle(46, 100, .95), *spider(142, 102, .92), *crab(244, 94, .92), *centipede(342, 100, .9)]
-    for x, a, b, c, d in zip(X, ('insects', 'arachnids', 'crustaceans', 'myriapods'), ('legs: 3 pairs', 'legs: 4 pairs', 'legs: 5 pairs +', 'legs: every ring'), ('body: 3 parts', 'body: 2 parts', 'body: crust', 'many rings'), ('feelers: 1 pair', 'no feelers', 'feelers: 2 pairs', 'feelers: 1 pair')): it += [tx(a, x, 48), tx(b, x, 31, 1), tx(c, x, 16, 1), tx(d, x, 1, 1)]
-    return P(150, it, "Four groups of arthropods. Insects: 3 pairs of legs, 3 body parts, 1 pair of feelers. Arachnids: 4 pairs of legs, 2 parts, no feelers. Crustaceans: 5 pairs of legs or more, a hard crust, 2 pairs of feelers. Myriapods: legs on every ring, many rings, 1 pair of feelers.", W=410)
+    X = [46, 142, 244, 340]; it = [*beetle(46, 118, .95), *spider(142, 120, .92), *crab(244, 112, .92), *centipede(342, 118, .9)]
+    for x, a, b, c, d in zip(X, ('insects', 'arachnids', 'crustaceans', 'myriapods'), ('legs: 3 pairs', 'legs: 4 pairs', 'legs: 5 pairs +', 'legs: every ring'), ('body: 3 parts', 'body: 2 parts', 'body: crust', 'many rings'), ('feelers: 1 pair', 'no feelers', 'feelers: 2 pairs', 'feelers: 1 pair')): it += [tx(a, x, 62), tx(b, x, 42, 1), tx(c, x, 23, 1), tx(d, x, 4, 1)]
+    return P(168, it, "Four groups of arthropods. Insects: 3 pairs of legs, 3 body parts, 1 pair of feelers. Arachnids: 4 pairs of legs, 2 parts, no feelers. Crustaceans: 5 pairs of legs or more, a hard crust, 2 pairs of feelers. Myriapods: legs on every ring, many rings, 1 pair of feelers.", W=410)
 FOUR_A = four()
 
 C17 = pack2("C17", year="bio-g9", sim="thick", covers=["bio.soft-animals", "bio.shelled-animals"], prereq=["bio.naming", "bio.animal-tissues"], focus="the 95 out of 100 kinds of animals that have no backbone",

@@ -16,7 +16,7 @@ ROOTS = "The threads under a mushroom are its roots."
 def shapes():
     it = [*rod(48, 96, 1.25, 12), *rod(64, 70, 1.25, -18), *balls(154, 94, 1.1, 5), *balls(150, 70, 1.1, 4), *spiral(252, 92, 1.1), *spiral(250, 68, 1.0, 8), *chain(352, 92, 1.0, 7), *chain(350, 68, 1.0, 6, -6)]
     it += [tx(t, x, 34) for t, x in (('rods', 54), ('balls', 152), ('spirals', 251), ('green chains', 351))] + [tx(t, x, 18, 1) for t, x in (('curd, soil, gut', 54), ('skin, throat', 152), ('water, mud', 248), ('pond, sea, field', 352))]
-    return P(124, it + [tx('about 2 µm', 54, 2, 4)], "Four shapes of bacteria. Rods live in curd, in the soil and in the gut. Balls in chains live on the skin and in the throat. Spirals live in water and mud. Green chains of cells live in ponds, in the sea and in rice fields, and make oxygen.", W=412)
+    return P(124, it + [tx('about 2 µm', 54, 2)], "Four shapes of bacteria. Rods live in curd, in the soil and in the gut. Balls in chains live on the skin and in the throat. Spirals live in water and mud. Green chains of cells live in ponds, in the sea and in rice fields, and make oxygen.", W=412)
 SHAPES_ = shapes()
 def three(words=True):
     it = [*amoeba(60, 84, 1.15), *slipper(200, 84, 1.25), *euglena(326, 84, 1.05)]
@@ -37,7 +37,7 @@ def fungus():
     return P(154, it, "Two mushrooms on the soil. Each has a cap, gills under it from which spores fall, and a stalk. In the soil below, pale threads run in all directions and join the two mushrooms.", W=352)
 FUNG = fungus()
 def lichen_cut():
-    it = [*lichen(48, 78, 1.15), tx('on a stone', 48, 32), ln([[84, 90], [122, 134]], 4, 1.5), ln([[84, 74], [122, 36]], 4, 1.5), box(122, 32, 130, 104, 4, False)]
+    it = [*lichen(48, 78, 1.15), tx('on a stone', 48, 32), ln([[84, 90], [122, 134]], 5, 1.5), ln([[84, 74], [122, 36]], 5, 1.5), box(122, 32, 130, 104, 5, False)]
     q = lambda pts: [(a - 44, b) for a, b in pts]
     it += [L(q(p), 0, 0, 0, 1, '#b9a88a', 4) for p in ([(170, 127), (200, 129), (232, 125), (262, 129), (292, 126)], [(170, 119), (206, 120), (240, 117), (292, 119)], [(172, 110), (210, 92), (236, 104), (290, 86)], [(174, 96), (196, 76), (222, 84), (252, 66), (290, 72)], [(178, 78), (196, 56), (214, 40)], [(224, 84), (232, 58), (226, 38)], [(254, 66), (270, 50), (262, 38)], [(290, 72), (280, 54), (288, 38)], [(200, 108), (224, 92), (250, 94)])]
     it += [blob(oval(x - 44, y, 6, 5.6, 0, 8), CHL, CHLE, 1.5) for x, y in ((184, 102), (200, 100), (218, 103), (232, 96), (248, 102), (264, 96), (280, 98), (194, 90), (212, 86), (240, 86), (258, 86), (274, 86))]
@@ -45,7 +45,7 @@ def lichen_cut():
     return P(146, it, "On the left a leafy grey-green lichen grows on a stone. On the right a slice of it under the microscope: pale threads of a fungus, and between them a layer of green cells that make sugar.", W=346)
 LICH = lichen_cut()
 def virus_fig():
-    it = [blob(roundbox(8, 54, 190, 74, 34), '#eef2f7', '#5f7390', 3), blob([(44, 92), (62, 106), (80, 82), (102, 108), (122, 80), (144, 104), (162, 88)], edge=NUCE, w=3, open=True), dim(8, 38, 198, 38, 'a bacterium: 2000 nm', 0, -15), *phage(66, 136, .32), *phage(146, 136, .32), ln([[154, 150], [232, 150]], 4, 1.4), ln([[154, 134], [232, 44]], 4, 1.4)]
+    it = [blob(roundbox(8, 54, 190, 74, 34), '#eef2f7', '#5f7390', 3), blob([(44, 92), (62, 106), (80, 82), (102, 108), (122, 80), (144, 104), (162, 88)], edge=NUCE, w=3, open=True), dim(8, 38, 198, 38, 'a bacterium: 2000 nm', 0, -15), *phage(66, 136, .32), *phage(146, 136, .32), ln([[154, 150], [232, 150]], 5, 1.4), ln([[154, 134], [232, 44]], 5, 1.4)]
     it += [*phage(276, 88, 1.7), *name('DNA', 322, 148, (283, 138), 'start'), *name('coat of protein', 232, 182, (266, 155)), *name('legs', 326, 78, (304, 62), 'start'), tx('a virus: 200 nm', 276, 22)]
     return P(194, it, "A large rod-shaped bacterium, 2000 nanometres long, with two tiny viruses sitting on it. One virus is drawn large beside it: a head of protein with DNA inside, a tail, and thin legs. It is 200 nanometres long.", W=362)
 VIR = virus_fig()

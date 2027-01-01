@@ -52,7 +52,7 @@ def timeline():
     F = lambda t: 34 + (500 - t) * .66
     for t, n, d in ((500, 'fish', carp), (370, 'amphibians', frog), (320, 'reptiles', lizard), (220, 'mammals', tiger), (150, 'birds', sparrow)):
         x = F(t); up = {'fish': 0, 'amphibians': 0, 'reptiles': 48, 'mammals': 0, 'birds': 48}[n]; it += [ln([[x, 62], [x, 84 + up]], 2, 1.6), dot(x, 62, 2, 4.5), *d(x + (8 if n == 'fish' else 0), 112 + up, .44), tx(n, x + (4 if n == 'fish' else 0), 86 + up if not up else 138)]
-    return P(188, it + [tx('million years ago', 130, 24, 4), ln([[F(66), 62], [F(66), 24]], 2, 2), tx('the large dinosaurs die out', 384, 8, 2, 'end')], "A time line from 500 million years ago until today. The oldest fossils of fish are about 500 million years old, of amphibians 370, of reptiles 320, of mammals 220 and of birds 150. 66 million years ago the large dinosaurs died out.", W=400)
+    return P(188, it + [tx('million years ago', 130, 24), ln([[F(66), 62], [F(66), 24]], 2, 2), tx('the large dinosaurs die out', 384, 8, 2, 'end')], "A time line from 500 million years ago until today. The oldest fossils of fish are about 500 million years old, of amphibians 370, of reptiles 320, of mammals 220 and of birds 150. 66 million years ago the large dinosaurs died out.", W=400)
 TIME = timeline()
 TIGERS = PLOT((0, 20, "years after 2006", 4), (0, 4000, "tigers in India", 1000), [dict(line=[[0, 1411], [4, 1706], [8, 2226], [12, 2967], [16, 3682]], c=2, w=2.6), dict(points=[[0, 1411], [4, 1706], [8, 2226], [12, 2967], [16, 3682]], c=2)], "The number of tigers in India: 1411 in 2006, 1706 in 2010, 2226 in 2014, 2967 in 2018 and 3682 in 2022. The line climbs more and more steeply.", w=350, h=220)
 
@@ -84,7 +84,7 @@ C18 = pack2("C18", year="bio-g9", sim="warmth", covers=["bio.vertebrates", "bio.
           "Adaptations arise over generations: those who fit best have the most young.",
           "Deeper layers are older. Fossils between two groups show where one came from the other.",
           "Losing its home is the greatest danger for a species."],
-  eqs=[("\\text{food for warmth} \\propto \\frac{\\text{temperature inside} - \\text{temperature outside}}{\\text{thickness of the coat}}", ""),
+  eqs=[("\\text{heat lost} \\propto \\frac{T_{\\text{inside}} - T_{\\text{outside}}}{d}", "T is the temperature, d the thickness of the coat. Food has to replace this heat."),
        ("\\text{factor of growth} = \\frac{\\text{number at the end}}{\\text{number at the start}}", "")],
   mis=[(COLDB, "On a stone in the sun a lizard can be at 38 °C, warmer than you. Cold-blooded means that it doesn't make its own heat. It takes the temperature of its surroundings."),
        (WANT, "No giraffe got a long neck by stretching. The young differ by chance. Those with somewhat longer necks found more food and had more young. This takes many generations, and nobody plans it."),

@@ -21,18 +21,18 @@ def name_card():
 NAMES_ = name_card()
 def two_ways():
     bx = lambda x, y, w, h, c: box(x, y, w, h, c, False)
-    it = [bx(6, 104, 182, 74, 1), bx(6, 24, 182, 74, 4), *whale(52, 128, .66), *shark(142, 130, .62), *bat_(52, 52, .62), *sparrow(142, 56, .7), tx('water', 14, 162, 1, 'start'), tx('air', 14, 82, None, 'start'), tx('by where they live', 97, 4)]
-    it += [bx(206, 104, 186, 74, 2), bx(206, 24, 89, 74, 1), bx(303, 24, 89, 74, 4), *whale(256, 126, .66), *bat_(344, 128, .62), *shark(253, 48, .58), *sparrow(350, 50, .64), tx('hair and milk', 298, 162, 2), tx('gills', 214, 82, 1, 'start'), tx('feathers', 311, 82, None, 'start'), tx('by how they are built', 299, 4)]
+    it = [bx(6, 104, 182, 74, 1), bx(6, 24, 182, 74, 5), *whale(52, 128, .66), *shark(142, 130, .62), *bat_(52, 52, .62), *sparrow(142, 56, .7), tx('water', 14, 162, 1, 'start'), tx('air', 14, 82, None, 'start'), tx('by where they live', 97, 4)]
+    it += [bx(206, 104, 186, 74, 2), bx(206, 24, 89, 74, 1), bx(303, 24, 89, 74, 5), *whale(256, 126, .66), *bat_(344, 128, .62), *shark(253, 48, .58), *sparrow(350, 50, .64), tx('hair and milk', 298, 162, 2), tx('gills', 214, 82, 1, 'start'), tx('feathers', 311, 82, None, 'start'), tx('by how they are built', 299, 4)]
     return P(184, it, "Four animals, sorted in two ways. By where they live: whale and shark in the water, bat and sparrow in the air. By how they are built: whale and bat together, because both have hair and give milk; the shark by itself with gills; the sparrow by itself with feathers.", W=398)
 WAYS2 = two_ways()
 KX = [42, 124, 206, 288, 370]
 def kingdoms(words=True):
-    G = '#8795ab'; seg = lambda *p: ln([list(q) for q in p], 4, 2)
+    G = '#8795ab'; seg = lambda *p: ln([list(q) for q in p], 5, 2)
     it = [tx('Has the cell a nucleus?', 166, 238, 1), seg((42, 226), (290, 226)), seg((166, 232), (166, 226)), seg((42, 226), (42, 122)), seg((290, 226), (290, 212)), tx('no', 52, 212, 2), tx('yes', 306, 217, 3)]
     it += [tx('Is it built of many cells?', 266, 198, 1), seg((124, 186), (308, 186)), seg((266, 192), (266, 186)), seg((124, 186), (124, 122)), seg((308, 186), (308, 172)), tx('no', 134, 172, 2), tx('yes', 324, 177, 3)]
     it += [tx('How does it get its food?', 292, 158, 1), seg((206, 146), (370, 146)), seg((288, 152), (288, 146)), *[seg((x, 146), (x, 136)) for x in (206, 288, 370)], tx('makes it', 206, 124, 3), tx('soaks it up', 288, 124, 3), tx('eats it', 370, 124, 3)]
     it += [*rod(30, 84, .8, 20), *rod(54, 66, .8, -30), *balls(38, 50, .55, 4), *slipper(124, 74, .82, 12), *fern(206, 60, .58), *mushroom(288, 50, .68, threads=False), *tiger(368, 66, .6)]
-    for x, a, b in zip(KX, ('Monera', 'Protista', 'Plantae', 'Fungi', 'Animalia'), ('bacteria', 'paramecium', 'fern, mango', 'mould, yeast', 'ant, tiger')): it += ([tx(a, x, 24)] if words else [tx('12345'[KX.index(x)], x, 24)]) + ([tx(b, x, 8, 4)] if words else [])
+    for x, a, b in zip(KX, ('Monera', 'Protista', 'Plantae', 'Fungi', 'Animalia'), ('bacteria', 'paramecium', 'fern, mango', 'mould, yeast', 'ant, tiger')): it += ([tx(a, x, 24)] if words else [tx('12345'[KX.index(x)], x, 24)]) + ([tx(b, x, 8, 1)] if words else [])
     return P(250, it, "A key to the five kingdoms. Has the cell a nucleus? If not: Monera, such as bacteria. If yes: is it built of many cells? If not: Protista, such as paramecium. If yes: how does it get its food? It makes it: Plantae. It soaks it up: Fungi. It eats it: Animalia.", W=412)
 KING = kingdoms()
 def ranks():
@@ -57,9 +57,9 @@ def leafkey():
 def neem(x, y, k=1.0): return [L([(0, -44), (2, 0), (0, 46)], x, y, 0, k, LEAFE_, 2.4 * k)] + [B([(0, 0), (9, 6), (24, 3), (31, -5), (18, -6), (6, -4)], *at(0, v, x, y, 0, k), 12, k, LEAFG, LEAFE_, 1.3, flip=s < 0) for v in (-22, -6, 10, 26) for s in (1, -1)] + [B([(0, 0), (6, 9), (0, 22), (-6, 9)], *at(0, 40, x, y, 0, k), 0, k, LEAFG, LEAFE_, 1.3)]
 FOUR = leafkey()
 def differ():
-    it = [tx('104 building blocks of the protein', 232, 148)]
+    it = [tx('104 building blocks of the protein', 232, 156)]
     for y, n, d, t in ((112, 13, sparrow(46, 120, .5), 'chicken: 13 differ'), (68, 21, carp(46, 76, .52), 'tuna: 21 differ'), (24, 45, [blob(oval(42, 32, 13, 11, 10, 10), '#f4dfae', '#b58a35', 1.8), blob(oval(58, 38, 7, 6, 0, 8), '#f4dfae', '#b58a35', 1.6)], 'yeast: 45 differ')): it += [*d, blob(roundbox(92, y, 280, 16, 5), None, '#8795ab', 1.8), sw(94, y + 2, 276 * n / 104, 12, '#e0834a'), tx(t, 232, y + 23, 2)]
-    return P(166, it, "Three bars stand for the 104 building blocks of a protein, compared with yours. In the chicken 13 of them differ, in the tuna 21 and in yeast 45.", W=384)
+    return P(174, it, "Three bars stand for the 104 building blocks of a protein, compared with yours. In the chicken 13 of them differ, in the tuna 21 and in yeast 45.", W=384)
 DIFFER = differ()
 
 C14 = pack2("C14", year="bio-g9", sim="sortkey", covers=["bio.classifying", "bio.naming"], prereq=["bio.cell-types"], focus="how nearly two million kinds of living things get a name and a place",
