@@ -370,3 +370,72 @@ pic('bio-g9-t2',
     'Four dishes with moong seeds after three days, with 0, a quarter, a half and three quarters of a gram of salt in 100 millilitres. The more salt, the shorter the roots, and two seeds have not sprouted. The dish without salt is marked as the control.'),
   puzzle=P(160, [*[z for i, (t, c) in enumerate((('cider', '#e0b04a'), ('acid', '#dfe6ee'), ('vinegar', '#c98a5a'), ('sea water', '#8cc8e6'), ('spices', '#a5764a'), ('fruit', '#f2a93a'))) for x in [60 + (i % 3) * 110] for y in [98 if i < 3 else 26] for z in (*[w for d in (-22, 2) for w in (circ(x + d, y + 32, 7, 5), L([(-9, 0), (-8, 14), (0, 18), (8, 14), (9, 0)], x + d, y + 6, 0, 1, '#536b88', 3))], *(([blob(oval(x + 25, y + 16, 8, 8, 0, 9), '#f2a93a', '#b9741a', 1.6), blob(oval(x + 38, y + 14, 8, 6, 0, 9), '#f5dc4a', '#b99a1a', 1.6)]) if t == 'fruit' else [blob([(x + 22, y + 6), (x + 21, y + 24), (x + 25, y + 30), (x + 33, y + 30), (x + 37, y + 24), (x + 36, y + 6)], c, '#536b88', 1.6)]), tx(t, x, y - 10, 2 if t == 'fruit' else None))]],
     'Twelve sick sailors in six pairs. Each pair gets something different: cider, acid, vinegar, sea water, a paste of spices, or oranges and a lemon.'))
+# ---------- C12 Human reproduction ----------
+def frog(x, y, k=1.0):
+    q = lambda pts: [(x + k * a, y + k * b) for a, b in pts]; C, E = '#7fb24e', '#456f25'
+    return [blob(q([(-34, 4), (-48, 12), (-50, 24), (-32, 26), (-22, 16)]), C, E, 1.8), blob(q([(-34, 8), (-30, 28), (-8, 38), (14, 36), (32, 30), (36, 20), (26, 10), (4, 6), (-16, 4)]), C, E, 2), blob(q([(14, 10), (18, -2), (28, -4)]), edge=E, w=5 * k, open=True), blob(q([(-30, 4), (-14, -4), (2, -2)]), edge=E, w=5 * k, open=True), blob(oval(*q([(20, 38)])[0], 7 * k, 7 * k, 0, 9), C, E, 1.6), blob(oval(*q([(21, 39)])[0], 3 * k, 3.4 * k, 0, 7), '#22301a'), blob(q([(22, 20), (30, 22), (35, 25)]), edge=E, w=1.6, open=True)]
+DATES = (('4 Jan', ''), ('1 Feb', ''), ('3 Mar', ''), ('30 Mar', ''), ('28 Apr', ''), ('26 May', ''), ('24 Jun', ''))
+pic('bio-g9-c12',
+  scene=P(150, [blob([(4, 60), (50, 64), (110, 60), (176, 64), (176, 14), (4, 14)], '#cfe6f8', '#6f9fc2', 1.5), *frog(54, 62, .95), *[z for i in range(40) for x, y in ((92 + (i % 8) * 10 + (i // 8 % 2) * 5, 22 + (i // 8) * 8.4),) for z in (blob(oval(x, y, 4.8, 4.6, 0, 7), '#f2f7ee', '#8fa6b5', .9), blob(oval(x, y, 1.9, 1.9, 0, 5), '#2f3a46'))], tx('5000 eggs in one spring', 92, -4), blob(roundbox(226, 22, 92, 92, 7), None, '#8d97a8', 1.8), ln([[226, 94], [318, 94]], 5, 1.4), *[blob(oval(240 + (i % 7) * 10.6, 82 - (i // 7) * 14, 2.3, 2.3, 0, 6), '#b9c3d3') for i in range(28) if i != 13], blob(oval(240 + 6 * 10.6, 68, 7, 7, 0, 10), '#ffe08a', '#a9823a', 1.6), tx('one month', 272, 100), tx('one egg', 272, -4, 2)],
+    'On the left a frog in a pond beside a clump of spawn: 5000 eggs in one spring. On the right a calendar page with one egg: one in a month.'),
+  setup=P(146, [*[z for i, (d, _) in enumerate(DATES) for z in (blob(roundbox(8 + i * 52, 54, 44, 44, 6), '#fdeef0', '#c0647a', 1.6), blob(roundbox(8 + i * 52, 88, 44, 10, 3), '#d9435a', None), tx(d, 30 + i * 52, 106))], *[z for i in range(6) for z in (blob([(32 + i * 52, 50), (56 + i * 52, 36), (80 + i * 52, 50)], c=1, w=1.8, open=True), tx('? days', 56 + i * 52, 20, 1))], *[tx(str(i + 1), 30 + i * 52, 66) for i in range(7)], tx('first days of seven periods, of somebody who doesn’t exist', 186, 130)],
+    'Seven calendar leaves in a row with the first days of seven periods: 4 January, 1 February, 3 March, 30 March, 28 April, 26 May and 24 June. Between them stands: how many days?', W=376),
+  puzzle=P(178, [*[ln([p, q_], 5, 1.3) for p, q_ in (((170, 26), (170, 62)), ((170, 74), (118, 104)), ((170, 74), (222, 104)), ((118, 116), (84, 146)), ((118, 116), (146, 146)), ((222, 116), (222, 146)))], *[z for x, y, m in ((170, 18, 1), (170, 68, 0), (118, 110, 0), (222, 110, 1), (84, 152, 0), (146, 152, 1), (222, 152, 0)) for z in (blob(oval(x, y, 15, 11.5, 0, 11), '#f4c542' if not m else '#cfd9ef', '#7a5a12' if not m else '#4f6fb8', 1.8), *[blob([(x + a, y + 10), (x + a + 1.5, y), (x + a, y - 10)], edge='#4a3410' if not m else '#3b5590', w=2.6, open=True) for a in (-5, 4)])], tx('the drone', 200, 12, None, 'start'), tx('1 parent', 44, 62, 1, 'end'), tx('2', 44, 104, 1, 'end'), tx('3', 44, 146, 1, 'end'), tx('mother only', 198, 62, 2, 'start'), tx('his grandfather', 246, 104, 2, 'start')],
+    'The family tree of a drone. At the bottom is the drone. Above him is his only parent, a queen. She has a mother and a father, and above them are three more. Queens are yellow and drones are blue.', W=370))
+
+# ---------- C13 Pregnancy and reproductive health ----------
+from biog9c13 import unborn
+pic('bio-g9-c13',
+  scene=P(150, [blob(oval(56, 74, 2, 2, 0, 7), '#8a5a12'), blob(oval(56, 74, 17, 17, 0, 12), None, '#8d97a8', 1.4), ln([[69, 62], [82, 48]], 5, 3), tx('you, on the first day', 62, 112), tx('0.1 mm', 62, 20, 1), ar(112, 74, 182, 74, 2, 3.4), tx('38 weeks', 147, 86, 2), tx('how?', 147, 52, 2), *unborn(262, 78, 118, 1.04)[0], tx('you, at birth', 262, -2), tx('51 cm, 3.4 kg', 262, -18, 1)],
+    'On the left a tiny dot under a magnifying glass: you on the first day, 0.1 millimetres. An arrow over 38 weeks leads to a curled-up baby of 51 centimetres and 3.4 kilograms.'),
+  setup=P(156, [gl(4, 330, 14, 5), *[z for x, wet in ((96, False), (230, True)) for z in (blob([(x - 27, 74), (x - 31, 102), (x - 20, 126), (x + 20, 126), (x + 31, 102), (x + 27, 74), (x + 10, 62), (x - 10, 62)], '#cfe6f8' if wet else None, '#7f9ab8', 1.8), ln([[x - 20, 126], [x + 20, 126]], 1, 4), blob(oval(x, 90 if wet else 80, 13, 17, 0, 11), '#f3dcc0', '#a8845a', 1.8))], ar(96, 56, 96, 24, 2, 3.2), ar(230, 56, 230, 24, 2, 3.2), ln([[30, 14], [30, 128]], 1, 3), *[ln([[24, 14 + i * 19], [30, 14 + i * 19]], 1, 1.5) for i in range(7)], tx('without water', 96, 136), tx('in water', 230, 136, 1), tx('from which height does the shell crack?', 176, -6, 2)],
+    'Two closed bags over a table, each with a boiled egg in it, one without water and one full of water. Both fall. A ruler beside them shows the height.'),
+  puzzle=P(168, [gl(4, 330, 14, 5), blob([(86, 20), (60, 24), (28, 18), (26, 12), (60, 12), (96, 12)], '#c98a52', '#7d4f28', 1.8), blob([(84, 18), (80, 54), (92, 92), (112, 118), (126, 124), (134, 112), (128, 84), (132, 52), (124, 24), (108, 14)], '#c98a52', '#7d4f28', 2), blob([(98, 12), (106, 20), (134, 18), (158, 14), (158, 8), (120, 6)], '#c98a52', '#7d4f28', 1.8), blob([(118, 118), (126, 134), (142, 140), (156, 130), (150, 122), (136, 116)], '#c98a52', '#7d4f28', 1.8), *[blob([(a, 136), (a - 5, 154), (a + 2, 158), (a + 6, 138)], '#c98a52', '#7d4f28', 1.6) for a in (126, 135)], dot(145, 131, 5, 1.8), blob([(128, 92), (142, 84), (144, 76)], edge='#7d4f28', w=5, open=True), blob([(112, 56), (122, 64), (134, 58), (132, 38), (120, 34), (112, 42)], '#e0ae7c', '#7d4f28', 1.6), blob(oval(124, 47, 3.4, 2.6, 20, 7), '#f08aa4', '#a93c5f', 1),
+      ln([[128, 48], [196, 84]], 5, 1.2), blob(oval(234, 88, 40, 36, 0, 14), '#fbe3d0', '#8d97a8', 1.6), blob(turn([(-20, 4), (-10, 12), (6, 12), (20, 4), (22, -4), (8, -9), (-10, -8), (-20, -4)], 236, 88, 18), '#f3a0a8', '#b0505c', 1.8), dot(220, 88, 5, 1.6), tx('after 33 days: 2 cm, under 1 g', 236, 36, 2), tx('in the pouch for eight months', 236, 20, 1)],
+    'A kangaroo with its pouch. A tiny pink young one in the pouch is shown enlarged: after 33 days it is 2 centimetres long and weighs less than a gram. It stays in the pouch for eight months.'))
+
+# ---------- the open weeks of the year: revision from one page (see OPEN in pictures.py) ----------
+from pictures import OPEN
+from biog9c04 import cellm
+from biog9c06 import stemcut
+from biog9c08 import bone as longbone
+def half_year():
+    it = [*plant_in(10, 206, 84, 62, 1.0)[0], tx('plain water: firm', 54, 186, 1), *plant_in(118, 206, 84, 62, .62)[0], tx('salt water: limp', 160, 186, 2)]
+    it += [*cellm(236, 236, 15, chromosome(232, 236, 6, MUM, False, 0, 3) + chromosome(240, 236, 6, DAD, False, 0, 3)), ar(254, 244, 276, 256, 3, 2.2), ar(254, 228, 276, 214, 2, 2.2)]
+    it += [*[z for d in (0, 30) for z in cellm(292 + d, 260, 12, chromosome(289 + d, 260, 5, MUM, False, 0, 2.6) + chromosome(295 + d, 260, 5, DAD, False, 0, 2.6))], *[z for i, c in enumerate((MUM, DAD, MUM, DAD)) for z in cellm(284 + 18 * i, 212, 8, chromosome(284 + 18 * i, 212, 4, c, False, 0, 2.6))], tx('2 alike', 322, 280, 3), tx('4 halves', 312, 186, 2)]
+    s_, k = stemcut(64, 90, 50); it += s_ + [tx('xylem: water up', 64, 16, 1), tx('phloem: sugar', 64, 0, 2)]
+    it += [longbone(176, 128, 188, 64, 9), longbone(190, 58, 262, 52, 8), blob([(178, 124), (192, 108), (200, 84), (200, 60), (194, 66), (188, 92)], '#e08a80', '#a5433f', 1.8), blob([(174, 122), (166, 100), (170, 76), (184, 54), (178, 80)], '#f0b3ab', '#a5433f', 1.6), circ(188, 60, 5, 5), ar(214, 66, 204, 96, 3, 2.6)]
+    return P(292, it + [tx('muscles only pull,', 290, 112), tx('so they work in pairs', 276, 94), tx('thin, wet, stained', 290, 30, 1), tx('then you see cells', 284, 12, 1)],
+             'The first half of the year on one page. A plant cell in plain water is firm, and in salt water it is limp. One cell divides into two alike, or into four with half the chromosomes. A slice through a stem with its bundles: xylem carries water up, phloem carries sugar. An arm with two muscles that work in pairs.',
+             'Units 1 and 2 on one page. Cover the words and explain each picture yourself.', W=348)
+OPEN[('bio-g9', 15)] = half_year()
+from biog9a03 import yeast
+from biog9c19 import cloud_
+from biog9c20 import bean, cow
+def life_goes_on():
+    it = [*yeast(34, 236, 1.5), ar(58, 236, 82, 236, 3, 2.4), *yeast(100, 240, 1.2, False), *yeast(122, 234, 1.0, False), tx('one parent: alike', 76, 200, 3)]
+    fl, k = flower_cut(190, 208, .5); it += fl + [*bee(246, 272, .7, True), tx('two parents:', 292, 234, 2), tx('all differ', 292, 216, 2)]
+    it += [*[z for i, (d, t) in enumerate(((rod(34, 124, .8, 20), 'no nucleus'), (slipper(104, 124, .62), 'one cell'), (mushroom(174, 108, .42), 'feeds on others'), (fern(246, 102, .32), 'makes its food'), (frog(312, 118, .5), 'moves and eats'))) for z in d]]
+    for x, a, b in ((34, 'Monera', 'no nucleus'), (104, 'Protista', 'one cell'), (174, 'Fungi', 'soak it up'), (244, 'Plantae', 'make food'), (312, 'Animalia', 'eat, move')): it += [tx(a, x, 78), tx(b, x, 62, 1)]
+    return P(292, it + [tx('kingdom, phylum, class, order, family, genus, species', 173, 32, 2), tx('each group lies inside the one before it', 173, 12)],
+             'Units 3 and 4 on one page. A yeast cell buds: one parent, and the young ones are alike. A flower with a bee: two parents, and all the young ones differ. The five kingdoms, each with a small drawing: Monera without a nucleus, Protista of one cell, Fungi that soak up food, Plantae that make their food, Animalia that eat and move. The ranks from kingdom to species.',
+             'Units 3 and 4 on one page. Cover the words and explain each picture yourself.', W=346)
+OPEN[('bio-g9', 28)] = life_goes_on()
+def round_again():
+    it = [sw(4, 150, 338, 40, '#d9b98f'), cloud_(74, 264, .8), ar(108, 192, 108, 240, 1, 2.4), ar(40, 242, 40, 196, 1, 2.4), tx('water', 74, 222, 1), *bean(182, 190, .7), *cow(290, 212, .5), ar(210, 216, 252, 216, 3, 2.4), ar(296, 188, 296, 168, 2, 2.4), ar(262, 160, 204, 160, 2, 2.4), tx('carbon and nitrogen', 236, 262, 2), tx('go round and round', 236, 246, 2), tx('bacteria and fungi', 100, 164)]
+    it += [*[z for x, y, a in ((28, 104, 20), (50, 92, -35), (70, 108, 60), (88, 92, 10)) for z in rod(x, y, .5, a)], tx('microbes: curd, biogas', 74, 62), tx('double until food ends', 74, 44, 1)]
+    it += [*ring(180, 96, 18, 'gene'), ar(204, 96, 226, 96, 3, 2.4), *germ(266, 96, .9), tx('a moved gene', 226, 62), tx('same scissors, then glue', 244, 44, 2)]
+    return P(290, it + [tx('change one, measure one, keep the rest, take many', 173, 12, 3)],
+             'Unit 5 and how to investigate, on one page. Water rises to the clouds and falls again. Carbon and nitrogen go from a bean to a cow, into the soil and back. Bacteria double until the food ends. A ring of DNA with a moved gene goes into a bacterium. Below stands: change one, measure one, keep the rest, take many.',
+             'Unit 5 on one page, and how to test an idea. Cover the words and explain each picture yourself.', W=346)
+OPEN[('bio-g9', 29)] = round_again()
+def whole_year():
+    X, Y = (60, 173, 286), (186, 62); it = [*plant_in(X[0] - 37, Y[0] - 24, 74, 50, 1.0)[0]]
+    it += [longbone(X[1] - 26, Y[0] + 30, X[1] - 12, Y[0] - 22, 8), longbone(X[1] - 10, Y[0] - 26, X[1] + 44, Y[0] - 22, 7), blob([(X[1] - 24, Y[0] + 26), (X[1] - 8, Y[0] + 10), (X[1], Y[0] - 20), (X[1] - 8, Y[0] - 10)], '#e08a80', '#a5433f', 1.6)]
+    fl, k = flower_cut(X[2], Y[0] - 14, .42); it += fl
+    it += [*beetle(X[0] - 26, Y[1] + 6, .5), *fern(X[0] + 24, Y[1] - 22, .36), cloud_(X[1] - 20, Y[1] + 24, .6), ar(X[1] + 10, Y[1] + 22, X[1] + 32, Y[1] - 2, 1, 2.6), ar(X[1] + 26, Y[1] - 16, X[1] - 14, Y[1] - 16, 2, 2.6), ar(X[1] - 30, Y[1] - 12, X[1] - 30, Y[1] + 8, 3, 2.6), *[z for i, r in enumerate((26, 18, 11)) for z in moong(X[2] - 26 + 26 * i, Y[1] + 14, .9, r)]]
+    for (x, y), a, b in zip([(x, y) for y in Y for x in X], ('1. The living cell', '2. Tissues', '3. How life goes on', '4. Variety of life', '5. Cycles', '6. Doing biology'), ('', 'and movement', '', '', 'and biotechnology', '')): it += [tx(a, x, y - 46, 1)] + ([tx(b, x, y - 62, 1)] if b else [])
+    return P(232, it, "The year's six units, each with a small drawing: the living cell, tissues and movement, how life goes on, the variety of life, cycles and biotechnology, and doing biology.",
+             'The whole year on one page. For each unit, say the one idea you would teach a friend.', W=346)
+OPEN[('bio-g9', 30)] = whole_year()
+OPENS = [OPEN[('bio-g9', w)] for w in (15, 28, 29, 30)]
