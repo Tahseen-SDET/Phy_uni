@@ -2,6 +2,7 @@
 // way as its drawing. f returns [value, run]; a new run (the animation starting again) breaks the line, and a null value
 // means there is nothing to plot at that moment.
 import { sapUp, strength, beat, wave } from '../app/engine/bio3.js';
+import { isMould, sporesOf, warm, yeast, limitOf } from '../app/engine/bio4.js';
 import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './scenes5.js';
 import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
@@ -108,6 +109,8 @@ export const TRACES = {
   giants: { name: 'Angle turned so far', unit: '°', f: (p, t) => [6 * t % 360, Math.floor(6 * t / 360)] },
   cell: { name: 'How far a vesicle has come on its way to the membrane', unit: '%', f: (p, t) => [100 * ((t * 0.05 * p.energy / 100) % 1), 0], jumps: true },
   osmosis: { name: 'Drawn drops of water that have gone in, less those that have gone out', unit: '', f: (p, t) => [p.boiled ? 0 : Math.round(t * 0.28 * 14 * waterWay(p) * Math.min(0.86, Math.abs(change(p)) / 25)), 0], jumps: true },
+  baby: { name: 'Gentle sway in the water', unit: 'mm', f: (p, t) => [p.week > 9 ? 1.5 * Math.sin(t * 0.8) : 0, 0] },
+  clones: { name: 'Drawn buds, or drawn spores, that have come loose', unit: '', f: (p, t) => [isMould(p) ? (sporesOf(p) ? Math.floor(t * 0.09 * 12) : 0) : warm(p.temp) && p.sugar && yeast(p) < 0.9 * limitOf(p) ? Math.floor(t * 0.12 * Math.max(1, Math.min(120, yeast(p)))) : 0, 0], jumps: true },
   stem: { name: 'Drops of water that have climbed up', unit: '', f: (p, t) => [sapUp(p) > 0 ? Math.floor(t * (0.05 + 0.25 * sapUp(p) / 400) * 8) : 0, 0], jumps: true },
   muscles: { name: 'Pull of the muscle', unit: '%', f: (p, t) => [Math.round(p.kind) === 0 ? strength(p) * (0.5 - 0.5 * Math.cos(t * 1.6)) : Math.round(p.kind) === 1 ? 60 * beat(t) : 25 * wave(t), 0] },
   lenses: { name: 'Drops of light that have reached the eye', unit: '', f: (p, t) => [Math.floor(t * 0.16 * 8), 0], jumps: true },
@@ -128,4 +131,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['cycle', 'baby', 'clones', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
+export const STILL = ['cycle', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
