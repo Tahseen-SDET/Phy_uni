@@ -26,10 +26,11 @@ export const ferment = twoPanels('ferment', {
     foot(g, PHASES[phase(p)], 220);
   },
   b(g, p) {
-    head(g, 'HOW MANY BACTERIA?'); const B = [66, 50, 346, 172], [X, Y] = axes(g, B, [0, 6, 12, 18, 24, 30, 36], [-3, 2], 'hours', 'bacteria, g/L'), L = v => Y(Math.max(-3, Math.log10(Math.max(1e-9, v))));
-    rect(g, 30, 42, 33, 190, tone('#ffffff', '#171c29'), 0); [[-3, '0.001'], [-2, '0.01'], [-1, '0.1'], [0, '1'], [1, '10'], [2, '100']].forEach(([v, s]) => { line(g, X(0), Y(v), X(36), Y(v), '#dce8f8', 1); say(g, s, 59, Y(v), muted, 'right', 11, '750'); });
+    head(g, 'HOW MANY BACTERIA?'); const X = h => 66 + h / 36 * 346, Y = v => 222 - (v + 3) / 5 * 172, L = v => Y(Math.max(-3, Math.log10(Math.max(1e-9, v))));   // each line up is ten times as many
+    [[-3, '0.001'], [-2, '0.01'], [-1, '0.1'], [0, '1'], [1, '10'], [2, '100']].forEach(([v, s]) => { line(g, 66, Y(v), 412, Y(v), v === -3 ? '#8a9bb8' : '#dce8f8', v === -3 ? 2 : 1); say(g, s, 59, Y(v), muted, 'right', 11, '750'); });
+    for (let h = 0; h <= 36; h += 6) { line(g, X(h), 50, X(h), 222, h ? '#dce8f8' : '#8a9bb8', h ? 1 : 2); say(g, h, X(h), 235, muted, 'center', 11, '750'); } say(g, 'hours', 412, 251, ink, 'right', 12, '800'); say(g, 'bacteria, g/L', 36, 35, ink, 'left', 12, '800');
     curve(g, h => Math.log10(Math.max(1e-3, germs({ ...p, temp: 37, air: 1, sugar: 20 }, h))), X, Y, 0, 36, '#a9b5c9', 1.8); curve(g, h => Math.max(-3, Math.log10(Math.max(1e-3, germs(p, h)))), X, Y, 0, 36, LEAF, 3.8); mark(g, X(p.hours), L(germs(p)), Y(-3));
-    say(g, 'each line up: ten times as many', X(36), 234 - 190 + 14, muted, 'right', 11.5, '850'); foot(g, 'thin line: 37 °C, 20 g of sugar, with air', 220);
+    say(g, 'each line up: ten times as many', X(36), 58, muted, 'right', 11.5, '850'); foot(g, 'thin line: 37 °C, 20 g of sugar, with air', 220);
   },
   msg: p => phase(p) === 'nothing grows' ? 'The enzymes of these bacteria need warmth, but not too much. Cold stops them, and heat destroys them.' : sugarLeft(p) < 0.5 ? 'One thing runs out first, here the sugar. Then the best temperature is no help.' : 'As long as there is enough of everything, each bacterium becomes two, again and again.'
 });
