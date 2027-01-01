@@ -27,7 +27,7 @@ def spheres():
 SPH = spheres()
 def water(words=True):
     it = [*land(), cloud_(118, 176, .82), cloud_(268, 180, .7), *pine(158, 86, .4), *pine(178, 84, .46), *[L([(98 + i * 12, 158 - (i % 2) * 5), (95 + i * 12, 148 - (i % 2) * 5)], 0, 0, 0, 1, '#3f8fdc', 2.4) for i in range(5)], ar(296, 74, 288, 156, 1, 2.6), ar(318, 74, 312, 160, 1, 2.6), ar(180, 124, 200, 162, 3, 2.6), ar(238, 186, 164, 184, 5, 2.4), L([(112, 96), (150, 82), (196, 76), (232, 66)], 0, 0, 0, 1, '#3f8fdc', 4), ar(98, 84, 110, 52, 1, 2.2), L([(112, 44), (160, 40), (214, 38), (236, 30)], 0, 0, 0, 1, '#3f8fdc', 2.6)]
-    if words: it += [tx('evaporation', 304, 62 - 14), tx('condensation', 268, 200), tx('rain, snow', 62, 190), tx('from leaves', 226, 140, 3), tx('run-off', 184, 62), tx('groundwater', 130, 22)]
+    if words: it += [tx('evaporation', 304, 62 - 14), tx('condensation', 268, 200), tx('rain, snow', 62, 190), tx('from leaves', 226+8, 140, 3), tx('run-off', 184, 62), tx('groundwater', 130, 22)]
     return it
 WATER = P(212, water(), "The water cycle. Water evaporates from the sea and from the leaves of trees. It condenses to clouds, which the wind drives over the land. Rain and snow fall. Part of the water runs off over the ground to the sea, and part seeps down and becomes groundwater.", W=362)
 L_WAT = P(212, water(False), "The water cycle with numbered arrows.", W=362)
