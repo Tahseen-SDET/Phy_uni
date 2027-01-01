@@ -13,7 +13,7 @@ import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, 
 import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
 import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
 import { cells, lifeOut, mouldWide, seeds, tubeLength } from './bio4.js';
-import { ppm, highest, river, oxygen, algae } from './bio7.js';
+import { ppm, highest, river, oxygen, algae, germs, sugarLeft, insulin, clonesOf, rootMean, sprouted } from './bio7.js';
 import { needed, possible, bacteria, slippers, spreads, innermost, birdFood, lizardFood, lizard } from './bio6.js';
 import { grown, leftOver, musclePull, shorter, strength, sugarDown, timesLoad, sapUp, widest } from './bio3.js';
 import { change, finalG, inEr, inGolgi, inVesicles, leftCell, neededM, onStigma } from './bio1.js';
@@ -97,6 +97,9 @@ Object.assign(MODELS, {
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
   carbon: { control: 'years', output: 'Carbon dioxide in the air', unit: 'ppm', f: ppm },
   hillrain: { control: 'trees', output: 'Highest level of the river', unit: 'cm', f: highest },
+  sprout: { control: 'salt', output: 'Mean length of the roots', unit: 'mm', f: rootMean },
+  ferment: { control: 'hours', output: 'Bacteria in the tank', unit: 'g/L', f: germs },
+  genemove: { control: 'hours', output: 'Insulin made', unit: 'mg/L', f: insulin },
   lake: { control: 'day', output: 'Oxygen in deep water', unit: 'mg/L', f: oxygen },
   sortkey: { control: 'kinds', output: 'Number of questions needed', unit: '', f: needed },
   pond: { control: 'day', output: 'Number of bacteria', unit: 'million in 1 mL', f: bacteria },
@@ -251,6 +254,9 @@ Object.assign(OUTPUTS, {
   lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
   divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
   hillrain: { level: O('level of the river at this hour', 'cm', p => river(p)) },
+  sprout: { sprouted: O('number of seeds that have sprouted', '', sprouted) },
+  ferment: { sugar: O('sugar left', 'g/L', p => sugarLeft(p)) },
+  genemove: { clones: O('number of bacteria', '', p => clonesOf(p.hours)) },
   lake: { algae: O('amount of green algae', 'mg/L', p => algae(p)) },
   sortkey: { left: O('number of kinds still possible', '', p => possible(p)) },
   pond: { slippers: O('number of paramecia', 'in 1 mL', p => Math.round(slippers(p))) },

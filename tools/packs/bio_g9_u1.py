@@ -20,5 +20,8 @@ from biog9c17 import C17   # C17 Animals without a backbone
 from biog9c18 import C18   # C18 Animals with a backbone, with the mixed set of Unit 4
 from biog9c19 import C19   # C19 The water, carbon and oxygen cycles
 from biog9c20 import C20   # C20 The nitrogen cycle and our footprint
+from biog9a03 import A3    # A3 Microbes at work
+from biog9a04 import A4    # A4 Changing genes
+from biog9t02 import T2    # T2 A biology investigation of your own
 
-PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C7, C8, C9, C10, C11, C14, C15, C16, C17, C18, C19, C20]
+PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C7, C8, C9, C10, C11, C14, C15, C16, C17, C18, C19, C20, A3, A4, T2]
