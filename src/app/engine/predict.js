@@ -94,7 +94,7 @@ Object.assign(MODELS, {
   lenses: { control: 'obj', output: 'Size that the object seems to have', unit: 'mm', f: seenMm },
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
   clones: { control: 'sugar', output: 'Size of the colony', unit: '', f: lifeOut },
-  tubes: { control: 'grains', output: 'Ovules that will be seeds', unit: '', f: seeds },
+  tubes: { control: 'grains', output: 'Number of seeds', unit: '', f: seeds },
   roottip: { control: 'hours', output: 'Widest gap between two marks', unit: 'mm', f: widest },
   stem: { control: 'cut', output: 'Sugar that reaches the roots', unit: 'g/h', f: sugarDown },
   muscles: { control: 't', output: 'Strength that is left', unit: '%', f: leftOver },
