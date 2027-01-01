@@ -58,7 +58,7 @@ def graft(words=True):
     if words: it += [*name('scion: the wanted plant', 252, 160, (192, 152), 'start'), *name('tied until it heals', 252, 118, (206, 112), 'start'), *name('stock: strong roots', 252, 74, (201, 70), 'start')]
     return it, sp
 GL_, gs = graft(False)
-L_GRAFT = P(206, GL_, "A grafted young tree with numbered places.", W=330)
+L_GRAFT = P(232, GL_, "A grafted young tree with numbered places.", W=330)
 GP = [('scion', (262, 158), gs['scion'], 'the green twig at the top', 'It decides which fruit the tree will bear.', ['twig', 'graft twig']), ('stock', (262, 72), gs['stock'], 'the thick brown stem below the band', 'It gives a strong foot to the new tree.', ['rootstock', 'root stock']), ('graft joint', (82, 112), gs['tie'], 'the place under the band', 'Here two plants grow together.', ['joint', 'graft', 'graft union', 'union'])]
 def fields():
     it = []
