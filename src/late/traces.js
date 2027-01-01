@@ -128,4 +128,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['clones', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
+export const STILL = ['cycle', 'baby', 'clones', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
