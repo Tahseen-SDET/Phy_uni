@@ -18,4 +18,9 @@ describe('the animations of the unit on reproduction', () => {
     expect(B.seeds(P(0))).toBe(0); expect([2, 4, 8].map(n => B.seeds(P(n)))).toEqual([2, 4, 8]); expect(B.seeds(P(15))).toBe(10); expect(B.seeds(P(30))).toBe(10); expect(B.arrived(P(15))).toBe(15);
     expect(B.seeds(P(15, 15))).toBe(0); expect(B.seeds(P(15, 18))).toBeGreaterThan(0); expect(B.seeds(P(15, 18))).toBeLessThan(10); expect(B.seeds(P(15, 48, 8))).toBe(0); expect(B.seeds(P(15, 48, 17))).toBe(10);
   });
+  it('agrees with the answers that the lessons give', () => {
+    const near = (a, b, t = 0.03) => expect(Math.abs(a / b - 1)).toBeLessThan(t), m = (hours, temp) => B.mouldWide({ kind: 1, hours, temp });
+    expect(B.cells({ kind: 0, hours: 6, temp: 30, sugar: 2 })).toBe(8); expect(B.cells({ kind: 0, hours: 6, temp: 30, sugar: 4 })).toBe(8); near(m(62, 30) - m(32, 30), 21); near(m(72, 5), 1, 0.5); near(B.yeast({ kind: 0, hours: 60, temp: 17, sugar: 2 }), 815, 0.12);
+    near(B.STYLE / B.tubeSpeed({ temp: 26 }), 16); near(B.STYLE / B.tubeSpeed({ temp: 17 }), 32); near(B.STYLE / (0.7 * B.tubeSpeed({ temp: 26 })), 23); expect(B.seeds({ grains: 15, hours: 24, temp: 26 })).toBe(10); expect(B.seeds({ grains: 6, hours: 24, temp: 26 })).toBe(6);
+  });
 });
