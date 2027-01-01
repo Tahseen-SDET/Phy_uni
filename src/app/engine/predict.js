@@ -241,7 +241,7 @@ Object.assign(OUTPUTS, {
   lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
   divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
   clones: { yeast: O('number of yeast cells', '', cells), mould: O('width of the mould', 'mm', mouldWide) },
-  tubes: { long: O('length of the fastest tube', 'mm', p => tubeLength(p)) },
+  tubes: { long: O('length of the fastest tube', 'mm', p => Math.min(40, tubeLength(p))) },
   roottip: { grown: O('growth of the whole root', 'mm', grown) },
   stem: { water: O('water that climbs', 'mL/h', sapUp) },
   muscles: { pull: O('pull, of the strongest', '%', strength) },
