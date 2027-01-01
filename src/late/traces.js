@@ -107,6 +107,8 @@ export const TRACES = {
   giants: { name: 'Angle turned so far', unit: '°', f: (p, t) => [6 * t % 360, Math.floor(6 * t / 360)] },
   cell: { name: 'How far a vesicle has come on its way to the membrane', unit: '%', f: (p, t) => [100 * ((t * 0.05 * p.energy / 100) % 1), 0], jumps: true },
   osmosis: { name: 'Drawn drops of water that have gone in, less those that have gone out', unit: '', f: (p, t) => [p.boiled ? 0 : Math.round(t * 0.28 * 14 * waterWay(p) * Math.min(0.86, Math.abs(change(p)) / 25)), 0], jumps: true },
+  lenses: { name: 'Drops of light that have reached the eye', unit: '', f: (p, t) => [Math.floor(t * 0.16 * 8), 0], jumps: true },
+  divide: { name: 'Sway of a chromosome', unit: '', f: (p, t) => [1.6 * Math.sin(t * 1.7), 0] },
   pollen: { name: 'Flights of the bee, or puffs of wind', unit: '', f: (p, t) => [Math.floor(t * (byBee(p) ? 0.12 : 0.2)), 0], jumps: true },
   acidrain: { name: 'Drawn molecules of sulfur dioxide that have reached the cloud', unit: '', f: (p, t) => [so2Out(p) > 0 ? Math.floor(t * 0.1 * Math.round(Math.min(20, 2 + so2Out(p) / 55))) : 0, 0], jumps: true },
   ozone: { name: 'Drawn flashes of ultraviolet that have reached the ground', unit: '', f: (p, t) => [Math.floor(t * 0.6 * Math.min(14, Math.round(uvIndex(p)))), 0], jumps: true },
@@ -123,4 +125,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
+export const STILL = ['zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];

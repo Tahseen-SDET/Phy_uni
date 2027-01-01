@@ -11,6 +11,7 @@ import { fillShells } from './shells.js';
 import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, moved, roundCentre, wireI } from './chem4.js';
 import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, rise, swapped, wrong } from './chem5.js';
 import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
+import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
 import { change, finalG, inEr, inGolgi, inVesicles, leftCell, neededM, onStigma } from './bio1.js';
 import { fitCount, gypsumT, layerMm, lineNm, rainPh, so2Out, uvIndex, yellowShare } from './chem7.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
@@ -86,6 +87,11 @@ Object.assign(MODELS, {
   gaslaw: { control: 'temp', output: 'Volume of the gas', unit: 'cm³', f: gasCm3 },
   cell: { control: 't', output: 'Protein that has left the cell', unit: '%', f: leftCell },
   osmosis: { control: 'salt', output: 'Change in mass (potato) or volume (blood cell)', unit: '%', f: change },
+  zoom: { control: 'view', output: 'Times enlarged', unit: '', f: enlarged },
+  scope: { control: 'obj', output: 'Cells side by side across the view', unit: '', f: inView },
+  lenses: { control: 'obj', output: 'How large the object looks', unit: 'mm', f: seenMm },
+  divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
+  twodots: { control: 'gap', output: 'Dip between the two dots', unit: '%', f: dip },
   pollen: { control: 'd', output: 'Pollen grains on one stigma', unit: '', f: onStigma },
   acidrain: { control: 'sulfur', output: 'Sulfur dioxide that leaves the chimney in a day', unit: 't', f: so2Out },
   ozone: { control: 'ozone', output: 'UV index', unit: '', f: uvIndex },
@@ -222,6 +228,11 @@ Object.assign(OUTPUTS, {
   gaslaw: { kelvin: O('temperature in kelvin', 'K', kelvinOf) },
   cell: { er: O('protein in the rough ER', '%', inEr), golgi: O('protein in the Golgi body', '%', inGolgi), vesicles: O('protein in vesicles', '%', inVesicles) },
   osmosis: { mass: O('mass of a strip that weighed 20 g', 'g', finalG) },
+  zoom: { across: O('cells side by side across the view', '', across), cell: O('length of one cell in the picture', 'cm', cellCm) },
+  scope: { field: O('width of the view', 'mm', field), total: O('times enlarged', '', total) },
+  lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
+  divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
+  twodots: { limit: O('smallest gap that shows', 'µm', limitUm) },
   pollen: { needed: O('grains a plant must make for one to land, in millions', '', neededM) },
   acidrain: { ph: O('pH of the rain', '', rainPh), gypsum: O('gypsum that is made in a day', 't', gypsumT) },
   ozone: { mm: O('thickness of the ozone, pure and at the ground', 'mm', layerMm) },
