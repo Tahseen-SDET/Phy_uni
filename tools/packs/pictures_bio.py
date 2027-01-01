@@ -165,3 +165,21 @@ pic('bio-g9-a2',
   puzzle=P(150, [*[z for k in range(6) for z in (blob([(70 + 10 * a, 92 + 10 * b), (70 + 36 * a - 15 * b, 92 + 36 * b + 15 * a), (70 + 53 * a, 92 + 53 * b), (70 + 36 * a + 15 * b, 92 + 36 * b - 15 * a)], '#f3a6c4', '#c2487d', 1.6) for a, b in [((1, 0), (.5, .87), (-.5, .87), (-1, 0), (-.5, -.87), (.5, -.87))[k]])], blob(oval(70, 92, 19, 19, 0, 12), '#f4c542', '#b98b12', 1.8), *[dot(70 + a, 92 + b, 5, 2) for a, b in ((-9, 6), (8, 8), (0, -2), (-6, -11), (10, -7))],
       *tiles(212, 40, 7, 104, ['.q...q.', '.qq.qq.', '.qpppq.', 'qqpppqq', '.qpppq.', '.qq.qq.', '.q...q.']), box(212, 40, 104, 104, 5, False), ar(136, 92, 198, 92, 5, 2.2), tx('what you see', 70, 14), tx('what a bee sees', 264, 14)],
     'A pink flower with six petals and a yellow middle, as you see it. Beside it the same flower as a bee might see it from the same distance: a few coloured square tiles.'))
+
+# ---------- C5 How plants grow ----------
+def tree(x, y, h, w, r, mark=None):
+    """A mango tree: trunk h tall to the crown, crown of radius r; a heart carved at height `mark`, as wide as the trunk allows."""
+    it = [blob([(x - w, y), (x - w * .8, y + h * .6), (x - w * .7, y + h), (x + w * .7, y + h), (x + w * .8, y + h * .6), (x + w, y)], '#a9774a', '#5c3a1e', 2)]
+    it += [blob(oval(x + a * r, y + h + b * r, r * c, r * c * .8, 0, 11, .08, i + 2), '#86c26a', '#3f7f32', 2) for i, (a, b, c) in enumerate(((-.7, .25, .55), (.7, .25, .55), (0, .75, .7), (-.35, .5, .6), (.35, .5, .6)))]
+    if mark: k = w * .62; m = y + mark; it += [blob([(x, m - 5), (x - k, m + 2), (x - k * .6, m + 6), (x, m + 3), (x + k * .6, m + 6), (x + k, m + 2)], '#ffe3e3', '#b23a4c', 1.6)]
+    return it
+def beanroot(x, y, l, marks, gap0=5):
+    """A bean with its root hanging down l long; ink marks at the given distances from the tip."""
+    return [blob(oval(x, y + 9, 16, 10, 12, 11), '#e9d7a8', '#8a6b2f', 2), blob([(x, y), (x + 1, y - l * .5), (x, y - l)], edge='#a58a4f', w=8, open=True), blob([(x, y), (x + 1, y - l * .5), (x, y - l + 1)], edge='#f4e6c6', w=5, open=True), *[ln([[x - 4.5, y - l + m], [x + 4.5, y - l + m]], 5, 1.8) for m in marks]]
+pic('bio-g9-c5',
+  scene=P(170, [gl(0, 340, 14, 5), *tree(74, 14, 34, 7, 20, 20), *tree(232, 14, 78, 14, 36), ln([[40, 34], [300, 34]], 2, 1.3, dash=True), ic('person', 130, 14, 26), tx('1.5 m', 20, 30, 2), tx('today: 4 m', 74, -4), tx('in 20 years: 12 m', 232, -4), ar(118, 84, 164, 84, 5, 2.4), tx('and the heart?', 302, 56, 2)],
+    'A young mango tree, 4 metres tall, with a heart carved into its trunk at a height of 1.5 metres. Beside it a child. To the right the same tree in 20 years, 12 metres tall, with a thicker trunk. A dashed line marks the height of 1.5 metres. Where is the heart now?'),
+  setup=P(150, [*beanroot(60, 116, 46, [5, 10, 15, 20, 25, 30, 35]), *beanroot(160, 116, 84, [17, 34, 46, 55, 61, 66, 71]), ar(92, 84, 122, 84, 5, 2.4), dim(182, 32, 182, 78, '', 0, 0), tx('near the tip', 190, 50, 2, 'start'), dim(182, 80, 182, 103, '', 0, 0), tx('farther up', 190, 88, 1, 'start'), tx('marks 1 mm apart', 60, 10), tx('a day later', 160, 10), ic('ruler', 300, 40, 70, rot=90, mid=True)],
+    'A bean with a straight root and thin ink marks on it, one millimetre apart. Beside it the same bean a day later: the marks near the tip have moved far apart, and those farther up have not. A ruler stands beside them.'),
+  puzzle=P(158, [*[z for x, rr, t, a in ((58, (52, 46, 40, 34, 28, 22, 16, 10), 'cold winters', 'one ring a year'), (174, (), 'warm and wet', 'hardly any ring'), (290, (52, 49, 41, 38, 27, 22, 20, 11), 'dry and wet years', 'narrow and wide')) for z in (blob(oval(x, 92, 54, 54, 0, 16, .012, 2), '#e9cfa0', '#8a5a34', 4), *[blob(oval(x, 92, r, r, 0, 16, .012, 2), None, '#a9814a', 1.6) for r in rr], tx(t, x, 20), tx(a, x, 2, 1))]],
+    'Three slices of wood. The first, from a place with cold winters, has even rings. The second, from a place that is always warm and wet, has hardly any. The third has narrow and wide rings from dry and wet years.'))

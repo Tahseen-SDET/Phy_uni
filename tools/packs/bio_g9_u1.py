@@ -6,6 +6,7 @@ from biog9t01 import T1   # T1 Slides, drawings and sizes
 from biog9a01 import A1   # A1 The light microscope
 from biog9c04 import C4   # C4 How cells divide
 from biog9a02 import A2   # A2 Seeing smaller still, with the mixed set of Unit 1
+from biog9c05 import C5   # C5 How plants grow
 from biog9c10 import C10   # C10 Flowers and pollination
 
-PACKS = [C1, T1, C2, A1, C3, C4, A2, C10]
+PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C10]
