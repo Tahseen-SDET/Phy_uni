@@ -8,6 +8,7 @@ from biog9c04 import C4   # C4 How cells divide
 from biog9a02 import A2   # A2 Seeing smaller still, with the mixed set of Unit 1
 from biog9c05 import C5   # C5 How plants grow
 from biog9c06 import C6   # C6 Plant tissues
+from biog9c07 import C7   # C7 Animal tissues
 from biog9c10 import C10   # C10 Flowers and pollination
 
-PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C10]
+PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C7, C10]
