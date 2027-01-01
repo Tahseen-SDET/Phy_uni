@@ -1,6 +1,7 @@
 // What the live graph plots against time: one quantity that changes as each moving animation plays, worked out the same
 // way as its drawing. f returns [value, run]; a new run (the animation starting again) breaks the line, and a null value
 // means there is nothing to plot at that moment.
+import { sapUp, strength, beat, wave } from '../app/engine/bio3.js';
 import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './scenes5.js';
 import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
@@ -107,6 +108,8 @@ export const TRACES = {
   giants: { name: 'Angle turned so far', unit: '°', f: (p, t) => [6 * t % 360, Math.floor(6 * t / 360)] },
   cell: { name: 'How far a vesicle has come on its way to the membrane', unit: '%', f: (p, t) => [100 * ((t * 0.05 * p.energy / 100) % 1), 0], jumps: true },
   osmosis: { name: 'Drawn drops of water that have gone in, less those that have gone out', unit: '', f: (p, t) => [p.boiled ? 0 : Math.round(t * 0.28 * 14 * waterWay(p) * Math.min(0.86, Math.abs(change(p)) / 25)), 0], jumps: true },
+  stem: { name: 'Drops of water that have climbed up', unit: '', f: (p, t) => [sapUp(p) > 0 ? Math.floor(t * (0.05 + 0.25 * sapUp(p) / 400) * 8) : 0, 0], jumps: true },
+  muscles: { name: 'Pull of the muscle', unit: '%', f: (p, t) => [Math.round(p.kind) === 0 ? strength(p) * (0.5 - 0.5 * Math.cos(t * 1.6)) : Math.round(p.kind) === 1 ? 60 * beat(t) : 25 * wave(t), 0] },
   lenses: { name: 'Drops of light that have reached the eye', unit: '', f: (p, t) => [Math.floor(t * 0.16 * 8), 0], jumps: true },
   divide: { name: 'Sway of a chromosome', unit: '', f: (p, t) => [1.6 * Math.sin(t * 1.7), 0] },
   pollen: { name: 'Flights of the bee, or puffs of wind', unit: '', f: (p, t) => [Math.floor(t * (byBee(p) ? 0.12 : 0.2)), 0], jumps: true },
@@ -125,4 +128,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
+export const STILL = ['roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];

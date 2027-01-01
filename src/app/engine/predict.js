@@ -12,6 +12,7 @@ import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, mov
 import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, rise, swapped, wrong } from './chem5.js';
 import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
 import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
+import { grown, leftOver, musclePull, shorter, strength, sugarDown, timesLoad, sapUp, widest } from './bio3.js';
 import { change, finalG, inEr, inGolgi, inVesicles, leftCell, neededM, onStigma } from './bio1.js';
 import { fitCount, gypsumT, layerMm, lineNm, rainPh, so2Out, uvIndex, yellowShare } from './chem7.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
@@ -91,6 +92,10 @@ Object.assign(MODELS, {
   scope: { control: 'obj', output: 'Cells side by side across the view', unit: '', f: inView },
   lenses: { control: 'obj', output: 'Size that the object seems to have', unit: 'mm', f: seenMm },
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
+  roottip: { control: 'hours', output: 'Widest gap between two marks', unit: 'mm', f: widest },
+  stem: { control: 'cut', output: 'Sugar that reaches the roots', unit: 'g/h', f: sugarDown },
+  muscles: { control: 't', output: 'Strength that is left', unit: '%', f: leftOver },
+  arm: { control: 'load', output: 'Pull of the muscle', unit: 'N', f: musclePull },
   twodots: { control: 'gap', output: 'Dip between the two dots', unit: '%', f: dip },
   pollen: { control: 'd', output: 'Pollen grains on one stigma', unit: '', f: onStigma },
   acidrain: { control: 'sulfur', output: 'Sulfur dioxide that leaves the chimney in a day', unit: 't', f: so2Out },
@@ -232,6 +237,10 @@ Object.assign(OUTPUTS, {
   scope: { field: O('width of the view', 'mm', field), total: O('times enlarged', '', total) },
   lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
   divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
+  roottip: { grown: O('growth of the whole root', 'mm', grown) },
+  stem: { water: O('water that climbs', 'mL/h', sapUp) },
+  muscles: { pull: O('pull, of the strongest', '%', strength) },
+  arm: { times: O('pull compared with the load', 'times', timesLoad), shorter: O('biceps shorter by', 'cm', shorter) },
   twodots: { limit: O('smallest gap that shows', 'µm', limitUm) },
   pollen: { needed: O('grains a plant must make for one to land, in millions', '', neededM) },
   acidrain: { ph: O('pH of the rain', '', rainPh), gypsum: O('gypsum that is made in a day', 't', gypsumT) },

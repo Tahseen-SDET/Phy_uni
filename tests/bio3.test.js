@@ -12,8 +12,8 @@ describe('the animations of the unit on tissues, bones and muscles', () => {
   });
   it('sends water up the wood and sugar down the bark', () => {
     const P = (o = {}) => ({ sun: 100, leaves: 100, cut: 0, ...o });
-    expect(B.waterUp(P())).toBeCloseTo(200, 6); expect(B.waterUp(P({ sun: 0 }))).toBeCloseTo(20, 6); expect(B.sugarDown(P())).toBeCloseTo(2, 6); expect(B.sugarDown(P({ sun: 20 }))).toBeCloseTo(0, 9); expect(B.sugarDown(P({ sun: 0 }))).toBe(0);
-    expect(B.sugarDown(P({ cut: 1 }))).toBe(0); expect(B.waterUp(P({ cut: 1 }))).toBe(B.waterUp(P())); expect(B.waterUp(P({ cut: 2 }))).toBe(0); expect(B.fate(P({ cut: 2 }))).toContain('wilt'); expect(B.waterUp(P({ leaves: 50 })) * 2).toBeCloseTo(B.waterUp(P()), 9);
+    expect(B.sapUp(P())).toBeCloseTo(200, 6); expect(B.sapUp(P({ sun: 0 }))).toBeCloseTo(20, 6); expect(B.sugarDown(P())).toBeCloseTo(2, 6); expect(B.sugarDown(P({ sun: 20 }))).toBeCloseTo(0, 9); expect(B.sugarDown(P({ sun: 0 }))).toBe(0);
+    expect(B.sugarDown(P({ cut: 1 }))).toBe(0); expect(B.sapUp(P({ cut: 1 }))).toBe(B.sapUp(P())); expect(B.sapUp(P({ cut: 2 }))).toBe(0); expect(B.fate(P({ cut: 2 }))).toContain('wilt'); expect(B.sapUp(P({ leaves: 50 })) * 2).toBeCloseTo(B.sapUp(P()), 9);
   });
   it('tires a muscle on a bone, and never the heart', () => {
     const P = (kind, t, effort = 100) => ({ kind, t, effort });

@@ -23,7 +23,7 @@ export const widestAt = p => { const g = gaps(p).slice(1), w = Math.max(...g); r
 // wood replaces it. Each makes 0.05 g of sugar an hour in full sun, and keeps 0.01 g for itself. The bark carries half of the rest down.
 export const CUTS = ['nothing', 'a ring of bark', 'the wood inside'];
 export const sunOf = p => p.sun / 100;
-export const waterUp = p => Math.round(p.cut) === 2 ? 0 : p.leaves * 2 * (0.1 + 0.9 * sunOf(p));     // mL per hour
+export const sapUp = p => Math.round(p.cut) === 2 ? 0 : p.leaves * 2 * (0.1 + 0.9 * sunOf(p));     // mL per hour
 export const sugarMade = p => Math.round(p.cut) === 2 ? 0 : p.leaves * 0.05 * sunOf(p);             // g per hour: leaves without water shut their pores
 export const sugarDown = p => Math.round(p.cut) === 1 ? 0 : Math.max(0, sugarMade(p) - 0.01 * p.leaves) / 2;
 export const fate = p => Math.round(p.cut) === 2 ? 'the leaves wilt within hours' : Math.round(p.cut) === 1 ? 'the leaves stay green, and the roots starve' : sugarDown(p) > 0 ? 'both streams flow' : 'water flows, but there is no sugar to spare';
@@ -32,7 +32,7 @@ export const fate = p => Math.round(p.cut) === 2 ? 'the leaves wilt within hours
 // Pull in per cent of the strongest pull. Muscle on bones pulls hard when told to, and tires; heart muscle beats by itself and
 // never tires; the muscle of the gut pulls slowly and can hold for hours.
 export const KINDS = [{ name: 'muscle on a bone', short: 'skeletal' }, { name: 'heart muscle', short: 'cardiac' }, { name: 'muscle of the gut', short: 'smooth' }];
-export const kindOf = p => KINDS[Math.round(p.kind)];
+export const muscleOf = p => KINDS[Math.round(p.kind)];
 export const ATP = 45;                                                // s: time after which a full pull has lost most of its strength
 export const strength = (p, t = p.t) => Math.round(p.kind) === 0 ? p.effort * (0.25 + 0.75 * Math.exp(-Math.max(0, t - 5) * (p.effort / 100) ** 2 / ATP)) / 1 : Math.round(p.kind) === 1 ? 60 : 25;
 export const beat = t => { const u = (t * 72 / 60) % 1; return u < 0.35 ? Math.sin(Math.PI * u / 0.35) : 0; };   // one heartbeat: pulls for a third of it, rests for two thirds
@@ -50,5 +50,10 @@ export const bicepsLength = p => Math.sqrt(UP * UP + AT * AT - 2 * UP * AT * Mat
 export const leverArm = p => UP * AT * Math.sin(rad(p.bend)) / bicepsLength(p);          // m, from the hinge to the line of the muscle
 export const bicepsPull = p => p.bend >= 179.5 ? 0 : turning(p) / leverArm(p);           // N
 export const shorter = p => 100 * (bicepsLength({ bend: 180 }) - bicepsLength(p));       // cm shorter than in a straight arm
-export const timesLoad = p => p.load ? bicepsPull(p) / (p.load * G) : 0;
-export const working = p => Math.round(p.move) === 1 ? 'triceps' : 'biceps';              // move 0: bend, 1: straighten against a push
+// The triceps straightens the arm: it pulls at the short end of the elbow, 2.5 cm behind the hinge. Here the hand pushes down on a
+// table as hard as `load` kilograms weigh, and the forearm's own weight helps.
+export const tricepsPull = p => Math.max(0, p.load * HAND - FORE * MID) * G / 0.025 * (p.bend >= 179.5 ? 0 : 1);
+export const isPush = p => Math.round(p.move) === 1;
+export const musclePull = p => isPush(p) ? tricepsPull(p) : bicepsPull(p);               // N
+export const working = p => isPush(p) ? 'triceps' : 'biceps', resting = p => isPush(p) ? 'biceps' : 'triceps';
+export const timesLoad = p => p.load ? musclePull(p) / (p.load * G) : 0;
