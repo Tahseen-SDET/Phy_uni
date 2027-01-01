@@ -89,7 +89,7 @@ Object.assign(MODELS, {
   osmosis: { control: 'salt', output: 'Change in mass (potato) or volume (blood cell)', unit: '%', f: change },
   zoom: { control: 'view', output: 'Times enlarged', unit: '', f: enlarged },
   scope: { control: 'obj', output: 'Cells side by side across the view', unit: '', f: inView },
-  lenses: { control: 'obj', output: 'How large the object looks', unit: 'mm', f: seenMm },
+  lenses: { control: 'obj', output: 'Size that the object seems to have', unit: 'mm', f: seenMm },
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
   twodots: { control: 'gap', output: 'Dip between the two dots', unit: '%', f: dip },
   pollen: { control: 'd', output: 'Pollen grains on one stigma', unit: '', f: onStigma },

@@ -123,7 +123,7 @@ with sync_playwright() as pw:
     # ---------- 5b. Biology, a subject on trial: the unit on cells and one more lesson, and the rest named ----------
     ev("navigate('home')"); wait(150); c = stage('biology'); check('Cells, the units of life' in c and 'week 1' in c.lower() and 'Biology' not in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()), 'biology begins with its first written lesson')
     ev("setYear('bio-g9', true); navigate('year')"); wait(200); t = text(); check('This is a trial: 8 lessons' in t and '0 of 40 classes done' in t and '6 units' not in t and pg.locator('.pu-unit').count() == 6 and 'Being written' in t, 'its course map says that it is a trial, and shows what will come')
-    ev("navigate('lab')"); wait(300); check(pg.locator('#labSelect option').all_inner_texts() == ['From a leaf to a ribosome', 'A microscope to use', 'A protein’s way out', 'Two lenses in a row', 'A cell in salt water', 'A cell divides', 'Two dots or one?', 'Pollen on its way'], 'its lab has its eight animations')
+    ev("navigate('lab')"); wait(300); check(pg.locator('#labSelect option').all_inner_texts() == ['A protein’s way out', 'A cell in salt water', 'Pollen on its way', 'From a leaf to a ribosome', 'A microscope to use', 'Two lenses in a row', 'A cell divides', 'Two dots or one?'], 'its lab has its eight animations')
     ev("jump(8, 1, 'class')"); wait(200); check('being written' in text('#view-class').lower(), 'a week without a lesson says so'); ev("jump(3, 1, 'class')"); wait(200); pg.fill('#puHookText', 'The smell makes the gland work, so the juice comes.'); pg.click('[data-pu-hook]'); wait(150)
     check('What biology says' in text('#view-class'), 'the lesson speaks of biology'); ev("setYear('g9', true); navigate('home')"); wait(150)
 
