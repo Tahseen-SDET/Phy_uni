@@ -72,7 +72,10 @@ with sync_playwright() as pw:
     check(all(x in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()) for x in ('Maths', 'Lessons on the way')) and 'Grade 9' in text('#breadcrumb').title(), 'the subjects still to come are named')
     stage('physics'); pg.click('.ll-stage [data-pu-aside]'); wait(100)
     check(pg.get_attribute('[data-ll-subj="chemistry"]', 'aria-pressed') == 'true' and 'Not today' in pg.inner_text('[data-ll-subj="physics"]') and 'stays your next physics class' in stage('physics'), '"Not today" puts the other subject on the stage, and the class stays next')
-    wait(600); pg.reload(); wait(900); check('Not today' in pg.inner_text('[data-ll-subj="physics"]'), 'that choice lasts for the day')
+    wait(600); pg.reload()
+    try: pg.wait_for_function("(document.querySelector('[data-ll-subj=\"physics\"]') || {}).innerText?.includes('Not today')", timeout=8000); kept = True   # the saved data arrives a moment after the page, later still on a busy machine
+    except Exception: kept = False
+    check(kept, 'that choice lasts for the day'); wait(300)
 
     # ---------- 3. A chemistry class, done through the page ----------
     stage('chemistry'); pg.click('.ll-stage .pu-start'); wait(300)
