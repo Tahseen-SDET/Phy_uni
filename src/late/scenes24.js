@@ -38,7 +38,11 @@ function sampleLeaf(g, S, R) {
   if (mm < 120) { g.globalAlpha = clamp(1.6 - mm / 90); const L = (a, b, c, d, w) => line(g, a * mm, b * mm, c * mm, d * mm, '#5d9c48', Math.max(1, w * mm)); L(-33, -3, 42, -3, 1); for (let i = -4; i <= 5; i++) { L(i * 7, -3, i * 7 + 8, 10 - Math.abs(i), 0.4); L(i * 7, -3, i * 7 + 8, -16 + Math.abs(i), 0.4); } g.globalAlpha = 1; }
   if (mm > 18 && mm < 420) { g.globalAlpha = clamp((mm - 18) / 30) * 0.8; net(g, mm * 0.9, R); g.globalAlpha = 1; }
   if (um * 50 >= 3) { g.globalAlpha = clamp((um * 50 - 3) / 8); bricks(g, S, R, 50e-6, 34e-6, 1.6e-6, um * 50 > 60 ? WALL : '#6aa653'); g.globalAlpha = 1; }
-  if (um * 50 > 22) {                                    // what is inside the nearest cells
+  if (um * 50 > 22 && um * 50 <= 40) {                   // many small cells: a few green grains in each are enough
+    const W = 50 * um, H = 34 * um, n = Math.ceil(R / W) + 1, m = Math.ceil(R / H) + 1;
+    for (let j = -m; j <= m; j++) for (let i = -n - 1; i <= n; i++) for (const [a, b] of [[0.16, 0.2], [0.45, 0.12], [0.3, 0.86], [0.66, 0.84], [0.86, 0.42]]) circ(g, (i + (j & 1 ? 0.5 : 0) - 0.3 + a) * W, (j - 0.35 + b) * H, 0.07 * W, '#4f9a3a');
+  }
+  if (um * 50 > 40) {                                    // what is inside the nearest cells
     const W = 50 * um, H = 34 * um, n = Math.min(4, Math.ceil(R / W) + 1);
     for (let j = -Math.min(5, Math.ceil(R / H) + 1); j <= Math.min(5, Math.ceil(R / H) + 1); j++) for (let i = -n - 1; i <= n; i++) {
       const x0 = (i + (j & 1 ? 0.5 : 0) - 0.3) * W, y0 = (j - 0.35) * H, me = i === 0 && j === 0;
