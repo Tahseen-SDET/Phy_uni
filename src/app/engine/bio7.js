@@ -48,7 +48,7 @@ export const rootTrue = p => 30 * warmSeed(p.temp) * Math.max(0, 1 - 0.85 * p.sa
 const dice = (a, b, c, d) => { let h = (a * 374761393 + b * 668265263 + c * 1274126177 + d * 2147483629) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 16), 2246822519); return ((h ^ (h >>> 14)) >>> 0) / 4294967296; };
 const dishes = new Map();
 export function dish(p) {                                                // the root of each seed in one dish, in mm; 0 = not sprouted
-  const n = DISH[Math.round(p.seeds)], S = Math.round(p.salt * 20), T = Math.round(p.temp), t = Math.round(p.turn), k = `${n}|${S}|${T}|${t}`; if (dishes.has(k)) return dishes.get(k);
+  const n = DISH[Math.round(p.seeds)], S = Math.round(p.salt * 20), T = Math.round(p.temp), t = Math.round(p.turn) + 1, k = `${n}|${S}|${T}|${t}`; if (dishes.has(k)) return dishes.get(k);
   const m = rootTrue(p), up = 0.92 * (m > 0.5 ? 1 - 0.35 * p.salt : 0), out = Array.from({ length: n }, (_, i) => { const a = dice(i, t, S, T), b = dice(i + 211, t + 5, S, T), c = dice(i + 503, t + 9, S, T); return c < up ? Math.max(1, m * (1 + 0.34 * Math.sqrt(-2 * Math.log(a + 1e-9)) * Math.cos(2 * Math.PI * b))) : 0; });
   dishes.set(k, out); return out;
 }

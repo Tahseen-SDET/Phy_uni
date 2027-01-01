@@ -77,9 +77,9 @@ export const sprout = twoPanels('sprout', {
   },
   b(g, p) {
     head(g, 'MEAN LENGTH OF THE ROOTS'); const [X, Y] = axes(g, [56, 50, 356, 172], SALTS, [0, 10, 20, 30, 40], 'salt, g in 100 mL', 'mm'), c = v => Math.min(40, v);
-    curve(g, x => rootTrue({ ...p, salt: x }), X, Y, 0, 1.25, '#a9b5c9', 2.2); for (const s of SALTS) for (let k = 1; k <= 5; k++) if (k !== Math.round(p.turn)) { const v = rootMean({ ...p, salt: s, turn: k }); if (v) circ(g, X(s) + (k - 3) * 2.4, Y(c(v)), 3.2, null, '#8795ab'); }
+    curve(g, x => rootTrue({ ...p, salt: x }), X, Y, 0, 1.25, '#a9b5c9', 2.2); for (const s of SALTS) for (let k = 0; k < 5; k++) if (k !== Math.round(p.turn)) { const v = rootMean({ ...p, salt: s, turn: k }); if (v) circ(g, X(s) + (k - 2) * 2.4, Y(c(v)), 3.2, null, '#8795ab'); }
     for (const s of SALTS) { const v = rootMean({ ...p, salt: s }); if (v) circ(g, X(s), Y(c(v)), 5, LEAF, '#fff'); } const v = rootMean(p); line(g, X(p.salt), Y(0), X(p.salt), Y(c(v)), RUST, 1.4, [4, 4]); circ(g, X(p.salt), Y(c(v)), 7.5, null, RUST);
-    say(g, `green: try ${Math.round(p.turn)}, small dots: the other tries`, 408, 62, muted, 'right', 11.5, '850'); foot(g, p.seeds < 1.5 ? 'Few seeds: each try gives another answer.' : p.seeds > 2.5 ? 'Many seeds: the tries agree.' : 'The tries lie closer together.', 220);
+    say(g, `green: try ${Math.round(p.turn) + 1}, small dots: the other tries`, 408, 62, muted, 'right', 11.5, '850'); foot(g, p.seeds < 1.5 ? 'Few seeds: each try gives another answer.' : p.seeds > 2.5 ? 'Many seeds: the tries agree.' : 'The tries lie closer together.', 220);
   },
   msg: p => p.seeds < 1.5 ? 'With so few seeds one lazy or one strong seed changes the average. Take more of them.' : p.temp > 36 || p.temp < 14 ? 'Temperature matters as well. So it has to be the same for all dishes when you test the salt.' : 'Salt outside holds the water back. The more salt, the harder it is for the seed to drink.'
 });

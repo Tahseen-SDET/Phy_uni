@@ -27,16 +27,16 @@ describe('the animations of the unit on cycles and biotechnology', () => {
     expect(B.clonesOf(0)).toBeCloseTo(1, 5); near(B.clonesOf(5), 1024, 0.01);
   });
   it('lets the mean of many seeds come closer to the truth than that of a few', () => {
-    const off = seeds => [0, 0.25, 0.5, 0.75].flatMap(salt => [1, 2, 3, 4, 5].map(turn => { const p = { salt, temp: 30, seeds, turn }; return Math.abs(B.rootMean(p) / B.rootTrue(p) - 1); })).reduce((a, b) => a + b) / 20;
+    const off = seeds => [0, 0.25, 0.5, 0.75].flatMap(salt => [0, 1, 2, 3, 4].map(turn => { const p = { salt, temp: 30, seeds, turn }; return Math.abs(B.rootMean(p) / B.rootTrue(p) - 1); })).reduce((a, b) => a + b) / 20;
     expect(off(4)).toBeLessThan(off(2)); expect(off(2)).toBeLessThan(off(0)); expect(off(4)).toBeLessThan(0.06);
-    const p = { salt: 0.5, temp: 30, seeds: 4, turn: 1 }; expect(B.dish(p)).toEqual(B.dish({ ...p })); expect(B.sprouted(p)).toBeLessThanOrEqual(100); expect(B.sprouted({ ...p, salt: 1.25 })).toBe(0);
+    const p = { salt: 0.5, temp: 30, seeds: 4, turn: 0 }; expect(B.dish(p)).toEqual(B.dish({ ...p })); expect(B.sprouted(p)).toBeLessThanOrEqual(100); expect(B.sprouted({ ...p, salt: 1.25 })).toBe(0);
   });
   it('agrees with the answers that the lessons give', () => {
     const L = (day, feed = 10, belt = 0) => ({ day, feed, belt }); near(B.algae(L(20)), 24, 0.03); near(B.oxygen(L(10)), 7.7); expect(B.oxygen(L(30))).toBe(0); expect(B.fishLeft(L(80))).toBe(0); expect(B.fishLeft(L(80, 5))).toBe(10); expect(B.fishLeft(L(80, 6))).toBeLessThan(10); expect(B.fishLeft(L(80, 10, 1))).toBe(10);
     const T = (hours, sugar = 20, temp = 37, air = 1) => ({ hours, sugar, temp, air }), top = p => Math.max(...[...Array(73).keys()].map(i => B.germs({ ...p, hours: i / 2 })));
     near(B.germs(T(8)), 2.4, 0.03); near(B.germs(T(20)), 6.2); expect([20, 30, 37, 45].reduce((a, t) => B.germs(T(8, 20, t)) > B.germs(T(8, 20, a)) ? t : a)).toBe(37); near((B.germs(T(10, 40)) - B.germs(T(10, 20))) / 20, 0.5, 0.03); near(top(T(0, 20, 37, 0)) / top(T(0)), 0.2, 0.03);
     const G = hours => ({ gene: 0, ring: 0, glue: 1, hours }); near(B.insulin(G(6)), 0.2, 0.03); near(B.insulin(G(8)), 3.1); near(B.insulin(G(9)), 10.4); near(B.clonesOf(3), 64, 0.01); near(B.clonesOf(6) / B.clonesOf(3), 64, 0.01);
-    const S = (seeds, salt, turn = 1, temp = 30) => ({ seeds, salt, turn, temp }), five = [1, 2, 3, 4, 5].map(t => B.rootMean(S(0, 0.25, t))); near(Math.max(...five) - Math.min(...five), 6.8); near(B.rootMean(S(4, 0)) - B.rootMean(S(4, 1)), 24.9); near(B.rootMean(S(4, 0, 1, 40)), 9, 0.03); near(B.rootMean(S(4, 0, 1, 20)), 14); near(B.rootMean(S(4, 0.5)), 18, 0.03);
-    const sep = s => Math.min(...[1, 2, 3, 4, 5].map(t => B.rootMean(S(s, 0, t)))) - Math.max(...[1, 2, 3, 4, 5].map(t => B.rootMean(S(s, 0.25, t)))); expect(sep(0)).toBeLessThan(0); expect(sep(1)).toBeGreaterThan(0); expect(sep(2)).toBeGreaterThan(3);
+    const S = (seeds, salt, turn = 0, temp = 30) => ({ seeds, salt, turn, temp }), five = [0, 1, 2, 3, 4].map(t => B.rootMean(S(0, 0.25, t))); near(Math.max(...five) - Math.min(...five), 6.8); near(B.rootMean(S(4, 0)) - B.rootMean(S(4, 1)), 24.9); near(B.rootMean(S(4, 0, 0, 40)), 9, 0.03); near(B.rootMean(S(4, 0, 0, 20)), 14); near(B.rootMean(S(4, 0.5)), 18, 0.03);
+    const sep = s => Math.min(...[0, 1, 2, 3, 4].map(t => B.rootMean(S(s, 0, t)))) - Math.max(...[0, 1, 2, 3, 4].map(t => B.rootMean(S(s, 0.25, t)))); expect(sep(0)).toBeLessThan(0); expect(sep(1)).toBeGreaterThan(0); expect(sep(2)).toBeGreaterThan(3);
   });
 });

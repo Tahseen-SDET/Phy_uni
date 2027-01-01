@@ -23,9 +23,9 @@ def spread():
     a = [14, 18, 19, 21, 22, 23, 24, 24, 25, 26, 26, 27, 29, 31, 35]; b = [5, 8, 9, 10, 11, 11, 12, 13, 14, 16, 19]; it = []
     X = lambda v: 24 + v * 7.4
     for name, D, y, c in (('no salt', a, 92, '#7fae4a'), ('with salt', b, 30, '#d9773b')):
-        seen = {}; it += [ln([[24, y], [320, y]], 4, 2), tx(name, 300, y + 40, 3 if y > 50 else 2)]
+        seen = {}; it += [ln([[24, y], [320, y]], 5, 2), tx(name, 300, y + 40, 3 if y > 50 else 2)]
         for v in D: seen[v // 2] = seen.get(v // 2, 0) + 1; it.append(blob(oval(X(v // 2 * 2 + 1), y - 4 + 11 * seen[v // 2], 5, 5, 0, 8), c, '#3f6f24' if y > 50 else '#8a4a1a', 1.2))
-    return P(150, it + [z for v in (0, 10, 20, 30, 40) for z in (ln([[X(v), 30], [X(v), 25]], 4, 1.6), tx('40 mm' if v == 40 else str(v), X(v), 12))], "Each dot is one seed. Without salt the roots are between 14 and 35 millimetres long, most of them about 25. With salt they are between 5 and 19, most of them about 11. The two heaps overlap a little.", W=350)
+    return P(150, it + [z for v in (0, 10, 20, 30, 40) for z in (ln([[X(v), 30], [X(v), 25]], 5, 1.6), tx('40 mm' if v == 40 else str(v), X(v), 12))], "Each dot is one seed. Without salt the roots are between 14 and 35 millimetres long, most of them about 25. With salt they are between 5 and 19, most of them about 11. The two heaps overlap a little.", W=350)
 HEAPS = spread()
 
 T2 = pack2("T2", year="bio-g9", sim="sprout", covers=["bio.planning", "bio.report"], prereq=["bio.slides", "bio.osmosis", "math.graphs"], focus="practical skills",
@@ -189,7 +189,7 @@ T2 = pack2("T2", year="bio-g9", sim="sprout", covers=["bio.planning", "bio.repor
   prediction=PRED("temp", "Moong has been lying in plain water for three days, a hundred seeds in each dish. At **20 °C** the roots are **14 mm** long on average, and at **30 °C** they are **30 mm**.",
       "9 mm! Warmer isn't always better. Up to about 30 °C everything in the seed runs faster, and the roots grow longer. Above that its enzymes begin to lose their shape, and at 42 °C nothing grows at all. Anyone who had drawn a straight line through two points would have expected 46 mm. So measure in between, and never trust a line far outside your range. Then put the temperature back to 30 °C, and test the salt.",
       "On the left is a dish with moong after three days: green seeds have sprouted, and brown ones haven't. On the right you see the mean length of the roots for each amount of salt. The green dots are this try, the small ones are other tries.",
-      frm=30, to=40, set={"salt": 0, "seeds": 4, "turn": 1}, question="From 20 to 30 °C the roots became twice as long. How long are they at **40 °C**, in mm?", caption="From 30 to 40 °C, with a hundred seeds in plain water."),
+      frm=30, to=40, set={"salt": 0, "seeds": 4, "turn": 0}, question="From 20 to 30 °C the roots became twice as long. How long are they at **40 °C**, in mm?", caption="From 30 to 40 °C, with a hundred seeds in plain water."),
   inv=INV("How does salt change the roots of moong?",
       "Salt in the water: 0, ¼, ½ and ¾ g in 100 mL", "Mean length of the roots after three days, in millimetres",
       ["The same bag of moong, mixed, 20 seeds in each dish", "The same paper and the same amount of water", "The same shelf, and a lid on each dish"],
