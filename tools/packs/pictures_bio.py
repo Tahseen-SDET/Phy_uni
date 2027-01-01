@@ -51,7 +51,7 @@ def hive(x, y, c): return [blob(roundbox(x, y, 34, 26, 4), c, '#7c5a2a', 2), blo
 def blossom(x, y, r=6): return [blob(oval(x + r * cos(a), y + r * sin(a), r * .75, r * .75, 0, 6), '#fbe3ea', '#d98aa4', 1) for a in (.3, 1.56, 2.8, 4.1, 5.3)] + [blob(oval(x, y, r * .45, r * .45, 0, 6), POL)]
 def apple_tree(x, y, pts): return [blob([(x - 6, y), (x - 4, y + 34), (x - 14, y + 52), (x + 12, y + 52), (x + 4, y + 34), (x + 6, y)], '#a9794a', '#6f4a26', 2), blob(oval(x, y + 76, 50, 36, 0, 13, .07, 2), '#a8d08a', '#4f8f3a', 2.4)] + [z for p in pts for z in blossom(*p)]
 def cut_parts(x, y):
-    """A hibiscus laid out from the outside to the inside: sepals, petals, the tube of stamens, the carpel."""
+    """A hibiscus laid out from the outside to the inside: sepals, petals, the tube of stamens, the pistil."""
     it = []
     for i in range(5): it.append(blob([(x + i * 11, y), (x - 5 + i * 11, y + 14), (x + i * 11, y + 28), (x + 5 + i * 11, y + 14)], SEP, SEPE, 1.6))
     for i in range(5): it.append(blob([(x + 76 + i * 20, y - 2), (x + 66 + i * 20, y + 24), (x + 76 + i * 20, y + 42), (x + 86 + i * 20, y + 24)], PET, PETE, 1.8))
@@ -62,9 +62,9 @@ pic('bio-g9-c10',
   scene=P(176, [gl(0, 340, 14, 5), *apple_tree(74, 16, [(44, 86), (66, 110), (92, 104), (108, 84), (78, 82), (56, 68), (96, 66)]), *apple_tree(196, 16, [(166, 86), (188, 110), (214, 104), (230, 84), (200, 82), (178, 68), (218, 66)]), *hive(268, 17, '#8fb6e6'), *hive(302, 17, '#f0c45a'), *hive(285, 51, '#e59a8f'),
                 *bee(254, 116, .8, True), *bee(136, 128, .8, True), *bee(286, 130, .7, True), tx('apple trees in flower', 134, 150), tx('hives for rent', 296, 92)],
     'Two apple trees in full flower. Beside them stand three coloured beehives, and bees fly from the hives to the flowers.'),
-  setup=P(210, [*cut_parts(28, 140), tx('sepals', 50, 120), tx('petals', 144, 120), tx('stamens', 224, 120), tx('carpel', 284, 120), tx('first: a hibiscus, taken apart', 170, 194),
+  setup=P(210, [*cut_parts(28, 140), tx('sepals', 50, 120), tx('petals', 144, 120), tx('stamens', 224, 120), tx('pistil', 284, 120), tx('first: a hibiscus, taken apart', 170, 194),
                 gl(0, 340, 12, 5), *blossom(56, 44, 11), *blossom(92, 62, 11), *blossom(30, 66, 10), blob([(56, 32), (58, 14)], edge='#5c9a4a', w=3, open=True), blob([(92, 50), (84, 14)], edge='#5c9a4a', w=3, open=True), blob([(30, 55), (40, 14)], edge='#5c9a4a', w=3, open=True), *bee(122, 84, .8, True), ic('sitter', 250, 13, 46), ic('stopwatch', 306, 20, 28), tx('then: count for ten minutes', 148, 94, None, 'start'), dim(104, 24, 222, 24, 'about 1 m', 0, 8)],
-    'At the top the parts of a hibiscus flower lie in order: five sepals, five petals, the tube with the stamens, and the carpel with its five stigmas. Below, a child sits about a metre away from some flowers and counts the visitors for ten minutes with a stopwatch.'),
+    'At the top the parts of a hibiscus flower lie in order: five sepals, five petals, the tube with the stamens, and the pistil with its five stigmas. Below, a child sits about a metre away from some flowers and counts the visitors for ten minutes with a stopwatch.'),
   puzzle=P(168, [blob([(176, 158), (196, 150), (204, 128), (190, 120), (176, 132), (162, 120), (148, 128), (156, 150)], '#fdfcf4', '#8aa070', 2), blob(oval(176, 134, 9, 8, 0, 9), '#f2eec8', '#8aa070', 1.6), blob([(176, 126), (182, 92), (178, 52), (188, 16)], edge='#a9bf86', w=4.5, open=True), blob(oval(188, 18, 4, 6, -20, 8), '#f2cf63', '#b98b12', 1.4),
                  blob([(84, 128), (54, 158), (26, 150), (38, 128), (70, 120)], '#c9b190', '#7a5f3a', 2), blob([(84, 124), (62, 98), (40, 98), (52, 116), (70, 122)], '#b89c78', '#7a5f3a', 2), blob(oval(92, 126, 22, 9, 4, 10), '#9a7f5c', '#5f4727', 2), blob(oval(116, 129, 7, 6.5, 0, 8), '#9a7f5c', '#5f4727', 1.8), blob([(122, 131), (134, 138), (144, 130), (138, 122), (132, 130), (137, 134)], edge='#5f4727', w=1.8, open=True),
                  dim(224, 20, 224, 128, 'nearly 30 cm', 46, 0), tx('nectar', 170, 8, 5, 'end'), ic('moon', 300, 128, 30)],

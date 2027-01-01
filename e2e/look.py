@@ -82,7 +82,7 @@ with sync_playwright() as pw:
         ctx, pg = app(look, script=HUMAN, **k); check(not pg.locator('.ll-open').is_visible(), f'it does not play with {name}'); ctx.close()
 
     # ---------- 6. A phone, and the largest text ----------
-    ctx, pg = app({'v': 2, 'size': 'large'}, viewport={'width': 360, 'height': 780}, has_touch=True, is_mobile=True); ev = pg.evaluate; bad = []
+    ctx, pg = app({'v': 2, 'size': 'large'}, clock='2027-01-01T15:00:00', viewport={'width': 360, 'height': 780}, has_touch=True, is_mobile=True); ev = pg.evaluate; bad = []
     for sid in ev("LOOKS.styles.map(s => s[0])"):
         ev("s => { LOOK.p.style = s; saveUiPrefs(); }", sid)
         for name, js in (('today', "navigate('home')"), ('course', "navigate('year')"), ('class', "jump(5, 1)"), ('settings', "navigate('settings')"), ('exams', "navigate('exams')")):
