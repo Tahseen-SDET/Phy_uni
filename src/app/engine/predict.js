@@ -1,4 +1,4 @@
-// Locked-in predictions for the 125 animations. Each model names the control the learner changes,
+// Locked-in predictions for the 128 animations. Each model names the control the learner changes,
 // the result it affects, and a physics function giving that result from the animation's controls.
 // The canvas drawings stay as they are; these functions give the measured value the prediction is checked against.
 // They are loaded after start-up, with src/late; predictcore.js holds what the page needs before that.
@@ -11,6 +11,7 @@ import { fillShells } from './shells.js';
 import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, moved, roundCentre, wireI } from './chem4.js';
 import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, rise, swapped, wrong } from './chem5.js';
 import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
+import { change, finalG, inEr, inGolgi, inVesicles, leftCell, neededM, onStigma } from './bio1.js';
 import { fitCount, gypsumT, layerMm, lineNm, rainPh, so2Out, uvIndex, yellowShare } from './chem7.js';
 import { chain, gridDay, waveOf, lightTime, seen, imagesOf, benchImage, rubbed, electrons, midField, kitOf, wireR, clips, neutralAt, daylight, noonSun, litPart, orbitSpeed, orbitYears, starYears, runsAway, shifted, hubbleAge } from './phys7.js';
 const sqrt = Math.sqrt, sin = Math.sin, cos = Math.cos, PI = Math.PI, rad = d => d * PI / 180;
@@ -83,6 +84,9 @@ Object.assign(MODELS, {
   fizz: { control: 'time', output: 'Hydrogen in the syringe', unit: 'mL', f: gasMl },
   bosch: { control: 'shift', output: 'Hydrogen that is made', unit: 't', f: hydrogenT },
   gaslaw: { control: 'temp', output: 'Volume of the gas', unit: 'cm³', f: gasCm3 },
+  cell: { control: 't', output: 'Protein that has left the cell', unit: '%', f: leftCell },
+  osmosis: { control: 'salt', output: 'Change in mass (potato) or volume (blood cell)', unit: '%', f: change },
+  pollen: { control: 'd', output: 'Pollen grains on one stigma', unit: '', f: onStigma },
   acidrain: { control: 'sulfur', output: 'Sulfur dioxide that leaves the chimney in a day', unit: 't', f: so2Out },
   ozone: { control: 'ozone', output: 'UV index', unit: '', f: uvIndex },
   gastest: { control: 'tests', output: 'Number of gases that still fit', unit: '', f: fitCount },
@@ -216,6 +220,9 @@ Object.assign(OUTPUTS, {
   giants: { bonds: O('strong bonds of each atom', '', bondsOf) },
   bosch: { co2: O('carbon dioxide that is made', 't', co2T), pure: O('part of the gas that is hydrogen', '%', pureH2) },
   gaslaw: { kelvin: O('temperature in kelvin', 'K', kelvinOf) },
+  cell: { er: O('protein in the rough ER', '%', inEr), golgi: O('protein in the Golgi body', '%', inGolgi), vesicles: O('protein in vesicles', '%', inVesicles) },
+  osmosis: { mass: O('mass of a strip that weighed 20 g', 'g', finalG) },
+  pollen: { needed: O('grains a plant must make for one to land, in millions', '', neededM) },
   acidrain: { ph: O('pH of the rain', '', rainPh), gypsum: O('gypsum that is made in a day', 't', gypsumT) },
   ozone: { mm: O('thickness of the ozone, pure and at the ground', 'mm', layerMm) },
   flames: { line: O('wavelength of the salt’s own strongest line', 'nm', lineNm) },

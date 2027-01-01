@@ -9,6 +9,7 @@ import { eqWords } from './equation.js';
 import { eqHtml, eqLabel, eqReady, eqResponse, eqShort, eqSolution, mountEquations } from './equationTool.js';
 import { mountRays, rayHtml, rayReady, rayResponse, raySolution } from './rayTool.js';
 import { mountShells, shellAnswerWords, shellHtml, shellReady, shellSolution, shellState } from './shellTool.js';
+import { labelAnswerWords, labelHtml, labelReady, labelResponse, labelSolution, mountLabels } from './labelTool.js';
 import { dotsAnswerWords, dotsHtml, dotsReady, dotsSolution, dotsState, mountDots } from './lewisTool.js';
 import { attemptScore, scheduleReview, seededShuffle } from './mastery.js';
 import { SHAPES, SHAPE_NAME } from './shapes.js';
@@ -53,7 +54,7 @@ const HINT_WAIT = 60000;
 // Button text with maths: drawn for the eye, and said in words for screen readers, which can't always
 // read drawn maths inside a button.
 const btnText = t => /\$/.test(t || '') ? `<span aria-hidden="true">${rich(t)}</span><span class="sr-only">${esc(speakable(t))}</span>` : rich(t);
-const TYPE_LABEL = { equation: 'Equation', ray: 'Ray diagram', shells: 'Shell diagram', dots: 'Dot structure', fbd: 'Free-body diagram', numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
+const TYPE_LABEL = { equation: 'Equation', ray: 'Ray diagram', shells: 'Shell diagram', dots: 'Dot structure', label: 'Label the picture', fbd: 'Free-body diagram', numeric: 'Calculate', estimate: 'Estimate', choice: 'Choose', order: 'Put in order', spot: 'Spot the error', sketch: 'Sketch the graph', explain: 'Explain', vector: 'Draw the arrow' };
 
 // A data table in a problem: { columns: [[name, unit], ...], rows: [[...], ...] }.
 export function tableHtml(t) {
@@ -193,7 +194,7 @@ export function renderProblem(problem, opts = {}) {
   INST.set(iid, inst);
   const exam = mode === 'exam';
   const head = `<div class="pu-prob-head"><span class="pill">${opts.number ? 'Q' + opts.number + ' · ' : ''}${esc(problem.type === 'equation' ? eqLabel(problem) : TYPE_LABEL[problem.type] || 'Problem')}</span>${problem.challenge ? '<span class="pill warn">Challenge · optional</span>' : ''}${flagPills(problem)}${problem.difficulty ? `<span class="pu-diff" title="Difficulty ${problem.difficulty} of 3">${'●'.repeat(problem.difficulty)}${'○'.repeat(3 - problem.difficulty)}</span>` : ''}${inst.solved ? '<span class="pill good">Solved</span>' : prevPill(problem, mode, inst.startedAt)}${TAGS(inst)}</div>`;
-  const stem = `<div class="pu-prompt">${rich(problem.prompt)}</div>${problem.figure ? figureHtml(problem.figure) : ''}${problem.table ? tableHtml(problem.table) : ''}${dataNote(inst)}`;
+  const stem = `<div class="pu-prompt">${rich(problem.prompt)}</div>${problem.figure && problem.type !== 'label' ? figureHtml(problem.figure) : ''}${problem.table ? tableHtml(problem.table) : ''}${dataNote(inst)}`;
   return `<div class="pu-prob ${inst.solved ? 'is-solved' : ''}" data-pu-prob="${esc(iid)}" data-type="${esc(problem.type)}" data-number="${esc(opts.number || '')}">${head}${stem}${inputHtml(inst)}${exam ? '' : actionsHtml(inst)}<div class="pu-feedback" aria-live="polite"></div>${exam ? '' : `<ol class="pu-hints">${(problem.hints || []).slice(0, inst.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol><div class="pu-solution" ${inst.solved || inst.solutionViewed ? '' : 'hidden'}>${solutionHtml(effective(problem, inst.ctx))}</div><div class="pu-bridge"></div>`}</div>`;
 }
 
@@ -228,6 +229,8 @@ function inputHtml(inst) {
       return shellHtml(inst);
     case 'dots':
       return dotsHtml(inst);
+    case 'label':
+      return labelHtml(inst);
     case 'order':
       return `<ol class="pu-order">${inst.order.map((ix, pos) => `<li><span>${rich(p.items[ix])}</span><span class="pu-order-btns"><button type="button" class="pf-btn" data-pu-move="${pos}:-1" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>↑</button><button type="button" class="pf-btn" data-pu-move="${pos}:1" aria-label="Move down" ${pos === inst.order.length - 1 ? 'disabled' : ''}>↓</button></span></li>`).join('')}</ol>`;
     case 'spot':
@@ -255,6 +258,7 @@ function answered(inst) {
   if (p.type === 'ray') return rayReady(inst);
   if (p.type === 'shells') return shellReady(inst);
   if (p.type === 'dots') return dotsReady(inst);
+  if (p.type === 'label') return labelReady(inst);
   if (p.type === 'equation') return eqReady(inst);
   return true;
 }
@@ -266,7 +270,7 @@ function actionsHtml(inst) {
     return `<div class="pu-actions">${inst.explainOpen ? '' : `<button type="button" class="btn sm" data-pu-compare>Compare with the model answer</button><span class="small muted">The model answer opens only after you have written at least two sentences.</span>`}${hintBtn(inst)}${hookHtml(inst)}</div>`;
   }
   const ready = answered(inst);
-  return `<div class="pu-actions"><div class="pu-confseg${ready ? '' : ' pu-wait'}" role="group" aria-label="Check your answer and say how sure you are"><span class="pu-sure"><span class="pu-sure-long">Check · how sure?</span><span class="pu-sure-short">How sure?</span></span><button type="button" class="pu-seg" data-pu-check="sure">Sure</button><button type="button" class="pu-seg" data-pu-check="unsure">Unsure</button><button type="button" class="pu-seg" data-pu-check="guess">Guessing</button></div>${ready ? '' : `<span class="small muted pu-typefirst">${p.type === 'ray' ? 'Turn both rays and place the image, then check it.' : p.type === 'equation' && p.ask === 'balance' ? 'Set the number in front of each formula, then check it.' : 'Type or choose an answer, then check it.'}</span>`}${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
+  return `<div class="pu-actions"><div class="pu-confseg${ready ? '' : ' pu-wait'}" role="group" aria-label="Check your answer and say how sure you are"><span class="pu-sure"><span class="pu-sure-long">Check · how sure?</span><span class="pu-sure-short">How sure?</span></span><button type="button" class="pu-seg" data-pu-check="sure">Sure</button><button type="button" class="pu-seg" data-pu-check="unsure">Unsure</button><button type="button" class="pu-seg" data-pu-check="guess">Guessing</button></div>${ready ? '' : `<span class="small muted pu-typefirst">${p.type === 'ray' ? 'Turn both rays and place the image, then check it.' : p.type === 'label' ? p.ask === 'wrong' ? 'Mark the wrong labels, then check.' : 'Give every number a name, then check.' : p.type === 'equation' && p.ask === 'balance' ? 'Set the number in front of each formula, then check it.' : 'Type or choose an answer, then check it.'}</span>`}${hintBtn(inst)}${inst.wrong >= 2 && !inst.solutionViewed ? '<button type="button" class="btn sm outline" data-pu-stuck>I\'m stuck: show the solution</button>' : ''}${hookHtml(inst)}</div>`;
 }
 
 function hintState(inst) {
@@ -296,6 +300,7 @@ export function answerFacts(p) {
   if (p.type === 'ray') return 'Ray diagram: ' + rayWords(p);
   if (p.type === 'shells') return 'Electrons in the shells: ' + shellAnswerWords(p);
   if (p.type === 'dots') return 'Dot structure: ' + dotsAnswerWords(p);
+  if (p.type === 'label') return 'Labels: ' + labelAnswerWords(p);
   if (p.type === 'equation') return 'Correct answer: ' + eqWords(p);
   return '';
 }
@@ -327,6 +332,7 @@ function solutionHtml(p) {
   if (p.type === 'fbd') ans = `<div class="pu-fbd-answer">${fbdSvg(p, Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])))}</div><p><strong>Forces:</strong> ${esc(fbdWords(p))}</p>`;
   if (p.type === 'equation') ans = `<p><strong>Answer:</strong> ${esc(eqWords(p))}</p>${eqSolution(p)}`;
   if (p.type === 'dots') ans = `${dotsSolution(p)}<p><strong>Answer:</strong> ${esc(dotsAnswerWords(p))}</p>`;
+  if (p.type === 'label') ans = `${labelSolution(p)}<p><strong>Answer:</strong> ${esc(labelAnswerWords(p))}</p>`;
   if (p.type === 'shells') ans = `${shellSolution(p)}<p><strong>Answer:</strong> ${esc(shellAnswerWords(p))}</p>`;
   if (p.type === 'ray') ans = `${raySolution(p)}<p><strong>Answer:</strong> ${esc(rayWords(p))}</p>`;
   if (p.type === 'explain') return `<div class="callout green"><strong>Model answer</strong>${rich(p.model)}</div>`;
@@ -373,6 +379,7 @@ export function responseOf(inst) {
   if (p.type === 'ray') return rayResponse(inst);
   if (p.type === 'shells') return [...shellState(inst)];
   if (p.type === 'dots') return JSON.parse(JSON.stringify(dotsState(inst)));
+  if (p.type === 'label') return labelResponse(inst);
   if (p.type === 'equation') return eqResponse(inst);
   return inst.selected;
 }
@@ -389,7 +396,7 @@ function doCheck(inst, confidence) {
   if (p.answer && p.answer.fromData && !dataValue(p, inst.ctx)) { refresh(inst, 'Enter your measurements in the investigation table first, then check.', 'warn'); return; }
   const res = check(effective(p, inst.ctx), resp);
   if (res.status === 'format') { refresh(inst, esc(res.feedback), 'warn'); return; }
-  inst.attempts++; inst.sinceHint++;
+  inst.attempts++; inst.sinceHint++; if (res.marks) inst.marks = res.marks;
   (inst.history || (inst.history = [])).push({ response: shortResp(p, resp), status: res.status, correct: !!res.correct, feedback: String(res.feedback || ''), confidence });
   const flagged = confidence === 'sure' && !res.correct && !['nounit', 'unit'].includes(res.status);
   if (!inst.eventId) {
@@ -464,6 +471,7 @@ document.addEventListener('keydown', e => {
 mountRays(INST, inst => refresh(inst));
 mountShells(INST, inst => refresh(inst));
 mountDots(INST, inst => refresh(inst));
+mountLabels(INST, inst => refresh(inst));
 mountEquations(INST, inst => refresh(inst));
 // ---------- vector problems: drag the arrow tip, or move it with the arrow keys ----------
 function vecSet(inst, tip) {

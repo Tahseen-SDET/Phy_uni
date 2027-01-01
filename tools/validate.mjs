@@ -1,6 +1,7 @@
 // Content validator: schema + meaning checks for week packs, the prerequisite graph, placement bank and lab data.
 // Usage: node tools/validate.mjs   (exit code 1 on any error)
 import { MOLS, checkDots, dotsAnswer, dotsPlaced, dotsTotal } from '../src/app/engine/lewis.js';
+import { checkLabels, labelAnswer, wrongPins } from '../src/app/engine/labels.js';
 import { checkShells, electronsOf, fillShells, shellAnswer, shellCount } from '../src/app/engine/shells.js';
 import { checkRay, rayAnswer, rayImage, rayLines } from '../src/app/engine/raydiag.js';
 import { balance, checkEquation, parseFormula } from '../src/app/engine/equation.js';
@@ -75,7 +76,7 @@ if (graph) {
 }
 
 // ---------- figures ----------
-const ITEM_KINDS = ['line', 'curve', 'points', 'area', 'arrow', 'dot', 'text', 'box', 'circle', 'arc', 'rise', 'icon', 'gear', 'coil', 'swatch', 'ellipse'];
+const ITEM_KINDS = ['line', 'curve', 'points', 'area', 'arrow', 'dot', 'text', 'box', 'circle', 'arc', 'rise', 'icon', 'gear', 'coil', 'swatch', 'ellipse', 'blob', 'pin'];
 // Text in and around figures is drawn as it stands, so TeX between dollar signs would show up raw.
 const rawTex = (where, ...texts) => { for (const t of texts) if (/\$/.test(String(t ?? ''))) err(where, `TeX does not work in a figure or its sliders: "${String(t).slice(0, 60)}"`); };
 function checkFigure(where, f, params = {}) {
@@ -155,6 +156,16 @@ function checkProblem(where, p, outcomes, pk) {
     // Dot structures: a molecule that the tool knows, whose right answer passes and uses all its outer electrons.
     if (!MOLS[p.mol]) err(where, `dots: unknown molecule ${p.mol}`);
     else if (!checkDots(p, dotsAnswer(p.mol)).correct || dotsPlaced(dotsAnswer(p.mol)) !== dotsTotal(p.mol)) err(where, 'dots: the reference answer is not accepted');
+  }
+  if (p.type === 'label') {
+    // Labelled diagrams: every pin inside the picture, apart from the others, with a name of its own, a place in words and a hint.
+    const names = [...p.pins.map(q => q.name), ...(p.extra || [])], v = p.figure.view || [], W = p.ask === 'wrong' ? wrongPins(p).filter(Boolean).length : 0;
+    if (new Set(names.map(n => n.toLowerCase())).size !== names.length) err(where, 'label: two parts (or an extra name) have the same name');
+    for (const q of p.pins) { for (const [x, y] of [q.at, q.to]) if (x < v[0] || x > v[2] || y < v[1] || y > v[3]) err(where, `label: "${q.name}" points outside the picture`); if (q.hint.toLowerCase().includes(q.name.toLowerCase())) err(where, `label: the hint for "${q.name}" gives its name away`); if (q.where.toLowerCase().includes(q.name.toLowerCase())) err(where, `label: the place of "${q.name}" gives its name away`); }
+    p.pins.forEach((q, i) => p.pins.slice(i + 1).forEach(o => { if (Math.hypot(q.at[0] - o.at[0], q.at[1] - o.at[1]) < 26) err(where, `label: the numbers of "${q.name}" and "${o.name}" are too close`); }));
+    if (p.ask === 'choose' && !(p.extra || []).length) warn(where, 'label: offer at least one name that is not needed');
+    if (p.ask === 'wrong' && !(W >= 1 && W <= 3)) err(where, `label: ${W} labels are wrong (1 to 3)`);
+    if (!checkLabels(p, labelAnswer(p)).correct) err(where, 'label: the reference answer is not accepted');
   }
   if (p.type === 'equation') {
     // Equations: every formula reads, the numbers given are the smallest that balance, and a right answer passes.
@@ -279,7 +290,7 @@ if (has('content/weeks')) {
       checkFigure(where + ' investigation', pk.investigation.figure); checkFigure(where + ' puzzle', pk.puzzle.figure);
       if (order) {
         // Every class day has something to look at (review of 23 December 2026). Day 3 always has its animation.
-        const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'ray' || q.type === 'shells' || q.type === 'dots' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
+        const wx = pk.workedExamples.some(w => w.figure || w.steps.some(s => s.figure)), drawn = q => q.figure || q.type === 'fbd' || q.type === 'ray' || q.type === 'shells' || q.type === 'dots' || q.type === 'label' || q.type === 'vector' || q.type === 'sketch' || (q.parts || []).some(drawn) || (q.options || []).some(o => o.figure);
         for (const [day, ok] of [["Day 1's opening question", pk.hook.scene], ['Day 1', (pk.chapter || []).some(c => c.figure || c.explore) || pk.picture], ['Day 2', wx], ['Day 4', pk.investigation.figure], ['Day 5', pk.puzzle.figure || pk.exit.some(drawn)]]) if (!ok) err(where, `${day} has no picture (tools/packs/pictures.py)`);
       }
       for (const [i, w] of pk.workedExamples.entries()) { checkFigure(`${where} worked ${i + 1}`, w.figure); for (const st of w.steps) if (typeof st !== 'string') checkFigure(`${where} worked ${i + 1}`, st.figure); }
@@ -346,7 +357,7 @@ function checkV2(where, pk) {
   // The mix (C4): reported against the targets, warned when far off.
   const flat = l => l.flatMap(p => p.type === 'multi' ? p.parts.map(q => ({ ...q, figure: q.figure || p.figure, table: q.table || p.table })) : [p]);
   const all = flat(main), n = all.length;
-  const cat = p => p.type === 'ray' || p.type === 'shells' || p.type === 'dots' || (p.figure && p.figure.type === 'plot') || p.table || (p.answer && p.answer.fromData) ? 'graphs and data' : p.type === 'numeric' ? (p.difficulty >= 2 ? 'multi-step' : 'one-step') : p.type === 'explain' ? 'explanations' : ['estimate', 'spot', 'order'].includes(p.type) ? 'estimates, spot, order' : 'concept';
+  const cat = p => p.type === 'ray' || p.type === 'shells' || p.type === 'dots' || p.type === 'label' || (p.figure && p.figure.type === 'plot') || p.table || (p.answer && p.answer.fromData) ? 'graphs and data' : p.type === 'numeric' ? (p.difficulty >= 2 ? 'multi-step' : 'one-step') : p.type === 'explain' ? 'explanations' : ['estimate', 'spot', 'order'].includes(p.type) ? 'estimates, spot, order' : 'concept';
   const target = { 'one-step': 30, 'multi-step': 20, 'graphs and data': 15, concept: 15, explanations: 10, 'estimates, spot, order': 10 };
   const got = {}; for (const p of all) got[cat(p)] = (got[cat(p)] || 0) + 1;
   if (!pk.focus) for (const [k, t] of Object.entries(target)) { const pc = Math.round(100 * (got[k] || 0) / n); if (Math.abs(pc - t) > 12) warn(where, `mix: ${k} is ${pc}% (target about ${t}%)`); }

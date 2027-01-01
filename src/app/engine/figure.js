@@ -22,6 +22,9 @@
 //   { gear: [x, y, r, teeth, angle], c, fill }          { coil: [[x1, y1], [x2, y2]], n, r, c }   (a spring)
 //   { swatch: [x, y, w, h], color: '#rrggbb' }          a plain coloured patch, for colours that mean something
 //   A line may be `smooth: true` (a curve through its points); an arc may have `head: true` (an arrowhead at its end).
+//   { pin: [x, y], to: [x, y], n: 3 }                    a numbered pin with its pointer (labelled diagrams, labels.js)
+//   { blob: [[x, y], ...], color, edge, w }              a rounded shape through points, for drawings of living things; `open: true`
+//     makes it a rounded line. Without `color` it takes the tint of `c`, without `edge` it has none.
 // Labels: `at` is 'end' (default for lines and arrows), 'mid', 'start' or [x, y]; `dx`, `dy` nudge in px.
 // Explorable figures: any number may be a string starting with "=", evaluated with the figure's parameters,
 // and labels may hold {expression} placeholders, shown to 3 significant figures. An item with `show` is drawn only
@@ -155,6 +158,14 @@ function smoothPath(pts, F) {
   m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
   return `M${r2(P[0][0])} ${r2(P[0][1])}` + P.slice(1).map((q, i) => { const p = P[i], h = (q[0] - p[0]) / 3; return ` C${r2(p[0] + h)} ${r2(p[1] + m[i] * h)} ${r2(q[0] - h)} ${r2(q[1] - m[i + 1] * h)} ${r2(q[0])} ${r2(q[1])}`; }).join('');
 }
+const HEX = /^#[0-9a-f]{6}$/i;
+// A rounded curve through points in any order (Catmull-Rom), closed unless `open`.
+function roundPath(pts, F, open) {
+  const P = pts.map(p => [F.X(p[0]), F.Y(p[1])]), n = P.length, q = i => open ? P[Math.max(0, Math.min(n - 1, i))] : P[(i + n) % n];
+  let d = `M${r2(P[0][0])} ${r2(P[0][1])}`;
+  for (let i = 0; i < (open ? n - 1 : n); i++) { const [a, b, c, e] = [q(i - 1), q(i), q(i + 1), q(i + 2)]; d += `C${r2(b[0] + (c[0] - a[0]) / 6)} ${r2(b[1] + (c[1] - a[1]) / 6)} ${r2(c[0] - (e[0] - b[0]) / 6)} ${r2(c[1] - (e[1] - b[1]) / 6)} ${r2(c[0])} ${r2(c[1])}`; }
+  return open ? d : d + 'Z';
+}
 const col = it => it.c || 1;
 
 function arrowHead(x1, y1, x2, y2, size, c) {
@@ -184,6 +195,17 @@ function item(it, spec, F, P) {
     const pts = it.area.map(p => pt(p, P));
     if (/^#[0-9a-f]{6}$/i.test(it.color || '')) return `<path style="fill:${it.color}" d="${pathOf(pts, F)} Z"/>`;   // a colour that means something, such as the Moon's lit side
     return `<path class="pu-fill-soft pu-c${c}" d="${pathOf(pts, F)} Z"/>${labelAt(it, pts, F, P, 'mid')}`;
+  }
+  if (it.blob) {
+    const pts = it.blob.map(p => pt(p, P)), d = roundPath(pts, F, it.open), e = HEX.test(it.edge || '') ? `stroke:${it.edge};stroke-width:${it.w || 2}` : '';
+    if (it.open) return `<path class="pu-stroke pu-nofill pu-c${c}" style="${e || `stroke-width:${it.w || 2}`}" d="${d}"/>`;
+    return `<path class="${HEX.test(it.color || '') ? '' : e ? 'pu-nofill' : `pu-fill-soft pu-c${c}`}" style="${HEX.test(it.color || '') ? `fill:${it.color};` : ''}${e}" d="${d}"/>`;
+  }
+  if (it.pin) {
+    const a = pt(it.pin, P), b = it.to && pt(it.to, P), x = F.X(a[0]), y = F.Y(a[1]), R = 11.5; let to = '';
+    if (EXTENT) { EXTENT.l = Math.min(EXTENT.l, x - R - 2); EXTENT.r = Math.max(EXTENT.r, x + R + 2); EXTENT.t = Math.min(EXTENT.t, y - R - 2); EXTENT.b = Math.max(EXTENT.b, y + R + 2); }
+    if (b) { const X = F.X(b[0]), Y = F.Y(b[1]), L = Math.hypot(X - x, Y - y) || 1, l = `x1="${r2(x + (X - x) * R / L)}" y1="${r2(y + (Y - y) * R / L)}" x2="${r2(X)}" y2="${r2(Y)}"`; to = `<line class="pu-pin-halo" ${l}/><line class="pu-pin-line" ${l}/><circle class="pu-pin-tip" cx="${r2(X)}" cy="${r2(Y)}" r="3"/>`; }
+    return `<g class="pu-pin ${esc(it.state || '')}"${it.live ? ` data-pu-pin="${it.n - 1}"` : ''}>${to}${it.live ? `<circle class="pu-pin-hit" cx="${r2(x)}" cy="${r2(y)}" r="21"/>` : ''}<circle class="pu-pin-no" cx="${r2(x)}" cy="${r2(y)}" r="${R}"/><text x="${r2(x)}" y="${r2(y + 4.5)}" text-anchor="middle">${it.n}</text></g>`;
   }
   if (it.arrow) {
     const [a, b] = it.arrow.map(p => pt(p, P));

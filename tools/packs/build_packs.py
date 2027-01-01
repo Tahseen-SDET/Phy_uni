@@ -138,7 +138,7 @@ def finish(p):
 def add_pictures(out):
     """The pictures kept in pictures.py: openings, equipment, exit questions, puzzles, worked examples."""
     if HERE not in sys.path: sys.path.insert(0, HERE)
-    import pictures_chem   # adds chemistry's pictures to the same list
+    import pictures_chem, pictures_bio   # add the other subjects' pictures to the same list
     from pictures import PICS
     k = PICS.get(out['id'])
     if not k: return

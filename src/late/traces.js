@@ -19,6 +19,7 @@ import { cellCurrent, swap, tryTime, wireI } from '../app/engine/chem4.js';
 import { gone, swaps, rise, START_T } from '../app/engine/chem5.js';
 import { cupAt } from './scenes20.js';
 import { fizzRate, tooWild, flies, driven, kelvinOf } from '../app/engine/chem6.js';
+import { byBee, change, waterWay } from '../app/engine/bio1.js';
 import { so2Out, uvIndex, gasIn } from '../app/engine/chem7.js';
 import { farthest, apart } from '../app/engine/chem2.js';
 import { crystals as crystalsOf } from '../app/engine/chem.js';
@@ -104,6 +105,9 @@ export const TRACES = {
   soap: { name: 'Drops of soap that have fallen', unit: '', f: (p, t) => [p.drops ? Math.floor(t * 0.7) : 0, 0], jumps: true },
   works: { name: 'Water that has flowed through', unit: 'L', f: (p, t) => [t, 0] },
   giants: { name: 'Angle turned so far', unit: '°', f: (p, t) => [6 * t % 360, Math.floor(6 * t / 360)] },
+  cell: { name: 'How far a vesicle has come on its way to the membrane', unit: '%', f: (p, t) => [100 * ((t * 0.05 * p.energy / 100) % 1), 0], jumps: true },
+  osmosis: { name: 'Drawn drops of water that have gone in, less those that have gone out', unit: '', f: (p, t) => [p.boiled ? 0 : Math.round(t * 0.28 * 14 * waterWay(p) * Math.min(0.86, Math.abs(change(p)) / 25)), 0], jumps: true },
+  pollen: { name: 'Flights of the bee, or puffs of wind', unit: '', f: (p, t) => [Math.floor(t * (byBee(p) ? 0.12 : 0.2)), 0], jumps: true },
   acidrain: { name: 'Drawn molecules of sulfur dioxide that have reached the cloud', unit: '', f: (p, t) => [so2Out(p) > 0 ? Math.floor(t * 0.1 * Math.round(Math.min(20, 2 + so2Out(p) / 55))) : 0, 0], jumps: true },
   ozone: { name: 'Drawn flashes of ultraviolet that have reached the ground', unit: '', f: (p, t) => [Math.floor(t * 0.6 * Math.min(14, Math.round(uvIndex(p)))), 0], jumps: true },
   gastest: { name: 'Bubbles that have gone through the liquid', unit: '', f: (p, t) => [p.tests > 3.5 && gasIn(p)[2][Math.round(p.tests) - 1] ? Math.floor(t * 0.7 * 6) : 0, 0], jumps: true },

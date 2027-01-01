@@ -264,3 +264,15 @@ def FBD(diff, out, prompt, obj, forces, distractors, hints, solution, sizes=(), 
     if sizes: d["sizes"] = [list(x) for x in sizes]
     if surface: d["surface"] = surface
     return d
+
+def LABEL(diff, out, prompt, figure, pins, hints, solution, ask="choose", extra=(), given=None, topic=None, right_say=None):
+    """Labelled diagram: the learner gives each numbered part of a picture its name.
+    pins: [(name, (x, y) of the number, (x, y) it points to, where it is in words, hint[, other names that count])].
+    ask: "choose" from the names and `extra`; "write" them from memory; "wrong": the names in `given` stand in the picture, one to three of
+    them wrong, and the learner marks those. The place and the hint must not name the part."""
+    q = dict(type="label", ask=ask, difficulty=diff, outcome=out, prompt=prompt, figure=figure,
+             pins=[dict(name=x[0], at=list(x[1]), to=list(x[2]), where=x[3], hint=x[4], **({"also": list(x[5])} if len(x) > 5 else {})) for x in pins], hints=hints, solution=solution, _topic=topic)
+    if extra: q["extra"] = list(extra)
+    if given: q["shown"] = list(given)
+    if right_say: q["feedbackRight"] = right_say
+    return q

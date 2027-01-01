@@ -710,7 +710,8 @@
             "ray",
             "equation",
             "shells",
-            "dots"
+            "dots",
+            "label"
           ]
         },
         "difficulty": {
@@ -750,7 +751,9 @@
           "enum": [
             "balance",
             "write",
-            "formula"
+            "formula",
+            "choose",
+            "wrong"
           ]
         },
         "left": {
@@ -918,9 +921,6 @@
           "type": "array",
           "minItems": 2,
           "maxItems": 2
-        },
-        "given": {
-          "type": "array"
         },
         "wrongs": {
           "type": "array"
@@ -1144,6 +1144,60 @@
               "exclusiveMinimum": 0
             }
           }
+        },
+        "pins": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 9,
+          "description": "Labelled diagram: the numbered parts. See src/app/engine/labels.js.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "at",
+              "to",
+              "where",
+              "hint"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "at": {
+                "type": "array"
+              },
+              "to": {
+                "type": "array"
+              },
+              "where": {
+                "type": "string"
+              },
+              "hint": {
+                "type": "string"
+              },
+              "also": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "extra": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Labelled diagram: names that are offered and not needed."
+        },
+        "shown": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Labelled diagram: the names shown, some of them wrong (ask: wrong)."
         }
       },
       "allOf": [
@@ -1389,6 +1443,22 @@
           "then": {
             "required": [
               "ask"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "label"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ask",
+              "figure",
+              "pins"
             ]
           }
         }
