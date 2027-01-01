@@ -183,8 +183,13 @@ async function siteContent() {
     // A year with its own order loads a term at a time (plan, stage 4b), plus files for the lessons off the main path (eight to a file).
     weekFiles[year] = [];
     const parts = [...order.terms.map((r, i) => ['t' + (i + 1), r[0], r[1]]), ['extra', 101, 199], ['more1', 201, 208], ['more2', 209, 216], ['more3', 217, 299]].filter(([, from, to]) => packs.some(p => p.week >= from && p.week <= to));
-    for (const [label, from, to] of parts) {
-      const json = JSON.stringify(packs.filter(p => p.week >= from && p.week <= to));
+    // Biology's drawings make its lessons larger: a file over 150 KB is cut in two in the middle, by weeks.
+    for (let i = 0; i < parts.length; i++) {
+      const [label, from, to] = parts[i], own = packs.filter(p => p.week >= from && p.week <= to), json = JSON.stringify(own);
+      if (own.length > 1 && zlib.gzipSync(json, { level: 6 }).length > 150 * 1024) {
+        const last = own[Math.ceil(own.length / 2) - 1].week;
+        parts.splice(i--, 1, [label + 'a', from, last], [label + 'b', last + 1, to]); continue;
+      }
       const name = `content/weeks-${year}-${label}.${hash(json)}.json`;
       files[name] = json; weekFiles[year].push({ file: name, from, to });
       partSizes.push([name, zlib.gzipSync(json, { level: 6 }).length]);

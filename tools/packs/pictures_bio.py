@@ -69,3 +69,99 @@ pic('bio-g9-c10',
                  blob([(84, 128), (54, 158), (26, 150), (38, 128), (70, 120)], '#c9b190', '#7a5f3a', 2), blob([(84, 124), (62, 98), (40, 98), (52, 116), (70, 122)], '#b89c78', '#7a5f3a', 2), blob(oval(92, 126, 22, 9, 4, 10), '#9a7f5c', '#5f4727', 2), blob(oval(116, 129, 7, 6.5, 0, 8), '#9a7f5c', '#5f4727', 1.8), blob([(122, 131), (134, 138), (144, 130), (138, 122), (132, 130), (137, 134)], edge='#5f4727', w=1.8, open=True),
                  dim(224, 20, 224, 128, 'nearly 30 cm', 46, 0), tx('nectar', 170, 8, 5, 'end'), ic('moon', 300, 128, 30)],
     'At night a pale moth with a rolled-up tongue flies towards a white orchid. From the flower hangs a thin tube, nearly 30 centimetres long, with nectar at its very bottom.'))
+
+# ---------- C1 Cells, the units of life ----------
+def shuttle(x, y, k=1.0):
+    it = [blob(turn([(-26, 34), (-9, 0), (9, 0), (26, 34), (13, 38), (0, 35), (-13, 38)], x, y, -24, k), '#fbfbf7', '#8a93a8', 1.8)] + [blob(turn([(u * .36, 2), (u, 34)], x, y, -24, k), edge='#b9c0cf', w=1.4, open=True) for u in (-14, -5, 5, 14)]
+    return it + [blob(turn([(-10, 1), (10, 1), (11, -7), (6, -15), (-6, -15), (-11, -7)], x, y, -24, k), '#e5c79a', '#8a5a33', 2), blob(turn([(-10.5, -2), (10.5, -2)], x, y, -24, k), edge='#3f8f5f', w=3, open=True)]
+CM_, cm = microscope(190, 12, .62)
+pic('bio-g9-c1',
+  scene=P(160, [gl(0, 340, 12, 5), *shuttle(52, 64, 1.25), ar(98, 74, 128, 74, 4, 2.5), *CM_, *cork(262, 50, 70, 70, 5, 4), ln([[196, 70], [262, 120]], 2, 1.4), ln([[196, 68], [262, 50]], 2, 1.4), tx('a shuttlecock', 52, 126), tx('a thin slice of its cork', 190, 158 - 4), tx('what he saw', 297, 128)],
+    'A shuttlecock with its round head of cork. A thin slice of the cork lies under a microscope. Beside it stands what can be seen: rows of small empty boxes with thick walls.'),
+  setup=P(190, [blob(oval(176, 104, 118, 74, 0, 14, .05, 3), '#fdeadd', ACYTE, 2.2), blob(oval(150, 112, 18, 14, 0, 9), NUC, NUCE, 1.8), blob(roundbox(206, 84, 92, 66, 8), WALLF, WALL, 2.6), blob(roundbox(212, 90, 80, 54, 7), CYT, CYTE, 1.4), blob(oval(280, 124, 9, 8, 0, 8), NUC, NUCE, 1.4), blob(oval(110, 76, 30, 26, 0, 11, .05, 2), '#f9d7c6', ACYTE, 2), blob(oval(112, 78, 9, 8, 0, 8), NUC, NUCE, 1.4), blob(oval(170, 62, 13, 13, 0, 11), '#ef8d90', '#b23a4c', 1.8), blob(roundbox(236, 52, 6, 3.6, 1.6), '#bfe3cd', '#3f8f6a', 1.2),
+      ic('ruler', 92, 6, 150), ic('scissors', 312, 16, 34), tx('cheek cell', 176, 158), tx('leaf cell', 252, 72 - 2, None, None), tx('liver', 110, 42), tx('blood', 170, 40), tx('bacterium', 246, 38, None, 'start'), tx('all to one scale: 2 mm for 1 µm', 176, 186 - 2)],
+    'Paper cells in one scale, laid on one another: a large cheek cell, on it a green leaf cell, a liver cell, a small round red blood cell, and a bacterium no larger than a grain of rice. A ruler and scissors lie beside them.'),
+  puzzle=P(160, [gl(0, 340, 14, 5), blob([(0, 15), (36, 76), (70, 52), (110, 118), (158, 60), (196, 96), (240, 40), (262, 15)], '#c9d3e0', '#8795ab', 2), blob([(92, 92), (110, 118), (126, 98), (118, 90), (108, 97), (100, 90)], '#ffffff', None), blob([(112, 15), (128, 30), (176, 34), (226, 28), (240, 15)], '#e9dcc3', '#a98f5f', 2), blob([(134, 24), (150, 29), (180, 30), (210, 27), (222, 21), (180, 18)], '#8fd0e6', '#3f8fb5', 1.6)]
+      + [blob([(a, 36), (a - 7, 52), (a + 6, 68), (a - 3, 88), (a + 8, 104)], edge='#a9b9cc', w=3, open=True) for a in (152, 178, 204)] + [blob(oval(a, b, 3.2, 3.2, 0, 6), '#ffffff', '#3f8fb5', 1) for a, b in ((164, 25), (186, 24), (199, 26))] + [ic('person', 292, 15, 20), tx('a hot spring in the Puga Valley', 176, -4), tx('the first cell?', 272, 104)],
+    'A hot spring steams in a bare valley, with snowy mountains behind it. A pale crust of minerals has grown round the pool. A person stands beside it.'))
+
+# ---------- T1 Slides, drawings and sizes ----------
+def big(_, x, y, s, c=5):
+    """The letter h drawn as lines, so that it can have any height."""
+    return [ln([[round(x + s * a, 1), round(y + s * b, 1)] for a, b in q], c, max(1.6, s * .1)) for q in (((-.22, 0), (-.22, 1)), ((-.22, .34), (-.16, .45), (-.06, .54), (.06, .56), (.16, .51), (.22, .4), (.24, .26), (.24, 0)))]
+def viewof(x, y, r, items, c=5): return items + [circ(x, y, r, c, False, w=4)]
+def inside(x, y, r, cols, rows, fill, edge, nuc):
+    """Onion skin in a round window: lines cut off at the circle."""
+    it = [blob(oval(x, y, r, r, 0, 18), fill, None)]; ch = 2 * r / rows; cw = 2 * r / cols
+    for j in range(rows + 1):
+        yy = y - r + j * ch; h = max(0, r * r - (yy - y) ** 2) ** .5
+        if h > 2: it.append(blob([(x - h, yy), (x + h, yy)], edge=edge, w=1.5, open=True))
+        for i in range(-1, cols + 1):
+            xx = x - r + i * cw + (cw * .45 if j % 2 else 0)
+            if j < rows and all((xx - x) ** 2 + (v - y) ** 2 < r * r for v in (yy, yy + ch)): it.append(blob([(xx, yy), (xx, yy + ch)], edge=edge, w=1.5, open=True))
+            if nuc and (xx + cw * .6 - x) ** 2 + (yy + ch * .5 - y) ** 2 < (r - 5) ** 2: it.append(blob(oval(xx + cw * .6, yy + ch * .5, 2.8, 2.4, 0, 6), nuc))
+    return it
+ONIONB = lambda x, y, r: [blob([(x - r * .2, y + r * 1.25), (x - r * .25, y + r * .9), (x - r, y + r * .2), (x - r * .85, y - r * .6), (x, y - r * .85), (x + r * .85, y - r * .6), (x + r, y + r * .2), (x + r * .25, y + r * .9), (x + r * .2, y + r * 1.25)], '#e9b7c9', '#a0507c', 2.2), blob([(x - r * .15, y + r), (x - r * .55, y + r * .1), (x - r * .3, y - r * .78)], edge='#c983a3', w=1.6, open=True), blob([(x + r * .15, y + r), (x + r * .55, y + r * .1), (x + r * .3, y - r * .78)], edge='#c983a3', w=1.6, open=True)]
+pic('bio-g9-t1',
+  scene=P(158, [*ONIONB(40, 84, 30), *viewof(128, 90, 40, [blob(oval(128, 90, 40, 40, 0, 16), '#3a3348', None)]), *viewof(218, 90, 40, inside(218, 90, 40, 2, 5, '#fbfbf9', '#d8d3da', None)), *viewof(308, 90, 40, inside(308, 90, 40, 2, 5, STAIN, STAINE, NUCS)), tx('an onion', 40, 26), tx('all of it', 128, 26), tx('a thin skin', 218, 26), tx('skin and dye', 308, 26), tx('what the microscope shows', 218, 146)],
+    'An onion, and three round views through a microscope. With the whole onion there is only darkness. With a thin skin there are pale lines. With a thin skin and a red dye there are clear cells with dark nuclei.'),
+  setup=P(150, [box(40, 24, 200, 72, 5, False), *[z for a, s in ((66, 11), (90, 15), (118, 20)) for z in big('h', a, 44, s)], *big('h', 212, 42, 34), blob(roundbox(52, 32, 180, 56, 6), edge='#8fb0d8', w=1.6), blob(oval(166, 50, 24, 22, 0, 12), '#cfe6f8', '#5b93c4', 2), blob([(154, 60), (162, 66), (172, 66)], edge='#ffffff', w=3, open=True), *big('h', 166, 38, 34, 1), ic('ruler', 282, 60, 78, rot=90, mid=True), blob([(196, 132), (182, 92), (178, 84)], edge='#8a93a8', w=5, open=True), tx('clear film', 74, 104, 1), tx('a drop over one letter', 140, 4), tx('a straw', 208, 130, None, 'start')],
+    'A sheet of paper with the letter h in five sizes, covered with clear film. A round drop of water lies over one of them, and the letter looks larger through it. A straw has just let the drop fall. A ruler stands beside it.'),
+  puzzle=P(134, [blob(roundbox(20, 66, 220, 14, 4), '#f0c45a', '#8a6508', 1.8), blob([(240, 67), (262, 73), (240, 79)], '#f3dfc0', '#8a6508', 1.6), *[blob([(a, 60), (a + 5, 86)], edge='#b8692d', w=3.4, open=True) for a in range(56, 196, 7)], dim(56, 50, 200, 50, '', 0, 0), tx('20 turns: 4 mm', 128, 30, 3), *viewof(314, 78, 36, [blob(oval(314, 78, 36, 36, 0, 16), STAIN, None), blob(roundbox(290, 82, 46, 15, 3), None, STAINE, 1.8), blob(oval(322, 90, 3.4, 3, 0, 6), NUCS), blob([(296, 48), (304, 108)], edge='#b8692d', w=7, open=True)]), tx('the same wire', 314, 24), tx('wire on a pencil', 128, 104)],
+    'Thin copper wire is wound round a pencil, turn beside turn. Twenty turns are 4 millimetres long. In a round view through a microscope a piece of the same wire lies beside a cell.'))
+
+# ---------- A1 The light microscope ----------
+def leeu(x, y, k=1.0):
+    """Leeuwenhoek's microscope: a small brass plate with one tiny lens, and a screw with a point for the object."""
+    q = lambda pts: [(x + k * a, y + k * b) for a, b in pts]
+    return [blob(q([(-17, -36), (17, -36), (19, 18), (12, 36), (-12, 36), (-19, 18)]), '#d9a441', '#8a6508', 2), blob(q(oval(0, 14, 4.2, 4.2, 0, 9)), '#dff1fb', '#33415c', 1.8), blob(q([(0, -66), (0, 2)]), edge='#8a6508', w=4, open=True), blob(q([(0, 2), (0, 11)]), edge='#33415c', w=2, open=True), blob(q([(-9, -66), (9, -66)]), edge='#8a6508', w=5, open=True)]
+OM_, om = microscope(262, 12, .62)
+def phone(x, y, w=150): return [blob(roundbox(x, y, w, 11, 4), '#33415c', '#1d2942', 1.6), blob(roundbox(x + 8, y + 9.5, w - 16, 2.4, 1), '#8fb6e6', None)]
+pic('bio-g9-a1',
+  scene=P(168, [gl(0, 340, 12, 5), *leeu(66, 82, 1.0), *OM_, tx('one tiny lens, 1675', 72, 128), tx('270 times, and sharp', 72, 146, 3), tx('two lenses', 262, 158 - 2), ln([[72, 96], [104, 100]], 5, 1.4), tx('lens', 108, 95, None, 'start')],
+    "On the left Leeuwenhoek's microscope: a small brass plate with a lens as large as a pinhead, and a screw that holds the object in front of it. On the right a microscope of today with two sets of lenses."),
+  setup=P(140, [gl(0, 340, 12, 5), *[blob(roundbox(70 + a, 14 + 4.4 * i, 34, 4, 1.5), '#e6c27a', '#8a6508', 1) for a in (0, 130) for i in range(6)], *phone(78, 41, 150), blob([(146, 41), (149, 34.5), (153, 33), (157, 34.5), (160, 41)], '#a9d3f3', '#3f8fdc', 1.6), blob(roundbox(114, 13, 78, 3, 1), '#ffffff', '#8a93a8', 1.2), *[ln([[126 + 9 * i, 16.5], [126 + 9 * i, 20]], 5, 1.4) for i in range(7)], tx('phone, front camera down', 152, 64), tx('coins', 52, 22, None, 'end'), tx('drop', 165, 25, 1, 'start'), tx('fine marks on paper', 153, -10)],
+    'A phone lies on two equal piles of coins with its front camera facing down. A tiny drop of water hangs on the lens. Under it lies a strip of paper with fine marks.'),
+  puzzle=P(160, [blob(roundbox(16, 40, 140, 14, 3), GLASS, GLASSE, 2), blob(roundbox(186, 40, 140, 14, 3), GLASS, GLASSE, 2), blob([(54, 96), (118, 96), (110, 142), (62, 142)], '#c9d3e6', METALE, 2), blob([(66, 97), (86, 88), (106, 97)], '#dff1fb', GLASSE, 1.8), blob([(224, 76), (288, 76), (280, 142), (232, 142)], '#c9d3e6', METALE, 2), blob([(236, 77), (256, 68), (276, 77)], '#dff1fb', GLASSE, 1.8), blob([(220, 54), (226, 68), (234, 76), (278, 76), (286, 68), (292, 54)], '#f4dc8a', '#b98b12', 1.6),
+      dot(86, 38, 2, 4), dot(256, 38, 2, 4), *[ln([[86, 38], [86 + a, 54], [86 + b, 92]], 2, 1.6) for a, b in ((-6, -16), (6, 16))], *[ln([[86, 38], [86 + a, 54], [86 + b, 72]], 2, 1.6) for a, b in ((-16, -58), (16, 58))], *[ln([[256, 38], [256 + a, 76]], 2, 1.6) for a in (-18, -7, 7, 18)], tx('air', 130, 74), tx('oil', 302, 62), tx('much light is lost', 86, 14), tx('nearly all of it arrives', 256, 14)],
+    'Two strong lenses above a slide. On the left there is air between glass and lens: rays that leave the glass at a slant are bent outwards and miss the lens. On the right a drop of oil fills the gap, and the rays go straight on into the lens.'))
+
+# ---------- C4 How cells divide ----------
+def skincut(x, y, n):
+    """A row of skin cells with a cut in it: day 1 open, day 4 half closed, day 8 whole."""
+    it = []; W = 92; cols = 8; cw = W / cols
+    for r in range(4):
+        for c in range(cols):
+            cx, cy = x - W / 2 + cw * (c + .5), y + 30 - r * 15; gap = {0: 1.9 - r * .35, 1: .95 - r * .3, 2: -1}[n]; off = abs(c - (cols - 1) / 2)
+            if off < gap: continue
+            new = n and off < 1.9 - r * .35; it.append(blob(roundbox(cx - cw / 2 + .6, cy - 7, cw - 1.2, 13.6, 4), '#f6b79c' if new else '#fbe3d8', '#c9805f', 1.3)); it.append(blob(oval(cx, cy, 2.1, 2.1, 0, 6), '#8b5bbd'))
+    return it
+def onionglass(x, y):
+    return [blob([(x - 29, y + 51), (x - 28, y + 40), (x - 26, y + 14), (x - 25, y + 3), (x - 14, y + 2), (x + 14, y + 2), (x + 25, y + 3), (x + 26, y + 14), (x + 28, y + 40), (x + 29, y + 51), (x + 15, y + 51), (x - 15, y + 51)], '#cfe6f8', None), ln([[x - 31, y + 62], [x - 26, y], [x + 26, y], [x + 31, y + 62]], 1, 2.6), *[blob([(x + a, y + 52), (x + a * 1.2 + b, y + 52 - l * .5), (x + a * 1.35, y + 52 - l)], edge='#a8926a', w=2.6, open=True) for a, b, l in ((-12, -2, 24), (-4, 2, 38), (5, -2, 30), (13, 2, 20))],
+            blob([(x - 4, y + 112), (x - 7, y + 100), (x - 33, y + 82), (x - 34, y + 64), (x - 14, y + 51), (x + 14, y + 51), (x + 34, y + 64), (x + 33, y + 82), (x + 7, y + 100), (x + 4, y + 112)], '#e9b7c9', '#a0507c', 2.2), blob([(x - 5, y + 100), (x - 19, y + 74), (x - 8, y + 53)], edge='#c983a3', w=1.6, open=True), blob([(x + 5, y + 100), (x + 19, y + 74), (x + 8, y + 53)], edge='#c983a3', w=1.6, open=True)]
+def eggball(x, y, r, n):
+    pts = {1: [(0, 0)], 2: [(-.5, 0), (.5, 0)], 4: [(-.45, .45), (.45, .45), (-.45, -.45), (.45, -.45)]}[n]; q = {1: .95, 2: .58, 4: .5}[n]
+    return [blob(oval(x, y, r * 1.2, r * 1.2, 0, 14), '#eef3fb', '#9db4d6', 1.6)] + [z for a, b in pts for z in (blob(oval(x + a * r, y + b * r, r * q, r * q, 0, 11), '#fbe3d8', '#c9805f', 1.8), blob(oval(x + a * r, y + b * r, r * q * .3, r * q * .3, 0, 7), '#8b5bbd'))]
+pic('bio-g9-c4',
+  scene=P(134, [*skincut(58, 72, 0), *skincut(170, 72, 1), *skincut(282, 72, 2), ar(108, 78, 120, 78, 5, 2.2), ar(220, 78, 232, 78, 5, 2.2), tx('day 1: a cut', 58, 26), tx('day 4: new cells', 170, 26), tx('day 8: closed', 282, 26), tx('skin, seen from the side', 170, 118)],
+    'Skin seen from the side, as rows of cells. On day 1 a cut goes through the rows. On day 4 darker new cells fill the lower part of the gap. On day 8 the gap is closed.'),
+  setup=P(150, [gl(0, 300, 18, 5), *onionglass(110, 20), ic('ruler', 190, 50, 64, rot=90, mid=True), tx('roots', 46, 46, 1), ln([[62, 50], [90, 52]], 1, 1.4), tx('a ruler with mm', 216, 46, None, 'start')],
+    'A small onion sits on a glass of water, so that only its bottom is wet. White roots grow down into the water. Beside the glass stands a ruler with millimetres.'),
+  puzzle=P(160, [*eggball(40, 84, 24, 1), *eggball(118, 84, 24, 4), *eggball(214, 122, 20, 2), *eggball(214, 46, 20, 2), ar(72, 84, 86, 84, 5, 2.2), ar(150, 94, 184, 114, 5, 2.2), ar(150, 74, 184, 54, 5, 2.2), ar(242, 122, 268, 122, 5, 2.2), ar(242, 46, 268, 46, 5, 2.2), ic('person', 292, 122, 28, mid=True), ic('person', 292, 46, 28, mid=True), tx('one cell', 40, 34), tx('a few days old', 118, 34), tx('the ball falls in two', 130, 138)],
+    'One fertilised egg divides into a small ball of cells. The ball falls into two parts, and each part goes on by itself. In the end there are two children.'))
+
+# ---------- A2 Seeing smaller still ----------
+def tiles(x, y, n, s, rows):
+    """A face as square tiles: n by n, with a letter for each shade."""
+    C = {'.': '#e8edf5', 'h': '#4a3728', 's': '#e7b08a', 'e': '#3a2a22', 'm': '#b9574a', 't': '#7f9ae8', 'p': '#e5c04a', 'q': '#eaa0c0'}; k = s / n
+    return [blob([(x + k * c, y + s - k * r), (x + k * c + k / 2, y + s - k * r), (x + k * (c + 1), y + s - k * r), (x + k * (c + 1), y + s - k * (r + .5)), (x + k * (c + 1), y + s - k * (r + 1)), (x + k * (c + .5), y + s - k * (r + 1)), (x + k * c, y + s - k * (r + 1)), (x + k * c, y + s - k * (r + .5))], C[ch]) for r, row in enumerate(rows) for c, ch in enumerate(row)]
+pic('bio-g9-a2',
+  scene=P(142, [box(12, 40, 84, 84, 5, False), *[z for i, (a, b) in enumerate([(c * 15 + 24, r * 19 + 58) for r in range(3) for c in range(5)]) for z in (blob(oval(a, b, 5, 6, 0, 8), '#e7b08a'), blob([(a - 7, b - 13), (a - 5, b - 7), (a + 5, b - 7), (a + 7, b - 13)], ['#7f9ae8', '#d98ab0', '#7bbf9a', '#e0b25a'][i * 7 % 4]), blob([(a - 5, b + 2), (a, b + 7), (a + 5, b + 2)], '#4a3728'))], circ(84, 96, 9, 2, False, w=2.4), ar(100, 82, 122, 82, 5, 2.2),
+      blob(oval(168, 80, 27, 33, 0, 12), '#e7b08a'), blob([(140, 88), (146, 112), (168, 120), (190, 112), (196, 88), (182, 100), (154, 100)], '#4a3728'), blob(oval(158, 84, 3, 2.4, 0, 7), '#3a2a22'), blob(oval(178, 84, 3, 2.4, 0, 7), '#3a2a22'), blob([(158, 64), (168, 60), (178, 64)], edge='#b9574a', w=3, open=True), box(126, 40, 84, 84, 2, False), ar(214, 82, 236, 82, 5, 2.2),
+      *tiles(240, 40, 6, 84, ['.hhhh.', 'hssssh', 'sesses', '.ssss.', '.smms.', 'ttsstt']), box(240, 40, 84, 84, 2, False), tx('the class', 54, 20), tx('larger', 168, 20), tx('larger still: only tiles', 272, 20)],
+    'A photo of a school class with fifteen children. One face in the last row is enlarged, and can be recognised. Enlarged still more, it is nothing but a few coloured square tiles.'),
+  setup=P(140, [gl(0, 340, 12, 5), ic('person', 44, 12, 62), blob(roundbox(302, 12, 12, 112, 2), '#dfe3ea', '#8d97a8', 1.6), blob(roundbox(292, 64, 9, 32, 1.5), '#ffffff', '#33415c', 1.6), ln([[62, 80], [290, 80]], 1, 1.4, dash=True), ar(66, 46, 108, 46, 3, 2.6), dim(58, 30, 290, 30, '', 0, 0), tx('distance', 246, 35, 3), tx('walk slowly', 112, 51, 3, 'start'), circ(200, 104, 25, 5), dot(194, 104, 5, 4), dot(206, 104, 5, 4), ln([[225, 102], [292, 84]], 5, 1.2), tx('two dots, or one?', 166, 112, None, 'end')],
+    'A child stands at one end of a corridor and looks with one eye at a card on the wall. In a circle the card is shown enlarged, with two dots close together. The child walks slowly towards it.'),
+  puzzle=P(150, [*[z for k in range(6) for z in (blob([(70 + 10 * a, 92 + 10 * b), (70 + 36 * a - 15 * b, 92 + 36 * b + 15 * a), (70 + 53 * a, 92 + 53 * b), (70 + 36 * a + 15 * b, 92 + 36 * b - 15 * a)], '#f3a6c4', '#c2487d', 1.6) for a, b in [((1, 0), (.5, .87), (-.5, .87), (-1, 0), (-.5, -.87), (.5, -.87))[k]])], blob(oval(70, 92, 19, 19, 0, 12), '#f4c542', '#b98b12', 1.8), *[dot(70 + a, 92 + b, 5, 2) for a, b in ((-9, 6), (8, 8), (0, -2), (-6, -11), (10, -7))],
+      *tiles(212, 40, 7, 104, ['.q...q.', '.qq.qq.', '.qpppq.', 'qqpppqq', '.qpppq.', '.qq.qq.', '.q...q.']), box(212, 40, 104, 104, 5, False), ar(136, 92, 198, 92, 5, 2.2), tx('what you see', 70, 14), tx('what a bee sees', 264, 14)],
+    'A pink flower with six petals and a yellow middle, as you see it. Beside it the same flower as a bee might see it from the same distance: a few coloured square tiles.'))

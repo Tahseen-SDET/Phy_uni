@@ -1,6 +1,11 @@
 """Grade 9 Biology, the lessons written so far (units: content/years/bio-g9-order.json)."""
+from biog9c01 import C1   # C1 Cells, the units of life
 from biog9c02 import C2   # C2 Inside the cell
 from biog9c03 import C3   # C3 Into and out of cells
+from biog9t01 import T1   # T1 Slides, drawings and sizes
+from biog9a01 import A1   # A1 The light microscope
+from biog9c04 import C4   # C4 How cells divide
+from biog9a02 import A2   # A2 Seeing smaller still, with the mixed set of Unit 1
 from biog9c10 import C10   # C10 Flowers and pollination
 
-PACKS = [C2, C3, C10]
+PACKS = [C1, T1, C2, A1, C3, C4, A2, C10]

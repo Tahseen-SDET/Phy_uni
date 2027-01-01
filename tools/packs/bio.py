@@ -167,3 +167,55 @@ def bee(x, y, k=1.0, flip=False, pollen=True):
     if pollen: it += [blob(m(oval(x - 1 * k, y - 11 * k, 5.5 * k, 3.8 * k, 0, 7)), '#f4d042', '#b98b12', 1.3)]
     return it
 def grains(pts, r=2.6): return [blob(oval(x, y, r, r, n=6), '#e0a91b', '#8a6508', 1) for x, y in pts]
+
+# ---------- a microscope, slides and what one sees on them (C1, T1, A1, A2) ----------
+METAL, METALE, DARKB, GLASS, GLASSE = '#8fa0bd', '#33415c', '#4b5d80', '#d3e9f7', '#6f9fc2'
+STAIN, STAINE, NUCS = '#fbeaf2', '#a0507c', '#b03a78'      # onion skin in safranin
+BLUEC, BLUEE, NUCB = '#c3d9f4', '#5b86bf', '#2b4f92'       # cheek cells in methylene blue
+def microscope(x, y, k=1.0, low=0):
+    """A light microscope seen from the side, its base at (x, y), 228 k high. low: how far the tube is turned down. Returns items and spots."""
+    q = lambda pts: [(x + k * a, y + k * b) for a, b in pts]; L = low
+    it = [blob(q([(-70, 2), (-66, 18), (0, 24), (66, 18), (72, 2), (0, 0)]), DARKB, METALE, 2), blob(q([(34, 18), (58, 34), (76, 84), (70, 142), (38, 184), (8, 190), (8, 172), (30, 164), (46, 134), (48, 88), (32, 42), (14, 22)]), '#7d90b5', METALE, 2)]
+    it += [blob(q(roundbox(-18, 24, 32, 15, 4)), '#2b3a59', METALE, 1.6), blob(q(oval(-2, 40, 8, 6, 0, 9)), '#ffe27a', '#b98b12', 1.6)]
+    it += [blob(q(roundbox(-54, 82, 106, 9, 3)), '#3b4a6b', METALE, 1.4), blob(q(roundbox(-14, 68, 25, 12, 3)), METAL, METALE, 1.6), blob(q(roundbox(-26, 91, 50, 3.6, 1.5)), GLASS, GLASSE, 1), blob(q([(-46, 94), (-34, 97), (-20, 94.5)]), edge=METALE, w=2.6, open=True), blob(q([(44, 94), (32, 97), (18, 94.5)]), edge=METALE, w=2.6, open=True)]
+    it += [blob(q(roundbox(-13, 142 - L, 24, 56, 4)), DARKB, METALE, 1.6), blob(q(roundbox(-10, 194 - L, 18, 24, 4)), '#2b3a59', METALE, 1.6), blob(q(roundbox(-14, 216 - L, 26, 8, 3)), '#1d2942', METALE, 1.2)]
+    it += [blob(q(turn(roundbox(-5, -26, 10, 20, 3), -12, 136 - L, -42)), '#dbe3f0', METALE, 1.3), blob(q(turn(roundbox(-5, -24, 10, 18, 3), 11, 136 - L, 42)), '#dbe3f0', METALE, 1.3), blob(q(roundbox(-7, 101 - L, 13, 28, 3)), '#dbe3f0', METALE, 1.5), blob(q(roundbox(-7, 117 - L, 13, 5, 2)), '#e6c229', None), blob(q(oval(-1, 136 - L, 23, 9, 0, 12)), METAL, METALE, 1.8)]
+    it += [blob(q(oval(60, 70, 13, 13, 0, 12)), METAL, METALE, 2), blob(q(oval(60, 70, 6.5, 6.5, 0, 9)), '#dbe3f0', METALE, 1.5)]
+    S = dict(eyepiece=(0, 220 - L), tube=(6, 178 - L), nosepiece=(16, 137 - L), objective=(3, 110 - L), clip=(-38, 96), slide=(20, 92.8), stage=(-48, 86), diaphragm=(-8, 73), lamp=(-4, 41), base=(-50, 10), arm=(70, 120), coarse=(70, 75), fine=(61, 70))
+    return it, {n: (x + k * a, y + k * b) for n, (a, b) in S.items()}
+def brickwork(x, y, w, h, cols, rows, fill=STAIN, edge=STAINE, nuc=NUCS, seed=1, shift=.45, lw=1.8):
+    """Onion skin: long cells in rows, each with a nucleus near its wall; cut off at the edges of the box (x, y, w, h)."""
+    cw, ch = w / cols, h / rows; it = [dict(swatch=[round(x, 1), round(y, 1), round(w, 1), round(h, 1)], color=fill)]
+    for r in range(rows + 1): it.append(blob([(x, y + r * ch), (x + w, y + r * ch)], edge=edge, w=lw, open=True))
+    for r in range(rows):
+        off = shift * cw if r % 2 else 0
+        for c in range(cols + 1):
+            vx = x + c * cw + off
+            if x - .1 <= vx <= x + w + .1: it.append(blob([(vx, y + r * ch), (vx, y + (r + 1) * ch)], edge=edge, w=lw, open=True))
+            a = 1 + .5 * sin(seed * 7 + r * 5 + c * 3); nx = vx - cw + cw * (.3 + .25 * a); ny = y + (r + .25 + .2 * a) * ch
+            if nuc and x + 7 < nx < x + w - 7: it.append(blob(oval(nx, ny, min(4, ch * .2), min(3.4, ch * .17), 0, 7), nuc))
+    return it
+def cheek(x, y, r, seed=1, fill=BLUEC, edge=BLUEE, nuc=NUCB):
+    """One flat cell from the inside of a cheek, folded and uneven."""
+    return [blob(oval(x, y, r, r * .84, 40 * seed % 90, 10, .1, seed), fill, edge, max(1, r * .05)), blob(oval(x + r * .08, y - r * .05, r * .17, r * .14, 20, 8), nuc)]
+def cork(x, y, w, h, cols=11, rows=6):
+    """Empty boxes with thick walls, row above row."""
+    cw, ch = w / cols, h / rows; it = [dict(swatch=[round(x, 1), round(y, 1), round(w, 1), round(h, 1)], color='#8a5a33')]
+    for r in range(rows):
+        for c in range(cols):
+            j = 1 + .12 * sin(r * 5 + c * 7); a, b = cw * .8 * j, ch * .72; it.append(blob(roundbox(x + c * cw + (cw - a) / 2, y + r * ch + (ch - b) / 2, a, b, min(a, b) * .28), '#f3e3c6', None))
+    return it
+def lens(x, y, h, c=GLASS, e='#3f6deb'): return blob([(x, y - h), (x + h * .11, y - h * .5), (x + h * .15, y), (x + h * .11, y + h * .5), (x, y + h), (x - h * .11, y + h * .5), (x - h * .15, y), (x - h * .11, y - h * .5)], c, e, 2)
+
+# ---------- chromosomes and cells that divide (C4) ----------
+MUM, DAD = '#d9487d', '#3f6deb'
+def chromosome(x, y, l=20, c=MUM, twin=False, rot=0, w=5.5):
+    """A chromosome 2 l long: one thread, or two copies that hold together in the middle."""
+    arm = lambda s: blob(turn([(s * l * .34, -l), (s * l * .12, -l * .45), (0, 0), (s * l * .12, l * .45), (s * l * .34, l)], x, y, rot), edge=c, w=w, open=True)
+    return ([arm(1), arm(-1)] if twin else [blob(turn([(l * .12, -l), (0, 0), (l * .12, l)], x, y, rot), edge=c, w=w, open=True)]) + [blob(oval(x, y, w * .5, w * .5, 0, 6), '#33415c')]
+def thread(x, y, l=18, c=MUM, rot=0, w=2.2): return blob(turn([((6 if i % 2 else -6) * (0 if i in (0, 8) else 1), -l + i * l / 4) for i in range(9)], x, y, rot), edge=c, w=w, open=True)
+def waist(x, y, d, rx, ry, k):
+    """A cell that is pinched in two along x: k from 0 (whole) to 1 (nearly parted)."""
+    L = lambda a: min(-8, -d + a * rx); R = lambda a: max(8, d + a * rx); w = ry * (.14 + .86 * (1 - k))
+    P = [(L(-1), 0), (L(-.72), -.7 * ry), (L(-.25), -.98 * ry), (L(.3), -.88 * ry), (0, -w), (R(-.3), -.88 * ry), (R(.25), -.98 * ry), (R(.72), -.7 * ry), (R(1), 0), (R(.72), .7 * ry), (R(.25), .98 * ry), (R(-.3), .88 * ry), (0, w), (L(.3), .88 * ry), (L(-.25), .98 * ry), (L(-.72), .7 * ry)]
+    return blob([(x + a, y + b) for a, b in P], ACYT, ACYTE, 2.6)
