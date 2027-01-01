@@ -312,7 +312,8 @@ Promise.all([store.initStore(PROFILES.active), ensureYear(thisYear, state.week),
   startClock();
   // Problems due for spaced review may come from other years: load those years too (hosted site only).
   ensureYears(Object.keys(store.get().reviewQueue || {}).map(yearOfId)).then(r => { if (r.length && state.view === 'class') draw(); });
-  if (document.readyState !== 'loading') draw();
+  // The saved data can be ready before the page has been read to its end (a fast store, a busy computer): then draw as soon as it is.
+  if (document.readyState !== 'loading') draw(); else document.addEventListener('DOMContentLoaded', () => draw(), { once: true });
   maybeFirstRun();
   // Fetch the template tables once the start is over, so other years, the Lab and the Atlas open at once
   // and work offline later (hosted site only).
