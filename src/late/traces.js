@@ -4,6 +4,7 @@
 import { sapUp, strength, beat, wave } from '../app/engine/bio3.js';
 import { isMould, sporesOf, warm, yeast, limitOf } from '../app/engine/bio4.js';
 import { slippers } from '../app/engine/bio6.js';
+import { runOff } from '../app/engine/bio7.js';
 import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './scenes5.js';
 import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
@@ -110,6 +111,9 @@ export const TRACES = {
   giants: { name: 'Angle turned so far', unit: '°', f: (p, t) => [6 * t % 360, Math.floor(6 * t / 360)] },
   cell: { name: 'How far a vesicle has come on its way to the membrane', unit: '%', f: (p, t) => [100 * ((t * 0.05 * p.energy / 100) % 1), 0], jumps: true },
   osmosis: { name: 'Drawn drops of water that have gone in, less those that have gone out', unit: '', f: (p, t) => [p.boiled ? 0 : Math.round(t * 0.28 * 14 * waterWay(p) * Math.min(0.86, Math.abs(change(p)) / 25)), 0], jumps: true },
+  carbon: { name: 'Legs of its journey that the carbon atom has finished', unit: '', f: (p, t) => [Math.floor(t * 0.22), 0], jumps: true },
+  hillrain: { name: 'Way that one drop on the slope has gone', unit: 'm', f: (p, t) => [runOff(p) > 2 ? t * 0.3 * 100 : 0, 0] },
+  lake: { name: 'Way that one fish has swum', unit: 'm', f: (p, t) => [t * 0.2, 0] },
   pond: { name: 'Distance that one paramecium has swum', unit: 'mm', f: (p, t) => [slippers(p) >= 0.5 ? t : 0, 0] },
   clones: { name: 'Drawn buds, or drawn spores, that have come loose', unit: '', f: (p, t) => [isMould(p) ? (sporesOf(p) ? Math.floor(t * 0.09 * 12) : 0) : warm(p.temp) && p.sugar && yeast(p) < 0.9 * limitOf(p) ? Math.floor(t * 0.12 * Math.max(1, Math.min(120, yeast(p)))) : 0, 0], jumps: true },
   stem: { name: 'Drops of water that have climbed up', unit: '', f: (p, t) => [sapUp(p) > 0 ? Math.floor(t * (0.05 + 0.25 * sapUp(p) / 400) * 8) : 0, 0], jumps: true },
