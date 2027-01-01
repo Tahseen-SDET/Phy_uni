@@ -85,6 +85,27 @@ def bacterium(x, y, w, h):
     it.append(blob([(x + 2, y + h * .5), (x - 14, y + h * .62), (x - 26, y + h * .4), (x - 42, y + h * .6)], edge='#6d7f96', w=2.2, open=True))
     return it, dict(wall=(x + w * .5, y + h - 1), membrane=(x + w * .7, y + 7), dna=(a + 6, b + 4), ribosome=(x + w * .7, y + h * .75), plasmid=(x + w * .8 + 5, y + h * .6), flagellum=(x - 26, y + h * .42))
 
+def mito_cut(x, y, rx=68, ry=42):
+    """A mitochondrion cut lengthwise: two membranes, the inner one in folds, DNA and ribosomes. Returns items and spots."""
+    a, b = rx - 7, ry - 7; top, bot = [], []
+    for i, u in enumerate((-.66, -.22, .22, .66)):
+        h = b * (1 - u * u) ** .5; cx = x + a * u
+        top += [(cx - 9, y + h), (cx - 4, y + h - 5), (cx - 3, y + 1), (cx + 3, y + 1), (cx + 4, y + h - 5), (cx + 9, y + h)]
+    for u in (.44, 0, -.44):
+        h = b * (1 - u * u) ** .5; cx = x + a * u
+        bot += [(cx + 9, y - h), (cx + 4, y - h + 5), (cx + 3, y - 3), (cx - 3, y - 3), (cx - 4, y - h + 5), (cx - 9, y - h)]
+    inner = top + [(x + a * .93, y + b * .3), (x + a, y - 2), (x + a * .86, y - b * .48)] + bot + [(x - a * .86, y - b * .48), (x - a, y - 2), (x - a * .93, y + b * .3)]
+    it = [blob(oval(x, y, rx, ry, n=14), '#fbd9c2', MITE, 2.6), blob(inner, MIT, MITE, 2)]
+    it += [blob(oval(x + a * .8, y - 4, 5.5, 4.5, n=7), edge=NUCE, w=2)] + [blob(oval(x + u, y + v, 1.7, 1.7, n=5), RIB, RIB, .6) for u, v in ((-47, 2), (-18, -14), (12, 12), (17, -18), (33, -9), (-34, -12))]
+    return it, dict(outer=(x + rx * .8, y + ry * .6), inner=(x + a * .95, y + 7), dna=(x + a * .8 + 5, y - 4), ribo=(x + 33, y - 9), fold=(x - a * .22 - 3, y + 8))
+def chloro_cut(x, y, rx=68, ry=42):
+    """A chloroplast cut lengthwise: two membranes, piles of discs in the stroma, DNA and ribosomes. Returns items and spots."""
+    it = [blob(oval(x, y, rx, ry, n=14), '#cfe9bd', CHLE, 2.6), blob(oval(x, y, rx - 7, ry - 7, n=14), '#e9f6dc', CHLE, 1.8)]
+    piles = [(-30, 13), (4, 17), (36, 9), (-14, -15), (22, -17)]
+    it += [blob([(x + a[0], y + a[1]), ((2 * x + a[0] + b[0]) / 2, (2 * y + a[1] + b[1]) / 2 + 1), (x + b[0], y + b[1])], edge=CHLE, w=1.6, open=True) for a, b in ((piles[0], piles[1]), (piles[1], piles[2]), (piles[3], piles[4]))]
+    for u, v in piles: it += [blob(oval(x + u, y + v + k * 4.6, 10.5, 2.5, n=8), CHL, CHLE, 1.1) for k in (-1.5, -.5, .5, 1.5)]
+    it += [blob(oval(x - 47, y - 5, 5.5, 4.5, n=7), edge=NUCE, w=2)] + [blob(oval(x + u, y + v, 1.7, 1.7, n=5), RIB, RIB, .6) for u, v in ((-35, -12), (4, -1), (46, -9), (-12, 3))]
+    return it, dict(outer=(x - rx * .8, y + ry * .6), inner=(x - rx + 8.4, y + 7), dna=(x - 52, y - 5), ribo=(x - 35, y - 12), disc=(x + 22, y - 14), stroma=(x + 50, y - 3))
 def name(t, x, y, to, a=None, gap=3):
     """A name with a thin line to the spot it belongs to. a: 'start' (the name is right of the line), 'end' (left) or middle."""
     dx = -gap if a == 'start' else gap if a == 'end' else 0

@@ -2,8 +2,8 @@
 Two concepts: the cell membrane and diffusion; osmosis, with the change in mass of a strip of potato.
 Facts: oxygen diffuses 10 µm in about 0.025 s (distance² ÷ 2D, D = 2 × 10⁻⁹ m²/s), and ten times as far takes a hundred times as long;
 blood and a drip have 0.9 g of common salt in 100 mL; a red blood cell bursts below about 0.45 g; a strip of potato gains about a tenth
-in pure water. NCERT's activity uses a 20% solution of salt or sugar. Written from CBSE's syllabus for 2026-27 and from pages that
-answer the questions of NCERT's Chapter 2; still to be compared with the book itself."""
+in pure water. NCERT's activity uses a 20% solution of salt or sugar. Written from CBSE's syllabus for 2026-27, and compared
+with NCERT's Chapter 2 (Exploration, 2026-27) on 1 January 2027."""
 from lib import *
 from draw import P, ar, box, circ, dot, gl, ic, ln, set_topics, tx
 from bio import *
@@ -66,20 +66,20 @@ C3 = pack2("C3", year="bio-g9", sim="osmosis", covers=["bio.diffusion", "bio.osm
   core="A **cell membrane** lets some things through and holds others back. Small molecules such as oxygen spread from where there are many of them to where there are few: that is **diffusion**. Water does the same, and through a membrane this is called **osmosis**. More water goes to the side where more is dissolved, because the salt or sugar can't come to meet it. In pure water cells take in water, and in salt water they lose it. A wall keeps a plant cell from bursting. An animal cell has none.",
   chapter=[
     SEC("A skin that chooses",
-        "The cell membrane is thin: ten thousand of them make the thickness of a sheet of paper. It is a double layer of fat molecules with proteins in it. Oxygen and carbon dioxide slip between the fats. Water passes too, most of it through tiny channels. Salt, sugar and proteins can't pass by themselves. They need a gate of their own, and the cell decides when it opens. Such a membrane is called **selectively permeable**.",
+        "The cell membrane is thin: ten thousand of them make the thickness of a sheet of paper. It is a double layer of fat molecules (a **lipid bilayer**) with proteins in it. All of them drift about, as people do in a crowd, and the proteins sit among the fats like the stones of a mosaic. This picture is called the **fluid-mosaic model**. Oxygen and carbon dioxide slip between the fats. Water passes too, most of it through tiny channels. Salt, sugar and proteins can't pass by themselves. They need a gate of their own, and the cell decides when it opens. Such a membrane is called **selectively permeable**.",
         figure=membrane()),
     SEC("Diffusion: spreading out",
-        "The particles of a gas or a liquid never stand still. So they spread, from where there are many to where there are few, until they are everywhere alike. This is **diffusion**. It costs the cell no energy. Oxygen gets from your lungs into your blood in this way, and from the blood into every cell.\n\nOver short distances it is quick. Over long ones it is hopelessly slow: ten times as far takes a hundred times as long.",
+        "The particles of a gas or a liquid never stand still. So they spread, from where there are many to where there are few, until they are everywhere alike. This is **diffusion**, and the difference that drives it is the **concentration gradient**. It costs the cell no energy. Oxygen gets from your lungs into your blood in this way, and from the blood into every cell.\n\nOver short distances it is quick. Over long ones it is hopelessly slow: ten times as far takes a hundred times as long.",
         explore=EXPLORE([("x", "Distance", 10, 1000, 10, 200, "µm")], travel, title="How long does oxygen take?", text="A cell is about 20 µm wide. How long would oxygen need to the middle of a cell as large as a grape, 10,000 µm away? Watch how the time grows."),
         after="That is why cells are small. It is also why you need blood, which carries oxygen close to every one of them."),
     SEC("Osmosis: water through a membrane",
-        "Put a membrane between weak and strong salt water. Salt can't pass, water can. On the weak side there is more water to bump into the membrane, so more of it goes across from there than comes back. This is **osmosis**: water moves through a selectively permeable membrane, from the weaker solution to the stronger one.",
+        "Put a membrane between weak and strong salt water. Salt can't pass, water can. On the weak side there is more water to bump into the membrane, so more of it goes across from there than comes back. This is **osmosis**, the diffusion of water: it moves through a selectively permeable membrane, from the weaker solution to the stronger one.",
         figure=twosides(), after="Water always goes both ways. What counts is which way **more** of it goes."),
     SEC("What it does to cells",
         "The inside of most of your cells is as strong as water with 0.9 g of salt in 100 mL. In such water nothing changes: it is **isotonic**.\n\nIn **weaker** (**hypotonic**) water, more goes in. A plant cell fills up and presses on its wall. It is **turgid**, and a stem of turgid cells stands up straight. An animal cell has no wall, and swells until it bursts.\n\nIn **stronger** (**hypertonic**) water, more goes out. A plant cell becomes limp, and in the end its living part comes away from the wall. This is **plasmolysis**. An animal cell shrivels.",
         figure=three_waters()),
     SEC("In the kitchen, the field and the hospital",
-        "Salt keeps a pickle good because it draws the water out of bacteria. A plant that has wilted stands up again after you water it. Too much fertiliser makes the soil water stronger than the root cells, and the plant dries out in wet soil. The salt drip in a hospital has 0.9% of salt in it, as strong as blood. Pure water in a vein would burst the red blood cells.")],
+        "Salt keeps a pickle good because it draws the water out of bacteria and moulds, and sugar does the same in a murabba. Roots take up water by osmosis, as long as the soil water is weaker than their cells. A plant that has wilted stands up again after you water it. Too much fertiliser makes the soil water stronger than the root cells, and the plant dries out in wet soil. The salt drip in a hospital has 0.9% of salt in it, as strong as blood. Pure water in a vein would burst the red blood cells.")],
   points=["A cell membrane is selectively permeable: water and gases pass, salt, sugar and proteins need gates.",
           "Diffusion is spreading from many to few. It needs no energy, and it is quick only over short distances.",
           "Osmosis is water going through a membrane. More goes to the side where more is dissolved.",
