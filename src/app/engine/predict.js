@@ -13,6 +13,7 @@ import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, 
 import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
 import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
 import { cells, lifeOut, mouldWide, seeds, tubeLength } from './bio4.js';
+import { needed, possible, bacteria, slippers, spreads, innermost, birdFood, lizardFood, lizard } from './bio6.js';
 import { grown, leftOver, musclePull, shorter, strength, sugarDown, timesLoad, sapUp, widest } from './bio3.js';
 import { change, finalG, inEr, inGolgi, inVesicles, leftCell, neededM, onStigma } from './bio1.js';
 import { fitCount, gypsumT, layerMm, lineNm, rainPh, so2Out, uvIndex, yellowShare } from './chem7.js';
@@ -93,6 +94,11 @@ Object.assign(MODELS, {
   scope: { control: 'obj', output: 'Cells side by side across the view', unit: '', f: inView },
   lenses: { control: 'obj', output: 'Size that the object seems to have', unit: 'mm', f: seenMm },
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
+  sortkey: { control: 'kinds', output: 'Number of questions needed', unit: '', f: needed },
+  pond: { control: 'day', output: 'Number of bacteria', unit: 'million in 1 mL', f: bacteria },
+  landward: { control: 'rain', output: 'Distance from the pond', unit: 'm', f: spreads },
+  thick: { control: 'thick', output: 'Oxygen at the innermost cell', unit: '%', f: innermost },
+  warmth: { control: 'air', output: 'Food for the sparrow', unit: 'g a day', f: p => birdFood(p) },
   clones: { control: 'sugar', output: 'Size of the colony', unit: '', f: lifeOut },
   tubes: { control: 'grains', output: 'Number of seeds', unit: '', f: seeds },
   roottip: { control: 'hours', output: 'Widest gap between two marks', unit: 'mm', f: widest },
@@ -240,6 +246,9 @@ Object.assign(OUTPUTS, {
   scope: { field: O('width of the view', 'mm', field), total: O('times enlarged', '', total) },
   lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
   divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
+  sortkey: { left: O('number of kinds still possible', '', p => possible(p)) },
+  pond: { slippers: O('number of paramecia', 'in 1 mL', p => Math.round(slippers(p))) },
+  warmth: { lizard: O('temperature inside the lizard', '°C', lizard), lizardfood: O('food for the lizard', 'g a day', p => lizardFood(p)) },
   clones: { yeast: O('number of yeast cells', '', cells), mould: O('width of the mould', 'mm', mouldWide) },
   tubes: { long: O('length of the fastest tube', 'mm', p => Math.min(40, tubeLength(p))) },
   roottip: { grown: O('growth of the whole root', 'mm', grown) },

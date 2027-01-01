@@ -126,7 +126,7 @@ function label(text, x, y, it, anchor = 'start') {
   const dx = it.dx || 0, dy = it.dy || 0, a = it.anchor || anchor, t = plain(text);
   const cls = `pu-fig-text${it.c ? ' pu-t' + it.c : ''}${it.bold ? ' pu-fig-bold' : ''}`;
   reserve(x + dx, y + dy, t, a, it.big || it.size);
-  return `<text class="${cls}" x="${r2(x + dx)}" y="${r2(y + dy)}" text-anchor="${a}"${it.size ? ` font-size="${it.size}"` : ''}${it.big ? ` style="font-size:${it.big}px"` : ''}>${esc(t)}</text>`;   // `big`: larger than the other labels, such as a formula
+  return `<text class="${cls}" x="${r2(x + dx)}" y="${r2(y + dy)}" text-anchor="${a}"${it.size ? ` font-size="${it.size}"` : ''}${it.big || it.slant ? ` style="${it.big ? `font-size:${it.big}px;` : ''}${it.slant ? 'font-style:italic' : ''}"` : ''}>${esc(t)}</text>`;   // `big`: larger than the other labels, such as a formula; `slant`: a scientific name
 }
 // Labels sit beside a line or arrow, on its left (or `side: 'right'`), never on top of it.
 function labelAt(it, pts, F, P, def = 'end') {

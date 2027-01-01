@@ -13,5 +13,10 @@ from biog9c08 import C8   # C8 Bones, muscles and joints, with the mixed set of 
 from biog9c11 import C11   # C11 From flower to seed
 from biog9c09 import C9   # C9 Reproduction with one parent
 from biog9c10 import C10   # C10 Flowers and pollination
+from biog9c14 import C14   # C14 Naming and sorting living things
+from biog9c15 import C15   # C15 Bacteria, protists, fungi and viruses
+from biog9c16 import C16   # C16 The plant kingdom
+from biog9c17 import C17   # C17 Animals without a backbone
+from biog9c18 import C18   # C18 Animals with a backbone, with the mixed set of Unit 4
 
-PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C7, C8, C9, C10, C11]
+PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C7, C8, C9, C10, C11, C14, C15, C16, C17, C18]
