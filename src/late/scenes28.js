@@ -50,7 +50,7 @@ export const pond = twoPanels('pond', {
     curve(g, d => bacteria(p, d), X, Y, 0, 14, INDIGO, 3.5); curve(g, d => slippers(p, d) / 25, X, Y, 0, 14, VIOLET, 3.5); circ(g, X(p.day), Y(bacteria(p)), 6, INDIGO, '#fff'); circ(g, X(p.day), Z(slippers(p)), 6, VIOLET, '#fff'); line(g, X(p.day), Y(0), X(p.day), Y(40), RUST, 1.2, [4, 4]);
     foot(g, Math.round(p.boil) ? 'Living things come only from living things.' : 'First the eaten, then those that eat them.', 220);
   },
-  msg: p => Math.round(p.boil) ? 'Boiling killed everything in the jar, and the lid keeps everything else out. So the water stays clear.' : ['Few living things are there yet, and there is food for many.', 'The bacteria multiply as long as the hay feeds them.', 'The paramecia have eaten nearly all the bacteria. Now they go hungry themselves.'][p.day < 2 ? 0 : p.day < 7 ? 1 : 2]
+  msg: p => Math.round(p.boil) ? 'Boiling killed everything in the jar, and the lid keeps everything else out. So the water stays clear.' : ['Few living things are there yet, and there is food for many.', 'The bacteria multiply as long as the hay feeds them.', 'The paramecia find plenty to eat and multiply. The bacteria become fewer.', 'The paramecia have eaten nearly all the bacteria. Now they go hungry themselves.'][p.day < 2 ? 0 : p.day < 4.5 ? 1 : p.day < 7.5 ? 2 : 3]
 });
 
 // ---------- C16: from the pond to dry land ----------
