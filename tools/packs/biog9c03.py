@@ -29,13 +29,13 @@ def membrane():
 def twosides():
     a = [(26, 30), (52, 62), (34, 92), (72, 34), (88, 84), (60, 112), (108, 54), (118, 100), (136, 30), (140, 74), (24, 118), (94, 118), (122, 128), (78, 58)]; b = [(206, 36), (238, 92), (270, 52), (226, 118), (300, 104), (318, 40)]
     s = [(196, 66), (216, 86), (246, 34), (254, 70), (284, 82), (290, 30), (304, 64), (262, 114), (322, 88), (200, 112), (286, 122)]; m = (170, 20, 138)
-    return P(190, [sw_('#dcecf9', 12, 16, 316, 124), *drops(a + b, 4), *salt(s + [(44, 76)], 4), *[ln([[170, y], [170, y + 8]], 5, 4) for y in range(18, 138, 14)], ar(118, 158, 222, 158, 1, 6), ar(200, 174, 146, 174, 1, 2.5),
-             tx('little salt, more water', 88, -2), tx('much salt, less water', 254, -2), tx('membrane', 170, 142, 5), tx('more water this way', 228, 153, 1, 'start'), tx('less this way', 210, 169, 1, 'start')],
+    return P(195, [sw_('#dcecf9', 12, 16, 316, 124), *drops(a + b, 4), *salt(s + [(44, 76)], 4), *[blob([(170, y), (170, y + 8)], edge='#3b3560', w=4, open=True) for y in range(18, 138, 14)], ar(118, 163, 222, 163, 1, 6), ar(200, 179, 146, 179, 1, 2.5),
+             tx('little salt, more water', 88, -2), tx('much salt, less water', 254, -2), tx('membrane', 170, 143, 5), tx('more water this way', 228, 158, 1, 'start'), tx('less this way', 210, 174, 1, 'start')],
              "A box divided by a membrane with small gaps. On the left there is little salt and much water, on the right much salt and less water. Water passes both ways, but more goes from left to right.")
 def sw_(c, x, y, w, h): return dict(swatch=[x, y, w, h], color=c)
 def three_waters():
     it = []
-    for i, (full, st) in enumerate(((1.0, 'burst'), (.9, 'even'), (.66, 'shrunk'))):
+    for i, (full, st) in enumerate(((1.0, 'burst'), (.95, 'even'), (.66, 'shrunk'))):
         x = 82 + i * 104; it += [sw_('#dcecf9', x - 2, 14, 98, 160), *plant_in(x + 9, 104, 76, 58, full)[0], *red_cell(x + 47, 52, 21, st), *salt([(x + 4 + 90 * u, 20 + 148 * v) for u, v in ((.04, .5), (.95, .5), (.5, .5), (.08, .08), (.92, .1), (.3, .5), (.7, .49), (.05, .95), (.9, .97), (.08, .27), (.93, .3))][:(0, 4, 11)[i]], 3)]
     return P(204, it + [tx('pure water', 129, 180), tx('0.9% salt', 233, 180), tx('3% salt', 337, 180), tx('plant cell', 72, 128, None, 'end'), tx('with a wall', 72, 112, 5, 'end'), tx('red blood cell', 72, 52, None, 'end'), tx('no wall', 72, 36, 5, 'end')],
              "A plant cell and a red blood cell in three kinds of water. In pure water the plant cell is firm and presses on its wall, and the red blood cell has burst. In 0.9 per cent salt both stay as they are. In 3 per cent salt the living part of the plant cell shrinks away from its wall, and the red blood cell is small and spiky.", W=392)
@@ -79,7 +79,7 @@ C3 = pack2("C3", year="bio-g9", sim="osmosis", covers=["bio.diffusion", "bio.osm
         "The inside of most of your cells is as strong as water with 0.9 g of salt in 100 mL. In such water nothing changes.\n\nIn **weaker** water, more goes in. A plant cell fills up and presses on its wall. It is **turgid**, and a stem of turgid cells stands up straight. An animal cell has no wall, and swells until it bursts.\n\nIn **stronger** water, more goes out. A plant cell becomes limp, and in the end its living part comes away from the wall. An animal cell shrivels.",
         figure=three_waters()),
     SEC("In the kitchen, the field and the hospital",
-        "Salt keeps a pickle good because it draws the water out of bacteria. A plant that has wilted stands up again after you water it. Too much fertiliser makes the soil water stronger than the root cells, and the plant dries out in wet soil. And a hospital drip has exactly 0.9% of salt in it. Pure water in a vein would burst the red blood cells.")],
+        "Salt keeps a pickle good because it draws the water out of bacteria. A plant that has wilted stands up again after you water it. Too much fertiliser makes the soil water stronger than the root cells, and the plant dries out in wet soil. The salt drip in a hospital has 0.9% of salt in it, as strong as blood. Pure water in a vein would burst the red blood cells.")],
   points=["A cell membrane is selectively permeable: water and gases pass, salt, sugar and proteins need gates.",
           "Diffusion is spreading from many to few. It needs no energy, and it is quick only over short distances.",
           "Osmosis is water going through a membrane. More goes to the side where more is dissolved.",

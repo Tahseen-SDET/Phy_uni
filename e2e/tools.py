@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     sims = pg.evaluate('SIM_IDS'); bad = {}; still = []; silent = []; norow = []; lost = []
     for sim in sims:
         # Each subject's lab lists its own animations: go to the one that has this.
-        pg.evaluate("s=>{if(!PU.labSims().includes(s)){setYear(state.year==='g9'?'chem-g9':'g9',true);navigate('lab')}}", sim)
+        pg.evaluate("s=>{if(!PU.labSims().includes(s)){for(const y of ['g9','chem-g9','bio-g9']){setYear(y,true);if(PU.labSims().includes(s))break}navigate('lab')}}", sim)
         pg.evaluate("s=>{state.selectedLab=s;state.params={};state.time=0;state.playing=true;draw()}", sim); pg.wait_for_timeout(60)
         if pg.evaluate("[document.querySelector('#labSelect').value, state.view]") != [sim, 'lab']: lost.append(sim)
         r = pg.evaluate(SWEEP, sim)

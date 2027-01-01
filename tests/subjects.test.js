@@ -26,11 +26,11 @@ describe('subjects', () => {
     expect(subject('chem-g9').person).toBe('chemist');
   });
   it('knows which subjects a grade has', () => {
-    expect(subjectsIn('g9').map(s => s.id)).toEqual(['physics', 'chemistry']);
-    expect(subjectsIn('chem-g9').map(s => s.id)).toEqual(['physics', 'chemistry']);
+    expect(subjectsIn('g9').map(s => s.id)).toEqual(['physics', 'chemistry', 'biology']);
+    expect(subjectsIn('chem-g9').map(s => s.id)).toEqual(['physics', 'chemistry', 'biology']);
     expect([manySubjects('g9'), manySubjects('g10')]).toEqual([true, false]);
     expect([yearName('g9'), yearName('chem-g9'), yearName('g10'), gradeName('chem-g9')]).toEqual(['Grade 9 Physics', 'Grade 9 Chemistry', 'Grade 10', 'Grade 9']);
-    expect([isTrial('chem-g9'), isTrial('g9')]).toEqual([false, false]);
+    expect([isTrial('chem-g9'), isTrial('g9'), isTrial('bio-g9')]).toEqual([false, false, true]);   // biology is still being written
     expect(yearInfo('chem-g9').grade).toBe('g9');
   });
 });

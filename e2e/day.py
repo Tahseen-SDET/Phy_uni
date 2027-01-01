@@ -68,6 +68,7 @@ with sync_playwright() as pw:
       else if(p.type==='equation'){if(p.ask==='balance')i.eq={n:[...p.answer],touched:true,count:false};else i.text=p.formula||p.left.map((f,k)=>p.answer[k]+f).join(' + ')+' -> '+p.right.map((f,k)=>p.answer[p.left.length+k]+f).join(' + ');}
       else if(p.type==='shells'){i.shells=[...PU.problems.shells(p)];}
       else if(p.type==='dots'){i.dots=PU.problems.dots(p);}
+      else if(p.type==='label'){i.labels=PU.problems.labels(p);}
       else if(p.type==='ray'){i.ray={...PU.problems.ray(p),moved:[0,1,'img']};}
       const b=document.querySelector(`[data-pu-prob="${CSS.escape(iid)}"] [data-pu-check="unsure"]`); if(b) b.click();}})()""")
     pg.wait_for_timeout(300)

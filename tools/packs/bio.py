@@ -25,8 +25,8 @@ def turn(pts, x, y, rot=0, k=1, flip=False):
     return [(x + k * (f * u * cos(a) - v * sin(a)), y + k * (f * u * sin(a) + v * cos(a))) for u, v in pts]
 def roundbox(x, y, w, h, r=10):
     """A box with rounded corners, as points for a blob."""
-    q = r * .29; s = lambda a, b, n=3: [a + (b - a) * i / n for i in range(n + 1)]; e = min(r, w / 6, h / 6)
-    X0, X1, Y0, Y1 = x + r, x + w - r, y + r, y + h - r; hx = [X0, X0 + e / 2, X1 - e / 2, X1] if X1 - X0 > e else [X0, X1]; hy = [Y0, Y0 + e / 2, Y1 - e / 2, Y1] if Y1 - Y0 > e else [Y0, Y1]
+    q = r * .29; side = lambda a, b: [a + (b - a) * i / max(1, round((b - a) / (3.2 * r))) for i in range(max(1, round((b - a) / (3.2 * r))) + 1)]
+    hx, hy = side(x + r, x + w - r), side(y + r, y + h - r)   # even steps along each side, so that the curve doesn't overshoot at the corners
     return [(a, y) for a in hx] + [(x + w - q, y + q)] + [(x + w, b) for b in hy] + [(x + w - q, y + h - q)] + [(a, y + h) for a in reversed(hx)] + [(x + q, y + h - q)] + [(x, b) for b in reversed(hy)] + [(x + q, y + q)]
 
 # ---------- the parts of a cell ----------
@@ -85,18 +85,19 @@ def bacterium(x, y, w, h):
     it.append(blob([(x + 2, y + h * .5), (x - 14, y + h * .62), (x - 26, y + h * .4), (x - 42, y + h * .6)], edge='#6d7f96', w=2.2, open=True))
     return it, dict(wall=(x + w * .5, y + h - 1), membrane=(x + w * .7, y + 7), dna=(a + 6, b + 4), ribosome=(x + w * .7, y + h * .75), plasmid=(x + w * .8 + 5, y + h * .6), flagellum=(x - 26, y + h * .42))
 
-def name(t, x, y, to, a=None, c=5, gap=3):
+def name(t, x, y, to, a=None, gap=3):
     """A name with a thin line to the spot it belongs to. a: 'start' (the name is right of the line), 'end' (left) or middle."""
     dx = -gap if a == 'start' else gap if a == 'end' else 0
-    return [dict(line=[[x + dx, y + 4 if a else y], [round(to[0], 1), round(to[1], 1)]], c=c, w=1.5), dict(text=t, at=[x, y], **({'anchor': a} if a else {})), dict(dot=[round(to[0], 1), round(to[1], 1)], c=c, r=2.4)]
+    return [dict(lead=[[x + dx, y + 4 if a else y], [round(to[0], 1), round(to[1], 1)]]), dict(text=t, at=[x, y], **({'anchor': a} if a else {}))]
 
 # ---------- cells in water (C3) ----------
 RED, REDE, REDD = '#ef8d90', '#b23a4c', '#e5737f'
 def plant_in(x, y, w, h, full=1.0):
     """A plain plant cell, its living part `full` times as wide as the wall allows (1 = it presses on the wall)."""
-    cx, cy = x + w / 2, y + h / 2; a, b = (w / 2 - 6) * full, (h / 2 - 6) * full
-    inner = roundbox(cx - a, cy - b, 2 * a, 2 * b, 8) if full > .97 else oval(cx, cy, a, b, 0, 12, .05, 4)
-    wall = roundbox(x, y, w, h, 9) if full < 1 else [(px + (3 if px > cx else -3) * (abs(py - cy) < h * .3), py + (3 if py > cy else -3) * (abs(px - cx) < w * .3)) for px, py in roundbox(x, y, w, h, 9)]
+    cx, cy = x + w / 2, y + h / 2; a, b = (w / 2 - 4) * full, (h / 2 - 4) * full
+    inner = roundbox(cx - a, cy - b, 2 * a, 2 * b, 8) if full > .94 else oval(cx, cy, a, b, 0, 12, .05, 4)
+    bulge = lambda px, py: (px + (4 if px > cx else -4) * max(0, 1 - (2 * (py - cy) / h) ** 2) * (abs(px - cx) > w * .49), py + (4 if py > cy else -4) * max(0, 1 - (2 * (px - cx) / w) ** 2) * (abs(py - cy) > h * .49))
+    wall = roundbox(x, y, w, h, 9) if full < 1 else [bulge(px, py) for px, py in [(x, y), (x + w * .25, y), (cx, y), (x + w * .75, y), (x + w, y), (x + w, y + h * .25), (x + w, cy), (x + w, y + h * .75), (x + w, y + h), (x + w * .75, y + h), (cx, y + h), (x + w * .25, y + h), (x, y + h), (x, y + h * .75), (x, cy), (x, y + h * .25)]]
     it = [blob(wall, WALLF, WALL, 3), blob(inner, CYT, CYTE, 2), blob(oval(cx + a * .12, cy, a * .62, b * .62, 0, 12, .04, 2), VAC, VACE, 1.8)] + nucleus(cx - a * .72, cy + b * .22, min(w, h) * .085)
     return it, dict(wall=(x + w * .75, y + h - 2), membrane=(cx + a * .97, cy + b * .1), vacuole=(cx + a * .2, cy - b * .1), nucleus=(cx - a * .72, cy + b * .2), gap=(x + w * .1, y + h * .13))
 def red_cell(x, y, r, state='even'):
@@ -112,3 +113,36 @@ def drops(pts, r=3): return [blob(oval(x, y, r, r, n=6), '#3f8fdc') for x, y in 
 def scatter(n, x0, y0, x1, y1, seed=1):
     f = lambda v: v - int(v // 1)
     return [(x0 + (x1 - x0) * f(abs(sin(i * 12.9898 + seed * 78.233)) * 43758.5453), y0 + (y1 - y0) * f(abs(sin(i * 39.425 + seed * 11.135)) * 24634.6345)) for i in range(n)]
+
+# ---------- flowers (C10) ----------
+PET, PETE, SEP, SEPE, POL, POLE, OVA, OVAE = '#f08aa4', '#a93c5f', '#9fd08a', '#4f8f3a', '#f4c542', '#b98b12', '#c9e6ae', '#5c8f3f'
+def mirror(pts, x): return [(2 * x - a, b) for a, b in pts]
+def flower_cut(x, y, k=1.0, petal=PET, edge=PETE):
+    """A bisexual flower cut in half, its base at (x, y), 150 k high: sepals, petals, stamens, and a carpel opened to show its ovules."""
+    f = lambda pts: [(x + a * k, y + b * k) for a, b in pts]; both = lambda pts: [f(pts), mirror(f(pts), x)]
+    it = [blob(f([(0, -46), (1, -24), (0, 0)]), edge='#5c9a4a', w=7 * k, open=True), blob(f([(-26, 50), (-38, 108), (-20, 146), (0, 151), (20, 146), (38, 108), (26, 50), (0, 14)]), '#f8b9c8', edge, 1.8)]
+    for p in both([(-5, 8), (-44, 24), (-84, 64), (-89, 110), (-66, 130), (-38, 98), (-12, 44)]): it.append(blob(p, petal, edge, 2.2))
+    for p in both([(-5, 2), (-30, 2), (-54, 18), (-52, 32), (-30, 24), (-8, 14)]): it.append(blob(p, SEP, SEPE, 2))
+    for p in both([(-8, 10), (-25, 54), (-33, 86)]) + both([(-5, 12), (-15, 60), (-17, 104)]): it.append(blob(p, edge='#b9cf7e', w=3.4 * k, open=True))
+    for a, b in ((-34, 93), (34, 93), (-17, 111), (17, 111)): it += [blob(oval(x + (a - 4) * k, y + b * k, 4.6 * k, 8.5 * k, 8 if a < 0 else -8, 9), POL, POLE, 1.6), blob(oval(x + (a + 4) * k, y + b * k, 4.6 * k, 8.5 * k, 8 if a < 0 else -8, 9), POL, POLE, 1.6)]
+    it += [blob(f([(-10, -4), (-15, 4), (0, 9), (15, 4), (10, -4), (0, -8)]), SEP, SEPE, 1.8), blob(f([(-3.5, 44), (-3, 80), (-3.5, 120), (3.5, 120), (3, 80), (3.5, 44)]), OVA, OVAE, 1.8), blob(oval(x, y + 27 * k, 15 * k, 20 * k, 0, 12), OVA, OVAE, 2.4), blob(oval(x, y + 26 * k, 9.5 * k, 14 * k, 0, 10), '#eef7df', OVAE, 1.2)]
+    it += [blob(oval(x + a * k, y + b * k, 3.8 * k, 3.2 * k, 0, 7), '#fffdf2', '#8a6a24', 1.5) for a, b in ((-4.5, 19), (4.5, 19), (-4.5, 29), (4.5, 29))] + [blob(oval(x, y + 124 * k, 11 * k, 5.5 * k, 0, 10), '#d9e68a', '#7f9a2f', 2)]
+    P_ = lambda a, b: (x + a * k, y + b * k)
+    return it, dict(stigma=P_(5, 125), style=P_(1, 78), ovary=P_(11, 37), ovule=P_(5, 19), anther=P_(38, 94), filament=P_(27, 66), petal=P_(-72, 96), sepal=P_(-42, 20), base=P_(0, 0), anther2=P_(-38, 94), filament2=P_(-27, 62), petal2=P_(72, 84), sepal2=P_(42, 20))
+def flower_wind(x, y, k=1.0):
+    """A flower for the wind: no petals, two green scales, anthers that hang out on thin threads, two feathery stigmas."""
+    f = lambda pts: [(x + a * k, y + b * k) for a, b in pts]; it = [blob(f([(0, -46), (1, -24), (0, 0)]), edge='#5c9a4a', w=5 * k, open=True)]
+    for s in (-1, 1):
+        it += [blob(f([(0, -2), (s * 20, 16), (s * 22, 52), (s * 9, 82), (s * 5, 40)]), '#b6d894', SEPE, 2), blob(f([(s * 4, 14), (s * 34, 42), (s * 48, 14), (s * 50, -8)]), edge='#b9cf7e', w=2.4, open=True), blob(oval(x + (s * 50 - 4) * k, y - 22 * k, 4.4 * k, 15 * k, 0, 9), POL, POLE, 1.6), blob(oval(x + (s * 50 + 4) * k, y - 22 * k, 4.4 * k, 15 * k, 0, 9), POL, POLE, 1.6)]
+        q = [(s * 2, 30), (s * 10, 66), (s * 26, 100), (s * 40, 118)]; it.append(blob(f(q), edge='#7f9a2f', w=2.6, open=True))
+        for i in range(8):
+            t = .34 + i * .09; a = s * (4 + 40 * t ** 1.5); b = 34 + 88 * t; it += [blob(f([(a, b), (a + s * 9, b + 3)]), edge='#7f9a2f', w=1.5, open=True), blob(f([(a, b), (a - s * 7, b + 8)]), edge='#7f9a2f', w=1.5, open=True)]
+    it += [blob(oval(x, y + 20 * k, 9 * k, 14 * k, 0, 10), OVA, OVAE, 2.2)]
+    return it, dict(stigma=(x + 31 * k, y + 106 * k), anther=(x + 50 * k, y - 24 * k), filament=(x - 41 * k, y + 32 * k), ovary=(x, y + 18 * k), scale=(x - 17 * k, y + 50 * k))
+def bee(x, y, k=1.0, flip=False, pollen=True):
+    m = (lambda p: mirror(p, x)) if flip else (lambda p: p); f = lambda pts: m([(x + a * k, y + b * k) for a, b in pts])
+    it = [blob(f([(-3, 5), (-12, 20), (-1, 24), (5, 7)]), '#e8f0fb', '#8aa0c0', 1.4), blob(f([(-7, 4), (-21, 16), (-13, 22), (0, 7)]), '#e8f0fb', '#8aa0c0', 1.4), blob(oval(x, y, 15 * k, 9 * k, 0, 10), '#f2b632', '#7a5410', 1.8)]
+    it += [blob(f([(u, 8), (u - 1, 0), (u, -8)]), edge='#4b3a1c', w=3.2 * k, open=True) for u in (-7, 0)] + [blob(m(oval(x + 15 * k, y + 1 * k, 6 * k, 6 * k, 0, 8)), '#4b3a1c'), blob(f([(18, 6), (24, 13)]), edge='#4b3a1c', w=1.6, open=True)]
+    if pollen: it += [blob(m(oval(x - 1 * k, y - 11 * k, 5.5 * k, 3.8 * k, 0, 7)), '#f4d042', '#b98b12', 1.3)]
+    return it
+def grains(pts, r=2.6): return [blob(oval(x, y, r, r, n=6), '#e0a91b', '#8a6508', 1) for x, y in pts]

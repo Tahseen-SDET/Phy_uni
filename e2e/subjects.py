@@ -35,6 +35,7 @@ ANSWER = """([sel, right]) => {
   if (p.type === 'numeric' || p.type === 'estimate') { const i = card.querySelector('.pu-num'); let v = p.answer && p.answer.value; if (v === undefined) v = PU.expected(p); i.value = right ? `${v} ${(p.answer && p.answer.unit) || ''}` : '987654 ' + ((p.answer && p.answer.unit) || ''); i.dispatchEvent(new Event('input', { bubbles: true })); }
   else if (p.type === 'choice') { const k = p.options.findIndex(o => right ? o.correct : !o.correct); card.querySelector(`[data-pu-opt="${k}"]`).click(); }
   else if (p.type === 'shells') { inst.shells = right ? [...PU.problems.shells(p)] : [1]; }
+  else if (p.type === 'label') { inst.labels = right ? PU.problems.labels(p) : p.pins.map(() => p.ask === 'wrong' ? true : 'x'); }
   else if (p.type === 'dots') { const a = PU.problems.dots(p); inst.dots = right ? a : { links: a.links, lone: a.lone.map(() => 4) }; }
   else if (p.type === 'equation') { if (p.ask === 'balance') inst.eq = { n: right ? [...p.answer] : p.answer.map(() => 9), touched: true, count: false }; else { const i = card.querySelector('.pu-text, .pu-num, input'); inst.text = right ? p.formula || `${p.left.map((f, k) => p.answer[k] + f).join(' + ')} -> ${p.right.map((f, k) => p.answer[p.left.length + k] + f).join(' + ')}` : 'H9'; if (i) i.value = inst.text; } }
   else if (p.type === 'fbd') { inst.fbd = right ? Object.fromEntries(p.forces.map(f => [f.id, { dir: f.dir, size: f.size || 3 }])) : {}; }
@@ -65,10 +66,10 @@ with sync_playwright() as pw:
 
     # ---------- 2. Today: a class in each subject ----------
     t = text()
-    check(pg.locator('[data-ll-subj]').count() == 2 and '0 of 2 done' in subs() and pg.locator('.ll-stage').count() == 1 and pg.get_attribute('[data-ll-subj="physics"]', 'aria-pressed') == 'true', 'Today has a class for each subject, and one of them on the stage')
+    check(pg.locator('[data-ll-subj]').count() == 3 and '0 of 3 done' in subs() and pg.locator('.ll-stage').count() == 1 and pg.get_attribute('[data-ll-subj="physics"]', 'aria-pressed') == 'true', 'Today has a class for each subject, and one of them on the stage')
     a, c = stage('physics'), stage('chemistry')
     check('Week 5' in a and 'Day 3' in a and 'Motion graphs' in a and 'trial' not in c.lower() and 'Solutions, suspensions and colloids' in c, 'physics goes on from week 5, day 3, and chemistry begins with its first lesson')
-    check(all(x in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()) for x in ('Biology', 'Maths', 'Lessons on the way')) and 'Grade 9' in text('#breadcrumb').title(), 'the subjects still to come are named')
+    check(all(x in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()) for x in ('Maths', 'Lessons on the way')) and 'Grade 9' in text('#breadcrumb').title(), 'the subjects still to come are named')
     stage('physics'); pg.click('.ll-stage [data-pu-aside]'); wait(100)
     check(pg.get_attribute('[data-ll-subj="chemistry"]', 'aria-pressed') == 'true' and 'Not today' in pg.inner_text('[data-ll-subj="physics"]') and 'stays your next physics class' in stage('physics'), '"Not today" puts the other subject on the stage, and the class stays next')
     wait(600); pg.reload(); wait(900); check('Not today' in pg.inner_text('[data-ll-subj="physics"]'), 'that choice lasts for the day')
@@ -84,13 +85,13 @@ with sync_playwright() as pw:
     pg.click('#puFinish [data-mark]'); wait(300)
     check(ev("[!!state.done['chem-g9:1:1'], Object.keys(state.done).filter(k => k.startsWith('g9:')).length]") == [True, 25], 'the class is finished, and no physics record moved')
     ev("navigate('home')"); wait(200); t = text()
-    check('1 of 2 done' in subs() and 'Done for today' in stage('chemistry') and 'day 2' in stage('chemistry'), 'Today shows chemistry done for today, and its next class')
+    check('1 of 3 done' in subs() and 'Done for today' in stage('chemistry') and 'day 2' in stage('chemistry'), 'Today shows chemistry done for today, and its next class')
     stage('physics'); pg.locator('[data-pu-aside$=":off"]').click(); wait(100); a = pg.inner_text('.ll-stage')
     check('Week 5' in a and 'Day 3' in a and 'Start class' in a, 'the physics class that was not taken is still next')
 
     # ---------- 4. The subject bar: every page keeps to one subject ----------
     ev("navigate('year')"); wait(150)
-    check(pg.locator('#subjectbar button').count() == 2 and pg.locator('#subjectbar .on').inner_text().strip().endswith('Chemistry') and '4 units, 24 weeks' in text() and '20 weeks have full lessons and 4 are open' in text() and 'trial' not in text(), 'the course map shows the chemistry year, with the subjects above it')
+    check(pg.locator('#subjectbar button').count() == 3 and pg.locator('#subjectbar .on').inner_text().strip().endswith('Chemistry') and '4 units, 24 weeks' in text() and '20 weeks have full lessons and 4 are open' in text() and 'trial' not in text(), 'the course map shows the chemistry year, with the subjects above it')
     check(pg.locator('.pu-unit').count() == 4 and '1 of 120 classes done' in text() and 'Term 2 exam, after week 12' in pg.locator('.pu-unit').nth(1).text_content(), 'its four units are there, with the term exams at their places')
     pg.click('#subjectbar [data-pu-subject="physics"]'); wait(200)
     check(ev("[state.year, state.week, state.day]") == ['g9', 5, 3] and '9 units, 36 weeks' in text(), 'one tap goes back to physics, at the place left there')
@@ -98,10 +99,10 @@ with sync_playwright() as pw:
     pg.click('#subjectbar [data-pu-subject="chemistry"]'); wait(400); check('Pure substances and mixtures' in text('#puTopicMap') and pg.locator('#puTopicMap .pu-chips .pu-node').count() == 75 and phys > 100, "chemistry's topic map has its own")
     ev("navigate('exams')"); wait(150); check(all(x in text() for x in ('Term 1 exam', 'Weeks 19–24', 'Year-end final', 'All four terms', 'Unit sets')) and pg.locator('[data-pu-testout]').count() == 3 and pg.locator('[data-ex-start]:not([data-ex-timed])').count() == 5, 'chemistry has four term exams, a final, and a mixed set for each of its three units of lessons')
     ev("navigate('grades')"); wait(200); g = text('.pu-report'); check('Solutions, suspensions and colloids' in g and 'How scientists' not in g, "chemistry's report card has chemistry's answers only")
-    ev("navigate('lab')"); wait(400); check(pg.locator('#labSelect option').first.inner_text() == 'Solutions and colloids' and pg.locator('#labSelect option').count() == 45, "the lab opens on chemistry's own animation")
+    ev("navigate('lab')"); wait(400); check(pg.locator('#labSelect option').first.inner_text() == 'Solutions and colloids' and pg.locator('#labSelect option').count() == 46, "the lab opens on chemistry's own animation")
     pg.click('#subjectbar [data-pu-subject="physics"]'); wait(400); check(ev("[...document.querySelectorAll('#labSelect option')].map(o => o.value).includes('solution')") is False, 'and the physics lab does not list it')
     ev("navigate('home')"); wait(150); check(pg.locator('#subjectbar').is_hidden(), 'Today has no subject bar: it shows them all')
-    check('/ 300 days' in text('#progressTop'), 'the top bar counts the days of all subjects there')
+    check('/ 315 days' in text('#progressTop'), 'the top bar counts the days of all subjects there')
 
     # ---------- 5. The parent's page, review and settings ----------
     ev("PU.store.update(d => { const now = Date.now(); d.study.log = { [new Date(now).toLocaleDateString('en-CA')]: { d1: { physics: 1500, chemistry: 2400 } } }; d.study.finished['g9:5:2'] = now; })")
@@ -111,10 +112,17 @@ with sync_playwright() as pw:
     if pg.locator('[data-pu-daily]').count(): pg.click('[data-pu-daily]'); wait(300)
     r = text('#puDaily') if pg.locator('#puDaily').is_visible() else ''
     check('Chemistry' in r and 'Physics' in r, 'the daily review mixes the subjects, and each question names its own')
-    ev("navigate('settings')"); wait(200); pg.uncheck('[data-pu-subject-on="chemistry"]'); wait(100); ev("navigate('home')"); wait(200)
+    ev("navigate('settings')"); wait(200); [pg.uncheck(f'[data-pu-subject-on="{x}"]') or wait(100) for x in ('chemistry', 'biology')]; ev("navigate('home')"); wait(200)
     check(pg.locator('[data-ll-subj]').count() == 1 and pg.locator('.ll-stage').count() == 1 and 'Chemistry' not in pg.inner_text('.ll-stage') and ev("!!state.done['chem-g9:1:1']"), 'a subject switched off in Settings leaves Today, and keeps its progress')
     ev("navigate('settings')"); wait(200); pg.locator('[data-pu-subject-on="physics"]').click(); wait(150); check(pg.locator('[data-pu-subject-on="physics"]').is_checked(), 'one subject always stays')
-    pg.check('[data-pu-subject-on="chemistry"]'); wait(100)
+    pg.check('[data-pu-subject-on="chemistry"]'); wait(100); pg.check('[data-pu-subject-on="biology"]'); wait(100)
+
+    # ---------- 5b. Biology, a subject on trial: three lessons, and the rest named ----------
+    ev("navigate('home')"); wait(150); c = stage('biology'); check('Inside the cell' in c and 'week 3' in c.lower() and 'Biology' not in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()), 'biology begins with its first written lesson')
+    ev("setYear('bio-g9', true); navigate('year')"); wait(200); t = text(); check('This is a trial: 3 lessons' in t and '0 of 15 classes done' in t and '6 units' not in t and pg.locator('.pu-unit').count() == 6 and 'Being written' in t, 'its course map says that it is a trial, and shows what will come')
+    ev("navigate('lab')"); wait(300); check(pg.locator('#labSelect option').all_inner_texts() == ['A protein’s way out', 'A cell in salt water', 'Pollen on its way'], 'its lab has its three animations')
+    ev("jump(1, 1, 'class')"); wait(200); check('being written' in text('#view-class').lower(), 'a week without a lesson says so'); ev("jump(3, 1, 'class')"); wait(200); pg.fill('#puHookText', 'The smell makes the gland work, so the juice comes.'); pg.click('[data-pu-hook]'); wait(150)
+    check('What biology says' in text('#view-class'), 'the lesson speaks of biology'); ev("setYear('g9', true); navigate('home')"); wait(150)
 
     # ---------- 6. A backup, and what it brings back ----------
     ev("setYear('chem-g9', true); jump(1, 4)"); wait(150)

@@ -76,7 +76,7 @@ if (graph) {
 }
 
 // ---------- figures ----------
-const ITEM_KINDS = ['line', 'curve', 'points', 'area', 'arrow', 'dot', 'text', 'box', 'circle', 'arc', 'rise', 'icon', 'gear', 'coil', 'swatch', 'ellipse', 'blob', 'pin'];
+const ITEM_KINDS = ['line', 'curve', 'points', 'area', 'arrow', 'dot', 'text', 'box', 'circle', 'arc', 'rise', 'icon', 'gear', 'coil', 'swatch', 'ellipse', 'blob', 'pin', 'lead'];
 // Text in and around figures is drawn as it stands, so TeX between dollar signs would show up raw.
 const rawTex = (where, ...texts) => { for (const t of texts) if (/\$/.test(String(t ?? ''))) err(where, `TeX does not work in a figure or its sliders: "${String(t).slice(0, 60)}"`); };
 function checkFigure(where, f, params = {}) {

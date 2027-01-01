@@ -4,7 +4,8 @@ export const WALL = '#6f9f45', WALLF = '#cfe3ae', CYT = '#edf7dc', CYTE = '#3f8f
 // A rounded shape through points (closed unless open).
 export function blob(g, P, fill, edge, w = 2, open = false) {
   const n = P.length, q = i => open ? P[Math.max(0, Math.min(n - 1, i))] : P[(i + n) % n]; g.beginPath(); g.moveTo(P[0][0], P[0][1]);
-  for (let i = 0; i < (open ? n - 1 : n); i++) { const a = q(i - 1), b = q(i), c = q(i + 1), e = q(i + 2); g.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]); }
+  for (let i = 0; i < (open ? n - 1 : n); i++) { const a = q(i - 1), b = q(i), c = q(i + 1), e = q(i + 2); const l = Math.hypot(c[0] - b[0], c[1] - b[1]) * 2.4, k = (u, v) => Math.min(1, l / (Math.hypot(v[0] - u[0], v[1] - u[1]) || 1)) / 6, h = k(a, c), m = k(b, e);   // no handle longer than its stretch, or a corner gets ears
+    g.bezierCurveTo(b[0] + (c[0] - a[0]) * h, b[1] + (c[1] - a[1]) * h, c[0] - (e[0] - b[0]) * m, c[1] - (e[1] - b[1]) * m, c[0], c[1]); }
   if (!open) g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (edge) { g.strokeStyle = edge; g.lineWidth = w; g.stroke(); }
 }
 export const oval = (x, y, rx, ry, rot = 0, n = 10, wob = 0, seed = 1) => { const a = rot * Math.PI / 180; return Array.from({ length: n }, (_, i) => { const t = 2 * Math.PI * i / n, k = 1 + wob * Math.sin(seed * 12.9 + i * 2.4), u = rx * k * Math.cos(t), v = ry * k * Math.sin(t); return [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)]; }); };

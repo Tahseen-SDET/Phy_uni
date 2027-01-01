@@ -22,6 +22,7 @@
 //   { gear: [x, y, r, teeth, angle], c, fill }          { coil: [[x1, y1], [x2, y2]], n, r, c }   (a spring)
 //   { swatch: [x, y, w, h], color: '#rrggbb' }          a plain coloured patch, for colours that mean something
 //   A line may be `smooth: true` (a curve through its points); an arc may have `head: true` (an arrowhead at its end).
+//   { lead: [[x, y], [x, y]] }                            the pointer of a name in the picture, readable on any colour, day and night
 //   { pin: [x, y], to: [x, y], n: 3 }                    a numbered pin with its pointer (labelled diagrams, labels.js)
 //   { blob: [[x, y], ...], color, edge, w }              a rounded shape through points, for drawings of living things; `open: true`
 //     makes it a rounded line. Without `color` it takes the tint of `c`, without `edge` it has none.
@@ -63,6 +64,8 @@ export function fill(text, P) {
   return String(text ?? '').replace(/\{([^{}]+)\}/g, (m, ex) => { const v = tryEvaluate(ex, P); return v === null ? m : sig3(v); });
 }
 
+// A thin line with a dot at its end, and a halo in the colour of the page, so that it shows on dark and on pale shapes.
+function pointer(x, y, X, Y) { const l = `x1="${r2(x)}" y1="${r2(y)}" x2="${r2(X)}" y2="${r2(Y)}"`; return `<line class="pu-pin-halo" ${l}/><line class="pu-pin-line" ${l}/><circle class="pu-pin-tip" cx="${r2(X)}" cy="${r2(Y)}" r="3"/>`; }
 // Coordinate mapping for the two figure types.
 export function frame(spec) {
   const w = spec.w || 340, h = spec.h || 220;
@@ -201,11 +204,12 @@ function item(it, spec, F, P) {
     if (it.open) return `<path class="pu-stroke pu-nofill pu-c${c}" style="${e || `stroke-width:${it.w || 2}`}" d="${d}"/>`;
     return `<path class="${HEX.test(it.color || '') ? '' : e ? 'pu-nofill' : `pu-fill-soft pu-c${c}`}" style="${HEX.test(it.color || '') ? `fill:${it.color};` : ''}${e}" d="${d}"/>`;
   }
+  if (it.lead) { const [a, b] = it.lead.map(p => pt(p, P)); return `<g class="pu-pin">${pointer(F.X(a[0]), F.Y(a[1]), F.X(b[0]), F.Y(b[1]))}</g>`; }
   if (it.pin) {
     const a = pt(it.pin, P), b = it.to && pt(it.to, P), x = F.X(a[0]), y = F.Y(a[1]), R = 11.5; let to = '';
     if (EXTENT) { EXTENT.l = Math.min(EXTENT.l, x - R - 2); EXTENT.r = Math.max(EXTENT.r, x + R + 2); EXTENT.t = Math.min(EXTENT.t, y - R - 2); EXTENT.b = Math.max(EXTENT.b, y + R + 2); }
-    if (b) { const X = F.X(b[0]), Y = F.Y(b[1]), L = Math.hypot(X - x, Y - y) || 1, l = `x1="${r2(x + (X - x) * R / L)}" y1="${r2(y + (Y - y) * R / L)}" x2="${r2(X)}" y2="${r2(Y)}"`; to = `<line class="pu-pin-halo" ${l}/><line class="pu-pin-line" ${l}/><circle class="pu-pin-tip" cx="${r2(X)}" cy="${r2(Y)}" r="3"/>`; }
-    return `<g class="pu-pin ${esc(it.state || '')}"${it.live ? ` data-pu-pin="${it.n - 1}"` : ''}>${to}${it.live ? `<circle class="pu-pin-hit" cx="${r2(x)}" cy="${r2(y)}" r="21"/>` : ''}<circle class="pu-pin-no" cx="${r2(x)}" cy="${r2(y)}" r="${R}"/><text x="${r2(x)}" y="${r2(y + 4.5)}" text-anchor="middle">${it.n}</text></g>`;
+    if (b) { const X = F.X(b[0]), Y = F.Y(b[1]), L = Math.hypot(X - x, Y - y) || 1; to = pointer(x + (X - x) * R / L, y + (Y - y) * R / L, X, Y); }
+    return `<g class="pu-pin ${esc(it.state || '')}"${it.live ? ` data-pu-pin="${it.n - 1}"` : ''}>${to}${it.live ? `<circle class="pu-pin-hit" cx="${r2(x)}" cy="${r2(y)}" r="${r2(it.hit || 21)}"/>` : ''}<circle class="pu-pin-no" cx="${r2(x)}" cy="${r2(y)}" r="${R}"/><text x="${r2(x)}" y="${r2(y + 4.5)}" text-anchor="middle">${it.n}</text></g>`;
   }
   if (it.arrow) {
     const [a, b] = it.arrow.map(p => pt(p, P));

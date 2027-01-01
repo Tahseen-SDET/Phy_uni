@@ -52,6 +52,10 @@ VIEWS = [
     ('shell diagrams answered', "(()=>{jump(10,1,'class'); [...document.querySelectorAll('[data-pu-prob]')].filter(c=>c.querySelector('.pu-shells')).forEach((c,k)=>{const i=PU.problems.instance(c.dataset.puProb); i.shells=k?[1,0,0]:[...PU.problems.shells(i.problem)]; document.querySelector(`[data-pu-prob=\"${CSS.escape(c.dataset.puProb)}\"] [data-pu-check=sure]`)?.click();});})()"),
     # The dot structure: solved, and after a wrong answer.
     ('dot structures answered', "(()=>{jump(16,1,'class'); [...document.querySelectorAll('[data-pu-prob]')].filter(c=>c.querySelector('.pu-dots')).forEach((c,k)=>{const i=PU.problems.instance(c.dataset.puProb), a=PU.problems.dots(i.problem); i.dots=k?{links:a.links.map(()=>1), lone:a.lone.map(()=>1)}:a; document.querySelector(`[data-pu-prob=\"${CSS.escape(c.dataset.puProb)}\"] [data-pu-check=sure]`)?.click();});})()"),
+    # Biology: its pages, each trial lesson, and the labelled pictures as they open, with a wrong label, and solved.
+    ('biology map', "setYear('bio-g9', true); navigate('year')"), ('biology topics', "navigate('atlas')"), ('biology lab', "navigate('lab')"), ('biology on its way', "jump(1,1,'class')"),
+    *[(f'biology {c} day {d}', f"jump({w},{d},'class'); PU.store.update(x=>{{x.hooks['bio-g9-{c.lower()}']={{text:'because it is carried over by something',at:1}}}}); draw()") for c, w in (('C2', 3), ('C3', 5), ('C10', 13)) for d in (1, 2, 3, 4, 5)],
+    *[(f'labelled pictures answered, {n}', f"(()=>{{jump({w},{d},'class'); [...document.querySelectorAll('[data-pu-prob]')].filter(c=>c.querySelector('.pu-lab')).forEach((c,k)=>{{const i=PU.problems.instance(c.dataset.puProb), a=PU.problems.labels(i.problem); i.labels={wrong}; document.querySelector(`[data-pu-prob=\"${{CSS.escape(c.dataset.puProb)}}\"] [data-pu-check=sure]`)?.click(); draw();}});}})()") for n, w, d, wrong in (('right', 13, 1, 'a'), ('two wrong', 3, 1, "i.problem.ask==='wrong'?a.map(x=>!x):[a[1],a[0],...a.slice(2)]"), ('wrong labels', 13, 2, 'a'))],
     ('back to physics', "setYear('g9')"),
 ]
 # Folded steps and closed panels are opened, so everything a learner can reach is checked.

@@ -15,7 +15,9 @@ const active = inst => inst.solved || inst.problem.ask !== 'choose' ? -1 : inst.
 const mark = (inst, i) => inst.solved ? 'ok' : (inst.marks || [])[i] === true ? 'ok' : (inst.marks || [])[i] === false ? 'no' : '';
 
 function picture(p, state, live) {
-  const pins = p.pins.map((q, i) => ({ pin: q.at, to: q.to, n: i + 1, state: state(i), live }));
+  // A finger gets room around each number, up to half the way to the next one.
+  const room = q => Math.min(21, ...p.pins.filter(o => o !== q).map(o => Math.hypot(o.at[0] - q.at[0], o.at[1] - q.at[1]) / 2));
+  const pins = p.pins.map((q, i) => ({ pin: q.at, to: q.to, n: i + 1, state: state(i), live, hit: room(q) }));
   return figureHtml({ ...p.figure, items: [...p.figure.items, ...pins] });
 }
 export function labelHtml(inst) {
