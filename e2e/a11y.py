@@ -25,7 +25,7 @@ VIEWS = [
     # examples with a "your turn" problem, data tables and the unit's mixed set.
     ('v2 day 1', "jump(3,1,'class')"), ('v2 day 2', "jump(3,2,'class')"), ('v2 day 4', "jump(3,4,'class')"),
     ('v2 picture options', "jump(5,1,'class')"), ('v2 unit set', "jump(5,5,'class')"),
-    ('first week', "jump(1,1,'class')"), ('vernier and screw gauge', "jump(6,1,'class')"), ('reading a gauge', "jump(6,4,'class')"), ('open week', "jump(18,1,'class')"), ('lesson for higher classes', "jump(116,2,'class')"), ('toolkit textbook', "jump(6,1,'book')"),
+    ('first week', "jump(1,1,'class')"), ('vernier and screw gauge', "jump(6,1,'class')"), ('reading a gauge', "jump(6,4,'class')"), ('open week', "jump(16,1,'class')"), ('lesson for higher classes', "jump(116,2,'class')"), ('toolkit textbook', "jump(6,1,'book')"),
     ('v2 your turn', "(()=>{jump(4,2,'class'); const p=PU.pack('g9',4); PU.store.update(x=>{x.worked[p.id]=x.worked[p.id]||{}; p.workedExamples.forEach((w,i)=>{ x.worked[p.id][i]=w.yourTurn ? w.yourTurn.after : w.steps.length; });}); draw();})()"),
     # The experiment tools (Phase 5): a live graph with a recorded reading and the fair-test warning, and the stopwatch.
     ('experiment tools', "(()=>{jump(8,3,'class'); const set=(k,v)=>{const i=document.querySelector(`#view-class [data-param=\"${k}\"]`); i.value=v; i.dispatchEvent(new Event('input',{bubbles:true}));}, tap=t=>document.querySelector(`[data-tool=\"${t}\"]`).click(); PU.store.update(d=>d.notebook.datasets={}); set('speed',1); tap('record'); set('speed',2); tap('record'); set('speed',3); set('mass',1); tap('record');})()"),
