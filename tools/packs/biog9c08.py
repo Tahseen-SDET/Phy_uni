@@ -57,7 +57,7 @@ def kinds():
 KINDS = kinds()
 def armpair():
     it = []
-    for X, ang, bi, tt, t2 in ((66, 20, 1, 'bend', 'biceps pulls'), (236, -62, 0, 'stretch', 'triceps pulls')):
+    for X, ang, bi, tt, t2 in ((66, 20, 1, 'bend', 'biceps pulls'), (236, -54, 0, 'stretch', 'triceps pulls')):
         sh, el = (X, 160), (X, 78); a = ang * pi / 180; d = (cos(a), sin(a)); q = lambda u, v: (el[0] + d[0] * u - d[1] * v, el[1] + d[1] * u + d[0] * v)
         it += [blob([(X - 17, 168), (X + 17, 168), (X + 19, 120), (X + 15, 74), (X - 15, 68), (X - 19, 120)], '#f6d9c2', '#c9986f', 1.6), blob([q(-12, 11), q(40, 12), q(84, 8), q(84, -8), q(40, -11), q(-12, -12)], '#f6d9c2', '#c9986f', 1.6), blob(oval(*q(94, 0), 11, 10, 0, 9), '#f6d9c2', '#c9986f', 1.6), bone(*sh, X, 82, 7), bone(*q(0, 0), *q(84, 0), 5.5), blob(oval(*el, 6, 6, 0, 9), BN, BNE, 1.6)]
         at, bk = q(17, 5), q(-9, -3); on, off = (6.5, 3.6) if bi else (3.6, 6.5)
