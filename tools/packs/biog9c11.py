@@ -91,7 +91,7 @@ C11 = pack2("C11", year="bio-g9", sim="tubes", covers=["bio.fertilisation", "bio
           "Seeds travel by wind, water, animals or by bursting. Their shape shows how.",
           "Two parents and meiosis: every seed is a new mixture."],
   eqs=[("\\text{time} = \\frac{\\text{length of the style}}{\\text{speed of the tube}}", ""),
-       ("\\text{share of ovules that became seeds} = \\frac{\\text{seeds}}{\\text{seeds} + \\text{empty places}}", "Count them in a pod.")],
+       ("\\text{share filled} = \\frac{\\text{seeds}}{\\text{seeds} + \\text{empty places}}", "The share of ovules that became seeds. Count them in a pod.")],
   mis=[(LAND, "A whole journey lies between. The tube has to grow through the style, for hours or even a day. If it gets too hot, too cold or too dry, it never arrives, and there is no seed in spite of the pollen."),
        (VEG, "In the kitchen it is a vegetable. For a biologist it is a fruit, because it has grown from an ovary and has seeds in it. Carrots, spinach and potatoes are not: they are root, leaf and stem."),
        (SAME, "They have the same mother, but each of them came from its own egg cell and its own pollen grain. Meiosis dealt the chromosomes anew for each. They are like brothers and sisters, not like twins.")],
