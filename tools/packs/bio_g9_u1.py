@@ -10,9 +10,10 @@ from biog9c05 import C5   # C5 How plants grow
 from biog9c06 import C6   # C6 Plant tissues
 from biog9c07 import C7   # C7 Animal tissues
 from biog9c08 import C8   # C8 Bones, muscles and joints, with the mixed set of Unit 2
+from biog9c13 import C13   # C13 Pregnancy and reproductive health, with the mixed set of Unit 3 (to be shown before it goes live)
 from biog9c12 import C12   # C12 Human reproduction (to be shown before it goes live)
 from biog9c11 import C11   # C11 From flower to seed
 from biog9c09 import C9   # C9 Reproduction with one parent
 from biog9c10 import C10   # C10 Flowers and pollination
 
-PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C7, C8, C9, C10, C11, C12]
+PACKS = [C1, T1, C2, A1, C3, C4, A2, C5, C6, C7, C8, C9, C10, C11, C12, C13]
