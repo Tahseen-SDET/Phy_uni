@@ -36,7 +36,7 @@ describe('labelled diagrams', () => {
   it('accepts the answer of every labelled picture in the lessons, and no hint gives a name away', () => {
     let n = 0; const dir = new URL('../content/weeks/bio-g9/', import.meta.url);
     for (const f of fs.readdirSync(dir)) { const pk = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8')); for (const p of [...pk.problems, ...pk.exit].filter(p => p.type === 'label')) { n++; expect(check(p, labelAnswer(p)).correct, p.id).toBe(true); for (const q of p.pins) expect(q.hint.toLowerCase().includes(q.name.toLowerCase()), p.id).toBe(false); } }
-    expect(n).toBe(45);
+    expect(n).toBe(49);
   });
   it('draws pins and rounded shapes', () => {
     const s = figureSvg({ type: 'diagram', view: [0, 0, 100, 60], w: 120, h: 80, alt: 'x', items: [{ blob: [[10, 10], [40, 12], [30, 40]], color: '#cde5f8', edge: '#7fb2dd' }, { blob: [[10, 10], [40, 12]], edge: '#7fb2dd', open: true }, { pin: [80, 50], to: [30, 20], n: 2, state: 'on', live: true }] });

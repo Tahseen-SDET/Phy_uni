@@ -105,7 +105,7 @@ with sync_playwright() as pw:
     ev("navigate('lab')"); wait(400); check(pg.locator('#labSelect option').first.inner_text() == 'Solutions and colloids' and pg.locator('#labSelect option').count() == 46, "the lab opens on chemistry's own animation")
     pg.click('#subjectbar [data-pu-subject="physics"]'); wait(400); check(ev("[...document.querySelectorAll('#labSelect option')].map(o => o.value).includes('solution')") is False, 'and the physics lab does not list it')
     ev("navigate('home')"); wait(150); check(pg.locator('#subjectbar').is_hidden(), 'Today has no subject bar: it shows them all')
-    check('/ 395 days' in text('#progressTop'), 'the top bar counts the days of all subjects there')
+    check('/ 420 days' in text('#progressTop'), 'the top bar counts the days of all subjects there')
 
     # ---------- 5. The parent's page, review and settings ----------
     ev("PU.store.update(d => { const now = Date.now(); d.study.log = { [new Date(now).toLocaleDateString('en-CA')]: { d1: { physics: 1500, chemistry: 2400 } } }; d.study.finished['g9:5:2'] = now; })")
@@ -120,10 +120,10 @@ with sync_playwright() as pw:
     ev("navigate('settings')"); wait(200); pg.locator('[data-pu-subject-on="physics"]').click(); wait(150); check(pg.locator('[data-pu-subject-on="physics"]').is_checked(), 'one subject always stays')
     pg.check('[data-pu-subject-on="chemistry"]'); wait(100); pg.check('[data-pu-subject-on="biology"]'); wait(100)
 
-    # ---------- 5b. Biology, a subject on trial: three units and the lessons on plants of another, and the rest named ----------
+    # ---------- 5b. Biology, a subject on trial: all units but the two lessons on people in the third, and the rest named ----------
     ev("navigate('home')"); wait(150); c = stage('biology'); check('Cells, the units of life' in c and 'week 1' in c.lower() and 'Biology' not in ' '.join(pg.locator('.ll-sub.soon').all_inner_texts()), 'biology begins with its first written lesson')
-    ev("setYear('bio-g9', true); navigate('year')"); wait(200); t = text(); check('This is a trial: 19 lessons' in t and '0 of 95 classes done' in t and '6 units' not in t and pg.locator('.pu-unit').count() == 6 and 'Being written' in t, 'its course map says that it is a trial, and shows what will come')
-    ev("navigate('lab')"); wait(300); check(pg.locator('#labSelect option').all_inner_texts() == ['A protein’s way out', 'A cell in salt water', 'Pollen on its way', 'From a leaf to a ribosome', 'A microscope to use', 'Two lenses in a row', 'A cell divides', 'Two dots or one?', 'Where a root grows', 'Water up, food down', 'Three kinds of muscle', 'An arm and its two muscles', 'One parent is enough', 'Pollen tubes on their way', 'Sorting with a key', 'Life in a drop of pond water', 'From the pond to dry land', 'How thick can a body be?', 'Warm bodies and cold bodies'], 'its lab has its nineteen animations')
+    ev("setYear('bio-g9', true); navigate('year')"); wait(200); t = text(); check('This is a trial: 24 lessons' in t and '0 of 120 classes done' in t and '6 units' not in t and pg.locator('.pu-unit').count() == 6 and 'Being written' in t, 'its course map says that it is a trial, and shows what will come')
+    ev("navigate('lab')"); wait(300); check(pg.locator('#labSelect option').all_inner_texts() == ['A protein’s way out', 'A cell in salt water', 'Pollen on its way', 'From a leaf to a ribosome', 'A microscope to use', 'Two lenses in a row', 'A cell divides', 'Two dots or one?', 'Where a root grows', 'Water up, food down', 'Three kinds of muscle', 'An arm and its two muscles', 'One parent is enough', 'Pollen tubes on their way', 'Sorting with a key', 'Life in a drop of pond water', 'From the pond to dry land', 'How thick can a body be?', 'Warm bodies and cold bodies', 'A carbon atom’s journey', 'A lake with too much fertiliser', 'Bacteria in a fermenter', 'Moving a gene into a bacterium', 'Seeds in salt water'], 'its lab has its twenty-four animations')
     ev("jump(16, 1, 'class')"); wait(200); check('being written' in text('#view-class').lower(), 'a week without a lesson says so'); ev("jump(3, 1, 'class')"); wait(200); pg.fill('#puHookText', 'The smell makes the gland work, so the juice comes.'); pg.click('[data-pu-hook]'); wait(150)
     check('What biology says' in text('#view-class'), 'the lesson speaks of biology'); ev("setYear('g9', true); navigate('home')"); wait(150)
 
