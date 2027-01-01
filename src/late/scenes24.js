@@ -83,8 +83,8 @@ export const zoom = twoPanels('zoom', {
     head(g, 'HOW SMALL IS SMALL?'); const Y = m => 44 + 218 * (-1 - Math.log10(m)) / 7, x = 84, w = widthOf(p);
     line(g, x, 40, x, 266, '#8a9bb8', 2); for (let i = 0; i <= 7; i++) { const m = Math.pow(10, -1 - i); line(g, x - 6, Y(m), x + 6, Y(m), '#8a9bb8', 2); say(g, long(m), x - 11, Y(m) + 1, muted, 'right', 12, '800'); }
     for (const [m, n] of LADDER) { circ(g, x, Y(m), 4.5, TEAL); say(g, n, x + 13, Y(m) + 1, ink, 'left', 12.5, '800'); }
-    [['eye', 1e-4, GREEN], ['light', 2e-7, PURPLE], ['electrons', 1e-8, ORANGE]].forEach(([n, m, c], i) => { const bx = 206 + i * 56, on = i >= toolFor(p); rect(g, bx, 62, 26, Y(m) - 62, on ? c : tone('#d5dceb', '#33415c'), 6); say(g, n, bx + 13, 50, on ? c : muted, 'center', 12.5, '900'); });
-    circ(g, x, Y(w), 8, tone('#ffffff', '#14233f'), RUST); circ(g, x, Y(w), 3.5, RUST); line(g, 192, Y(w), 354, Y(w), RUST, 2, [6, 4]); say(g, 'your view', 358, Y(w) + 1, RUST, 'left', 13, '900');
+    [['eye', 1e-4, GREEN], ['light', 2e-7, PURPLE], ['electrons', 1e-8, ORANGE]].forEach(([n, m, c], i) => { const bx = 206 + i * 56, on = i >= toolFor(p); rect(g, bx, 62, 26, Y(m) - 62, on ? c : tone('#d5dceb', '#33415c'), 6); say(g, n, bx + 13, 27, on ? c : muted, 'center', 12.5, '900'); });
+    circ(g, x, Y(w), 8, tone('#ffffff', '#14233f'), RUST); circ(g, x, Y(w), 3.5, RUST); line(g, 192, Y(w), 354, Y(w), RUST, 2, [6, 4]); say(g, 'your view', 358, Math.max(47, Y(w) + 1), RUST, 'left', 13, '900');
     const c = cellCm(p), n = underOf(p).cell; say(g, c >= 200 ? `One view shows only a small part of ${n}` : `${n[0].toUpperCase() + n.slice(1)} is ${c >= 1 ? `${fmt(c)} cm` : `${fmt(c * 10)} mm`} long in this picture`, 220, 284, ink, 'center', 13.5, '900');
   },
   msg: p => ['You can see this with your own eyes. Single cells are still too small.', 'A light microscope shows cells, and the largest parts inside them.', 'Light is too coarse for this. An electron microscope shows it.'][toolFor(p)]
