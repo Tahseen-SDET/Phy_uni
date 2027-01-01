@@ -30,7 +30,7 @@ describe('subjects', () => {
     expect(subjectsIn('chem-g9').map(s => s.id)).toEqual(['physics', 'chemistry', 'biology']);
     expect([manySubjects('g9'), manySubjects('g10')]).toEqual([true, false]);
     expect([yearName('g9'), yearName('chem-g9'), yearName('g10'), gradeName('chem-g9')]).toEqual(['Grade 9 Physics', 'Grade 9 Chemistry', 'Grade 10', 'Grade 9']);
-    expect([isTrial('chem-g9'), isTrial('g9'), isTrial('bio-g9')]).toEqual([false, false, true]);   // biology is still being written
+    expect([isTrial('chem-g9'), isTrial('g9'), isTrial('bio-g9')]).toEqual([false, false, false]);
     expect(yearInfo('chem-g9').grade).toBe('g9');
   });
 });
@@ -171,6 +171,11 @@ describe('chemistry', () => {
     const ok = BLENDS.map((_, blend) => WAYS.map((_, way) => works({ blend, way }))); expect(ok).toEqual([[true, false, true, true], [false, true, false, false], [false, false, true, true], [false, false, false, false]]);
     for (let time = 0; time <= 10; time++) expect(apart({ blend: 3, way: 2, time })).toBe(0); expect(apart({ blend: 1, way: 1, time: 5 })).toBe(62.5); expect(apart({ blend: 2, way: 2, time: 2 })).toBe(100);
     const c = J('content/legacy/SIM_CONTROLS.json'); expect(c.separate[0][8]).toEqual(BLENDS); expect(c.separate[1][8]).toEqual(WAYS); expect(c.instruments[0][8]).toEqual(TOOLS.map(t => t.name)); expect(c.paper[0][8]).toEqual(INKS.map(k => k.name)); expect(c.still[0][8]).toEqual(MIXES.map(m => m.name));
+  });
+  it('has the whole path of biology, with four terms, a plan for each open week and a mixed set for each unit but the last', () => {
+    const y = yearInfo('bio-g9'), open = J('content/years/bio-g9-units.json').open, packs = fs.readdirSync(new URL('../content/weeks/bio-g9', import.meta.url)).sort().map(f => J('content/weeks/bio-g9/' + f));
+    expect(y.trial).toBeUndefined(); expect(Object.keys(open)).toEqual(['15', '28', '29', '30']); for (const p of Object.values(open)) expect(p.days.length).toBe(5);
+    expect(packs.map(p => p.code).join(' ')).toBe('C1 T1 C2 A1 C3 C4 A2 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 A3 A4 T2'); expect(packs.filter(p => p.unitSet).map(p => p.week)).toEqual([7, 11, 17, 22, 26]);
   });
   it('has its whole path written, with four terms and a plan for each open week', () => {
     const y = yearInfo('chem-g9'), open = J('content/years/chem-g9-units.json').open;

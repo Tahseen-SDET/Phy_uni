@@ -12,6 +12,7 @@ import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, mov
 import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, rise, swapped, wrong } from './chem5.js';
 import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
 import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
+import { babyLong, babyMass, lining, ovulation } from './bio5.js';
 import { cells, lifeOut, mouldWide, seeds, tubeLength } from './bio4.js';
 import { dryMass, rootLong, energy, lactic, dropsC, amountOf, ironIn, ironShare, wayDone, rateE, takenUp, area } from './bio8.js';
 import { ppm, highest, river, oxygen, algae, germs, sugarLeft, insulin, clonesOf, rootMean, sprouted } from './bio7.js';
@@ -114,6 +115,8 @@ Object.assign(MODELS, {
   landward: { control: 'rain', output: 'Distance from the pond', unit: 'm', f: spreads },
   thick: { control: 'thick', output: 'Oxygen at the innermost cell', unit: '%', f: innermost },
   warmth: { control: 'air', output: 'Food for the sparrow', unit: 'g a day', f: p => birdFood(p) },
+  cycle: { control: 'length', output: 'Day of ovulation', unit: '', f: ovulation },
+  baby: { control: 'week', output: 'Mass of the child', unit: 'g', f: babyMass },
   clones: { control: 'sugar', output: 'Size of the colony', unit: '', f: lifeOut },
   tubes: { control: 'grains', output: 'Number of seeds', unit: '', f: seeds },
   roottip: { control: 'hours', output: 'Widest gap between two marks', unit: 'mm', f: widest },
@@ -274,6 +277,8 @@ Object.assign(OUTPUTS, {
   sortkey: { left: O('number of kinds still possible', '', p => possible(p)) },
   pond: { slippers: O('number of paramecia', 'in 1 mL', p => Math.round(slippers(p))) },
   warmth: { lizard: O('temperature inside the lizard', '°C', lizard), lizardfood: O('food for the lizard', 'g a day', p => lizardFood(p)) },
+  cycle: { lining: O('thickness of the lining', 'mm', p => lining({ ...p, day: Math.min(p.day, p.length) })) },
+  baby: { long: O('length of the child', 'cm', babyLong) },
   clones: { yeast: O('number of yeast cells', '', cells), mould: O('width of the mould', 'mm', mouldWide) },
   tubes: { long: O('length of the fastest tube', 'mm', p => Math.min(40, tubeLength(p))) },
   roottip: { grown: O('growth of the whole root', 'mm', grown) },

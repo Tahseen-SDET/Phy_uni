@@ -124,6 +124,7 @@ export const TRACES = {
   genemove: { name: 'Turning of one bacterium', unit: '°', f: (p, t) => [20 * Math.sin(3 + t * 0.4), 0] },
   lake: { name: 'Way that one fish has swum', unit: 'm', f: (p, t) => [t * 0.2, 0] },
   pond: { name: 'Distance that one paramecium has swum', unit: 'mm', f: (p, t) => [slippers(p) >= 0.5 ? t : 0, 0] },
+  baby: { name: 'Gentle sway in the water', unit: 'mm', f: (p, t) => [p.week > 9 ? 1.5 * Math.sin(t * 0.8) : 0, 0] },
   clones: { name: 'Drawn buds, or drawn spores, that have come loose', unit: '', f: (p, t) => [isMould(p) ? (sporesOf(p) ? Math.floor(t * 0.09 * 12) : 0) : warm(p.temp) && p.sugar && yeast(p) < 0.9 * limitOf(p) ? Math.floor(t * 0.12 * Math.max(1, Math.min(120, yeast(p)))) : 0, 0], jumps: true },
   stem: { name: 'Drops of water that have climbed up', unit: '', f: (p, t) => [sapUp(p) > 0 ? Math.floor(t * (0.05 + 0.25 * sapUp(p) / 400) * 8) : 0, 0], jumps: true },
   muscles: { name: 'Pull of the muscle', unit: '%', f: (p, t) => [Math.round(p.kind) === 0 ? strength(p) * (0.5 - 0.5 * Math.cos(t * 1.6)) : Math.round(p.kind) === 1 ? 60 * beat(t) : 25 * wave(t), 0] },
@@ -145,4 +146,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['foodtest', 'plate', 'sortkey', 'landward', 'thick', 'warmth', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
+export const STILL = ['foodtest', 'plate', 'sortkey', 'landward', 'thick', 'warmth', 'cycle', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
