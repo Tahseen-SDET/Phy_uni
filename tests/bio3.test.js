@@ -24,4 +24,10 @@ describe('the animations of the unit on tissues, bones and muscles', () => {
     const P = (load, bend) => ({ load, bend, move: 0 });
     expect(B.turning(P(5, 90))).toBeCloseTo((5 * 0.35 + 0.225) * 9.8, 6); expect(B.bicepsPull(P(5, 90))).toBeGreaterThan(450); expect(B.bicepsPull(P(5, 90))).toBeLessThan(520); expect(B.timesLoad(P(5, 90))).toBeGreaterThan(9); expect(B.shorter(P(5, 180))).toBeCloseTo(0, 9); expect(B.shorter(P(5, 90))).toBeCloseTo(3.7, 1); expect(B.bicepsPull(P(0, 90))).toBeGreaterThan(0);
   });
+  it('agrees with the answers that the lessons give', () => {
+    const near = (a, b, t = 0.03) => expect(Math.abs(a / b - 1)).toBeLessThan(t), arm = (load, bend = 90, move = 0) => ({ load, bend, move });
+    near(B.grown({ hours: 24, temp: 25, cut: 0 }), 9.6); near(B.sapUp({ sun: 100, leaves: 200, cut: 0 }) / B.sapUp({ sun: 0, leaves: 200, cut: 0 }), 10);
+    near(B.leftOver({ kind: 0, t: 60, effort: 100 }), 47); near(B.leftOver({ kind: 0, t: 60, effort: 40 }), 87);
+    near(B.musclePull(arm(5)), 489); near(B.musclePull(arm(2)), 229); near(B.musclePull(arm(8)), 749); near(B.musclePull(arm(5, 150)), 545); near(B.timesLoad(arm(10)), 9.4);
+  });
 });
