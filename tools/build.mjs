@@ -44,7 +44,7 @@ const legacyParts = fs.readdirSync(path.join(ROOT, 'src/legacy'))
 const minified = async code => (await transform(code, { minify: true, target: 'es2019', charset: 'utf8', legalComments: 'none' })).code.trim();
 const legacyJs = await minified(legacyParts.map(f => r('src/legacy/' + f)).join('\n'));
 // The storyboard's drawings: only template pages use them, so the hosted site fetches them with the template tables.
-const sketchesJs = await minified(r('src/legacy/sketches.js'));
+const sketchesJs = await minified(r('src/legacy/sketches.js') + '\n' + r('src/legacy/templates.js'));
 const bootJs = r('src/legacy/99-boot.js');
 
 // ---------- 3. v4 content (week packs, graph, placement, labs, history) ----------
