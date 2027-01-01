@@ -64,8 +64,8 @@ with sync_playwright() as pw:
 
     # ---------- 3. The keyboard, and what a screen reader hears ----------
     ctx.close(); ctx, pg = fresh(); go(w, d)
-    lab = card(pid).locator('button[data-pu-pin="0"]').get_attribute('aria-label')
-    check(lab.startswith('Number 1, ') and 'no name yet' in lab and names[0].lower() not in lab.lower(), f'a part is described by its place, and not by its name: {lab!r}')
+    lab = ' '.join(card(pid).locator('button[data-pu-pin="0"]').text_content().split())   # what it shows, and what only a screen reader gets
+    check(lab.startswith('1 no name yet, ') and len(lab) > 22 and names[0].lower() not in lab.lower(), f'a part is described by its place, and not by its name: {lab!r}')
     for i, n in enumerate(names):
         card(pid).locator(f'button[data-pu-pin="{i}"]').focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(40)
         if i == 0: check(pg.evaluate("document.activeElement.dataset.puPin") == '0', 'a button keeps the focus after it is pressed')

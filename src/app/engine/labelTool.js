@@ -27,8 +27,8 @@ export function labelHtml(inst) {
   const row = (q, i) => {
     const cls = `pu-lab-row ${M(i)}${on === i ? ' on' : ''}`, no = `<b>${i + 1}</b>`;
     if (p.ask === 'write') return `<li class="${cls}"><label>${no}<input type="text" data-pu-labtext="${i}" value="${esc(s[i])}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="its name" aria-label="Number ${i + 1}, ${esc(q.where)}"${dis}></label>${tick(i)}</li>`;
-    if (p.ask === 'wrong') return `<li class="${cls}"><button type="button" data-pu-pin="${i}" aria-pressed="${!!s[i]}" aria-label="Number ${i + 1}, ${esc(q.where)}, is called ${esc(p.shown[i])}. Mark it as wrong"${dis}>${no}<span>${esc(p.shown[i])}</span>${s[i] ? '<em>wrong</em>' : ''}</button>${tick(i)}</li>`;
-    return `<li class="${cls}"><button type="button" data-pu-pin="${i}" aria-pressed="${on === i}" aria-label="Number ${i + 1}, ${esc(q.where)}: ${s[i] ? esc(s[i]) : 'no name yet'}"${dis}>${no}<span${s[i] ? '' : ' class="muted"'}>${s[i] ? esc(s[i]) : 'no name yet'}</span></button>${tick(i)}</li>`;
+    if (p.ask === 'wrong') return `<li class="${cls}"><button type="button" data-pu-pin="${i}" aria-pressed="${!!s[i]}"${dis}>${no} <span>${esc(p.shown[i])}</span><span class="sr-only">, ${esc(q.where)}. Mark it as wrong</span>${s[i] ? '<em>wrong</em>' : ''}</button>${tick(i)}</li>`;
+    return `<li class="${cls}"><button type="button" data-pu-pin="${i}" aria-pressed="${on === i}"${dis}>${no} <span${s[i] ? '' : ' class="muted"'}>${s[i] ? esc(s[i]) : 'no name yet'}</span><span class="sr-only">, ${esc(q.where)}</span></button>${tick(i)}</li>`;
   };
   const bank = p.ask === 'choose' && !inst.solved ? `<div class="pu-lab-bank" role="group" aria-label="Names for number ${on + 1}">${labelBank(p).map(n => `<button type="button" data-pu-name="${esc(n)}" class="${s.includes(n) ? 'used' : ''}" aria-pressed="${s[on] === n}">${esc(n)}</button>`).join('')}</div>` : '';
   const k = p.ask === 'wrong' ? wrongPins(p).filter(Boolean).length : 0;
