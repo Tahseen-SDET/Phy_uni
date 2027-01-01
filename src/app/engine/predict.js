@@ -12,6 +12,7 @@ import { around, balance, carbonShare, cellCurrent, fmassOf, made, meanTime, mov
 import { boilsAt, endT, heatOut, lostMg, meltsAt, newMg, outer, pieces, radius, rise, swapped, wrong } from './chem5.js';
 import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germsAt, hardness, hydrogenT, kelvinOf, leftG, pureH2, solidsAt, spreadCm, wasted, waterG } from './chem6.js';
 import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
+import { cells, lifeOut, mouldWide, seeds, tubeLength } from './bio4.js';
 import { grown, leftOver, musclePull, shorter, strength, sugarDown, timesLoad, sapUp, widest } from './bio3.js';
 import { change, finalG, inEr, inGolgi, inVesicles, leftCell, neededM, onStigma } from './bio1.js';
 import { fitCount, gypsumT, layerMm, lineNm, rainPh, so2Out, uvIndex, yellowShare } from './chem7.js';
@@ -92,6 +93,8 @@ Object.assign(MODELS, {
   scope: { control: 'obj', output: 'Cells side by side across the view', unit: '', f: inView },
   lenses: { control: 'obj', output: 'Size that the object seems to have', unit: 'mm', f: seenMm },
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
+  clones: { control: 'sugar', output: 'Size of the colony', unit: '', f: lifeOut },
+  tubes: { control: 'grains', output: 'Ovules that will be seeds', unit: '', f: seeds },
   roottip: { control: 'hours', output: 'Widest gap between two marks', unit: 'mm', f: widest },
   stem: { control: 'cut', output: 'Sugar that reaches the roots', unit: 'g/h', f: sugarDown },
   muscles: { control: 't', output: 'Strength that is left', unit: '%', f: leftOver },
@@ -237,6 +240,8 @@ Object.assign(OUTPUTS, {
   scope: { field: O('width of the view', 'mm', field), total: O('times enlarged', '', total) },
   lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
   divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
+  clones: { yeast: O('number of yeast cells', '', cells), mould: O('width of the mould', 'mm', mouldWide) },
+  tubes: { long: O('length of the fastest tube', 'mm', p => tubeLength(p)) },
   roottip: { grown: O('growth of the whole root', 'mm', grown) },
   stem: { water: O('water that climbs', 'mL/h', sapUp) },
   muscles: { pull: O('pull, of the strongest', '%', strength) },
