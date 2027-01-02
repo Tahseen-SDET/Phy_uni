@@ -1,0 +1,11 @@
+"""Grade 9 Biology: the lessons written for ICSE and IGCSE (X1 to X12, content/years/bio-g9-paths.json). CBSE learners find them
+in the list of optional lessons. Batch 7: seeds, respiration, food and digestion. Batch 8: microbes, the skin and health."""
+from biog9x01 import X1       # X1 Seeds and germination
+from biog9x02 import X2       # X2 Respiration
+from biog9x04 import X4       # X4 What food is made of
+from biog9x05 import X5       # X5 A balanced diet
+from biog9x06 import X6       # X6 Teeth and the gut
+from biog9x07 import X7       # X7 Enzymes
+from biog9x08 import X8       # X8 Digestion and absorption
+
+PACKS = [X1, X2, X4, X5, X6, X7, X8]

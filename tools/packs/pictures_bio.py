@@ -439,3 +439,130 @@ def whole_year():
              'The whole year on one page. For each unit, say the one idea you would teach a friend.', W=346)
 OPEN[('bio-g9', 30)] = whole_year()
 OPENS = [OPEN[('bio-g9', w)] for w in (15, 28, 29, 30)]
+
+# ---------- X1 Seeds and germination ----------
+from biog9x01 import bean_out, bean_cut, L_, leafpair, roots
+def cup(x, y, w=54, h=64, level=0, oil=False, paper=True):
+    return ([sw(x - w / 2 + 2, y, w - 4, level, '#bcdcf0')] if level else []) + ([sw(x - w / 2 + 2, y + level, w - 4, 6, '#f0d080')] if oil else []) + ([sw(x - w / 2 + 2, y, w - 4, 9, '#e6ebf0')] if paper else []) + [ln([[x - w / 2, y + h], [x - w / 2 + 2, y], [x + w / 2 - 2, y], [x + w / 2, y + h]], 1, 2.2)]
+def beans3(x, y, root=False): return [z for d in (-13, 0, 13) for z in ([L_([(x + d, y - 3), (x + d + 3, y - 9), (x + d + 1, y - 15)], '#c9a468', 2.4)] if root else []) + [blob(oval(x + d, y, 5.5, 4.5, 0, 8), '#7fae4a', '#3f6f24', 1.3)]]
+pic('bio-g9-x1',
+  scene=P(154, [gl(6, 334, 10), *bean_out(60, 44, .85), tx('in a tin: five years', 62, 92), tx('nothing', 62, 110, 2), ar(112, 46, 150, 46, 1), sw(168, 12, 156, 12, '#cfe0ee'), *bean_out(236, 50, .85), L_([(262, 40), (278, 34), (290, 24), (293, 14)], '#f4efdc', 7), L_([(262, 40), (278, 34), (290, 24), (293, 14)], '#b9a36a', 1.4), tx('on a wet cloth: three days', 244, 92), tx('something comes out', 244, 110, 3), tx('Was it alive in the tin?', 170, 138, 1)],
+    'A dry bean in a tin: nothing happens for five years. The same kind of bean on a wet cloth: after three days something white comes out. Was it alive in the tin?'),
+  setup=P(158, [gl(4, 250, 20, 5), *[z for i, (a, b, lv, oil, rt) in enumerate((('A', 'wet', 0, False, True), ('B', 'dry', 0, False, False), ('C', 'boiled + oil', 36, True, False))) for z in (*cup(40 + i * 82, 24, level=lv, oil=oil), *beans3(40 + i * 82, 42 if rt else 38, rt), tx(a, 40 + i * 82, 98, 1), tx(b, 40 + i * 82 + (4 if i == 2 else 0), 2))], box(268, 14, 74, 84, 5, False), *cup(305, 24, 48, 52), *beans3(305, 38), tx('D', 305, 110, 1), tx('in the fridge', 305, -2), tx('20 seeds in each cup', 122, 126, 2)],
+    'Four cups with moong seeds on folded paper: A wet, B dry, C under boiled water with a layer of oil, D wet but in the fridge. Only in A roots have come out. Twenty seeds go into each cup.', W=348),
+  puzzle=P(160, [blob([(4, 10), (40, 74), (66, 112), (92, 118), (150, 118), (174, 108), (204, 62), (226, 10)], '#dcb98a', '#9c7444', 2.4), blob([(70, 114), (70, 128), (84, 128), (84, 120), (104, 120), (104, 132), (122, 132), (122, 118)], '#c9a06c', '#8a6236', 1.8), tx('Masada, in the desert', 116, 148, 1), blob(oval(118, 62, 15, 7, 20), '#8a6236', '#5a3d1e', 2), ln([[109, 58], [127, 66]], 5, 1.2), tx('2000 years old', 118, 38), ar(232, 62, 262, 62, 2), blob([(284, 12), (278, 40), (322, 40), (316, 12)], '#c9764a', '#7c3f20', 2), blob([(300, 40), (296, 74), (288, 108), (300, 84), (306, 40)], '#7fbf4d', '#3f7f32', 1.8), tx('2005', 300, 126, 1)],
+    'A rock in the desert with ruins, and in it a date stone, 2000 years old. In 2005 a green leaf grows from it in a pot.'))
+
+# ---------- X2 Respiration ----------
+from biog9x02 import flask, heatflasks
+def sleeper(x, y, k=1.0):
+    return [blob(roundbox(x, y, 118 * k, 12 * k, 5), '#c9a06c', '#7c5228', 2), blob(oval(x + 20 * k, y + 20 * k, 16 * k, 9 * k), '#eef2f7', '#9fb0cc', 1.6), blob(oval(x + 24 * k, y + 30 * k, 11 * k, 10 * k), '#d99a6c', '#8a5a34', 2), blob([(x + 13 * k, y + 32 * k), (x + 17 * k, y + 42 * k), (x + 27 * k, y + 42 * k), (x + 20 * k, y + 34 * k)], '#3a2a22', '#3a2a22', 1), blob([(x + 34 * k, y + 13 * k), (x + 36 * k, y + 32 * k), (x + 56 * k, y + 38 * k), (x + 84 * k, y + 32 * k), (x + 112 * k, y + 30 * k), (x + 116 * k, y + 13 * k)], '#7f9fd8', '#3f5f9c', 2)]
+def heatwave(x, y): return [L_([(x + d, y), (x + d + 5, y + 8), (x + d - 2, y + 16), (x + d + 4, y + 25)], '#d8642f', 2.4) for d in (-16, 0, 16)]
+def kolibri(x, y, k=1.0, flip=False):
+    b = [(0, 0), (-6, 12), (-3, 24), (8, 30), (17, 24), (18, 12), (12, -2), (22, -24), (10, -14), (4, -10)]
+    return [blob(turn([(8, 14), (30, 26), (54, 46), (36, 18), (18, 8)], x, y, 0, k, flip), '#a8cfe0', '#4f7f94', 1.6), blob(turn(b, x, y, 0, k, flip), '#3f9f74', '#1f5f44', 2), blob(turn([(-5, 20), (-2, 9), (7, 4), (4, 14)], x, y, 0, k, flip), '#d9445a', '#8a2436', 1.4), blob(turn([(-3, 24), (-30, 29), (-3, 21)], x, y, 0, k, flip), '#33425c', '#33425c', 1.2), *[blob(oval(x + (4 if not flip else -4) * k, y + 24 * k, 1.8, 1.8, n=6), '#ffffff', '#1f2a3a', 1)]]
+pic('bio-g9-x2',
+  scene=P(158, [gl(4, 336, 12), *sleeper(18, 16), *heatwave(82, 62), tx('asleep', 76, 98), blob([(196, 14), (214, 34), (238, 56), (260, 62), (284, 54), (306, 34), (326, 14)], '#dcb04a', '#8a6508', 2.2), *[blob(oval(a, b, 5, 2.6, i * 37), '#f0cf7a', '#9c7610', 1.1) for i, (a, b) in enumerate(((222, 24), (240, 38), (258, 50), (276, 40), (292, 28), (256, 26), (238, 22), (274, 22), (306, 20)))], *heatwave(260, 68), tx('damp wheat', 262, 106), tx('70 watts, all night', 76, 116, 2), tx('so hot that it burns you', 250, 124, 2), tx('Where is the stove?', 168, 146, 1)],
+    'A child asleep gives off heat, 70 watts, all night. A heap of damp wheat also gives off heat and is so hot inside that it burns you. Where is the stove?', W=344),
+  setup=P(178, [*[dict(i, text='? °C') if '°C' in i.get('text', '') else i for i in heatflasks()['items']], tx('read at 0, 6, 12, 18 and 24 hours', 168, 166, 2)],
+    'Two vacuum flasks closed with cotton wool, each with a thermometer in the seeds: one with sprouting moong, and one with boiled moong that has cooled. Read both at 0, 6, 12, 18 and 24 hours.'),
+  puzzle=P(168, [*kolibri(80, 62, 1.25), blob([(14, 92), (26, 104), (38, 100), (40, 92), (36, 84), (24, 82)], '#e0567a', '#8a2436', 1.8), L_([(14, 92), (4, 84), (0, 70)], '#4f8f3a', 3), tx('by day: 40 °C', 92, 20), tx('1200 beats a minute', 92, 2, 2), L_([(196, 46), (250, 50), (322, 44)], '#7c5228', 5), blob([(250, 52), (240, 64), (242, 82), (252, 96), (266, 100), (278, 92), (280, 72), (272, 54), (276, 30), (262, 44)], '#3f8f6c', '#1f5f44', 2), blob([(262, 98), (274, 126), (268, 98)], '#33425c', '#33425c', 1), L_([(262, 90), (266, 87), (270, 90)], '#ffffff', 1.8), tx('at night: ?', 262, 14, 1), tx('food for a few hours', 92, 140), tx('12 hours of frost', 262, 142)],
+    'A hummingbird at a flower by day: 40 degrees, 1200 heartbeats a minute, food for a few hours. At night it sits on a twig with its eyes closed, for 12 hours of frost. What does it do?', W=344))
+
+# ---------- X4 What food is made of ----------
+from biog9x04 import hexa, chain
+def slice_(x, y, r, share, seed=1):
+    """A slice of banana after iodine: the part that still holds starch is blue-black."""
+    k = (share ** .5) if share else 0
+    return [blob(oval(x, y, r, r, 0, 12, .03, seed), '#f0dfa0', '#b98f2e', 2.2)] + ([blob(oval(x, y, r * .9 * k, r * .9 * k, 20, 11, .08, seed), '#2a2d52', '#1c1e3a', 1)] if k else []) + [blob(oval(x + 5 * cos(a), y + 5 * sin(a), 1.8, 3, a * 57, 6), '#8a7440', '#8a7440', .8) for a in (.5, 2.6, 4.7)]
+def shirt(x, y, k=1.0): return [blob([(x - 30 * k, y + 40 * k), (x - 12 * k, y + 52 * k), (x, y + 47 * k), (x + 12 * k, y + 52 * k), (x + 30 * k, y + 40 * k), (x + 38 * k, y + 22 * k), (x + 24 * k, y + 20 * k), (x + 22 * k, y), (x - 22 * k, y), (x - 24 * k, y + 20 * k), (x - 38 * k, y + 22 * k)], '#8fb4e6', '#3f6699', 2)]
+def potato(x, y, k=1.0): return [blob(oval(x, y, 32 * k, 21 * k, 8, 12, .06, 4), '#c9a06c', '#7c5a34', 2)] + [blob(oval(x + a * k, y + b * k, 2, 1.5, n=6), '#7c5a34', '#7c5a34', .8) for a, b in ((-14, 6), (4, -7), (16, 5), (-4, 11))]
+def cube(x, y, k=1.0): return [dict(line=[[x, y], [x + 30 * k, y], [x + 30 * k, y + 26 * k], [x, y + 26 * k], [x, y]], c=4, w=2), sw(x, y, 30 * k, 26 * k, '#fbfcfd'), dict(line=[[x, y + 26 * k], [x + 11 * k, y + 36 * k], [x + 41 * k, y + 36 * k], [x + 30 * k, y + 26 * k]], c=4, w=2), dict(line=[[x + 41 * k, y + 36 * k], [x + 41 * k, y + 10 * k], [x + 30 * k, y]], c=4, w=2)]
+pic('bio-g9-x4',
+  scene=P(166, [*potato(54, 92), tx('a potato', 54, 58), *shirt(168, 68), tx('a cotton shirt', 168, 52), *cube(266, 76), tx('a sugar cube', 286, 58), ar(70, 44, 130, 26, 4, 2.2), ar(168, 42, 168, 30, 4, 2.2), ar(272, 46, 208, 26, 4, 2.2), hexa(168, 14, 11), tx('the same small molecule', 262, 10, 2), tx('Which two can you eat, and why?', 168, 146, 1)],
+    'A potato, a cotton shirt and a sugar cube. Arrows from all three lead to the same small molecule, a hexagon. Which two can you eat, and why?'),
+  setup=P(158, [*[z for i, (d, s_) in enumerate(((0, .97), (2, .76), (4, .5), (6, .2))) for z in (*slice_(46 + 82 * i, 82, 30, s_, i + 2), tx(f'day {d}', 46 + 82 * i, 34, 1))], tx('a slice in iodine for one minute', 168, 134, 2), tx('blue-black: starch', 168, 10)],
+    'Four slices of banana after one minute in iodine, on days 0, 2, 4 and 6. On day 0 the slice is blue-black almost all over, and on day 6 only a small patch in the middle.'),
+  puzzle=P(168, [blob([(20, 48), (34, 22), (110, 22), (130, 50), (78, 46)], '#a8713f', '#5f3a1a', 2.2), *[ln([[x, 46], [x, 122]], 5, 2.6) for x in (52, 92)], blob([(54, 118), (84, 112), (88, 92), (80, 70), (54, 66), (62, 92)], '#f4efe0', '#9c8f6c', 1.6), blob([(94, 112), (118, 106), (121, 88), (114, 72), (94, 68), (101, 90)], '#f4efe0', '#9c8f6c', 1.6), L_([(2, 24), (24, 18), (48, 24), (74, 18), (102, 24), (134, 18), (150, 23)], '#3f8fdc', 3), tx('1747', 76, 142, 1), *[blob(oval(a, 116, 13, 9.5, 12, 10), '#f2d43f', '#9c8010', 1.8) for a in (186, 216)], tx('fresh: healthy', 276, 116, 3), ar(200, 100, 200, 78, 2), tx('heated for hours', 264, 90, 2), blob([(184, 22), (182, 54), (192, 60), (192, 70), (208, 70), (208, 60), (218, 54), (216, 22)], '#8a4f1c', '#4f2a0c', 2), tx('syrup: no use', 272, 44, 2)],
+    'A sailing ship, 1747. Below it says: two lemons, healthy after six days. An arrow: heated for hours. A bottle with syrup: no use.'))
+
+# ---------- X5 A balanced diet ----------
+from biog9x05 import bowl
+def packet(x, y, c, e, w=42, h=58, n=''): return [blob([(x - w / 2, y), (x - w / 2 + 2, y + h * .5), (x - w / 2, y + h), (x - w / 6, y + h - 3), (x + w / 6, y + h - 3), (x + w / 2, y + h), (x + w / 2 - 2, y + h * .5), (x + w / 2, y), (x + w / 6, y + 3), (x - w / 6, y + 3)], c, e, 2), sw(x - w / 2 + 7, y + 20, w - 14, 20, '#ffffff'), tx(n, x, y + 25)]
+def hen(x, y, k=1.0, ill=False, flip=False):
+    """A hen, standing on y; an ill one hangs its head and its wing, and its legs give way."""
+    T = lambda p: turn(p, x, y, 0, k, flip)
+    legs = [[(-4, 22), (-16, 10), (-6, 0), (4, 0)], [(8, 22), (22, 12), (18, 0), (28, 0)]] if ill else [[(-4, 22), (-5, 0), (5, 0)], [(8, 22), (9, 0), (19, 0)]]
+    d = (16, -20) if ill else (0, 0)
+    return [L_(T(l), '#c98a1e', 2.6) for l in legs] + [blob(T([(-44, 52), (-36, 36), (-22, 22), (2, 16), (22, 24), (30, 40), (30 + d[0] * .6, 56 + d[1]), (22 + d[0], 64 + d[1]), (10 + d[0] * .3, 52 + d[1] * .3), (-10, 44), (-28, 52)]), '#d99a5a', '#7c4f22', 2), blob(T([(-26, 42), (-20, 28), (-2, 24 if not ill else 12), (8, 32), (-6, 42)]), '#c07f3f', '#7c4f22', 1.5)] + [blob([(a, b) for a, b in T([(18 + d[0], 58 + d[1]), (16 + d[0], 70 + d[1]), (26 + d[0], 76 + d[1]), (34 + d[0], 68 + d[1]), (32 + d[0], 58 + d[1])])], '#d99a5a', '#7c4f22', 1.8), blob(T([(17 + d[0], 72 + d[1]), (18 + d[0], 80 + d[1]), (22 + d[0], 76 + d[1]), (25 + d[0], 82 + d[1]), (29 + d[0], 75 + d[1])]), '#d8434a', '#8a1f26', 1.4), blob(T([(34 + d[0], 69 + d[1]), (43 + d[0], 65 + d[1]), (34 + d[0], 62 + d[1])]), '#e8b23a', '#9c7210', 1.2)] + [blob(oval(*T([(28 + d[0], 69 + d[1])])[0], 1.8, 1.8, n=6), '#1d2a44', '#1d2a44', .6)]
+pic('bio-g9-x5',
+  scene=P(164, [*bowl(64, 66, '#4f8f3a', '#2f5f22', 42), L_([(36, 60), (48, 76), (62, 60), (76, 78), (92, 62)], '#7fbf5a', 3.2), tx('a bowl of greens', 64, 124), tx('3 mg of iron', 64, 10, 2), ar(116, 66, 156, 66, 1, 3), tx('?', 136, 90, 1), blob([(196, 30), (190, 62), (200, 92), (224, 98), (246, 90), (252, 62), (246, 30)], '#c9555c', '#8a2c33', 2.2), *[blob(oval(a, b, 8, 5.4, r_), '#e88a86', '#9c3a40', 1.3) for a, b, r_ in ((210, 48, 10), (232, 56, -20), (214, 72, 30), (236, 80, 0))], tx('your blood', 222, 124), tx('needs 1.5 mg a day', 222, 10, 2), tx('That should be enough. Yet …', 166, 148, 1)],
+    'A bowl of greens with 3 milligrams of iron. An arrow with a question mark leads to the blood, which needs 1.5 milligrams a day. That should be enough. Yet …'),
+  setup=P(162, [gl(4, 336, 58, 5), *[z for i, (c, e, v) in enumerate((('#e0a84a', '#8a6118', 24), ('#d8554a', '#8a2a22', 23), ('#c9a06c', '#7c5a34', 5), ('#f0d25a', '#9c8018', 4), ('#7a4f2f', '#43280f', 54))) for z in (*packet(36 + 67 * i, 62, c, e, 46, 62, f'{i + 1}'), blob([(36 + 67 * i - 6 - v * .34, 24), (36 + 67 * i, 26 + v * .48), (36 + 67 * i + 6 + v * .34, 24)], '#fbfcfd', '#8a97ab', 1.6))], tx('sugar in 100 g of each', 168, 8, 2), tx('number for 100 g, not for a portion', 168, 142, 1)],
+    'Five packets with the numbers 1 to 5, and below each a small heap of sugar: the sugar in 100 grams of it. The heaps are of very different size.'),
+  puzzle=P(168, [gl(4, 156, 22), gl(190, 340, 22), *hen(70, 24, .95, True), *hen(258, 24, .95), *[blob(oval(20 + 7 * i, 27 + 2 * (i % 2), 3.4, 1.7, i * 40), '#ffffff', '#9fa9b8', .9) for i in range(4)], *[blob(oval(304 + 7 * i, 27 + 2 * (i % 2), 3.4, 1.7, i * 40), '#c08a4a', '#7c5228', .9) for i in range(5)], tx('fine white rice', 78, 6), tx('cheap brown rice', 264, 6), tx('staggers', 78, 118, 2), tx('well again', 258, 126, 3), tx('Java, about 1890', 172, 150, 1)],
+    'Java, about 1890. On the left a hen that gets fine white rice staggers and hangs its head. On the right a hen that gets cheap brown rice is well again.'))
+
+# ---------- X6 Teeth and the gut ----------
+def arch(x, y, k=1.0, up=True):
+    """One row of 16 teeth seen from below or above; the kinds have their own colours."""
+    out = []; C = {'I': '#fbfbf4', 'C': '#f7c9a0', 'P': '#cfe3f7', 'M': '#cdeccd'}; R = {'I': 4.3, 'C': 4.7, 'P': 5.3, 'M': 7}
+    a = 7
+    for q in 'IICPPMMM':
+        r_ = R[q]; a += r_ * .88
+        for s in (-1, 1):
+            t = a / 81 * (pi / 2); X, Y = x + s * 46 * k * sin(t), y + (1 if up else -1) * 62 * k * cos(t)
+            out += [blob(oval(X, Y, r_ * k, r_ * k * .95, n=8), C[q], '#6f7f96', 1.5)]
+        a += r_ * .88
+    return out
+def giraffe(x, y):
+    neck = [(x + 76, y + 104), (x + 64, y + 86), (x + 44, y + 58), (x + 26, y + 34), (x + 16, y + 22), (x + 27, y + 16), (x + 42, y + 30), (x + 64, y + 54), (x + 92, y + 78), (x + 112, y + 88)]
+    it = [blob([(x + 72, y + 104), (x + 96, y + 116), (x + 130, y + 112), (x + 148, y + 100), (x + 146, y + 84), (x + 116, y + 76), (x + 92, y + 78)], '#e9b45c', '#8a5a1e', 2), blob(neck, '#e9b45c', '#8a5a1e', 2)]
+    it += [L_([(x + 100, y + 80), (x + 88, y + 40), (x + 80, y)], '#d9a04a', 7), L_([(x + 140, y + 84), (x + 142, y + 40), (x + 144, y)], '#d9a04a', 7)]
+    it += [blob([(x + 30, y + 30), (x + 18, y + 30), (x + 2, y + 12), (x - 3, y + 2), (x + 6, y - 1), (x + 18, y + 8), (x + 30, y + 18)], '#e9b45c', '#8a5a1e', 2), L_([(x + 26, y + 31), (x + 24, y + 40)], '#8a5a1e', 2.4), blob(oval(x + 17, y + 21, 1.9, 1.9, n=6), '#2a1c10', '#2a1c10', .8)]
+    return it + [blob(oval(x + a, y + b, 6, 4.6, r_, 7, .12, i), '#b5722a', '#b5722a', .8) for i, (a, b, r_) in enumerate(((46, 46, 40), (60, 60, 30), (76, 78, 30), (94, 98, 0), (112, 92, 10), (128, 102, 0), (36, 34, 30)))]
+def limb(p, w): return [L_(p, '#7f8ea5', w + 2), L_(p, '#eef2f7', w - 2)]
+pic('bio-g9-x6',
+  scene=P(176, [gl(112, 340, 12), blob([(108, 12), (112, 3), (136, 0), (168, 3), (172, 12)], '#8fc4ec', '#3f8fdc', 1.6), *giraffe(140, 14), ar(176, 74, 206, 108, 1, 3.4), tx('2 m up!', 160, 112, 1), blob(oval(30, 60, 12, 12, n=10), '#d99a6c', '#8a5a34', 2), blob([(42, 54), (44, 68), (66, 84), (78, 76), (62, 58)], '#4f9f8c', '#236a5a', 2), L_([(70, 78), (76, 106), (80, 132)], '#3f5f9c', 9), ln([[92, 44], [92, 140]], 5, 3), ln([[8, 46], [60, 46]], 5, 3), tx('lying, feet up', 52, 26), tx('and it still goes down', 82, 160, 2), tx('a giraffe drinks', 268, 160, 2)],
+    'On the left somebody lies with the feet up on a wall, so that the mouth is lower than the stomach, and can still swallow. On the right a giraffe drinks with its head far below its body: the water goes two metres up.', W=348),
+  setup=P(196, [*arch(74, 116, 1.05), *arch(74, 76, 1.05, False), ln([[74, 190], [74, 98]], 4, 1.2), ln([[74, 94], [74, 2]], 4, 1.2), tx('upper', 74, 138), tx('lower', 74, 54), *[z for i, (c, t) in enumerate((('#fbfbf4', '2 incisors'), ('#f7c9a0', '1 canine'), ('#cfe3f7', '2 premolars'), ('#cdeccd', '3 molars'))) for z in (sw(152, 158 - 20 * i, 13, 13, c), dict(line=[[152, 158 - 20 * i], [165, 158 - 20 * i], [165, 171 - 20 * i], [152, 171 - 20 * i], [152, 158 - 20 * i]], c=4, w=1.4), tx(t, 172, 165 - 20 * i, None, 'start'))], *[blob(oval(168 + 42 * i + 5 * j - 4 * i, 42 + 4 * j, 10, 10, n=9), '#f08a3a', '#a8501a', 1.5) for i in range(4) for j in range(i + 1)], tx('1, 2, 3, 4 slices: how many chews?', 234, 14, 2)],
+    'The teeth of an adult from below and above, each kind in its own colour: in each quarter 2 incisors, 1 canine, 2 premolars, 3 molars. Beside them 1, 2, 3 and 4 slices of carrot: how many chews do they take?', W=348),
+  puzzle=P(172, [*[dot(a, b, 4, 1.8) for a, b in ((20, 150), (60, 20), (320, 140), (300, 24), (190, 160), (244, 12), (16, 76))], blob([(104, 52), (96, 84), (110, 104), (140, 108), (160, 98), (164, 70), (156, 46), (128, 40)], '#eef2f7', '#7f8ea5', 2.2), *limb([(112, 50), (92, 30), (74, 36)], 13), *limb([(144, 46), (146, 22), (128, 10)], 13), *limb([(104, 90), (78, 84), (70, 66)], 11), *limb([(160, 90), (190, 100), (206, 118)], 11), blob(oval(132, 126, 21, 20, n=12), '#f4f7fa', '#7f8ea5', 2.2), blob(oval(136, 125, 14, 13, n=12), '#d99a6c', '#8a5a34', 1.6), blob(oval(141, 128, 1.7, 1.7, n=6), '#1d2a44', '#1d2a44', .6), L_([(140, 119), (146, 118), (149, 121)], '#7c3a2a', 1.8), blob([(196, 112), (214, 124), (226, 142), (216, 148), (202, 136), (190, 122)], '#c9d6e6', '#5b6f8f', 1.8), blob(oval(180, 122, 6, 5, 0, 8), '#e0a93a', '#8a6508', 1.4), blob(oval(166, 126, 4, 3.4, 0, 8), '#e0a93a', '#8a6508', 1.2), tx('1961', 280, 112, 1), tx('no weight here', 270, 82), tx('Will he choke?', 270, 60, 2)],
+    '1961: an astronaut floats without weight and squeezes apple sauce from a tube towards his mouth. Will he choke?'))
+
+# ---------- X7 Enzymes ----------
+from biog9x02 import flask as flask_
+def flame(x, y, k=1.0): return [blob([(x, y), (x - 9 * k, y + 10 * k), (x - 6 * k, y + 22 * k), (x, y + 36 * k), (x + 7 * k, y + 22 * k), (x + 9 * k, y + 10 * k)], '#e0782f', '#a8481a', 1.8), blob([(x, y + 3 * k), (x - 4 * k, y + 10 * k), (x, y + 22 * k), (x + 4 * k, y + 10 * k)], '#f7c04a', '#d98a1e', 1)]
+def siam(x, y, k=1.0, baby=False):
+    """A cat sitting, seen from the side; the cool parts are dark, in a newborn one nothing is."""
+    B, D, E_ = '#f4e9d6', ('#f4e9d6' if baby else '#5f4230'), '#6f5842'
+    T = lambda p: turn(p, x, y, 0, k)
+    it = [L_(T([(-30, 8), (-52, 10), (-60, 24), (-52, 38)]), E_, 10 * k), L_(T([(-30, 8), (-52, 10), (-60, 24), (-52, 38)]), D, 7 * k)]
+    it += [blob(T([(-34, 2), (-38, 22), (-26, 48), (-4, 62), (14, 60), (20, 36), (20, 2), (0, 0)]), B, E_, 2), blob(T([(8, 2), (10, 22), (18, 22), (24, 2)]), B, E_, 1.6), blob(T([(6, 0), (6, 9), (26, 9), (28, 0)]), D, E_, 1.6), blob(T([(-34, 0), (-34, 9), (-8, 9), (-6, 0)]), D, E_, 1.6)]
+    it += [blob(T([(-2, 86), (-4, 104), (10, 94)]), D, E_, 1.6), blob(T([(20, 94), (30, 104), (32, 86)]), D, E_, 1.6), blob(T([(-8, 74), (-4, 90), (12, 96), (28, 92), (36, 76), (28, 62), (10, 58), (-4, 62)]), B, E_, 2)]
+    if not baby: it += [blob(T([(10, 62), (8, 76), (18, 84), (30, 78), (34, 68), (26, 60)]), D, D, 1)]
+    return it + [blob(oval(x + a * k, y + 78 * k, 2.6 * k, 3.2 * k, n=7), '#4f9fe0', '#1d2a44', 1.2) for a in (8, 26)] + [blob(oval(x + 21 * k, y + 69 * k, 2.4 * k, 1.8 * k, n=6), '#e0a0a0' if baby else '#2a1a10', '#2a1a10', .8)]
+pic('bio-g9-x7',
+  scene=P(172, [blob([(62, 128), (74, 132), (100, 124), (112, 96), (100, 64), (72, 50), (44, 52), (34, 58), (44, 70), (64, 78), (72, 98), (66, 114)], '#e98f86', '#9c463f', 2.6), L_([(66, 128), (62, 146)], '#9c463f', 9), *[blob(oval(a, b, 6, 4.6, r_, 7), '#fbf6e4', '#b9ab7c', 1.2) for a, b, r_ in ((86, 102, 20), (94, 86, -20), (80, 74, 10), (64, 64, 0))], tx('your stomach', 72, 36), tx('37 °C, 3 hours', 72, 18, 3), *flask_(250, 62, .86, '#f1e6c4', .5), *[blob(oval(a, b, 5, 4, r_, 7), '#fbf6e4', '#b9ab7c', 1.2) for a, b, r_ in ((240, 76, 10), (256, 72, -20), (262, 84, 30))], ln([[214, 60], [286, 60]], 5, 3.4), *flame(250, 38, .56), *flame(232, 38, .44), *flame(268, 38, .44), tx('a chemist, with acid', 250, 24), tx('100 °C, a whole day', 250, 6, 2), tx('the same piece of paneer', 166, 160, 1)],
+    'The same piece of paneer twice. In the stomach it is dissolved at 37 degrees in 3 hours. A chemist boils it with acid in a flask over a flame, at 100 degrees, for a whole day.', W=340),
+  setup=P(174, [*[z for x, c, t, n, cs in ((62, '#f6d9c9', '37 °C', 'warm bath', ('#22264f', '#6a5f7f', '#c98a3a', '#c98a3a')), (174, '#cfe3f5', '20 °C', 'cool bath', ('#22264f', '#22264f', '#3d3f72', '#6a5f7f')), (286, '#f6d9c9', '37 °C', 'boiled spit', ('#22264f',) * 4)) for z in (
+      sw(x - 42, 74, 84, 34, c), ln([[x - 44, 120], [x - 42, 73], [x + 42, 73], [x + 44, 120]], 5, 2.6), blob([(x - 17, 124), (x - 14, 82), (x + 14, 82), (x + 17, 124)], '#f4f1e2', '#8aa0c0', 2), tx(t, x, 136, 1), tx(n, x, 156, 2 if n == 'boiled spit' else None), *[blob(oval(x - 33 + 22 * i, 44, 8.5, 7, 0, 9), q, '#8aa0c0', 1.4) for i, q in enumerate(cs)])], box(6, 30, 334, 28, 4, False), tx('a drop into iodine every half minute', 172, 10)],
+    'Three cups with starch water and spit: one in a warm bath of 37 degrees, one in a cool bath of 20 degrees, and one with boiled spit in a warm bath. Below each a row of iodine drops: in the warm cup they soon stay brown, in the cool one later, and with boiled spit they stay blue-black.', W=348),
+  puzzle=P(168, [gl(8, 332, 16), *siam(62, 16, .62, True), ar(104, 54, 136, 54, 1, 3), *siam(214, 16, 1.12), tx('newborn', 62, 100), tx('grown up', 290, 136), tx('ears, nose,', 300, 104, 2), tx('paws, tail', 300, 86, 2), tx('Why just there?', 84, 146, 1)],
+    'A newborn Siamese kitten is nearly white all over. The grown cat has dark ears, a dark nose, dark paws and a dark tail. Why just there?'))
+
+# ---------- X8 Digestion and absorption ----------
+def fan(x, y, n, h=62):
+    """Kitchen paper folded like a fan, hanging into water."""
+    w = 7; X0 = x - n * w / 2 * 1.2; pts = []
+    for i in range(2 * n + 1): pts += [[round(X0 + i * w * .6, 1), y + (h if i % 2 else 0)]]
+    return [ln([[X0 + i * w * .6 * 2, y], [X0 + i * w * .6 * 2, y + h]], 4, 2.6) for i in range(n + 1)] + [ln([[X0 + i * w * 1.2, y + (h if i % 2 else 0)], [X0 + (i + 1) * w * 1.2, y + (h if i % 2 else 0)]], 4, 2.6) for i in range(n)]
+def loaf(x, y, k=1.0): return [blob(turn([(-46, 2), (-50, 22), (-40, 40), (-10, 48), (26, 46), (46, 34), (50, 16), (44, 2), (0, -2)], x, y, 0, k), '#d99a4a', '#8a5418', 2.2)] + [L_(turn([(a, 42), (a + 10, 26)], x, y, 0, k), '#f3d29a', 4) for a in (-28, -8, 12)]
+def bulb(x, y, k=1.0): return [blob(turn([(-4, 48), (-8, 34), (-22, 20), (-22, 6), (-10, -2), (10, -2), (22, 6), (22, 20), (8, 34), (4, 48)], x, y, 0, k), '#c98a4a', '#7c4a1e', 2), *[L_(turn([(a * .3, 40), (a, 18), (a * .6, 2)], x, y, 0, k), '#9c6430', 1.4) for a in (-12, 0, 12)], *[L_(turn([(a, -2), (a * 1.5, -10)], x, y, 0, k), '#e9dcc0', 2) for a in (-8, -2, 4, 9)]]
+pic('bio-g9-x8',
+  scene=P(176, [blob([(12, 92), (12, 124), (140, 124), (146, 108), (140, 92)], '#f4bdb2', '#b5625a', 2.2), blob(oval(140, 108, 7, 16, n=10), '#d98a7f', '#b5625a', 1.8), tx('if it were smooth', 78, 142), tx('3 m', 78, 78), sw(62, 36, 34, 22, '#9fc4ec'), dict(line=[[62, 36], [96, 36], [96, 58], [62, 58], [62, 36]], c=1, w=2), tx('a small towel', 78, 20, 1), ar(160, 84, 194, 84, 2, 3), tx('really', 177, 100, 2), blob([(x0 + f * (x1 - x0), y0 + f * (y1 - y0)) for (x0, y0), (x1, y1) in zip(((206, 42), (246, 120), (334, 120), (312, 42)), ((246, 120), (334, 120), (312, 42), (206, 42))) for f in (.03, .5, .97)], '#f2e3c6', '#a8834a', 2.2), *[ln([[222 + 12 * i, 50 + 22 * i], [310 + 7 * i, 50 + 22 * i]], 4, 1) for i in (1, 2)], *[box(236 + 30 * c + 9 * r_, 54 + 22 * r_, 14, 9, 1, True) for c in range(3) for r_ in range(3)], tx('the floor of a classroom', 262, 142, 2), tx('How does it fit inside you?', 170, 166, 1)],
+    'If three metres of gut were smooth, its inside could be covered with a small towel. Really it would cover the floor of a classroom. How does it fit inside you?'),
+  setup=P(166, [*[z for i in range(4) for z in (sw(44 + 82 * i - 27, 24, 54, 34, '#bcdcf0'), *fan(44 + 82 * i, 30, i + 1, 64), ln([[44 + 82 * i - 29, 84], [44 + 82 * i - 27, 22], [44 + 82 * i + 27, 22], [44 + 82 * i + 29, 84]], 1, 2.4), tx(f'{i + 1}' + (' piece' if i == 0 else ' pieces'), 44 + 82 * i, 112, 1))], tx('10 seconds in, 10 seconds to drip', 168, 140, 2), tx('the same glass, 100 mL of water', 168, 6)],
+    'Four glasses of the same size with 100 millilitres of water. In them hang strips of 1, 2, 3 and 4 pieces of kitchen paper, folded like a fan. Each stays in the water for 10 seconds and drips for 10 seconds.'),
+  puzzle=P(162, [*bulb(70, 52, 1.05), *bulb(108, 48, .8), *bulb(38, 48, .75), tx('winter 1944: no bread', 82, 136, 1), tx('tulip bulbs to eat', 76, 26), tx('better!', 76, 8, 3), ar(150, 76, 190, 76, 4, 3), *loaf(258, 52, 1.05), tx('spring 1945', 258, 136, 1), tx('white bread again', 258, 26), tx('ill again', 258, 8, 2)],
+    'Winter 1944: there is no bread, and people eat tulip bulbs. The sick children get better. Spring 1945: there is white bread again, and they fall ill again.'))
