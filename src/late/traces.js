@@ -6,6 +6,7 @@ import { isMould, sporesOf, warm, yeast, limitOf } from '../app/engine/bio4.js';
 import { slippers } from '../app/engine/bio6.js';
 import { runOff } from '../app/engine/bio7.js';
 import { rateE } from '../app/engine/bio8.js';
+import { sweat } from '../app/engine/bio9.js';
 import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './scenes5.js';
 import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
@@ -114,6 +115,10 @@ export const TRACES = {
   osmosis: { name: 'Drawn drops of water that have gone in, less those that have gone out', unit: '', f: (p, t) => [p.boiled ? 0 : Math.round(t * 0.28 * 14 * waterWay(p) * Math.min(0.86, Math.abs(change(p)) / 25)), 0], jumps: true },
   carbon: { name: 'Legs of its journey that the carbon atom has finished', unit: '', f: (p, t) => [Math.floor(t * 0.22), 0], jumps: true },
   hillrain: { name: 'Way that one drop on the slope has gone', unit: 'm', f: (p, t) => [runOff(p) > 2 ? t * 0.3 * 100 : 0, 0] },
+  skin: { name: 'Drops of sweat that have dried', unit: '', f: (p, t) => [sweat(p) ? Math.floor(t * 0.25 * Math.min(9, Math.ceil(sweat(p) / 110))) : 0, 0], jumps: true },
+  outbreak: { name: 'Coughs of one child', unit: '', f: (p, t) => [Math.floor(t * 0.5), 0], jumps: true },
+  antibody: { name: 'Drift of a germ', unit: '', f: (p, t) => [6 * Math.sin(t), 5 * Math.cos(t * 1.3)] },
+  resist: { name: 'Trembling of a bacterium', unit: '', f: (p, t) => [1.5 * Math.sin(t * 2), 1.5 * Math.cos(t * 1.7)] },
   breath: { name: 'Bits of sugar that have gone in', unit: '', f: (p, t) => [Math.floor(t * 0.12 * Math.round(p.sugar / 2)), 0], jumps: true },
   enzyme: { name: 'Pieces that one enzyme has cut', unit: '', f: (p, t) => [rateE(p) > 0.5 ? Math.floor(t * (0.06 + 0.0055 * rateE(p))) : 0, 0], jumps: true },
   villi: { name: 'Sway of one villus', unit: '', f: (p, t) => [Math.round(p.wall) > 1 ? 2 * Math.sin(t * 1.3) : 0, 0] },

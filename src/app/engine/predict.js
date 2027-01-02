@@ -14,6 +14,7 @@ import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germs
 import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
 import { babyLong, babyMass, lining, ovulation } from './bio5.js';
 import { cells, lifeOut, mouldWide, seeds, tubeLength } from './bio4.js';
+import { sweat, passes, sofar, ill, antibodies, daysSick, toughShare, alive } from './bio9.js';
 import { dryMass, rootLong, energy, lactic, dropsC, amountOf, ironIn, ironShare, wayDone, rateE, takenUp, area } from './bio8.js';
 import { ppm, highest, river, oxygen, algae, germs, sugarLeft, insulin, clonesOf, rootMean, sprouted } from './bio7.js';
 import { needed, possible, bacteria, slippers, spreads, innermost, birdFood, lizardFood, lizard } from './bio6.js';
@@ -99,6 +100,10 @@ Object.assign(MODELS, {
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
   carbon: { control: 'years', output: 'Carbon dioxide in the air', unit: 'ppm', f: ppm },
   hillrain: { control: 'trees', output: 'Highest level of the river', unit: 'cm', f: highest },
+  skin: { control: 'air', output: 'Sweat in an hour', unit: 'g', f: sweat },
+  outbreak: { control: 'meet', output: 'Children who have been ill', unit: '', f: p => sofar(p) },
+  antibody: { control: 'day', output: 'Antibodies', unit: 'units', f: p => antibodies(p) },
+  resist: { control: 'day', output: 'Share of tough bacteria', unit: '%', f: p => toughShare(p) },
   germinate: { control: 'days', output: 'Mass without water', unit: 'mg', f: dryMass },
   breath: { control: 'oxygen', output: 'Energy set free', unit: 'kJ', f: energy },
   foodtest: { control: 'boil', output: 'Drops until the blue goes', unit: '', f: dropsC },
@@ -265,6 +270,10 @@ Object.assign(OUTPUTS, {
   lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
   divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
   hillrain: { level: O('level of the river at this hour', 'cm', p => river(p)) },
+  skin: { vessels: O('watts that the skin lets through for each degree', '', passes) },
+  outbreak: { today: O('children ill on this day', '', p => ill(p)) },
+  antibody: { sick: O('days of feeling ill', '', daysSick) },
+  resist: { left: O('bacteria that are left', '', p => alive(p)) },
   germinate: { root: O('length of the root', 'mm', p => rootLong(p)) },
   breath: { acid: O('lactic acid made', 'g', lactic) },
   foodtest: { amount: O('amount that the test looks for, in 100 g', '', amountOf) },
