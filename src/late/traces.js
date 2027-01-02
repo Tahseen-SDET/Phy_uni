@@ -5,6 +5,7 @@ import { sapUp, strength, beat, wave } from '../app/engine/bio3.js';
 import { isMould, sporesOf, warm, yeast, limitOf } from '../app/engine/bio4.js';
 import { slippers } from '../app/engine/bio6.js';
 import { runOff } from '../app/engine/bio7.js';
+import { rateE } from '../app/engine/bio8.js';
 import { boxAt, boxOf, motorAt, liftAcc, liftTime, slopeOf, slideTime } from './scenes5.js';
 import { unitsPlay, coasterRide, rideAt, heatCurve, meltAt, mixT } from './scenes7.js';
 
@@ -113,6 +114,12 @@ export const TRACES = {
   osmosis: { name: 'Drawn drops of water that have gone in, less those that have gone out', unit: '', f: (p, t) => [p.boiled ? 0 : Math.round(t * 0.28 * 14 * waterWay(p) * Math.min(0.86, Math.abs(change(p)) / 25)), 0], jumps: true },
   carbon: { name: 'Legs of its journey that the carbon atom has finished', unit: '', f: (p, t) => [Math.floor(t * 0.22), 0], jumps: true },
   hillrain: { name: 'Way that one drop on the slope has gone', unit: 'm', f: (p, t) => [runOff(p) > 2 ? t * 0.3 * 100 : 0, 0] },
+  breath: { name: 'Bits of sugar that have gone in', unit: '', f: (p, t) => [Math.floor(t * 0.12 * Math.round(p.sugar / 2)), 0], jumps: true },
+  enzyme: { name: 'Pieces that one enzyme has cut', unit: '', f: (p, t) => [rateE(p) > 0.5 ? Math.floor(t * (0.06 + 0.0055 * rateE(p))) : 0, 0], jumps: true },
+  villi: { name: 'Sway of one villus', unit: '', f: (p, t) => [Math.round(p.wall) > 1 ? 2 * Math.sin(t * 1.3) : 0, 0] },
+  bite: { name: 'Squeezing of the gut', unit: '', f: (p, t) => [Math.sin(t * 1.5), 0] },
+  foodtest: { name: 'Seconds until the colour shows', unit: 's', f: (p, t) => [Math.max(0, 2.5 - t), 0] },
+  germinate: { name: 'Sway of the young plant', unit: '', f: (p, t) => [Math.sin(t * 0.9), 0] },
   sprout: { name: 'Swaying of one root tip', unit: 'mm', f: (p, t) => [3 * Math.sin(t * 1.1), 0] },
   ferment: { name: 'Way that one bubble has risen', unit: 'm', f: (p, t) => [Math.round(p.air) ? t * 0.32 : 0, 0] },
   genemove: { name: 'Turning of one bacterium', unit: '°', f: (p, t) => [20 * Math.sin(3 + t * 0.4), 0] },
@@ -140,4 +147,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['sortkey', 'landward', 'thick', 'warmth', 'cycle', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
+export const STILL = ['plate', 'sortkey', 'landward', 'thick', 'warmth', 'cycle', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];

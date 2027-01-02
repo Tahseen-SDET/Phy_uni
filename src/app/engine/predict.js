@@ -14,6 +14,7 @@ import { apartAt, bondsOf, co2T, flies, foam, freeChlorine, gasCm3, gasMl, germs
 import { across, cellCm, combos, dip, enlarged, field, inView, limitUm, midMm, newCells, perCell, power, seenMm, total } from './bio2.js';
 import { babyLong, babyMass, lining, ovulation } from './bio5.js';
 import { cells, lifeOut, mouldWide, seeds, tubeLength } from './bio4.js';
+import { dryMass, rootLong, energy, lactic, dropsC, amountOf, ironIn, ironShare, wayDone, rateE, takenUp, area } from './bio8.js';
 import { ppm, highest, river, oxygen, algae, germs, sugarLeft, insulin, clonesOf, rootMean, sprouted } from './bio7.js';
 import { needed, possible, bacteria, slippers, spreads, innermost, birdFood, lizardFood, lizard } from './bio6.js';
 import { grown, leftOver, musclePull, shorter, strength, sugarDown, timesLoad, sapUp, widest } from './bio3.js';
@@ -98,6 +99,13 @@ Object.assign(MODELS, {
   divide: { control: 'kind', output: 'Chromosomes in each new cell', unit: '', f: perCell },
   carbon: { control: 'years', output: 'Carbon dioxide in the air', unit: 'ppm', f: ppm },
   hillrain: { control: 'trees', output: 'Highest level of the river', unit: 'cm', f: highest },
+  germinate: { control: 'days', output: 'Mass without water', unit: 'mg', f: dryMass },
+  breath: { control: 'oxygen', output: 'Energy set free', unit: 'kJ', f: energy },
+  foodtest: { control: 'boil', output: 'Drops until the blue goes', unit: '', f: dropsC },
+  plate: { control: 'fruit', output: 'Iron that gets into the blood', unit: 'mg', f: ironIn },
+  bite: { control: 'hours', output: 'Way that it has come', unit: 'm', f: wayDone },
+  enzyme: { control: 'temp', output: 'Speed, of the best', unit: '%', f: p => rateE(p) },
+  villi: { control: 'wall', output: 'Sugar taken in', unit: '%', f: takenUp },
   sprout: { control: 'salt', output: 'Mean length of the roots', unit: 'mm', f: rootMean },
   ferment: { control: 'hours', output: 'Bacteria in the tank', unit: 'g/L', f: germs },
   genemove: { control: 'hours', output: 'Insulin made', unit: 'mg/L', f: insulin },
@@ -257,6 +265,11 @@ Object.assign(OUTPUTS, {
   lenses: { power: O('times enlarged', '', power), mid: O('image in the tube', 'mm', midMm) },
   divide: { cells: O('new cells', '', newCells), combos: O('kinds of egg or sperm cells', '', combos) },
   hillrain: { level: O('level of the river at this hour', 'cm', p => river(p)) },
+  germinate: { root: O('length of the root', 'mm', p => rootLong(p)) },
+  breath: { acid: O('lactic acid made', 'g', lactic) },
+  foodtest: { amount: O('amount that the test looks for, in 100 g', '', amountOf) },
+  plate: { share: O('share of the iron that gets in', '%', ironShare) },
+  villi: { area: O('surface of the wall', 'm²', area) },
   sprout: { sprouted: O('number of seeds that have sprouted', '', sprouted) },
   ferment: { sugar: O('sugar left', 'g/L', p => sugarLeft(p)) },
   genemove: { clones: O('number of bacteria', '', p => clonesOf(p.hours)) },
