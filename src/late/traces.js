@@ -123,6 +123,7 @@ export const TRACES = {
   enzyme: { name: 'Pieces that one enzyme has cut', unit: '', f: (p, t) => [rateE(p) > 0.5 ? Math.floor(t * (0.06 + 0.0055 * rateE(p))) : 0, 0], jumps: true },
   villi: { name: 'Sway of one villus', unit: '', f: (p, t) => [Math.round(p.wall) > 1 ? 2 * Math.sin(t * 1.3) : 0, 0] },
   bite: { name: 'Squeezing of the gut', unit: '', f: (p, t) => [Math.sin(t * 1.5), 0] },
+  foodtest: { name: 'Seconds until the colour shows', unit: 's', f: (p, t) => [Math.max(0, 2.5 - t), 0] },
   germinate: { name: 'Sway of the young plant', unit: '', f: (p, t) => [Math.sin(t * 0.9), 0] },
   sprout: { name: 'Swaying of one root tip', unit: 'mm', f: (p, t) => [3 * Math.sin(t * 1.1), 0] },
   ferment: { name: 'Way that one bubble has risen', unit: 'm', f: (p, t) => [Math.round(p.air) ? t * 0.32 : 0, 0] },
@@ -151,4 +152,4 @@ export const TRACES = {
   ripple: { name: 'Height of the water at the dipper', unit: 'relative', f: (p, t) => [Math.cos(0.5 * PI * p.freq * t), 0] }
 };
 // Pictures that don't change with time: slow motion and single steps would do nothing.
-export const STILL = ['foodtest', 'plate', 'sortkey', 'landward', 'thick', 'warmth', 'cycle', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
+export const STILL = ['plate', 'sortkey', 'landward', 'thick', 'warmth', 'cycle', 'tubes', 'roottip', 'arm', 'zoom', 'scope', 'twodots', 'shadow', 'magnet', 'refraction', 'lens', 'charge', 'relativity', 'chaos', 'gravity', 'sign', 'formula', 'instruments', 'lamps', 'ratio', 'share', 'octet', 'fmass', 'balancer', 'partners', 'ptable', 'family'];
