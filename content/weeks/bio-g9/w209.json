@@ -1,0 +1,6511 @@
+{
+  "id": "bio-g9-x9",
+  "year": "bio-g9",
+  "week": 209,
+  "title": "Skin and body temperature",
+  "unit": "Skin and health",
+  "code": "X9",
+  "sim": "skin",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "date": null,
+    "note": "AI-drafted; needs a biology teacher's review before publishing."
+  },
+  "version": 2,
+  "covers": [
+    "bio.skin",
+    "bio.body-temperature"
+  ],
+  "prerequisites": [
+    "bio.animal-tissues",
+    "bio.respiration"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "I can name the layers of the skin and the things that lie in it, and say what each is for."
+    },
+    {
+      "id": "o2",
+      "text": "I can explain what the skin does in heat and in cold."
+    },
+    {
+      "id": "o3",
+      "text": "I can explain why drying sweat cools, and why damp heat is dangerous."
+    },
+    {
+      "id": "o4",
+      "text": "I can work with watts, grams of sweat and areas."
+    }
+  ],
+  "hook": {
+    "question": "In January 1774 a doctor in London had a room heated to more than 100 °C, hotter than boiling water. He went in with some friends, a dog in a basket, some eggs and a steak. After a quarter of an hour the eggs were hard, and the steak was cooked. The doctor, his friends and the dog walked out again, hot, but well. How can it be that the same air cooks a steak and not a man?",
+    "reveal": "The steak is dead, and the men were alive. Their skin opened its blood vessels, and millions of tiny glands poured out water. In the dry air this dried at once, and for each gram of it a large amount of heat went away. So they stayed near 37 °C, as long as they could sweat. If the air had been damp, it would have ended badly within minutes. The skin isn't just a wrapping. It is an organ of nearly two square metres with its own heating, its own cooling and a control system in the brain. This week you find out how it works, and when it fails."
+  },
+  "coreIdea": "The **skin** has an **outer layer** of dead cells that keeps germs and water out, an **inner layer** with blood vessels, nerves, hairs, oil and sweat glands, and **fat** below. The **brain** compares the blood with **37 °C**. **Too warm:** the vessels get **wide**, and **sweat** dries and takes heat away. **Too cold:** the vessels get **narrow**, the hairs stand up, and the muscles **shiver**. This is a control loop. Sweat cools only if it can **dry**: in damp heat it can't.",
+  "explanation": [
+    "Outer skin: dead cells that protect. Inner skin: vessels, nerves, hairs, glands. Below: fat.",
+    "The brain measures the blood and holds it at 37 °C: a loop with negative feedback.",
+    "Too warm: vessels wide, sweat. Too cold: vessels narrow, hairs up, shivering.",
+    "Each gram of sweat that dries takes about 2400 J with it.",
+    "Damp air stops sweat from drying, and this is how heat becomes dangerous."
+  ],
+  "keyEquations": [
+    {
+      "tex": "\\text{heat taken away} = \\text{grams of sweat that dry} \\times 2400\\,\\mathrm{J}",
+      "meaning": ""
+    },
+    {
+      "tex": "\\text{heat made} = \\text{heat through the skin} + \\text{heat taken by sweat}",
+      "meaning": "then the body stays at 37 °C"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "claim": "Sweat cools because it is cold.",
+      "whyWrong": "It is as warm as the skin. It cools because it takes heat with it when it dries. That is why wiping it off or wrapping up helps little."
+    },
+    {
+      "id": "m2",
+      "claim": "A warm blanket makes heat.",
+      "whyWrong": "A blanket makes no heat at all. It only slows down the loss of the heat that you make yourself. Around a bottle of ice it keeps the ice cold."
+    },
+    {
+      "id": "m3",
+      "claim": "A fever means that the body can't control its temperature.",
+      "whyWrong": "It is under control, but the goal is set higher. That is why you shiver at first, although you are already warm. Above about 40 °C, or if it lasts, ask a doctor."
+    }
+  ],
+  "chapter": [
+    {
+      "heading": "Two layers and a cushion",
+      "text": "On top lies the **outer skin**, no thicker than paper. At its bottom new cells are made all the time. They move up, fill with a hard protein, and die. So what you see of a person is dead. It rubs off, and after four weeks it is all new. There is also a brown pigment in it that protects from the sun. Below lies the **inner skin**, tough and elastic; leather is made of it. In here are blood vessels, nerves for touch, warmth and pain, the roots of the hairs, and the glands. At the bottom is a layer of **fat**, which keeps warmth in, softens blows and is a store.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          348,
+          178
+        ],
+        "items": [
+          {
+            "swatch": [
+              66,
+              18,
+              218,
+              34
+            ],
+            "color": "#f6e29a"
+          },
+          {
+            "swatch": [
+              66,
+              52,
+              218,
+              66
+            ],
+            "color": "#f9ddd0"
+          },
+          {
+            "swatch": [
+              66,
+              118,
+              218,
+              17
+            ],
+            "color": "#f0c3aa"
+          },
+          {
+            "blob": [
+              [
+                100.0,
+                36.0
+              ],
+              [
+                96.3,
+                41.8
+              ],
+              [
+                86.8,
+                44.9
+              ],
+              [
+                76.0,
+                43.8
+              ],
+              [
+                69.0,
+                39.1
+              ],
+              [
+                69.0,
+                32.9
+              ],
+              [
+                76.0,
+                28.2
+              ],
+              [
+                86.8,
+                27.1
+              ],
+              [
+                96.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                138.0,
+                36.0
+              ],
+              [
+                134.3,
+                41.8
+              ],
+              [
+                124.8,
+                44.9
+              ],
+              [
+                114.0,
+                43.8
+              ],
+              [
+                107.0,
+                39.1
+              ],
+              [
+                107.0,
+                32.9
+              ],
+              [
+                114.0,
+                28.2
+              ],
+              [
+                124.8,
+                27.1
+              ],
+              [
+                134.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                176.0,
+                36.0
+              ],
+              [
+                172.3,
+                41.8
+              ],
+              [
+                162.8,
+                44.9
+              ],
+              [
+                152.0,
+                43.8
+              ],
+              [
+                145.0,
+                39.1
+              ],
+              [
+                145.0,
+                32.9
+              ],
+              [
+                152.0,
+                28.2
+              ],
+              [
+                162.8,
+                27.1
+              ],
+              [
+                172.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                214.0,
+                36.0
+              ],
+              [
+                210.3,
+                41.8
+              ],
+              [
+                200.8,
+                44.9
+              ],
+              [
+                190.0,
+                43.8
+              ],
+              [
+                183.0,
+                39.1
+              ],
+              [
+                183.0,
+                32.9
+              ],
+              [
+                190.0,
+                28.2
+              ],
+              [
+                200.8,
+                27.1
+              ],
+              [
+                210.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                252.0,
+                36.0
+              ],
+              [
+                248.3,
+                41.8
+              ],
+              [
+                238.8,
+                44.9
+              ],
+              [
+                228.0,
+                43.8
+              ],
+              [
+                221.0,
+                39.1
+              ],
+              [
+                221.0,
+                32.9
+              ],
+              [
+                228.0,
+                28.2
+              ],
+              [
+                238.8,
+                27.1
+              ],
+              [
+                248.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                66,
+                118
+              ],
+              [
+                109.6,
+                115
+              ],
+              [
+                153.2,
+                119
+              ],
+              [
+                196.8,
+                115
+              ],
+              [
+                240.4,
+                119
+              ],
+              [
+                284,
+                117
+              ]
+            ],
+            "w": 1.6,
+            "edge": "#b98a6a",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                88,
+                52
+              ],
+              [
+                90,
+                80
+              ],
+              [
+                100,
+                102
+              ],
+              [
+                118,
+                108
+              ],
+              [
+                136,
+                102
+              ],
+              [
+                144,
+                80
+              ],
+              [
+                146,
+                52
+              ]
+            ],
+            "w": 8.7,
+            "edge": "#8a2a38",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                88,
+                52
+              ],
+              [
+                90,
+                80
+              ],
+              [
+                100,
+                102
+              ],
+              [
+                118,
+                108
+              ],
+              [
+                136,
+                102
+              ],
+              [
+                144,
+                80
+              ],
+              [
+                146,
+                52
+              ]
+            ],
+            "w": 6.5,
+            "edge": "#d9545e",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                184,
+                62
+              ],
+              [
+                174,
+                70
+              ],
+              [
+                184,
+                78
+              ],
+              [
+                196,
+                72
+              ],
+              [
+                188,
+                62
+              ],
+              [
+                178,
+                66
+              ],
+              [
+                190,
+                80
+              ],
+              [
+                186,
+                98
+              ],
+              [
+                188,
+                116
+              ],
+              [
+                186,
+                135
+              ]
+            ],
+            "w": 4.4,
+            "edge": "#3f7fb5",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                184,
+                62
+              ],
+              [
+                174,
+                70
+              ],
+              [
+                184,
+                78
+              ],
+              [
+                196,
+                72
+              ],
+              [
+                188,
+                62
+              ],
+              [
+                178,
+                66
+              ],
+              [
+                190,
+                80
+              ],
+              [
+                186,
+                98
+              ],
+              [
+                188,
+                116
+              ],
+              [
+                186,
+                135
+              ]
+            ],
+            "w": 2.2,
+            "edge": "#9fd0ee",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                242,
+                62
+              ],
+              [
+                250,
+                102
+              ],
+              [
+                260,
+                135
+              ],
+              [
+                282,
+                154
+              ]
+            ],
+            "w": 3.6,
+            "edge": "#5f3a22",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                247.0,
+                60.0
+              ],
+              [
+                245.2,
+                65.7
+              ],
+              [
+                241.0,
+                68.0
+              ],
+              [
+                236.8,
+                65.7
+              ],
+              [
+                235.0,
+                60.0
+              ],
+              [
+                236.8,
+                54.3
+              ],
+              [
+                241.0,
+                52.0
+              ],
+              [
+                245.2,
+                54.3
+              ]
+            ],
+            "w": 1.5,
+            "color": "#c98a6a",
+            "edge": "#7c4a30"
+          },
+          {
+            "blob": [
+              [
+                250,
+                110
+              ],
+              [
+                262,
+                114
+              ],
+              [
+                266,
+                102
+              ],
+              [
+                254,
+                94
+              ]
+            ],
+            "w": 1.4,
+            "color": "#f0cf7a",
+            "edge": "#9c7c1c"
+          },
+          {
+            "blob": [
+              [
+                244,
+                68
+              ],
+              [
+                266,
+                84
+              ],
+              [
+                280,
+                108
+              ]
+            ],
+            "w": 3,
+            "edge": "#d99a90",
+            "open": true
+          },
+          {
+            "line": [
+              [
+                90,
+                126
+              ],
+              [
+                56,
+                142
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "outer skin",
+            "at": [
+              34,
+              152
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                104,
+                104
+              ],
+              [
+                104,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "blood vessel",
+            "at": [
+              118,
+              160
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                189,
+                90
+              ],
+              [
+                198,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "sweat gland",
+            "at": [
+              204,
+              160
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                276,
+                150
+              ],
+              [
+                290,
+                158
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "hair",
+            "at": [
+              306,
+              166
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                262,
+                104
+              ],
+              [
+                290,
+                124
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "oil gland",
+            "at": [
+              318,
+              130
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                276,
+                98
+              ],
+              [
+                292,
+                92
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "muscle",
+            "at": [
+              318,
+              94
+            ],
+            "c": 1
+          },
+          {
+            "text": "inner",
+            "at": [
+              32,
+              92
+            ]
+          },
+          {
+            "text": "skin",
+            "at": [
+              32,
+              76
+            ]
+          },
+          {
+            "text": "fat",
+            "at": [
+              40,
+              34
+            ]
+          }
+        ],
+        "alt": "A piece of skin cut from the side. On top the thin outer skin, below it the thick inner skin with a blood vessel, a sweat gland, and a hair with its oil gland and its little muscle, and at the bottom the fat.",
+        "w": 368,
+        "h": 198
+      }
+    },
+    {
+      "heading": "Hairs, nails and glands",
+      "text": "**Hairs** and **nails** are made of the same hard protein as the outer skin, and grow from living roots. That is why cutting them doesn't hurt. Each hair has a tiny muscle that can pull it upright. In a cold cat the fur gets thicker in this way. We only get goose bumps. Beside each hair sits an **oil gland** that keeps hair and skin soft. Three million **sweat glands**, coiled tubes, give out water with a little salt. And in mammals there is one more kind of skin gland, from which they have their name: the **mammary glands**, which make milk."
+    },
+    {
+      "heading": "The brain keeps watch",
+      "text": "Deep in the brain there is a place that measures how warm the blood is. Nerves from the skin tell it what it is like outside. If the blood gets **warmer** than 37 °C, orders go out: open the vessels of the skin, sweat! If it gets **colder**: close the vessels, shiver! When 37 °C is reached, the orders stop. Such a loop, in which each change calls up what undoes it, is called **negative feedback**. An air conditioner works in the same way. Why just 37 °C? There our enzymes are fast, and still safe from losing their shape. In a **fever** the brain sets the goal higher for some days, because many germs don't like that.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          348,
+          174
+        ],
+        "items": [
+          {
+            "box": [
+              112,
+              66,
+              124,
+              42
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "brain: is it 37 °C?",
+            "at": [
+              174,
+              88
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              6,
+              128,
+              118,
+              36
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "too warm",
+            "at": [
+              65,
+              146
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              224,
+              128,
+              118,
+              36
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "too cold",
+            "at": [
+              283,
+              146
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              6,
+              8,
+              118,
+              40
+            ],
+            "c": 2,
+            "fill": false
+          },
+          {
+            "text": "sweat, wide",
+            "at": [
+              65,
+              36
+            ],
+            "c": 2
+          },
+          {
+            "text": "vessels",
+            "at": [
+              65,
+              19
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              224,
+              8,
+              118,
+              40
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "text": "shiver, narrow",
+            "at": [
+              283,
+              36
+            ],
+            "c": 1
+          },
+          {
+            "text": "vessels",
+            "at": [
+              283,
+              19
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                118,
+                126
+              ],
+              [
+                138,
+                110
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "arrow": [
+              [
+                138,
+                64
+              ],
+              [
+                118,
+                50
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "arrow": [
+              [
+                230,
+                126
+              ],
+              [
+                210,
+                110
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "arrow": [
+              [
+                210,
+                64
+              ],
+              [
+                230,
+                50
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "blob": [
+              [
+                4,
+                28
+              ],
+              [
+                -4,
+                60
+              ],
+              [
+                -4,
+                110
+              ],
+              [
+                4,
+                146
+              ]
+            ],
+            "w": 2.4,
+            "edge": "#7d8797",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                344,
+                28
+              ],
+              [
+                352,
+                60
+              ],
+              [
+                352,
+                110
+              ],
+              [
+                344,
+                146
+              ]
+            ],
+            "w": 2.4,
+            "edge": "#7d8797",
+            "open": true
+          }
+        ],
+        "alt": "A control loop. The brain compares the blood with 37 degrees. Too warm: sweat and wide vessels. Too cold: shivering and narrow vessels. Both bring the temperature back, and the brain measures again.",
+        "w": 368,
+        "h": 194
+      }
+    },
+    {
+      "heading": "Cooling with water",
+      "text": "Water needs heat to dry, about 2400 joules for each gram. It takes this from the skin. That is the whole secret of **sweat**. It isn't cold when it comes out, it is as warm as you are. In air below about 30 °C a person who sits still hardly needs it: opening the vessels is enough. But if the air is warmer than the skin, heat comes **in** from outside, and sweat is the only way left. When you run, it can be a litre an hour. This has to be drunk again, with a little salt. A pinch of salt and some sugar in lemon water does very well.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 45,
+          "label": "temperature of the air, °C",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 1200,
+          "label": "sweat, g in an hour",
+          "step": 300
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                28.6,
+                0
+              ],
+              [
+                45,
+                344
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                16.1,
+                0
+              ],
+              [
+                45,
+                606
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                186
+              ],
+              [
+                45,
+                1131
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "sitting",
+            "at": [
+              39,
+              120
+            ],
+            "c": 1
+          },
+          {
+            "text": "walking",
+            "at": [
+              31,
+              420
+            ],
+            "c": 3
+          },
+          {
+            "text": "running",
+            "at": [
+              22,
+              800
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Sweat in an hour against the temperature of the air, for somebody who sits, walks or runs. Sitting: nothing up to 29 degrees, 344 grams at 45. Walking: from 16 degrees on, 606 at 45. Running: 186 grams even at 0 degrees, and 1131 at 45.",
+        "w": 340,
+        "h": 220
+      }
+    },
+    {
+      "heading": "When it goes wrong",
+      "text": "In damp air sweat can't dry. It only runs off and cools nothing. So 35 °C in humid Chennai is harder to bear than 42 °C in dry Jaisalmer. If somebody works there in the sun, the body gets warmer and warmer: first cramps, headache, dizziness, and then the skin may get dry and hot, and the mind confused. This is **heat stroke**, and it can kill. Bring the person into the shade, take off heavy clothes, pour water over the skin, **fan**, and call 112. In the cold it is the other way round: who gets wet and sits in the wind loses heat faster than shivering can make it.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          348,
+          182
+        ],
+        "items": [
+          {
+            "swatch": [
+              6,
+              30,
+              156,
+              34
+            ],
+            "color": "#f6e29a"
+          },
+          {
+            "swatch": [
+              6,
+              64,
+              156,
+              66
+            ],
+            "color": "#f9ddd0"
+          },
+          {
+            "swatch": [
+              6,
+              130,
+              156,
+              17
+            ],
+            "color": "#f0c3aa"
+          },
+          {
+            "blob": [
+              [
+                40.0,
+                48.0
+              ],
+              [
+                36.3,
+                53.8
+              ],
+              [
+                26.8,
+                56.9
+              ],
+              [
+                16.0,
+                55.8
+              ],
+              [
+                9.0,
+                51.1
+              ],
+              [
+                9.0,
+                44.9
+              ],
+              [
+                16.0,
+                40.2
+              ],
+              [
+                26.8,
+                39.1
+              ],
+              [
+                36.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                78.0,
+                48.0
+              ],
+              [
+                74.3,
+                53.8
+              ],
+              [
+                64.8,
+                56.9
+              ],
+              [
+                54.0,
+                55.8
+              ],
+              [
+                47.0,
+                51.1
+              ],
+              [
+                47.0,
+                44.9
+              ],
+              [
+                54.0,
+                40.2
+              ],
+              [
+                64.8,
+                39.1
+              ],
+              [
+                74.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                116.0,
+                48.0
+              ],
+              [
+                112.3,
+                53.8
+              ],
+              [
+                102.8,
+                56.9
+              ],
+              [
+                92.0,
+                55.8
+              ],
+              [
+                85.0,
+                51.1
+              ],
+              [
+                85.0,
+                44.9
+              ],
+              [
+                92.0,
+                40.2
+              ],
+              [
+                102.8,
+                39.1
+              ],
+              [
+                112.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                154.0,
+                48.0
+              ],
+              [
+                150.3,
+                53.8
+              ],
+              [
+                140.8,
+                56.9
+              ],
+              [
+                130.0,
+                55.8
+              ],
+              [
+                123.0,
+                51.1
+              ],
+              [
+                123.0,
+                44.9
+              ],
+              [
+                130.0,
+                40.2
+              ],
+              [
+                140.8,
+                39.1
+              ],
+              [
+                150.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                6,
+                130
+              ],
+              [
+                37.2,
+                127
+              ],
+              [
+                68.4,
+                131
+              ],
+              [
+                99.6,
+                127
+              ],
+              [
+                130.8,
+                131
+              ],
+              [
+                162,
+                129
+              ]
+            ],
+            "w": 1.6,
+            "edge": "#b98a6a",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                28,
+                64
+              ],
+              [
+                30,
+                92
+              ],
+              [
+                40,
+                114
+              ],
+              [
+                58,
+                120
+              ],
+              [
+                76,
+                114
+              ],
+              [
+                84,
+                92
+              ],
+              [
+                86,
+                64
+              ]
+            ],
+            "w": 12.2,
+            "edge": "#8a2a38",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                28,
+                64
+              ],
+              [
+                30,
+                92
+              ],
+              [
+                40,
+                114
+              ],
+              [
+                58,
+                120
+              ],
+              [
+                76,
+                114
+              ],
+              [
+                84,
+                92
+              ],
+              [
+                86,
+                64
+              ]
+            ],
+            "w": 10,
+            "edge": "#d9545e",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                124,
+                74
+              ],
+              [
+                114,
+                82
+              ],
+              [
+                124,
+                90
+              ],
+              [
+                136,
+                84
+              ],
+              [
+                128,
+                74
+              ],
+              [
+                118,
+                78
+              ],
+              [
+                130,
+                92
+              ],
+              [
+                126,
+                110
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                126,
+                147
+              ]
+            ],
+            "w": 4.4,
+            "edge": "#3f7fb5",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                124,
+                74
+              ],
+              [
+                114,
+                82
+              ],
+              [
+                124,
+                90
+              ],
+              [
+                136,
+                84
+              ],
+              [
+                128,
+                74
+              ],
+              [
+                118,
+                78
+              ],
+              [
+                130,
+                92
+              ],
+              [
+                126,
+                110
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                126,
+                147
+              ]
+            ],
+            "w": 2.2,
+            "edge": "#9fd0ee",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                182,
+                74
+              ],
+              [
+                190,
+                114
+              ],
+              [
+                200,
+                147
+              ],
+              [
+                222,
+                166
+              ]
+            ],
+            "w": 3.6,
+            "edge": "#5f3a22",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                187.0,
+                72.0
+              ],
+              [
+                185.2,
+                77.7
+              ],
+              [
+                181.0,
+                80.0
+              ],
+              [
+                176.8,
+                77.7
+              ],
+              [
+                175.0,
+                72.0
+              ],
+              [
+                176.8,
+                66.3
+              ],
+              [
+                181.0,
+                64.0
+              ],
+              [
+                185.2,
+                66.3
+              ]
+            ],
+            "w": 1.5,
+            "color": "#c98a6a",
+            "edge": "#7c4a30"
+          },
+          {
+            "blob": [
+              [
+                190,
+                122
+              ],
+              [
+                202,
+                126
+              ],
+              [
+                206,
+                114
+              ],
+              [
+                194,
+                106
+              ]
+            ],
+            "w": 1.4,
+            "color": "#f0cf7a",
+            "edge": "#9c7c1c"
+          },
+          {
+            "blob": [
+              [
+                184,
+                80
+              ],
+              [
+                206,
+                96
+              ],
+              [
+                220,
+                120
+              ]
+            ],
+            "w": 3,
+            "edge": "#d99a90",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                121.4,
+                152.0
+              ],
+              [
+                120.1,
+                155.3
+              ],
+              [
+                117.2,
+                156.1
+              ],
+              [
+                114.9,
+                153.8
+              ],
+              [
+                114.9,
+                150.2
+              ],
+              [
+                117.2,
+                147.9
+              ],
+              [
+                120.1,
+                148.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "blob": [
+              [
+                130.4,
+                154.0
+              ],
+              [
+                129.1,
+                157.3
+              ],
+              [
+                126.2,
+                158.1
+              ],
+              [
+                123.9,
+                155.8
+              ],
+              [
+                123.9,
+                152.2
+              ],
+              [
+                126.2,
+                149.9
+              ],
+              [
+                129.1,
+                150.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "blob": [
+              [
+                139.4,
+                151.0
+              ],
+              [
+                138.1,
+                154.3
+              ],
+              [
+                135.2,
+                155.1
+              ],
+              [
+                132.9,
+                152.8
+              ],
+              [
+                132.9,
+                149.2
+              ],
+              [
+                135.2,
+                146.9
+              ],
+              [
+                138.1,
+                147.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "blob": [
+              [
+                113.4,
+                150.0
+              ],
+              [
+                112.1,
+                153.3
+              ],
+              [
+                109.2,
+                154.1
+              ],
+              [
+                106.9,
+                151.8
+              ],
+              [
+                106.9,
+                148.2
+              ],
+              [
+                109.2,
+                145.9
+              ],
+              [
+                112.1,
+                146.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "swatch": [
+              186,
+              30,
+              156,
+              34
+            ],
+            "color": "#f6e29a"
+          },
+          {
+            "swatch": [
+              186,
+              64,
+              156,
+              66
+            ],
+            "color": "#f9ddd0"
+          },
+          {
+            "swatch": [
+              186,
+              130,
+              156,
+              17
+            ],
+            "color": "#f0c3aa"
+          },
+          {
+            "blob": [
+              [
+                220.0,
+                48.0
+              ],
+              [
+                216.3,
+                53.8
+              ],
+              [
+                206.8,
+                56.9
+              ],
+              [
+                196.0,
+                55.8
+              ],
+              [
+                189.0,
+                51.1
+              ],
+              [
+                189.0,
+                44.9
+              ],
+              [
+                196.0,
+                40.2
+              ],
+              [
+                206.8,
+                39.1
+              ],
+              [
+                216.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                258.0,
+                48.0
+              ],
+              [
+                254.3,
+                53.8
+              ],
+              [
+                244.8,
+                56.9
+              ],
+              [
+                234.0,
+                55.8
+              ],
+              [
+                227.0,
+                51.1
+              ],
+              [
+                227.0,
+                44.9
+              ],
+              [
+                234.0,
+                40.2
+              ],
+              [
+                244.8,
+                39.1
+              ],
+              [
+                254.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                296.0,
+                48.0
+              ],
+              [
+                292.3,
+                53.8
+              ],
+              [
+                282.8,
+                56.9
+              ],
+              [
+                272.0,
+                55.8
+              ],
+              [
+                265.0,
+                51.1
+              ],
+              [
+                265.0,
+                44.9
+              ],
+              [
+                272.0,
+                40.2
+              ],
+              [
+                282.8,
+                39.1
+              ],
+              [
+                292.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                334.0,
+                48.0
+              ],
+              [
+                330.3,
+                53.8
+              ],
+              [
+                320.8,
+                56.9
+              ],
+              [
+                310.0,
+                55.8
+              ],
+              [
+                303.0,
+                51.1
+              ],
+              [
+                303.0,
+                44.9
+              ],
+              [
+                310.0,
+                40.2
+              ],
+              [
+                320.8,
+                39.1
+              ],
+              [
+                330.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                186,
+                130
+              ],
+              [
+                217.2,
+                127
+              ],
+              [
+                248.4,
+                131
+              ],
+              [
+                279.6,
+                127
+              ],
+              [
+                310.8,
+                131
+              ],
+              [
+                342,
+                129
+              ]
+            ],
+            "w": 1.6,
+            "edge": "#b98a6a",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                208,
+                64
+              ],
+              [
+                210,
+                92
+              ],
+              [
+                220,
+                114
+              ],
+              [
+                238,
+                120
+              ],
+              [
+                256,
+                114
+              ],
+              [
+                264,
+                92
+              ],
+              [
+                266,
+                64
+              ]
+            ],
+            "w": 5.2,
+            "edge": "#8a2a38",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                208,
+                64
+              ],
+              [
+                210,
+                92
+              ],
+              [
+                220,
+                114
+              ],
+              [
+                238,
+                120
+              ],
+              [
+                256,
+                114
+              ],
+              [
+                264,
+                92
+              ],
+              [
+                266,
+                64
+              ]
+            ],
+            "w": 3,
+            "edge": "#d9545e",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                304,
+                74
+              ],
+              [
+                294,
+                82
+              ],
+              [
+                304,
+                90
+              ],
+              [
+                316,
+                84
+              ],
+              [
+                308,
+                74
+              ],
+              [
+                298,
+                78
+              ],
+              [
+                310,
+                92
+              ],
+              [
+                306,
+                110
+              ],
+              [
+                308,
+                128
+              ],
+              [
+                306,
+                147
+              ]
+            ],
+            "w": 4.4,
+            "edge": "#3f7fb5",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                304,
+                74
+              ],
+              [
+                294,
+                82
+              ],
+              [
+                304,
+                90
+              ],
+              [
+                316,
+                84
+              ],
+              [
+                308,
+                74
+              ],
+              [
+                298,
+                78
+              ],
+              [
+                310,
+                92
+              ],
+              [
+                306,
+                110
+              ],
+              [
+                308,
+                128
+              ],
+              [
+                306,
+                147
+              ]
+            ],
+            "w": 2.2,
+            "edge": "#9fd0ee",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                362,
+                74
+              ],
+              [
+                368,
+                114
+              ],
+              [
+                372,
+                147
+              ],
+              [
+                368,
+                182
+              ]
+            ],
+            "w": 3.6,
+            "edge": "#5f3a22",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                367.0,
+                72.0
+              ],
+              [
+                365.2,
+                77.7
+              ],
+              [
+                361.0,
+                80.0
+              ],
+              [
+                356.8,
+                77.7
+              ],
+              [
+                355.0,
+                72.0
+              ],
+              [
+                356.8,
+                66.3
+              ],
+              [
+                361.0,
+                64.0
+              ],
+              [
+                365.2,
+                66.3
+              ]
+            ],
+            "w": 1.5,
+            "color": "#c98a6a",
+            "edge": "#7c4a30"
+          },
+          {
+            "blob": [
+              [
+                370,
+                122
+              ],
+              [
+                382,
+                126
+              ],
+              [
+                386,
+                114
+              ],
+              [
+                374,
+                106
+              ]
+            ],
+            "w": 1.4,
+            "color": "#f0cf7a",
+            "edge": "#9c7c1c"
+          },
+          {
+            "blob": [
+              [
+                364,
+                80
+              ],
+              [
+                386,
+                96
+              ],
+              [
+                400,
+                120
+              ]
+            ],
+            "w": 5,
+            "edge": "#b5414c",
+            "open": true
+          },
+          {
+            "text": "hot",
+            "at": [
+              84,
+              172
+            ],
+            "c": 2
+          },
+          {
+            "text": "cold",
+            "at": [
+              264,
+              172
+            ],
+            "c": 1
+          },
+          {
+            "text": "vessel wide, sweat",
+            "at": [
+              84,
+              12
+            ]
+          },
+          {
+            "text": "vessel narrow",
+            "at": [
+              264,
+              12
+            ]
+          }
+        ],
+        "alt": "The same piece of skin twice. In the heat the blood vessel is wide and sweat comes out. In the cold the vessel is narrow and nothing comes out.",
+        "w": 368,
+        "h": 202
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "How much sweat for a run?",
+      "situation": "Ishaan runs at 30 °C and makes 600 W of heat. Through the skin 56 W get out. The rest must go with sweat, and a gram takes 2400 J with it. How much does he sweat in an hour?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "First: what is left for the sweat? Then joules in an hour, and then grams."
+        },
+        {
+          "kind": "solve",
+          "text": "$600 - 56 = 544$ W, so 544 J each second."
+        },
+        {
+          "kind": "solve",
+          "text": "In an hour: $544 \\times 3600 \\approx 1\\,958\\,000$ J."
+        },
+        {
+          "kind": "solve",
+          "text": "$1\\,958\\,000 \\div 2400 \\approx 816$ g."
+        },
+        {
+          "kind": "check",
+          "text": "About 0.8 L. On the graph you find the same at 30 °C on the line for running. That is four glasses to drink, for each hour."
+        }
+      ],
+      "answer": "about 816 g, or 0.8 L an hour",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 45,
+          "label": "temperature of the air, °C",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 1200,
+          "label": "sweat, g in an hour",
+          "step": 300
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                28.6,
+                0
+              ],
+              [
+                45,
+                344
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                16.1,
+                0
+              ],
+              [
+                45,
+                606
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                186
+              ],
+              [
+                45,
+                1131
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "sitting",
+            "at": [
+              39,
+              120
+            ],
+            "c": 1
+          },
+          {
+            "text": "walking",
+            "at": [
+              31,
+              420
+            ],
+            "c": 3
+          },
+          {
+            "text": "running",
+            "at": [
+              22,
+              800
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Sweat in an hour against the temperature of the air, for somebody who sits, walks or runs. Sitting: nothing up to 29 degrees, 344 grams at 45. Walking: from 16 degrees on, 606 at 45. Running: 186 grams even at 0 degrees, and 1131 at 45.",
+        "w": 340,
+        "h": 220
+      },
+      "yourTurn": {
+        "after": 1,
+        "problem": {
+          "id": "bio-g9-x9-y1",
+          "type": "numeric",
+          "difficulty": 1,
+          "topic": "bio.body-temperature",
+          "outcome": "o4",
+          "prompt": "Fatima sits at 40 °C. Her sweat has to take away 160 J each second. How many grams of sweat must dry in an hour?",
+          "answer": {
+            "value": 240,
+            "unit": "g",
+            "tolerance": 0.02
+          },
+          "check": "160*3600/2400",
+          "hints": [
+            "How many joules are that in an hour?",
+            "$160 \\times 3600 = 576\\,000$ J.",
+            "A gram takes 2400 J.",
+            "$576\\,000 \\div 2400$."
+          ],
+          "solution": "$576\\,000 \\div 2400 = 240$ g."
+        }
+      }
+    },
+    {
+      "title": "Why a small child cools faster",
+      "situation": "Model a child as a cube with an edge of 20 cm, and an adult as one of 40 cm. Work out surface and volume of both, and the surface for each litre. Who loses heat faster?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Surface = 6 × edge², volume = edge³. Then divide."
+        },
+        {
+          "kind": "solve",
+          "text": "Child: $6 \\times 400 = 2400$ cm², and $8000$ cm³ = 8 L. That is 300 cm² for each litre."
+        },
+        {
+          "kind": "solve",
+          "text": "Adult: $6 \\times 1600 = 9600$ cm², and $64\\,000$ cm³ = 64 L. That is 150 cm² for each litre."
+        },
+        {
+          "kind": "check",
+          "text": "The child has twice as much surface for each litre. So it cools faster in the cold, and heats up faster in a closed car in the sun. Never leave a child in one."
+        }
+      ],
+      "answer": "the child: 300 against 150 cm² for each litre"
+    },
+    {
+      "title": "Damp or dry?",
+      "situation": "In Jaisalmer it is 42 °C and dry, and at most 430 W can go off with sweat. In Chennai it is 35 °C and very damp, and at most 60 W can. A woman walks and makes 250 W. Through her skin come in 110 W in Jaisalmer and 14 W in Chennai. Where can she keep 37 °C?",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Add what has to go: heat made plus heat that comes in. Compare this with the most that sweat can do."
+        },
+        {
+          "kind": "solve",
+          "text": "Jaisalmer: $250 + 110 = 360$ W have to go. Possible are 430 W. It works."
+        },
+        {
+          "kind": "solve",
+          "text": "Chennai: $250 + 14 = 264$ W have to go. Possible are 60 W. 204 W stay in her body."
+        },
+        {
+          "kind": "check",
+          "text": "So she gets warmer by about 3.5 °C an hour in the cooler town. Weather reports that give only the temperature leave out half of the danger."
+        }
+      ],
+      "answer": "only in Jaisalmer; in the damp heat of Chennai she must rest and cool down"
+    },
+    {
+      "title": "The cut that doesn't hurt",
+      "situation": "Cutting hair doesn't hurt, but pulling one out does. A burn that reaches only the outer skin heals without a scar, and a deep one doesn't. Explain both with the layers of the skin.",
+      "steps": [
+        {
+          "kind": "plan",
+          "text": "Ask each time: which layer is hit, and what is in it?"
+        },
+        {
+          "kind": "solve",
+          "text": "The hair above the skin is dead protein without nerves. Its root lies in the inner skin, among nerves."
+        },
+        {
+          "kind": "solve",
+          "text": "New outer skin grows from its lowest cells. If these are still there, it heals as before."
+        },
+        {
+          "kind": "solve",
+          "text": "If the inner skin is destroyed too, scar tissue fills the gap, without hairs or glands."
+        },
+        {
+          "kind": "check",
+          "text": "So it fits that a scar on the head stays bald and can't sweat."
+        }
+      ],
+      "answer": "nerves and roots lie in the inner skin; only the outer skin renews itself fully",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          348,
+          178
+        ],
+        "items": [
+          {
+            "swatch": [
+              66,
+              18,
+              218,
+              34
+            ],
+            "color": "#f6e29a"
+          },
+          {
+            "swatch": [
+              66,
+              52,
+              218,
+              66
+            ],
+            "color": "#f9ddd0"
+          },
+          {
+            "swatch": [
+              66,
+              118,
+              218,
+              17
+            ],
+            "color": "#f0c3aa"
+          },
+          {
+            "blob": [
+              [
+                100.0,
+                36.0
+              ],
+              [
+                96.3,
+                41.8
+              ],
+              [
+                86.8,
+                44.9
+              ],
+              [
+                76.0,
+                43.8
+              ],
+              [
+                69.0,
+                39.1
+              ],
+              [
+                69.0,
+                32.9
+              ],
+              [
+                76.0,
+                28.2
+              ],
+              [
+                86.8,
+                27.1
+              ],
+              [
+                96.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                138.0,
+                36.0
+              ],
+              [
+                134.3,
+                41.8
+              ],
+              [
+                124.8,
+                44.9
+              ],
+              [
+                114.0,
+                43.8
+              ],
+              [
+                107.0,
+                39.1
+              ],
+              [
+                107.0,
+                32.9
+              ],
+              [
+                114.0,
+                28.2
+              ],
+              [
+                124.8,
+                27.1
+              ],
+              [
+                134.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                176.0,
+                36.0
+              ],
+              [
+                172.3,
+                41.8
+              ],
+              [
+                162.8,
+                44.9
+              ],
+              [
+                152.0,
+                43.8
+              ],
+              [
+                145.0,
+                39.1
+              ],
+              [
+                145.0,
+                32.9
+              ],
+              [
+                152.0,
+                28.2
+              ],
+              [
+                162.8,
+                27.1
+              ],
+              [
+                172.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                214.0,
+                36.0
+              ],
+              [
+                210.3,
+                41.8
+              ],
+              [
+                200.8,
+                44.9
+              ],
+              [
+                190.0,
+                43.8
+              ],
+              [
+                183.0,
+                39.1
+              ],
+              [
+                183.0,
+                32.9
+              ],
+              [
+                190.0,
+                28.2
+              ],
+              [
+                200.8,
+                27.1
+              ],
+              [
+                210.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                252.0,
+                36.0
+              ],
+              [
+                248.3,
+                41.8
+              ],
+              [
+                238.8,
+                44.9
+              ],
+              [
+                228.0,
+                43.8
+              ],
+              [
+                221.0,
+                39.1
+              ],
+              [
+                221.0,
+                32.9
+              ],
+              [
+                228.0,
+                28.2
+              ],
+              [
+                238.8,
+                27.1
+              ],
+              [
+                248.3,
+                30.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                66,
+                118
+              ],
+              [
+                109.6,
+                115
+              ],
+              [
+                153.2,
+                119
+              ],
+              [
+                196.8,
+                115
+              ],
+              [
+                240.4,
+                119
+              ],
+              [
+                284,
+                117
+              ]
+            ],
+            "w": 1.6,
+            "edge": "#b98a6a",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                88,
+                52
+              ],
+              [
+                90,
+                80
+              ],
+              [
+                100,
+                102
+              ],
+              [
+                118,
+                108
+              ],
+              [
+                136,
+                102
+              ],
+              [
+                144,
+                80
+              ],
+              [
+                146,
+                52
+              ]
+            ],
+            "w": 8.7,
+            "edge": "#8a2a38",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                88,
+                52
+              ],
+              [
+                90,
+                80
+              ],
+              [
+                100,
+                102
+              ],
+              [
+                118,
+                108
+              ],
+              [
+                136,
+                102
+              ],
+              [
+                144,
+                80
+              ],
+              [
+                146,
+                52
+              ]
+            ],
+            "w": 6.5,
+            "edge": "#d9545e",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                184,
+                62
+              ],
+              [
+                174,
+                70
+              ],
+              [
+                184,
+                78
+              ],
+              [
+                196,
+                72
+              ],
+              [
+                188,
+                62
+              ],
+              [
+                178,
+                66
+              ],
+              [
+                190,
+                80
+              ],
+              [
+                186,
+                98
+              ],
+              [
+                188,
+                116
+              ],
+              [
+                186,
+                135
+              ]
+            ],
+            "w": 4.4,
+            "edge": "#3f7fb5",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                184,
+                62
+              ],
+              [
+                174,
+                70
+              ],
+              [
+                184,
+                78
+              ],
+              [
+                196,
+                72
+              ],
+              [
+                188,
+                62
+              ],
+              [
+                178,
+                66
+              ],
+              [
+                190,
+                80
+              ],
+              [
+                186,
+                98
+              ],
+              [
+                188,
+                116
+              ],
+              [
+                186,
+                135
+              ]
+            ],
+            "w": 2.2,
+            "edge": "#9fd0ee",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                242,
+                62
+              ],
+              [
+                250,
+                102
+              ],
+              [
+                260,
+                135
+              ],
+              [
+                282,
+                154
+              ]
+            ],
+            "w": 3.6,
+            "edge": "#5f3a22",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                247.0,
+                60.0
+              ],
+              [
+                245.2,
+                65.7
+              ],
+              [
+                241.0,
+                68.0
+              ],
+              [
+                236.8,
+                65.7
+              ],
+              [
+                235.0,
+                60.0
+              ],
+              [
+                236.8,
+                54.3
+              ],
+              [
+                241.0,
+                52.0
+              ],
+              [
+                245.2,
+                54.3
+              ]
+            ],
+            "w": 1.5,
+            "color": "#c98a6a",
+            "edge": "#7c4a30"
+          },
+          {
+            "blob": [
+              [
+                250,
+                110
+              ],
+              [
+                262,
+                114
+              ],
+              [
+                266,
+                102
+              ],
+              [
+                254,
+                94
+              ]
+            ],
+            "w": 1.4,
+            "color": "#f0cf7a",
+            "edge": "#9c7c1c"
+          },
+          {
+            "blob": [
+              [
+                244,
+                68
+              ],
+              [
+                266,
+                84
+              ],
+              [
+                280,
+                108
+              ]
+            ],
+            "w": 3,
+            "edge": "#d99a90",
+            "open": true
+          },
+          {
+            "line": [
+              [
+                90,
+                126
+              ],
+              [
+                56,
+                142
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "outer skin",
+            "at": [
+              34,
+              152
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                104,
+                104
+              ],
+              [
+                104,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "blood vessel",
+            "at": [
+              118,
+              160
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                189,
+                90
+              ],
+              [
+                198,
+                148
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "sweat gland",
+            "at": [
+              204,
+              160
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                276,
+                150
+              ],
+              [
+                290,
+                158
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "hair",
+            "at": [
+              306,
+              166
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                262,
+                104
+              ],
+              [
+                290,
+                124
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "oil gland",
+            "at": [
+              318,
+              130
+            ],
+            "c": 1
+          },
+          {
+            "line": [
+              [
+                276,
+                98
+              ],
+              [
+                292,
+                92
+              ]
+            ],
+            "c": 4,
+            "w": 1.2
+          },
+          {
+            "text": "muscle",
+            "at": [
+              318,
+              94
+            ],
+            "c": 1
+          },
+          {
+            "text": "inner",
+            "at": [
+              32,
+              92
+            ]
+          },
+          {
+            "text": "skin",
+            "at": [
+              32,
+              76
+            ]
+          },
+          {
+            "text": "fat",
+            "at": [
+              40,
+              34
+            ]
+          }
+        ],
+        "alt": "A piece of skin cut from the side. On top the thin outer skin, below it the thick inner skin with a blood vessel, a sweat gland, and a hair with its oil gland and its little muscle, and at the bottom the fat.",
+        "w": 368,
+        "h": 198
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "bio-g9-x9-p1",
+      "type": "label",
+      "difficulty": 1,
+      "topic": "bio.skin",
+      "outcome": "o1",
+      "prompt": "Skin, cut from the side. Name the five parts.",
+      "ask": "choose",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          330,
+          170
+        ],
+        "items": [
+          {
+            "swatch": [
+              56,
+              10,
+              218,
+              34
+            ],
+            "color": "#f6e29a"
+          },
+          {
+            "swatch": [
+              56,
+              44,
+              218,
+              66
+            ],
+            "color": "#f9ddd0"
+          },
+          {
+            "swatch": [
+              56,
+              110,
+              218,
+              17
+            ],
+            "color": "#f0c3aa"
+          },
+          {
+            "blob": [
+              [
+                90.0,
+                28.0
+              ],
+              [
+                86.3,
+                33.8
+              ],
+              [
+                76.8,
+                36.9
+              ],
+              [
+                66.0,
+                35.8
+              ],
+              [
+                59.0,
+                31.1
+              ],
+              [
+                59.0,
+                24.9
+              ],
+              [
+                66.0,
+                20.2
+              ],
+              [
+                76.8,
+                19.1
+              ],
+              [
+                86.3,
+                22.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                128.0,
+                28.0
+              ],
+              [
+                124.3,
+                33.8
+              ],
+              [
+                114.8,
+                36.9
+              ],
+              [
+                104.0,
+                35.8
+              ],
+              [
+                97.0,
+                31.1
+              ],
+              [
+                97.0,
+                24.9
+              ],
+              [
+                104.0,
+                20.2
+              ],
+              [
+                114.8,
+                19.1
+              ],
+              [
+                124.3,
+                22.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                166.0,
+                28.0
+              ],
+              [
+                162.3,
+                33.8
+              ],
+              [
+                152.8,
+                36.9
+              ],
+              [
+                142.0,
+                35.8
+              ],
+              [
+                135.0,
+                31.1
+              ],
+              [
+                135.0,
+                24.9
+              ],
+              [
+                142.0,
+                20.2
+              ],
+              [
+                152.8,
+                19.1
+              ],
+              [
+                162.3,
+                22.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                204.0,
+                28.0
+              ],
+              [
+                200.3,
+                33.8
+              ],
+              [
+                190.8,
+                36.9
+              ],
+              [
+                180.0,
+                35.8
+              ],
+              [
+                173.0,
+                31.1
+              ],
+              [
+                173.0,
+                24.9
+              ],
+              [
+                180.0,
+                20.2
+              ],
+              [
+                190.8,
+                19.1
+              ],
+              [
+                200.3,
+                22.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                242.0,
+                28.0
+              ],
+              [
+                238.3,
+                33.8
+              ],
+              [
+                228.8,
+                36.9
+              ],
+              [
+                218.0,
+                35.8
+              ],
+              [
+                211.0,
+                31.1
+              ],
+              [
+                211.0,
+                24.9
+              ],
+              [
+                218.0,
+                20.2
+              ],
+              [
+                228.8,
+                19.1
+              ],
+              [
+                238.3,
+                22.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                56,
+                110
+              ],
+              [
+                99.6,
+                107
+              ],
+              [
+                143.2,
+                111
+              ],
+              [
+                186.8,
+                107
+              ],
+              [
+                230.4,
+                111
+              ],
+              [
+                274,
+                109
+              ]
+            ],
+            "w": 1.6,
+            "edge": "#b98a6a",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                78,
+                44
+              ],
+              [
+                80,
+                72
+              ],
+              [
+                90,
+                94
+              ],
+              [
+                108,
+                100
+              ],
+              [
+                126,
+                94
+              ],
+              [
+                134,
+                72
+              ],
+              [
+                136,
+                44
+              ]
+            ],
+            "w": 8.7,
+            "edge": "#8a2a38",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                78,
+                44
+              ],
+              [
+                80,
+                72
+              ],
+              [
+                90,
+                94
+              ],
+              [
+                108,
+                100
+              ],
+              [
+                126,
+                94
+              ],
+              [
+                134,
+                72
+              ],
+              [
+                136,
+                44
+              ]
+            ],
+            "w": 6.5,
+            "edge": "#d9545e",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                174,
+                54
+              ],
+              [
+                164,
+                62
+              ],
+              [
+                174,
+                70
+              ],
+              [
+                186,
+                64
+              ],
+              [
+                178,
+                54
+              ],
+              [
+                168,
+                58
+              ],
+              [
+                180,
+                72
+              ],
+              [
+                176,
+                90
+              ],
+              [
+                178,
+                108
+              ],
+              [
+                176,
+                127
+              ]
+            ],
+            "w": 4.4,
+            "edge": "#3f7fb5",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                174,
+                54
+              ],
+              [
+                164,
+                62
+              ],
+              [
+                174,
+                70
+              ],
+              [
+                186,
+                64
+              ],
+              [
+                178,
+                54
+              ],
+              [
+                168,
+                58
+              ],
+              [
+                180,
+                72
+              ],
+              [
+                176,
+                90
+              ],
+              [
+                178,
+                108
+              ],
+              [
+                176,
+                127
+              ]
+            ],
+            "w": 2.2,
+            "edge": "#9fd0ee",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                232,
+                54
+              ],
+              [
+                240,
+                94
+              ],
+              [
+                250,
+                127
+              ],
+              [
+                272,
+                146
+              ]
+            ],
+            "w": 3.6,
+            "edge": "#5f3a22",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                237.0,
+                52.0
+              ],
+              [
+                235.2,
+                57.7
+              ],
+              [
+                231.0,
+                60.0
+              ],
+              [
+                226.8,
+                57.7
+              ],
+              [
+                225.0,
+                52.0
+              ],
+              [
+                226.8,
+                46.3
+              ],
+              [
+                231.0,
+                44.0
+              ],
+              [
+                235.2,
+                46.3
+              ]
+            ],
+            "w": 1.5,
+            "color": "#c98a6a",
+            "edge": "#7c4a30"
+          },
+          {
+            "blob": [
+              [
+                240,
+                102
+              ],
+              [
+                252,
+                106
+              ],
+              [
+                256,
+                94
+              ],
+              [
+                244,
+                86
+              ]
+            ],
+            "w": 1.4,
+            "color": "#f0cf7a",
+            "edge": "#9c7c1c"
+          },
+          {
+            "blob": [
+              [
+                234,
+                60
+              ],
+              [
+                256,
+                76
+              ],
+              [
+                270,
+                100
+              ]
+            ],
+            "w": 3,
+            "edge": "#d99a90",
+            "open": true
+          }
+        ],
+        "alt": "A piece of skin cut from the side with five things to name.",
+        "w": 350,
+        "h": 190
+      },
+      "pins": [
+        {
+          "name": "blood vessel",
+          "at": [
+            64,
+            158
+          ],
+          "to": [
+            92,
+            100
+          ],
+          "where": "the red loop",
+          "hint": "It gets wide in the heat and narrow in the cold.",
+          "also": [
+            "vessel",
+            "capillary"
+          ]
+        },
+        {
+          "name": "sweat gland",
+          "at": [
+            176,
+            158
+          ],
+          "to": [
+            176,
+            62
+          ],
+          "where": "the blue coil with its tube",
+          "hint": "Salty water comes out of it.",
+          "also": [
+            "gland"
+          ]
+        },
+        {
+          "name": "hair",
+          "at": [
+            300,
+            158
+          ],
+          "to": [
+            262,
+            140
+          ],
+          "where": "the brown thread",
+          "hint": "It stands up when you are cold.",
+          "also": []
+        },
+        {
+          "name": "oil gland",
+          "at": [
+            304,
+            112
+          ],
+          "to": [
+            250,
+            98
+          ],
+          "where": "the small yellow bag",
+          "hint": "It keeps hair and skin soft.",
+          "also": [
+            "sebaceous gland"
+          ]
+        },
+        {
+          "name": "fat",
+          "at": [
+            26,
+            40
+          ],
+          "to": [
+            72,
+            22
+          ],
+          "where": "the yellow layer at the bottom",
+          "hint": "It keeps the warmth in and is a store.",
+          "also": [
+            "fat layer"
+          ]
+        }
+      ],
+      "hints": [
+        "Which part is red and full of blood?",
+        "The blood vessel.",
+        "Which blue coil ends at the surface?",
+        "The sweat gland. The small yellow bag at the hair makes oil."
+      ],
+      "solution": "Blood vessel, sweat gland, hair, oil gland and fat.",
+      "extra": [
+        "nail"
+      ],
+      "day": 1
+    },
+    {
+      "id": "bio-g9-x9-p2",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "bio.skin",
+      "outcome": "o1",
+      "prompt": "What is the **outer skin** mainly for?",
+      "options": [
+        {
+          "text": "It makes sweat",
+          "feedback": "The glands for this lie deeper."
+        },
+        {
+          "text": "It feels warmth and pain",
+          "feedback": "The nerves lie in the inner skin."
+        },
+        {
+          "text": "It keeps germs out and water in",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "It stores fat",
+          "feedback": "This lies at the very bottom."
+        }
+      ],
+      "hints": [
+        "What is it made of at the top?",
+        "Of dead, hard cells.",
+        "What can such a layer do?",
+        "Protect."
+      ],
+      "solution": "It is a wall of dead cells against germs, rubbing and drying out.",
+      "day": 1
+    },
+    {
+      "id": "bio-g9-x9-p3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.skin",
+      "outcome": "o1",
+      "prompt": "Why doesn't it hurt to cut your **nails**?",
+      "options": [
+        {
+          "text": "The scissors are faster than the nerves",
+          "feedback": "No scissors are that fast."
+        },
+        {
+          "text": "They are dead protein without nerves",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "They are made of bone",
+          "feedback": "They are made of the same stuff as hair."
+        },
+        {
+          "text": "The brain doesn't listen to the fingers",
+          "feedback": "Fingertips are among the most sensitive places."
+        }
+      ],
+      "hints": [
+        "What is a nail made of?",
+        "Of hard protein, like hair.",
+        "Are there living cells or nerves in it?",
+        "Only at its root."
+      ],
+      "solution": "Only the root in the skin is alive.",
+      "day": 1
+    },
+    {
+      "id": "bio-g9-x9-p4",
+      "type": "spot",
+      "difficulty": 2,
+      "topic": "bio.skin",
+      "outcome": "o1",
+      "prompt": "Gauri makes notes. Which line is wrong?",
+      "lines": [
+        "New cells are made at the bottom of the outer skin.",
+        "Blood vessels lie in the inner skin.",
+        "The oil gland gives out salty water.",
+        "Fat keeps warmth in."
+      ],
+      "wrong": 2,
+      "feedback": "Salty water comes from the sweat gland. The oil gland gives out oil that keeps hair and skin soft.",
+      "hints": [
+        "Which two glands are there in the skin?",
+        "For sweat and for oil.",
+        "What does each give out?",
+        "Salty water, and oil."
+      ],
+      "solution": "Line 3: the oil gland gives out oil.",
+      "day": 1
+    },
+    {
+      "id": "bio-g9-x9-p5",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "1 cm² of skin has about 180 sweat glands. An adult has 1.7 m² of skin. How many **million** glands are that? (1 m² = 10,000 cm²)",
+      "answer": {
+        "value": 3.06,
+        "unit": "",
+        "tolerance": 0.03
+      },
+      "check": "180*17000/1e6",
+      "hints": [
+        "How many cm² are 1.7 m²?",
+        "$17\\,000$.",
+        "$17\\,000 \\times 180$.",
+        "$3\\,060\\,000$."
+      ],
+      "solution": "$17\\,000 \\times 180 \\approx 3.1$ million.",
+      "day": 1
+    },
+    {
+      "id": "bio-g9-x9-p6",
+      "type": "numeric",
+      "difficulty": 3,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "Each day about 500 million dead skin cells fall off, each with a mass of 0.3 billionths of a gram… in a year this is 55 g. A family of four lives in a flat. How many **grams** of skin fall off in the flat in 8 weeks? Round to a whole number.",
+      "answer": {
+        "value": 34,
+        "unit": "g",
+        "tolerance": 0.03
+      },
+      "check": "4*55*8/52",
+      "hints": [
+        "How much falls off one person in a week?",
+        "$55 \\div 52 \\approx 1.06$ g.",
+        "Times 8 weeks and 4 people.",
+        "$1.06 \\times 8 \\times 4$."
+      ],
+      "solution": "$4 \\times 55 \\times 8 \\div 52 \\approx 34$ g. A good part of house dust is skin, and mites live on it.",
+      "day": 1
+    },
+    {
+      "id": "bio-g9-x9-p7",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "bio.skin",
+      "outcome": "o1",
+      "prompt": "A man has bad burns over half of his body. The doctors are worried about two things above all: that he loses too much water, and that he gets infections. Explain both from the structure of the skin. Why do they cover the wounds with skin from his own leg?",
+      "model": "The outer skin with its dead, hard cells is waterproof and a wall against germs. Where it is burned away, water from the tissue below evaporates all the time, and with it salts and heat. So he has to get a lot of fluid, and a warm room. At the same time bacteria can get in directly, and the damp, warm wound is a good place for them. That is why everything there has to be sterile. If the burn is deep, the cells that make new outer skin are gone, and so are hair roots and glands, from which it could grow again. Then it can only close slowly from the edges, with a scar. Skin from his leg brings such living cells with it. Only a thin layer is taken, so that the leg heals again from what is left. It must be his own, because his defence would attack the skin of another person.",
+      "rubric": [
+        "The outer skin keeps water in.",
+        "It keeps germs out.",
+        "In a deep burn the cells that renew it are gone.",
+        "His own skin brings living cells and isn't attacked."
+      ],
+      "hints": [
+        "What does the dead layer keep in, and what out?",
+        "Water in, germs out.",
+        "From where does new outer skin grow?",
+        "From its lowest cells. And if these are gone?"
+      ],
+      "solution": "Without the outer skin water gets out and germs get in. In a deep burn the cells that renew it are gone, and thin skin from his leg brings them back.",
+      "day": 1,
+      "challenge": true
+    },
+    {
+      "id": "bio-g9-x9-p8",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "What do the blood vessels of the skin do in the **cold**?",
+      "options": [
+        {
+          "text": "They get wider",
+          "feedback": "This is for the heat."
+        },
+        {
+          "text": "They get narrower",
+          "correct": true,
+          "feedback": "Yes: so less heat gets lost."
+        },
+        {
+          "text": "They stop working for ever",
+          "feedback": "They open again in the warmth."
+        },
+        {
+          "text": "They move deeper into the body",
+          "feedback": "They stay where they are."
+        }
+      ],
+      "hints": [
+        "Compare the two pictures.",
+        "In which one is the loop thin?",
+        "On the right.",
+        "What is the good of it?"
+      ],
+      "solution": "They get narrow, so less warm blood comes near the cold air. The skin turns pale.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          348,
+          182
+        ],
+        "items": [
+          {
+            "swatch": [
+              6,
+              30,
+              156,
+              34
+            ],
+            "color": "#f6e29a"
+          },
+          {
+            "swatch": [
+              6,
+              64,
+              156,
+              66
+            ],
+            "color": "#f9ddd0"
+          },
+          {
+            "swatch": [
+              6,
+              130,
+              156,
+              17
+            ],
+            "color": "#f0c3aa"
+          },
+          {
+            "blob": [
+              [
+                40.0,
+                48.0
+              ],
+              [
+                36.3,
+                53.8
+              ],
+              [
+                26.8,
+                56.9
+              ],
+              [
+                16.0,
+                55.8
+              ],
+              [
+                9.0,
+                51.1
+              ],
+              [
+                9.0,
+                44.9
+              ],
+              [
+                16.0,
+                40.2
+              ],
+              [
+                26.8,
+                39.1
+              ],
+              [
+                36.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                78.0,
+                48.0
+              ],
+              [
+                74.3,
+                53.8
+              ],
+              [
+                64.8,
+                56.9
+              ],
+              [
+                54.0,
+                55.8
+              ],
+              [
+                47.0,
+                51.1
+              ],
+              [
+                47.0,
+                44.9
+              ],
+              [
+                54.0,
+                40.2
+              ],
+              [
+                64.8,
+                39.1
+              ],
+              [
+                74.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                116.0,
+                48.0
+              ],
+              [
+                112.3,
+                53.8
+              ],
+              [
+                102.8,
+                56.9
+              ],
+              [
+                92.0,
+                55.8
+              ],
+              [
+                85.0,
+                51.1
+              ],
+              [
+                85.0,
+                44.9
+              ],
+              [
+                92.0,
+                40.2
+              ],
+              [
+                102.8,
+                39.1
+              ],
+              [
+                112.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                154.0,
+                48.0
+              ],
+              [
+                150.3,
+                53.8
+              ],
+              [
+                140.8,
+                56.9
+              ],
+              [
+                130.0,
+                55.8
+              ],
+              [
+                123.0,
+                51.1
+              ],
+              [
+                123.0,
+                44.9
+              ],
+              [
+                130.0,
+                40.2
+              ],
+              [
+                140.8,
+                39.1
+              ],
+              [
+                150.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                6,
+                130
+              ],
+              [
+                37.2,
+                127
+              ],
+              [
+                68.4,
+                131
+              ],
+              [
+                99.6,
+                127
+              ],
+              [
+                130.8,
+                131
+              ],
+              [
+                162,
+                129
+              ]
+            ],
+            "w": 1.6,
+            "edge": "#b98a6a",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                28,
+                64
+              ],
+              [
+                30,
+                92
+              ],
+              [
+                40,
+                114
+              ],
+              [
+                58,
+                120
+              ],
+              [
+                76,
+                114
+              ],
+              [
+                84,
+                92
+              ],
+              [
+                86,
+                64
+              ]
+            ],
+            "w": 12.2,
+            "edge": "#8a2a38",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                28,
+                64
+              ],
+              [
+                30,
+                92
+              ],
+              [
+                40,
+                114
+              ],
+              [
+                58,
+                120
+              ],
+              [
+                76,
+                114
+              ],
+              [
+                84,
+                92
+              ],
+              [
+                86,
+                64
+              ]
+            ],
+            "w": 10,
+            "edge": "#d9545e",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                124,
+                74
+              ],
+              [
+                114,
+                82
+              ],
+              [
+                124,
+                90
+              ],
+              [
+                136,
+                84
+              ],
+              [
+                128,
+                74
+              ],
+              [
+                118,
+                78
+              ],
+              [
+                130,
+                92
+              ],
+              [
+                126,
+                110
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                126,
+                147
+              ]
+            ],
+            "w": 4.4,
+            "edge": "#3f7fb5",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                124,
+                74
+              ],
+              [
+                114,
+                82
+              ],
+              [
+                124,
+                90
+              ],
+              [
+                136,
+                84
+              ],
+              [
+                128,
+                74
+              ],
+              [
+                118,
+                78
+              ],
+              [
+                130,
+                92
+              ],
+              [
+                126,
+                110
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                126,
+                147
+              ]
+            ],
+            "w": 2.2,
+            "edge": "#9fd0ee",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                182,
+                74
+              ],
+              [
+                190,
+                114
+              ],
+              [
+                200,
+                147
+              ],
+              [
+                222,
+                166
+              ]
+            ],
+            "w": 3.6,
+            "edge": "#5f3a22",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                187.0,
+                72.0
+              ],
+              [
+                185.2,
+                77.7
+              ],
+              [
+                181.0,
+                80.0
+              ],
+              [
+                176.8,
+                77.7
+              ],
+              [
+                175.0,
+                72.0
+              ],
+              [
+                176.8,
+                66.3
+              ],
+              [
+                181.0,
+                64.0
+              ],
+              [
+                185.2,
+                66.3
+              ]
+            ],
+            "w": 1.5,
+            "color": "#c98a6a",
+            "edge": "#7c4a30"
+          },
+          {
+            "blob": [
+              [
+                190,
+                122
+              ],
+              [
+                202,
+                126
+              ],
+              [
+                206,
+                114
+              ],
+              [
+                194,
+                106
+              ]
+            ],
+            "w": 1.4,
+            "color": "#f0cf7a",
+            "edge": "#9c7c1c"
+          },
+          {
+            "blob": [
+              [
+                184,
+                80
+              ],
+              [
+                206,
+                96
+              ],
+              [
+                220,
+                120
+              ]
+            ],
+            "w": 3,
+            "edge": "#d99a90",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                121.4,
+                152.0
+              ],
+              [
+                120.1,
+                155.3
+              ],
+              [
+                117.2,
+                156.1
+              ],
+              [
+                114.9,
+                153.8
+              ],
+              [
+                114.9,
+                150.2
+              ],
+              [
+                117.2,
+                147.9
+              ],
+              [
+                120.1,
+                148.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "blob": [
+              [
+                130.4,
+                154.0
+              ],
+              [
+                129.1,
+                157.3
+              ],
+              [
+                126.2,
+                158.1
+              ],
+              [
+                123.9,
+                155.8
+              ],
+              [
+                123.9,
+                152.2
+              ],
+              [
+                126.2,
+                149.9
+              ],
+              [
+                129.1,
+                150.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "blob": [
+              [
+                139.4,
+                151.0
+              ],
+              [
+                138.1,
+                154.3
+              ],
+              [
+                135.2,
+                155.1
+              ],
+              [
+                132.9,
+                152.8
+              ],
+              [
+                132.9,
+                149.2
+              ],
+              [
+                135.2,
+                146.9
+              ],
+              [
+                138.1,
+                147.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "blob": [
+              [
+                113.4,
+                150.0
+              ],
+              [
+                112.1,
+                153.3
+              ],
+              [
+                109.2,
+                154.1
+              ],
+              [
+                106.9,
+                151.8
+              ],
+              [
+                106.9,
+                148.2
+              ],
+              [
+                109.2,
+                145.9
+              ],
+              [
+                112.1,
+                146.7
+              ]
+            ],
+            "w": 1.2,
+            "color": "#8fc4ea",
+            "edge": "#3f8fdc"
+          },
+          {
+            "swatch": [
+              186,
+              30,
+              156,
+              34
+            ],
+            "color": "#f6e29a"
+          },
+          {
+            "swatch": [
+              186,
+              64,
+              156,
+              66
+            ],
+            "color": "#f9ddd0"
+          },
+          {
+            "swatch": [
+              186,
+              130,
+              156,
+              17
+            ],
+            "color": "#f0c3aa"
+          },
+          {
+            "blob": [
+              [
+                220.0,
+                48.0
+              ],
+              [
+                216.3,
+                53.8
+              ],
+              [
+                206.8,
+                56.9
+              ],
+              [
+                196.0,
+                55.8
+              ],
+              [
+                189.0,
+                51.1
+              ],
+              [
+                189.0,
+                44.9
+              ],
+              [
+                196.0,
+                40.2
+              ],
+              [
+                206.8,
+                39.1
+              ],
+              [
+                216.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                258.0,
+                48.0
+              ],
+              [
+                254.3,
+                53.8
+              ],
+              [
+                244.8,
+                56.9
+              ],
+              [
+                234.0,
+                55.8
+              ],
+              [
+                227.0,
+                51.1
+              ],
+              [
+                227.0,
+                44.9
+              ],
+              [
+                234.0,
+                40.2
+              ],
+              [
+                244.8,
+                39.1
+              ],
+              [
+                254.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                296.0,
+                48.0
+              ],
+              [
+                292.3,
+                53.8
+              ],
+              [
+                282.8,
+                56.9
+              ],
+              [
+                272.0,
+                55.8
+              ],
+              [
+                265.0,
+                51.1
+              ],
+              [
+                265.0,
+                44.9
+              ],
+              [
+                272.0,
+                40.2
+              ],
+              [
+                282.8,
+                39.1
+              ],
+              [
+                292.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                334.0,
+                48.0
+              ],
+              [
+                330.3,
+                53.8
+              ],
+              [
+                320.8,
+                56.9
+              ],
+              [
+                310.0,
+                55.8
+              ],
+              [
+                303.0,
+                51.1
+              ],
+              [
+                303.0,
+                44.9
+              ],
+              [
+                310.0,
+                40.2
+              ],
+              [
+                320.8,
+                39.1
+              ],
+              [
+                330.3,
+                42.2
+              ]
+            ],
+            "w": 1.2,
+            "color": "#f9ecb8",
+            "edge": "#d9bd5a"
+          },
+          {
+            "blob": [
+              [
+                186,
+                130
+              ],
+              [
+                217.2,
+                127
+              ],
+              [
+                248.4,
+                131
+              ],
+              [
+                279.6,
+                127
+              ],
+              [
+                310.8,
+                131
+              ],
+              [
+                342,
+                129
+              ]
+            ],
+            "w": 1.6,
+            "edge": "#b98a6a",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                208,
+                64
+              ],
+              [
+                210,
+                92
+              ],
+              [
+                220,
+                114
+              ],
+              [
+                238,
+                120
+              ],
+              [
+                256,
+                114
+              ],
+              [
+                264,
+                92
+              ],
+              [
+                266,
+                64
+              ]
+            ],
+            "w": 5.2,
+            "edge": "#8a2a38",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                208,
+                64
+              ],
+              [
+                210,
+                92
+              ],
+              [
+                220,
+                114
+              ],
+              [
+                238,
+                120
+              ],
+              [
+                256,
+                114
+              ],
+              [
+                264,
+                92
+              ],
+              [
+                266,
+                64
+              ]
+            ],
+            "w": 3,
+            "edge": "#d9545e",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                304,
+                74
+              ],
+              [
+                294,
+                82
+              ],
+              [
+                304,
+                90
+              ],
+              [
+                316,
+                84
+              ],
+              [
+                308,
+                74
+              ],
+              [
+                298,
+                78
+              ],
+              [
+                310,
+                92
+              ],
+              [
+                306,
+                110
+              ],
+              [
+                308,
+                128
+              ],
+              [
+                306,
+                147
+              ]
+            ],
+            "w": 4.4,
+            "edge": "#3f7fb5",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                304,
+                74
+              ],
+              [
+                294,
+                82
+              ],
+              [
+                304,
+                90
+              ],
+              [
+                316,
+                84
+              ],
+              [
+                308,
+                74
+              ],
+              [
+                298,
+                78
+              ],
+              [
+                310,
+                92
+              ],
+              [
+                306,
+                110
+              ],
+              [
+                308,
+                128
+              ],
+              [
+                306,
+                147
+              ]
+            ],
+            "w": 2.2,
+            "edge": "#9fd0ee",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                362,
+                74
+              ],
+              [
+                368,
+                114
+              ],
+              [
+                372,
+                147
+              ],
+              [
+                368,
+                182
+              ]
+            ],
+            "w": 3.6,
+            "edge": "#5f3a22",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                367.0,
+                72.0
+              ],
+              [
+                365.2,
+                77.7
+              ],
+              [
+                361.0,
+                80.0
+              ],
+              [
+                356.8,
+                77.7
+              ],
+              [
+                355.0,
+                72.0
+              ],
+              [
+                356.8,
+                66.3
+              ],
+              [
+                361.0,
+                64.0
+              ],
+              [
+                365.2,
+                66.3
+              ]
+            ],
+            "w": 1.5,
+            "color": "#c98a6a",
+            "edge": "#7c4a30"
+          },
+          {
+            "blob": [
+              [
+                370,
+                122
+              ],
+              [
+                382,
+                126
+              ],
+              [
+                386,
+                114
+              ],
+              [
+                374,
+                106
+              ]
+            ],
+            "w": 1.4,
+            "color": "#f0cf7a",
+            "edge": "#9c7c1c"
+          },
+          {
+            "blob": [
+              [
+                364,
+                80
+              ],
+              [
+                386,
+                96
+              ],
+              [
+                400,
+                120
+              ]
+            ],
+            "w": 5,
+            "edge": "#b5414c",
+            "open": true
+          },
+          {
+            "text": "hot",
+            "at": [
+              84,
+              172
+            ],
+            "c": 2
+          },
+          {
+            "text": "cold",
+            "at": [
+              264,
+              172
+            ],
+            "c": 1
+          },
+          {
+            "text": "vessel wide, sweat",
+            "at": [
+              84,
+              12
+            ]
+          },
+          {
+            "text": "vessel narrow",
+            "at": [
+              264,
+              12
+            ]
+          }
+        ],
+        "alt": "The same piece of skin twice. In the heat the blood vessel is wide and sweat comes out. In the cold the vessel is narrow and nothing comes out.",
+        "w": 368,
+        "h": 202
+      },
+      "day": 2
+    },
+    {
+      "id": "bio-g9-x9-p9",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "What makes the loop in the picture a **negative feedback**?",
+      "options": [
+        {
+          "text": "It makes the body cold",
+          "feedback": "It works in both directions."
+        },
+        {
+          "text": "It gives the person bad feelings",
+          "feedback": "“Negative” isn't meant like this."
+        },
+        {
+          "text": "Each change calls up what undoes it",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "It can only switch things off",
+          "feedback": "It switches sweat and shivering on as well."
+        }
+      ],
+      "hints": [
+        "What happens if it gets too warm?",
+        "Sweat and wide vessels.",
+        "What does this do to the warmth?",
+        "It falls. So is the change made larger or smaller?"
+      ],
+      "solution": "Too warm calls up cooling, and too cold calls up warming.",
+      "figure": {
+        "type": "diagram",
+        "view": [
+          0,
+          0,
+          348,
+          174
+        ],
+        "items": [
+          {
+            "box": [
+              112,
+              66,
+              124,
+              42
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "brain: is it 37 °C?",
+            "at": [
+              174,
+              88
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              6,
+              128,
+              118,
+              36
+            ],
+            "c": 2,
+            "fill": true
+          },
+          {
+            "text": "too warm",
+            "at": [
+              65,
+              146
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              224,
+              128,
+              118,
+              36
+            ],
+            "c": 1,
+            "fill": true
+          },
+          {
+            "text": "too cold",
+            "at": [
+              283,
+              146
+            ],
+            "c": 1
+          },
+          {
+            "box": [
+              6,
+              8,
+              118,
+              40
+            ],
+            "c": 2,
+            "fill": false
+          },
+          {
+            "text": "sweat, wide",
+            "at": [
+              65,
+              36
+            ],
+            "c": 2
+          },
+          {
+            "text": "vessels",
+            "at": [
+              65,
+              19
+            ],
+            "c": 2
+          },
+          {
+            "box": [
+              224,
+              8,
+              118,
+              40
+            ],
+            "c": 1,
+            "fill": false
+          },
+          {
+            "text": "shiver, narrow",
+            "at": [
+              283,
+              36
+            ],
+            "c": 1
+          },
+          {
+            "text": "vessels",
+            "at": [
+              283,
+              19
+            ],
+            "c": 1
+          },
+          {
+            "arrow": [
+              [
+                118,
+                126
+              ],
+              [
+                138,
+                110
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "arrow": [
+              [
+                138,
+                64
+              ],
+              [
+                118,
+                50
+              ]
+            ],
+            "c": 2,
+            "w": 2.6
+          },
+          {
+            "arrow": [
+              [
+                230,
+                126
+              ],
+              [
+                210,
+                110
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "arrow": [
+              [
+                210,
+                64
+              ],
+              [
+                230,
+                50
+              ]
+            ],
+            "c": 1,
+            "w": 2.6
+          },
+          {
+            "blob": [
+              [
+                4,
+                28
+              ],
+              [
+                -4,
+                60
+              ],
+              [
+                -4,
+                110
+              ],
+              [
+                4,
+                146
+              ]
+            ],
+            "w": 2.4,
+            "edge": "#7d8797",
+            "open": true
+          },
+          {
+            "blob": [
+              [
+                344,
+                28
+              ],
+              [
+                352,
+                60
+              ],
+              [
+                352,
+                110
+              ],
+              [
+                344,
+                146
+              ]
+            ],
+            "w": 2.4,
+            "edge": "#7d8797",
+            "open": true
+          }
+        ],
+        "alt": "A control loop. The brain compares the blood with 37 degrees. Too warm: sweat and wide vessels. Too cold: shivering and narrow vessels. Both bring the temperature back, and the brain measures again.",
+        "w": 368,
+        "h": 194
+      },
+      "day": 2
+    },
+    {
+      "id": "bio-g9-x9-p10",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "You come out of the pool on a warm, windy day and **shiver**. Why does it stop as soon as you are dry?",
+      "options": [
+        {
+          "text": "The water was colder than the air",
+          "feedback": "Even warm water would do it."
+        },
+        {
+          "text": "The water on your skin takes heat with it while it dries",
+          "correct": true,
+          "feedback": "Yes, and the wind makes it faster."
+        },
+        {
+          "text": "Water closes the pores of the skin",
+          "feedback": "Sweat would still come out."
+        },
+        {
+          "text": "The towel makes warmth",
+          "feedback": "It only takes the water away.",
+          "misconception": "A warm blanket makes heat."
+        }
+      ],
+      "hints": [
+        "What happens to the water on your skin?",
+        "It dries.",
+        "What does it need for this?",
+        "Heat. From where does it take it?"
+      ],
+      "solution": "Drying water takes heat from your skin, whether it is sweat or pool water.",
+      "day": 2
+    },
+    {
+      "id": "bio-g9-x9-p11",
+      "type": "order",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "You run upstairs in the heat. Put the steps in order.",
+      "items": [
+        "The muscles make more heat",
+        "The blood gets a little warmer",
+        "The brain notices it",
+        "Glands give out sweat, and the vessels get wide",
+        "The sweat dries and takes heat away",
+        "The blood is at 37 °C again"
+      ],
+      "hints": [
+        "Where does the heat come from?",
+        "From the muscles.",
+        "Who notices that the blood is too warm?",
+        "The brain. What does it order?"
+      ],
+      "solution": "Muscles, blood, brain, sweat and vessels, drying, 37 °C.",
+      "day": 2
+    },
+    {
+      "id": "bio-g9-x9-p12",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "On a hot day a worker loses 3.5 L of sweat. Each litre holds 2.4 g of salt. How many **grams** of salt does he lose?",
+      "answer": {
+        "value": 8.4,
+        "unit": "g",
+        "tolerance": 0.02
+      },
+      "check": "3.5*2.4",
+      "hints": [
+        "How much is in one litre?",
+        "2.4 g.",
+        "$3.5 \\times 2.4$.",
+        "8.4."
+      ],
+      "solution": "$3.5 \\times 2.4 = 8.4$ g, about one and a half teaspoons. Who drinks only pure water then gets cramps.",
+      "day": 2
+    },
+    {
+      "id": "bio-g9-x9-p13",
+      "type": "choice",
+      "difficulty": 3,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "At the beginning of a fever you **shiver** with cold, although your temperature is already 38 °C. How does this fit?",
+      "options": [
+        {
+          "text": "The thermometer is wrong at the beginning",
+          "feedback": "It is right."
+        },
+        {
+          "text": "The brain has set its goal to 39 °C, so 38 °C counts as too cold",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The blood has become thinner",
+          "feedback": "It is the same blood."
+        },
+        {
+          "text": "The body can't control anything any more",
+          "feedback": "It controls very well, to a new goal.",
+          "misconception": "A fever means that the body can't control its temperature."
+        }
+      ],
+      "hints": [
+        "When do you shiver?",
+        "When the blood is colder than the goal.",
+        "What must the goal be if 38 °C is too cold?",
+        "Higher than 38 °C."
+      ],
+      "solution": "The goal has been moved up. When it goes down again, you sweat.",
+      "day": 2
+    },
+    {
+      "id": "bio-g9-x9-p14",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "Two traffic policemen do their duty on the same road: one in Delhi in May, 42 °C and dry, and the other in Mumbai in June, 34 °C and very damp. Who is in greater danger, and what would you order for both of them?",
+      "model": "In Delhi the air is hotter than the skin, so heat even comes in from outside. But the air is dry, and sweat dries fast. As long as he drinks enough, he can get rid of his heat. He hardly notices how much he sweats, because it dries at once, and so his danger is that he drinks too little. In Mumbai it is eight degrees cooler, but sweat can't dry in the damp air. It runs down and cools hardly at all. So his body can get warmer and warmer although he is dripping wet, and this can end in heat stroke. I think the man in Mumbai is in greater danger if he has to move a lot, and the one in Delhi if he has no water. For both I would order: shifts of one hour, a shady place, a light, loose uniform and a hat, water with a little salt and sugar every twenty minutes even without thirst, and for Mumbai a fan. And each should know the signs: headache, dizziness, confusion.",
+      "rubric": [
+        "Delhi: heat comes in, but sweat dries.",
+        "Delhi: danger of drinking too little.",
+        "Mumbai: sweat can't dry, so the body heats up.",
+        "Shade, short shifts, water with salt, fan, know the signs."
+      ],
+      "hints": [
+        "What does sweat need to cool?",
+        "It has to dry.",
+        "Where can it do this?",
+        "In Delhi. And what does each of them have to watch out for?"
+      ],
+      "solution": "In Mumbai sweat can't dry, and so he heats up. In Delhi it dries, but he has to drink very much. Both need shade, short shifts, water with salt, and somebody who knows the signs.",
+      "day": 2,
+      "challenge": true
+    },
+    {
+      "id": "bio-g9-x9-p15",
+      "type": "numeric",
+      "difficulty": 1,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "Somebody sits in air of 40 °C with 40% damp. How many **grams** of sweat in an hour does the model show?",
+      "answer": {
+        "value": 239,
+        "unit": "g",
+        "tolerance": 0.03
+      },
+      "check": "239",
+      "hints": [
+        "Set the three sliders.",
+        "Read the sweat.",
+        "It is the middle number.",
+        "239."
+      ],
+      "solution": "About 239 g, a large glass of water.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "bio-g9-x9-p16",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "Somebody sits at 20 °C, and then it gets **8 °C**. What does the model switch on?",
+      "options": [
+        {
+          "text": "Sweat and wide vessels",
+          "feedback": "This is for the heat."
+        },
+        {
+          "text": "Narrow vessels, hairs up and shivering",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Only the fat under the skin",
+          "feedback": "It is always there."
+        },
+        {
+          "text": "Nothing at all",
+          "feedback": "Look at the picture of the skin."
+        }
+      ],
+      "hints": [
+        "Move the temperature to 8 °C.",
+        "Look at the vessel and the hair.",
+        "Read the line below.",
+        "81 W from shivering."
+      ],
+      "solution": "Narrow vessels, hairs up, and 81 W from shivering.",
+      "day": 3,
+      "usesModel": true
+    },
+    {
+      "id": "bio-g9-x9-p17",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "From the graph: at about which temperature does a person who is **walking** begin to sweat?",
+      "options": [
+        {
+          "text": "At 0 °C",
+          "feedback": "This is somebody who runs."
+        },
+        {
+          "text": "At about 16 °C",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "At about 29 °C",
+          "feedback": "This is somebody who sits."
+        },
+        {
+          "text": "Only at 37 °C",
+          "feedback": "Long before that."
+        }
+      ],
+      "hints": [
+        "Find the line for walking.",
+        "Where does it leave the bottom?",
+        "Go down to the axis.",
+        "Between 10 and 20."
+      ],
+      "solution": "At about 16 °C. Moving makes three times as much heat as sitting.",
+      "figure": {
+        "type": "plot",
+        "x": {
+          "min": 0,
+          "max": 45,
+          "label": "temperature of the air, °C",
+          "step": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 1200,
+          "label": "sweat, g in an hour",
+          "step": 300
+        },
+        "items": [
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                28.6,
+                0
+              ],
+              [
+                45,
+                344
+              ]
+            ],
+            "c": 1,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                0
+              ],
+              [
+                16.1,
+                0
+              ],
+              [
+                45,
+                606
+              ]
+            ],
+            "c": 3,
+            "w": 3
+          },
+          {
+            "line": [
+              [
+                0,
+                186
+              ],
+              [
+                45,
+                1131
+              ]
+            ],
+            "c": 2,
+            "w": 3
+          },
+          {
+            "text": "sitting",
+            "at": [
+              39,
+              120
+            ],
+            "c": 1
+          },
+          {
+            "text": "walking",
+            "at": [
+              31,
+              420
+            ],
+            "c": 3
+          },
+          {
+            "text": "running",
+            "at": [
+              22,
+              800
+            ],
+            "c": 2
+          }
+        ],
+        "alt": "Sweat in an hour against the temperature of the air, for somebody who sits, walks or runs. Sitting: nothing up to 29 degrees, 344 grams at 45. Walking: from 16 degrees on, 606 at 45. Running: 186 grams even at 0 degrees, and 1131 at 45.",
+        "w": 340,
+        "h": 220
+      },
+      "day": 3
+    },
+    {
+      "id": "bio-g9-x9-p18",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "Of 396 g of sweat in an hour only 158 g can dry, because the air is damp. What share **runs off** without any use, in per cent?",
+      "answer": {
+        "value": 60,
+        "unit": "%",
+        "tolerance": 0.02
+      },
+      "check": "(396-158)/396*100",
+      "hints": [
+        "How much runs off?",
+        "$396 - 158 = 238$ g.",
+        "$238 \\div 396$.",
+        "60%."
+      ],
+      "solution": "$238 \\div 396 = 60\\%$. It is lost for cooling, but has to be drunk again all the same.",
+      "day": 3
+    },
+    {
+      "id": "bio-g9-x9-p19",
+      "type": "sketch",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "You sit still while the air is slowly warmed from 10 °C to 45 °C. Which graph shows your **body temperature**, in dry air?",
+      "axes": "body temperature (up) against temperature of the air (across)",
+      "shapes": [
+        "flat",
+        "rising-line",
+        "rising-curve-up",
+        "falling-line"
+      ],
+      "answer": "flat",
+      "feedback": "Yes: that is what all the effort is for.",
+      "shapeFeedback": {
+        "rising-line": "This would be a lizard, or a steak.",
+        "rising-curve-up": "In dry air the sweat can keep up.",
+        "falling-line": "Nothing makes it fall."
+      },
+      "hints": [
+        "What does the brain hold?",
+        "37 °C.",
+        "What changes instead?",
+        "Vessels and sweat. So the temperature of the blood …"
+      ],
+      "solution": "Flat at 37 °C, while sweat and blood vessels change all the time.",
+      "day": 3
+    },
+    {
+      "id": "bio-g9-x9-p20",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "Set walking, 35 °C, and raise the **damp** from 40% to 85%. What happens, and why?",
+      "options": [
+        {
+          "text": "The person sweats less, because the air is wet already",
+          "feedback": "The glands give out just as much."
+        },
+        {
+          "text": "The same sweat comes, but it can't dry, and the body gets warmer",
+          "correct": true,
+          "feedback": "Yes: by 2.7 °C an hour."
+        },
+        {
+          "text": "The body cools down, because damp air is cooler",
+          "feedback": "Look at the third number."
+        },
+        {
+          "text": "Nothing, only the temperature of the air matters",
+          "feedback": "Look again."
+        }
+      ],
+      "hints": [
+        "Watch the sweat.",
+        "It stays the same.",
+        "And the temperature of the body?",
+        "It rises. What is different about the sweat?"
+      ],
+      "solution": "As much sweat, but it runs off instead of drying. So the heat stays in.",
+      "day": 3
+    },
+    {
+      "id": "bio-g9-x9-p21",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "Use the model to find out at which temperature of the air somebody who **runs** still holds 37 °C, with 40% damp and with 80% damp. Then write a rule for a school sports day in May.",
+      "model": "With 40% damp the runner holds 37 °C up to about 28 °C. Above that the third number says that the body gets warmer. With 80% damp it already begins at about 20 °C. So for running, 30 °C is already a lot, and damp makes it much worse. Somebody who sits is still fine at 40 °C. Long runs are the dangerous thing, because the muscles make 600 W, and only a few minutes of it are harmless. My rule for the sports day: begin at six in the morning and stop at nine. No run longer than a few minutes above 30 °C, and none at all if it is hot and damp. Shade and water for everybody, a break after each event, and nobody has to run who doesn't feel well. There should be a place with a fan and wet cloths, and a teacher who knows the signs of heat stroke.",
+      "rubric": [
+        "40% damp: up to about 28 °C.",
+        "80% damp: only up to about 20 °C.",
+        "Long runs make most heat.",
+        "Early in the morning, short events, shade, water."
+      ],
+      "hints": [
+        "Set running and 40%, and raise the temperature.",
+        "From where on does the body get warmer?",
+        "A little below 30 °C. And with 80%?",
+        "About 20 °C. What does this mean for a day in May?"
+      ],
+      "solution": "Up to about 28 °C with 40% and about 20 °C with 80% damp. So run early, only for a short time, with shade and water, and not at all in damp heat.",
+      "day": 3,
+      "challenge": true,
+      "usesModel": true
+    },
+    {
+      "id": "bio-g9-x9-p22",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "Use your own table. By how many degrees did the **wet** cloth cool the thermometer on average, over your four tries?",
+      "answer": {
+        "value": 6.5,
+        "unit": "°C",
+        "tolerance": 0.03,
+        "fromData": {
+          "fn": "mean",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "hints": [
+        "Add up the four numbers.",
+        "Divide by 4.",
+        "Check: it lies between the smallest and the largest.",
+        "About {value} °C."
+      ],
+      "solution": "About {value} °C below the air.",
+      "day": 4
+    },
+    {
+      "id": "bio-g9-x9-p23",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "The **dry** cloth didn't cool the thermometer at all. What does this show?",
+      "options": [
+        {
+          "text": "The thermometer was broken",
+          "feedback": "With the wet cloth it worked."
+        },
+        {
+          "text": "Cloth keeps warm, so it heats up",
+          "feedback": "It makes no heat.",
+          "misconception": "A warm blanket makes heat."
+        },
+        {
+          "text": "It is the drying water that cools, and not the cloth or the wind",
+          "correct": true,
+          "feedback": "Yes: it is the control."
+        },
+        {
+          "text": "Dry air is warmer than damp air",
+          "feedback": "Both hung in the same air."
+        }
+      ],
+      "hints": [
+        "What is the same in both tries?",
+        "The cloth, the air and the fan.",
+        "What is different?",
+        "The water. So what does the cooling?"
+      ],
+      "solution": "Cloth and wind alone do nothing to a thermometer. Only drying water takes heat away.",
+      "day": 4
+    },
+    {
+      "id": "bio-g9-x9-p24",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "You hang up the wet thermometer. When do you **read** it?",
+      "options": [
+        {
+          "text": "At once, before it changes",
+          "feedback": "Then it hasn't begun to cool."
+        },
+        {
+          "text": "After exactly ten seconds",
+          "feedback": "It is still falling then."
+        },
+        {
+          "text": "When it has stopped falling for a minute",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The next morning, when all is dry",
+          "feedback": "Then it shows the air again."
+        }
+      ],
+      "hints": [
+        "What does the thermometer do at first?",
+        "It falls.",
+        "Does it go on falling for ever?",
+        "No, it comes to rest. So when is the reading worth something?"
+      ],
+      "solution": "When it stands still, as much heat comes in as is taken out.",
+      "day": 4,
+      "toolkit": true
+    },
+    {
+      "id": "bio-g9-x9-p25",
+      "type": "estimate",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "A dog has about 0.8 m² of skin, and a mouse 0.008 m². Estimate how many **times** as much surface an elephant with 20 m² has as the mouse.",
+      "answer": {
+        "value": 2500,
+        "unit": "",
+        "factor": 1.4
+      },
+      "hints": [
+        "Divide the elephant by the mouse.",
+        "$20 \\div 0.008$.",
+        "$20\\,000 \\div 8$.",
+        "2500."
+      ],
+      "solution": "$20 \\div 0.008 = 2500$ times. But it has 200,000 times as much mass. So an elephant has trouble getting rid of heat, and uses its ears for it.",
+      "day": 4
+    },
+    {
+      "id": "bio-g9-x9-p26",
+      "type": "multi",
+      "prompt": "Four people stand in different places. The numbers are watts.",
+      "table": {
+        "columns": [
+          "",
+          "Heat made, W",
+          "Out through the skin, W",
+          "Out with sweat, W"
+        ],
+        "rows": [
+          [
+            "Asha",
+            "90",
+            "90",
+            "0"
+          ],
+          [
+            "Babu",
+            "100",
+            "−20",
+            "120"
+          ],
+          [
+            "Chitra",
+            "260",
+            "20",
+            "150"
+          ],
+          [
+            "Dorje",
+            "80",
+            "150",
+            "0"
+          ]
+        ]
+      },
+      "day": 4,
+      "parts": [
+        {
+          "id": "bio-g9-x9-p26a",
+          "type": "choice",
+          "difficulty": 2,
+          "topic": "bio.body-temperature",
+          "outcome": "o4",
+          "prompt": "Who of them is getting **warmer**?",
+          "options": [
+            {
+              "text": "Asha",
+              "feedback": "$90 + 0 = 90$: just balanced."
+            },
+            {
+              "text": "Babu",
+              "feedback": "$-20 + 120 = 100$: balanced."
+            },
+            {
+              "text": "Chitra",
+              "correct": true,
+              "feedback": "Yes: 260 are made, and only $20 + 150 = 170$ go."
+            },
+            {
+              "text": "Dorje",
+              "feedback": "He loses more than he makes."
+            }
+          ],
+          "hints": [
+            "For each: what goes out in all?",
+            "Skin plus sweat.",
+            "Compare it with what is made.",
+            "Where is less going out than is made?"
+          ],
+          "solution": "Chitra: 260 W made, 170 W out. 90 W stay in her body."
+        },
+        {
+          "id": "bio-g9-x9-p26b",
+          "type": "numeric",
+          "difficulty": 2,
+          "topic": "bio.body-temperature",
+          "outcome": "o4",
+          "prompt": "By how many **watts** must Dorje's shivering add to his heat?",
+          "answer": {
+            "value": 70,
+            "unit": "W",
+            "tolerance": 0.02
+          },
+          "check": "150-80",
+          "hints": [
+            "How much does he lose?",
+            "150 W.",
+            "How much does he make?",
+            "80 W. The difference has to come from shivering."
+          ],
+          "solution": "$150 - 80 = 70$ W."
+        }
+      ]
+    },
+    {
+      "id": "bio-g9-x9-p27",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "bio.skin",
+      "outcome": "o1",
+      "prompt": "Which glands give mammals their **name**?",
+      "options": [
+        {
+          "text": "The sweat glands",
+          "feedback": "Not all mammals have many of them."
+        },
+        {
+          "text": "The oil glands",
+          "feedback": "They only keep the fur soft."
+        },
+        {
+          "text": "The mammary glands",
+          "correct": true,
+          "feedback": "Yes: they make milk."
+        },
+        {
+          "text": "The salivary glands",
+          "feedback": "These belong to the mouth."
+        }
+      ],
+      "hints": [
+        "What do all mammals give their young?",
+        "Milk.",
+        "Where does it come from?",
+        "From glands in the skin."
+      ],
+      "solution": "The mammary glands. They are glands of the skin too.",
+      "day": 4
+    },
+    {
+      "id": "bio-g9-x9-p28",
+      "type": "explain",
+      "difficulty": 3,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "In many old houses in North India wet mats of khus grass hang in the windows in summer, and people sleep under a fan. Explain both with what you have learned. Why doesn't the mat help during the monsoon, while the fan still does a little?",
+      "model": "The hot, dry wind blows through the wet mat. The water in it dries and takes the heat for this out of the air. So the air that comes into the room is cooler, often by ten degrees. It is the same thing that sweat does on the skin. The fan makes no cold at all, and a thermometer in front of it shows the same as before. But it blows away the damp air that lies close to your skin and brings drier air, so your sweat dries faster. In the monsoon the air is already full of water. Then hardly anything can dry from the mat, and the room only gets damper, which even makes things worse. The fan still helps a little, because right at the skin the air is even damper than in the room, and some sweat can still dry. But if the air is hotter than the skin and very damp, a fan brings more heat than it takes away.",
+      "rubric": [
+        "Mat: drying water takes heat out of the air.",
+        "Fan: it makes no cold, but sweat dries faster.",
+        "Monsoon: the air is full, so nothing dries.",
+        "Fan: it still removes the dampest air at the skin."
+      ],
+      "hints": [
+        "What happens to the water in the mat?",
+        "It dries.",
+        "From where does it take the heat?",
+        "From the air. And what happens if the air is already full of water?"
+      ],
+      "solution": "Water drying from the mat cools the air, and the fan lets sweat dry faster. In the monsoon the air is full of water: the mat does nothing, and the fan only moves the damp air away from your skin.",
+      "day": 4,
+      "challenge": true
+    }
+  ],
+  "exit": [
+    {
+      "id": "bio-g9-x9-e1",
+      "type": "choice",
+      "difficulty": 1,
+      "topic": "bio.skin",
+      "outcome": "o1",
+      "prompt": "In which layer do the **blood vessels** of the skin lie?",
+      "options": [
+        {
+          "text": "In the outer skin",
+          "feedback": "It has none: a graze on top doesn't bleed."
+        },
+        {
+          "text": "In the inner skin",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "Only in the nails",
+          "feedback": "Nails have none."
+        },
+        {
+          "text": "In the hairs",
+          "feedback": "Hairs are dead above the root."
+        }
+      ],
+      "hints": [
+        "Does a very slight scratch bleed?",
+        "No.",
+        "So are there vessels at the top?",
+        "No, they lie deeper."
+      ],
+      "solution": "In the inner skin."
+    },
+    {
+      "id": "bio-g9-x9-e2",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o2",
+      "prompt": "You are **too warm**. What does the skin do?",
+      "options": [
+        {
+          "text": "The vessels get narrow and the hairs stand up",
+          "feedback": "This is for the cold."
+        },
+        {
+          "text": "The vessels get wide and sweat comes out",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "The muscles shiver",
+          "feedback": "This would make even more heat."
+        },
+        {
+          "text": "The fat melts and flows away",
+          "feedback": "It stays where it is."
+        }
+      ],
+      "hints": [
+        "Should more or less warm blood get to the skin?",
+        "More.",
+        "And what else takes heat away?",
+        "Sweat."
+      ],
+      "solution": "Wide vessels and sweat."
+    },
+    {
+      "id": "bio-g9-x9-e3",
+      "type": "choice",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "Why does sweat cool?",
+      "options": [
+        {
+          "text": "It comes out ice-cold",
+          "feedback": "It is as warm as you are.",
+          "misconception": "Sweat cools because it is cold."
+        },
+        {
+          "text": "It takes heat with it when it dries",
+          "correct": true,
+          "feedback": "Yes."
+        },
+        {
+          "text": "It closes the skin against the sun",
+          "feedback": "It doesn't."
+        },
+        {
+          "text": "It contains salt, and salt is cold",
+          "feedback": "Salt has no temperature of its own."
+        }
+      ],
+      "hints": [
+        "Is sweat cold?",
+        "No.",
+        "What happens to it on the skin?",
+        "It dries. What does it need for that?"
+      ],
+      "solution": "Drying needs heat, and this comes from the skin."
+    },
+    {
+      "id": "bio-g9-x9-e4",
+      "type": "numeric",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o4",
+      "prompt": "50 g of sweat dry on the skin. Each gram takes 2400 J with it. How many **kilojoules** are that?",
+      "answer": {
+        "value": 120,
+        "unit": "kJ",
+        "tolerance": 0.02
+      },
+      "check": "50*2400/1000",
+      "hints": [
+        "$50 \\times 2400$.",
+        "$120\\,000$ J.",
+        "1 kJ = 1000 J.",
+        "120."
+      ],
+      "solution": "$50 \\times 2400 = 120\\,000$ J = 120 kJ."
+    },
+    {
+      "id": "bio-g9-x9-e5",
+      "type": "explain",
+      "difficulty": 2,
+      "topic": "bio.body-temperature",
+      "outcome": "o3",
+      "prompt": "Explain why 34 °C in damp air can be more dangerous than 42 °C in dry air.",
+      "model": "If the air is warmer than about 34 °C, the body can lose its heat only with sweat. But sweat cools only when it dries. In dry air at 42 °C it dries quickly and takes much heat with it, if one drinks enough. In damp air there is already so much water that hardly any sweat can dry. It runs off and cools nothing. So the heat that the body makes stays inside, and its temperature rises.",
+      "rubric": [
+        "Near 34 °C only sweat can still take heat away.",
+        "Sweat cools only if it dries.",
+        "In damp air it can't dry.",
+        "So the heat stays in the body."
+      ],
+      "hints": [
+        "How can the body lose heat if the air is as warm as the skin?",
+        "Only with sweat.",
+        "What does sweat need?",
+        "Dry air. What happens without it?"
+      ],
+      "solution": "Only sweat can cool then, and in damp air it can't dry. So the body keeps its heat."
+    }
+  ],
+  "prediction": {
+    "control": "air",
+    "setup": "Somebody sits quietly in a room at **20 °C**, in light clothes. The body makes 75 W of heat, and all of it gets out through the skin. **No sweat** is needed. Now the room is heated to **40 °C**, and the air stays dry.",
+    "explain": "239 g in an hour, a large glass of water, only for sitting still! At 20 °C the heat simply flowed out. At 40 °C the air is hotter than the skin, so 84 W even come in from outside. Now everything has to go with the sweat. Notice that the blood vessels did the work alone up to nearly 30 °C. Then let the person run, and then make the air damp.",
+    "look": "On the left is the skin with a blood vessel, a sweat gland and a hair. On the right is the sweat against the temperature of the air, with thin lines for the other kinds of work.",
+    "question": "At 20 °C it was 0 g. How many grams of sweat does somebody need in an hour at 40 °C, only for sitting?",
+    "caption": "From 20 °C to 40 °C while sitting, with 40% damp.",
+    "from": 20,
+    "to": 40,
+    "set": {
+      "work": 0,
+      "damp": 40
+    }
+  },
+  "investigation": {
+    "question": "How much does a wet cloth cool a thermometer?",
+    "independent": "Try: 1 to 4 (and the cloth: wet or dry)",
+    "dependent": "How far the thermometer falls below the air, in °C",
+    "controlled": [
+      "The same thermometer, and the same piece of cloth",
+      "The same place, out of the sun, with the same fan",
+      "Water that has stood in the room for an hour"
+    ],
+    "method": [
+      "Let a glass of water stand in the room until it is as warm as the air.",
+      "Hang up a thermometer out of the sun, and read the temperature of the air.",
+      "Wrap a piece of **dry** cotton cloth round its bulb. Let a fan blow on it from one metre away.",
+      "Wait until it stands still, and read it. This is your control.",
+      "Now wet the cloth with the water from the glass, and hang it up at the same place.",
+      "Watch how it falls. Wait until it has stood still for a minute, and read it.",
+      "Write down the difference from the air.",
+      "Do this four times with freshly wetted cloth, and once in the bathroom after a hot shower."
+    ],
+    "safety": "Keep the fan and all plugs away from water. Use a thermometer without mercury, and let it hang so that it can't fall.",
+    "columns": [
+      {
+        "name": "Try",
+        "unit": ""
+      },
+      {
+        "name": "Cooler than the air",
+        "unit": "°C"
+      }
+    ],
+    "analysis": "By how many degrees did it fall? Did the dry cloth do anything? What was different in the damp bathroom, and why? The water was as warm as the air: where did the cold come from?",
+    "sample": [
+      [
+        1,
+        6.5
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6.5
+      ]
+    ]
+  },
+  "vocabulary": [
+    [
+      "Epidermis",
+      "The outer skin, mostly dead cells."
+    ],
+    [
+      "Dermis",
+      "The inner skin with vessels, nerves and glands."
+    ],
+    [
+      "Sweat gland",
+      "A coiled tube that gives out salty water."
+    ],
+    [
+      "Sebaceous gland",
+      "The oil gland at a hair."
+    ],
+    [
+      "Homeostasis",
+      "Keeping the inside of the body the same."
+    ],
+    [
+      "Negative feedback",
+      "Each change calls up what undoes it."
+    ],
+    [
+      "Vasodilation",
+      "The vessels of the skin get wide."
+    ],
+    [
+      "Vasoconstriction",
+      "The vessels of the skin get narrow."
+    ]
+  ],
+  "judge": {
+    "situation": "On a winter night in the hills two friends sit in a cold hut.",
+    "a": "Arnav: “Let's drink some rum. It warms you up at once.”",
+    "b": "Tenzin: “It only makes you feel warm. Really you lose more heat.”",
+    "better": "b",
+    "why": "Tenzin is right. Alcohol opens the blood vessels of the skin. Warm blood rushes to the surface, where the sensors for warmth are, and so you feel warm. But from there the heat goes straight into the cold air, and the inside of the body cools down. On top of this, drunken people shiver less and fall asleep outdoors. A hot drink, dry clothes and moving about really help.",
+    "misconception": "A warm blanket makes heat."
+  },
+  "puzzle": {
+    "question": "In 1774 Charles Blagden, a doctor, went into a room that was heated to more than 100 °C. He stayed in it for about a quarter of an hour. Beside him lay a raw steak, which was well done at the end. He also put two equal pots of water into the heat. On one of them he poured a thin layer of oil. After an hour and a half the water without oil was hot, but it didn't boil, and it never would have. The water under the oil was boiling hard. What did the two pots show him, and what had they to do with the steak and with himself?",
+    "approach": "The open water could dry, and drying takes heat away. The more the room heated it, the faster it dried, until as much heat went out as came in. So it stayed far below boiling. Under the oil nothing could dry, and so the water got as hot as the room allowed. Blagden understood that he himself was like the open pot: sweat dried on his skin and kept him cool. The steak had some water of its own and dried out on the surface, but it had no glands that brought new water, and no blood that carried the heat to the skin. He also noticed that it got much harder to bear when the air was made damp with steam. And when he blew on the thermometer, it fell, but when he blew on his fingers, they burned: each puff drove the thin layer of cooler air away from them. Please don't repeat this: above about 50 °C it is dangerous even for healthy people."
+  },
+  "focus": "your largest organ, and how it holds 37 °C",
+  "talk": {
+    "ask": "Why is damp heat worse than dry heat?",
+    "listen": "Sweat cools only when it dries, and in damp air it can’t. Ask also for the signs of heat stroke: headache, dizziness, confusion. Then shade, water on the skin, a fan, and 112."
+  },
+  "toolkit": {
+    "skill": "Reading instruments",
+    "text": "A thermometer shows its **own** temperature, and not that of the air. It takes a while until both are the same. So wait until the reading stands still. Keep it out of the sun, or it shows how warm sunshine makes glass. Don't touch the bulb, and don't breathe on it. And take the temperature of the air just before **and** just after each try: if the room got warmer by one degree in between, this degree would otherwise be in your result."
+  }
+}
