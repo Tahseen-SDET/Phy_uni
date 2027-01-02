@@ -9,5 +9,7 @@ from biog9x07 import X7       # X7 Enzymes
 from biog9x08 import X8       # X8 Digestion and absorption
 from biog9x09 import X9       # X9 Skin and body temperature
 from biog9x10 import X10      # X10 Diseases and how they spread
+from biog9x11 import X11      # X11 Immunity and vaccines
+from biog9x12 import X12      # X12 Medicines against germs
 
-PACKS = [X1, X2, X4, X5, X6, X7, X8, X9, X10]
+PACKS = [X1, X2, X4, X5, X6, X7, X8, X9, X10, X11, X12]
