@@ -177,7 +177,7 @@ describe('chemistry', () => {
     expect(y.trial).toBeUndefined(); expect(Object.keys(open)).toEqual(['15', '28', '29', '30']); for (const p of Object.values(open)) expect(p.days.length).toBe(5);
     expect(packs.map(p => p.code).join(' ')).toBe('C1 T1 C2 A1 C3 C4 A2 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 A3 A4 T2'); expect(packs.filter(p => p.unitSet).map(p => p.week)).toEqual([7, 11, 17, 22, 26]);
     const paths = J('content/years/bio-g9-paths.json'), map = J('content/years/bio-g9-syllabus.json'), day = open['28'].days.find(d => d.kind === 'extras');   // lessons beyond the CBSE path keep week 200 + n
-    expect(paths.additional.map(a => a.code)).toEqual(Array.from({ length: 12 }, (_, i) => `X${i + 1}`)); expect(extra.map(p => p.code)).toEqual(['X1', 'X2', 'X4', 'X5', 'X6', 'X7', 'X8']); expect(day.weeks).toEqual(extra.map(p => p.week));
+    expect(paths.additional.map(a => a.code)).toEqual(Array.from({ length: 12 }, (_, i) => `X${i + 1}`)); expect(extra.map(p => p.code)).toEqual(paths.additional.map(a => a.code)); expect(day.weeks).toEqual(extra.map(p => p.week));
     for (const p of extra) { expect(p.code).toBe(`X${p.week - 200}`); expect(p.id).toBe(`bio-g9-x${p.week - 200}`); expect(p.unitSet).toBeUndefined(); expect(Object.keys(map.lessons[p.code])).toEqual(expect.arrayContaining(['cbse', 'icse', 'igcse'])); }
   });
   it('has its whole path written, with four terms and a plan for each open week', () => {

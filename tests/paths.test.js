@@ -117,6 +117,18 @@ describe('lessons that newer ones replaced', () => {
   });
 });
 
+describe('the board paths of biology', () => {
+  const J = f => JSON.parse(fs.readFileSync(f, 'utf8')), C = J('content/years/bio-g9-paths.json'), O9 = J('content/years/bio-g9-order.json'), S = J('content/years/bio-g9-syllabus.json').lessons, all = [...O9.slots.map(s => s.code).filter(c => c && !isOpenCode(c)), ...C.additional.map(a => a.code)];
+  it('has all 12 lessons for ICSE and IGCSE written', () => { for (const a of C.additional) expect(fs.existsSync(`content/weeks/bio-g9/w${a.week}.json`), a.code).toBe(true); expect(C.additional).toHaveLength(12); });
+  it('gives each board what it teaches in this year: all that it teaches fully, and nothing that it doesn’t teach', () => {
+    for (const [b, own, n] of [['icse', '9', 31], ['igcse', 'Y1', 34]]) {
+      const path = codesOf(C.boards[b].units), here = all.map(c => [c, S[c][b].map(t => readPlace(t, b)).filter(p => p.at === own && !p.basics)]);
+      expect(path).toHaveLength(n); expect(new Set(path).size).toBe(n); expect(path.filter(isOpenCode)).toEqual(['O15', 'O28', 'O29', 'O30']); expect(path.slice(0, 2)).toEqual(['C1', 'T1']); expect(path.slice(-3)).toEqual(['T2', 'O29', 'O30']);
+      for (const [c, at] of here) { if (at.some(p => !p.part)) expect(path, `${b} ${c}`).toContain(c); if (path.includes(c)) expect(at.length, `${b} ${c}`).toBeGreaterThan(0); }
+    }
+  });
+});
+
 describe('the board paths of chemistry', () => {
   const J = f => JSON.parse(fs.readFileSync(f, 'utf8')), C = J('content/years/chem-g9-paths.json'), CO = J('content/years/chem-g9-order.json'), S = J('content/years/chem-g9-syllabus.json').lessons, all = [...CO.slots.map(s => s.code).filter(c => c && !isOpenCode(c)), ...C.additional.map(a => a.code)];
   it('has all 17 lessons for ICSE and IGCSE written', () => { for (const a of C.additional) expect(fs.existsSync(`content/weeks/chem-g9/w${a.week}.json`), a.code).toBe(true); expect(C.additional).toHaveLength(17); });
