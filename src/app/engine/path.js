@@ -49,8 +49,10 @@ export function finderResult(st, after) {
 
 // ---------- terms ----------
 // A path's terms as [first, last] places. A full year (36 weeks) has four of nine; a shorter subject has two halves; a
-// few lessons have none, and so no term exams.
-export function termRanges(n) {
+// few lessons have none, and so no term exams. A path can name the last week of each term itself (`ends`), so that a term
+// is made of whole units and its open week stands just before the exam.
+export function termRanges(n, ends) {
+  if (ends && ends[ends.length - 1] === n) return ends.map((to, i) => [i ? ends[i - 1] + 1 : 1, to]);
   const k = n >= 24 ? 4 : n >= 8 ? 2 : 0, out = [];
   for (let i = 0, from = 1; i < k; i++) { const to = Math.round(n * (i + 1) / k); out.push([from, to]); from = to + 1; }
   return out;

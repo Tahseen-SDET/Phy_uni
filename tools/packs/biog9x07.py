@@ -43,7 +43,7 @@ def race():
     return P(160, it + [tx(f'{2 * i}', 118 + 52 * i, 148) for i in range(5)] + [tx('minutes', 44, 148)], "Drops of starch with spit, tested with iodine every two minutes. At 37 degrees they turn from blue-black to brown within 6 minutes. At 20 degrees they are still darkish after 8 minutes. With boiled spit they stay blue-black.")
 RACE = race()
 
-X7 = pack2("X7", year="bio-g9", sim="enzyme", covers=["bio.enzymes", "bio.enzyme-conditions"], prereq=["bio.biomolecules", "bio.enzymes-clean"], focus="tiny tools that fit only one thing",
+X7 = pack2("X7", year="bio-g9", sim="enzyme", covers=["bio.enzymes", "bio.enzyme-conditions"], prereq=["bio.biomolecules"], focus="tiny tools that fit only one thing",
   outcomes=["I can explain how an enzyme works, with its active site, its substrate and its products.",
             "I can explain why it works best at one temperature, and why heat ruins it.",
             "I can say what acid does, and which enzyme works where in the body.",

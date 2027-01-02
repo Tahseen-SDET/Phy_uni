@@ -82,10 +82,10 @@ export function twoPanels(sim, S) {
 }
 
 // Axes for a small graph in a panel. xs and ys are the tick values; returns the scales [X, Y].
-export function axes(g, [x, y, w, h], xs, ys, xl, yl) {
+export function axes(g, [x, y, w, h], xs, ys, xl, yl, named = fmt) {
   const x0 = xs[0], x1 = xs[xs.length - 1], y0 = ys[0], y1 = ys[ys.length - 1];
   const X = v => x + (v - x0) / (x1 - x0) * w, Y = v => y + h - (v - y0) / (y1 - y0) * h;
-  for (const v of ys) { line(g, x, Y(v), x + w, Y(v), v === 0 ? '#8a9bb8' : '#dce8f8', v === 0 ? 2 : 1); text(g, fmt(v), x - 7, Y(v), 11, muted, '750', 'right'); }
+  for (const v of ys) { line(g, x, Y(v), x + w, Y(v), v === 0 ? '#8a9bb8' : '#dce8f8', v === 0 ? 2 : 1); text(g, named(v), x - 7, Y(v), 11, muted, '750', 'right'); }
   for (const v of xs) { line(g, X(v), y, X(v), y + h, v === x0 ? '#8a9bb8' : '#dce8f8', v === x0 ? 2 : 1); text(g, fmt(v), X(v), y + h + 13, 11, muted, '750', 'center'); }
   text(g, xl, x + w, y + h + 29, 12, ink, '800', 'right'); text(g, yl, x - 30, y - 15, 12, ink, '800', 'left');
   return [X, Y];

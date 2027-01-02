@@ -93,7 +93,7 @@ export const pathLength = year => pathOf(year).weeks.length;   // 36, or fewer i
 export const weekAtPos = (year, n) => pathOf(year).weeks[Math.max(1, Math.min(pathLength(year), n)) - 1] || n;
 // The terms of the learner's path as [first, last] places: four in a full year, two in a short one, none in a few lessons.
 // A subject on trial has only some of its lessons, so no exams either.
-export const termsOf = year => isTrial(year) ? [] : termRanges(pathLength(year));
+export const termsOf = year => isTrial(year) ? [] : termRanges(pathLength(year), boardInfo(year).terms);
 export const onPath = (year, week) => posOf(year, week) > 0;
 
 export function slotOf(year, week) {

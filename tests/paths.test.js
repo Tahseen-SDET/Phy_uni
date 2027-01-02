@@ -1,6 +1,7 @@
 // Phase 7: board paths. A path is a list of week codes; changing board or order never renames a week.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import { termRanges } from '../src/app/engine/path.js';
 import { applySaved, moveWeek, moveUnit, takeOut, putIn, orderProblems, codesOf, spareOpen, isOpenCode, PATH_WEEKS } from '../src/app/engine/boardpath.js';
 import { nextClass, unitProgress } from '../src/app/engine/path.js';
 import { mergeCourse } from '../src/app/engine/syncmerge.js';
@@ -114,6 +115,19 @@ describe('lessons that newer ones replaced', () => {
     for (const r of O.retired) { expect(fs.existsSync(`content/weeks/g9/w${r.week}.json`)).toBe(false); for (const c of r.to) expect(known.has(c), c).toBe(true); }
     expect(O.extras.map(e => e.week)).toEqual([116, 119, 120, 121, 124, 128, 129, 132]);
     for (const e of O.extras) expect(fs.existsSync(`content/weeks/g9/w${e.week}.json`), String(e.week)).toBe(true);
+  });
+});
+
+describe('the board paths of biology', () => {
+  const J = f => JSON.parse(fs.readFileSync(f, 'utf8')), C = J('content/years/bio-g9-paths.json'), O9 = J('content/years/bio-g9-order.json'), S = J('content/years/bio-g9-syllabus.json').lessons, all = [...O9.slots.map(s => s.code).filter(c => c && !isOpenCode(c)), ...C.additional.map(a => a.code)];
+  it('has all 12 lessons for ICSE and IGCSE written', () => { for (const a of C.additional) expect(fs.existsSync(`content/weeks/bio-g9/w${a.week}.json`), a.code).toBe(true); expect(C.additional).toHaveLength(12); });
+  it('gives each board what it teaches in this year: all that it teaches fully, and nothing that it doesn’t teach', () => {
+    for (const [b, own, n] of [['icse', '9', 31], ['igcse', 'Y1', 34]]) {
+      const path = codesOf(C.boards[b].units), here = all.map(c => [c, S[c][b].map(t => readPlace(t, b)).filter(p => p.at === own && !p.basics)]);
+      expect(path).toHaveLength(n); expect(new Set(path).size).toBe(n); expect(path.filter(isOpenCode)).toEqual(['O15', 'O28', 'O29', 'O30']); expect(path.slice(0, 2)).toEqual(['C1', 'T1']); expect(path.slice(-3)).toEqual(['T2', 'O29', 'O30']);
+      const ends = C.boards[b].terms, units = C.boards[b].units.reduce((l, u) => [...l, (l[l.length - 1] || 0) + u.weeks.length], []); expect(termRanges(n, ends).map(t => t[1])).toEqual(ends); expect(ends[3]).toBe(n); expect([path[ends[1] - 1], path[ends[2] - 1]]).toEqual(['O15', 'O28']); expect(units).toContain(ends[0]);   // the open weeks stand just before the exams
+      for (const [c, at] of here) { if (at.some(p => !p.part)) expect(path, `${b} ${c}`).toContain(c); if (path.includes(c)) expect(at.length, `${b} ${c}`).toBeGreaterThan(0); }
+    }
   });
 });
 
