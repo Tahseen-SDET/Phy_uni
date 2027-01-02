@@ -1,6 +1,6 @@
 {
  "year": "bio-g9",
- "note": "The lessons of Grade 9 Biology written for ICSE and IGCSE; read like g9-paths.json, which holds physics. Week 200 + n is Xn, and one with no pack yet stays hidden. Until batch 8 is written every learner follows the CBSE path here, and finds these lessons in the list of optional ones, so 'boards' has CBSE alone and no page offers a choice of board. The ICSE and IGCSE paths are drawn up in the plan (Grade 9 Biology tab, Board paths).",
+ "note": "The lessons of Grade 9 Biology written for ICSE and IGCSE, and the path of each board; read like g9-paths.json, which holds physics. Week 200 + n is Xn. CBSE's path is the main path in bio-g9-order.json, 30 weeks. ICSE's has 31 weeks and IGCSE's 34, each with the same four open weeks. A term is a quarter of the path, whatever its length, so the open weeks stand where a term ends when they can. Nothing comes before a lesson that teaches what it needs. ICSE follows the syllabus for the 2028 examination, in which breathing has moved to Class 10. Cambridge's syllabus is for two years, and schools divide it differently; the first year here is the plan's own division.",
  "additional": [
   {
    "code": "X1",
@@ -117,6 +117,297 @@
    "title": "CBSE Class 9",
    "about": "The order of the NCERT book, with CBSE Science Advanced and practical skills.",
    "later": "Respiration, digestion and the nervous system come in Class 10."
+  },
+  "icse": {
+   "name": "ICSE",
+   "title": "ICSE Class 9",
+   "about": "Cells and tissues, flowers and seeds, the animal kingdom, bacteria and fungi, food and digestion, bones and skin, and health. Follows the syllabus for the 2028 examination.",
+   "later": "Cell division, photosynthesis, blood, breathing, the senses and reproduction in humans come in Class 10.",
+   "rearrange": true,
+   "units": [
+    {
+     "key": "i1",
+     "title": "The living cell",
+     "weeks": [
+      "C1",
+      "T1",
+      "C2"
+     ],
+     "page": 1,
+     "can": [
+      "Prepare a slide, and draw what you see at the right size",
+      "Name the parts of a plant cell and an animal cell, and say what each part does",
+      "Say what bacteria lack that plant and animal cells have"
+     ]
+    },
+    {
+     "key": "i2",
+     "title": "Tissues and movement",
+     "weeks": [
+      "C5",
+      "C6",
+      "C7",
+      "C8"
+     ],
+     "page": 2,
+     "leads": "Plants use their tissues to make flowers, and flowers make seeds. That is Unit 3.",
+     "needs": [
+      "bio.cell-types"
+     ]
+    },
+    {
+     "key": "i3",
+     "title": "From flower to seedling",
+     "weeks": [
+      "C10",
+      "C11",
+      "X1",
+      "X2"
+     ],
+     "question": "How does a flower turn into next year's plant?",
+     "intro": "A bee lands for two seconds, and months later somebody cracks a walnut. In between, pollen has travelled, two cells have met, and a tiny plant has been packed with its lunch and sent off. In this unit you follow it all the way: into the flower, into the fruit, and out of the soil again. And you find out how a seed in the dark gets its energy.",
+     "can": [
+      "Name the parts of a flower, and follow the pollen from flower to seed",
+      "Say what a seed needs to sprout, and test it fairly",
+      "Explain respiration with and without oxygen, and show that seeds do it"
+     ],
+     "needs": [
+      "bio.cell-work",
+      "bio.meristems"
+     ],
+     "leads": "One flower is different from the next. Unit 4 puts all this variety in order."
+    },
+    {
+     "key": "i4",
+     "title": "The variety of life",
+     "weeks": [
+      "C14",
+      "C15",
+      "C17",
+      "C18",
+      "O15"
+     ],
+     "page": 4,
+     "intro": "Nobody knows how many kinds of living things there are. About two million have a name so far. In this unit you learn how they are sorted and named. You meet bacteria, protists and fungi, and then the whole animal kingdom, from sponges to ourselves.",
+     "can": [
+      "Say why living things are sorted into groups, and use a scientific name correctly",
+      "Tell bacteria, protists, fungi and viruses apart",
+      "Describe the main groups of animals, and place an animal in its group"
+     ],
+     "leads": "Every animal has to eat. Unit 5 follows food from the soil into your cells."
+    },
+    {
+     "key": "i5",
+     "title": "Food, from the soil to the cell",
+     "weeks": [
+      "X3",
+      "C20",
+      "X4",
+      "X5",
+      "X6",
+      "X7",
+      "X8",
+      "O28"
+     ],
+     "question": "What happens to a plate of rice and dal?",
+     "intro": "The nitrogen in your dal was in the air once, and bacteria brought it down. Then a plant built protein out of it, somebody cooked it, and now it lies before you. Here you take it to pieces: what it is made of, what each part does for you, and how teeth, acid, enzymes and a wall with the surface of a classroom bring it into your blood.",
+     "can": [
+      "Say what bacteria and fungi do for us and against us, and how to keep food",
+      "Follow nitrogen from the air into a plant and back",
+      "Test food for starch, sugar, protein and fat, and say what a balanced diet holds",
+      "Name the kinds of teeth and the organs of the gut, and explain how food gets into the blood"
+     ],
+     "needs": [
+      "bio.microbes",
+      "bio.cell-work"
+     ],
+     "leads": "Food builds the body. Unit 6 looks at what covers it, and at what attacks it."
+    },
+    {
+     "key": "i6",
+     "title": "Skin and health",
+     "weeks": [
+      "X9",
+      "X10",
+      "X11",
+      "X12"
+     ],
+     "question": "What keeps you well?",
+     "intro": "Nearly two square metres of skin cover you. They hold you at 37 °C, in the snow of Ladakh as well as in the heat of Rajasthan, and they are your first wall against germs. You find out what gets past this wall, by which ways germs travel, how the body remembers them, and how people help it: with soap, with vaccines, and with medicines that we can lose again if we use them badly.",
+     "can": [
+      "Name the layers of the skin, and explain how the body keeps its temperature",
+      "Name the ways in which diseases spread, and how to stop each",
+      "Explain how the body defends itself, and how a vaccine works",
+      "Say why antibiotics must be used with care"
+     ],
+     "needs": [
+      "bio.microbes",
+      "bio.respiration"
+     ],
+     "leads": "Now you know enough to ask a question of your own. That is Unit 7."
+    },
+    {
+     "key": "i7",
+     "title": "Doing biology",
+     "weeks": [
+      "T2",
+      "O29",
+      "O30"
+     ],
+     "page": 6,
+     "intro": "Six units of methods and ideas are behind you. Now you use them: you plan an investigation of your own with seeds, yeast, leaves or cloth, carry it out, and write it up so that somebody else could repeat it. The open weeks after it are for revising and for the last exams.",
+     "leads": "Next comes Class 10 Biology: cell division and heredity, photosynthesis, blood and breathing, the senses and hormones.",
+     "needs": [
+      "bio.slides"
+     ]
+    }
+   ]
+  },
+  "igcse": {
+   "name": "IGCSE",
+   "title": "Cambridge IGCSE, first year",
+   "about": "Classification, cells, food and enzymes, respiration, health, reproduction, cycles and biotechnology, from Cambridge IGCSE Biology (0610).",
+   "later": "Photosynthesis, transport, gas exchange, excretion, the senses, inheritance and ecosystems come in the second year. Schools split the two years differently, so check with yours.",
+   "rearrange": true,
+   "units": [
+    {
+     "key": "g1",
+     "title": "Life and its variety",
+     "weeks": [
+      "C1",
+      "T1",
+      "C14",
+      "C15",
+      "C17",
+      "C18"
+     ],
+     "question": "What makes something alive, and how do you put it in order?",
+     "intro": "A candle flame grows, moves and needs air, and yet it isn't alive. What is? You begin with the seven signs of life and with cells under the microscope. Then you learn how two million kinds of living things are sorted and named, and you meet bacteria, fungi and the whole animal kingdom, from sponges to birds.",
+     "can": [
+      "Work out the real size of something from its picture",
+      "Say what all living things do, and what they are built of",
+      "Use a key and a scientific name correctly",
+      "Describe the five kingdoms, and the groups of arthropods and vertebrates"
+     ],
+     "needs": [],
+     "leads": "All of them are made of cells. Unit 2 looks inside one."
+    },
+    {
+     "key": "g2",
+     "title": "Inside the cell",
+     "weeks": [
+      "C2",
+      "C3",
+      "C4"
+     ],
+     "question": "What goes on inside a cell?",
+     "intro": "A cell is a town with walls, power stations and a library. Things have to get in and out of it, and every now and then one town becomes two. In this unit you find out what the parts do, why a slice of potato gets limp in salt water, and how a cell passes on its plans without losing a page.",
+     "can": [
+      "Name the parts of a cell, and say what each part does",
+      "Say which way water and other particles move, and why",
+      "Explain how one cell becomes two, and why egg and sperm cells are made differently"
+     ],
+     "needs": [
+      "bio.cell-types"
+     ],
+     "leads": "A cell needs building blocks and energy. Unit 3 shows where they come from."
+    },
+    {
+     "key": "g3",
+     "title": "Food, enzymes and energy",
+     "weeks": [
+      "X4",
+      "X7",
+      "X5",
+      "X6",
+      "X8",
+      "X2",
+      "O15"
+     ],
+     "question": "How does a chapati keep you running?",
+     "intro": "You can't run on bread as it is. Its starch has to be cut by enzymes until it is small enough, slip through a wall with the surface of a classroom, travel with the blood and be burned in your cells, without a flame. You follow it all the way, and you learn what else a body needs besides fuel.",
+     "can": [
+      "Test food for starch, sugar, protein, fat and vitamin C",
+      "Explain how enzymes work, and what heat and acid do to them",
+      "Say what a balanced diet holds, and follow food through the gut into the blood",
+      "Compare respiration with and without oxygen"
+     ],
+     "needs": [
+      "bio.organelles",
+      "bio.diffusion"
+     ],
+     "leads": "Others would like to live on your food as well. Unit 4 is about germs."
+    },
+    {
+     "key": "g4",
+     "title": "Disease and defence",
+     "weeks": [
+      "X10",
+      "X11",
+      "X12"
+     ],
+     "question": "Why do some illnesses go round, and others not?",
+     "intro": "One child with a cold, a week later half the class, and then it stops. You find out by which ways germs travel, how the body keeps them out and remembers them, and how people help it: with soap, with vaccines, and with medicines that we can lose again if we use them badly.",
+     "can": [
+      "Name the ways in which diseases spread, and how to stop each",
+      "Explain how antibodies and vaccines work, and tell active from passive immunity",
+      "Say what antibiotics can do, and how resistance comes about"
+     ],
+     "needs": [
+      "bio.microbes"
+     ],
+     "leads": "Life goes on all the same. Unit 5 asks how."
+    },
+    {
+     "key": "g5",
+     "title": "New life",
+     "weeks": [
+      "C9",
+      "C10",
+      "C11",
+      "X1",
+      "C16",
+      "C12",
+      "C13",
+      "O28"
+     ],
+     "page": 3,
+     "can": [
+      "Describe how one parent can make young ones without a partner",
+      "Name the parts of a flower, follow the pollen to seed and seedling, and tell the groups of plants apart",
+      "Explain how a human life begins, and how the body prepares for it",
+      "Give good reasons for hygiene and for planning a family"
+     ],
+     "leads": "All that lives shares one planet, with the same water and the same carbon. That is Unit 6."
+    },
+    {
+     "key": "g6",
+     "title": "Cycles and biotechnology",
+     "weeks": [
+      "C19",
+      "C20",
+      "A3",
+      "A4"
+     ],
+     "page": 5,
+     "leads": "Now you know enough to ask a question of your own. That is Unit 7.",
+     "needs": [
+      "bio.microbes"
+     ]
+    },
+    {
+     "key": "g7",
+     "title": "Doing biology",
+     "weeks": [
+      "T2",
+      "O29",
+      "O30"
+     ],
+     "page": 6,
+     "intro": "Six units of methods and ideas are behind you. Now you use them: you plan an investigation of your own with seeds, yeast, leaves or cloth, carry it out, and write it up so that somebody else could repeat it. The open weeks after it are for revising and for the last exams.",
+     "leads": "Next comes the second year: photosynthesis, transport and gas exchange, excretion, the senses and hormones, inheritance, and how living things depend on each other."
+    }
+   ]
   }
  }
 }
