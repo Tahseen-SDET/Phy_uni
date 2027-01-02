@@ -26,7 +26,7 @@ def maize_cut(x, y, k=1.0):
     it += [blob(turn([(2, 12), (12, 14), (19, 4), (18, -14), (8, -31), (-2, -32), (-4, -14), (-2, 4)], x, y, 0, k), '#f3dcae', '#a8803f', 1.6), blob(turn([(6, 6), (11, 7), (13, -2), (10, -8), (6, -6)], x, y, 0, k), '#bcd99a', '#5f8f3a', 1.5), blob(turn([(6, -12), (10, -12), (10, -24), (6, -28), (3, -22)], x, y, 0, k), '#f7f4e6', '#7f8f4a', 1.5)]
     return it
 INSIDE = P(190, [*bean_out(44, 110, .9), tx('outside', 44, 62), *bean_cut(128, 108, 1.2), tx('BEAN', 86, 172, 1), ln([[146, 90], [162, 62]], 4, 1.2), tx('young root', 168, 46), ln([[112, 116], [104, 74]], 4, 1.2), tx('first leaves', 104, 30), ln([[126, 136], [158, 158]], 4, 1.2), tx('seed leaf: food', 176, 156, 2, 'start')]
-           + [*maize_cut(244, 92, 1.06), tx('MAIZE', 306, 172, 1), ln([[232, 118], [290, 130]], 4, 1.2), tx('food', 306, 130, 2), ln([[262, 97], [290, 92]], 4, 1.2), tx('one seed', 312, 96), tx('leaf', 312, 82), ln([[252, 70], [284, 52]], 4, 1.2), tx('root', 304, 46)],
+           + [*maize_cut(244, 92, 1.06), tx('MAIZE', 306, 172, 1), ln([[232, 118], [290, 130]], 4, 1.2), tx('food', 306, 130, 2), ln([[262, 97], [290, 92]], 4, 1.2), tx('one seed', 314, 100), tx('leaf', 314, 81), ln([[252, 70], [284, 52]], 4, 1.2), tx('root', 304, 46)],
            "A bean from outside and cut in half, and a grain of maize cut in half. In the bean two thick seed leaves hold the food, and between them lie the young root and the first leaves. In maize the food fills most of the grain, and the small plant with its single seed leaf lies at one side.", W=348)
 L_BEAN = P(176, [*bean_cut(160, 88, 2.1)], "Half a bean with four things to name.", W=330)
 PB = [('seed coat', (38, 150), (84, 104), 'the brown skin', 'It keeps the inside from drying out and from germs.', ['testa', 'skin', 'coat']), ('cotyledon', (276, 146), (200, 124), 'the large pale part', 'It is packed with starch and protein.', ['seed leaf', 'cotyledons', 'food store']), ('radicle', (282, 52), (205, 70), 'the small white peg', 'It comes out first, and grows down.', ['young root', 'root']), ('plumule', (48, 40), (126, 102), 'the two tiny green leaves', 'It becomes the stem with its leaves.', ['young shoot', 'shoot', 'first leaves'])]
@@ -37,14 +37,14 @@ def leafpair(x, y, k=1.0): return [blob([(x, y), (x + s * 9 * k, y + 8 * k), (x 
 def ways():
     G = 74; it = [sw(4, 6, 340, G - 6, '#d9b98f')]
     for x, h, st in ((34, 0, 0), (74, 26, 1), (122, 62, 2)):
-        it += roots(x, G - 12, 2 + st, 16 + 14 * st)
+        it += roots(x, G - 12, 2 + st, 13 + 10 * st)
         if st == 0: it += bean_out(x, G - 8, .32)
         elif st == 1: it += [L_([(x, G - 12), (x, G + 12), (x + 6, G + 22), (x + 13, G + 12)], '#6fae4a', 4), blob(oval(x + 14, G + 6, 7, 10, 0, 9), MEAT, MEATE, 1.6)]
         else: it += [L_([(x, G - 12), (x, G + h)], '#6fae4a', 4), *[blob(oval(x + s * 10, G + 38, 10, 6, s * 14, 9), '#cfd99a', '#6f8f3a', 1.6) for s in (-1, 1)], *leafpair(x, G + h - 2, .95)]
     for x, h, st in ((214, 0, 0), (256, 30, 1), (308, 62, 2)):
-        it += roots(x, G - 20, 2 + st, 14 + 12 * st); it += [blob(oval(x, G - 16, 9, 8, 0, 10, .05, 2), '#e8cf8f', '#8a6508', 1.6)]
+        it += roots(x, G - 20, 2 + st, 11 + 8 * st); it += [blob(oval(x, G - 16, 9, 8, 0, 10, .05, 2), '#e8cf8f', '#8a6508', 1.6)]
         if st: it += [L_([(x, G - 12), (x + 1, G + h)], '#6fae4a', 4), *leafpair(x, G + h - 2, .6 if st == 1 else 1.0)]
-    return P(172, it + [tx('BEAN', 78, 156, 1), tx('GRAM', 262, 156, 1), tx('seed leaves come up', 84, 14, 2), tx('seed leaves stay down', 262, 14, 2)], "Two ways of coming up, each in three steps. The bean pushes up in a hook and lifts its two seed leaves above the soil. In gram the seed leaves stay in the soil, and only the shoot comes up.", W=348)
+    return P(172, it + [tx('BEAN', 78, 156, 1), tx('GRAM', 262, 156, 1), tx('seed leaves come up', 84, 11, 2), tx('seed leaves stay down', 262, 11, 2)], "Two ways of coming up, each in three steps. The bean pushes up in a hook and lifts its two seed leaves above the soil. In gram the seed leaves stay in the soil, and only the shoot comes up.", W=348)
 WAYS = ways()
 def tubes4():
     it = []
@@ -53,7 +53,7 @@ def tubes4():
         it += [sw(x - 19, 42, 38, 14, '#dfe9f2' if i != 1 else '#f4f1ea')]
         if n: it += [L_([(x + d, 58), (x + d + 1, 48), (x + d - 1, 40)], '#c9a468', 2) for d in (-9, 3, 12)] + [L_([(x + d, 64), (x + d, 78), (x + d + 4, 84)], '#6fae4a', 2.6) for d in (-9, 3, 12)]
         if i == 2: it += [sw(x - 19, 42, 38, 62, '#bcdcf0'), sw(x - 19, 104, 38, 6, '#f0d080')] + [blob(oval(x + d, 50, 6, 5, 0, 8), '#7fae4a', '#3f6f24', 1.3) for d in (-9, 3, 12)]
-        it += [ln([[x - 21, 126], [x - 21, 40], [x + 21, 40], [x + 21, 126]], 1, 2.2), tx(w, x, 24), tx(a, x, 9), tx('ABCD'[i], x, 136, 1)]
+        it += [ln([[x - 21, 126], [x - 21, 40], [x + 21, 40], [x + 21, 126]], 1, 2.2), tx(w, x, 27), tx(a, x, 8), tx('ABCD'[i], x, 136, 1)]
     return P(150, it, "Four tubes with moong seeds. A: damp and warm, the seeds sprout. B: dry and warm, nothing. C: under boiled water with a layer of oil, so without air, nothing. D: damp but in the fridge, nothing.", W=346)
 NEEDS = tubes4()
 MASS = PLOT((0, 14, "days", 2), (0, 400, "mg, without water", 100), [dict(line=[[0, 400], [1, 395], [2, 382], [3, 363], [4, 341], [5, 319], [6, 300], [7, 285], [8, 273], [9, 280], [10, 296], [11, 317], [12, 342], [13, 370], [14, 400]], c=1, w=3, smooth=True), dict(text="leaves turn green", at=[8.2, 222], c=3)], "The dry mass of a bean and its seedling against days. It falls from 400 milligrams to 273 on day 8, when the leaves turn green. Then it rises, and on day 14 it is 400 again.", w=340, h=220)

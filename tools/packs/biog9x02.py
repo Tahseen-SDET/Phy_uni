@@ -37,7 +37,7 @@ HEAT = heatflasks()
 def train():
     it = []
     for x, fill, lab, a in ((44, '#eaf2fa', 'A', 'takes out CO₂'), (130, '#eef3f6', 'B', 'stays clear'), (216, None, 'C', 'living things'), (302, '#dfe3e6', 'D', 'goes milky')):
-        it += [*flask(x, 26, .84, fill, .42), tx(a, x, 6, 3 if lab == 'D' else None), tx(lab, x + 17, 46 if lab != 'C' else 58, 1)]
+        it += [*flask(x, 26, .84, fill, .42), tx(a, x, 6, 3 if lab == 'D' else None), tx(lab, x - 25, 84, 1)]
         it += [blob(roundbox(x - 9, 94, 18, 8, 2), '#b9834f', '#7c5228', 1.3)]
     it += sprouts(216, 26, 6, 4)
     for i, x in enumerate((44, 130, 216)): it += [L_([(x + 5, 76), (x + 5, 116), (x + 78, 116), (x + 78, 40 if i != 1 else 44)], '#5b6f8f', 2.4)]

@@ -18,7 +18,7 @@ const WAY = [[[186, 56], [176, 60], [166, 64]], [[164, 66], [162, 84], [162, 104
 const along = (P, f) => { const D = P.slice(1).map((q, i) => Math.hypot(q[0] - P[i][0], q[1] - P[i][1])), S = D.reduce((a, b) => a + b, 0); let s = Math.max(0, Math.min(1, f)) * S; for (let i = 0; i < D.length; i++) { if (s <= D[i] || i === D.length - 1) { const k = Math.min(1, s / D[i]); return [P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k]; } s -= D[i]; } };
 const DOES = ['teeth grind, saliva begins on starch', 'muscles squeeze it down in 10 seconds', 'acid and pepsin work on protein', 'enzymes finish, and the wall takes it in', 'water is taken back, bacteria eat fibre', 'what could not be digested leaves'];
 export const bite = twoPanels('bite', {
-  chips: p => { const [i] = station(p); return [[`After ${fmt(p.hours)} hours`, `${fmt(p.hours)} h`, C1], [`It is in the ${STATIONS[i] === 'out' ? 'toilet: out' : STATIONS[i]}`, STATIONS[i], i === 3 ? C4 : C5], [`${fmt(wayDone(p), 1)} m of 8 m done`, `${fmt(wayDone(p), 1)} m`, C3]]; },
+  chips: p => { const [i] = station(p); return [[`After ${fmt(p.hours)} hour${p.hours === 1 ? '' : 's'}`, `${fmt(p.hours)} h`, C1], [`It is in the ${STATIONS[i] === 'out' ? 'toilet: out' : STATIONS[i]}`, STATIONS[i], i === 3 ? C4 : C5], [`${fmt(wayDone(p), 1)} m of 8 m done`, `${fmt(wayDone(p), 1)} m`, C3]]; },
   a(g, p, t) {
     const [i, f] = station(p), skin = tone('#fbe6d8', '#4a3430'); head(g, 'THE WAY THROUGH THE BODY');
     blob(g, [[166, 32], [146, 38], [140, 56], [146, 74], [152, 84], [150, 94], [116, 104], [98, 126], [96, 190], [103, 261], [237, 261], [240, 190], [236, 126], [214, 104], [182, 94], [182, 84], [194, 76], [196, 64], [204, 58], [194, 48], [186, 36]], skin, '#c98a6a', 2.4);
@@ -61,7 +61,7 @@ export const enzyme = twoPanels('enzyme', {
 
 // ---------- X8: the wall of the gut ----------
 export const villi = twoPanels('villi', {
-  chips: p => [[WALLS[Math.round(p.wall)].replace(/^./, c => c.toUpperCase()), ['smooth', 'folds', '+ villi', '+ microvilli'][Math.round(p.wall)], C3], [`Surface: ${fmt(area(p))} m²`, `${fmt(area(p))} m²`, C1], [`${fmt(takenUp(p), 0)}% of the sugar taken in`, `${fmt(takenUp(p), 0)}% taken in`, takenUp(p) > 90 ? C4 : C2]],
+  chips: p => [[WALLS[Math.round(p.wall)].replace(/^./, c => c.toUpperCase()), ['smooth', 'folds', '+ villi', '+ microvilli'][Math.round(p.wall)], C3], [`Surface: ${fmt(area(p))} m²`, `${fmt(area(p))} m²`, C1], [`${fmt(takenUp(p), takenUp(p) < 20 ? 1 : 0)}% of the sugar taken in`, `${fmt(takenUp(p), takenUp(p) < 20 ? 1 : 0)}% taken in`, takenUp(p) > 90 ? C4 : C2]],
   a(g, p, t) {
     const w = Math.round(p.wall), blood = Math.round(p.blood); head(g, 'THE WALL, CUT OPEN'); rect(g, 20, 40, 400, 128, tone('#fdf6e6', '#3d3320'), 8);
     const N = w === 0 ? 0 : w === 1 ? 2 : 7, top = x => w === 0 ? 168 : w === 1 ? 168 - 34 * Math.max(0, Math.sin((x - 20) / 400 * Math.PI * 4 - Math.PI / 2) * 0.5 + 0.5) : 168; const P = [[20, 240]]; for (let x = 20; x <= 420; x += 8) P.push([x, top(x)]); P.push([420, 240]);
@@ -77,5 +77,5 @@ export const villi = twoPanels('villi', {
     head(g, 'SUGAR STILL IN THE GUT'); const [X, Y] = axes(g, [56, 50, 356, 172], [0, 1, 2, 3, 4, 5, 6], [0, 25, 50, 75, 100], 'metres of small intestine', '%');
     for (let w = 0; w < 4; w++) if (w !== Math.round(p.wall)) curve(g, x => leftAt({ ...p, wall: w, blood: 1 }, x), X, Y, 0, 6, '#a9b5c9', 1.8); curve(g, x => leftAt(p, x), X, Y, 0, p.long, '#c9602a', 3.8); mark(g, X(p.long), Y(leftAt(p)), Y(0)); foot(g, leftAt(p) < 1 ? `After ${fmt(p.long)} m hardly anything is left.` : `After ${fmt(p.long)} m ${fmt(leftAt(p), 0)}% are left, and are lost.`);
   },
-  msg: p => Math.round(p.wall) === 3 ? 'Folds, villi and microvilli make the wall 135 times as large as a smooth tube: as much as half a badminton court.' : Math.round(p.wall) === 2 ? 'In some people wheat flattens the villi. They eat enough and still grow thin. Without wheat the villi grow again.' : 'A smooth tube would have to be longer than a street to do the same work.'
+  msg: p => Math.round(p.wall) === 3 ? 'Folds, villi and microvilli make the wall 135 times as large as a smooth tube: as much as a small classroom.' : Math.round(p.wall) === 2 ? 'In some people wheat flattens the villi. They eat enough and still grow thin. Without wheat the villi grow again.' : 'A smooth tube would have to be longer than a street to do the same work.'
 });

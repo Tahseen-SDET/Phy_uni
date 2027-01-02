@@ -110,7 +110,7 @@ X7 = pack2("X7", year="bio-g9", sim="enzyme", covers=["bio.enzymes", "bio.enzyme
   problems=[
     # ---- Day 1: how it works ----
     D(1, LABEL(1, "o1", "An enzyme at work. Name the four things.", L_ENZ, PE,
-      ["What is the large body called?", "The enzyme, and its pocket is the active site.", "What lies in the pocket?", "The substrate. What leaves are the products."], "Enzyme, active site, substrate, products.", extra=["catalyst"])),
+      ["What is the large body called?", "The enzyme, and its pocket is the active site.", "What lies in the pocket?", "The substrate. What leaves are the products."], "Enzyme, active site, substrate, products.", extra=["cell wall"])),
     D(1, C(1, "o1", "What are enzymes **made of**?", [("Starch", "This is what amylase cuts."), ("Fat", "Fats have no pockets."), ("*Protein", "Yes: folded chains of amino acids."), ("Minerals", "Some have a metal atom inside, but most of it is protein.")],
       ["Which molecules can have thousands of different shapes?", "Chains of 20 kinds of links.", "What are these links called?", "Amino acids."], "Protein. Only proteins can have so many different shapes.")),
     D(1, C(2, "o1", "Amylase cuts starch, but leaves paper (cellulose) alone. Why?", [("Paper is too dry for it", "It doesn't work on wet paper either."), ("*Cellulose doesn't fit into its active site", "Yes: its joints are turned the other way."), ("Cellulose isn't made of glucose", "It is, just like starch."), ("It is used up before it gets to the paper", "It isn't used up at all.", USED)],
