@@ -1,6 +1,7 @@
 // Phase 7: board paths. A path is a list of week codes; changing board or order never renames a week.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import { termRanges } from '../src/app/engine/path.js';
 import { applySaved, moveWeek, moveUnit, takeOut, putIn, orderProblems, codesOf, spareOpen, isOpenCode, PATH_WEEKS } from '../src/app/engine/boardpath.js';
 import { nextClass, unitProgress } from '../src/app/engine/path.js';
 import { mergeCourse } from '../src/app/engine/syncmerge.js';
@@ -124,6 +125,7 @@ describe('the board paths of biology', () => {
     for (const [b, own, n] of [['icse', '9', 31], ['igcse', 'Y1', 34]]) {
       const path = codesOf(C.boards[b].units), here = all.map(c => [c, S[c][b].map(t => readPlace(t, b)).filter(p => p.at === own && !p.basics)]);
       expect(path).toHaveLength(n); expect(new Set(path).size).toBe(n); expect(path.filter(isOpenCode)).toEqual(['O15', 'O28', 'O29', 'O30']); expect(path.slice(0, 2)).toEqual(['C1', 'T1']); expect(path.slice(-3)).toEqual(['T2', 'O29', 'O30']);
+      const ends = C.boards[b].terms, units = C.boards[b].units.reduce((l, u) => [...l, (l[l.length - 1] || 0) + u.weeks.length], []); expect(termRanges(n, ends).map(t => t[1])).toEqual(ends); expect(ends[3]).toBe(n); expect([path[ends[1] - 1], path[ends[2] - 1]]).toEqual(['O15', 'O28']); expect(units).toContain(ends[0]);   // the open weeks stand just before the exams
       for (const [c, at] of here) { if (at.some(p => !p.part)) expect(path, `${b} ${c}`).toContain(c); if (path.includes(c)) expect(at.length, `${b} ${c}`).toBeGreaterThan(0); }
     }
   });

@@ -468,11 +468,15 @@ for (const d of Object.values(paths)) {
     if (new Set(codes).size !== codes.length) err(at, 'a week stands on the path twice');
     if (order.subject ? codes.length < order.slots.length || codes.length > 36 : codes.length !== 36) err(at, `the path has ${codes.length} weeks; it needs ${order.subject ? `${order.slots.length} to 36` : 36}`);
     if (codes.filter(c => /^O/.test(c)).length < 1) err(at, 'the path has no open week');
+    if (b.terms && !(b.terms.length === 4 && b.terms[3] === codes.length && b.terms.every((t, i) => Number.isInteger(t) && t > (b.terms[i - 1] || 0)))) err(at, 'terms needs the last week of each of the four terms, in order, and the last is the last week of the path');
     for (const c of codes) if (!/^O\d+$/.test(c) && !byCode[c]) err(at, `no week has the code ${c}`); else if (/^O/.test(c) && Number(c.slice(1)) < 300 && !order.slots.some(s => s.track === 'open' && s.week === Number(c.slice(1)))) err(at, `${c} is not an open week`);
     if (new Set(b.units.map(u => u.key)).size !== b.units.length) err(at, 'unit keys repeat');
     const at1 = Object.fromEntries(codes.map((c, i) => [c, i]));
     // Nothing comes before a week that teaches what it needs. A topic that no week of the path teaches is allowed.
     for (const p of orderProblems(b.units, { covers: c => (packOf(c) || {}).covers, needs: c => (packOf(c) || {}).prerequisites, taughtBy: t => slots.filter(s => ((packOf(s.code) || {}).covers || []).includes(t)).map(s => s.code) })) err(at, `${p.code} needs ${p.needs.join(', ')}, which come later`);
+    // The order editor goes by the topic map, so a path must have no warning there either.
+    const coversOf = c => (packOf(c) || {}).covers || [];
+    for (const p of orderProblems(b.units, { covers: coversOf, needs: c => graph.edges.filter(e => coversOf(c).includes(e[1])).map(e => e[0]), taughtBy: t => slots.filter(x => coversOf(x.code).includes(t)).map(x => x.code) })) warn(at, `the order editor says that ${p.code} uses ideas from ${p.needs.join(', ')}, which come later`);
     for (const c of codes) { const a = byCode[c]; if (a && a.after && a.after in at1 && at1[a.after] > at1[c] && !packOf(c)) warn(at, `${c} comes before ${a.after}, which it attaches after`); }
     b.units.forEach((u, i) => {
       const page = u.page ? J(`content/years/${d.year}-units.json`).units[u.page - 1] : {}, full = { ...page, ...u };

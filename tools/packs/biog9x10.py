@@ -79,7 +79,7 @@ X10 = pack2("X10", year="bio-g9", sim="outbreak", covers=["bio.disease-kinds", "
           "It grows if each ill person infects more than one other, and dies out below one.",
           "Endemic: always there. Epidemic: many at once. Pandemic: worldwide. Sporadic: single cases.",
           "Soap, clean water, nets, fresh air and staying at home break chains early."],
-  eqs=[("\\text{infected by one person} = \\text{meetings a day} \\times \\text{chance each time} \\times \\text{days}", "above 1 it grows, below 1 it dies out")],
+  eqs=[("\\text{new cases} = \\text{meetings} \\times \\text{chance} \\times \\text{days}", "new cases from one ill person, with meetings a day, chance each time, days of being catching; above 1 it grows, below 1 it dies out")],
   mis=[(COLD_, "A cold is caused by viruses. In winter people sit close together behind closed windows, and so they pass them on more easily. Cold air alone makes nobody ill."),
        (HALF, "With half the meetings fewer chains get going at all. In the model it is 11 instead of 35, which is less than a third."),
        (TOUCHH, "HIV doesn't survive on hands, plates or toilet seats. It is passed on with blood, by sex without protection, and from a mother to her child, and this can be prevented too.")],

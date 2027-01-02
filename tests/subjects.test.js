@@ -40,6 +40,7 @@ describe('a subject with fewer weeks', () => {
     expect(termRanges(36)).toEqual([[1, 9], [10, 18], [19, 27], [28, 36]]);
     expect(termRanges(10)).toEqual([[1, 5], [6, 10]]);
     expect(termRanges(1)).toEqual([]);
+    expect(termRanges(31, [7, 16, 24, 31])).toEqual([[1, 7], [8, 16], [17, 24], [25, 31]]); expect(termRanges(30, [7, 16, 24, 31])).toEqual(termRanges(30));   // a path that names its own terms, and one whose length has changed
     for (const n of [8, 17, 24, 30]) { const t = termRanges(n); expect(t[0][0]).toBe(1); expect(t[t.length - 1][1]).toBe(n); t.slice(1).forEach((r, i) => expect(r[0]).toBe(t[i][1] + 1)); }
   });
   it('keeps a saved order as long as the board’s own path', () => {
